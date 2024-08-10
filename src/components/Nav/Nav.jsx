@@ -6,20 +6,26 @@ const Nav = () => {
         <nav className={styles.nav}>
             <ul>
                 <li>
-                    <Link href="/create/resume">Создать резюме</Link>
+                    <Link href="/applicant/createResume">Создать резюме</Link>
                 </li>
                 <li>
-                    <Link href="/create/vacancy">Создать вакансию</Link>
+                    <Link href="/employer/createVacancy">Создать вакансию</Link>
                 </li>
                 <li>
-                    <Link href="/account/employer">
+                    <Link href="/applicant/account">
+                        Личный кабинет соискателя
+                    </Link>
+                </li>
+                <li>
+                    <Link href="/employer/account">
                         Личный кабинет работодателя
                     </Link>
                 </li>
                 <li>
-                    <Link href="/account/seeker">
-                        Личный кабинет соискателя
-                    </Link>
+                    <Link href="/vacancies">Поиск вакансий</Link>
+                </li>
+                <li>
+                    <Link href="/resumes">Поиск резюме</Link>
                 </li>
             </ul>
         </nav>
