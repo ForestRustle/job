@@ -14,22 +14,22 @@ const Footer = () => {
         </div>
         
         <div className={styles.column}>
-          <h3>Работодателям</h3>
+          <Link href="/employer">Работодателям</Link>
           <Link href="/employers">Личный кабинет</Link>
           <Link href="/chats">Чаты</Link>
           <Link href="/feedback">Обратная связь</Link>
         </div>
         
         <div className={styles.column}>
-          <h3>Скачай приложение</h3>
+        <Link href="/download">Скачай приложение</Link>
           <div className={styles.qrCode}>
             <Image src="/qr-code.png" alt="QR-код" width={80} height={80} />
           </div>
         </div>
         
         <div className={styles.column}>
-          <p>+7 (916) 999 99 99</p>
-          <p>rabota@gmail.com</p>
+        <a href="tel:+79169999999">+7 (916) 999 99 99</a>
+          <a href="mailto:rabota@gmail.com">rabota@gmail.com</a>
         </div>
       </div>
       
