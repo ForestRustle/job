@@ -24,6 +24,7 @@ $colorTextChangeInfo: #0040e3;
 $colorTextChecked: #4756a1;
 $colorTextError: #d42727;
 $colorTextSuccess: #0ca64a;
+$colorTextLight: #ffffff;
 
 // поля ввода информации
 $colorInput: #f4f7ff;
@@ -36,8 +37,17 @@ $colorCheckboxActive: #5c75ce;
 
 // кнопки
 $colorButtonDark: #5c75ce;
+$colorButtonDarkHover: #5b6abb;
+$colorButtonDarkActive: #4756a1;
+
 $colorButtonLight: transparent;
+$colorButtonLightHover: #f4f7ff;
+$colorButtonLightActive: #4756a1;
+
 $colorButtonBorder: #5c75ce;
+
+$colorButtonDisabled: #9fa1ab;
+$colorButtonBorderDisabled: #9fa1ab;
 
 // цвет фильтров
 $colorFilter: transparent;
@@ -49,3 +59,6 @@ $colorFooter: #5c75ce;
 // цвет линии, разделяющей данные
 $colorLine: #5c75ce;
 $colorLineFooter: #ffffff;
+
+$borderBlur: rgba(92, 117, 206, 0.15);
+$borderBlurActive: rgba(92, 117, 206, 0.30);

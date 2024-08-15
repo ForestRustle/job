@@ -1,5 +1,5 @@
 import styles from './page.module.scss';
 
-export default function searchResume() {
-    return <main className={styles.main}>searchResume</main>;
+export default function FilterResume() {
+    return <main className={styles.main}>FilterResume</main>;
 }

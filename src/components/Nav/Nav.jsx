@@ -1,33 +1,22 @@
 import Link from 'next/link';
 import styles from './Nav.module.scss';
 
-const Nav = () => {
+const Nav = ({ page }) => {
+    //состояние должно приходить из store, добавить и внести
+    const selectedMode = true;
+
     return (
         <nav className={styles.nav}>
-            <ul>
-                <li>
-                    <Link href="/applicant/createResume">Создать резюме</Link>
-                </li>
-                <li>
-                    <Link href="/employer/createVacancy">Создать вакансию</Link>
-                </li>
-                <li>
-                    <Link href="/applicant/account">
-                        Личный кабинет соискателя
-                    </Link>
-                </li>
-                <li>
-                    <Link href="/employer/account">
-                        Личный кабинет работодателя
-                    </Link>
-                </li>
-                <li>
-                    <Link href="/vacancies">Поиск вакансий</Link>
-                </li>
-                <li>
-                    <Link href="/resumes">Поиск резюме</Link>
-                </li>
-            </ul>
+            <Link
+                className={`${styles.nav__item} ${styles.main}`}
+                href={selectedMode ? '/vacancies' : '/resumes'}
+            >
+                Главная страница
+            </Link>
+            <span className={`${styles.nav__item} ${styles.graph}`}>
+                &nbsp;/&nbsp;
+            </span>
+            <div className={`${styles.nav__item} ${styles.page}`}>{page}</div>
         </nav>
     );
 };

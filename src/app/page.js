@@ -1,7 +1,7 @@
 'use client';
 import { useRouter } from 'next/navigation';
 import styles from './page.module.scss';
-import Nav from '@/components/Nav/Nav';
+import NavForDev from '@/components/NavForDev/NavForDev';
 import { useEffect } from 'react';
 
 export default function Home() {
@@ -11,7 +11,7 @@ export default function Home() {
     // }, []);
     return (
         <main className={styles.main}>
-            <Nav />
+            <NavForDev />
         </main>
     );
 }
