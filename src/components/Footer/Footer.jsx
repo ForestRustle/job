@@ -1,7 +1,48 @@
+import Image from 'next/image';
+import Link from 'next/link';
 import styles from './Footer.module.scss';
 
 const Footer = () => {
-    return <footer className={styles.footer}>Footer</footer>;
+  return (
+    <footer className={styles.footer}>
+      <div className={styles.footerContent}>
+        <div className={styles.column}>
+          <div className={styles.logo}>
+            <Image src="/logo.png" alt="Логотип" width={24} height={24} />
+            <span>logo</span>
+          </div>
+        </div>
+        
+        <div className={styles.column}>
+          <Link href="/employer">Работодателям</Link>
+          <Link href="/employers">Личный кабинет</Link>
+          <Link href="/chats">Чаты</Link>
+          <Link href="/feedback">Обратная связь</Link>
+        </div>
+        
+        <div className={styles.column}>
+        <Link href="/download">Скачай приложение</Link>
+          <div className={styles.qrCode}>
+            <Image src="/qr-code.png" alt="QR-код" width={80} height={80} />
+          </div>
+        </div>
+        
+        <div className={styles.column}>
+        <a href="tel:+79169999999">+7 (916) 999 99 99</a>
+          <a href="mailto:rabota@gmail.com">rabota@gmail.com</a>
+        </div>
+      </div>
+      
+      <div className={styles.footerBottom}>
+        <span className={styles.copyright}>© company 2024</span>
+        <div className={styles.privacyPolicyWrapper}>
+          <Link href="/privacy" className={styles.privacyPolicy}>
+            Политика конфиденциальности
+          </Link>
+        </div>
+      </div>
+    </footer>
+  );
 };
 
 export default Footer;
