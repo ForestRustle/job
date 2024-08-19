@@ -1,5 +1,5 @@
 import styles from './page.module.scss';
 
-export default function SearchVacancy() {
-    return <main className={styles.main}>searchVacancy</main>;
+export default function FilterVacancy() {
+    return <main className={styles.main}>FilterVacancy</main>;
 }
