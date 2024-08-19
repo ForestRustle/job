@@ -26,9 +26,10 @@
             margin: 0 auto;
         }
     }
-    .header__mode {
+    .link {
         @include font(20px, $colorText, 500);
         line-height: 24px;
+        text-decoration: none;
     }
     .header__authorized {
         padding: 12px 24px;

@@ -5,12 +5,16 @@ import { useState, useEffect } from 'react';
 import Icons from '../Icons/Icons';
 import Filter from '../Filter/Filter';
 import HeaderButton from '../HeaderButton/HeaderButton';
+import { useDispatch, useSelector } from 'react-redux';
+import { toggleMode } from '@/store/modeSlice';
+import { toggleAuthorization } from '@/store/authorizationSlice';
+import Link from 'next/link';
 
 const Header = () => {
-    // данные из store
-    const selectedMode = true;
-    const authorized = true;
-    // данные из store
+    const dispatch = useDispatch();
+    const mode = useSelector(({ mode }) => mode);
+    const authorization = useSelector(({ authorization }) => authorization);
+
     const [filter, setFilter] = useState(false);
     const [button, setButton] = useState(false);
     const [headerClass, setHeaderClass] = useState(`${styles.header}`);
@@ -43,35 +47,55 @@ const Header = () => {
         pathname.includes('createVacancy') || pathname.includes('createResume')
             ? setButton(false)
             : setButton(true);
-        console.log(pathname);
     }, [pathname]);
 
     return (
         <header className={headerClass}>
             <div className={styles.header__box}>
-                <div className={styles.header__logowrap}>
-                    <img
-                        className={styles.header__logo}
-                        src="/images/header/logo.svg"
-                        alt="Logo"
-                    />
-                </div>
-                <div className={styles.header__mode}>
-                    {selectedMode ? 'Работодателям' : 'Соискателям'}
-                </div>
+                <Link href="/">
+                    <div className={styles.header__logowrap}>
+                        <img
+                            className={styles.header__logo}
+                            src="/images/header/logo.svg"
+                            alt="Logo"
+                        />
+                    </div>
+                </Link>
+                {mode ? (
+                    <Link
+                        className={styles.link}
+                        href="/resumes"
+                        onClick={() => dispatch(toggleMode())}
+                    >
+                        Работодателям
+                    </Link>
+                ) : (
+                    <Link
+                        className={styles.link}
+                        href="/vacancies"
+                        onClick={() => dispatch(toggleMode())}
+                    >
+                        Соискателям
+                    </Link>
+                )}
             </div>
             {filter ? <Filter /> : null}
             <div className={styles.header__btns}>
                 {button && (
                     <HeaderButton
-                        selectedMode={selectedMode}
-                        authorized={authorized}
+                        selectedMode={mode}
+                        authorized={authorization}
                     />
                 )}
-                {authorized ? (
-                    <Icons selectedMode={selectedMode} />
+                {authorization ? (
+                    <Icons selectedMode={mode} />
                 ) : (
-                    <button className={styles.header__authorized}>Войти</button>
+                    <button
+                        className={styles.header__authorized}
+                        onClick={() => dispatch(toggleAuthorization())}
+                    >
+                        Войти
+                    </button>
                 )}
             </div>
         </header>
