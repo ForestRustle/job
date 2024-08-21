@@ -3,6 +3,9 @@
 $font: 'Fira Sans', sans-serif;
 // Фон приложения и фон иконок в хедере
 $colorBackground: #f5f6fd;
+
+$colorBackgroundForm: #ffffff;
+
 $colorIconBackground: #d7e0f9;
 $colorIconBackgroundActive: #5c75ce;
 
@@ -32,8 +35,15 @@ $colorInputBorderError: #d42727;
 $colorButtonBorder: #5c75ce;
 
 //в формах чекбоксы
-$colorCheckbox: #606e80;
-$colorCheckboxActive: #5c75ce;
+$colorCheckboxBorder: #606e80;
+$colorCheckboxBorderHover: #5b6abb;
+$colorCheckboxBorderActive: #5c75ce;
+$colorCheckboxHover: #f4f7ff;
+$colorCheckboxActive: #e7edff;
+
+$colorMarkHover: #5b6abb;
+$colorMarkActive: #5b6abb;
+$colorMark: #5c75ce;
 
 // кнопки
 $colorButtonDark: #5c75ce;
@@ -61,4 +71,4 @@ $colorLine: #5c75ce;
 $colorLineFooter: #ffffff;
 
 $borderBlur: rgba(92, 117, 206, 0.15);
-$borderBlurActive: rgba(92, 117, 206, 0.30);
+$borderBlurActive: rgba(92, 117, 206, 0.3);

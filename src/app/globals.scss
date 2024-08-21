@@ -18,6 +18,13 @@ body {
     margin: 0 auto;
     background-color: $colorBackground;
 }
+.none {
+    display: none;
+}
+.error {
+    border: 0.5px solid $colorInputBorderError;
+}
+
 * {
-    //   border: 1px solid red;
+    // border: 1px solid red;
 }
