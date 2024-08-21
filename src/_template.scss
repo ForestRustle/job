@@ -1,6 +1,7 @@
 @import './variables';
 
 @mixin font($fs, $fc, $fw) {
+    font-family: $font;
     font-size: $fs;
     color: $fc;
     font-weight: $fw;
