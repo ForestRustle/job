@@ -3,11 +3,13 @@ import { configureStore } from '@reduxjs/toolkit';
 import modeSlice from './modeSlice';
 import authorizationSlice from './authorizationSlice';
 import pageSlice from './pageSlice';
+import progressSlice from './progressSlice';
 
 export const store = configureStore({
     reducer: {
         mode: modeSlice,
         authorization: authorizationSlice,
         page: pageSlice,
+        progress: progressSlice,
     },
 });
