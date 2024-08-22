@@ -2,27 +2,41 @@
 import styles from './FormRadio.module.scss';
 import { useState, useEffect } from 'react';
 
-function FormRadio({ nameRadio, valueFirst, valueSecond }) {
+function FormRadio({
+    label,
+    nameRadio,
+    valueFirst,
+    valueSecond,
+    idFirst,
+    idSecond,
+    labelFirst,
+    labelSecond,
+}) {
     return (
-        <div className={styles.box}>
-            <label className={styles.label}>
+        <div className={styles.container}>
+            <label className={styles.container__title}>{label}</label>
+            <div className={styles.box}>
                 <input
                     className={styles.input}
                     name={nameRadio}
                     type="radio"
                     value={valueFirst}
+                    id={idFirst}
                 />
-                {valueFirst}
-            </label>
-            <label className={styles.label}>
+                <label className={styles.label} htmlFor={idFirst}>
+                    {labelFirst}
+                </label>
                 <input
                     className={styles.input}
                     name={nameRadio}
                     type="radio"
                     value={valueSecond}
+                    id={idSecond}
                 />
-                {valueSecond}
-            </label>
+                <label className={styles.label} htmlFor={idSecond}>
+                    {labelSecond}
+                </label>
+            </div>
         </div>
     );
 }

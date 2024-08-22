@@ -6,6 +6,7 @@ import FormCheckbox from '../FormCheckbox/FormCheckbox';
 import { useDispatch, useSelector } from 'react-redux';
 import { turnPageBack, turnPageNext } from '@/store/pageSlice';
 import FormRadio from '../FormRadio/FormRadio';
+import FormDate from '../FormDate/FormDate';
 
 const ResumeForm = () => {
     const dispatch = useDispatch();
@@ -13,44 +14,46 @@ const ResumeForm = () => {
     return (
         <form className={styles.form}>
             {page === 0 ? (
-                <>
-                    <FormInput
-                        id="prof"
-                        label="Профессия"
-                        type="text"
-                        inputName="profession"
-                    />
-                    <FormInput
-                        limit="от"
-                        id="salary"
-                        label="Заработная плата"
-                        type="text"
-                        inputName="salaryLimitLow"
-                    />
-                    <div className={styles.checkbox}>
-                        <FormCheckbox
-                            label="График работы"
-                            array={[
-                                'Полный день',
-                                'Гибкий график',
-                                'Удалённая работа',
-                                'Сменный график',
-                                'Вахта',
-                            ]}
-                            nameCheckbox="schedule"
-                            id="schedule"
+                <div className={styles.form__page1}>
+                    <div className={styles.input}>
+                        <FormInput
+                            id="prof"
+                            label="Профессия"
+                            type="text"
+                            inputName="profession"
                         />
-                        <FormCheckbox
-                            label="Формат работы"
-                            array={[
-                                'Полная занятость',
-                                'Частичная занятость',
-                                'Стажировка',
-                                'Проектная работа',
-                            ]}
-                            nameCheckbox="format"
-                            id="format"
+                        <FormInput
+                            limit="от"
+                            id="salary"
+                            label="Заработная плата"
+                            type="text"
+                            inputName="salaryLimitLow"
                         />
+                        <div className={styles.checkbox}>
+                            <FormCheckbox
+                                label="График работы"
+                                array={[
+                                    'Полный день',
+                                    'Гибкий график',
+                                    'Удалённая работа',
+                                    'Сменный график',
+                                    'Вахта',
+                                ]}
+                                nameCheckbox="schedule"
+                                id="schedule"
+                            />
+                            <FormCheckbox
+                                label="Формат работы"
+                                array={[
+                                    'Полная занятость',
+                                    'Частичная занятость',
+                                    'Стажировка',
+                                    'Проектная работа',
+                                ]}
+                                nameCheckbox="format"
+                                id="format"
+                            />
+                        </div>
                     </div>
                     <FormButton
                         nameButtonBack="Назад"
@@ -60,11 +63,11 @@ const ResumeForm = () => {
                             dispatch(turnPageNext());
                         }}
                     />
-                </>
+                </div>
             ) : null}
             {page === 1 ? (
-                <>
-                    <div className={styles.imgbox}>
+                <div className={styles.form__page2}>
+                    <div className={styles.box}>
                         <div className={styles.imgwrap}>
                             <img src="#" alt="Photo" />
                         </div>
@@ -82,10 +85,16 @@ const ResumeForm = () => {
                                 inputName="surname"
                             />
                             <FormRadio
-                                valueFirst="Женский"
-                                valueSecond="Мужской"
+                                label="Пол"
+                                labelFirst="Женский"
+                                labelSecond="Мужской"
+                                valueFirst="female"
+                                valueSecond="male"
                                 nameRadio="sex"
+                                idFirst="female"
+                                idSecond="male"
                             />
+                            <FormDate label="Дата рождения" />
                         </div>
                     </div>
                     <FormButton
@@ -98,7 +107,7 @@ const ResumeForm = () => {
                             dispatch(turnPageBack());
                         }}
                     />
-                </>
+                </div>
             ) : null}
         </form>
     );

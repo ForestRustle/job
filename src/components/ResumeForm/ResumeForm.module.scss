@@ -5,12 +5,34 @@
     background-color: $colorBackgroundForm;
     padding: 48px 40px;
     border-radius: 10px;
-    display: flex;
-    @include flex(column, flex-start, flex-start);
-    gap: 24px;
-    .checkbox {
+    .form__page1 {
         display: flex;
-        @include flex(row, flex-start, flex-start);
-        gap: 97px;
+        @include flex(column, flex-start, flex-start);
+        gap: 32px;
+        .input {
+            display: flex;
+            @include flex(column, flex-start, flex-start);
+            gap: 24px;
+        }
+        .checkbox {
+            display: flex;
+            @include flex(row, flex-start, flex-start);
+            gap: 97px;
+        }
+    }
+    .form__page2 {
+        display: flex;
+        @include flex(column, flex-start, flex-start);
+        gap: 32px;
+        .box {
+            display: grid;
+            grid-template-columns: 23.337% 72.283%;
+            gap: 32px;
+        }
+        .formbox {
+            display: flex;
+            @include flex(column, flex-start, flex-start);
+            gap: 24px;
+        }
     }
 }
