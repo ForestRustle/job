@@ -7,10 +7,15 @@ const Footer = () => {
     <footer className={styles.footer}>
       <div className={styles.footerContent}>
         <div className={styles.column}>
-          <div className={styles.logo}>
-            <Image src="/logo.png" alt="Логотип" width={24} height={24} />
-            <span>logo</span>
-          </div>
+        <Link href="/">
+                    <div className={styles.footer__logowrap}>
+                        <Image
+                            className={styles.footer__logo}
+                            src="/images/footer/logo.png"
+                            alt="Logo" width={83} height={32}
+                        />
+                    </div>
+                </Link>
         </div>
         
         <div className={styles.column}>
@@ -23,7 +28,7 @@ const Footer = () => {
         <div className={styles.column}>
         <Link href="/download">Скачай приложение</Link>
           <div className={styles.qrCode}>
-            <Image src="/qr-code.png" alt="QR-код" width={80} height={80} />
+            <Image src="/images/footer/qr.png" alt="QR-код" width={60} height={60} />
           </div>
         </div>
         
