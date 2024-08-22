@@ -6,9 +6,10 @@ $colorFooter: #5c75ce;
 
 .footer {
   background-color: $colorFooter; 
-  padding: 20px;
+  padding: 30px;
   color: white;
   font-size: 14px;
+
 }
 
 .footerContent {
@@ -16,6 +17,8 @@ $colorFooter: #5c75ce;
   justify-content: space-between;
   align-items: flex-start;
   margin-bottom: 20px;
+  margin-left: 70px;
+  margin-right: 85px;
 }
 
 .column {
@@ -23,12 +26,12 @@ $colorFooter: #5c75ce;
   flex-direction: column;
 }
 
-.logo {
-  display: flex;
-  align-items: center;
-  
-  span {
-    margin-left: 10px;
+.footer__logowrap {
+  .footer__logo {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
   }
 }
 
@@ -58,6 +61,7 @@ $colorFooter: #5c75ce;
 
 .copyright {
   flex: 1;
+  margin-left: 70px;
 }
 
 .privacyPolicyWrapper {

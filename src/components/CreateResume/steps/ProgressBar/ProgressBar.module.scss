@@ -1,0 +1,87 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 300px;
+  padding: 20px;
+}
+
+.progressBar {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 12px 0; // Добавляем отступ сверху и снизу
+}
+
+.progressLine {
+  position: absolute;
+  left: 8px;
+  top: 40px; // Начинаем с верхнего отступа
+  bottom: 50px; // Заканчиваем у нижнего отступа
+  width: 8px;
+  background-color: #9FA1AB;
+}
+
+.progressFill {
+  position: absolute;
+  left: 8px;
+  top: 40px; // Начинаем с верхнего отступа
+  width: 8px;
+  background-color: #5C75CE;
+  transition: height 0.3s ease;
+  bottom: 100px; // Заканчиваем у нижнего отступа
+}
+
+.step {
+  position: relative;
+  margin-bottom: 30px;
+  display: flex;
+  align-items: center;
+}
+
+.stepMarker {
+  width: 24px;
+  height: 24px;
+  border: 2px solid #9FA1AB;
+  border-radius: 50%;
+  background-color: #9FA1AB;
+  margin-right: 20px;
+  z-index: 1;
+}
+
+.step.completed .stepMarker {
+  background-color: #5C75CE;
+  border-color: #5C75CE;
+}
+
+.step.active .stepMarker {
+  border-color: #5C75CE;
+}
+
+.stepContent {
+  flex-grow: 1;
+  background-color: #FFFFFF; //  Задний фон для неактивных шагов
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.stepContent h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.stepContent p {
+  margin: 5px 0 0;
+  font-size: 14px;
+  color: #9FA1AB;
+}
+
+.step:last-child {
+  margin-bottom: 0;
+}
+
+.step.active .stepContent {
+  background-color: #D7E0F9;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
