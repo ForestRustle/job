@@ -1,0 +1,29 @@
+@import '@/template';
+@import '@/variables';
+
+.boxImage {
+    width: 100%;
+    height: 210px;
+    display: flex;
+    @include flex(column, center, center);
+    background-color: $colorInput;
+    border: 0.5px solid $colorInput;
+    border-radius: 10px;
+    gap: 12px;
+    &:hover {
+        border: 0.5px solid $colorButtonBorder;
+        cursor: pointer;
+    }
+    &:active {
+        background-color: $colorCheckboxActive;
+    }
+    .inputFile {
+        display: none;
+    }
+    .image {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 0 auto;
+    }
+}

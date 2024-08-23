@@ -7,6 +7,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { turnPageBack, turnPageNext } from '@/store/pageSlice';
 import FormRadio from '../FormRadio/FormRadio';
 import FormDate from '../FormDate/FormDate';
+import FormFile from '../FormFile/FormFile';
 
 const ResumeForm = () => {
     const dispatch = useDispatch();
@@ -69,7 +70,11 @@ const ResumeForm = () => {
                 <div className={styles.form__page2}>
                     <div className={styles.box}>
                         <div className={styles.imgwrap}>
-                            <img src="#" alt="Photo" />
+                            <FormFile
+                                id="applicantPhoto"
+                                nameFile="applicantPhoto"
+                                accept=".jpg, .jpeg, .png, .bmp"
+                            />
                         </div>
                         <div className={styles.formbox}>
                             <FormInput
@@ -95,6 +100,33 @@ const ResumeForm = () => {
                                 idSecond="male"
                             />
                             <FormDate label="Дата рождения" />
+                            <div className={styles.city}>
+                                <FormInput
+                                    id="city"
+                                    label="Город"
+                                    type="text"
+                                    inputName="city"
+                                />
+                                <FormCheckbox
+                                    array={['Можно удалённо']}
+                                    nameCheckbox="format"
+                                    id="format"
+                                />
+                            </div>
+                            <FormInput
+                                id="mail"
+                                label="Email"
+                                type="email"
+                                inputName="mail"
+                                placeholder="example@gmail.com"
+                            />
+                            <FormInput
+                                id="tel"
+                                label="Номер телефона"
+                                type="tel"
+                                inputName="tel"
+                                placeholder="+7 (777) 777 77 77"
+                            />
                         </div>
                     </div>
                     <FormButton

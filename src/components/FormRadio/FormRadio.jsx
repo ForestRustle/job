@@ -1,6 +1,4 @@
-'use client';
 import styles from './FormRadio.module.scss';
-import { useState, useEffect } from 'react';
 
 function FormRadio({
     label,
