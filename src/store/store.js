@@ -4,6 +4,7 @@ import modeSlice from './modeSlice';
 import authorizationSlice from './authorizationSlice';
 import pageSlice from './pageSlice';
 import progressSlice from './progressSlice';
+import modalSlice from './modalSlice';
 
 export const store = configureStore({
     reducer: {
@@ -11,5 +12,8 @@ export const store = configureStore({
         authorization: authorizationSlice,
         page: pageSlice,
         progress: progressSlice,
+        modal: modalSlice,
     },
 });
+
+export default store;
