@@ -32,7 +32,9 @@ $colorTextLight: #ffffff;
 // поля ввода информации
 $colorInput: #f4f7ff;
 $colorInputBorderError: #d42727;
+$colorInputBorderActive: #5c75ce;
 $colorButtonBorder: #5c75ce;
+$colorInputDisabled: #f5f5f5;
 
 //в формах чекбоксы
 $colorCheckboxBorder: #606e80;
@@ -49,6 +51,10 @@ $colorMark: #5c75ce;
 $colorButtonDark: #5c75ce;
 $colorButtonDarkHover: #5b6abb;
 $colorButtonDarkActive: #4756a1;
+
+$colorLinkBtn: rgba(0, 64, 227, 1);
+$colorLinkBtnHover: #3366e9;
+$colorLinkBtnActive: rgba(0, 46, 164, 1);
 
 $colorButtonLight: transparent;
 $colorButtonLightHover: #f4f7ff;
