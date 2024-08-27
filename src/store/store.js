@@ -4,6 +4,9 @@ import modeSlice from './modeSlice';
 import authorizationSlice from './authorizationSlice';
 import pageSlice from './pageSlice';
 import progressSlice from './progressSlice';
+import modalSlice from './modalSlice';
+import aboutSlice from './aboutSlice';
+import formSlice from './formSlice';
 import workPlaceSlice from './workPlaceSlice';
 import educationPlaceSlice from './educationPlaceSlice';
 
@@ -13,7 +16,12 @@ export const store = configureStore({
     authorization: authorizationSlice,
     page: pageSlice,
     progress: progressSlice,
+    modal: modalSlice,
+    about: aboutSlice,
+    form: formSlice,
     workPlace: workPlaceSlice,
     educationPlace: educationPlaceSlice,
   },
 });
+
+export default store;
