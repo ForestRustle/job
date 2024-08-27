@@ -20,7 +20,7 @@ const ProgressBar = () => {
         <div className={styles.progressLine}></div>
         <div 
           className={styles.progressFill} 
-          style={{ height: `${(currentStep / (steps.length - 1)) * 85}%` }}
+          style={{ height: `${(currentStep / (steps.length - 1)) * 89}%` }}
         ></div>
         {steps.map((step, index) => (
           <div
@@ -31,8 +31,16 @@ const ProgressBar = () => {
           >
             <div className={styles.stepMarker}></div>
             <div className={styles.stepContent}>
-              <h3>{step.title}</h3>
-              <p>{step.subtitle}</p>
+              <h3 
+                className={`${index <= currentStep ? styles.completedText : styles.notCompletedText}`}
+              >
+                {step.title}
+              </h3>
+              <p 
+                className={`${index <= currentStep ? styles.completedText : styles.notCompletedText}`}
+              >
+                {step.subtitle}
+              </p>
             </div>
           </div>
         ))}
