@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import styles from './FormButton.module.scss';
 import { nextStep, prevStep } from '@/store/progressSlice';
 import { turnPageNext, turnPageBack } from '@/store/pageSlice';
+import { publishForm } from '@/store/formSlice';
 
 const FormButton = () => {
   const dispatch = useDispatch();
@@ -19,6 +20,10 @@ const FormButton = () => {
     dispatch(turnPageBack());
   };
 
+  const handlePublish = () => {
+    dispatch(publishForm());
+  };
+
   return (
     <div className={styles.formBtn}>
       <button
@@ -29,14 +34,24 @@ const FormButton = () => {
       >
         Назад
       </button>
-      <button
-        type="button"
-        className={`${styles.btn} ${styles.next}`}
-        onClick={handleNext}
-        disabled={currentStep === totalSteps - 1}
-      >
-        Далее
-      </button>
+      {currentStep !== totalSteps - 1 && (
+        <button
+          type="button"
+          className={`${styles.btn} ${styles.next}`}
+          onClick={handleNext}
+        >
+          Далее
+        </button>
+      )}
+      {currentStep === totalSteps - 1 && (
+        <button
+          type="button"
+          className={`${styles.btn} ${styles.publish}`}
+          onClick={handlePublish}
+        >
+          Опубликовать
+        </button>
+      )}
     </div>
   );
 };

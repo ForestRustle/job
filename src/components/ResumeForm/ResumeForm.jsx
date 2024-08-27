@@ -1,4 +1,5 @@
 'use client';
+import React, { useState } from 'react';
 import styles from './ResumeForm.module.scss';
 import FormButton from '../FormButton/FormButton';
 import FormInput from '../FormInput/FormInput';
@@ -6,10 +7,22 @@ import FormCheckbox from '../FormCheckbox/FormCheckbox';
 import { useDispatch, useSelector } from 'react-redux';
 import { turnPageBack, turnPageNext } from '@/store/pageSlice';
 import FormRadio from '../FormRadio/FormRadio';
+import {updateAbout} from '@/store/aboutSlice';
+
 
 const ResumeForm = () => {
     const dispatch = useDispatch();
     const page = useSelector(({ page }) => page);
+    const [about, setAbout] = useState('');
+
+    const handleSubmit = () => {
+      if (about.length >= 50) {
+        dispatch(updateAbout(about));
+      } else {
+        alert('Введите не менее 50 символов');
+      }
+    };
+
     return (
         <form className={styles.form}>
             {page === 0 ? (
@@ -100,6 +113,72 @@ const ResumeForm = () => {
                     />
                 </>
             ) : null}
+        {page === 2 ? (
+        // Контент для страницы 2
+                <>
+                    <FormButton
+                        nameButtonBack="Назад"
+                        nameButtonNext="Далее"
+                        onClickNext={() => {
+                            dispatch(turnPageNext());
+                        }}
+                        onClickBack={() => {
+                            dispatch(turnPageBack());
+                        }}
+                    />
+                </>
+            ) : null}
+        {page === 3 ? (
+        // Контент для страницы 3
+                <>
+                    <FormButton
+                        nameButtonBack="Назад"
+                        nameButtonNext="Далее"
+                        onClickNext={() => {
+                            dispatch(turnPageNext());
+                        }}
+                        onClickBack={() => {
+                            dispatch(turnPageBack());
+                        }}
+                    />
+                </>
+            ) : null}
+                    {page === 4 ? (
+        // Контент для страницы 4
+                <>
+                    <FormButton
+                        nameButtonBack="Назад"
+                        nameButtonNext="Далее"
+                        onClickNext={() => {
+                            dispatch(turnPageNext());
+                        }}
+                        onClickBack={() => {
+                            dispatch(turnPageBack());
+                        }}
+                    />
+                </>
+            ) : null}
+      {page === 5 ? (
+        <>
+          <div className={styles.aboutSection}>
+            <h2 className={styles.title}>О себе</h2>
+            <textarea
+              className={styles.textarea}
+              value={about}
+              onChange={(e) => setAbout(e.target.value)}
+              placeholder="Введите не менее 50 символов"
+            />
+            <div className={styles.buttons}>
+            <FormButton
+                        nameButtonBack="Назад"
+                        onClickBack={() => {
+                            dispatch(turnPageBack());
+                        }}
+                    />
+            </div>
+          </div>
+        </>
+      ) : null}
         </form>
     );
 };
