@@ -16,12 +16,13 @@ const ResumeForm = () => {
     const [about, setAbout] = useState('');
 
     const handleSubmit = () => {
-      if (about.length >= 50) {
-        dispatch(updateAbout(about));
-      } else {
-        alert('Введите не менее 50 символов');
-      }
-    };
+        if (about.length >= 50) {
+          dispatch(updateAbout(about));
+          dispatch(turnPageNext());
+        } else {
+          alert('Введите не менее 50 символов');
+        }
+      };
 
     return (
         <form className={styles.form}>
@@ -158,27 +159,20 @@ const ResumeForm = () => {
                     />
                 </>
             ) : null}
-      {page === 5 ? (
-        <>
-          <div className={styles.aboutSection}>
-            <h2 className={styles.title}>О себе</h2>
-            <textarea
-              className={styles.textarea}
-              value={about}
-              onChange={(e) => setAbout(e.target.value)}
-              placeholder="Введите не менее 50 символов"
-            />
-            <div className={styles.buttons}>
-            <FormButton
-                        nameButtonBack="Назад"
-                        onClickBack={() => {
-                            dispatch(turnPageBack());
-                        }}
-                    />
-            </div>
-          </div>
-        </>
-      ) : null}
+{page === 5 ? (
+  <div className={styles.aboutSection}>
+    <h2 className={styles.title}>О себе</h2>
+    <textarea
+      className={styles.textarea}
+      value={about}
+      onChange={(e) => setAbout(e.target.value)}
+      placeholder="Введите не менее 50 символов"
+      onFocus={(e) => e.target.classList.add(styles.focused)}
+      onBlur={(e) => e.target.classList.remove(styles.focused)}
+    />
+                    <FormButton
+                    /></div>
+) : null}
         </form>
     );
 };
