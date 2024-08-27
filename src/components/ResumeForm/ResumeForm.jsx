@@ -7,174 +7,63 @@ import FormCheckbox from '../FormCheckbox/FormCheckbox';
 import { useDispatch, useSelector } from 'react-redux';
 import { turnPageBack, turnPageNext } from '@/store/pageSlice';
 import FormRadio from '../FormRadio/FormRadio';
-import {updateAbout} from '@/store/aboutSlice';
-
+import { updateAbout } from '@/store/aboutSlice';
+import Profession from './Profession/Profession';
+import MainInfo from './MainInfo/MainInfo';
+import Experience from './Experience/Experience';
+import Education from './Education/Education';
 
 const ResumeForm = () => {
-    const dispatch = useDispatch();
-    const page = useSelector(({ page }) => page);
-    const [about, setAbout] = useState('');
+  const dispatch = useDispatch();
+  const page = useSelector(({ page }) => page);
+  const [about, setAbout] = useState('');
 
-    const handleSubmit = () => {
-        if (about.length >= 50) {
-          dispatch(updateAbout(about));
-          dispatch(turnPageNext());
-        } else {
-          alert('Введите не менее 50 символов');
-        }
-      };
+  const handleSubmit = () => {
+    if (about.length >= 50) {
+      dispatch(updateAbout(about));
+      dispatch(turnPageNext());
+    } else {
+      alert('Введите не менее 50 символов');
+    }
+  };
 
-    return (
-        <form className={styles.form}>
-            {page === 0 ? (
-                <>
-                    <FormInput
-                        id="prof"
-                        label="Профессия"
-                        type="text"
-                        inputName="profession"
-                    />
-                    <FormInput
-                        limit="от"
-                        id="salary"
-                        label="Заработная плата"
-                        type="text"
-                        inputName="salaryLimitLow"
-                    />
-                    <div className={styles.checkbox}>
-                        <FormCheckbox
-                            label="График работы"
-                            array={[
-                                'Полный день',
-                                'Гибкий график',
-                                'Удалённая работа',
-                                'Сменный график',
-                                'Вахта',
-                            ]}
-                            nameCheckbox="schedule"
-                            id="schedule"
-                        />
-                        <FormCheckbox
-                            label="Формат работы"
-                            array={[
-                                'Полная занятость',
-                                'Частичная занятость',
-                                'Стажировка',
-                                'Проектная работа',
-                            ]}
-                            nameCheckbox="format"
-                            id="format"
-                        />
-                    </div>
-                    <FormButton
-                        nameButtonBack="Назад"
-                        nameButtonNext="Далее"
-                        themeBack="none"
-                        onClickNext={() => {
-                            dispatch(turnPageNext());
-                        }}
-                    />
-                </>
-            ) : null}
-            {page === 1 ? (
-                <>
-                    <div className={styles.imgbox}>
-                        <div className={styles.imgwrap}>
-                            <img src="#" alt="Photo" />
-                        </div>
-                        <div className={styles.formbox}>
-                            <FormInput
-                                id="name"
-                                label="Имя"
-                                type="text"
-                                inputName="name"
-                            />
-                            <FormInput
-                                id="surname"
-                                label="Фамилия"
-                                type="text"
-                                inputName="surname"
-                            />
-                            <FormRadio
-                                valueFirst="Женский"
-                                valueSecond="Мужской"
-                                nameRadio="sex"
-                            />
-                        </div>
-                    </div>
-                    <FormButton
-                        nameButtonBack="Назад"
-                        nameButtonNext="Далее"
-                        onClickNext={() => {
-                            dispatch(turnPageNext());
-                        }}
-                        onClickBack={() => {
-                            dispatch(turnPageBack());
-                        }}
-                    />
-                </>
-            ) : null}
-        {page === 2 ? (
-        // Контент для страницы 2
-                <>
-                    <FormButton
-                        nameButtonBack="Назад"
-                        nameButtonNext="Далее"
-                        onClickNext={() => {
-                            dispatch(turnPageNext());
-                        }}
-                        onClickBack={() => {
-                            dispatch(turnPageBack());
-                        }}
-                    />
-                </>
-            ) : null}
-        {page === 3 ? (
-        // Контент для страницы 3
-                <>
-                    <FormButton
-                        nameButtonBack="Назад"
-                        nameButtonNext="Далее"
-                        onClickNext={() => {
-                            dispatch(turnPageNext());
-                        }}
-                        onClickBack={() => {
-                            dispatch(turnPageBack());
-                        }}
-                    />
-                </>
-            ) : null}
-                    {page === 4 ? (
+  return (
+    <form className={styles.form}>
+      {page === 0 ? <Profession /> : null}
+      {page === 1 ? <MainInfo /> : null}
+      {page === 2 ? <Experience /> : null}
+      {page === 3 ? <Education /> : null}
+      {page === 4 ? (
         // Контент для страницы 4
-                <>
-                    <FormButton
-                        nameButtonBack="Назад"
-                        nameButtonNext="Далее"
-                        onClickNext={() => {
-                            dispatch(turnPageNext());
-                        }}
-                        onClickBack={() => {
-                            dispatch(turnPageBack());
-                        }}
-                    />
-                </>
-            ) : null}
-{page === 5 ? (
-  <div className={styles.aboutSection}>
-    <h2 className={styles.title}>О себе</h2>
-    <textarea
-      className={styles.textarea}
-      value={about}
-      onChange={(e) => setAbout(e.target.value)}
-      placeholder="Введите не менее 50 символов"
-      onFocus={(e) => e.target.classList.add(styles.focused)}
-      onBlur={(e) => e.target.classList.remove(styles.focused)}
-    />
-                    <FormButton
-                    /></div>
-) : null}
-        </form>
-    );
+        <>
+          <FormButton
+            nameButtonBack="Назад"
+            nameButtonNext="Далее"
+            onClickNext={() => {
+              dispatch(turnPageNext());
+            }}
+            onClickBack={() => {
+              dispatch(turnPageBack());
+            }}
+          />
+        </>
+      ) : null}
+      {page === 5 ? (
+        <div className={styles.aboutSection}>
+          <h2 className={styles.title}>О себе</h2>
+          <textarea
+            className={styles.textarea}
+            value={about}
+            onChange={(e) => setAbout(e.target.value)}
+            placeholder="Введите не менее 50 символов"
+            onFocus={(e) => e.target.classList.add(styles.focused)}
+            onBlur={(e) => e.target.classList.remove(styles.focused)}
+          />
+          <FormButton />
+        </div>
+      ) : null}
+    </form>
+  );
 };
 
 export default ResumeForm;

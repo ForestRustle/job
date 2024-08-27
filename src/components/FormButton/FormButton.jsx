@@ -5,10 +5,9 @@ import { nextStep, prevStep } from '@/store/progressSlice';
 import { turnPageNext, turnPageBack } from '@/store/pageSlice';
 import { publishForm } from '@/store/formSlice';
 
-const FormButton = () => {
+const FormButton = ({ themeBack }) => {
   const dispatch = useDispatch();
   const { currentStep, totalSteps } = useSelector((state) => state.progress);
-  const page = useSelector(({ page }) => page);
 
   const handleNext = () => {
     dispatch(nextStep());
@@ -28,7 +27,7 @@ const FormButton = () => {
     <div className={styles.formBtn}>
       <button
         type="button"
-        className={`${styles.btn} ${styles.back}`}
+        className={`${styles.btn} ${styles.back} ${themeBack}`}
         onClick={handlePrev}
         disabled={currentStep === 0}
       >

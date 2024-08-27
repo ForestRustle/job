@@ -13,6 +13,7 @@
         line-height: 19.2px;
         text-align: left;
     }
+    
     .container {
         display: flex;
         @include flex(column, flex-start, flex-start);

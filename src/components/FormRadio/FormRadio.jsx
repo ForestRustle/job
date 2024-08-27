@@ -1,30 +1,20 @@
-'use client';
 import styles from './FormRadio.module.scss';
-import { useState, useEffect } from 'react';
 
-function FormRadio({ nameRadio, valueFirst, valueSecond }) {
-    return (
-        <div className={styles.box}>
-            <label className={styles.label}>
-                <input
-                    className={styles.input}
-                    name={nameRadio}
-                    type="radio"
-                    value={valueFirst}
-                />
-                {valueFirst}
-            </label>
-            <label className={styles.label}>
-                <input
-                    className={styles.input}
-                    name={nameRadio}
-                    type="radio"
-                    value={valueSecond}
-                />
-                {valueSecond}
-            </label>
-        </div>
-    );
+function FormRadio({ label, nameRadio, value, idRadio }) {
+  return (
+    <div className={styles.container}>
+      <input
+        className={styles.input}
+        name={nameRadio}
+        type="radio"
+        value={value}
+        id={idRadio}
+      />
+      <label className={styles.label} htmlFor={idRadio}>
+        {label}
+      </label>
+    </div>
+  );
 }
 
 export default FormRadio;

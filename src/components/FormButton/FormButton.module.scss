@@ -2,8 +2,6 @@
 @import '@/variables';
 
 .formBtn {
-    // display: flex;
-    // @include flex(row, space-between, center);
     width: 100%;
     display: grid;
     grid-template-columns: 94px 1fr 94px 94px; /* added a new column */

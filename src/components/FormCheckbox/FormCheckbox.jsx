@@ -3,7 +3,7 @@ import styles from './FormCheckbox.module.scss';
 function FormCheckbox({ label, array, nameCheckbox, id }) {
     return (
         <div className={styles.box}>
-            <label className={styles.label}>{label}</label>
+            {label ? <label className={styles.label}>{label}</label> : null}
             <div className={styles.container}>
                 {array.map((item, index) => (
                     <div key={`${id}-${index}`} className={styles.checkbox}>

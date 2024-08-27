@@ -2,29 +2,53 @@
 @import '@/template';
 
 * {
-    box-sizing: border-box;
-    padding: 0;
-    margin: 0;
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
 }
 
 html,
 body {
-    overflow-x: hidden;
-    font-family: $font;
-    margin: 0 auto;
+  overflow-x: hidden;
+  font-family: $font;
+  margin: 0 auto;
 }
 .app {
-    max-width: 1440px;
-    margin: 0 auto;
-    background-color: $colorBackground;
-}
-.none {
-    display: none;
-}
-.error {
-    border: 0.5px solid $colorInputBorderError;
+  max-width: 1440px;
+  margin: 0 auto;
+  background-color: $colorBackground;
 }
 
+.none {
+  display: none;
+}
+.error {
+  border: 0.5px solid $colorInputBorderError;
+}
 * {
-    // border: 1px solid red;
+  border: 1px solid red;
+}
+.react-datepicker {
+  line-height: 19.2px;
+  @include font(16px, $colorText, 400);
+  border-radius: 15px;
+  border: none;
+}
+.react-datepicker---weekend {
+  display: none;
+}
+.react-datepicker__header {
+  background-color: $colorBackgroundForm;
+  border-bottom: none;
+}
+
+.react-datepicker__day--selected {
+  border: 0.5px solid $colorButtonBorder;
+}
+
+.react-datepicker__day:hover {
+  background-color: $colorInput;
+}
+.react-datepicker__day:active {
+  background-color: $colorTextChecked;
 }
