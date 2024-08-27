@@ -5,12 +5,8 @@ export const workPlaceSlice = createSlice({
   initialState: { workCounts: [1], multiply: false },
   reducers: {
     addWorkPlace: (state) => {
-      state.workCounts = state.workCounts.push(state.workCounts.length + 1);
-      state.workCounts.length > 1
-        ? (state.multiply = true)
-        : (state.multiply = false);
-      console.log(state);
-      return state;
+      state.workCounts.push(state.workCounts.length + 1);
+      state.multiply = state.workCounts.length > 1;
     },
     deleteWorkPlace: (state, action) => {
       const idToDelete = action.payload;
@@ -18,12 +14,8 @@ export const workPlaceSlice = createSlice({
         state.workCounts = state.workCounts.filter(
           (workPlace) => workPlace !== idToDelete
         );
-        state.multiply = true;
-      } else {
-        state.multiply = false;
       }
-      console.log(state);
-      return state;
+      state.multiply = state.workCounts.length > 1;
     },
   },
 });

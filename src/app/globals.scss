@@ -25,9 +25,9 @@ body {
 .error {
   border: 0.5px solid $colorInputBorderError;
 }
-* {
-  border: 1px solid red;
-}
+// * {
+//   border: 1px solid red;
+// }
 .react-datepicker {
   line-height: 19.2px;
   @include font(16px, $colorText, 400);

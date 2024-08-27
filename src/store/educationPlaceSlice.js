@@ -5,25 +5,17 @@ export const educationPlaceSlice = createSlice({
   initialState: { institutes: [1], multiply: false },
   reducers: {
     addEducationPlace: (state) => {
-      state.institutes = state.institutes.push(state.institutes.length + 1);
-      state.institutes.length > 1
-        ? (state.multiply = true)
-        : (state.multiply = false);
-      console.log(state);
-      return state;
+      state.institutes.push(state.institutes.length + 1);
+      state.multiply = state.institutes.length > 1;
     },
-    deleteWorkPlace: (state, action) => {
+    deleteEducationPlace: (state, action) => {
       const idToDelete = action.payload;
       if (state.institutes.length > 1) {
         state.institutes = state.institutes.filter(
-          (workPlace) => workPlace !== idToDelete
+          (institute) => institute !== idToDelete
         );
-        state.multiply = true;
-      } else {
-        state.multiply = false;
       }
-      console.log(state);
-      return state;
+      state.multiply = state.institutes.length > 1;
     },
   },
 });
