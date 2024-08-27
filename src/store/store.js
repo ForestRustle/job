@@ -9,6 +9,7 @@ import aboutSlice from './aboutSlice';
 import formSlice from './formSlice';
 import workPlaceSlice from './workPlaceSlice';
 import educationPlaceSlice from './educationPlaceSlice';
+import formDataSlice from './formDataSlice';
 
 export const store = configureStore({
   reducer: {
@@ -21,6 +22,7 @@ export const store = configureStore({
     form: formSlice,
     workPlace: workPlaceSlice,
     educationPlace: educationPlaceSlice,
+    formData: formDataSlice,
   },
 });
 
