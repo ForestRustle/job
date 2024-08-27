@@ -1,20 +1,23 @@
 'use client';
+import React from 'react';
+import FormButton from '../../FormButton/FormButton';
 import styles from './PersonalInfo.module.scss';
-import FormButton from '../FormButton/FormButton';
-import FormInput from '../FormInput/FormInput';
-import FormCheckbox from '../FormCheckbox/FormCheckbox';
-import { useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { turnPageBack, turnPageNext } from '@/store/pageSlice';
-import FormRadio from '../FormRadio/FormRadio';
-import FormDate from '../FormDate/FormDate';
-import FormAvatar from '../FormAvatar/FormAvatar';
-import FormText from '../FormText/FormText';
 
-const PersonalInfo = () => {
-  const dispatch = useDispatch();
-
-  return <div></div>;
+const PersonalInfo = ({ about, setAbout }) => {
+  return (
+    <div className={styles.aboutSection}>
+      <h2 className={styles.title}>О себе</h2>
+      <textarea
+        className={styles.textarea}
+        value={about}
+        onChange={(e) => setAbout(e.target.value)}
+        placeholder="Введите не менее 50 символов"
+        onFocus={(e) => e.target.classList.add(styles.focused)}
+        onBlur={(e) => e.target.classList.remove(styles.focused)}
+      />
+      <FormButton />
+    </div>
+  );
 };
 
 export default PersonalInfo;
