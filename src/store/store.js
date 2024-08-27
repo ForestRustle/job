@@ -5,6 +5,7 @@ import authorizationSlice from './authorizationSlice';
 import pageSlice from './pageSlice';
 import progressSlice from './progressSlice';
 import workPlaceSlice from './workPlaceSlice';
+import educationPlaceSlice from './educationPlaceSlice';
 
 export const store = configureStore({
   reducer: {
@@ -13,5 +14,6 @@ export const store = configureStore({
     page: pageSlice,
     progress: progressSlice,
     workPlace: workPlaceSlice,
+    educationPlace: educationPlaceSlice,
   },
 });

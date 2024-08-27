@@ -70,7 +70,9 @@ function FormDate({ label }) {
 
   return (
     <div className={styles.container}>
-      <label className={styles.container__title}>{label}</label>
+      {label ? (
+        <label className={styles.container__title}>{label}</label>
+      ) : null}
       <div className={styles.dateInputContainer}>
         <input
           type="text"

@@ -12,8 +12,6 @@ function Period() {
   for (let i = endYear; i !== startYear - 1; i--) {
     years.push(i);
   }
-  console.log(startYear, endYear);
-  console.log(years);
 
   const months = [
     'Январь',

@@ -4,9 +4,12 @@ import styles from './FormText.module.scss';
 function FormInput({ id, label, inputName, rows, min, max, placeholder }) {
   return (
     <div className={styles.box}>
-      <label className={styles.label} htmlFor={id}>
-        {label}
-      </label>
+      {label ? (
+        <label className={styles.label} htmlFor={id}>
+          {label}
+        </label>
+      ) : null}
+
       <textarea
         className={styles.input}
         id={id}

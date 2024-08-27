@@ -4,6 +4,7 @@ import { useSelector } from 'react-redux';
 import Profession from './Profession/Profession';
 import MainInfo from './MainInfo/MainInfo';
 import Experience from './Experience/Experience';
+import Education from './Education/Education';
 
 const ResumeForm = () => {
   const page = useSelector(({ page }) => page);
@@ -12,6 +13,7 @@ const ResumeForm = () => {
       {page === 0 ? <Profession /> : null}
       {page === 1 ? <MainInfo /> : null}
       {page === 2 ? <Experience /> : null}
+      {page === 3 ? <Education /> : null}
     </form>
   );
 };

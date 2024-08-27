@@ -5,7 +5,7 @@ import FormInput from '../../FormInput/FormInput';
 import FormCheckbox from '../../FormCheckbox/FormCheckbox';
 import { useDispatch } from 'react-redux';
 import { turnPageBack, turnPageNext } from '@/store/pageSlice';
-import FormRadio from '../../FormRadio/FormRadio';
+import FormRadio from '../../FormRadioButton/FormRadioButton';
 import FormDate from '../../FormDate/FormDate';
 import FormAvatar from '../../FormAvatar/FormAvatar';
 
