@@ -4,7 +4,7 @@
 .formBtn {
     width: 100%;
     display: grid;
-    grid-template-columns: 94px 1fr 94px 94px; /* added a new column */
+    grid-template-columns: 94px 1fr 94px 94px; 
     .btn {
         padding: 12px 24px;
         @include font(16px, $colorTextLight, 400);

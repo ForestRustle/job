@@ -11,29 +11,13 @@ import WorkPlaceItem from './WorkPlaceItem/WorkPlaceItem';
 const Experience = () => {
   const dispatch = useDispatch();
   const workPlace = useSelector(({ workPlace }) => workPlace);
-  // const [workCounts, setWorkCounts] = useState([1]);
-  // const [multiply, setMultiply] = useState(false);
 
   const handleAddWorkPlace = (e) => {
     e.preventDefault();
     dispatch(addWorkPlace());
-    // setWorkCounts((prevWorkCounts) => [
-    //   ...prevWorkCounts,
-    //   prevWorkCounts.length + 1,
-    // ]);
-    // const divToCopy = document.getElementById('workplace');
-    // if (divToCopy) {
-    //   const clonedContent = divToCopy.cloneNode(true);
-    //   const newDiv = document.createElement('div');
-    //   newDiv.appendChild(clonedContent);
-    //   newDiv.className = `${styles.workperiod}`;
-    //   document.getElementById('addButton').before(newDiv);
-    // }
   };
-  // useEffect(() => {
-  //   workCounts.length > 1 ? setMultiply(true) : setMultiply(false);
-  // }, [workCounts]);
   return (
+    
     <div className={styles.form__page3}>
       <div className={styles.formbox}>
         <FormCheckbox
@@ -65,5 +49,4 @@ const Experience = () => {
     </div>
   );
 };
-
 export default Experience;
