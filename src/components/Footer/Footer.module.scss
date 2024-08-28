@@ -1,0 +1,94 @@
+@import '@/variables';
+@import '@/template';
+
+// стиль footer
+$colorFooter: #5c75ce;
+
+.footer {
+  background-color: $colorFooter; 
+  padding: 30px;
+  color: white;
+  font-size: 14px;
+
+}
+
+.footerContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  margin-left: 70px;
+  margin-right: 85px;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer__logowrap {
+  .footer__logo {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+  }
+}
+
+.column a {
+  color: white;
+  text-decoration: none;
+  margin-top: 10px;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.qrCode {
+  margin-top: 10px;
+}
+
+.footerBottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #a0a0a0;
+  position: relative;
+}
+
+.copyright {
+  flex: 1;
+  margin-left: 70px;
+}
+
+.privacyPolicyWrapper {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.privacyPolicy {
+  color: white;
+  text-decoration: none;
+  position: relative;
+  padding-bottom: 2px;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background-color: white;
+  }
+
+  &:hover {
+    text-decoration: none;
+  }
+}

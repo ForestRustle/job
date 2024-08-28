@@ -1,0 +1,54 @@
+@import '@/template';
+@import '@/variables';
+
+.formBtn {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 94px 1fr 94px;
+  .btn {
+    padding: 12px 24px;
+    @include font(16px, $colorTextLight, 400);
+    line-height: 19.2px;
+    align-items: center;
+    border: 0.5px solid $colorButtonBorder;
+    border-radius: 10px;
+    &:hover {
+      cursor: pointer;
+    }
+  }
+  .back {
+    grid-area: 1/1/2/2;
+    background-color: $colorButtonLight;
+    color: $colorText;
+    &:hover {
+      background-color: $colorButtonLightHover;
+      transition: background-color 0.3s ease;
+    }
+    &:active {
+      background-color: $colorButtonLight;
+      color: $colorButtonLightActive;
+    }
+  }
+  .next {
+    grid-area: 1/3/2/4;
+    background-color: $colorButtonDark;
+    &:hover {
+      background-color: $colorButtonDarkHover;
+      transition: background-color 0.3s ease;
+    }
+    &:active {
+      background-color: $colorButtonDarkActive;
+    }
+  }
+  .publish {
+    grid-area: 1/4/2/6; /* placed in the new column */
+    background-color: $colorButtonDark;
+    &:hover {
+      background-color: $colorButtonDarkHover;
+      transition: background-color 0.3s ease;
+    }
+    &:active {
+      background-color: $colorButtonDarkActive;
+    }
+  }
+}
