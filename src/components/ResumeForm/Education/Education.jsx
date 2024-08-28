@@ -67,10 +67,10 @@ const Education = () => {
               )}
               {levels.map((level, index) => (
                 <FormRadio
-                  key={index}
+                  key={`${count}-${index}`}
                   label={level}
-                  idRadio={index}
-                  nameRadio="education"
+                  idRadio={`education-${count}-${index}`}
+                  nameRadio={`education-${count}`}
                   value={level}
                 />
               ))}
@@ -110,16 +110,6 @@ const Education = () => {
                     </option>
                   ))}
                 </select>
-                {/* <div className={styles.tooltip}>
-                  <img
-                    className={styles.tooltip__img}
-                    src="/images/form/info_16_16.svg"
-                    alt="info"
-                  />
-                  <div className={styles.tooltiptext}>
-                    Если еще учитесь, укажите примерный год окончания
-                  </div>
-                </div> */}
                 <Tooltip text="Если еще учитесь, укажите примерный год окончания" />
               </div>
             </div>
