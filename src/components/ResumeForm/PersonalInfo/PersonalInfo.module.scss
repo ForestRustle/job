@@ -1,6 +1,7 @@
 @import '@/variables';
 @import '@/template';
 
+
 .title {
     font-size: 16px;
     font-weight: normal;
@@ -41,5 +42,28 @@
 
     &::placeholder {
       color: #adb5bd;
+    }
+  }
+
+
+  .form__page5 {
+    display: flex;
+    @include flex(column, flex-start, flex-start);
+    gap: 32px;
+  
+    .box {
+      width: 100%;
+      display: flex;
+      @include flex(row, flex-start, flex-start);
+      gap: calc((32px / 816px) * 100%);
+      .imgwrap {
+        width: calc((172px / 816px) * 100%);
+      }
+      .formbox {
+        width: calc((361px / 816px) * 100%);
+        display: flex;
+        @include flex(column, flex-start, flex-start);
+        gap: 32px;
+      }
     }
   }
