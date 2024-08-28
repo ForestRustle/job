@@ -7,13 +7,21 @@ import FormText from '@/components/FormText/FormText';
 import { deleteWorkPlace } from '@/store/workPlaceSlice';
 import Period from '@/components/FormDate/Period/Period';
 
-const WorkPlaceItem = ({ multiply, id }) => {
+const WorkPlaceItem = ({ multiply, id, disabled }) => {
   const dispatch = useDispatch();
   return (
     <div id="workplace" className={styles.workperiod}>
       {multiply ? (
         <div className={styles.label__wrap}>
-          <label className={styles.period__label}>Период работы</label>
+          <label
+            className={
+              disabled
+                ? `${styles.period__label} ${styles.disabled}`
+                : styles.period__label
+            }
+          >
+            Период работы
+          </label>
           <div className={styles.period__line}></div>
           <button
             className={styles.period__btnwrap}
@@ -29,14 +37,23 @@ const WorkPlaceItem = ({ multiply, id }) => {
           </button>
         </div>
       ) : (
-        <label className={styles.period__label}>Период работы</label>
+        <label
+          className={
+            disabled
+              ? `${styles.period__label} ${styles.disabled}`
+              : styles.period__label
+          }
+        >
+          Период работы
+        </label>
       )}
       <div className={styles.period}>
-        <Period />
+        <Period disabled={disabled} />
         <FormCheckbox
           array={['по настоящее время']}
           nameCheckbox="presenttime"
           id="presenttime"
+          disabled={disabled}
         />
       </div>
       <FormInput
@@ -44,12 +61,14 @@ const WorkPlaceItem = ({ multiply, id }) => {
         label="Название компании"
         type="text"
         inputName="company_name"
+        disabled={disabled}
       />
       <FormInput
         id="profession"
         label="Профессия"
         type="text"
         inputName="profession"
+        disabled={disabled}
       />
       <FormText
         id="responsibilities"
@@ -58,6 +77,7 @@ const WorkPlaceItem = ({ multiply, id }) => {
         rows={7}
         min={50}
         placeholder="Введите не менее 50 символов"
+        disabled={disabled}
       />
       <FormText
         id="achievements"
@@ -66,6 +86,7 @@ const WorkPlaceItem = ({ multiply, id }) => {
         rows={7}
         min={50}
         placeholder="Введите не менее 50 символов"
+        disabled={disabled}
       />
     </div>
   );

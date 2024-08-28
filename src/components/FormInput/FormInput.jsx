@@ -14,11 +14,17 @@ function FormInput({
   min,
   max,
   placeholder,
+  disabled,
 }) {
   return (
     <div className={styles.box}>
       {label ? (
-        <label htmlFor={id} className={styles.label}>
+        <label
+          htmlFor={id}
+          className={
+            disabled ? `${styles.label} ${styles.disabled}` : styles.label
+          }
+        >
           {label}
         </label>
       ) : null}
@@ -35,6 +41,7 @@ function FormInput({
             size={size}
             accept={accept}
             placeholder={placeholder}
+            disabled={disabled}
           />
           <span className={styles.customPlaceholder}>{limit}</span>
         </div>
@@ -50,6 +57,7 @@ function FormInput({
           size={size}
           accept={accept}
           placeholder={placeholder}
+          disabled={disabled}
         />
       )}
     </div>

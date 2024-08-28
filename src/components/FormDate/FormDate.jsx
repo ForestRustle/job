@@ -9,6 +9,7 @@ function FormDate({ label }) {
   const [date, setDate] = useState({ day: '', month: '', year: '' });
   const [selectedDate, setSelectedDate] = useState(null);
   const [isOpen, setIsOpen] = useState(false);
+  const [isOpenAll, setIsOpenAll] = useState(false);
   const calendarRef = useRef(null);
   const calendarBtnRef = useRef(null);
 
@@ -21,6 +22,7 @@ function FormDate({ label }) {
         !calendarBtnRef.current.contains(event.target)
       ) {
         setIsOpen(false);
+        setIsOpenAll(false);
       }
     };
 
@@ -47,6 +49,7 @@ function FormDate({ label }) {
       year: date.getFullYear().toString(),
     });
     setIsOpen(false);
+    setIsOpenAll(false);
   };
 
   const handleInputChange = (field) => (e) => {
@@ -66,6 +69,11 @@ function FormDate({ label }) {
   const handleCalendarBtnClick = (e) => {
     e.preventDefault();
     setIsOpen(!isOpen);
+  };
+  const handleCalendarBtnClickAll = (e) => {
+    e.preventDefault();
+    // setIsOpen(!isOpen);
+    setIsOpenAll(!isOpenAll);
   };
 
   return (
@@ -103,13 +111,20 @@ function FormDate({ label }) {
         />
         <button
           ref={calendarBtnRef}
-          onClick={handleCalendarBtnClick}
+          onClick={handleCalendarBtnClickAll}
           className={`${styles.calendarBtn}`}
         >
           <img src="/images/form/calendar.svg" alt="Calendar" />
         </button>
-        {isOpen && (
-          <div ref={calendarRef} className={styles.calendarWrapper}>
+        {(isOpen || isOpenAll) && (
+          <div
+            ref={calendarRef}
+            className={
+              isOpenAll
+                ? `${styles.calendarWrapperAll}`
+                : `${styles.calendarWrapper}`
+            }
+          >
             <DatePicker
               selected={selectedDate}
               onChange={handleDateChange}

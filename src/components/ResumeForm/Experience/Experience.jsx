@@ -11,27 +11,37 @@ import WorkPlaceItem from './WorkPlaceItem/WorkPlaceItem';
 const Experience = () => {
   const dispatch = useDispatch();
   const workPlace = useSelector(({ workPlace }) => workPlace);
-
+  const [disabled, setDisabled] = useState(false);
+  const handleDisabled = () => {
+    setDisabled(!disabled);
+  };
   const handleAddWorkPlace = (e) => {
     e.preventDefault();
     dispatch(addWorkPlace());
   };
+
   return (
-    
     <div className={styles.form__page3}>
       <div className={styles.formbox}>
         <FormCheckbox
           array={['Без опыта']}
           nameCheckbox="experience"
           id="experience"
+          onChange={handleDisabled}
         />
         {workPlace.workCounts.map((count) => (
-          <WorkPlaceItem key={count} id={count} multiply={workPlace.multiply} />
+          <WorkPlaceItem
+            key={count}
+            id={count}
+            disabled={disabled}
+            multiply={workPlace.multiply}
+          />
         ))}
         <button
           id="addButton"
           onClick={handleAddWorkPlace}
           className={styles.addButton}
+          disabled={disabled}
         >
           Добавить место работы
         </button>
