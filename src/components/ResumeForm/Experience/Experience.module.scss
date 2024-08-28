@@ -24,6 +24,9 @@
       &:active {
         color: $colorLinkBtnActive;
       }
+      &:disabled {
+        color: $colorButtonDisabled;
+      }
     }
     .workperiod {
       width: 100%;

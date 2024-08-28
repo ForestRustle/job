@@ -13,6 +13,10 @@
   .container {
     position: relative;
   }
+  .disabled {
+    color: $colorTextUnactive;
+  }
+
   .input {
     min-width: 392px;
     min-height: 46px;

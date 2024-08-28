@@ -5,6 +5,7 @@ import FormInput from '../../FormInput/FormInput';
 import { useDispatch, useSelector } from 'react-redux';
 import { turnPageBack, turnPageNext } from '@/store/pageSlice';
 import FormRadio from '../../FormRadio/FormRadio';
+import Tooltip from '../../Tooltip/Tooltip';
 import {
   addEducationPlace,
   deleteEducationPlace,
@@ -109,7 +110,17 @@ const Education = () => {
                     </option>
                   ))}
                 </select>
-                <img src="/images/form/info_16_16.svg" alt="info" />
+                {/* <div className={styles.tooltip}>
+                  <img
+                    className={styles.tooltip__img}
+                    src="/images/form/info_16_16.svg"
+                    alt="info"
+                  />
+                  <div className={styles.tooltiptext}>
+                    Если еще учитесь, укажите примерный год окончания
+                  </div>
+                </div> */}
+                <Tooltip text="Если еще учитесь, укажите примерный год окончания" />
               </div>
             </div>
           </div>

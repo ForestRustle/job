@@ -5,7 +5,7 @@ import 'react-datepicker/dist/react-datepicker.css';
 
 import styles from './Period.module.scss';
 
-function Period() {
+function Period({ disabled }) {
   const startYear = new Date(1970, 0, 1).getFullYear();
   const endYear = new Date().getFullYear();
   const years = [];
@@ -30,7 +30,7 @@ function Period() {
   return (
     <div className={styles.container}>
       <div className={styles.wrap}>
-        <select className={styles.date}>
+        <select className={styles.date} disabled={disabled}>
           {months.map((month, index) => (
             <option
               key={index}
@@ -42,7 +42,7 @@ function Period() {
             </option>
           ))}
         </select>
-        <select className={styles.date}>
+        <select className={styles.date} disabled={disabled}>
           {years.map((year, index) => (
             <option
               key={index}
@@ -57,7 +57,7 @@ function Period() {
       </div>
       <div> &#8212;</div>
       <div className={styles.wrap}>
-        <select className={styles.date}>
+        <select className={styles.date} disabled={disabled}>
           {months.map((month, index) => (
             <option
               key={index}
@@ -69,7 +69,7 @@ function Period() {
             </option>
           ))}
         </select>
-        <select className={styles.date}>
+        <select className={styles.date} disabled={disabled}>
           {years.map((year, index) => (
             <option
               key={index}

@@ -11,6 +11,10 @@
     line-height: 19.2px;
     text-align: left;
   }
+  .disabled {
+    color: $colorTextUnactive;
+  }
+
   .container {
     position: relative;
   }

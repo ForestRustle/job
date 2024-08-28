@@ -11,6 +11,10 @@
     line-height: 19.2px;
     @include font(16px, $colorText, 500);
   }
+  .disabled {
+    color: $colorTextUnactive;
+  }
+
   .period__btnwrap {
     display: flex;
     @include flex(column, center, center);
