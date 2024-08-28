@@ -1,93 +1,59 @@
 import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
-    languages: [
-        {
-            language: '',
-            level: '',
-        },
-    ],
-    courses: [
-        {
-            institute: '',
-            faculty: '',
-            speciality: '',
-            year: '',
-            certificate: '',
-        },
-    ],
-    portfolios: [
-        {
-            link: '',
-            description: '',
-        },
-    ],
+    languages: [{ language: '', level: '' }],
+    courses: [{ institute: '', faculty: '', speciality: '', year: '' }],
+    portfolios: [{ link: '', description: '' }],
 };
 
 const formDataSlice = createSlice({
     name: 'formData',
     initialState,
     reducers: {
-        // Языки
         addLanguage: (state) => {
-            state.languages.push({
-                language: '',
-                level: '',
-            });
+            state.languages.push({ language: '', level: '' });
+        },
+        updateLanguage: (state, action) => {
+            const { index, key, value } = action.payload;
+            state.languages[index][key] = value;
         },
         deleteLanguage: (state, action) => {
             state.languages.splice(action.payload, 1);
         },
-        updateLanguage: (state, action) => {
-            const { index, field, value } = action.payload;
-            state.languages[index][field] = value;
-        },
-
-        // Курсы
         addCourse: (state) => {
-            state.courses.push({
-                institute: '',
-                faculty: '',
-                speciality: '',
-                year: '',
-                certificate: '',
-            });
+            state.courses.push({ institute: '', faculty: '', speciality: '', year: '' });
+        },
+        updateCourse: (state, action) => {
+            const { index, key, value } = action.payload;
+            state.courses[index][key] = value;
         },
         deleteCourse: (state, action) => {
             state.courses.splice(action.payload, 1);
         },
-        updateCourse: (state, action) => {
-            const { index, field, value } = action.payload;
-            state.courses[index][field] = value;
-        },
-
-        // Портфолио
         addPortfolio: (state) => {
-            state.portfolios.push({
-                link: '',
-                description: '',
-            });
+            state.portfolios.push({ link: '', description: '' });
+        },
+        updatePortfolio: (state, action) => {
+            const { index, key, value } = action.payload;
+            state.portfolios[index][key] = value;
         },
         deletePortfolio: (state, action) => {
             state.portfolios.splice(action.payload, 1);
-        },
-        updatePortfolio: (state, action) => {
-            const { index, field, value } = action.payload;
-            state.portfolios[index][field] = value;
         },
     },
 });
 
 export const {
     addLanguage,
-    deleteLanguage,
     updateLanguage,
+    deleteLanguage,
     addCourse,
-    deleteCourse,
     updateCourse,
+    deleteCourse,
     addPortfolio,
-    deletePortfolio,
     updatePortfolio,
+    deletePortfolio,
 } = formDataSlice.actions;
 
 export default formDataSlice.reducer;
+
