@@ -1,5 +1,5 @@
-@import '@/template';
-@import '@/variables';
+@import "@/template";
+@import "@/variables";
 
 .formBtn {
   width: 100%;
@@ -51,4 +51,53 @@
       background-color: $colorButtonDarkActive;
     }
   }
+}
+
+.modalDialog {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 14px;
+  background-color: $colorBackgroundForm;
+  padding: 3.75rem;
+}
+
+.modalDialogTitle {
+  color: $colorText;
+  font-family: $font;
+  font-size: 30px;
+  font-weight: 500;
+}
+
+.modalDialogText {
+  color: $colorText;
+  font-family: $font;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.modalDialogActions {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.modalDialogButton {
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-family: $font;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.backButton {
+  border: 0.5px solid $colorButtonBorder;
+  color: $colorText;
+  background-color: $colorButtonLight;
+}
+
+.resumeButton {
+  background-color: $colorButtonDark;
+  color: $colorTextLight;
 }
