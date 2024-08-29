@@ -5,6 +5,7 @@
   display: flex;
   @include flex(column, flex-start, flex-start);
   gap: 12px;
+  width: 100%;
   .label {
     @include font(16px, $colorText, 400);
     line-height: 19.2px;
@@ -12,14 +13,19 @@
   }
   .container {
     position: relative;
+    width: 100%;
+    max-width: 392px;
+    min-width: 200px;
   }
   .disabled {
     color: $colorTextUnactive;
   }
 
   .input {
-    min-width: 392px;
-    min-height: 46px;
+    width: 100%;
+    max-width: 392px;
+    min-width: 200px;
+    height: 46px;
     padding: 8px 16px;
     background-color: $colorInput;
     border: 0.5px solid $colorInput;
@@ -42,6 +48,7 @@
       color: $colorTextUnactive;
     }
   }
+
   .inputCustom {
     padding-left: 44px;
   }
@@ -53,5 +60,20 @@
     pointer-events: none;
     @include font(16px, $colorTextUnactive, 400);
     transition: all 0.3s;
+  }
+  .clean {
+    position: absolute;
+    top: 35.5%;
+    right: 18.86px;
+    display: flex;
+    @include flex(column, center, center);
+    border: none;
+    background-color: transparent;
+    &:hover {
+      cursor: pointer;
+    }
+  }
+  .padding {
+    padding-right: 40px;
   }
 }

@@ -80,17 +80,20 @@ const Education = () => {
               label="Учебное заведение"
               type="text"
               inputName="institute"
+              isCleanedInput={true}
             />
             <FormInput
               id="faculty"
               label="Факультет"
               type="text"
               inputName="faculty"
+              isCleanedInput={true}
             />
             <FormInput
               id="speciality"
               label="Специальность"
               type="text"
+              isCleanedInput={true}
               inputName="speciality"
             />
             <div className={styles.year}>

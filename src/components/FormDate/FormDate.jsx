@@ -1,11 +1,14 @@
 'use client';
 import React, { useState, useRef, useEffect } from 'react';
-import DatePicker from 'react-datepicker';
-import 'react-datepicker/dist/react-datepicker.css';
 import FormCheckbox from '../FormCheckbox/FormCheckbox';
 import styles from './FormDate.module.scss';
+import CalendarWithSelect from '../CalendarWithSelect/CalendarWithSelect';
+import { useDispatch, useSelector } from 'react-redux';
+import { toggleCalendar } from '@/store/calendarSlice';
 
 function FormDate({ label }) {
+  const dispatch = useDispatch();
+  const calendar = useSelector(({ calendar }) => calendar);
   const [date, setDate] = useState({ day: '', month: '', year: '' });
   const [selectedDate, setSelectedDate] = useState(null);
   const [isOpen, setIsOpen] = useState(false);
@@ -23,6 +26,8 @@ function FormDate({ label }) {
       ) {
         setIsOpen(false);
         setIsOpenAll(false);
+        dispatch(toggleCalendar());
+        // calendar ? dispatch(toggleCalendar()) : null;
       }
     };
 
@@ -72,7 +77,7 @@ function FormDate({ label }) {
   };
   const handleCalendarBtnClickAll = (e) => {
     e.preventDefault();
-    // setIsOpen(!isOpen);
+    dispatch(toggleCalendar());
     setIsOpenAll(!isOpenAll);
   };
 
@@ -125,12 +130,7 @@ function FormDate({ label }) {
                 : `${styles.calendarWrapper}`
             }
           >
-            <DatePicker
-              selected={selectedDate}
-              onChange={handleDateChange}
-              inline
-              dateFormat="dd.MM.yyyy"
-            />
+            <CalendarWithSelect />
           </div>
         )}
       </div>

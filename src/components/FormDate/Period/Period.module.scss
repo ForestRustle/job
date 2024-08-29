@@ -5,6 +5,7 @@
   display: flex;
   @include flex(row, flex-start, center);
   gap: 8px;
+  flex-wrap: wrap;
   .wrap {
     display: flex;
     @include flex(row, flex-start, center);

@@ -15,10 +15,24 @@ function FormInput({
   max,
   placeholder,
   disabled,
+  isCleanedInput,
 }) {
+  const [inputValue, setInputValue] = useState('');
+  const [isClean, setIsClean] = useState(false);
+
+  const clean = () => {
+    setInputValue('');
+    setIsClean(false);
+  };
+
+  const handleInputChange = (e) => {
+    setInputValue(e.target.value.trim());
+    setIsClean(e.target.value.trim() !== '' && isCleanedInput);
+  };
+
   return (
     <div className={styles.box}>
-      {label ? (
+      {label && (
         <label
           htmlFor={id}
           className={
@@ -27,11 +41,15 @@ function FormInput({
         >
           {label}
         </label>
-      ) : null}
+      )}
       {limit ? (
         <div className={styles.container}>
           <input
-            className={`${styles.input} ${styles.inputCustom}`}
+            className={
+              isClean
+                ? `${styles.input} ${styles.inputCustom} ${styles.padding}`
+                : `${styles.input} ${styles.inputCustom}`
+            }
             id={id}
             type={type}
             name={inputName}
@@ -42,23 +60,45 @@ function FormInput({
             accept={accept}
             placeholder={placeholder}
             disabled={disabled}
+            value={inputValue}
+            onChange={handleInputChange}
           />
           <span className={styles.customPlaceholder}>{limit}</span>
+          {isClean && (
+            <button onClick={clean} className={styles.clean}>
+              <img
+                className={styles.clean__img}
+                src="/images/form/clean-input.svg"
+                alt="clean"
+              />
+            </button>
+          )}
         </div>
       ) : (
-        <input
-          className={styles.input}
-          id={id}
-          type={type}
-          name={inputName}
-          max={max}
-          min={min}
-          pattern={pattern}
-          size={size}
-          accept={accept}
-          placeholder={placeholder}
-          disabled={disabled}
-        />
+        <div className={styles.container}>
+          <input
+            className={
+              isClean ? `${styles.input} ${styles.padding}` : `${styles.input} `
+            }
+            id={id}
+            type={type}
+            name={inputName}
+            max={max}
+            min={min}
+            pattern={pattern}
+            size={size}
+            accept={accept}
+            placeholder={placeholder}
+            disabled={disabled}
+            value={inputValue}
+            onChange={handleInputChange}
+          />
+          {isClean && (
+            <button onClick={clean} className={styles.clean}>
+              <img src="/images/form/clean-input.svg" alt="clean" />
+            </button>
+          )}
+        </div>
       )}
     </div>
   );
