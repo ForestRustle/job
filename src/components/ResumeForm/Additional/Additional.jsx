@@ -23,8 +23,26 @@ const Additional = () => {
     const [certificateFile, setCertificateFile] = useState(null);
     const [portfolioFile, setPortfolioFile] = useState(null);
 
-    const languages = ['Язык', 'Английский', 'Русский', 'Китайский', 'Немецкий'];
-    const languageLevels = ['Уровень', 'Средний', 'Продвинутый', 'Свободный'];
+    const languages = [
+        'Русский',
+        'Английский',
+        'Китайский',
+        'Немецкий',
+        'Французский',
+        'Турецкий',
+        'Итальянский',
+        'Португальский',
+        'Арабский',
+        'Корейский',
+        'Японский'
+        ];
+    const languageLevels = [
+        'Начальный',
+        'Средний',
+        'Продвинутый',
+        'В совершенстве',
+        'Родной'
+        ];
 
     const handleAddLanguage = (e) => {
         e.preventDefault();
@@ -227,36 +245,43 @@ const Additional = () => {
                             </select>
                             <img src="/images/form/info_16_16.svg" alt="info" />
                         </div>
-                        {/* Прикрепить сертификат */}
-                        <button
-                            onClick={(e) => handleClickFileInput(e, `certificate-upload-${index}`)}
-                            className={styles.attachmentButton}
-                        >
-                            <img src="/images/form/clip.svg" alt="Attachment"/>
-                            {certificateFile ? (
-                                <span className={styles.fileInfo}>
-                                    {certificateFile.name}
-                                    <button
-                                        type="button"
-                                        className={styles.removeFileButton}
-                                        onClick={(e) => handleRemoveFile('certificate', e)}
-                                    >
-                                        <img
-                                            className={styles.removeFileIcon}
-                                            src="/images/form/cleanInput.svg"
-                                            alt="Remove"
-                                        />
-                                    </button>
-                                </span>
-                            ) : 'Прикрепить сертификат'}
-                        </button>
-                        <input
-                            id={`certificate-upload-${index}`}
-                            type="file"
-                            accept=".pdf,.doc,.docx,.jpg,.png"
-                            style={{ display: 'none' }}
-                            onChange={(e) => handleFileChange(e, 'certificate')}
-                        />
+{/* Прикрепить сертификат */}
+<button
+    onClick={(e) => handleClickFileInput(e, `certificate-upload-${index}`)}
+    className={styles.attachmentButton}
+>
+    <img src="/images/form/clip.svg" alt="Attachment"/>
+    {certificateFile ? (
+        <span className={styles.fileInfo}>
+            {certificateFile.name}
+            <button
+                type="button"
+                className={styles.removeFileButton}
+                onClick={(e) => handleRemoveFile('certificate', e)}
+            >
+                <img
+                    className={styles.removeFileIcon}
+                    src="/images/form/cleanInput.svg"
+                    alt="Remove"
+                />
+            </button>
+        </span>
+    ) : 'Прикрепить сертификат'}
+</button>
+<input
+    id={`certificate-upload-${index}`}
+    type="file"
+    accept=".pdf, .doc, .docx, .jpg, .jpeg, .png"
+    style={{ display: 'none' }}
+    onChange={(e) => {
+        const file = e.target.files[0];
+        if (file.size > 6 * 1024 * 1024) {
+            alert('Файл должен быть не более 6МБ');
+            return;
+        }
+        handleFileChange(e, 'certificate');
+    }}
+/>
                     </div>
                     <button
                         id="addCourseButton"
@@ -310,36 +335,43 @@ const Additional = () => {
                             dispatch(updatePortfolio({ index, key: 'description', value: e.target.value }))
                         }
                     />
-                    {/* Прикрепить файл */}
-                    <button
-                        onClick={(e) => handleClickFileInput(e, `portfolio-upload-${index}`)}
-                        className={styles.attachmentButton}
-                    >
-                        <img src="/images/form/clip.svg" alt="Attachment" />
-                        {portfolioFile ? (
-                            <span className={styles.fileInfo}>
-                                {portfolioFile.name}
-                                <button
-                                    type="button"
-                                    className={styles.removeFileButton}
-                                    onClick={(e) => handleRemoveFile('portfolio', e)}
-                                >
-                                    <img
-                                        className={styles.removeFileIcon}
-                                        src="/images/form/cleanInput.svg"
-                                        alt="Remove"
-                                    />
-                                </button>
-                            </span>
-                        ) : 'Файл'}
-                    </button>
-                    <input
-                        id={`portfolio-upload-${index}`}
-                        type="file"
-                        accept=".pdf,.doc,.docx,.jpg,.png"
-                        style={{ display: 'none' }}
-                        onChange={(e) => handleFileChange(e, 'portfolio')}
-                    />
+{/* Прикрепить файл */}
+<button
+    onClick={(e) => handleClickFileInput(e, `portfolio-upload-${index}`)}
+    className={styles.attachmentButton}
+>
+    <img src="/images/form/clip.svg" alt="Attachment" />
+    {portfolioFile ? (
+        <span className={styles.fileInfo}>
+            {portfolioFile.name}
+            <button
+                type="button"
+                className={styles.removeFileButton}
+                onClick={(e) => handleRemoveFile('portfolio', e)}
+            >
+                <img
+                    className={styles.removeFileIcon}
+                    src="/images/form/cleanInput.svg"
+                    alt="Remove"
+                />
+            </button>
+        </span>
+    ) : 'Файл'}
+</button>
+<input
+    id={`portfolio-upload-${index}`}
+    type="file"
+    accept=".pdf, .doc, .docx, .jpg, .jpeg, .png"
+    style={{ display: 'none' }}
+    onChange={(e) => {
+        const file = e.target.files[0];
+        if (file.size > 6 * 1024 * 1024) {
+            alert('Файл должен быть не более 6МБ');
+            return;
+        }
+        handleFileChange(e, 'portfolio');
+    }}
+/>
                     <button
                         id="addPortfolioButton"
                         onClick={handleAddPortfolio}
