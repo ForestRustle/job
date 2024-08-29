@@ -1,14 +1,14 @@
-import React from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import styles from './FormButton.module.scss';
-import { nextStep, prevStep } from '@/store/progressSlice';
-import { turnPageNext, turnPageBack } from '@/store/pageSlice';
-import { publishForm } from '@/store/formSlice';
-
+import { publishForm } from "@/store/formSlice";
+import { turnPageBack, turnPageNext } from "@/store/pageSlice";
+import { nextStep, prevStep } from "@/store/progressSlice";
+import { useState } from "react"; // Импортируем useState из react
+import { useDispatch, useSelector } from "react-redux";
+import styles from "./FormButton.module.scss";
+import ModalPublishResume from "./ModalPublishResume";
 const FormButton = ({ themeBack }) => {
   const dispatch = useDispatch();
   const { currentStep, totalSteps } = useSelector((state) => state.progress);
-
+  const [isModalOpen, setIsModalOpen] = useState(false); // Состояние для управления видимостью модального окна
   const handleNext = () => {
     dispatch(nextStep());
     dispatch(turnPageNext());
@@ -21,8 +21,11 @@ const FormButton = ({ themeBack }) => {
 
   const handlePublish = () => {
     dispatch(publishForm());
+    setIsModalOpen(true);
   };
-
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+  };
   return (
     <div className={styles.formBtn}>
       <button
@@ -51,6 +54,7 @@ const FormButton = ({ themeBack }) => {
           Опубликовать
         </button>
       )}
+      <ModalPublishResume open={isModalOpen} handleClose={handleCloseModal} />
     </div>
   );
 };
