@@ -25,30 +25,59 @@ body {
 .error {
   border: 0.5px solid $colorInputBorderError;
 }
-// * {
-//   border: 1px solid red;
+* {
+  // border: 1px solid red;
+}
+// .react-datepicker {
+//   width: 336px;
+//   border: none;
+//   display: flex;
+//   flex-direction: column;
+//   justify-content: flex-end;
 // }
-.react-datepicker {
-  line-height: 19.2px;
-  @include font(16px, $colorText, 400);
-  border-radius: 15px;
-  border: none;
-}
-.react-datepicker---weekend {
-  display: none;
-}
-.react-datepicker__header {
-  background-color: $colorBackgroundForm;
-  border-bottom: none;
-}
+// .react-datepicker__month {
+//   width: 100%;
+//   display: flex;
+//   flex-direction: column;
+// }
 
-.react-datepicker__day--selected {
-  border: 0.5px solid $colorButtonBorder;
-}
+// .react-datepicker__current-month {
+//   @include font(16px, $colorText, 400);
+//   line-height: 19.2px;
+// }
+// .react-datepicker__aria-live {
+//   display: none;
+// }
+// .react-datepicker__day-names {
+//   display: none;
+// }
+// .react-datepicker__week {
+//   height: 48px;
+//   display: grid;
+//   justify-content: center;
+//   align-items: center;
+//   grid-template-columns: repeat(7, 1fr);
+// }
+// .react-datepicker__day {
+//   height: 100%;
 
-.react-datepicker__day:hover {
-  background-color: $colorInput;
-}
-.react-datepicker__day:active {
-  background-color: $colorTextChecked;
-}
+//   display: flex;
+//   justify-content: center;
+//   align-items: center;
+//   @include font(16px, $colorText, 400);
+// }
+// .react-datepicker__day--outside-month {
+//   @include font(16px, $colorTextUnactive, 400);
+// }
+// .react-datepicker__day--selected {
+//   width: 40px;
+//   height: 40px;
+//   margin: 4px;
+//   border-radius: 10px;
+//   background-color: $colorButtonDarkActive;
+//   @include font(16px, $colorBackgroundForm, 400);
+// }
+// .react-datepicker__header,
+// .react-datepicker__navigation {
+//   display: none;
+// }

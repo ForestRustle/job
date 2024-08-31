@@ -1,8 +1,4 @@
 'use client';
-import React, { useState, useRef, useEffect } from 'react';
-import DatePicker from 'react-datepicker';
-import 'react-datepicker/dist/react-datepicker.css';
-
 import styles from './Period.module.scss';
 
 function Period({ disabled }) {

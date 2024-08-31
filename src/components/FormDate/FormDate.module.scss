@@ -21,11 +21,14 @@
       background-color: $colorInput;
       border: 0.5px solid $colorInput;
       border-radius: 10px;
-      &:active {
-        border: none;
-      }
       &:focus {
         outline: none;
+        border: 0.5px solid $colorInputBorderActive;
+      }
+      &:disabled {
+        background-color: $colorInputDisabled;
+        border: 0.5px solid $colorInputDisabled;
+        color: $colorTextUnactive;
       }
       &::placeholder {
         @include font(16px, $colorTextUnactive, 400);
@@ -69,12 +72,13 @@
   }
   .calendarWrapperAll {
     position: absolute;
-    // top: 100%;
-    // left: 0;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
     z-index: 1000;
-    // margin-top: 5px;
     background-color: $colorBackgroundForm;
     border: 1px solid $colorBackgroundForm;
     border-radius: 10px;
+    box-shadow: -1px 1px 20px 0px $borderBlur;
   }
 }

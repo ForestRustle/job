@@ -3,7 +3,7 @@ import styles from './MainInfo.module.scss';
 import FormButton from '../../FormButton/FormButton';
 import FormInput from '../../FormInput/FormInput';
 import FormCheckbox from '../../FormCheckbox/FormCheckbox';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { turnPageBack, turnPageNext } from '@/store/pageSlice';
 import FormRadio from '../../FormRadioButton/FormRadioButton';
 import FormDate from '../../FormDate/FormDate';
