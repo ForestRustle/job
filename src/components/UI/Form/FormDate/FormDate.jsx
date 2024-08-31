@@ -2,7 +2,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import FormCheckbox from '../FormCheckbox/FormCheckbox';
 import styles from './FormDate.module.scss';
-import CalendarWithSelect from '../CalendarWithSelect/CalendarWithSelect';
+import CalendarWithSelect from '../../CalendarWithSelect/CalendarWithSelect';
 import { useDispatch, useSelector } from 'react-redux';
 import { toggleCalendar } from '@/store/calendarSlice';
 

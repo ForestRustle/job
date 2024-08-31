@@ -1,22 +1,21 @@
 'use client';
-import styles from './Education.module.scss';
-import FormButton from '../../FormButton/FormButton';
-import FormInput from '../../FormInput/FormInput';
+import FormButton from '../../UI/Form/FormButton/FormButton';
+import FormInput from '../../UI/Form/FormInput/FormInput';
+import FormRadio from '../../UI/Form/FormRadio/FormRadio';
+import Tooltip from '../../UI/Tooltip/Tooltip';
 import { useDispatch, useSelector } from 'react-redux';
 import { turnPageBack, turnPageNext } from '@/store/pageSlice';
-import FormRadio from '../../FormRadio/FormRadio';
-import Tooltip from '../../Tooltip/Tooltip';
 import {
   addEducationPlace,
   deleteEducationPlace,
 } from '@/store/educationPlaceSlice';
+import styles from './Education.module.scss';
 
 const Education = () => {
   const dispatch = useDispatch();
   const { institutes, multiply } = useSelector(
     ({ educationPlace }) => educationPlace
   );
-
   const levels = [
     'Среднее',
     'Среднее специальное',

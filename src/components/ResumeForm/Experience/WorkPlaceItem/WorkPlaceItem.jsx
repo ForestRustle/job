@@ -1,11 +1,11 @@
 'use client';
-import styles from './WorkPlace.module.scss';
 import { useDispatch } from 'react-redux';
-import FormCheckbox from '@/components/FormCheckbox/FormCheckbox';
-import FormInput from '@/components/FormInput/FormInput';
-import FormText from '@/components/FormText/FormText';
+import FormCheckbox from '@/components/UI/Form/FormCheckbox/FormCheckbox';
+import FormInput from '@/components/UI/Form/FormInput/FormInput';
+import FormText from '@/components/UI/Form/FormText/FormText';
 import { deleteWorkPlace } from '@/store/workPlaceSlice';
-import Period from '@/components/FormDate/Period/Period';
+import Period from '@/components/UI/Period/Period';
+import styles from './WorkPlace.module.scss';
 
 const WorkPlaceItem = ({ multiply, id, disabled }) => {
   const dispatch = useDispatch();

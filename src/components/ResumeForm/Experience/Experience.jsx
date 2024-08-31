@@ -1,12 +1,12 @@
 'use client';
-import styles from './Experience.module.scss';
-import FormButton from '../../FormButton/FormButton';
-import FormCheckbox from '../../FormCheckbox/FormCheckbox';
-import { useEffect, useState } from 'react';
+import FormButton from '../../UI/Form/FormButton/FormButton';
+import FormCheckbox from '../../UI/Form/FormCheckbox/FormCheckbox';
+import WorkPlaceItem from './WorkPlaceItem/WorkPlaceItem';
+import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { turnPageBack, turnPageNext } from '@/store/pageSlice';
 import { addWorkPlace } from '@/store/workPlaceSlice';
-import WorkPlaceItem from './WorkPlaceItem/WorkPlaceItem';
+import styles from './Experience.module.scss';
 
 const Experience = () => {
   const dispatch = useDispatch();

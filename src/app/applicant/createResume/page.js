@@ -1,9 +1,8 @@
 'use client';
-
-import styles from './page.module.scss';
 import Nav from '@/components/Nav/Nav';
 import ResumeForm from '@/components/ResumeForm/ResumeForm';
-import ProgressBar from '@/components/CreateResume/steps/ProgressBar/ProgressBar';
+import ProgressBar from '@/components/ResumeForm/ProgressBar/ProgressBar';
+import styles from './page.module.scss';
 
 export default function CreateResume() {
   return (

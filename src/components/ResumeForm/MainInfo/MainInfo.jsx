@@ -1,13 +1,13 @@
 'use client';
-import styles from './MainInfo.module.scss';
-import FormButton from '../../FormButton/FormButton';
-import FormInput from '../../FormInput/FormInput';
-import FormCheckbox from '../../FormCheckbox/FormCheckbox';
-import { useDispatch, useSelector } from 'react-redux';
+import FormButton from '../../UI/Form/FormButton/FormButton';
+import FormInput from '../../UI/Form/FormInput/FormInput';
+import FormCheckbox from '../../UI/Form/FormCheckbox/FormCheckbox';
+import FormRadio from '../../UI/Form/FormRadioButton/FormRadioButton';
+import FormDate from '../../UI/Form/FormDate/FormDate';
+import FormAvatar from '../../UI/Form/FormAvatar/FormAvatar';
+import { useDispatch } from 'react-redux';
 import { turnPageBack, turnPageNext } from '@/store/pageSlice';
-import FormRadio from '../../FormRadioButton/FormRadioButton';
-import FormDate from '../../FormDate/FormDate';
-import FormAvatar from '../../FormAvatar/FormAvatar';
+import styles from './MainInfo.module.scss';
 
 const MainInfo = () => {
   const dispatch = useDispatch();

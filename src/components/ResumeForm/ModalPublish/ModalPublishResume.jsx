@@ -5,7 +5,7 @@ import DialogContent from "@mui/material/DialogContent";
 import DialogContentText from "@mui/material/DialogContentText";
 import DialogTitle from "@mui/material/DialogTitle";
 import { useEffect } from "react";
-import styles from "./FormButton.module.scss";
+import styles from "./ModalPublishResume.module.scss";
 
 const ModalPublishResume = ({ open, handleClose }) => {
   useEffect(() => {
