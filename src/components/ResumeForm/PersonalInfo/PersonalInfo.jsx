@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import FormButton from '../../FormButton/FormButton';
+import FormButton from '../../UI/Form/FormButton/FormButton';
 import styles from './PersonalInfo.module.scss';
 
 const PersonalInfo = ({ about, setAbout }) => {

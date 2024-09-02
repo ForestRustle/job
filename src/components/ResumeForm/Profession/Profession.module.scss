@@ -1,23 +1,21 @@
 @import '@/variables';
 @import '@/template';
 
-.form {
-  background-color: $colorBackgroundForm;
-  padding: 48px 40px;
-  border-radius: 10px;
-}
 .form__page1 {
   display: flex;
   @include flex(column, flex-start, flex-start);
   gap: 32px;
+
   .input {
+    width: 100%;
     display: flex;
     @include flex(column, flex-start, flex-start);
     gap: 24px;
   }
   .checkbox {
+    width: 100%;
     display: flex;
     @include flex(row, flex-start, flex-start);
-    gap: 97px;
+    gap: 13%;
   }
 }

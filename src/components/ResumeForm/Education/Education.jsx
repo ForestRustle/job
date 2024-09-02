@@ -1,22 +1,21 @@
 'use client';
-import styles from './Education.module.scss';
-import FormButton from '../../FormButton/FormButton';
-import FormInput from '../../FormInput/FormInput';
+import FormButton from '../../UI/Form/FormButton/FormButton';
+import FormInput from '../../UI/Form/FormInput/FormInput';
+import FormRadio from '../../UI/Form/FormRadio/FormRadio';
+import Tooltip from '../../UI/Tooltip/Tooltip';
 import { useDispatch, useSelector } from 'react-redux';
 import { turnPageBack, turnPageNext } from '@/store/pageSlice';
-import FormRadio from '../../FormRadio/FormRadio';
-import Tooltip from '../../Tooltip/Tooltip';
 import {
   addEducationPlace,
   deleteEducationPlace,
 } from '@/store/educationPlaceSlice';
+import styles from './Education.module.scss';
 
 const Education = () => {
   const dispatch = useDispatch();
   const { institutes, multiply } = useSelector(
     ({ educationPlace }) => educationPlace
   );
-
   const levels = [
     'Среднее',
     'Среднее специальное',
@@ -67,10 +66,10 @@ const Education = () => {
               )}
               {levels.map((level, index) => (
                 <FormRadio
-                  key={index}
+                  key={`${count}-${index}`}
                   label={level}
-                  idRadio={index}
-                  nameRadio="education"
+                  idRadio={`education-${count}-${index}`}
+                  nameRadio={`education-${count}`}
                   value={level}
                 />
               ))}
@@ -80,17 +79,20 @@ const Education = () => {
               label="Учебное заведение"
               type="text"
               inputName="institute"
+              isCleanedInput={true}
             />
             <FormInput
               id="faculty"
               label="Факультет"
               type="text"
               inputName="faculty"
+              isCleanedInput={true}
             />
             <FormInput
               id="speciality"
               label="Специальность"
               type="text"
+              isCleanedInput={true}
               inputName="speciality"
             />
             <div className={styles.year}>
@@ -110,16 +112,6 @@ const Education = () => {
                     </option>
                   ))}
                 </select>
-                {/* <div className={styles.tooltip}>
-                  <img
-                    className={styles.tooltip__img}
-                    src="/images/form/info_16_16.svg"
-                    alt="info"
-                  />
-                  <div className={styles.tooltiptext}>
-                    Если еще учитесь, укажите примерный год окончания
-                  </div>
-                </div> */}
                 <Tooltip text="Если еще учитесь, укажите примерный год окончания" />
               </div>
             </div>

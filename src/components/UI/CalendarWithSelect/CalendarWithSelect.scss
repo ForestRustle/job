@@ -1,0 +1,104 @@
+@import '@/template';
+@import '@/variables';
+
+.customcalendar {
+  width: 360px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  border-radius: 10px;
+  background-color: $colorBackgroundForm;
+  box-shadow: -1px 1px 20px 0px $borderBlur;
+  .customcalendar__selectbox {
+    height: 46px;
+    display: flex;
+    @include flex(row, center, center);
+    gap: 20px;
+    .customcalendar__select {
+      padding: 8px 16px;
+      @include font(16px, $colorText, 400);
+      line-height: 19.2px;
+      text-align: left;
+      border: none;
+      &:focus {
+        outline: none;
+        border: 0.5px solid $colorInputBorderActive;
+        border-radius: 10px;
+      }
+      &:disabled {
+        color: $colorTextUnactive;
+      }
+      .customcalendar__item {
+        display: flex;
+        @include flex(row, flex-start, center);
+        background-color: $colorBackgroundForm;
+        border: none;
+        @include font(16px, $colorText, 400);
+        line-height: 19.2px;
+        text-align: left;
+        box-shadow: -1px 1px 20px 0px $borderBlurActive;
+      }
+    }
+  }
+}
+.react-datepicker {
+  width: 336px;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.react-datepicker__month {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.react-datepicker__current-month {
+  @include font(16px, $colorText, 400);
+  line-height: 19.2px;
+}
+.react-datepicker__aria-live {
+  display: none;
+}
+.react-datepicker__day-names {
+  display: none;
+}
+.react-datepicker__week {
+  height: 48px;
+  display: grid;
+  justify-content: center;
+  align-items: center;
+  grid-template-columns: repeat(7, 1fr);
+}
+.react-datepicker__day {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  @include font(16px, $colorText, 400);
+  &:hover {
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    margin: 4px;
+    border-radius: 10px;
+    background-color: $colorCheckboxHover;
+  }
+}
+.react-datepicker__day--outside-month {
+  @include font(16px, $colorTextUnactive, 400);
+}
+.react-datepicker__day--selected {
+  width: 40px;
+  height: 40px;
+  margin: 4px;
+  border-radius: 10px;
+  background-color: $colorButtonDarkActive;
+  @include font(16px, $colorBackgroundForm, 400);
+}
+.react-datepicker__header,
+.react-datepicker__navigation {
+  display: none;
+}
