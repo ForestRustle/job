@@ -61,43 +61,62 @@
   border-radius: 14px;
   background-color: $colorBackgroundForm;
   padding: 3.75rem;
-}
 
-.modalDialogTitle {
-  color: $colorText;
-  font-family: $font;
-  font-size: 30px;
-  font-weight: 500;
-}
+  .modalDialogTitle {
+    color: $colorText;
+    font-family: $font;
+    font-size: 30px;
+    font-weight: 500;
+  }
 
-.modalDialogText {
-  color: $colorText;
-  font-family: $font;
-  font-size: 20px;
-  font-weight: 400;
-}
+  .modalDialogText {
+    color: $colorText;
+    font-family: $font;
+    font-size: 20px;
+    font-weight: 400;
+  }
 
-.modalDialogActions {
-  display: flex;
-  justify-content: center;
-  gap: 2rem;
-}
+  .modalDialogActions {
+    display: flex;
+    justify-content: center;
+    gap: clamp(12px, 2vw, 32px);
+  }
 
-.modalDialogButton {
-  padding: 12px 24px;
-  border-radius: 10px;
-  font-family: $font;
-  font-size: 20px;
-  font-weight: 400;
-}
+  .modalDialogButton {
+    border-radius: 10px;
+    font-family: $font;
+    font-size: clamp(16px, 2vw, 20px);
+    text-transform: lowercase;
+    font-weight: 400;
+    width: 226px;
+    height: 46px;
+    // padding: 12px 24px;
+  }
 
-.backButton {
-  border: 0.5px solid $colorButtonBorder;
-  color: $colorText;
-  background-color: $colorButtonLight;
-}
+  .firstLetter {
+    text-transform: uppercase; // Сделать первую букву заглавной
+  }
 
-.resumeButton {
-  background-color: $colorButtonDark;
-  color: $colorTextLight;
+  .backButton {
+    border: 0.5px solid $colorButtonBorder;
+    color: $colorText;
+    background-color: $colorButtonLight;
+    &:hover {
+      background-color: $colorButtonLightHover;
+    }
+    &:active {
+      background-color: #e7edff;
+    }
+  }
+
+  .resumeButton {
+    background-color: $colorButtonDark;
+    color: $colorTextLight;
+    &:hover {
+      background-color: $colorButtonDarkHover;
+    }
+    &:active {
+      background-color: $colorButtonDarkActive;
+    }
+  }
 }
