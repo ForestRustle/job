@@ -27,7 +27,6 @@ function FormDate({ label }) {
         setIsOpen(false);
         setIsOpenAll(false);
         dispatch(toggleCalendar());
-        // calendar ? dispatch(toggleCalendar()) : null;
       }
     };
 
