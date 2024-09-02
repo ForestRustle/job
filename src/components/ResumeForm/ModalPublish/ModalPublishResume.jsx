@@ -48,13 +48,12 @@ const ModalPublishResume = ({ open, handleClose }) => {
       </DialogContent>
       <DialogActions className={styles.modalDialogActions}>
         <Button className={`${styles.modalDialogButton} ${styles.backButton}`}>
-          На главную
+          <span className={styles.firstLetter}>Н</span>а главную
         </Button>
         <Button
           className={`${styles.modalDialogButton} ${styles.resumeButton}`}
-          autoFocus
         >
-          Показать резюме
+          <span className={styles.firstLetter}>С</span>мотреть резюме
         </Button>
       </DialogActions>
     </Dialog>
