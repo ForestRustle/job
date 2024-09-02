@@ -1,28 +1,28 @@
-import Button from '@mui/material/Button';
-import Dialog from '@mui/material/Dialog';
-import DialogActions from '@mui/material/DialogActions';
-import DialogContent from '@mui/material/DialogContent';
-import DialogContentText from '@mui/material/DialogContentText';
-import DialogTitle from '@mui/material/DialogTitle';
-import { useEffect } from 'react';
-import styles from './FormButton.module.scss';
+import Button from "@mui/material/Button";
+import Dialog from "@mui/material/Dialog";
+import DialogActions from "@mui/material/DialogActions";
+import DialogContent from "@mui/material/DialogContent";
+import DialogContentText from "@mui/material/DialogContentText";
+import DialogTitle from "@mui/material/DialogTitle";
+import { useEffect } from "react";
+import styles from "./ModalPublishResume.module.scss";
 
 const ModalPublishResume = ({ open, handleClose }) => {
   useEffect(() => {
     if (open) {
-      document.body.style.overflow = 'hidden';
-      document.body.style.position = 'fixed';
-      document.body.style.width = '100%';
+      document.body.style.overflow = "hidden";
+      document.body.style.position = "fixed";
+      document.body.style.width = "100%";
     } else {
-      document.body.style.overflow = 'auto';
-      document.body.style.position = '';
-      document.body.style.width = '';
+      document.body.style.overflow = "auto";
+      document.body.style.position = "";
+      document.body.style.width = "";
     }
 
     return () => {
-      document.body.style.overflow = 'auto';
-      document.body.style.position = '';
-      document.body.style.width = '';
+      document.body.style.overflow = "auto";
+      document.body.style.position = "";
+      document.body.style.width = "";
     };
   }, [open]);
   return (
