@@ -2,14 +2,20 @@ import { createSlice } from '@reduxjs/toolkit';
 
 export const calendarSlice = createSlice({
   name: 'calendar',
-  initialState: false,
+  initialState: { showCalendar: false, date: null },
   reducers: {
-    toggleCalendar: (state) => {
-      return !state;
+    showCalendar: (state) => {
+      state.showCalendar = true;
+    },
+    hideCalendar: (state) => {
+      state.showCalendar = false;
+    },
+    setDate: (state, action) => {
+      state.date = action.payload;
     },
   },
 });
 
-export const { toggleCalendar } = calendarSlice.actions;
+export const { showCalendar, hideCalendar, setDate } = calendarSlice.actions;
 
 export default calendarSlice.reducer;

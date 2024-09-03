@@ -1,10 +1,11 @@
 'use client';
-import styles from './Profession.module.scss';
-import FormButton from '../../FormButton/FormButton';
-import FormInput from '../../FormInput/FormInput';
-import FormCheckbox from '../../FormCheckbox/FormCheckbox';
+import FormButton from '../../UI/Form/FormButton/FormButton';
+import FormInput from '../../UI/Form/FormInput/FormInput';
+import FormCheckbox from '../../UI/Form/FormCheckbox/FormCheckbox';
 import { useDispatch } from 'react-redux';
 import { turnPageNext } from '@/store/pageSlice';
+import styles from './Profession.module.scss';
+
 const Profession = () => {
   const dispatch = useDispatch();
   return (

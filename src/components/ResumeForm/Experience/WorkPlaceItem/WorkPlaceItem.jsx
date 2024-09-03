@@ -1,13 +1,19 @@
 'use client';
-import styles from './WorkPlace.module.scss';
+import { useState } from 'react';
 import { useDispatch } from 'react-redux';
-import FormCheckbox from '@/components/FormCheckbox/FormCheckbox';
-import FormInput from '@/components/FormInput/FormInput';
-import FormText from '@/components/FormText/FormText';
+import FormCheckbox from '@/components/UI/Form/FormCheckbox/FormCheckbox';
+import FormInput from '@/components/UI/Form/FormInput/FormInput';
+import FormText from '@/components/UI/Form/FormText/FormText';
 import { deleteWorkPlace } from '@/store/workPlaceSlice';
-import Period from '@/components/FormDate/Period/Period';
+import Period from '@/components/UI/Period/Period';
+import styles from './WorkPlace.module.scss';
 
 const WorkPlaceItem = ({ multiply, id, disabled }) => {
+  const [disabledTime, setDisabledTime] = useState(false);
+  const handleDisabledTime = () => {
+    setDisabledTime(!disabledTime);
+    console.log(disabledTime);
+  };
   const dispatch = useDispatch();
   return (
     <div id="workplace" className={styles.workperiod}>
@@ -48,12 +54,13 @@ const WorkPlaceItem = ({ multiply, id, disabled }) => {
         </label>
       )}
       <div className={styles.period}>
-        <Period disabled={disabled} />
+        <Period disabled={disabled} disabledTime={disabledTime} />
         <FormCheckbox
           array={['по настоящее время']}
           nameCheckbox="presenttime"
           id="presenttime"
           disabled={disabled}
+          onChange={handleDisabledTime}
         />
       </div>
       <FormInput
