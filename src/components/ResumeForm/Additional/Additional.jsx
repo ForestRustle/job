@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import FormButton from '../../UI/Form/FormButton/FormButton';
 import FormInput from '../../UI/Form/FormInput/FormInput';
+import Tooltip from '../../UI/Tooltip/Tooltip';
 import { useDispatch, useSelector } from 'react-redux';
 import {
   addCourse,
@@ -121,11 +122,11 @@ const Additional = () => {
                   handleDeleteLanguage(index);
                 }}
               >
-                <img
-                  className={styles.period__deletebtn}
-                  src="/images/form/delete.svg"
-                  alt="Delete"
-                />
+                    <img
+                      className={styles.label__deletebtn}
+                      src="/images/form/delete.svg"
+                      alt="Delete"
+                    />
               </button>
             )}
           </div>
@@ -206,11 +207,11 @@ const Additional = () => {
                   handleDeleteCourse(index);
                 }}
               >
-                <img
-                  className={styles.period__deletebtn}
-                  src="/images/form/delete.svg"
-                  alt="Delete"
-                />
+                    <img
+                      className={styles.label__deletebtn}
+                      src="/images/form/delete.svg"
+                      alt="Delete"
+                    />
               </button>
             )}
           </div>
@@ -220,6 +221,7 @@ const Additional = () => {
             type="text"
             inputName={`institute-${index}`}
             value={course.institute}
+            isCleanedInput={true}
             onChange={(e) =>
               dispatch(
                 updateCourse({ index, key: 'institute', value: e.target.value })
@@ -232,6 +234,7 @@ const Additional = () => {
             type="text"
             inputName={`faculty-${index}`}
             value={course.faculty}
+            isCleanedInput={true}
             onChange={(e) =>
               dispatch(
                 updateCourse({ index, key: 'faculty', value: e.target.value })
@@ -244,6 +247,7 @@ const Additional = () => {
             type="text"
             inputName={`speciality-${index}`}
             value={course.speciality}
+            isCleanedInput={true}
             onChange={(e) =>
               dispatch(
                 updateCourse({
@@ -278,7 +282,7 @@ const Additional = () => {
                   </option>
                 ))}
               </select>
-              <img src="/images/form/info_16_16.svg" alt="info" />
+              <Tooltip text="Если еще учитесь, укажите примерный год окончания" />
             </div>
             {/* Прикрепить сертификат */}
             <button
@@ -351,11 +355,11 @@ const Additional = () => {
                   handleDeletePortfolio(index);
                 }}
               >
-                <img
-                  className={styles.period__deletebtn}
-                  src="/images/form/delete.svg"
-                  alt="Delete"
-                />
+                    <img
+                      className={styles.label__deletebtn}
+                      src="/images/form/delete.svg"
+                      alt="Delete"
+                    />
               </button>
             )}
           </div>
