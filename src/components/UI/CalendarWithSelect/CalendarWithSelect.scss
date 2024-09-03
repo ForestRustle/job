@@ -9,7 +9,6 @@
   justify-content: flex-start;
   border-radius: 10px;
   background-color: $colorBackgroundForm;
-  box-shadow: -1px 1px 20px 0px $borderBlur;
   .customcalendar__selectbox {
     height: 46px;
     display: flex;
@@ -89,7 +88,9 @@
 }
 .react-datepicker__day--outside-month {
   @include font(16px, $colorTextUnactive, 400);
+  pointer-events: none;
 }
+
 .react-datepicker__day--selected {
   width: 40px;
   height: 40px;
@@ -97,6 +98,14 @@
   border-radius: 10px;
   background-color: $colorButtonDarkActive;
   @include font(16px, $colorBackgroundForm, 400);
+}
+.react-datepicker__day--today {
+  width: 40px;
+  height: 40px;
+  margin: 4px;
+  border-radius: 10px;
+  background-color: $colorItemOnHover;
+  @include font(16px, $colorText, 400);
 }
 .react-datepicker__header,
 .react-datepicker__navigation {

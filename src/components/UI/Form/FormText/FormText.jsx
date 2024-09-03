@@ -15,7 +15,6 @@ function FormInput({
     <div className={styles.box}>
       {label ? (
         <label
-          className={styles.label}
           htmlFor={id}
           className={
             disabled ? `${styles.label} ${styles.disabled}` : styles.label

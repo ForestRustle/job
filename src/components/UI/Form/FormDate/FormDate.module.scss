@@ -43,10 +43,10 @@
     }
   }
   .day {
-    width: 52px;
+    width: 56px;
   }
   .month {
-    width: 57px;
+    width: 61px;
   }
   .year {
     width: 65px;
@@ -57,6 +57,9 @@
     border: none;
     padding: 5px 0;
     cursor: pointer;
+    &:focus {
+      border: none;
+    }
   }
 
   .calendarWrapper {
@@ -72,13 +75,12 @@
   }
   .calendarWrapperAll {
     position: absolute;
-    top: 50%;
-    left: 50%;
+    top: 200%;
+    left: 75%;
     transform: translate(-50%, -50%);
     z-index: 1000;
     background-color: $colorBackgroundForm;
     border: 1px solid $colorBackgroundForm;
     border-radius: 10px;
-    box-shadow: -1px 1px 20px 0px $borderBlur;
   }
 }

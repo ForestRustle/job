@@ -29,6 +29,7 @@
       text-align: left;
       box-shadow: -1px 1px 20px 0px $borderBlurActive;
     }
+
     &:active {
       border: 0.5px solid $colorInputBorderActive;
     }
@@ -41,5 +42,8 @@
       border: 0.5px solid $colorInputDisabled;
       color: $colorTextUnactive;
     }
+  }
+  .date__placeholder {
+    @include font(16px, $colorTextUnactive, 400);
   }
 }
