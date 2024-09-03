@@ -1,8 +1,11 @@
 'use client';
 import styles from './FormInput.module.scss';
 import { useState, useEffect } from 'react';
+import { addError, removeError, setErrorText } from '@/store/errorSlice';
+import { useDispatch, useSelector } from 'react-redux';
 
 function FormInput({
+  value,
   limit,
   id,
   label,
@@ -17,8 +20,27 @@ function FormInput({
   disabled,
   isCleanedInput,
 }) {
-  const [inputValue, setInputValue] = useState('');
+  const dispatch = useDispatch();
+  const isError = useSelector((state) => {
+    state.calendar.isError;
+  });
+  const errorText = useSelector((state) => {
+    const errorText = state.error.errorText;
+    return errorText !== '' ? errorText : null;
+  });
+
+  const [inputValue, setInputValue] = useState(value);
+
   const [isClean, setIsClean] = useState(false);
+
+  const handleChange = (e) => {
+    setInputValue(e.target.value);
+    if (e.target.value.trim() === '') {
+      dispatch(addError());
+    } else {
+      dispatch(removeError());
+    }
+  };
 
   const clean = () => {
     setInputValue('');
