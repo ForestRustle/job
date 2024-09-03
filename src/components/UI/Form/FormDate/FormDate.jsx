@@ -4,56 +4,39 @@ import FormCheckbox from '../FormCheckbox/FormCheckbox';
 import styles from './FormDate.module.scss';
 import CalendarWithSelect from '../../CalendarWithSelect/CalendarWithSelect';
 import { useDispatch, useSelector } from 'react-redux';
-import { toggleCalendar } from '@/store/calendarSlice';
+import { showCalendar, hideCalendar, setDate } from '@/store/calendarSlice';
 
 function FormDate({ label }) {
   const dispatch = useDispatch();
-  const calendar = useSelector(({ calendar }) => calendar);
-  const [date, setDate] = useState({ day: '', month: '', year: '' });
-  const [selectedDate, setSelectedDate] = useState(null);
-  const [isOpen, setIsOpen] = useState(false);
-  const [isOpenAll, setIsOpenAll] = useState(false);
   const calendarRef = useRef(null);
-  const calendarBtnRef = useRef(null);
+  const storeDate = useSelector((state) => {
+    const dateString = state.calendar.date;
+    return dateString ? new Date(dateString) : null;
+  });
+  const [localDate, setLocalDate] = useState({ day: '', month: '', year: '' });
+  const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
     const handleClickOutside = (event) => {
-      if (
-        calendarRef.current &&
-        !calendarRef.current.contains(event.target) &&
-        calendarBtnRef.current &&
-        !calendarBtnRef.current.contains(event.target)
-      ) {
+      if (calendarRef.current && !calendarRef.current.contains(event.target)) {
         setIsOpen(false);
-        setIsOpenAll(false);
-        dispatch(toggleCalendar());
+        dispatch(hideCalendar());
       }
     };
-
     document.addEventListener('mousedown', handleClickOutside);
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
   }, []);
 
-  useEffect(() => {
-    if (date.day && date.month && date.year) {
-      const newDate = new Date(date.year, date.month - 1, date.day);
-      if (newDate.toString() !== 'Invalid Date') {
-        setSelectedDate(newDate);
-      }
-    }
-  }, [date]);
+  const handleCalendarBtnClick = (e) => {
+    e.preventDefault();
+    setIsOpen(!isOpen);
+  };
 
-  const handleDateChange = (date) => {
-    setSelectedDate(date);
-    setDate({
-      day: date.getDate().toString().padStart(2, '0'),
-      month: (date.getMonth() + 1).toString().padStart(2, '0'),
-      year: date.getFullYear().toString(),
-    });
-    setIsOpen(false);
-    setIsOpenAll(false);
+  const handleCalendarBtnClickAll = (e) => {
+    e.preventDefault();
+    dispatch(showCalendar());
   };
 
   const handleInputChange = (field) => (e) => {
@@ -67,18 +50,24 @@ function FormDate({ label }) {
     } else if (field === 'year') {
       value = value.slice(0, 4);
     }
-    setDate((prevDate) => ({ ...prevDate, [field]: value }));
+    setLocalDate((prevDate) => ({ ...prevDate, [field]: value }));
   };
 
-  const handleCalendarBtnClick = (e) => {
-    e.preventDefault();
-    setIsOpen(!isOpen);
-  };
-  const handleCalendarBtnClickAll = (e) => {
-    e.preventDefault();
-    dispatch(toggleCalendar());
-    setIsOpenAll(!isOpenAll);
-  };
+  useEffect(() => {
+    if (localDate.day && localDate.month && localDate.year) {
+      const newDate = new Date(
+        localDate.year,
+        parseInt(localDate.month) - 1,
+        localDate.day
+      );
+      if (newDate.toString() !== 'Invalid Date') {
+        dispatch(setDate(newDate.toISOString()));
+      }
+    }
+  }, [localDate]);
+
+  const formatDay = (day) => day.toString().padStart(2, '0');
+  const formatMonth = (month) => (month + 1).toString().padStart(2, '0');
 
   return (
     <div className={styles.container}>
@@ -88,7 +77,7 @@ function FormDate({ label }) {
       <div className={styles.dateInputContainer}>
         <input
           type="text"
-          value={date.day}
+          value={storeDate ? formatDay(storeDate.getDate()) : localDate.day}
           onChange={handleInputChange('day')}
           className={`${styles.dateInput} ${styles.day}`}
           onClick={handleCalendarBtnClick}
@@ -97,7 +86,9 @@ function FormDate({ label }) {
         />
         <input
           type="text"
-          value={date.month}
+          value={
+            storeDate ? formatMonth(storeDate.getMonth()) : localDate.month
+          }
           onChange={handleInputChange('month')}
           className={`${styles.dateInput} ${styles.month}`}
           onClick={handleCalendarBtnClick}
@@ -106,7 +97,7 @@ function FormDate({ label }) {
         />
         <input
           type="text"
-          value={date.year}
+          value={storeDate ? storeDate.getFullYear() : localDate.year}
           onChange={handleInputChange('year')}
           className={`${styles.dateInput} ${styles.year}`}
           onClick={handleCalendarBtnClick}
@@ -114,21 +105,13 @@ function FormDate({ label }) {
           maxLength="4"
         />
         <button
-          ref={calendarBtnRef}
           onClick={handleCalendarBtnClickAll}
           className={`${styles.calendarBtn}`}
         >
           <img src="/images/form/calendar.svg" alt="Calendar" />
         </button>
-        {(isOpen || isOpenAll) && (
-          <div
-            ref={calendarRef}
-            className={
-              isOpenAll
-                ? `${styles.calendarWrapperAll}`
-                : `${styles.calendarWrapper}`
-            }
-          >
+        {isOpen && (
+          <div ref={calendarRef} className={`${styles.calendarWrapper}`}>
             <CalendarWithSelect />
           </div>
         )}

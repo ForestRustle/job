@@ -1,11 +1,30 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import DatePicker from 'react-datepicker';
 import ru from 'date-fns/locale/ru';
 import './CalendarWithSelect.scss';
+import { setDate } from '@/store/calendarSlice';
 
 const CalendarWithSelect = () => {
-  const endYear = new Date().getFullYear();
-  const currentMonth = new Date().getMonth();
+  const storeDate = useSelector((state) => {
+    const dateString = state.calendar.date;
+    return dateString ? new Date(dateString) : null;
+  });
+
+  const [endYear, setEndYear] = useState(
+    storeDate === null ? new Date().getFullYear() : storeDate.getFullYear()
+  );
+  const [currentMonth, setCurrentMonth] = useState(
+    storeDate === null ? new Date().getMonth() : storeDate.getMonth()
+  );
+  useEffect(() => {
+    setCurrentMonth(
+      storeDate === null ? new Date().getMonth() : storeDate.getMonth()
+    );
+    setEndYear(
+      storeDate === null ? new Date().getFullYear() : storeDate.getFullYear()
+    );
+  }, [storeDate]);
   const years = [];
   for (let i = endYear; i !== endYear - 100; i--) {
     years.push(i);
@@ -24,19 +43,25 @@ const CalendarWithSelect = () => {
     'Декабрь',
   ];
   const [selectedDate, setSelectedDate] = useState(new Date());
+  const dispatch = useDispatch();
+
+  const handleDateChange = (date) => {
+    setSelectedDate(date);
+    dispatch(setDate(date.toISOString()));
+  };
 
   const handleMonthChange = (e) => {
     const newDate = new Date(selectedDate);
-    console.log(newDate);
     newDate.setMonth(parseInt(e.target.value));
-    console.log(newDate);
     setSelectedDate(newDate);
+    dispatch(setDate(newDate));
   };
 
   const handleYearChange = (e) => {
     const newDate = new Date(selectedDate);
     newDate.setFullYear(parseInt(e.target.value));
     setSelectedDate(newDate);
+    dispatch(setDate(newDate));
   };
 
   return (
@@ -81,7 +106,7 @@ const CalendarWithSelect = () => {
       </div>
       <DatePicker
         selected={selectedDate}
-        onChange={(date) => setSelectedDate(date)}
+        onChange={handleDateChange}
         locale={ru}
         inline
         dateFormat="dd.MM.yyyy"
@@ -91,59 +116,3 @@ const CalendarWithSelect = () => {
 };
 
 export default CalendarWithSelect;
-
-// return (
-//   <div className="customcalendar}>
-//     <div className="customcalendar__selectbox}>
-//       <select
-//         className="customcalendar__select}
-//         onChange={handleMonthChange}
-//       >
-//         {months.map((month, index) =>
-//           currentMonth === index ? (
-//             <option
-//               className="customcalendar__item}
-//               key={index}
-//               index={index}
-//               value={index}
-//               selected
-//             >
-//               {month}
-//             </option>
-//           ) : (
-//             <option
-//               className="customcalendar__item}
-//               key={index}
-//               index={index}
-//               value={index}
-//             >
-//               {month}
-//             </option>
-//           )
-//         )}
-//       </select>
-//       <select
-//         className="customcalendar__select}
-//         onChange={handleYearChange}
-//       >
-//         {years.map((year, index) => (
-//           <option
-//             className="customcalendar__item}
-//             key={index}
-//             index={index}
-//             value={year}
-//           >
-//             {year}
-//           </option>
-//         ))}
-//       </select>
-//     </div>
-//     <DatePicker
-//       selected={selectedDate}
-//       onChange={(date) => setSelectedDate(date)}
-//       locale={ru}
-//       inline
-//       dateFormat="dd.MM.yyyy"
-//     />
-//   </div>
-// );
