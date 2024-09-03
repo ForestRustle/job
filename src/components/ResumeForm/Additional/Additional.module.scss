@@ -13,21 +13,22 @@
     width: 100%;
 
     .label__wrap {
+      width: 100%;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-
-      label {
-        font-family: $font;
-        font-weight: 500;
-        font-size: 16px;
+      @include flex(row, space-between, center);
+      position: relative;
+      .label__title {
+        white-space: nowrap;
+        line-height: 19.2px;
+        @include font(16px, $colorText, 500);
       }
 
       .period__line {
         flex-grow: 1;
+        margin: 16px;
+        width: 100%;
         height: 1px;
-        background-color: #e1e4e8;
-        margin-left: 16px;
+        background-color: $colorLine;
         display: none; // Скрыто по умолчанию
       }
 
@@ -49,6 +50,8 @@
     // Показывать кнопку и линию, когда есть возможность удаления
     &.showDelete {
       .label__wrap {
+        white-space: nowrap;
+
         .period__line {
           display: block; // Показывать линию, когда .showDelete применяется
         }
@@ -183,4 +186,19 @@
 
 
 
+.label__wrap {
+font-size: 16px;
+font-weight: 500;
+line-height: 19.2px;
+text-align: left;
+}
 
+.label__deletebtn {
+  cursor: pointer;
+}
+.label__line {
+  margin: 16px;
+  width: 100%;
+  height: 1px;
+  background-color: $colorLine;
+}
