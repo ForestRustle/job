@@ -10,11 +10,12 @@ const VacancyForm = () => {
   const page = useSelector(({ page }) => page);
 
   return (
-    <form className={styles.form}>
-      {page === 0 ? <GeneralInfo /> : null}
-      {page === 1 ? <Vacancy /> : null}
-      {page === 2 ? <Additional /> : null}
-    </form>
+  //   <form className={styles.form}>
+  //     {page === 0 ? <GeneralInfo /> : null}
+  //     {page === 1 ? <Vacancy /> : null}
+  //     {page === 2 ? <Additional /> : null}
+  //   </form>
+  <Additional />
   );
 };
 

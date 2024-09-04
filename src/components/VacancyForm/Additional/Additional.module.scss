@@ -1,2 +1,17 @@
 @import '@/variables';
 @import '@/template';
+
+.conteiner {
+   width: 70vw;
+   height: 100vh;
+}
+.education__block {
+   width: 70vw;
+   height: 50vh;
+   background-color: blueviolet;
+}
+.language__block {
+   width: 70vw;
+   height: 50vh;
+   background-color: cadetblue;
+}
