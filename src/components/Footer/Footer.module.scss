@@ -9,7 +9,6 @@ $colorFooter: #5c75ce;
   padding: 30px;
   color: white;
   font-size: 14px;
-
 }
 
 .footerContent {
@@ -26,19 +25,11 @@ $colorFooter: #5c75ce;
   flex-direction: column;
 }
 
-.footer__logowrap {
-  .footer__logo {
-      max-width: 100%;
-      height: auto;
-      display: block;
-      margin: 0 auto;
-  }
-}
-
 .column a {
   color: white;
   text-decoration: none;
   margin-top: 10px;
+  align-self: baseline;
 
   &:hover {
     text-decoration: underline;
