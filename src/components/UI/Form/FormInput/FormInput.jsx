@@ -19,37 +19,46 @@ function FormInput({
   placeholder,
   disabled,
   isCleanedInput,
+  onChange,
 }) {
   const dispatch = useDispatch();
-  const isError = useSelector((state) => {
-    state.calendar.isError;
-  });
+  const isError = useSelector((state) => state.calendar.isError);
   const errorText = useSelector((state) => {
     const errorText = state.error.errorText;
     return errorText !== '' ? errorText : null;
   });
 
   const [inputValue, setInputValue] = useState(value);
-
   const [isClean, setIsClean] = useState(false);
 
-  const handleChange = (e) => {
-    setInputValue(e.target.value);
-    if (e.target.value.trim() === '') {
+  const handleInputChange = (e) => {
+    const newValue = e.target.value;
+    const trimmedValue = newValue.trim();
+    setInputValue(newValue);
+    setIsClean(trimmedValue !== '' && isCleanedInput);
+
+    if (trimmedValue === '') {
       dispatch(addError());
     } else {
       dispatch(removeError());
+    }
+
+    if (typeof onChange === 'function') {
+      onChange({
+        target: {
+          name: inputName,
+          value: newValue,
+        },
+      });
     }
   };
 
   const clean = () => {
     setInputValue('');
     setIsClean(false);
-  };
-
-  const handleInputChange = (e) => {
-    setInputValue(e.target.value.trim());
-    setIsClean(e.target.value.trim() !== '' && isCleanedInput);
+    if (typeof onChange === 'function') {
+      onChange({ target: { name: inputName, value: '' } });
+    }
   };
 
   return (

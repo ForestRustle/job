@@ -13,6 +13,6 @@ export const resumeDataSlice = createSlice({
   },
 });
 
-export const { addError, removeError, setErrorText } = resumeDataSlice.actions;
+export const { updatePage1 } = resumeDataSlice.actions;
 
 export default resumeDataSlice.reducer;

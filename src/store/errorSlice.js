@@ -13,6 +13,9 @@ export const errorSlice = createSlice({
     setErrorText: (state, action) => {
       state.errorText = action.payload;
     },
+    setErrorBg: (state, action) => {
+      state.errorText = action.payload;
+    },
   },
 });
 

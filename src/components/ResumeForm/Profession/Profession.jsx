@@ -5,6 +5,7 @@ import FormInput from '../../UI/Form/FormInput/FormInput';
 import FormCheckbox from '../../UI/Form/FormCheckbox/FormCheckbox';
 import { useDispatch, useSelector } from 'react-redux';
 import { turnPageNext } from '@/store/pageSlice';
+import { updatePage1 } from '@/store/resumeDataSlice';
 import styles from './Profession.module.scss';
 
 const Profession = () => {
@@ -19,33 +20,80 @@ const Profession = () => {
   });
 
   const handleInputChange = (e) => {
-    // const { name, value } = e.target;
-    const value = e.target.value;
-    const name = e.target.name;
+    const { name, value } = e.target;
+
+    let updatedValue = value;
+
+    if (name === 'profession') {
+      updatedValue = value
+        .replace(/\s{2,}/g, ' ')
+        .trim()
+        .replace(/^\w/, (c) => c.toUpperCase());
+    }
+
     setFormData((prevFormData) => ({
       ...prevFormData,
-      [name]: value,
+      [name]: updatedValue,
     }));
   };
 
   const handleCheckboxChange = (name, value) => {
     setFormData((prevFormData) => {
-      const updatedCheckbox = prevFormData[name].includes(value)
-        ? prevFormData[name].filter((item) => item !== value)
-        : [...prevFormData[name], value];
+      const currentValues = Array.isArray(prevFormData[name])
+        ? prevFormData[name]
+        : [];
+      const updatedValues = currentValues.includes(value)
+        ? currentValues.filter((item) => item !== value)
+        : [...currentValues, value];
+
       return {
         ...prevFormData,
-        [name]: updatedCheckbox,
+        [name]: updatedValues,
       };
     });
   };
-  const handleNext = () => {
-    dispatch(updatePage1(formData));
+
+  const validateForm = () => {
+    const regexProfession =
+      /^[A-Za-zА-Яа-я0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?]*$/;
+    if (
+      formData.profession.trim() === '' ||
+      formData.salary.trim() === '' ||
+      formData.schedule.length === 0 ||
+      formData.format.length === 0
+    ) {
+      alert('Пожалуйста, заполните все поля');
+    }
+    if (!regexProfession.test(formData.profession)) {
+      document.getElementById('prof').className = 'error';
+    } else {
+      console.log(formData);
+    }
   };
+
+  const handleNext = () => {
+    const updatedProfession = formData.profession
+      .replace(/\s{2,}/g, ' ')
+      .trim()
+      .replace(/^\w/, (c) => c.toUpperCase());
+
+    const updatedFormData = {
+      ...formData,
+      profession: updatedProfession,
+    };
+
+    setFormData(updatedFormData);
+    validateForm();
+    console.log(updatedFormData);
+    dispatch(updatePage1(updatedFormData));
+  };
+
   useEffect(() => {
     console.log(formData);
   }, [formData]);
-
+  useEffect(() => {
+    console.log(storeData);
+  }, [storeData]);
   return (
     <div className={styles.form__page1}>
       <div className={styles.input}>
@@ -55,7 +103,7 @@ const Profession = () => {
           type="text"
           inputName="profession"
           value={formData.profession}
-          onChange={handleInputChange} // Добавьте это свойство
+          onChange={handleInputChange}
         />
         <FormInput
           limit="от"
@@ -64,7 +112,7 @@ const Profession = () => {
           type="text"
           inputName="salary"
           value={formData.salary}
-          onChange={handleInputChange} // И это свойство
+          onChange={handleInputChange}
         />
         <div className={styles.checkbox}>
           <FormCheckbox
