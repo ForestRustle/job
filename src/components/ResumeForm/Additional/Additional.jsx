@@ -101,93 +101,106 @@ const Additional = () => {
       setPortfolioFile(null);
     }
   };
+  const years = [];
+  for (
+    let i = new Date().getFullYear() + 10;
+    i !== new Date(1970, 0, 1).getFullYear() - 1;
+    i--
+  ) {
+    years.push(i);
+  }
 
   return (
-    <div className={styles.form__page4}>
-      {formData.languages.map((language, index) => (
-        <div
-          key={index}
-          className={`${styles.box} ${
-            formData.languages.length > 1 ? styles.showDelete : ''
-          }`}
-        >
-          <div className={styles.label__wrap}>
-            <label>Владение языками</label>
-            <div className={styles.period__line}></div>
-            {formData.languages.length > 1 && (
-              <button
-                className={styles.period__btnwrap}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleDeleteLanguage(index);
-                }}
-              >
-                    <img
-                      className={styles.label__deletebtn}
-                      src="/images/form/delete.svg"
-                      alt="Delete"
-                    />
-              </button>
-            )}
-          </div>
-          <div className={styles.languageContainer}>
-            <div className={styles.language}>
-              <select
-                className={styles.date}
-                id={`language-${index}`}
-                name={`language-${index}`}
-                value={language.language}
-                onChange={(e) =>
-                  dispatch(
-                    updateLanguage({
-                      index,
-                      key: 'language',
-                      value: e.target.value,
-                    })
-                  )
-                }
-              >
-                {languages.map((languageOption, i) => (
-                  <option key={i} value={languageOption}>
-                    {languageOption}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className={styles.level}>
-              <select
-                className={styles.date}
-                id={`level-${index}`}
-                name={`level-${index}`}
-                value={language.level}
-                onChange={(e) =>
-                  dispatch(
-                    updateLanguage({
-                      index,
-                      key: 'level',
-                      value: e.target.value,
-                    })
-                  )
-                }
-              >
-                {languageLevels.map((levelOption, i) => (
-                  <option key={i} value={levelOption}>
-                    {levelOption}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
+<div className={styles.form__page4}>
+  {formData.languages.map((language, index) => (
+    <div
+      key={index}
+      className={`${styles.box} ${
+        formData.languages.length > 1 ? styles.showDelete : ''
+      }`}
+    >
+      <div className={styles.label__wrap}>
+        <label>Владение языками</label>
+        <div className={styles.period__line}></div>
+        {formData.languages.length > 1 && (
           <button
-            id="addLanguageButton"
-            onClick={handleAddLanguage}
-            className={styles.addButton}
+            className={styles.period__btnwrap}
+            onClick={(e) => {
+              e.preventDefault();
+              handleDeleteLanguage(index);
+            }}
           >
-            Добавить язык
+            <img
+              className={styles.label__deletebtn}
+              src="/images/form/delete.svg"
+              alt="Delete"
+            />
           </button>
+        )}
+      </div>
+      <div className={styles.languageContainer}>
+        <div className={styles.language}>
+          <select
+            className={styles.date}
+            id={`language-${index}`}
+            name={`language-${index}`}
+            value={language.language}
+            onChange={(e) =>
+              dispatch(
+                updateLanguage({
+                  index,
+                  key: 'language',
+                  value: e.target.value,
+                })
+              )
+            }
+          >
+            <option value="" disabled selected>
+              Язык
+            </option>
+            {languages.map((languageOption, i) => (
+              <option key={i} value={languageOption}>
+                {languageOption}
+              </option>
+            ))}
+          </select>
         </div>
-      ))}
-
+        <div className={styles.level}>
+          <select
+            className={styles.date}
+            id={`level-${index}`}
+            name={`level-${index}`}
+            value={language.level}
+            onChange={(e) =>
+              dispatch(
+                updateLanguage({
+                  index,
+                  key: 'level',
+                  value: e.target.value,
+                })
+              )
+            }
+          >
+            <option value="" disabled selected>
+              Уровень
+            </option>
+            {languageLevels.map((levelOption, i) => (
+              <option key={i} value={levelOption}>
+                {levelOption}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+      <button
+        id="addLanguageButton"
+        onClick={handleAddLanguage}
+        className={styles.addButton}
+      >
+        Добавить язык
+      </button>
+    </div>
+  ))}
       {/* Повышение квалификации и курсы */}
       {formData.courses.map((course, index) => (
         <div
@@ -258,32 +271,27 @@ const Additional = () => {
               )
             }
           />
-          <div className={styles.year}>
-            <label htmlFor={`year-${index}`} className={styles.year__label}>
-              Год окончания
-            </label>
-            <div className={styles.year__box}>
-              <select
-                className={styles.date}
-                id={`year-${index}`}
-                value={course.year}
-                onChange={(e) =>
-                  dispatch(
-                    updateCourse({ index, key: 'year', value: e.target.value })
-                  )
-                }
-              >
-                {Array.from(
-                  { length: 53 },
-                  (_, i) => new Date().getFullYear() - i
-                ).map((year, i) => (
-                  <option key={i} value={year}>
-                    {year}
-                  </option>
-                ))}
-              </select>
-              <Tooltip text="Если еще учитесь, укажите примерный год окончания" />
-            </div>
+<div className={styles.year}>
+  <label htmlFor="year" className={styles.year__label}>
+    Год окончания
+  </label>
+  <div className={styles.year__box}>
+    <select className={styles.date} id="year">
+      <option value="" disabled selected>
+      </option>
+      {years.map((year, index) => (
+        <option
+          key={index}
+          index={index}
+          value={year}
+          className={styles.year__item}
+        >
+          {year}
+        </option>
+      ))}
+    </select>
+    <Tooltip text="Если еще учитесь, укажите примерный год окончания" />
+  </div>
             {/* Прикрепить сертификат */}
             <button
               onClick={(e) =>
@@ -367,6 +375,7 @@ const Additional = () => {
             id={`portfolio-link-${index}`}
             label="Ссылка"
             type="text"
+            placeholder="Введите адрес"
             inputName={`portfolio-link-${index}`}
             value={portfolio.link}
             onChange={(e) =>

@@ -9,7 +9,7 @@
   }
   
   .textarea {
-    min-width: 728px;
+    min-width: 738px;
     min-height: 160px;
     padding: 15px;
     border: 1px solid #F4F7FF;
@@ -42,6 +42,7 @@
 
     &::placeholder {
       color: #adb5bd;
+      font-family: $font;
     }
   }
 

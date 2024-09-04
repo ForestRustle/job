@@ -11,6 +11,8 @@ import workPlaceSlice from './workPlaceSlice';
 import educationPlaceSlice from './educationPlaceSlice';
 import formDataSlice from './formDataSlice';
 import calendarSlice from './calendarSlice';
+import errorSlice from './errorSlice';
+import resumeDataSlice from './resumeDataSlice';
 
 export const store = configureStore({
   reducer: {
@@ -25,6 +27,8 @@ export const store = configureStore({
     educationPlace: educationPlaceSlice,
     formData: formDataSlice,
     calendar: calendarSlice,
+    error: errorSlice,
+    resumeData: resumeDataSlice,
   },
 });
 

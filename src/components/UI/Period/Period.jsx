@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import styles from './Period.module.scss';
 
-function Period({ disabled }) {
+function Period({ disabled, disabledTime }) {
   const startYear = new Date(1970, 0, 1).getFullYear();
   const endYear = new Date().getFullYear();
   const years = [];
@@ -73,7 +73,7 @@ function Period({ disabled }) {
       <div className={styles.wrap}>
         <select
           className={styles.date}
-          disabled={disabled}
+          disabled={disabled ? disabled : disabledTime}
           value={selectedEndMonth}
           onChange={handleEndMonthChange}
         >
@@ -88,7 +88,7 @@ function Period({ disabled }) {
         </select>
         <select
           className={styles.date}
-          disabled={disabled}
+          disabled={disabled ? disabled : disabledTime}
           value={selectedEndYear}
           onChange={handleEndYearChange}
         >
