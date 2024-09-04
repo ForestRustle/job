@@ -11,7 +11,7 @@ const Footer = () => {
                     <div className={styles.footer__logowrap}>
                         <Image
                             className={styles.footer__logo}
-                            src="/images/footer/logo.png"
+                            src="/images/footer/Logo.png"
                             alt="Logo" width={83} height={32}
                         />
                     </div>
