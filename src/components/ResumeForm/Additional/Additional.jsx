@@ -375,6 +375,7 @@ const Additional = () => {
             id={`portfolio-link-${index}`}
             label="Ссылка"
             type="text"
+            placeholder="Введите адрес"
             inputName={`portfolio-link-${index}`}
             value={portfolio.link}
             onChange={(e) =>
