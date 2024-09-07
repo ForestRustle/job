@@ -1,17 +1,22 @@
 import { publishForm } from '@/store/formSlice';
 import { turnPageBack, turnPageNext } from '@/store/pageSlice';
 import { nextStep, prevStep } from '@/store/progressSlice';
-import { useState } from 'react'; // Импортируем useState из react
+import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import styles from './FormButton.module.scss';
 import ModalPublishResume from '../../../ResumeForm/ModalPublish/ModalPublishResume';
-const FormButton = ({ themeBack }) => {
+
+const FormButton = ({ themeBack, onClickNext }) => {
   const dispatch = useDispatch();
   const { currentStep, totalSteps } = useSelector((state) => state.progress);
   const [isModalOpen, setIsModalOpen] = useState(false); // Состояние для управления видимостью модального окна
+
   const handleNext = () => {
-    dispatch(nextStep());
-    dispatch(turnPageNext());
+    const canProceed = onClickNext();
+    if (canProceed) {
+      dispatch(nextStep());
+      dispatch(turnPageNext());
+    }
   };
 
   const handlePrev = () => {

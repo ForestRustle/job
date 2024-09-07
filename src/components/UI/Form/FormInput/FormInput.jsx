@@ -1,8 +1,6 @@
 'use client';
 import styles from './FormInput.module.scss';
-import { useState, useEffect } from 'react';
-import { addError, removeError, setErrorText } from '@/store/errorSlice';
-import { useDispatch, useSelector } from 'react-redux';
+import { useState } from 'react';
 
 function FormInput({
   value,
@@ -20,14 +18,8 @@ function FormInput({
   disabled,
   isCleanedInput,
   onChange,
+  className,
 }) {
-  const dispatch = useDispatch();
-  const isError = useSelector((state) => state.calendar.isError);
-  const errorText = useSelector((state) => {
-    const errorText = state.error.errorText;
-    return errorText !== '' ? errorText : null;
-  });
-
   const [inputValue, setInputValue] = useState(value);
   const [isClean, setIsClean] = useState(false);
 
@@ -36,12 +28,6 @@ function FormInput({
     const trimmedValue = newValue.trim();
     setInputValue(newValue);
     setIsClean(trimmedValue !== '' && isCleanedInput);
-
-    if (trimmedValue === '') {
-      dispatch(addError());
-    } else {
-      dispatch(removeError());
-    }
 
     if (typeof onChange === 'function') {
       onChange({
@@ -78,8 +64,8 @@ function FormInput({
           <input
             className={
               isClean
-                ? `${styles.input} ${styles.inputCustom} ${styles.padding}`
-                : `${styles.input} ${styles.inputCustom}`
+                ? `${styles.input} ${styles.inputCustom} ${styles.padding}  ${className}`
+                : `${styles.input} ${styles.inputCustom}  ${className}`
             }
             id={id}
             type={type}
@@ -109,7 +95,9 @@ function FormInput({
         <div className={styles.container}>
           <input
             className={
-              isClean ? `${styles.input} ${styles.padding}` : `${styles.input} `
+              isClean
+                ? `${styles.input} ${styles.padding} ${className}`
+                : `${styles.input}  ${className}`
             }
             id={id}
             type={type}

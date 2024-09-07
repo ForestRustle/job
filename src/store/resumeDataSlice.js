@@ -8,7 +8,6 @@ export const resumeDataSlice = createSlice({
   reducers: {
     updatePage1: (state, action) => {
       state.page1 = action.payload;
-      console.log(state.page1);
     },
   },
 });
