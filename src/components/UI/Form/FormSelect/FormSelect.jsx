@@ -1,23 +1,30 @@
 import styles from './FormSelect.module.scss';
 
-function FormSelect({ label, nameRadio, value, idRadio }) {
+function FormSelect({
+  label,
+  array,
+  valueName,
+  disabled,
+  disabledTime,
+  onChange,
+}) {
   return (
-    <div className={styles.container}>
-      <div className={styles.radio}>
-        <input
-          className={styles.input}
-          name={nameRadio}
-          type="radio"
-          value={value}
-          id={idRadio}
-        />
-        <label className={styles.label} htmlFor={idRadio}></label>
-      </div>
-      <label className={styles.label} htmlFor={idRadio}>
+    <select
+      className={styles.select}
+      disabled={disabled ? disabled : disabledTime}
+      value={valueName}
+      onChange={onChange}
+    >
+      <option value="" disabled hidden>
         {label}
-      </label>
-    </div>
+      </option>
+      {array.map((item, index) => (
+        <option key={index} value={item} className={styles.option}>
+          {item}
+        </option>
+      ))}
+    </select>
   );
 }
 
-export default FormRadio;
+export default FormSelect;
