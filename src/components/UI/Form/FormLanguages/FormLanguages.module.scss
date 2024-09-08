@@ -1,0 +1,101 @@
+@import '@/variables';
+@import '@/template';
+
+.container {
+   
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+
+  .box {
+   min-height: fit-content;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+
+    .label__wrap {
+      width: 100%;
+      display: flex;
+      @include flex(row, space-between, center);
+      position: relative;
+      .label__title {
+        white-space: nowrap;
+        line-height: 19.2px;
+        @include font(16px, $colorText, 500);
+      }
+    }
+
+    .languageContainer {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .date {
+      padding: 8px 16px;
+      background-color: #f4f7ff; // Светлый фон для селектов
+      border: 1px solid #d1d9e6;
+      border-radius: 8px;
+      width: 161px;
+      height: 46px;
+      font-size: 14px;
+      color: #6c757d;
+      padding: 8px 16px;
+      border-radius: 10px;
+      justify-content: space-between;
+
+      &:focus {
+        outline: none;
+        border: 1px solid #0056b3;
+      }
+    }
+  }
+}
+
+.label__wrap {
+   font-size: 16px;
+   font-weight: 500;
+   line-height: 19.2px;
+   text-align: left;
+   }
+
+.label__deletebtn {
+   width: 24px;
+   height: 24px;
+   border: none;
+  cursor: pointer;
+}
+
+
+
+.addButtonBox{
+   width: 736px;
+   height: 19px;
+   gap: 8px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+.addButton {
+   font-size: 16px;
+   font-weight: 400;
+   font-family: $font;
+   line-height: 19.2px;
+   text-align: center;
+   color: #0040E3;
+   background-color: transparent;
+   border: none;
+   cursor: pointer;
+   margin-top: 8px;
+
+   &:hover {
+     color: #0056b3;
+     text-decoration: underline;
+   }
+
+   &:active {
+     color: #004085;
+   }
+ }
+}

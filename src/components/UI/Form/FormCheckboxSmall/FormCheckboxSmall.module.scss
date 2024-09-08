@@ -1,54 +1,23 @@
 @import '@/template';
 @import '@/variables';
 
-// .box {
-//    width: 736px;
-//    height: 196px;
-//    display: flex;
-//    flex-direction: column;
-//    gap: 4px;
-// }
-// .label {
-//    font-family: Fira Sans;
-//    font-size: 16px;
-//    font-weight: 400;
-//    line-height: 19.2px;
-//    text-align: left;
-// }
-// .container {
-//    width: 334px;
-//    height: 48px;
-//    padding: 12px 0px 12px 0px;
-//    // display: flex;
-//    gap: 12px;
-// }
-// .customCheckbox {
-//    width: 334px;
-//    height: 48px;
-//    padding: 12px 0px 12px 0px;
-//    display: flex;
-//    gap: 12px;
-// }
-// .input {
-   
-// }
-
 .box {
    width: 736px;
    height: 196px;
    display: flex;
    flex-direction: column;
-   gap: 4px;
-   display: flex;
    @include flex(column, flex-start, flex-start);
-//   .label {
-//     margin-bottom: 12px;
-//   }
+  
   .label,
   .labelItem {
     @include font(16px, $colorText, 400);
+    font-family: Fira Sans;
     line-height: 19.2px;
     text-align: left;
+  }
+  .label {
+    font-weight: 500;
+    margin-bottom: 4px;
   }
   .disabled {
     color: $colorTextUnactive;

@@ -2,10 +2,11 @@
 @import '@/template';
 
 .rightBlock {
+   min-height: fit-content;
    width: 816px;
-   height: 703px;
-   padding: 48px 40px 48px 40px;
+   padding: 48px 40px;
    gap: 32px;
+   background-color: #FFFF;
 }
 .rightBlock__education {
    width: 736px;
@@ -13,22 +14,15 @@
    margin-bottom: 24px;
 }
 .rightBlock__languages{
-
-   background-color: cadetblue;
-}
-.languages__level {
-   width: 355px;
-   height: 46px;
-   gap: 12px;
-
-}
-.languages__button {
-   width: 113px;
-   height: 19px;
+   // width: 355px;
+   // height: 77px;
+   // gap: 12px;
+   margin-bottom: 32px;
 }
 .rightBlock__buttons {
-   width: 736px;
-   height: 46px;
+   // width: 736px;
+   // height: 46px;
    display: flex;
    justify-content: space-between;
+   
 }

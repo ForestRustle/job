@@ -4,7 +4,6 @@ function FormCheckboxSmall({ label, array, nameCheckbox, id, onChange, disabled 
   return (
     <div className={styles.box}>
       <label className={styles.label}>{label}</label>
-      {/* <div className={styles.container}> */}
         {array.map((item, index) => (
           <div key={`${id}-${index}`} className={styles.checkbox}>
             <div className={styles.customCheckbox}>
@@ -34,7 +33,6 @@ function FormCheckboxSmall({ label, array, nameCheckbox, id, onChange, disabled 
             </label>
           </div>
         ))}
-      {/* </div> */}
     </div>
   );
 }
