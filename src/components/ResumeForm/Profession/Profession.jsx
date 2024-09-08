@@ -62,7 +62,7 @@ const Profession = () => {
     const regexProfession =
       /^[A-Za-zА-Яа-я0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?]*$/;
     const regexSalary = /^\d+$/;
-
+    // Профессия
     if (formData.profession.trim() === '') {
       newErrors.push({
         id: 'prof',
@@ -74,7 +74,13 @@ const Profession = () => {
         text: 'Некорректное значение в поле профессии',
       });
     }
-
+    if (formData.profession.length > 100) {
+      newErrors.push({
+        id: 'prof',
+        text: 'Поле профессии не может содержать более 100 символов',
+      });
+    }
+    // зарплата
     if (formData.salary.trim() !== '') {
       if (
         !regexSalary.test(formData.salary) ||

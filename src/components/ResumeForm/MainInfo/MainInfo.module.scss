@@ -22,3 +22,13 @@
     }
   }
 }
+// стили для ошибок - добавить везде
+.errorInput {
+  border-color: $colorInputBorderError !important;
+}
+.inputWrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
