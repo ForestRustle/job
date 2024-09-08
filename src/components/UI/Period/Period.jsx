@@ -103,12 +103,6 @@ function Period({ disabled, disabledTime }) {
           ))}
         </select>
       </div>
-      <FormSelect
-        label="Месяц"
-        disabled={disabled}
-        disabledTime={disabledTime}
-        onChange
-      />
     </div>
   );
 }
