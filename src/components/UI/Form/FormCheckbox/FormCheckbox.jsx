@@ -1,6 +1,18 @@
 import styles from './FormCheckbox.module.scss';
+import { useSelector } from 'react-redux';
 
-function FormCheckbox({ label, array, nameCheckbox, id, onChange, disabled }) {
+function FormCheckbox({
+  label,
+  array,
+  nameCheckbox,
+  id,
+  onChange,
+  disabled,
+  selectedValues,
+}) {
+  const isChecked = (item) => {
+    return selectedValues && selectedValues.includes(item);
+  };
   return (
     <div className={styles.box}>
       {label ? <label className={styles.label}>{label}</label> : null}
@@ -16,6 +28,7 @@ function FormCheckbox({ label, array, nameCheckbox, id, onChange, disabled }) {
                 value={item}
                 onChange={onChange}
                 disabled={disabled}
+                checked={isChecked(item)}
               />
               <label
                 htmlFor={`${id}-${index}`}

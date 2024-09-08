@@ -9,6 +9,7 @@ function FormRadio({
   idSecond,
   labelFirst,
   labelSecond,
+  onChange,
 }) {
   return (
     <div className={styles.container}>
@@ -22,6 +23,7 @@ function FormRadio({
           type="radio"
           value={valueFirst}
           id={idFirst}
+          onChange={onChange}
         />
         <label className={styles.label} htmlFor={idFirst}>
           {labelFirst}
@@ -32,6 +34,7 @@ function FormRadio({
           type="radio"
           value={valueSecond}
           id={idSecond}
+          onChange={onChange}
         />
         <label className={styles.label} htmlFor={idSecond}>
           {labelSecond}

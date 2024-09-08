@@ -1,12 +1,11 @@
 'use client';
 import React, { useState, useRef, useEffect } from 'react';
-import FormCheckbox from '../FormCheckbox/FormCheckbox';
 import styles from './FormDate.module.scss';
 import CalendarWithSelect from '../../CalendarWithSelect/CalendarWithSelect';
 import { useDispatch, useSelector } from 'react-redux';
 import { showCalendar, hideCalendar, setDate } from '@/store/calendarSlice';
 
-function FormDate({ label }) {
+function FormDate({ label, className, selectedValue }) {
   const dispatch = useDispatch();
   const calendarRef = useRef(null);
   const storeDate = useSelector((state) => {
@@ -79,7 +78,7 @@ function FormDate({ label }) {
           type="text"
           value={storeDate ? formatDay(storeDate.getDate()) : localDate.day}
           onChange={handleInputChange('day')}
-          className={`${styles.dateInput} ${styles.day}`}
+          className={`${styles.dateInput} ${styles.day}  ${className}`}
           onClick={handleCalendarBtnClick}
           placeholder="ДД"
           maxLength="2"
@@ -90,7 +89,7 @@ function FormDate({ label }) {
             storeDate ? formatMonth(storeDate.getMonth()) : localDate.month
           }
           onChange={handleInputChange('month')}
-          className={`${styles.dateInput} ${styles.month}`}
+          className={`${styles.dateInput} ${styles.month}  ${className}`}
           onClick={handleCalendarBtnClick}
           placeholder="ММ"
           maxLength="2"
@@ -99,7 +98,7 @@ function FormDate({ label }) {
           type="text"
           value={storeDate ? storeDate.getFullYear() : localDate.year}
           onChange={handleInputChange('year')}
-          className={`${styles.dateInput} ${styles.year}`}
+          className={`${styles.dateInput} ${styles.year} ${className}`}
           onClick={handleCalendarBtnClick}
           placeholder="ГГГГ"
           maxLength="4"
@@ -116,11 +115,6 @@ function FormDate({ label }) {
           </div>
         )}
       </div>
-      <FormCheckbox
-        array={['Показывать только год рождения']}
-        nameCheckbox="birthYear"
-        id="birthYear"
-      />
     </div>
   );
 }
