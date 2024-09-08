@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import styles from './Period.module.scss';
+import FormSelect from '@/components/UI/Form/FormSelect/FormSelect';
 
 function Period({ disabled, disabledTime }) {
   const startYear = new Date(1970, 0, 1).getFullYear();

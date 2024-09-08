@@ -197,15 +197,15 @@ const MainInfo = () => {
         id: 'email',
         text: 'Поле почта не может быть пустым',
       });
-    } else if (!regexEmail.test(formData.city)) {
+    } else if (!regexEmail.test(formData.email)) {
       newErrors.push({
         id: 'email',
         text: 'Некорректное значение в поле почта',
       });
     }
-    if (formData.city.length > 254 || formData.city.length < 6) {
+    if (formData.email.length > 254 || formData.email.length < 6) {
       newErrors.push({
-        id: 'city',
+        id: 'email',
         text: 'Поле не может содержать менее 6 и более 254 символов',
       });
     }
@@ -238,11 +238,11 @@ const MainInfo = () => {
           text: 'Вам меньше 16 лет',
         });
       } else {
+        const birthDate = storeDate.toISOString();
         setFormData((prevFormData) => ({
           ...prevFormData,
-          birthDate: storeDate.toISOString(),
+          birthDate: birthDate,
         }));
-        console.log(storeDate.toISOString());
       }
     } else {
       newErrors.push({
@@ -447,10 +447,8 @@ const MainInfo = () => {
       <FormButton
         nameButtonBack="Назад"
         nameButtonNext="Далее"
-        // вызов функции проверки и записи
-        onClickNext={() => {
-          handleNext();
-        }}
+        // добавить вызов функции проверки и записи
+        onClickNext={handleNext}
       />
     </div>
   );

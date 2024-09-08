@@ -27,6 +27,6 @@ export const resumeDataSlice = createSlice({
   },
 });
 
-export const { updatePage1 } = resumeDataSlice.actions;
+export const { updatePage1, updatePage2 } = resumeDataSlice.actions;
 
 export default resumeDataSlice.reducer;
