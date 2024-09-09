@@ -9,6 +9,7 @@ import {
   addEducationPlace,
   deleteEducationPlace,
 } from '@/store/educationPlaceSlice';
+import FormSelect from '@/components/UI/Form/FormSelect/FormSelect';
 import styles from './Education.module.scss';
 
 const Education = () => {
@@ -100,18 +101,7 @@ const Education = () => {
                 Год окончания
               </label>
               <div className={styles.year__box}>
-                <select className={styles.date} id="year">
-                  {years.map((year, index) => (
-                    <option
-                      key={index}
-                      index={index}
-                      value={year}
-                      className={styles.year__item}
-                    >
-                      {year}
-                    </option>
-                  ))}
-                </select>
+                <FormSelect label="Год" array={years} id="year" />
                 <Tooltip text="Если еще учитесь, укажите примерный год окончания" />
               </div>
             </div>

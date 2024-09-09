@@ -16,6 +16,10 @@ export const resumeDataSlice = createSlice({
       email: '',
       phone: '',
     },
+    page3: {
+      noExperience: '',
+      workPeriods: [],
+    },
   },
   reducers: {
     updatePage1: (state, action) => {
@@ -24,9 +28,13 @@ export const resumeDataSlice = createSlice({
     updatePage2: (state, action) => {
       state.page2 = action.payload;
     },
+    updatePage3: (state, action) => {
+      state.page3 = action.payload;
+    },
   },
 });
 
-export const { updatePage1, updatePage2 } = resumeDataSlice.actions;
+export const { updatePage1, updatePage2, updatePage3 } =
+  resumeDataSlice.actions;
 
 export default resumeDataSlice.reducer;

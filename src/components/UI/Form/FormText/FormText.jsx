@@ -10,6 +10,8 @@ function FormInput({
   max,
   placeholder,
   disabled,
+  onChange,
+  className,
 }) {
   return (
     <div className={styles.box}>
@@ -25,7 +27,7 @@ function FormInput({
       ) : null}
 
       <textarea
-        className={styles.input}
+        className={`${styles.input} ${className}`}
         id={id}
         name={inputName}
         maxLength={max}
@@ -33,6 +35,7 @@ function FormInput({
         rows={rows}
         disabled={disabled}
         placeholder={placeholder}
+        onChange={onChange}
       />
     </div>
   );

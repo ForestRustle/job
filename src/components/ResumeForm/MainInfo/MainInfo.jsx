@@ -113,150 +113,150 @@ const MainInfo = () => {
     // ошибки:
     let newErrors = [];
     // регулярные выражения для проверки
-    const regexNameSurname = /^[a-zA-Zа-яА-Я\s-]*$/;
-    const regexCity = /^[a-zA-Zа-яА-Я0-9\s-]*$/;
-    const regexPhone = /^\+7\(\d{3}\)\d{3}-\d{2}-\d{2}$/;
-    const regexEmail =
-      /^[a-zA-Z0-9][a-zA-Z0-9._%+-]+(?![._%+-])[a-zA-Z0-9._%+-]*@[a-zA-Z0-9]+\.[a-zA-Z0-9]+$/;
-    // проверка поле Имя
-    if (formData.nameApplicant.trim() === '') {
-      newErrors.push({
-        id: 'name',
-        text: 'Поле имя не может быть пустым',
-      });
-    } else if (!regexNameSurname.test(formData.nameApplicant)) {
-      newErrors.push({
-        id: 'name',
-        text: 'Некорректное значение в поле имя',
-      });
-    }
-    if (
-      formData.nameApplicant.startsWith('-') ||
-      formData.nameApplicant.endsWith('-')
-    ) {
-      console.log('-');
-      newErrors.push({
-        id: 'name',
-        text: 'Удалите дефисы в начале и конце строки',
-      });
-    }
-    if (formData.nameApplicant.length > 30) {
-      newErrors.push({
-        id: 'name',
-        text: 'Количество символов не может превышать 30',
-      });
-    }
-    // проверка поле Фамилия
-    if (formData.surnameApplicant.trim() === '') {
-      newErrors.push({
-        id: 'surname',
-        text: 'Поле фамилия не может быть пустым',
-      });
-    } else if (!regexNameSurname.test(formData.surnameApplicant)) {
-      newErrors.push({
-        id: 'surname',
-        text: 'Некорректное значение в поле фамилия',
-      });
-    }
-    if (
-      formData.surnameApplicant.startsWith('-') ||
-      formData.surnameApplicant.endsWith('-')
-    ) {
-      newErrors.push({
-        id: 'name',
-        text: 'Удалите дефисы в начале и конце строки',
-      });
-    }
-    if (formData.surnameApplicant.length > 30) {
-      newErrors.push({
-        id: 'surname',
-        text: 'Количество символов не может превышать 30',
-      });
-    }
-    // город
-    if (formData.city.trim() === '') {
-      newErrors.push({
-        id: 'city',
-        text: 'Поле не может быть пустым',
-      });
-    } else if (!regexCity.test(formData.city)) {
-      newErrors.push({
-        id: 'city',
-        text: 'Некорректное значение в поле города',
-      });
-    }
-    if (formData.city.length > 50) {
-      newErrors.push({
-        id: 'city',
-        text: 'Поле не может содержать более 50 символов',
-      });
-    }
-    //email
-    if (formData.email.trim() === '') {
-      newErrors.push({
-        id: 'email',
-        text: 'Поле почта не может быть пустым',
-      });
-    } else if (!regexEmail.test(formData.email)) {
-      newErrors.push({
-        id: 'email',
-        text: 'Некорректное значение в поле почта',
-      });
-    }
-    if (formData.email.length > 254 || formData.email.length < 6) {
-      newErrors.push({
-        id: 'email',
-        text: 'Поле не может содержать менее 6 и более 254 символов',
-      });
-    }
-    //phone
-    if (formData.phone.trim() === '') {
-      newErrors.push({
-        id: 'phone',
-        text: 'Поле не может быть пустым',
-      });
-    } else if (!regexPhone.test(formData.phone)) {
-      newErrors.push({
-        id: 'phone',
-        text: 'Некорректное значение в поле. Формат: +7(000)000-00-00',
-      });
-    }
-    if (formData.phone.length !== 16) {
-      newErrors.push({
-        id: 'phone',
-        text: 'Заполните поле полностью',
-      });
-    }
-    //дата
-    if (storeDate !== null) {
-      const differnce = Math.abs(
-        new Date(new Date() - storeDate).getUTCFullYear() - 1970
-      );
-      if (differnce < 16) {
-        newErrors.push({
-          id: 'date',
-          text: 'Вам меньше 16 лет',
-        });
-      } else {
-        const birthDate = storeDate.toISOString();
-        setFormData((prevFormData) => ({
-          ...prevFormData,
-          birthDate: birthDate,
-        }));
-      }
-    } else {
-      newErrors.push({
-        id: 'date',
-        text: 'Поле не заполнено',
-      });
-    }
-    //пол
-    if (formData.sex.trim() === '') {
-      newErrors.push({
-        id: 'sex',
-        text: 'Выберите пол',
-      });
-    }
+    // const regexNameSurname = /^[a-zA-Zа-яА-Я\s-]*$/;
+    // const regexCity = /^[a-zA-Zа-яА-Я0-9\s-]*$/;
+    // const regexPhone = /^\+7\(\d{3}\)\d{3}-\d{2}-\d{2}$/;
+    // const regexEmail =
+    //   /^[a-zA-Z0-9][a-zA-Z0-9._%+-]+(?![._%+-])[a-zA-Z0-9._%+-]*@[a-zA-Z0-9]+\.[a-zA-Z0-9]+$/;
+    // // проверка поле Имя
+    // if (formData.nameApplicant.trim() === '') {
+    //   newErrors.push({
+    //     id: 'name',
+    //     text: 'Поле имя не может быть пустым',
+    //   });
+    // } else if (!regexNameSurname.test(formData.nameApplicant)) {
+    //   newErrors.push({
+    //     id: 'name',
+    //     text: 'Некорректное значение в поле имя',
+    //   });
+    // }
+    // if (
+    //   formData.nameApplicant.startsWith('-') ||
+    //   formData.nameApplicant.endsWith('-')
+    // ) {
+    //   console.log('-');
+    //   newErrors.push({
+    //     id: 'name',
+    //     text: 'Удалите дефисы в начале и конце строки',
+    //   });
+    // }
+    // if (formData.nameApplicant.length > 30) {
+    //   newErrors.push({
+    //     id: 'name',
+    //     text: 'Количество символов не может превышать 30',
+    //   });
+    // }
+    // // проверка поле Фамилия
+    // if (formData.surnameApplicant.trim() === '') {
+    //   newErrors.push({
+    //     id: 'surname',
+    //     text: 'Поле фамилия не может быть пустым',
+    //   });
+    // } else if (!regexNameSurname.test(formData.surnameApplicant)) {
+    //   newErrors.push({
+    //     id: 'surname',
+    //     text: 'Некорректное значение в поле фамилия',
+    //   });
+    // }
+    // if (
+    //   formData.surnameApplicant.startsWith('-') ||
+    //   formData.surnameApplicant.endsWith('-')
+    // ) {
+    //   newErrors.push({
+    //     id: 'name',
+    //     text: 'Удалите дефисы в начале и конце строки',
+    //   });
+    // }
+    // if (formData.surnameApplicant.length > 30) {
+    //   newErrors.push({
+    //     id: 'surname',
+    //     text: 'Количество символов не может превышать 30',
+    //   });
+    // }
+    // // город
+    // if (formData.city.trim() === '') {
+    //   newErrors.push({
+    //     id: 'city',
+    //     text: 'Поле не может быть пустым',
+    //   });
+    // } else if (!regexCity.test(formData.city)) {
+    //   newErrors.push({
+    //     id: 'city',
+    //     text: 'Некорректное значение в поле города',
+    //   });
+    // }
+    // if (formData.city.length > 50) {
+    //   newErrors.push({
+    //     id: 'city',
+    //     text: 'Поле не может содержать более 50 символов',
+    //   });
+    // }
+    // //email
+    // if (formData.email.trim() === '') {
+    //   newErrors.push({
+    //     id: 'email',
+    //     text: 'Поле почта не может быть пустым',
+    //   });
+    // } else if (!regexEmail.test(formData.email)) {
+    //   newErrors.push({
+    //     id: 'email',
+    //     text: 'Некорректное значение в поле почта',
+    //   });
+    // }
+    // if (formData.email.length > 254 || formData.email.length < 6) {
+    //   newErrors.push({
+    //     id: 'email',
+    //     text: 'Поле не может содержать менее 6 и более 254 символов',
+    //   });
+    // }
+    // //phone
+    // if (formData.phone.trim() === '') {
+    //   newErrors.push({
+    //     id: 'phone',
+    //     text: 'Поле не может быть пустым',
+    //   });
+    // } else if (!regexPhone.test(formData.phone)) {
+    //   newErrors.push({
+    //     id: 'phone',
+    //     text: 'Некорректное значение в поле. Формат: +7(000)000-00-00',
+    //   });
+    // }
+    // if (formData.phone.length !== 16) {
+    //   newErrors.push({
+    //     id: 'phone',
+    //     text: 'Заполните поле полностью',
+    //   });
+    // }
+    // //дата
+    // if (storeDate !== null) {
+    //   const differnce = Math.abs(
+    //     new Date(new Date() - storeDate).getUTCFullYear() - 1970
+    //   );
+    //   if (differnce < 16) {
+    //     newErrors.push({
+    //       id: 'date',
+    //       text: 'Вам меньше 16 лет',
+    //     });
+    //   } else {
+    //     const birthDate = storeDate.toISOString();
+    //     setFormData((prevFormData) => ({
+    //       ...prevFormData,
+    //       birthDate: birthDate,
+    //     }));
+    //   }
+    // } else {
+    //   newErrors.push({
+    //     id: 'date',
+    //     text: 'Поле не заполнено',
+    //   });
+    // }
+    // //пол
+    // if (formData.sex.trim() === '') {
+    //   newErrors.push({
+    //     id: 'sex',
+    //     text: 'Выберите пол',
+    //   });
+    // }
 
     setErrors(newErrors);
     return newErrors.length === 0;
