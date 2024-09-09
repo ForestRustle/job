@@ -59,41 +59,41 @@ const Profession = () => {
   const validateForm = () => {
     let newErrors = [];
 
-    // const regexProfession =
-    //   /^[A-Za-zА-Яа-я0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?]*$/;
-    // const regexSalary = /^\d+$/;
-    // // Профессия
-    // if (formData.profession.trim() === '') {
-    //   newErrors.push({
-    //     id: 'prof',
-    //     text: 'Поле профессии не может быть пустым',
-    //   });
-    // } else if (!regexProfession.test(formData.profession)) {
-    //   newErrors.push({
-    //     id: 'prof',
-    //     text: 'Некорректное значение в поле профессии',
-    //   });
-    // }
-    // if (formData.profession.length > 100) {
-    //   newErrors.push({
-    //     id: 'prof',
-    //     text: 'Поле профессии не может содержать более 100 символов',
-    //   });
-    // }
-    // // зарплата
-    // if (formData.salary.trim() !== '') {
-    //   if (
-    //     !regexSalary.test(formData.salary) ||
-    //     parseInt(formData.salary) > 2147483647 ||
-    //     formData.salary.length > 10 ||
-    //     parseInt(formData.salary) < 40000
-    //   ) {
-    //     newErrors.push({
-    //       id: 'salary',
-    //       text: 'Некорректное значение в поле зарплаты',
-    //     });
-    //   }
-    // }
+    const regexProfession =
+      /^[A-Za-zА-Яа-я0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?]*$/;
+    const regexSalary = /^\d+$/;
+    // Профессия
+    if (formData.profession.trim() === '') {
+      newErrors.push({
+        id: 'prof',
+        text: 'Поле профессии не может быть пустым',
+      });
+    } else if (!regexProfession.test(formData.profession)) {
+      newErrors.push({
+        id: 'prof',
+        text: 'Некорректное значение в поле профессии',
+      });
+    }
+    if (formData.profession.length > 100) {
+      newErrors.push({
+        id: 'prof',
+        text: 'Поле профессии не может содержать более 100 символов',
+      });
+    }
+    // зарплата
+    if (formData.salary.trim() !== '') {
+      if (
+        !regexSalary.test(formData.salary) ||
+        parseInt(formData.salary) > 2147483647 ||
+        formData.salary.length > 10 ||
+        parseInt(formData.salary) < 40000
+      ) {
+        newErrors.push({
+          id: 'salary',
+          text: 'Некорректное значение в поле зарплаты',
+        });
+      }
+    }
 
     setErrors(newErrors);
 
