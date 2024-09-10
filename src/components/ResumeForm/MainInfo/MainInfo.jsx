@@ -276,6 +276,7 @@ const MainInfo = () => {
     }
 
     const isValid = validateForm();
+    // const isValid = true;
 
     if (isValid) {
       dispatch(updatePage2(formData));

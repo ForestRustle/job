@@ -85,8 +85,8 @@ const Profession = () => {
       if (
         !regexSalary.test(formData.salary) ||
         parseInt(formData.salary) > 2147483647 ||
-        formData.salary.length > 10 ||
-        parseInt(formData.salary) < 40000
+        formData.salary.length > 10
+        // ||         parseInt(formData.salary) < 40000
       ) {
         newErrors.push({
           id: 'salary',
@@ -106,6 +106,7 @@ const Profession = () => {
     }
 
     const isValid = validateForm();
+    // const isValid = true;
 
     if (isValid) {
       dispatch(updatePage1(formData));

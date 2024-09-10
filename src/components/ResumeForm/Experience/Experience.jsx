@@ -161,11 +161,14 @@ const Experience = () => {
     return newErrors.length === 0;
   };
 
-  const handleSubmit = () => {
-    if (validateForm()) {
+  const handleNext = () => {
+    // const isValid = true;
+    const isValid = validateForm();
+    if (isValid) {
       dispatch(updatePage3(formData));
-      dispatch(turnPageNext());
+      // dispatch(turnPageNext());
     }
+    return isValid;
   };
 
   useEffect(() => {
@@ -210,10 +213,8 @@ const Experience = () => {
       <FormButton
         nameButtonBack="Назад"
         nameButtonNext="Далее"
-        onClickNext={handleSubmit}
-        onClickBack={() => {
-          dispatch(turnPageBack());
-        }}
+        // добавить вызов функции проверки и записи
+        onClickNext={handleNext}
       />
     </div>
   );
