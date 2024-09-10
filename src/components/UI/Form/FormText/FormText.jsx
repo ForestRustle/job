@@ -12,6 +12,9 @@ function FormInput({
   disabled,
   onChange,
   className,
+  onBlur,
+  onFocus,
+  value,
 }) {
   return (
     <div className={styles.box}>
@@ -36,6 +39,9 @@ function FormInput({
         disabled={disabled}
         placeholder={placeholder}
         onChange={onChange}
+        value={value}
+        onBlur={onBlur}
+        onFocus={onFocus}
       />
     </div>
   );

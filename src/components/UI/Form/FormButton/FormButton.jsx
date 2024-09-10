@@ -25,8 +25,11 @@ const FormButton = ({ themeBack, onClickNext }) => {
   };
 
   const handlePublish = () => {
-    dispatch(publishForm());
-    setIsModalOpen(true);
+    const canProceed = onClickNext();
+    if (canProceed) {
+      dispatch(publishForm());
+      setIsModalOpen(true);
+    }
   };
   const handleCloseModal = () => {
     setIsModalOpen(false);

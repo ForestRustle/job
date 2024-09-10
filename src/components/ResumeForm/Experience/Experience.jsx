@@ -1,6 +1,6 @@
 'use client';
-import FormButton from '../../UI/Form/FormButton/FormButton';
-import FormCheckbox from '../../UI/Form/FormCheckbox/FormCheckbox';
+import FormButton from '@/components/UI/Form/FormButton/FormButton';
+import FormCheckbox from '@/components/UI/Form/FormCheckbox/FormCheckbox';
 import WorkPlaceItem from './WorkPlaceItem/WorkPlaceItem';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 import { useState, useEffect } from 'react';
@@ -166,7 +166,6 @@ const Experience = () => {
     const isValid = validateForm();
     if (isValid) {
       dispatch(updatePage3(formData));
-      // dispatch(turnPageNext());
     }
     return isValid;
   };
@@ -211,8 +210,6 @@ const Experience = () => {
         </button>
       </div>
       <FormButton
-        nameButtonBack="Назад"
-        nameButtonNext="Далее"
         // добавить вызов функции проверки и записи
         onClickNext={handleNext}
       />

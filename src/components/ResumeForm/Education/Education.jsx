@@ -1,11 +1,10 @@
 'use client';
-import FormButton from '../../UI/Form/FormButton/FormButton';
-import FormInput from '../../UI/Form/FormInput/FormInput';
-import FormRadio from '../../UI/Form/FormRadio/FormRadio';
-import Tooltip from '../../UI/Tooltip/Tooltip';
+import FormButton from '@/components/UI/Form/FormButton/FormButton';
+import FormInput from '@/components/UI/Form/FormInput/FormInput';
+import FormRadio from '@/components/UI/Form/FormRadio/FormRadio';
+import Tooltip from '@/components/UI/Tooltip/Tooltip';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { turnPageBack, turnPageNext } from '@/store/pageSlice';
 import { updatePage4 } from '@/store/resumeDataSlice';
 import {
   addEducationPlace,
@@ -84,9 +83,13 @@ const Education = () => {
   };
 
   const handleYearChange = (value, index) => {
+    const year = new Date(value.target.value).getFullYear();
     setFormData((prevFormData) => {
       const newEducations = [...prevFormData.educations];
-      newEducations[index] = { ...newEducations[index], year: value };
+      newEducations[index] = {
+        ...newEducations[index],
+        year: year,
+      };
       return { ...prevFormData, educations: newEducations };
     });
   };
@@ -122,33 +125,36 @@ const Education = () => {
       } else {
         setErrorStyle('');
       }
+      education[`education-${count}`] !== 'Без образования' &&
+        ['institute', 'faculty', 'speciality'].forEach((field) => {
+          if (!education[field]) {
+            newErrors.push({
+              id: `${field}-${count}`,
+              text: `Введите ${
+                field === 'institute'
+                  ? 'название учебного заведения'
+                  : field === 'faculty'
+                  ? 'название факультета'
+                  : 'специальность'
+              }`,
+            });
+          } else if (!regex.test(education[field])) {
+            newErrors.push({
+              id: `${field}-${count}`,
+              text: 'Некорректное значение поля',
+            });
+          } else if (education[field].length > 50) {
+            newErrors.push({
+              id: `${field}-${count}`,
+              text: 'Количество символов не может превышать 50',
+            });
+          }
+        });
 
-      ['institute', 'faculty', 'speciality'].forEach((field) => {
-        if (!education[field]) {
-          newErrors.push({
-            id: `${field}-${count}`,
-            text: `Введите ${
-              field === 'institute'
-                ? 'название учебного заведения'
-                : field === 'faculty'
-                ? 'название факультета'
-                : 'специальность'
-            }`,
-          });
-        } else if (!regex.test(education[field])) {
-          newErrors.push({
-            id: `${field}-${count}`,
-            text: 'Некорректное значение поля',
-          });
-        } else if (education[field].length > 50) {
-          newErrors.push({
-            id: `${field}-${count}`,
-            text: 'Количество символов не может превышать 50',
-          });
-        }
-      });
-
-      if (!education.year) {
+      if (
+        education[`education-${count}`] !== 'Без образования' &&
+        !education.year
+      ) {
         newErrors.push({ id: `year-${count}`, text: 'Выберите год окончания' });
       }
     });
@@ -293,6 +299,7 @@ const Education = () => {
                     }
                     onChange={(value) => handleYearChange(value, index)}
                     disabled={disabled}
+                    selectedValue={education.year}
                   />
                   <Tooltip text="Если еще учитесь, укажите примерный год окончания" />
                 </div>
@@ -309,8 +316,6 @@ const Education = () => {
         </button>
       </div>
       <FormButton
-        nameButtonBack="Назад"
-        nameButtonNext="Далее"
         // добавить вызов функции проверки и записи
         onClickNext={handleNext}
       />
