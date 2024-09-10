@@ -1,10 +1,10 @@
 'use client';
-import FormButton from '../../UI/Form/FormButton/FormButton';
-import FormInput from '../../UI/Form/FormInput/FormInput';
-import FormCheckbox from '../../UI/Form/FormCheckbox/FormCheckbox';
-import FormRadioButton from '../../UI/Form/FormRadioButton/FormRadioButton';
-import FormDate from '../../UI/Form/FormDate/FormDate';
-import FormAvatar from '../../UI/Form/FormAvatar/FormAvatar';
+import FormButton from '@/components/UI/Form/FormButton/FormButton';
+import FormInput from '@/components/UI/Form/FormInput/FormInput';
+import FormCheckbox from '@/components/UI/Form/FormCheckbox/FormCheckbox';
+import FormRadioButton from '@/components/UI/Form/FormRadioButton/FormRadioButton';
+import FormDate from '@/components/UI/Form/FormDate/FormDate';
+import FormAvatar from '@/components/UI/Form/FormAvatar/FormAvatar';
 import { turnPageBack, turnPageNext } from '@/store/pageSlice';
 import { useDispatch, useSelector } from 'react-redux';
 import { updatePage2 } from '@/store/resumeDataSlice';
@@ -276,6 +276,7 @@ const MainInfo = () => {
     }
 
     const isValid = validateForm();
+    // const isValid = true;
 
     if (isValid) {
       dispatch(updatePage2(formData));
@@ -445,8 +446,6 @@ const MainInfo = () => {
         </div>
       </div>
       <FormButton
-        nameButtonBack="Назад"
-        nameButtonNext="Далее"
         // добавить вызов функции проверки и записи
         onClickNext={handleNext}
       />

@@ -1,8 +1,8 @@
 'use client';
 import { useState, useEffect } from 'react';
-import FormButton from '../../UI/Form/FormButton/FormButton';
-import FormInput from '../../UI/Form/FormInput/FormInput';
-import FormCheckbox from '../../UI/Form/FormCheckbox/FormCheckbox';
+import FormButton from '@/components/UI/Form/FormButton/FormButton';
+import FormInput from '@/components/UI/Form/FormInput/FormInput';
+import FormCheckbox from '@/components/UI/Form/FormCheckbox/FormCheckbox';
 import { useDispatch, useSelector } from 'react-redux';
 import { updatePage1 } from '@/store/resumeDataSlice';
 import styles from './Profession.module.scss';
@@ -85,8 +85,8 @@ const Profession = () => {
       if (
         !regexSalary.test(formData.salary) ||
         parseInt(formData.salary) > 2147483647 ||
-        formData.salary.length > 10 ||
-        parseInt(formData.salary) < 40000
+        formData.salary.length > 10
+        // ||         parseInt(formData.salary) < 40000
       ) {
         newErrors.push({
           id: 'salary',
@@ -106,6 +106,7 @@ const Profession = () => {
     }
 
     const isValid = validateForm();
+    // const isValid = true;
 
     if (isValid) {
       dispatch(updatePage1(formData));
@@ -191,12 +192,7 @@ const Profession = () => {
           />
         </div>
       </div>
-      <FormButton
-        nameButtonBack="Назад"
-        nameButtonNext="Далее"
-        themeBack="none"
-        onClickNext={handleNext}
-      />
+      <FormButton themeBack="none" onClickNext={handleNext} />
     </div>
   );
 };
