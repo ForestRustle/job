@@ -2,6 +2,7 @@ import styles from './GeneralInfo.module.scss';
 import FormInput from '@/components/UI/Form/FormInput/FormInput';
 import FormCheckbox from '@/components/UI/Form/FormCheckbox/FormCheckbox';
 import FormButton from '@/components/UI/Form/FormButton/FormButton';
+import FormAddress from '@/components/UI/Form/FormAddress/FormAddress';
 import { useState, useEffect } from 'react';
 
 const GeneralInfo = () => {
@@ -47,11 +48,10 @@ const GeneralInfo = () => {
                 // className={getErrorClass('salary')}
               />
               <FormInput
-                limit="до"
                 id="salary"
                 type="text"
                 inputName="salary"
-                placeholder=", &#x20bd;"
+                placeholder="до, &#x20bd;"
                 // value={formData.salary}
                 // onChange={handleInputChange}
                 // className={getErrorClass('salary')}
@@ -90,24 +90,27 @@ const GeneralInfo = () => {
             // className={getErrorClass('remoteWork')}
           />
         </div>
+        <FormAddress />
         <div className={styles.inputWrapper}>
           <div className={styles.wrap}>
             <label className={styles.label}>Опыт работы</label>
             <div className={styles.box}>
               <FormInput
-                limit="от"
+                // limit="от"
                 id="experience"
                 type="text"
                 inputName="experience"
+                placeholder="от, лет"
                 // value={formData.salary}
                 // onChange={handleInputChange}
                 // className={getErrorClass('salary')}
               />
               <FormInput
-                limit="до"
+                // limit="до"
                 id="experience"
                 type="text"
                 inputName="experience"
+                placeholder="до, лет"
                 // value={formData.salary}
                 // onChange={handleInputChange}
                 // className={getErrorClass('salary')}
