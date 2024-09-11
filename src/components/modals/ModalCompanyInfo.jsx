@@ -1,28 +1,39 @@
 "use client";
-
-import Button from "@mui/material/Button";
-import Dialog from "@mui/material/Dialog";
-import DialogActions from "@mui/material/DialogActions";
-import DialogContent from "@mui/material/DialogContent";
-import DialogTitle from "@mui/material/DialogTitle";
-import Link from "next/link"; // Импортируем Link из next/link
+import Link from "next/link";
+import styles from "./Modals.module.scss";
 
 const ModalCompanyInfo = ({ open, handleClose, handleNext }) => {
+  if (!open) return null;
+
   return (
-    <Dialog open={open} onClose={handleClose}>
-      <DialogTitle>Информация о компании</DialogTitle>
-      <DialogContent>
-        <p>Заполните информацию о компании перед созданием вакансии.</p>
-      </DialogContent>
-      <DialogActions>
-        <Link href="/" passHref>
-          <Button color="secondary">Назад</Button>
-        </Link>
-        <Button onClick={handleNext} color="primary" variant="contained">
-          Далее
-        </Button>
-      </DialogActions>
-    </Dialog>
+    <div className={styles.modal_overlay} onClick={handleClose}>
+      <div
+        className={styles.modal_company_info}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <h2 className={styles.modal_title}>Информация о компании</h2>
+        <div className={styles.modal_content}>
+          <p className={styles.modal_content_text}>
+            Заполните информацию о компании перед созданием вакансии.
+          </p>
+        </div>
+        <div className={styles.modal_actions}>
+          <Link href="/" passHref>
+            <button
+              className={`${styles.modal_dialog_button} ${styles.modal_back_btn}`}
+            >
+              <span className={styles.first_letter}>Н</span>а главную
+            </button>
+          </Link>
+          <button
+            onClick={handleNext}
+            className={`${styles.modal_dialog_button} ${styles.modal_next_btn}`}
+          >
+            <span className={styles.first_letter}>З</span>аполнить
+          </button>
+        </div>
+      </div>
+    </div>
   );
 };
 

@@ -1,18 +1,7 @@
 "use client";
-
-import PhotoCamera from "@mui/icons-material/PhotoCamera";
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
-import Dialog from "@mui/material/Dialog";
-import DialogActions from "@mui/material/DialogActions";
-import DialogContent from "@mui/material/DialogContent";
-import DialogTitle from "@mui/material/DialogTitle";
-import IconButton from "@mui/material/IconButton";
-import TextField from "@mui/material/TextField";
-import Typography from "@mui/material/Typography";
-import Link from "next/link"; // Импортируем Link из next/link
+import Link from "next/link";
 import { useState } from "react";
-
+import styles from "./ModalFillCompanyInfo.module.scss";
 const ModalFillCompanyInfo = ({ open, handleClose, handleNext }) => {
   const [companyName, setCompanyName] = useState("");
   const [taxNumber, setTaxNumber] = useState("");
@@ -23,24 +12,65 @@ const ModalFillCompanyInfo = ({ open, handleClose, handleNext }) => {
   const [description, setDescription] = useState("");
   const [logo, setLogo] = useState(null);
 
+  const [showErrors, setShowErrors] = useState(false);
+  const [errors, setErrors] = useState({
+    taxNumber: "",
+    email: "",
+    phone: "",
+  });
+
+  const addressOptions = [
+    { id: 1, address: "Адрес 1" },
+    { id: 2, address: "Адрес 2" },
+    { id: 3, address: "Адрес 3" },
+  ];
+
+  const handleFieldChange = (field, setState) => (e) => {
+    setState(e.target.value);
+  };
+
+  const handleDescriptionChange = (e) => {
+    setDescription(e.target.value);
+  };
+
   const handleLogoChange = (event) => {
     setLogo(event.target.files[0]);
   };
 
-  const handleFormSubmit = (e) => {
-    e.preventDefault();
-    if (
+  const validateForm = () => {
+    const newErrors = {
+      taxNumber: !/^\d{10,12}$/.test(taxNumber)
+        ? "Неправильный налоговый номер (10-12 цифр)"
+        : "",
+      email: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+        ? "Неправильный формат email"
+        : "",
+      phone: !/^\d{10,}$/.test(phone)
+        ? "Номер телефона должен содержать только цифры и минимум 10 цифр"
+        : "",
+    };
+
+    setErrors(newErrors);
+
+    return (
       !companyName ||
       !taxNumber ||
       !companyAddress ||
       !website ||
       !email ||
       !phone ||
-      !description
-    ) {
-      alert("Пожалуйста, заполните все поля.");
+      description.length < 50 ||
+      Object.values(newErrors).some((error) => error !== "")
+    );
+  };
+
+  const handleFormSubmit = (e) => {
+    e.preventDefault();
+    setShowErrors(true);
+    if (validateForm()) {
       return;
     }
+
     console.log({
       companyName,
       taxNumber,
@@ -51,132 +81,169 @@ const ModalFillCompanyInfo = ({ open, handleClose, handleNext }) => {
       description,
       logo,
     });
+
     handleNext();
   };
 
+  if (!open) return null;
+
   return (
-    <Dialog open={open} onClose={handleClose}>
-      <DialogTitle>Заполните информацию о компании</DialogTitle>
-      <DialogContent>
-        <form onSubmit={handleFormSubmit}>
-          <Box
-            display="flex"
-            alignItems="center"
-            justifyContent="space-between"
-            mb={2}
-          >
-            <Box width="70%">
-              <Typography variant="body1">Название компании</Typography>
-              <TextField
-                fullWidth
-                variant="outlined"
-                value={companyName}
-                onChange={(e) => setCompanyName(e.target.value)}
-                required
-              />
-            </Box>
-            <Box textAlign="center">
-              <Typography variant="body1">Логотип</Typography>
-              <IconButton color="primary" component="label">
+    <div className={styles.modalOverlay} onClick={handleClose}>
+      <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
+        <form
+          onSubmit={handleFormSubmit}
+          className={styles.formModal}
+          noValidate
+        >
+          <div className={styles.formContainer}>
+            <div className={styles.formFields}>
+              {/* Company Name */}
+              <div className={styles.formGroup}>
+                <label className={styles.formLabel}>Название компании</label>
                 <input
+                  className={styles.formInput}
+                  value={companyName}
+                  onChange={handleFieldChange("companyName", setCompanyName)}
+                  required
+                />
+              </div>
+
+              {/* Tax Number */}
+              <div className={styles.formGroup}>
+                <label className={styles.formLabel}>
+                  Налоговый номер компании
+                </label>
+                <input
+                  className={styles.formInput}
+                  value={taxNumber}
+                  onChange={handleFieldChange("taxNumber", setTaxNumber)}
+                  required
+                />
+                {showErrors && errors.taxNumber && (
+                  <p className={styles.errorText}>{errors.taxNumber}</p>
+                )}
+              </div>
+
+              {/* Company Address */}
+              <div className={styles.addressForm}>
+                <div className={styles.formGroup}>
+                  <label className={styles.formLabel}>Адрес компании</label>
+                  <select
+                    className={styles.formInput}
+                    value={companyAddress}
+                    onChange={handleFieldChange(
+                      "companyAddress",
+                      setCompanyAddress
+                    )}
+                    required
+                  >
+                    <option value=""></option>
+                    {addressOptions.map((option) => (
+                      <option key={option.id} value={option.address}>
+                        {option.address}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <Link href="/add-address" className={styles.addAddressLink}>
+                  Добавить адрес
+                </Link>
+              </div>
+
+              {/* Website */}
+              <div className={styles.formGroup}>
+                <label className={styles.formLabel}>Сайт компании</label>
+                <input
+                  className={styles.formInput}
+                  value={website}
+                  onChange={handleFieldChange("website", setWebsite)}
+                  required
+                />
+              </div>
+
+              {/* Email */}
+              <div className={styles.formGroup}>
+                <label className={styles.formLabel}>Email</label>
+                <input
+                  className={styles.formInput}
+                  type="email"
+                  value={email}
+                  onChange={handleFieldChange("email", setEmail)}
+                  required
+                />
+                {showErrors && errors.email && (
+                  <p className={styles.errorText}>{errors.email}</p>
+                )}
+              </div>
+
+              {/* Phone */}
+              <div className={styles.formGroup}>
+                <label className={styles.formLabel}>Номер телефона</label>
+                <input
+                  className={styles.formInput}
+                  value={phone}
+                  onChange={handleFieldChange("phone", setPhone)}
+                  required
+                />
+                {showErrors && errors.phone && (
+                  <p className={styles.errorText}>{errors.phone}</p>
+                )}
+              </div>
+
+              {/* Description */}
+              <div className={styles.formGroup}>
+                <label className={styles.formLabel}>Описание компании</label>
+                <textarea
+                  className={styles.formInputDescription}
+                  rows={8}
+                  value={description}
+                  onChange={handleDescriptionChange}
+                  required
+                />
+                {description.length < 50 && (
+                  <p className={styles.errorText}>
+                    Введите не менее 50 символов
+                  </p>
+                )}
+              </div>
+            </div>
+
+            {/* Logo */}
+            <div className={styles.logoContainer}>
+              <label htmlFor="logo-upload" className={styles.formIcon}>
+                <img
+                  src="/images/modals/camera.svg"
+                  alt="Добавить фото"
+                  width={45}
+                  height={45}
+                />
+                <input
+                  id="logo-upload"
                   type="file"
                   hidden
                   accept="image/*"
                   onChange={handleLogoChange}
                 />
-                <PhotoCamera />
-              </IconButton>
-              <Typography variant="caption">
-                {logo ? logo.name : "Загрузить"}
-              </Typography>
-            </Box>
-          </Box>
+              </label>
+              <p className={styles.formLabel}>{logo ? logo.name : "Логотип"}</p>
+            </div>
+          </div>
 
-          <Typography variant="body1">Налоговый номер компании</Typography>
-          <TextField
-            fullWidth
-            variant="outlined"
-            value={taxNumber}
-            onChange={(e) => setTaxNumber(e.target.value)}
-            required
-            margin="dense"
-          />
-
-          <Typography variant="body1">Адрес компании</Typography>
-          <TextField
-            fullWidth
-            variant="outlined"
-            value={companyAddress}
-            onChange={(e) => setCompanyAddress(e.target.value)}
-            required
-            margin="dense"
-          />
-          <Link href="#" variant="body2">
-            Добавить адрес
-          </Link>
-
-          <Typography variant="body1">Сайт компании</Typography>
-          <TextField
-            fullWidth
-            variant="outlined"
-            value={website}
-            onChange={(e) => setWebsite(e.target.value)}
-            required
-            margin="dense"
-          />
-
-          <Typography variant="body1">Email</Typography>
-          <TextField
-            type="email"
-            fullWidth
-            variant="outlined"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-            margin="dense"
-          />
-
-          <Typography variant="body1">Номер телефона</Typography>
-          <TextField
-            fullWidth
-            variant="outlined"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            required
-            margin="dense"
-          />
-
-          <Typography variant="body1">Описание компании</Typography>
-          <TextField
-            fullWidth
-            multiline
-            rows={4}
-            variant="outlined"
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            required
-            margin="dense"
-          />
-          <Typography variant="caption" color="error">
-            Введите не менее 50 символов
-          </Typography>
-
-          <Button
-            type="submit"
-            color="primary"
-            variant="contained"
-            style={{ marginTop: 20 }}
-          >
-            Далее
-          </Button>
+          <div className={styles.formActions}>
+            <button
+              type="button"
+              onClick={handleClose}
+              className={styles.backButton}
+            >
+              Назад
+            </button>
+            <button type="submit" className={styles.nextButton}>
+              Далее
+            </button>
+          </div>
         </form>
-      </DialogContent>
-      <DialogActions>
-        <Link href="/" passHref>
-          <Button>Назад</Button>
-        </Link>
-      </DialogActions>
-    </Dialog>
+      </div>
+    </div>
   );
 };
 
