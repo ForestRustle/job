@@ -4,8 +4,7 @@ import styles from "./page.module.scss";
 
 export default function CreateVacancy() {
   return <main className={styles.main}>
-  {/* CreateVacancy */}
-  <Additional />
+  CreateVacancy
   
   </main>;
 }

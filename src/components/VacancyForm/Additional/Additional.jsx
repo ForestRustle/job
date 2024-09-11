@@ -1,11 +1,13 @@
 import styles from './Additional.module.scss';
-import FormCheckboxSmall from '@/components/UI/Form/FormCheckboxSmall/FormCheckboxSmall';
 import FormButton from '@/components/UI/Form/FormButton/FormButton';
 import FormLanguages from '@/components/UI/Form/FormLanguages/FormLanguages';
+import FormRadio from '@/components/UI/Form/FormRadio/FormRadio';
+import { useState } from 'react';
 
 const Additional = () => {
+  const [isRadioSelected, setRadioSelected] = useState(false);
 
-  const array = [
+  const levels = [
     "Среднее", 
     "Среднее специальное",
     "Высшее", 
@@ -15,13 +17,16 @@ const Additional = () => {
   return (
     <div className={styles.rightBlock}>
       <div className={styles.rightBlock__education}>
-        <FormCheckboxSmall
-          label={"Уровень образования кандидата"} 
-          array={array} 
-          nameCheckbox={"education"} 
-          id={"education"} 
-        />
-        
+        <label className={styles.label__title}>Уровень образования кандидата</label>
+          {levels.map((level, index) => (
+            <FormRadio
+              key={`${index}`}
+              label={level}
+              idRadio={`education-${index}`}
+              nameRadio={`education-`}
+              value={level}
+            />
+          ))}
       </div>
       <div className={styles.rightBlock__languages}>
          <FormLanguages />
