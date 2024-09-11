@@ -6,6 +6,7 @@ import { useDispatch, useSelector } from 'react-redux';
 function FormLanguages() {
    const dispatch = useDispatch();
   const formData = useSelector(({ formData }) => formData);
+  console.log(formData);
  const languages = [
     'Русский',
     'Английский',
@@ -68,7 +69,11 @@ function FormLanguages() {
                 }
               >
                 {languages.map((languageOption, i) => (
-                  <option key={i} value={languageOption}>
+                  <option 
+                  key={i} 
+                  value={languageOption}
+                  className={styles.date__option}
+                  >
                     {languageOption}
                   </option>
                 ))}
@@ -91,7 +96,10 @@ function FormLanguages() {
                 }
               >
                 {languageLevels.map((levelOption, i) => (
-                  <option key={i} value={levelOption}>
+                  <option key={i} 
+                  value={levelOption}
+                  className={styles.date__option}
+                  >
                     {levelOption}
                   </option>
                 ))}
@@ -99,14 +107,14 @@ function FormLanguages() {
             </div>
             {formData.languages.length > 1 && (
               <button
-                className={styles.period__btnwrap}
+                className={styles.deletebtn}
                 onClick={(e) => {
                   e.preventDefault();
                   handleDeleteLanguage(index);
                 }}
               >
                     <img
-                      className={styles.label__deletebtn}
+                      className={styles.deletebtn__label}
                       src="/images/form/delete.svg"
                       alt="Delete"
                     />
