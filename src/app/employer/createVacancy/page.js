@@ -1,43 +1,23 @@
-// "use client";
-// import styles from "./page.module.scss";
-
-// export default function CreateVacancy() {
-//   return <main className={styles.main}>CreateVacancy</main>;
-// }
 "use client";
+import Nav from "@/components/Nav/Nav";
+import ProgressBarV from "@/components/VacancyForm/ProgressBar/ProgressBarV";
+import VacancyForm from "@/components/VacancyForm/VacancyForm";
+import styles from "./page.module.scss";
 
-import { useState } from "react";
-import ModalCompanyInfo from "../../../components/Modals/ModalCompanyInfo";
-import ModalFillCompanyInfo from "../../../components/Modals/ModalFillCompanyInfo";
-
-const CreateVacancyPage = () => {
-  const [isCompanyInfoOpen, setCompanyInfoOpen] = useState(true);
-  const [isFillInfoOpen, setFillInfoOpen] = useState(false);
-
-  const handleCompanyInfoClose = () => {
-    setCompanyInfoOpen(false);
-    setFillInfoOpen(true); // Открываем следующее модальное окно
-  };
-
-  const handleFillInfoClose = () => {
-    setFillInfoOpen(false);
-    // Здесь может быть логика для перехода на страницу создания вакансии или другое действие
-  };
-
+export default function CreateVacancy() {
   return (
-    <div>
-      <ModalCompanyInfo
-        open={isCompanyInfoOpen}
-        handleClose={() => setCompanyInfoOpen(false)}
-        handleNext={handleCompanyInfoClose}
-      />
-      <ModalFillCompanyInfo
-        open={isFillInfoOpen}
-        handleClose={() => setFillInfoOpen(false)}
-        handleNext={handleFillInfoClose}
-      />
-    </div>
+    <main className={styles.main}>
+      <nav className={styles.nav}>
+        <Nav page="Создание вакансии" />
+      </nav>
+      <div className={styles.container}>
+        <aside>
+          <div className={styles.sidebarContainer}>
+            <ProgressBarV />
+          </div>
+        </aside>
+        <VacancyForm />
+      </div>
+    </main>
   );
-};
-
-export default CreateVacancyPage;
+}
