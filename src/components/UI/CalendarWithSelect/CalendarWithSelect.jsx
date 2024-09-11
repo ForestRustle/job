@@ -11,7 +11,7 @@ const CalendarWithSelect = () => {
     return dateString ? new Date(dateString) : null;
   });
 
-  const [endYear, setEndYear] = useState(
+  const [currentYear, setCurrentYear] = useState(
     storeDate === null ? new Date().getFullYear() : storeDate.getFullYear()
   );
   const [currentMonth, setCurrentMonth] = useState(
@@ -21,12 +21,16 @@ const CalendarWithSelect = () => {
     setCurrentMonth(
       storeDate === null ? new Date().getMonth() : storeDate.getMonth()
     );
-    setEndYear(
+    setCurrentYear(
       storeDate === null ? new Date().getFullYear() : storeDate.getFullYear()
     );
   }, [storeDate]);
   const years = [];
-  for (let i = endYear; i !== endYear - 100; i--) {
+  for (
+    let i = new Date().getFullYear();
+    i !== new Date().getFullYear() - 100;
+    i--
+  ) {
     years.push(i);
   }
   const months = [

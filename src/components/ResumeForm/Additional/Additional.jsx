@@ -1,8 +1,9 @@
 'use client';
-import React, { useState } from 'react';
-import FormButton from '../../UI/Form/FormButton/FormButton';
-import FormInput from '../../UI/Form/FormInput/FormInput';
-import Tooltip from '../../UI/Tooltip/Tooltip';
+import React, { useState, useEffect } from 'react';
+import FormButton from '@/components/UI/Form/FormButton/FormButton';
+import FormInput from '@/components/UI/Form/FormInput/FormInput';
+import FormSelect from '@/components/UI/Form/FormSelect/FormSelect';
+import Tooltip from '@/components/UI/Tooltip/Tooltip';
 import { useDispatch, useSelector } from 'react-redux';
 import {
   addCourse,
@@ -15,12 +16,12 @@ import {
   updateCourse,
   updatePortfolio,
 } from '@/store/formDataSlice';
+import { updatePage5 } from '@/store/resumeDataSlice';
 import styles from './Additional.module.scss';
 
 const Additional = () => {
   const dispatch = useDispatch();
   const formData = useSelector(({ formData }) => formData);
-
   const [certificateFile, setCertificateFile] = useState(null);
   const [portfolioFile, setPortfolioFile] = useState(null);
 
@@ -109,98 +110,148 @@ const Additional = () => {
   ) {
     years.push(i);
   }
+  const handleNext = (e) => {
+    if (e && e.preventDefault) {
+      e.preventDefault();
+    }
+
+    const isValid = true;
+
+    if (isValid) {
+      dispatch(updatePage5(formData));
+    }
+    return isValid;
+  };
+
+  useEffect(() => {
+    console.log(formData);
+  }, [formData]);
 
   return (
-<div className={styles.form__page4}>
-  {formData.languages.map((language, index) => (
-    <div
-      key={index}
-      className={`${styles.box} ${
-        formData.languages.length > 1 ? styles.showDelete : ''
-      }`}
-    >
-      <div className={styles.label__wrap}>
-        <label>Владение языками</label>
-        <div className={styles.period__line}></div>
-        {formData.languages.length > 1 && (
-          <button
-            className={styles.period__btnwrap}
-            onClick={(e) => {
-              e.preventDefault();
-              handleDeleteLanguage(index);
-            }}
-          >
-            <img
-              className={styles.label__deletebtn}
-              src="/images/form/delete.svg"
-              alt="Delete"
+    <div className={styles.form__page4}>
+      {formData.languages.map((language, index) => (
+        <div
+          key={index}
+          className={`${styles.box} ${
+            formData.languages.length > 1 ? styles.showDelete : ''
+          }`}
+        >
+          <div className={styles.label__wrap}>
+            <label>Владение языками</label>
+            <div className={styles.period__line}></div>
+            {formData.languages.length > 1 && (
+              <button
+                className={styles.period__btnwrap}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleDeleteLanguage(index);
+                }}
+              >
+                <img
+                  className={styles.label__deletebtn}
+                  src="/images/form/delete.svg"
+                  alt="Delete"
+                />
+              </button>
+            )}
+          </div>
+          <div className={styles.languageContainer}>
+            <div className={styles.language}>
+              <select
+                className={styles.date}
+                id={`language-${index}`}
+                name={`language-${index}`}
+                value={language.language}
+                onChange={(e) =>
+                  dispatch(
+                    updateLanguage({
+                      index,
+                      key: 'language',
+                      value: e.target.value,
+                    })
+                  )
+                }
+              >
+                <option value="" disabled selected>
+                  Язык
+                </option>
+                {languages.map((languageOption, i) => (
+                  <option key={i} value={languageOption}>
+                    {languageOption}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className={styles.level}>
+              <select
+                className={styles.date}
+                id={`level-${index}`}
+                name={`level-${index}`}
+                value={language.level}
+                onChange={(e) =>
+                  dispatch(
+                    updateLanguage({
+                      index,
+                      key: 'level',
+                      value: e.target.value,
+                    })
+                  )
+                }
+              >
+                <option value="" disabled selected>
+                  Уровень
+                </option>
+                {languageLevels.map((levelOption, i) => (
+                  <option key={i} value={levelOption}>
+                    {levelOption}
+                  </option>
+                ))}
+              </select>
+            </div>
+            {/* <FormSelect
+              array={languages}
+              label="Язык"
+              className={styles.date}
+              id={`language-${index}`}
+              name={`language-${index}`}
+              value={language.language}
+              onChange={(e) =>
+                dispatch(
+                  updateLanguage({
+                    index,
+                    key: 'language',
+                    value: e.target.value,
+                  })
+                )
+              }
             />
+            <FormSelect
+              array={languageLevels}
+              label="Уровень"
+              className={styles.date}
+              id={`level-${index}`}
+              name={`level-${index}`}
+              value={language.level}
+              onChange={(e) =>
+                dispatch(
+                  updateLanguage({
+                    index,
+                    key: 'level',
+                    value: e.target.value,
+                  })
+                )
+              }
+            /> */}
+          </div>
+          <button
+            id="addLanguageButton"
+            onClick={handleAddLanguage}
+            className={styles.addButton}
+          >
+            Добавить язык
           </button>
-        )}
-      </div>
-      <div className={styles.languageContainer}>
-        <div className={styles.language}>
-          <select
-            className={styles.date}
-            id={`language-${index}`}
-            name={`language-${index}`}
-            value={language.language}
-            onChange={(e) =>
-              dispatch(
-                updateLanguage({
-                  index,
-                  key: 'language',
-                  value: e.target.value,
-                })
-              )
-            }
-          >
-            <option value="" disabled selected>
-              Язык
-            </option>
-            {languages.map((languageOption, i) => (
-              <option key={i} value={languageOption}>
-                {languageOption}
-              </option>
-            ))}
-          </select>
         </div>
-        <div className={styles.level}>
-          <select
-            className={styles.date}
-            id={`level-${index}`}
-            name={`level-${index}`}
-            value={language.level}
-            onChange={(e) =>
-              dispatch(
-                updateLanguage({
-                  index,
-                  key: 'level',
-                  value: e.target.value,
-                })
-              )
-            }
-          >
-            <option value="" disabled selected>
-              Уровень
-            </option>
-            {languageLevels.map((levelOption, i) => (
-              <option key={i} value={levelOption}>
-                {levelOption}
-              </option>
-            ))}
-          </select>
-        </div>
-      </div>
-      <button
-        id="addLanguageButton"
-        onClick={handleAddLanguage}
-        className={styles.addButton}
-      >
-        Добавить язык
-      </button>
-    </div>
-  ))}
+      ))}
       {/* Повышение квалификации и курсы */}
       {formData.courses.map((course, index) => (
         <div
@@ -220,11 +271,11 @@ const Additional = () => {
                   handleDeleteCourse(index);
                 }}
               >
-                    <img
-                      className={styles.label__deletebtn}
-                      src="/images/form/delete.svg"
-                      alt="Delete"
-                    />
+                <img
+                  className={styles.label__deletebtn}
+                  src="/images/form/delete.svg"
+                  alt="Delete"
+                />
               </button>
             )}
           </div>
@@ -271,27 +322,26 @@ const Additional = () => {
               )
             }
           />
-<div className={styles.year}>
-  <label htmlFor="year" className={styles.year__label}>
-    Год окончания
-  </label>
-  <div className={styles.year__box}>
-    <select className={styles.date} id="year">
-      <option value="" disabled selected>
-      </option>
-      {years.map((year, index) => (
-        <option
-          key={index}
-          index={index}
-          value={year}
-          className={styles.year__item}
-        >
-          {year}
-        </option>
-      ))}
-    </select>
-    <Tooltip text="Если еще учитесь, укажите примерный год окончания" />
-  </div>
+          <div className={styles.year}>
+            <label htmlFor="year" className={styles.year__label}>
+              Год окончания
+            </label>
+            <div className={styles.year__box}>
+              <select className={styles.date} id="year">
+                <option value="" disabled selected></option>
+                {years.map((year, index) => (
+                  <option
+                    key={index}
+                    index={index}
+                    value={year}
+                    className={styles.year__item}
+                  >
+                    {year}
+                  </option>
+                ))}
+              </select>
+              <Tooltip text="Если еще учитесь, укажите примерный год окончания" />
+            </div>
             {/* Прикрепить сертификат */}
             <button
               onClick={(e) =>
@@ -363,11 +413,11 @@ const Additional = () => {
                   handleDeletePortfolio(index);
                 }}
               >
-                    <img
-                      className={styles.label__deletebtn}
-                      src="/images/form/delete.svg"
-                      alt="Delete"
-                    />
+                <img
+                  className={styles.label__deletebtn}
+                  src="/images/form/delete.svg"
+                  alt="Delete"
+                />
               </button>
             )}
           </div>
@@ -452,7 +502,7 @@ const Additional = () => {
       ))}
 
       <div>
-        <FormButton />
+        <FormButton onClickNext={handleNext} />
       </div>
     </div>
   );

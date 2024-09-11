@@ -4,7 +4,7 @@
 .box {
   display: flex;
   @include flex(column, flex-start, flex-start);
-  gap: 12px;
+  gap: 8px;
   width: 100%;
   .label {
     @include font(16px, $colorText, 400);
