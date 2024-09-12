@@ -1,8 +1,11 @@
 "use client";
 import Link from "next/link";
+import usePreventScroll from "../../hooks/usePreventScroll";
 import styles from "./Modals.module.scss";
 
 const ModalCompanyInfo = ({ open, handleClose, handleNext }) => {
+  usePreventScroll(open);
+
   if (!open) return null;
 
   return (

@@ -1,8 +1,12 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
+import usePreventScroll from "../../hooks/usePreventScroll";
 import styles from "./ModalFillCompanyInfo.module.scss";
+
 const ModalFillCompanyInfo = ({ open, handleClose, handleNext }) => {
+  usePreventScroll(open);
+
   const [companyName, setCompanyName] = useState("");
   const [taxNumber, setTaxNumber] = useState("");
   const [companyAddress, setCompanyAddress] = useState("");
@@ -11,12 +15,15 @@ const ModalFillCompanyInfo = ({ open, handleClose, handleNext }) => {
   const [phone, setPhone] = useState("");
   const [description, setDescription] = useState("");
   const [logo, setLogo] = useState(null);
-
   const [showErrors, setShowErrors] = useState(false);
   const [errors, setErrors] = useState({
     taxNumber: "",
     email: "",
     phone: "",
+    companyName: "",
+    companyAddress: "",
+    website: "",
+    description: "",
   });
 
   const addressOptions = [
@@ -48,20 +55,16 @@ const ModalFillCompanyInfo = ({ open, handleClose, handleNext }) => {
       phone: !/^\d{10,}$/.test(phone)
         ? "Номер телефона должен содержать только цифры и минимум 10 цифр"
         : "",
+      companyName: !companyName ? "Это поле обязательно" : "",
+      companyAddress: !companyAddress ? "Это поле обязательно" : "",
+      website: !website ? "Это поле обязательно" : "",
+      description:
+        description.length < 50 ? "Введите не менее 50 символов" : "",
     };
 
     setErrors(newErrors);
 
-    return (
-      !companyName ||
-      !taxNumber ||
-      !companyAddress ||
-      !website ||
-      !email ||
-      !phone ||
-      description.length < 50 ||
-      Object.values(newErrors).some((error) => error !== "")
-    );
+    return Object.values(newErrors).some((error) => error !== "");
   };
 
   const handleFormSubmit = (e) => {
@@ -70,17 +73,6 @@ const ModalFillCompanyInfo = ({ open, handleClose, handleNext }) => {
     if (validateForm()) {
       return;
     }
-
-    console.log({
-      companyName,
-      taxNumber,
-      companyAddress,
-      website,
-      email,
-      phone,
-      description,
-      logo,
-    });
 
     handleNext();
   };
@@ -97,39 +89,61 @@ const ModalFillCompanyInfo = ({ open, handleClose, handleNext }) => {
         >
           <div className={styles.formContainer}>
             <div className={styles.formFields}>
-              {/* Company Name */}
               <div className={styles.formGroup}>
                 <label className={styles.formLabel}>Название компании</label>
                 <input
-                  className={styles.formInput}
+                  className={`${styles.formInput} ${
+                    showErrors && errors.companyName ? styles.errorBorder : ""
+                  }`}
                   value={companyName}
                   onChange={handleFieldChange("companyName", setCompanyName)}
                   required
                 />
+                {showErrors && errors.companyName && (
+                  <div className={styles.errorMessage}>
+                    <img
+                      src="/images/modals/error.svg"
+                      alt="Error icon"
+                      className={styles.errorIcon}
+                    />
+                    <span className={styles.errorText}>
+                      {errors.companyName}
+                    </span>
+                  </div>
+                )}
               </div>
-
-              {/* Tax Number */}
               <div className={styles.formGroup}>
                 <label className={styles.formLabel}>
                   Налоговый номер компании
                 </label>
                 <input
-                  className={styles.formInput}
+                  className={`${styles.formInput} ${
+                    showErrors && errors.taxNumber ? styles.errorBorder : ""
+                  }`}
                   value={taxNumber}
                   onChange={handleFieldChange("taxNumber", setTaxNumber)}
                   required
                 />
                 {showErrors && errors.taxNumber && (
-                  <p className={styles.errorText}>{errors.taxNumber}</p>
+                  <div className={styles.errorMessage}>
+                    <img
+                      src="/images/modals/error.svg"
+                      alt="Error icon"
+                      className={styles.errorIcon}
+                    />
+                    <span className={styles.errorText}>{errors.taxNumber}</span>
+                  </div>
                 )}
               </div>
-
-              {/* Company Address */}
               <div className={styles.addressForm}>
                 <div className={styles.formGroup}>
                   <label className={styles.formLabel}>Адрес компании</label>
                   <select
-                    className={styles.formInput}
+                    className={`${styles.formInput} ${
+                      showErrors && errors.companyAddress
+                        ? styles.errorBorder
+                        : ""
+                    }`}
                     value={companyAddress}
                     onChange={handleFieldChange(
                       "companyAddress",
@@ -148,53 +162,91 @@ const ModalFillCompanyInfo = ({ open, handleClose, handleNext }) => {
                 <Link href="/add-address" className={styles.addAddressLink}>
                   Добавить адрес
                 </Link>
+                {showErrors && errors.companyAddress && (
+                  <div
+                    className={`${styles.addressCompany} ${styles.errorMessage}`}
+                  >
+                    <img
+                      src="/images/modals/error.svg"
+                      alt="Error icon"
+                      className={styles.errorIcon}
+                    />
+                    <span className={styles.errorText}>
+                      {errors.companyAddress}
+                    </span>
+                  </div>
+                )}
               </div>
-
-              {/* Website */}
               <div className={styles.formGroup}>
                 <label className={styles.formLabel}>Сайт компании</label>
                 <input
-                  className={styles.formInput}
+                  className={`${styles.formInput} ${
+                    showErrors && errors.website ? styles.errorBorder : ""
+                  }`}
                   value={website}
                   onChange={handleFieldChange("website", setWebsite)}
                   required
                 />
+                {showErrors && errors.website && (
+                  <div className={styles.errorMessage}>
+                    <img
+                      src="/images/modals/error.svg"
+                      alt="Error icon"
+                      className={styles.errorIcon}
+                    />
+                    <span className={styles.errorText}>{errors.website}</span>
+                  </div>
+                )}
               </div>
-
-              {/* Email */}
               <div className={styles.formGroup}>
                 <label className={styles.formLabel}>Email</label>
                 <input
-                  className={styles.formInput}
+                  className={`${styles.formInput} ${
+                    showErrors && errors.email ? styles.errorBorder : ""
+                  }`}
                   type="email"
                   value={email}
                   onChange={handleFieldChange("email", setEmail)}
                   required
                 />
                 {showErrors && errors.email && (
-                  <p className={styles.errorText}>{errors.email}</p>
+                  <div className={styles.errorMessage}>
+                    <img
+                      src="/images/modals/error.svg"
+                      alt="Error icon"
+                      className={styles.errorIcon}
+                    />
+                    <span className={styles.errorText}>{errors.email}</span>
+                  </div>
                 )}
               </div>
-
-              {/* Phone */}
               <div className={styles.formGroup}>
                 <label className={styles.formLabel}>Номер телефона</label>
                 <input
-                  className={styles.formInput}
+                  className={`${styles.formInput} ${
+                    showErrors && errors.phone ? styles.errorBorder : ""
+                  }`}
                   value={phone}
                   onChange={handleFieldChange("phone", setPhone)}
                   required
                 />
                 {showErrors && errors.phone && (
-                  <p className={styles.errorText}>{errors.phone}</p>
+                  <div className={styles.errorMessage}>
+                    <img
+                      src="/images/modals/error.svg"
+                      alt="Error icon"
+                      className={styles.errorIcon}
+                    />
+                    <span className={styles.errorText}>{errors.phone}</span>
+                  </div>
                 )}
               </div>
-
-              {/* Description */}
               <div className={styles.formGroup}>
                 <label className={styles.formLabel}>Описание компании</label>
                 <textarea
-                  className={styles.formInputDescription}
+                  className={`${styles.formInputDescription} ${
+                    description.length < 50 ? styles.errorBorder : ""
+                  }`}
                   rows={8}
                   value={description}
                   onChange={handleDescriptionChange}
@@ -207,8 +259,6 @@ const ModalFillCompanyInfo = ({ open, handleClose, handleNext }) => {
                 )}
               </div>
             </div>
-
-            {/* Logo */}
             <div className={styles.logoContainer}>
               <label htmlFor="logo-upload" className={styles.formIcon}>
                 <img
