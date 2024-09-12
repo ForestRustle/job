@@ -21,6 +21,8 @@
       background-color: $colorInput;
       border: 0.5px solid $colorInput;
       border-radius: 10px;
+      @include font(16px, $colorText, 400);
+      line-height: 19.2px;
       &:focus {
         outline: none;
         border: 0.5px solid $colorInputBorderActive;
