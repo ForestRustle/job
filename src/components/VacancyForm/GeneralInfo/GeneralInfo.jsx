@@ -4,6 +4,7 @@ import FormCheckbox from '@/components/UI/Form/FormCheckbox/FormCheckbox';
 import FormButton from '@/components/UI/Form/FormButton/FormButton';
 import FormAddress from '@/components/UI/Form/FormAddress/FormAddress';
 import { useState, useEffect } from 'react';
+import FormSelect from '@/components/UI/Form/FormSelect/FormSelect';
 
 const GeneralInfo = () => {
   // const [formData, setFormData] = useState({
@@ -90,7 +91,14 @@ const GeneralInfo = () => {
             // className={getErrorClass('remoteWork')}
           />
         </div>
-        <FormAddress />
+        <div className={styles.inputWrapper}>
+          <FormAddress />
+          {/* {errors.find((error) => error.id === 'salary') && (
+            <ErrorMessage
+              text={errors.find((error) => error.id === 'salary').text}
+            />
+          )} */}
+        </div>
         <div className={styles.inputWrapper}>
           <div className={styles.wrap}>
             <label className={styles.label}>Опыт работы</label>

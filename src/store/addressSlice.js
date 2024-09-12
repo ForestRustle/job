@@ -2,7 +2,7 @@ import { createSlice } from '@reduxjs/toolkit';
 
 const addressSlice = createSlice({
   name: 'addresses',
-  initialState: ['Stanford', 'Oxford'],
+  initialState: [],
   reducers: {
     addAddress: (state, action) => {
       state.push(action.payload);

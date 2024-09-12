@@ -1,13 +1,15 @@
 import styles from './ErrorMessage.module.scss';
 
-const ErrorMessage = ({ text }) => {
+const ErrorMessage = ({ noimg, text }) => {
   return (
     <div className={`${styles.errorbox} ${styles.errorMessage}`}>
-      <img
-        className={styles.errorimg}
-        src="/images/form/state-error.svg"
-        alt="error"
-      />
+      {noimg ? null : (
+        <img
+          className={styles.errorimg}
+          src="/images/form/state-error.svg"
+          alt="error"
+        />
+      )}
       <div className={styles.errortext}>{text}</div>
     </div>
   );

@@ -4,9 +4,12 @@ import { createSlice } from '@reduxjs/toolkit';
 const initialState = {
   page0: {
     profession: '',
-    salary: '',
-    schedule: [],
+    salaryMin: '',
+    salaryMax: '',
+    city: '',
+    remoteWork: '',
     format: [],
+    schedule: [],
   },
   page1: {
     avatarFile: '',
@@ -38,7 +41,6 @@ const vacancyDataSlice = createSlice({
     },
   },
 });
-
 
 export const { updatePage } = vacancyDataSlice.actions;
 

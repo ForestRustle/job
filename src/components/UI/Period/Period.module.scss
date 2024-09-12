@@ -10,6 +10,12 @@
     display: flex;
     @include flex(row, flex-start, center);
     gap: 8px;
+    > div:nth-child(1) {
+      width: 127px;
+    }
+    > div:nth-child(2) {
+      width: 93px;
+    }
   }
   .date {
     padding: 8px 16px;

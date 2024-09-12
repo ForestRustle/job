@@ -66,18 +66,18 @@ const Profession = () => {
     if (formData.profession.trim() === '') {
       newErrors.push({
         id: 'prof',
-        text: 'Поле профессии не может быть пустым',
+        text: 'Поле не заполнено',
       });
     } else if (!regexProfession.test(formData.profession)) {
       newErrors.push({
         id: 'prof',
-        text: 'Некорректное значение в поле профессии',
+        text: 'Некорректное значение в поле',
       });
     }
     if (formData.profession.length > 100) {
       newErrors.push({
         id: 'prof',
-        text: 'Поле профессии не может содержать более 100 символов',
+        text: 'Введите не более 100 символов',
       });
     }
     // зарплата
@@ -90,7 +90,7 @@ const Profession = () => {
       ) {
         newErrors.push({
           id: 'salary',
-          text: 'Некорректное значение в поле зарплаты',
+          text: 'Некорректное значение в поле',
         });
       }
     }
