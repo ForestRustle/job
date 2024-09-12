@@ -34,7 +34,7 @@ const Education = () => {
     'Высшее',
     'Без образования',
   ];
-  const years = [''];
+  const years = [];
   for (
     let i = new Date().getFullYear() + 10;
     i !== new Date(1970, 0, 1).getFullYear() - 1;
@@ -83,12 +83,11 @@ const Education = () => {
   };
 
   const handleYearChange = (value, index) => {
-    const year = new Date(value.target.value).getFullYear();
     setFormData((prevFormData) => {
       const newEducations = [...prevFormData.educations];
       newEducations[index] = {
         ...newEducations[index],
-        year: year,
+        year: value,
       };
       return { ...prevFormData, educations: newEducations };
     });
@@ -130,13 +129,7 @@ const Education = () => {
           if (!education[field]) {
             newErrors.push({
               id: `${field}-${count}`,
-              text: `Введите ${
-                field === 'institute'
-                  ? 'название учебного заведения'
-                  : field === 'faculty'
-                  ? 'название факультета'
-                  : 'специальность'
-              }`,
+              text: `Поле не заполнено`,
             });
           } else if (!regex.test(education[field])) {
             newErrors.push({
@@ -146,7 +139,7 @@ const Education = () => {
           } else if (education[field].length > 50) {
             newErrors.push({
               id: `${field}-${count}`,
-              text: 'Количество символов не может превышать 50',
+              text: 'Ввдедите не более 50 символов',
             });
           }
         });
@@ -288,10 +281,9 @@ const Education = () => {
                 </label>
                 <div className={styles.year__box}>
                   <FormSelect
-                    label="Год"
                     array={years}
                     id={`year-${count}`}
-                    value={education.year || ''}
+                    bottom={true}
                     className={
                       errorClass
                         ? `${errorClass}`
@@ -299,7 +291,8 @@ const Education = () => {
                     }
                     onChange={(value) => handleYearChange(value, index)}
                     disabled={disabled}
-                    selectedValue={education.year}
+                    value={education.year}
+                    label=""
                   />
                   <Tooltip text="Если еще учитесь, укажите примерный год окончания" />
                 </div>

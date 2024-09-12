@@ -101,44 +101,44 @@ const WorkPlaceItem = ({
 
   return (
     <div id="workplace" className={styles.workperiod}>
-      {multiply ? (
-        <div className={styles.label__wrap}>
-          <label
-            className={
-              disabled
-                ? `${styles.period__label} ${styles.disabled}`
-                : styles.period__label
-            }
-          >
-            Период работы
-          </label>
-          <div className={styles.period__line}></div>
-          <button
-            className={styles.period__btnwrap}
-            onClick={() => {
-              dispatch(deleteWorkPlace(count));
-            }}
-          >
-            <img
-              className={styles.period__deletebtn}
-              src="/images/form/delete.svg"
-              alt="Delete"
-            />
-          </button>
-        </div>
-      ) : (
-        <label
-          className={
-            disabled
-              ? `${styles.period__label} ${styles.disabled}`
-              : styles.period__label
-          }
-        >
-          Период работы
-        </label>
-      )}
       <div className={styles.period}>
         <div className={styles.inputWrapper}>
+          {multiply ? (
+            <div className={styles.label__wrap}>
+              <label
+                className={
+                  disabled
+                    ? `${styles.period__label} ${styles.disabled}`
+                    : styles.period__label
+                }
+              >
+                Период работы
+              </label>
+              <div className={styles.period__line}></div>
+              <button
+                className={styles.period__btnwrap}
+                onClick={() => {
+                  dispatch(deleteWorkPlace(count));
+                }}
+              >
+                <img
+                  className={styles.period__deletebtn}
+                  src="/images/form/delete.svg"
+                  alt="Delete"
+                />
+              </button>
+            </div>
+          ) : (
+            <label
+              className={
+                disabled
+                  ? `${styles.period__label} ${styles.disabled}`
+                  : styles.period__label
+              }
+            >
+              Период работы
+            </label>
+          )}{' '}
           <Period
             disabled={disabled}
             disabledTime={disabledTime}

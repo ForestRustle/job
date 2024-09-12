@@ -47,10 +47,14 @@ function Period({ disabled, disabledTime, onChange, value, className }) {
     disabledTime,
   ]);
 
-  const handleStartMonthChange = (e) => setSelectedStartMonth(e.target.value);
-  const handleStartYearChange = (e) => setSelectedStartYear(e.target.value);
-  const handleEndMonthChange = (e) => setSelectedEndMonth(e.target.value);
-  const handleEndYearChange = (e) => setSelectedEndYear(e.target.value);
+  const handleStartMonthChange = (selectedValue) =>
+    setSelectedStartMonth(selectedValue);
+  const handleStartYearChange = (selectedValue) =>
+    setSelectedStartYear(selectedValue);
+  const handleEndMonthChange = (selectedValue) =>
+    setSelectedEndMonth(selectedValue);
+  const handleEndYearChange = (selectedValue) =>
+    setSelectedEndYear(selectedValue);
 
   const validateAndUpdatePeriod = () => {
     const startDate =
@@ -91,7 +95,7 @@ function Period({ disabled, disabledTime, onChange, value, className }) {
           array={months}
           disabled={disabled}
           onChange={handleStartMonthChange}
-          valueName={selectedStartMonth}
+          value={selectedStartMonth}
           className={className}
         />
         <FormSelect
@@ -99,7 +103,7 @@ function Period({ disabled, disabledTime, onChange, value, className }) {
           array={years}
           disabled={disabled}
           onChange={handleStartYearChange}
-          valueName={selectedStartYear}
+          value={selectedStartYear}
           className={className}
         />
       </div>
@@ -110,7 +114,7 @@ function Period({ disabled, disabledTime, onChange, value, className }) {
           array={months}
           disabled={disabled || disabledTime}
           onChange={handleEndMonthChange}
-          valueName={selectedEndMonth}
+          value={selectedEndMonth}
           className={className}
         />
         <FormSelect
@@ -118,7 +122,7 @@ function Period({ disabled, disabledTime, onChange, value, className }) {
           array={years}
           disabled={disabled || disabledTime}
           onChange={handleEndYearChange}
-          valueName={selectedEndYear}
+          value={selectedEndYear}
           className={className}
         />
       </div>

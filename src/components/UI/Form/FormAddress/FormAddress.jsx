@@ -1,23 +1,22 @@
 import styles from './FormAddress.module.scss';
 import { useState, useEffect, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { deleteAddress, addAddress } from '@/store/addressSlice';
+import FormInput from '@/components/UI/Form/FormInput/FormInput';
 
-function FormAddress({
-  id,
-  label,
-  arrays,
-  valueName,
-  disabled,
-  disabledTime,
-  onChange,
-  className,
-}) {
+function FormAddress({ id, onChange, className }) {
+  const dispatch = useDispatch();
+  const [selectedAddress, setSelectedAddress] = useState('');
+  const handleSelectedAddress = (value) => {
+    if (value !== 'Вы еще не добавили ни одного адреса')
+      setSelectedAddress(value);
+  };
   //работа стрелки
   const [isOpen, setIsOpen] = useState(false);
+  const [createAddress, setCreateAddress] = useState(false);
   const selectWrapperRef = useRef(null);
   const handleChange = (event) => {
     setIsOpen(false);
-    onChange(event);
     // проблема с стрелкой - не вовращается пока выбран input
   };
   useEffect(() => {
@@ -35,15 +34,32 @@ function FormAddress({
     };
   }, [selectWrapperRef]);
   const handleSelectClick = () => {
-    if (!disabled && !disabledTime) {
-      setIsOpen(!isOpen);
-    }
+    setIsOpen(!isOpen);
   };
 
   //стор с адресами
 
   const storeData = useSelector((state) => state.addresses);
-
+  const [newAddress, setNewAddress] = useState('');
+  const addresses =
+    storeData.length !== 0
+      ? storeData
+      : ['Вы еще не добавили ни одного адреса'];
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    let updatedValue = value;
+    if (name === 'profession') {
+      updatedValue = value.replace(/\s{2,}/g, ' ').replace(/^\s+|\s+$/g, '');
+      if (updatedValue.length > 0) {
+        updatedValue =
+          updatedValue[0].toUpperCase() + updatedValue.slice(1).toLowerCase();
+      }
+    }
+    setNewAddress(updatedValue);
+  };
+  useEffect(() => {
+    console.log(newAddress);
+  }, [newAddress]);
   return (
     <div className={styles.addressBlock}>
       <label className={styles.label} htmlFor="address">
@@ -51,28 +67,53 @@ function FormAddress({
       </label>
       <div className={styles.address__selectbox}>
         <div
-          ref={selectWrapperRef}
           className={styles.select__wrapper}
           onClick={handleSelectClick}
+          ref={selectWrapperRef}
           id="address"
         >
           <div
             className={`${styles.select} ${className}`}
-            disabled={disabled || disabledTime}
-            value={valueName}
-            onChange={handleChange}
-            id={id}
+            onClick={handleChange}
+            id="currentAddress"
           >
-            {isOpen ? (
-              <div className={styles.menu__wrap}>
-                {storeData.map((item, index) => (
-                  <div key={index} id={index} className={styles.option}>
+            {selectedAddress}
+          </div>
+          {isOpen ? (
+            <div className={styles.menu__wrap}>
+              {addresses.map((item, index) => (
+                <div key={index} id={index} className={styles.option}>
+                  <div
+                    className={styles.item}
+                    onClick={() => {
+                      handleSelectedAddress(item);
+                    }}
+                  >
                     {item}
                   </div>
-                ))}
-              </div>
-            ) : null}
-          </div>
+                  {storeData.length !== 0 ? (
+                    <button
+                      className={styles.deletebtn}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        dispatch(deleteAddress(index));
+                        if (item === selectedAddress) {
+                          setSelectedAddress('');
+                        }
+                      }}
+                    >
+                      <img
+                        className={styles.period__deletebtn}
+                        src="/images/form/trash.svg"
+                        alt="Delete"
+                      />
+                    </button>
+                  ) : null}
+                </div>
+              ))}
+            </div>
+          ) : null}
+
           <div
             className={
               isOpen
@@ -81,8 +122,48 @@ function FormAddress({
             }
           ></div>
         </div>
-        <button className={styles.addButton}>Добавить адрес</button>
+        {createAddress ? null : (
+          <button
+            className={styles.button}
+            onClick={() => {
+              setCreateAddress(true);
+            }}
+          >
+            Добавить адрес
+          </button>
+        )}
       </div>
+      {createAddress ? (
+        <div className={styles.input__wrap}>
+          <FormInput
+            id="newAddress"
+            placeholder="Введиите новый адрес"
+            type="text"
+            inputName="address"
+            onChange={handleInputChange}
+          />
+          <button
+            className={`${styles.button} ${styles.cancel_button}`}
+            onClick={() => {
+              setCreateAddress(false);
+            }}
+          >
+            Отменить
+          </button>
+          <button
+            className={`${styles.button} ${styles.save_button}`}
+            onClick={(e) => {
+              e.preventDefault();
+              if (newAddress.length > 0) {
+                dispatch(addAddress(newAddress));
+              }
+              setCreateAddress(false);
+            }}
+          >
+            Сохранить
+          </button>
+        </div>
+      ) : null}
     </div>
   );
 }

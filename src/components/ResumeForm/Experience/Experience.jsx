@@ -42,10 +42,10 @@ const Experience = () => {
     const regex = /^[A-Za-zА-Яа-я0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?]*$/;
 
     // if (!formData.noExperience && formData.workPeriods.length === 0) {
-    //   newErrors.push({
-    //     id: 'experience',
-    //     text: 'Добавьте хотя бы одно место работы или выберите "Без опыта"',
-    //   });
+    //  newErrors.push({
+    //   id: 'experience',
+    //   text: 'Добавьте хотя бы одно место работы или выберите "Без опыта"',
+    //  });
     // }
 
     // Валидация каждого WorkPlaceItem
@@ -54,19 +54,19 @@ const Experience = () => {
       if (workPeriod.startDate === '') {
         newErrors.push({
           id: `timePeriod_${index}`,
-          text: 'Введите дату трудоустройства',
+          text: 'Поле не заполнено: введите дату трудоустройства',
         });
       }
       if (workPeriod.endDate === '' && !workPeriod.presenttime) {
         newErrors.push({
           id: `timePeriod_${index}`,
-          text: 'Введите дату увольнения',
+          text: 'Поле не заполнено: введите дату увольнения',
         });
       }
       if (!workPeriod.company_name) {
         newErrors.push({
           id: `company_name_${index}`,
-          text: 'Введите название компании',
+          text: 'Поле не заполнено',
         });
       }
       if (
@@ -82,7 +82,7 @@ const Experience = () => {
       if (workPeriod.company_name && workPeriod.company_name.length > 100) {
         newErrors.push({
           id: `company_name_${index}`,
-          text: 'Количество символов не может превышать 100',
+          text: 'Введите не более 100 символов',
         });
       }
       if (workPeriod.company_name && !regex.test(workPeriod.company_name)) {
@@ -95,7 +95,7 @@ const Experience = () => {
       if (!workPeriod.profession) {
         newErrors.push({
           id: `profession_${index}`,
-          text: 'Введите професссию',
+          text: 'Поле не заполнено',
         });
       }
       if (workPeriod.profession && !regex.test(workPeriod.profession)) {
@@ -107,7 +107,7 @@ const Experience = () => {
       if (workPeriod.profession && workPeriod.profession.length > 100) {
         newErrors.push({
           id: `profession_${index}`,
-          text: 'Количество символов не может превышать 100',
+          text: 'Введите не более 100 символов',
         });
       }
       if (
