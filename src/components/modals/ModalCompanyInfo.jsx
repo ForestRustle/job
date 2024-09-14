@@ -4,9 +4,9 @@ import usePreventScroll from '../../hooks/usePreventScroll';
 import styles from './Modals.module.scss';
 
 const ModalCompanyInfo = ({ open, handleClose, handleNext }) => {
-  // usePreventScroll(open);
+  usePreventScroll(open);
 
-  // if (!open) return null;
+  if (!open) return null;
 
   return (
     <div className={styles.modal_overlay}>

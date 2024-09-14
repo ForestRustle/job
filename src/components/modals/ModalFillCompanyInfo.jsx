@@ -1,12 +1,12 @@
 'use client';
 import Link from 'next/link';
 import { useState } from 'react';
-// import usePreventScroll from '../../hooks/usePreventScroll';
+import usePreventScroll from '../../hooks/usePreventScroll';
 import FormAddress from '../UI/Form/FormAddress/FormAddress';
 import styles from './ModalFillCompanyInfo.module.scss';
 
 const ModalFillCompanyInfo = ({ open, handleNext }) => {
-  // usePreventScroll(open);
+  usePreventScroll(open);
 
   const [companyName, setCompanyName] = useState('');
   const [taxNumber, setTaxNumber] = useState('');
