@@ -76,7 +76,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
 
   return (
     <div className={styles.modalOverlay}>
-      <div className={styles.modalContent}>
+      {/* <div className={styles.modalContent}>
         <form
           onSubmit={handleFormSubmit}
           className={styles.formModal}
@@ -134,7 +134,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                 <div className={styles.formGroup}>
                   <label className={styles.formLabel}>Адрес компании</label>
 
-                  {/* <FormAddress
+                  <FormAddress
                     id="companyAddress"
                     onChange={setCompanyAddress}
                     showLabel={false}
@@ -144,7 +144,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                         : ''
                     }`}
                   />
-                </div> */}
+                </div>
 
                 {showErrors && errors.companyAddress && (
                   <div
@@ -274,7 +274,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
             </button>
           </div>
         </form>
-      </div>
+      </div> */}
     </div>
   );
 };
