@@ -122,12 +122,12 @@ const MainInfo = () => {
     if (formData.nameApplicant.trim() === '') {
       newErrors.push({
         id: 'name',
-        text: 'Поле имя не может быть пустым',
+        text: 'Поле не заполнено',
       });
     } else if (!regexNameSurname.test(formData.nameApplicant)) {
       newErrors.push({
         id: 'name',
-        text: 'Некорректное значение в поле имя',
+        text: 'Некорректное значение в поле',
       });
     }
     if (
@@ -143,19 +143,19 @@ const MainInfo = () => {
     if (formData.nameApplicant.length > 30) {
       newErrors.push({
         id: 'name',
-        text: 'Количество символов не может превышать 30',
+        text: 'Введите не более 30 символов',
       });
     }
     // проверка поле Фамилия
     if (formData.surnameApplicant.trim() === '') {
       newErrors.push({
         id: 'surname',
-        text: 'Поле фамилия не может быть пустым',
+        text: 'Поле не заполнено',
       });
     } else if (!regexNameSurname.test(formData.surnameApplicant)) {
       newErrors.push({
         id: 'surname',
-        text: 'Некорректное значение в поле фамилия',
+        text: 'Некорректное значение в поле',
       });
     }
     if (
@@ -170,43 +170,43 @@ const MainInfo = () => {
     if (formData.surnameApplicant.length > 30) {
       newErrors.push({
         id: 'surname',
-        text: 'Количество символов не может превышать 30',
+        text: 'Введите не более 30 символов',
       });
     }
     // город
     if (formData.city.trim() === '') {
       newErrors.push({
         id: 'city',
-        text: 'Поле не может быть пустым',
+        text: 'Поле не заполнено',
       });
     } else if (!regexCity.test(formData.city)) {
       newErrors.push({
         id: 'city',
-        text: 'Некорректное значение в поле города',
+        text: 'Некорректное значение в поле',
       });
     }
     if (formData.city.length > 50) {
       newErrors.push({
         id: 'city',
-        text: 'Поле не может содержать более 50 символов',
+        text: 'Введите не более 50 символов',
       });
     }
     //email
     if (formData.email.trim() === '') {
       newErrors.push({
         id: 'email',
-        text: 'Поле почта не может быть пустым',
+        text: 'Поле не заполнено',
       });
     } else if (!regexEmail.test(formData.email)) {
       newErrors.push({
         id: 'email',
-        text: 'Некорректное значение в поле почта',
+        text: 'Некорректное значение в поле',
       });
     }
     if (formData.email.length > 254 || formData.email.length < 6) {
       newErrors.push({
         id: 'email',
-        text: 'Поле не может содержать менее 6 и более 254 символов',
+        text: 'Введите не менее 6 и не более 254 символов',
       });
     }
     //phone
@@ -254,7 +254,7 @@ const MainInfo = () => {
     if (formData.sex.trim() === '') {
       newErrors.push({
         id: 'sex',
-        text: 'Выберите пол',
+        text: 'Значение не выбрано',
       });
     }
 

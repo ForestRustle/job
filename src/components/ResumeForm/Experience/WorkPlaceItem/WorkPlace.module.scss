@@ -10,6 +10,7 @@
     white-space: nowrap;
     line-height: 19.2px;
     @include font(16px, $colorText, 500);
+    margin-bottom: 8px;
   }
   .disabled {
     color: $colorTextUnactive;

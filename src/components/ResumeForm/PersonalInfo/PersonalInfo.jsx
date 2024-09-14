@@ -53,13 +53,13 @@ const PersonalInfo = ({ about }) => {
     if (formData.personalInfo.length > 0 && formData.personalInfo.length < 50) {
       newErrors.push({
         id: 'about',
-        text: 'Поле не может содержать менее 50 символов',
+        text: 'Введите не менее 50 символов',
       });
     }
     if (formData.personalInfo.length > 1000) {
       newErrors.push({
         id: 'about',
-        text: 'Поле не может содержать более 1000 символов',
+        text: 'Введите не более 1000 символов',
       });
     }
 

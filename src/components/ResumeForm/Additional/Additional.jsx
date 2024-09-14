@@ -89,19 +89,20 @@ const Additional = () => {
   };
 
   const handleClickFileInput = (event, id) => {
-    event.preventDefault(); // Prevent default button behavior
+    event.preventDefault();
     document.getElementById(id)?.click();
   };
 
   const handleRemoveFile = (type, event) => {
-    event.preventDefault(); // Prevent default button behavior
-    event.stopPropagation(); // Prevent triggering file input
+    event.preventDefault();
+    event.stopPropagation();
     if (type === 'certificate') {
       setCertificateFile(null);
     } else if (type === 'portfolio') {
       setPortfolioFile(null);
     }
   };
+
   const years = [];
   for (
     let i = new Date().getFullYear() + 10;
@@ -110,6 +111,7 @@ const Additional = () => {
   ) {
     years.push(i);
   }
+
   const handleNext = (e) => {
     if (e && e.preventDefault) {
       e.preventDefault();
@@ -156,7 +158,7 @@ const Additional = () => {
             )}
           </div>
           <div className={styles.languageContainer}>
-            <div className={styles.language}>
+            {/* <div className={styles.language}>
               <select
                 className={styles.date}
                 id={`language-${index}`}
@@ -207,20 +209,20 @@ const Additional = () => {
                   </option>
                 ))}
               </select>
-            </div>
-            {/* <FormSelect
+            </div> */}
+            <FormSelect
               array={languages}
               label="Язык"
               className={styles.date}
               id={`language-${index}`}
               name={`language-${index}`}
               value={language.language}
-              onChange={(e) =>
+              onChange={(selectedValue) =>
                 dispatch(
                   updateLanguage({
                     index,
                     key: 'language',
-                    value: e.target.value,
+                    value: selectedValue,
                   })
                 )
               }
@@ -232,16 +234,16 @@ const Additional = () => {
               id={`level-${index}`}
               name={`level-${index}`}
               value={language.level}
-              onChange={(e) =>
+              onChange={(selectedValue) =>
                 dispatch(
                   updateLanguage({
                     index,
                     key: 'level',
-                    value: e.target.value,
+                    value: selectedValue,
                   })
                 )
               }
-            /> */}
+            />
           </div>
           <button
             id="addLanguageButton"
@@ -327,7 +329,7 @@ const Additional = () => {
               Год окончания
             </label>
             <div className={styles.year__box}>
-              <select className={styles.date} id="year">
+              {/* <select className={styles.date} id="year">
                 <option value="" disabled selected></option>
                 {years.map((year, index) => (
                   <option
@@ -339,7 +341,17 @@ const Additional = () => {
                     {year}
                   </option>
                 ))}
-              </select>
+              </select> */}
+              <FormSelect
+                array={years}
+                className={styles.year__item}
+                value={course.year}
+                onChange={(selectedValue) =>
+                  dispatch(
+                    updateCourse({ index, key: 'year', value: selectedValue })
+                  )
+                }
+              />
               <Tooltip text="Если еще учитесь, укажите примерный год окончания" />
             </div>
             {/* Прикрепить сертификат */}

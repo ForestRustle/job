@@ -21,6 +21,9 @@
       background-color: $colorInput;
       border: 0.5px solid $colorInput;
       border-radius: 10px;
+      @include font(16px, $colorText, 400);
+      text-align: center;
+      line-height: 19.2px;
       &:focus {
         outline: none;
         border: 0.5px solid $colorInputBorderActive;
@@ -49,7 +52,7 @@
     width: 61px;
   }
   .year {
-    width: 65px;
+    width: 68px;
   }
 
   .calendarBtn {
