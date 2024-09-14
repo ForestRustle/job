@@ -4,12 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import styles from "./FormAddress.module.scss";
 
-function FormAddress({ id, onChange, className, showLabel = true }) {
+function FormAddress({ id, onChange, className, showLabel = true, error }) {
   const dispatch = useDispatch();
   const [selectedAddress, setSelectedAddress] = useState("");
   const handleSelectedAddress = (value) => {
     if (value !== "Вы еще не добавили ни одного адреса")
       setSelectedAddress(value);
+    onChange(value);
   };
   //работа стрелки
   const [isOpen, setIsOpen] = useState(false);
@@ -166,6 +167,7 @@ function FormAddress({ id, onChange, className, showLabel = true }) {
           </button>
         </div>
       ) : null}
+      {error && <p className={styles.errorText}>{error}</p>}
     </div>
   );
 }
