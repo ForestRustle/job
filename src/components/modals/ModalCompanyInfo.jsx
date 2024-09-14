@@ -9,11 +9,8 @@ const ModalCompanyInfo = ({ open, handleClose, handleNext }) => {
   if (!open) return null;
 
   return (
-    <div className={styles.modal_overlay} onClick={handleClose}>
-      <div
-        className={styles.modal_company_info}
-        onClick={(e) => e.stopPropagation()}
-      >
+    <div className={styles.modal_overlay}>
+      <div className={styles.modal_company_info}>
         <h2 className={styles.modal_title}>Информация о компании</h2>
         <div className={styles.modal_content}>
           <p className={styles.modal_content_text}>

@@ -1,10 +1,11 @@
 "use client";
+import Link from "next/link";
 import { useState } from "react";
 import usePreventScroll from "../../hooks/usePreventScroll";
 import FormAddress from "../UI/Form/FormAddress/FormAddress";
 import styles from "./ModalFillCompanyInfo.module.scss";
 
-const ModalFillCompanyInfo = ({ open, handleClose, handleNext }) => {
+const ModalFillCompanyInfo = ({ open, handleNext }) => {
   usePreventScroll(open);
 
   const [companyName, setCompanyName] = useState("");
@@ -74,8 +75,8 @@ const ModalFillCompanyInfo = ({ open, handleClose, handleNext }) => {
   if (!open) return null;
 
   return (
-    <div className={styles.modalOverlay} onClick={handleClose}>
-      <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
+    <div className={styles.modalOverlay}>
+      <div className={styles.modalContent}>
         <form
           onSubmit={handleFormSubmit}
           className={styles.formModal}
@@ -262,13 +263,11 @@ const ModalFillCompanyInfo = ({ open, handleClose, handleNext }) => {
           </div>
 
           <div className={styles.formActions}>
-            <button
-              type="button"
-              onClick={handleClose}
-              className={styles.backButton}
-            >
-              Назад
-            </button>
+            <Link href="/" passHref>
+              <button type="button" className={styles.backButton}>
+                Назад
+              </button>
+            </Link>
             <button type="submit" className={styles.nextButton}>
               Далее
             </button>
