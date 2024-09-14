@@ -1,16 +1,16 @@
-import FormInput from "@/components/UI/Form/FormInput/FormInput";
-import { addAddress, deleteAddress } from "@/store/addressSlice";
-import { useEffect, useRef, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import styles from "./FormAddress.module.scss";
+import FormInput from '@/components/UI/Form/FormInput/FormInput';
+import { addAddress, deleteAddress } from '@/store/addressSlice';
+import { useEffect, useRef, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import styles from './FormAddress.module.scss';
 
 function FormAddress({ id, onChange, className, showLabel = true, error }) {
   const dispatch = useDispatch();
-  const [selectedAddress, setSelectedAddress] = useState("");
+  const [selectedAddress, setSelectedAddress] = useState('');
   const handleSelectedAddress = (value) => {
-    if (value !== "Вы еще не добавили ни одного адреса")
+    if (value !== 'Вы еще не добавили ни одного адреса')
       setSelectedAddress(value);
-    onChange(value);
+    // onChange(value);
   };
   //работа стрелки
   const [isOpen, setIsOpen] = useState(false);
@@ -29,9 +29,9 @@ function FormAddress({ id, onChange, className, showLabel = true, error }) {
         setIsOpen(false);
       }
     };
-    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener('mousedown', handleClickOutside);
     return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener('mousedown', handleClickOutside);
     };
   }, [selectWrapperRef]);
   const handleSelectClick = () => {
@@ -41,16 +41,16 @@ function FormAddress({ id, onChange, className, showLabel = true, error }) {
   //стор с адресами
 
   const storeData = useSelector((state) => state.addresses);
-  const [newAddress, setNewAddress] = useState("");
+  const [newAddress, setNewAddress] = useState('');
   const addresses =
     storeData.length !== 0
       ? storeData
-      : ["Вы еще не добавили ни одного адреса"];
+      : ['Вы еще не добавили ни одного адреса'];
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     let updatedValue = value;
-    if (name === "profession") {
-      updatedValue = value.replace(/\s{2,}/g, " ").replace(/^\s+|\s+$/g, "");
+    if (name === 'profession') {
+      updatedValue = value.replace(/\s{2,}/g, ' ').replace(/^\s+|\s+$/g, '');
       if (updatedValue.length > 0) {
         updatedValue =
           updatedValue[0].toUpperCase() + updatedValue.slice(1).toLowerCase();
@@ -101,7 +101,7 @@ function FormAddress({ id, onChange, className, showLabel = true, error }) {
                         e.preventDefault();
                         dispatch(deleteAddress(index));
                         if (item === selectedAddress) {
-                          setSelectedAddress("");
+                          setSelectedAddress('');
                         }
                       }}
                     >
@@ -167,7 +167,7 @@ function FormAddress({ id, onChange, className, showLabel = true, error }) {
           </button>
         </div>
       ) : null}
-      {error && <p className={styles.errorText}>{error}</p>}
+      {/* {error && <p className={styles.errorText}>{error}</p>} */}
     </div>
   );
 }

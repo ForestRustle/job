@@ -146,7 +146,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                   />
                 </div>
 
-                {showErrors && errors.companyAddress && (
+                {/* {showErrors && errors.companyAddress && (
                   <div
                     className={`${styles.addressCompany} ${styles.errorMessage}`}
                   >
@@ -159,7 +159,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                       {errors.companyAddress}
                     </span>
                   </div>
-                )}
+                )} */}
               </div>
               <div className={styles.formGroup}>
                 <label className={styles.formLabel}>Сайт компании</label>
