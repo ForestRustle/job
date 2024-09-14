@@ -15,7 +15,7 @@ export default function EmployerAccount() {
             {/* <ProgressBarV /> */}
           </div>
         </aside>
-        <ApplicantAccount />
+        <Account />
       </div>
     </main>
   );
