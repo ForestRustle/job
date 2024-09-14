@@ -1,7 +1,7 @@
 "use client";
-import Link from "next/link";
 import { useState } from "react";
 import usePreventScroll from "../../hooks/usePreventScroll";
+import FormAddress from "../UI/Form/FormAddress/FormAddress";
 import styles from "./ModalFillCompanyInfo.module.scss";
 
 const ModalFillCompanyInfo = ({ open, handleClose, handleNext }) => {
@@ -25,12 +25,6 @@ const ModalFillCompanyInfo = ({ open, handleClose, handleNext }) => {
     website: "",
     description: "",
   });
-
-  const addressOptions = [
-    { id: 1, address: "Адрес 1" },
-    { id: 2, address: "Адрес 2" },
-    { id: 3, address: "Адрес 3" },
-  ];
 
   const handleFieldChange = (field, setState) => (e) => {
     setState(e.target.value);
@@ -138,30 +132,18 @@ const ModalFillCompanyInfo = ({ open, handleClose, handleNext }) => {
               <div className={styles.addressForm}>
                 <div className={styles.formGroup}>
                   <label className={styles.formLabel}>Адрес компании</label>
-                  <select
-                    className={`${styles.formInput} ${
+                  <FormAddress
+                    id="companyAddress"
+                    onChange={setCompanyAddress}
+                    showLabel={false}
+                    className={`${
                       showErrors && errors.companyAddress
                         ? styles.errorBorder
                         : ""
                     }`}
-                    value={companyAddress}
-                    onChange={handleFieldChange(
-                      "companyAddress",
-                      setCompanyAddress
-                    )}
-                    required
-                  >
-                    <option value=""></option>
-                    {addressOptions.map((option) => (
-                      <option key={option.id} value={option.address}>
-                        {option.address}
-                      </option>
-                    ))}
-                  </select>
+                  />
                 </div>
-                <Link href="/add-address" className={styles.addAddressLink}>
-                  Добавить адрес
-                </Link>
+
                 {showErrors && errors.companyAddress && (
                   <div
                     className={`${styles.addressCompany} ${styles.errorMessage}`}
