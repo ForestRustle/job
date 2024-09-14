@@ -134,7 +134,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                 <div className={styles.formGroup}>
                   <label className={styles.formLabel}>Адрес компании</label>
 
-                  {/* <FormAddress
+                  <FormAddress
                     id="companyAddress"
                     onChange={setCompanyAddress}
                     showLabel={false}
@@ -143,7 +143,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                         ? styles.errorBorder
                         : ''
                     }`}
-                  /> */}
+                  />
                 </div>
 
                 {showErrors && errors.companyAddress && (
