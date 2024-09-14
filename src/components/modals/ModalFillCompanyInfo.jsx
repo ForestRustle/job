@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import usePreventScroll from '../../hooks/usePreventScroll';
-import FormAddress from '../UI/Form/FormAddress/FormAddress';
+// import FormAddress from '../UI/Form/FormAddress/FormAddress';
 import styles from './ModalFillCompanyInfo.module.scss';
 
 const ModalFillCompanyInfo = ({ open, handleNext }) => {
@@ -134,7 +134,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                 <div className={styles.formGroup}>
                   <label className={styles.formLabel}>Адрес компании</label>
 
-                  <FormAddress
+                  {/* <FormAddress
                     id="companyAddress"
                     onChange={setCompanyAddress}
                     showLabel={false}
@@ -143,10 +143,10 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                         ? styles.errorBorder
                         : ''
                     }`}
-                  />
+                  /> */}
                 </div>
 
-                {/* {showErrors && errors.companyAddress && (
+                {showErrors && errors.companyAddress && (
                   <div
                     className={`${styles.addressCompany} ${styles.errorMessage}`}
                   >
@@ -159,7 +159,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                       {errors.companyAddress}
                     </span>
                   </div>
-                )} */}
+                )}
               </div>
               <div className={styles.formGroup}>
                 <label className={styles.formLabel}>Сайт компании</label>

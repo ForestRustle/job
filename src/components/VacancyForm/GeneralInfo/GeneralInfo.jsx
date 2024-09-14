@@ -2,7 +2,7 @@ import styles from './GeneralInfo.module.scss';
 import FormInput from '@/components/UI/Form/FormInput/FormInput';
 import FormCheckbox from '@/components/UI/Form/FormCheckbox/FormCheckbox';
 import FormButton from '@/components/UI/Form/FormButton/FormButton';
-import FormAddress from '@/components/UI/Form/FormAddress/FormAddress';
+// import FormAddress from '@/components/UI/Form/FormAddress/FormAddress';
 import { useState, useEffect } from 'react';
 import FormSelect from '@/components/UI/Form/FormSelect/FormSelect';
 
@@ -92,7 +92,7 @@ const GeneralInfo = () => {
           />
         </div>
         <div className={styles.inputWrapper}>
-          <FormAddress />
+          {/* <FormAddress /> */}
           {/* {errors.find((error) => error.id === 'salary') && (
             <ErrorMessage
               text={errors.find((error) => error.id === 'salary').text}
