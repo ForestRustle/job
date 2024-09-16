@@ -37,9 +37,7 @@ function FormAddress({ id, onChange, className }) {
     setIsOpen(!isOpen);
   };
 
-  //стор с адресами
-
-  const storeData = useSelector((state) => state.addresses);
+  const storeData = useSelector((state) => state.addresses.addresses);
   const [newAddress, setNewAddress] = useState('');
   const addresses =
     storeData.length !== 0
@@ -56,6 +54,12 @@ function FormAddress({ id, onChange, className }) {
       }
     }
     setNewAddress(updatedValue);
+  };
+  const handleDeleteAddress = (item, index) => {
+    dispatch(deleteAddress({ item, index }));
+    if (item === selectedAddress) {
+      setSelectedAddress('');
+    }
   };
   useEffect(() => {
     console.log(newAddress);
@@ -96,10 +100,7 @@ function FormAddress({ id, onChange, className }) {
                       className={styles.deletebtn}
                       onClick={(e) => {
                         e.preventDefault();
-                        dispatch(deleteAddress(index));
-                        if (item === selectedAddress) {
-                          setSelectedAddress('');
-                        }
+                        handleDeleteAddress(item, index);
                       }}
                     >
                       <img

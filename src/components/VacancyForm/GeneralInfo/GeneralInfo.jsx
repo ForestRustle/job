@@ -4,7 +4,10 @@ import FormCheckbox from '@/components/UI/Form/FormCheckbox/FormCheckbox';
 import FormButton from '@/components/UI/Form/FormButton/FormButton';
 import FormAddress from '@/components/UI/Form/FormAddress/FormAddress';
 import { useState, useEffect } from 'react';
+import { useSelector, useDispatch } from 'react-redux';
+import { addAddress, deleteLastDeletedAddress } from '@/store/addressSlice';
 import FormSelect from '@/components/UI/Form/FormSelect/FormSelect';
+import Notification from '@/components/UI/Notification/Notification';
 
 const GeneralInfo = () => {
   // const [formData, setFormData] = useState({
@@ -13,11 +16,41 @@ const GeneralInfo = () => {
   //   sity: storeData.sity || '',
   //   format: storeData.format || [],
   // });
+  const dispatch = useDispatch();
+  const [showNotification, setShowNotification] = useState(false);
+  const lastDeletedAddress = useSelector(
+    (state) => state.addresses.lastDeletedAddress
+  );
+
+  useEffect(() => {
+    setShowNotification(lastDeletedAddress !== '');
+  }, [lastDeletedAddress]);
+
+  const handleCancel = () => {
+    if (lastDeletedAddress) {
+      dispatch(addAddress(lastDeletedAddress));
+      setTimeout(() => {
+        dispatch(deleteLastDeletedAddress());
+      }, 1000);
+    }
+  };
+
   const handleNext = () => {
     return true;
   };
+
   return (
     <div className={styles.form__page_0}>
+      {showNotification && (
+        <div className={styles.notification}>
+          <Notification
+            text="Адрес удалён"
+            btnName="Отменить"
+            onClick={handleCancel}
+            onClose={() => setShowNotification(false)}
+          />
+        </div>
+      )}
       <div className={styles.form}>
         <div className={styles.inputWrapper}>
           <FormInput
