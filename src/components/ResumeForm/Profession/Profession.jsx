@@ -9,6 +9,8 @@ import styles from './Profession.module.scss';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 
 const Profession = () => {
+  const regexProfession = /^[A-Za-zА-Яа-я0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?]*$/;
+  const regexSalary = /^\d+$/;
   const dispatch = useDispatch();
   const storeData = useSelector((state) => state.resumeData.page1);
   const [formData, setFormData] = useState({
@@ -22,12 +24,14 @@ const Profession = () => {
   const handleInputChange = (e) => {
     const { name, value } = e.target;
 
+    const updatedErrors = errors.filter((error) => error.id !== name);
+    setErrors(updatedErrors);
+
     let updatedValue = value;
     if (name === 'profession') {
       updatedValue = value.replace(/\s{2,}/g, ' ').replace(/^\s+|\s+$/g, '');
       if (updatedValue.length > 0) {
-        updatedValue =
-          updatedValue[0].toUpperCase() + updatedValue.slice(1).toLowerCase();
+        updatedValue = updatedValue[0].toUpperCase() + updatedValue.slice(1);
       }
     }
     if (name === 'salary') {
@@ -59,24 +63,24 @@ const Profession = () => {
   const validateForm = () => {
     let newErrors = [];
 
-    const regexProfession =
-      /^[A-Za-zА-Яа-я0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?]*$/;
-    const regexSalary = /^\d+$/;
     // Профессия
     if (formData.profession.trim() === '') {
       newErrors.push({
-        id: 'prof',
+        id: 'profession',
         text: 'Поле не заполнено',
       });
-    } else if (!regexProfession.test(formData.profession)) {
+    } else if (
+      !regexProfession.test(formData.profession) ||
+      !/[A-Za-zА-Яа-я]/.test(formData.profession)
+    ) {
       newErrors.push({
-        id: 'prof',
+        id: 'profession',
         text: 'Некорректное значение в поле',
       });
     }
     if (formData.profession.length > 100) {
       newErrors.push({
-        id: 'prof',
+        id: 'profession',
         text: 'Введите не более 100 символов',
       });
     }
@@ -105,8 +109,8 @@ const Profession = () => {
       e.preventDefault();
     }
 
-    const isValid = validateForm();
-    // const isValid = true;
+    // const isValid = validateForm();
+    const isValid = true;
 
     if (isValid) {
       dispatch(updatePage1(formData));
@@ -129,17 +133,18 @@ const Profession = () => {
       <div className={styles.input}>
         <div className={styles.inputWrapper}>
           <FormInput
-            id="prof"
+            id="profession"
             label="Профессия"
+            pattern={regexProfession}
             type="text"
             inputName="profession"
             value={formData.profession}
             onChange={handleInputChange}
-            className={getErrorClass('prof')}
+            className={getErrorClass('profession')}
           />
-          {errors.find((error) => error.id === 'prof') && (
+          {errors.find((error) => error.id === 'profession') && (
             <ErrorMessage
-              text={errors.find((error) => error.id === 'prof').text}
+              text={errors.find((error) => error.id === 'profession').text}
             />
           )}
         </div>
@@ -149,6 +154,7 @@ const Profession = () => {
             id="salary"
             label="Заработная плата"
             type="text"
+            pattern={regexSalary}
             inputName="salary"
             value={formData.salary}
             onChange={handleInputChange}

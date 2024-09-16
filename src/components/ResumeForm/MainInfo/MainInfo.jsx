@@ -53,6 +53,9 @@ const MainInfo = () => {
   const handleInputChange = (e) => {
     const { name, value } = e.target;
 
+    const updatedErrors = errors.filter((error) => error.id !== name);
+    setErrors(updatedErrors);
+
     let updatedValue = value;
     // чистим пробелы, дефисы и делаем заглавные буквы
     if (name === 'nameApplicant' || name === 'surnameApplicant') {
