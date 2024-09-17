@@ -4,18 +4,18 @@
 
 .progressBar {
   position: relative;
-  width: 100%; // Используйте относительную ширину
-  height: 100%; // Используйте относительную высоту
-  display: flex; // Используйте flexbox для контейнера
-  flex-direction: column; // Установите направление flexbox
+  width: 100%; 
+  height: 100%; 
+  display: flex; 
+  flex-direction: column; 
 }
 
 .progressLine {
   position: absolute;
   left: 8px;
-  top: 40px; // Начинаем с верхнего отступа
-  bottom: 50px; // Заканчиваем у нижнего отступа
-  width: 8px; // Используйте фиксированную ширину для линии, если это необходимо
+  top: 40px;
+  bottom: 50px; 
+  width: 8px; 
   background-color: #9FA1AB;
 }
 
