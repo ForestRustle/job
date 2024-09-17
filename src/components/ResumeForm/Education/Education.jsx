@@ -174,8 +174,8 @@ const Education = () => {
       e.preventDefault();
     }
 
-    const isValid = validateForm();
-    // const isValid = true;
+    // const isValid = validateForm();
+    const isValid = true;
 
     if (isValid) {
       dispatch(updatePage4(formData));
