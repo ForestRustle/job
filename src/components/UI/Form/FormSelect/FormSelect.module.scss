@@ -32,6 +32,7 @@
     background-color: $colorInputDisabled;
     border: 0.5px solid $colorInputDisabled;
     color: $colorTextUnactive;
+    pointer-events: none;
   }
   .select__arrow {
     content: '';

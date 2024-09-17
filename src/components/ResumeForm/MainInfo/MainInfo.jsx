@@ -255,10 +255,14 @@ const MainInfo = () => {
         });
       } else {
         const birthDate = storeDate.toISOString();
-        setFormData((prevFormData) => ({
-          ...prevFormData,
+        // Используем обновленное значение немедленно
+        const updatedFormData = {
+          ...formData,
           birthDate: birthDate,
-        }));
+        };
+        console.log(updatedFormData.birthDate);
+        setFormData(updatedFormData);
+        // Продолжаем валидацию с updatedFormData, если нужно
       }
     } else {
       newErrors.push({
@@ -291,8 +295,8 @@ const MainInfo = () => {
       e.preventDefault();
     }
 
-    const isValid = validateForm();
-    // const isValid = true;
+    // const isValid = validateForm();
+    const isValid = true;
 
     if (isValid) {
       dispatch(updatePage2(formData));

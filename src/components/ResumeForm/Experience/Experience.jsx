@@ -5,7 +5,6 @@ import WorkPlaceItem from './WorkPlaceItem/WorkPlaceItem';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { turnPageBack, turnPageNext } from '@/store/pageSlice';
 import { addWorkPlace } from '@/store/workPlaceSlice';
 import { updatePage3 } from '@/store/resumeDataSlice';
 import styles from './Experience.module.scss';
@@ -20,10 +19,14 @@ const Experience = () => {
   const workPlace = useSelector(({ workPlace }) => workPlace);
   const [disabled, setDisabled] = useState(false);
   const [errors, setErrors] = useState([]);
+  useEffect(() => {
+    storeData.noExperience === '' ? setDisabled(false) : setDisabled(true);
+  }, []);
 
   const handleDisabled = (e) => {
     setDisabled(!disabled);
     const value = e.target.checked ? 'Без опыта' : '';
+    value === '' ? validateForm() : setErrors([]);
     setFormData((prevFormData) => ({
       ...prevFormData,
       noExperience: value,
@@ -41,12 +44,15 @@ const Experience = () => {
 
     const regex = /^[A-Za-zА-Яа-я0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?]*$/;
 
-    // if (!formData.noExperience && formData.workPeriods.length === 0) {
-    //  newErrors.push({
-    //   id: 'experience',
-    //   text: 'Добавьте хотя бы одно место работы или выберите "Без опыта"',
-    //  });
-    // }
+    if (!formData.noExperience && formData.workPeriods.length === 0) {
+      return alert(
+        'Добавьте хотя бы одно место работы или выберите "Без опыта"'
+      );
+      // newErrors.push({
+      //   id: 'experience',
+      //   text: 'Добавьте хотя бы одно место работы или выберите "Без опыта"',
+      // });
+    }
 
     // Валидация каждого WorkPlaceItem
     formData.workPeriods.forEach((workPeriod, index) => {
@@ -177,18 +183,21 @@ const Experience = () => {
   return (
     <div className={styles.form__page3}>
       <div className={styles.formbox}>
-        <FormCheckbox
-          array={['Без опыта']}
-          nameCheckbox="experience"
-          id="experience"
-          onChange={handleDisabled}
-          selectedValues={formData.noExperience}
-        />
-        {errors.find((error) => error.id === 'experience') && (
-          <ErrorMessage
-            text={errors.find((error) => error.id === 'experience').text}
+        <div className={styles.wrapCheckbox}>
+          <FormCheckbox
+            array={['Без опыта']}
+            nameCheckbox="experience"
+            id="experience"
+            onChange={handleDisabled}
+            selectedValues={formData.noExperience}
           />
-        )}
+          {errors.find((error) => error.id === 'experience') && (
+            <ErrorMessage
+              text={errors.find((error) => error.id === 'experience').text}
+            />
+          )}
+        </div>
+
         {workPlace.workCounts.map((count) => (
           <WorkPlaceItem
             key={count}
@@ -198,6 +207,7 @@ const Experience = () => {
             formData={formData}
             setFormData={setFormData}
             errors={errors}
+            setErrors={setErrors}
           />
         ))}
         <button

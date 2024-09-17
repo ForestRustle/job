@@ -1,5 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
+import { useSelector } from 'react-redux';
 import styles from './Period.module.scss';
 import FormSelect from '@/components/UI/Form/FormSelect/FormSelect';
 
@@ -10,6 +11,7 @@ function Period({ disabled, disabledTime, onChange, value, className }) {
   for (let i = endYear; i !== startYear - 1; i--) {
     years.push(i);
   }
+  const birthDate = useSelector((state) => state.resumeData.page2.birthDate);
 
   const months = [
     'Январь',
@@ -73,6 +75,17 @@ function Period({ disabled, disabledTime, onChange, value, className }) {
         endDate = new Date(
           selectedStartYear,
           months.indexOf(selectedStartMonth)
+        );
+      }
+    }
+
+    if (birthDate && startDate) {
+      const birthDateObj = new Date(birthDate);
+      if (birthDateObj > startDate) {
+        setSelectedStartMonth('');
+        setSelectedStartYear('');
+        return alert(
+          'Дата выхода на работу не может быть раньше даты рождения'
         );
       }
     }
