@@ -5,8 +5,9 @@
   @include flex(column, flex-start, flex-start);
   gap: 32px;
   z-index: 0;
-  padding-right: 20px;
+
   .box {
+    padding-right: 20px;
     max-height: 861px;
     overflow-y: auto;
     width: 100%;

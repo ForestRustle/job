@@ -16,6 +16,7 @@ import styles from './Education.module.scss';
 
 const Education = () => {
   const dispatch = useDispatch();
+  const birthDate = useSelector((state) => state.resumeData.page2.birthDate);
   const { institutes, multiply } = useSelector(
     ({ educationPlace }) => educationPlace
   );
@@ -42,6 +43,12 @@ const Education = () => {
   ) {
     years.push(i);
   }
+  useEffect(() => {
+    storeData.educationх === 'Без опыта'
+      ? setDisabled(false)
+      : setDisabled(true);
+  }, []);
+
   const handleAddEducationPlace = (e) => {
     e.preventDefault();
     dispatch(addEducationPlace());
@@ -58,8 +65,7 @@ const Education = () => {
       ['faculty', 'speciality', 'institute'].includes(name) &&
       updatedValue.length > 0
     ) {
-      updatedValue =
-        updatedValue[0].toUpperCase() + updatedValue.slice(1).toLowerCase();
+      updatedValue = updatedValue[0].toUpperCase() + updatedValue.slice(1);
     }
 
     setFormData((prevFormData) => {
@@ -83,6 +89,12 @@ const Education = () => {
   };
 
   const handleYearChange = (value, index) => {
+    const birthDateObj = new Date(birthDate);
+    if (birthDateObj > value) {
+      return alert(
+        'Дата окончания обучения не может быть раньше даты рождения'
+      );
+    }
     setFormData((prevFormData) => {
       const newEducations = [...prevFormData.educations];
       newEducations[index] = {
@@ -100,7 +112,7 @@ const Education = () => {
   };
 
   const validateForm = () => {
-    const regex = /^[A-Za-zА-Яа-я0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?]*$/;
+    const regex = /^[A-Za-zА-Яа-яЁё0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?]*$/;
     let newErrors = [];
     if (formData.educations.length < 1) {
       setErrorClass(styles.errorInput);
@@ -228,7 +240,7 @@ const Education = () => {
                         }
                       />
                     ))}
-                    {errors.find(
+                    {/* {errors.find(
                       (error) => error.id === `education-${count}`
                     ) && (
                       <ErrorMessage
@@ -238,7 +250,7 @@ const Education = () => {
                           ).text
                         }
                       />
-                    )}
+                    )} */}
                   </div>
                 </div>
               </div>

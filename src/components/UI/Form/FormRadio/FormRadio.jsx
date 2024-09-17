@@ -17,6 +17,7 @@ function FormRadio({
           className={styles.input}
           name={nameRadio}
           type="radio"
+          checked={selectedValue === value}
           value={value}
           id={idRadio}
         />

@@ -72,7 +72,11 @@ function FormInput({
       setInputValue('');
     }
   };
-
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+    }
+  };
   const clean = () => {
     setInputValue('');
     setIsClean(false);
@@ -103,6 +107,7 @@ function FormInput({
     onFocus: handleFocus,
     onBlur: handleBlur,
     maxLength: inputName === 'phone' ? 16 : undefined,
+    onKeyDown: handleKeyDown,
   };
 
   return (

@@ -42,7 +42,7 @@ const Experience = () => {
   const validateForm = () => {
     const newErrors = [];
 
-    const regex = /^[A-Za-zА-Яа-я0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?]*$/;
+    const regex = /^[A-Za-zА-Яа-яЁё0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?]*$/;
 
     if (!formData.noExperience && formData.workPeriods.length === 0) {
       return alert(
@@ -91,7 +91,11 @@ const Experience = () => {
           text: 'Введите не более 100 символов',
         });
       }
-      if (workPeriod.company_name && !regex.test(workPeriod.company_name)) {
+      if (
+        workPeriod.company_name &&
+        (!regex.test(workPeriod.company_name) ||
+          !/[A-Za-zА-Яа-я]/.test(workPeriod.company_name))
+      ) {
         newErrors.push({
           id: `company_name_${index}`,
           text: 'Некорректное значение в поле',
@@ -104,7 +108,11 @@ const Experience = () => {
           text: 'Поле не заполнено',
         });
       }
-      if (workPeriod.profession && !regex.test(workPeriod.profession)) {
+      if (
+        workPeriod.profession &&
+        (!regex.test(workPeriod.profession) ||
+          !/[A-Za-zА-Яа-я]/.test(workPeriod.profession))
+      ) {
         newErrors.push({
           id: `profession_${index}`,
           text: 'Некорректное значение в поле',
@@ -136,7 +144,8 @@ const Experience = () => {
       }
       if (
         workPeriod.responsibilities &&
-        !regex.test(workPeriod.responsibilities)
+        (!regex.test(workPeriod.responsibilities) ||
+          !/[A-Za-zА-Яа-я]/.test(workPeriod.responsibilities))
       ) {
         newErrors.push({
           id: `responsibilities_${index}`,
@@ -155,7 +164,11 @@ const Experience = () => {
           text: 'Введите не более 1000 символов',
         });
       }
-      if (workPeriod.achievements && !regex.test(workPeriod.achievements)) {
+      if (
+        workPeriod.achievements &&
+        (!regex.test(workPeriod.achievements) ||
+          !/[A-Za-zА-Яа-я]/.test(workPeriod.achievements))
+      ) {
         newErrors.push({
           id: `achievements_${index}`,
           text: 'Некорректное значение в поле',
@@ -168,8 +181,8 @@ const Experience = () => {
   };
 
   const handleNext = () => {
-    // const isValid = true;
-    const isValid = validateForm();
+    const isValid = true;
+    // const isValid = validateForm();
     if (isValid) {
       dispatch(updatePage3(formData));
     }
