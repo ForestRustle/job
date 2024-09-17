@@ -44,9 +44,10 @@ const Education = () => {
     years.push(i);
   }
   useEffect(() => {
-    storeData.educationх === 'Без опыта'
-      ? setDisabled(false)
-      : setDisabled(true);
+    storeData.educations.length > 0 &&
+    storeData.educations[0]['education-1'] === 'Без образования'
+      ? setDisabled(true)
+      : setDisabled(false);
   }, []);
 
   const handleAddEducationPlace = (e) => {
