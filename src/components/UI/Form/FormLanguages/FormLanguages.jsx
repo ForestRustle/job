@@ -2,12 +2,13 @@
 import { addLanguage, deleteLanguage, updateLanguage } from '@/store/formDataSlice';
 import styles from './FormLanguages.module.scss';
 import { useDispatch, useSelector } from 'react-redux';
+import FormSelect from '../FormSelect/FormSelect';
 
 function FormLanguages() {
-   const dispatch = useDispatch();
+  const dispatch = useDispatch();
   const formData = useSelector(({ formData }) => formData);
-  console.log(formData);
- const languages = [
+  
+  const languages = [
     'Русский',
     'Английский',
     'Китайский',
@@ -52,7 +53,7 @@ function FormLanguages() {
         >
          
           <div className={styles.languageContainer}>
-            <div className={styles.language}>
+            {/* <div className={styles.language}>
               <select
                 className={styles.date}
                 id={`language-${index}`}
@@ -104,7 +105,41 @@ function FormLanguages() {
                   </option>
                 ))}
               </select>
-            </div>
+            </div> */}
+            <FormSelect
+              array={languages}
+              label="Язык"
+              className={styles.date}
+              id={`language-${index}`}
+              name={`language-${index}`}
+              value={language.language}
+              onChange={(selectedValue) =>
+                dispatch(
+                  updateLanguage({
+                    index,
+                    key: 'language',
+                    value: selectedValue,
+                  })
+                )
+              }
+            />
+            <FormSelect
+              array={languageLevels}
+              label="Уровень"
+              className={styles.date}
+              id={`level-${index}`}
+              name={`level-${index}`}
+              value={language.level}
+              onChange={(selectedValue) =>
+                dispatch(
+                  updateLanguage({
+                    index,
+                    key: 'level',
+                    value: selectedValue,
+                  })
+                )
+              }
+            />
             {formData.languages.length > 1 && (
               <button
                 className={styles.deletebtn}
