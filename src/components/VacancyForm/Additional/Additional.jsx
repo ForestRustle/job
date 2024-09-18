@@ -2,9 +2,12 @@ import styles from './Additional.module.scss';
 import FormButton from '@/components/UI/Form/FormButton/FormButton';
 import FormLanguages from '@/components/UI/Form/FormLanguages/FormLanguages';
 import FormRadio from '@/components/UI/Form/FormRadio/FormRadio';
+import { turnPageBack, turnPageNext } from '@/store/pageSlice';
 import { useState } from 'react';
+import { useDispatch } from 'react-redux';
 
 const Additional = () => {
+  const dispatch = useDispatch;
   const [isRadioSelected, setRadioSelected] = useState(false);
 
   const levels = [

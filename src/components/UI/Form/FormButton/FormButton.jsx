@@ -5,10 +5,15 @@ import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import styles from './FormButton.module.scss';
 import ModalPublishResume from '../../../ResumeForm/ModalPublish/ModalPublishResume';
+import { usePathname } from 'next/navigation';
 
 const FormButton = ({ themeBack, onClickNext }) => {
   const dispatch = useDispatch();
+  const pathname = usePathname();
   const { currentStep, totalSteps } = useSelector((state) => state.progress);
+
+  const lastStep = pathname.includes('createVacancy') ? totalSteps - 4 : totalSteps - 1;
+  
   const [isModalOpen, setIsModalOpen] = useState(false); // Состояние для управления видимостью модального окна
 
   const handleNext = () => {
@@ -44,7 +49,7 @@ const FormButton = ({ themeBack, onClickNext }) => {
       >
         Назад
       </button>
-      {currentStep !== totalSteps - 1 && (
+      {currentStep !== lastStep && (
         <button
           type="button"
           className={`${styles.btn} ${styles.next}`}
@@ -53,7 +58,7 @@ const FormButton = ({ themeBack, onClickNext }) => {
           Далее
         </button>
       )}
-      {currentStep === totalSteps - 1 && (
+      {currentStep === lastStep && (
         <button
           type="button"
           className={`${styles.btn} ${styles.publish}`}
