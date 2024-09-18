@@ -4,7 +4,14 @@ import { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import styles from './FormAddress.module.scss';
 
-function FormAddress({ id, onChange, className, showLabel = true, error }) {
+function FormAddress({
+  id,
+  onChange,
+  className,
+  showLabel = true,
+  error,
+  disabled,
+}) {
   const dispatch = useDispatch();
   const [selectedAddress, setSelectedAddress] = useState('');
   const handleSelectedAddress = (value) => {
