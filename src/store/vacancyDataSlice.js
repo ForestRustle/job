@@ -1,4 +1,3 @@
-import { Language } from '@mui/icons-material';
 import { createSlice } from '@reduxjs/toolkit';
 
 // Начальное состояние с данными для всех страниц
@@ -8,7 +7,11 @@ const initialState = {
     salaryMin: '',
     salaryMax: '',
     city: '',
+    checkedAddress: '',
     remoteWork: '',
+    experienceMin: '',
+    experienceMax: '',
+    noExperience: '',
     format: [],
     schedule: [],
   },

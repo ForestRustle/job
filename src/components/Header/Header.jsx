@@ -4,7 +4,11 @@ import Icons from '../Icons/Icons';
 import Filter from '../UI/Filter/Filter';
 import HeaderButton from '../UI/HeaderButton/HeaderButton';
 import { useDispatch, useSelector } from 'react-redux';
-import { toggleMode } from '@/store/modeSlice';
+import {
+  toggleMode,
+  switchToApplicant,
+  switchToEmployer,
+} from '@/store/modeSlice';
 import { toggleAuthorization } from '@/store/authorizationSlice';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
@@ -20,6 +24,9 @@ const Header = () => {
   const [headerClass, setHeaderClass] = useState(`${styles.header}`);
   const pathname = usePathname();
   useEffect(() => {
+    pathname.includes('employer')
+      ? dispatch(switchToEmployer())
+      : dispatch(switchToApplicant());
     const newHeaderClass = pathname.includes('employer/chat')
       ? `${styles.header} ${styles.employerChat}`
       : pathname.includes('createVacancy')
@@ -65,7 +72,7 @@ const Header = () => {
           <Link
             className={styles.link}
             href="/resumes"
-            onClick={() => dispatch(toggleMode())}
+            // onClick={() => dispatch(toggleMode())}
           >
             Работодателям
           </Link>
@@ -73,7 +80,7 @@ const Header = () => {
           <Link
             className={styles.link}
             href="/vacancies"
-            onClick={() => dispatch(toggleMode())}
+            // onClick={() => dispatch(toggleMode())}
           >
             Соискателям
           </Link>

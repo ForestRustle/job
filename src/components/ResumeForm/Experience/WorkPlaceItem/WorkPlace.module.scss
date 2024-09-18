@@ -6,6 +6,9 @@
   display: flex;
   @include flex(column, flex-start, flex-start);
   gap: 24px;
+  .period {
+    width: 100%;
+  }
   .period__label {
     white-space: nowrap;
     line-height: 19.2px;

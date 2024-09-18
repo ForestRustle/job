@@ -30,37 +30,52 @@ const FormAvatar = ({ accept, nameFile, onImageChange }) => {
 
   return (
     <div className={styles.box}>
-      <div
-        className={
-          imageUrl
-            ? `${styles.boxImage} ${styles.upload}`
-            : `${styles.boxImage}`
-        }
-        onClick={() => document.getElementById('fileInput').click()}
-      >
-        <input
-          className={styles.inputFile}
-          type="file"
-          id="fileInput"
-          name={nameFile}
-          accept={accept}
-          maxsize="6291456"
-          onChange={handleImageUpload}
-        />
-        {imageUrl ? (
-          <img
-            id="uploadedImage"
-            className={styles.image}
-            alt="Uploaded"
-            src={imageUrl}
+      <div className={styles.wrap_img}>
+        <div
+          className={
+            imageUrl
+              ? `${styles.boxImage} ${styles.upload}`
+              : `${styles.boxImage}`
+          }
+          onClick={() => document.getElementById('fileInput').click()}
+        >
+          <input
+            className={styles.inputFile}
+            type="file"
+            id="fileInput"
+            name={nameFile}
+            accept={accept}
+            maxsize={6 * 1024 * 1024}
+            onChange={(e) => {
+              const file = e.target.files[0];
+              if (file.size > 6 * 1024 * 1024) {
+                alert('Файл должен быть не более 6МБ');
+                return;
+              }
+              handleImageUpload(e);
+            }}
           />
-        ) : (
-          <img
-            id="uploadedImage"
-            className={styles.imageHidden}
-            alt="Uploaded"
-            src={imageUrl}
-          />
+          {imageUrl ? (
+            <img
+              id="uploadedImage"
+              className={styles.image}
+              alt="Uploaded"
+              src={imageUrl}
+            />
+          ) : (
+            <img
+              id="uploadedImage"
+              className={styles.imageHidden}
+              alt="Uploaded"
+              src={imageUrl}
+            />
+          )}
+        </div>
+        {imageUrl && (
+          <div
+            className={`${styles.boxImageReact}`}
+            onClick={() => document.getElementById('fileInput').click()}
+          ></div>
         )}
       </div>
       {imageUrl ? (

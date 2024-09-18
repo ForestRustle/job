@@ -5,7 +5,6 @@ import FormCheckbox from '@/components/UI/Form/FormCheckbox/FormCheckbox';
 import FormRadioButton from '@/components/UI/Form/FormRadioButton/FormRadioButton';
 import FormDate from '@/components/UI/Form/FormDate/FormDate';
 import FormAvatar from '@/components/UI/Form/FormAvatar/FormAvatar';
-import { turnPageBack, turnPageNext } from '@/store/pageSlice';
 import { useDispatch, useSelector } from 'react-redux';
 import { updatePage2 } from '@/store/resumeDataSlice';
 import { useState, useEffect } from 'react';
@@ -53,6 +52,9 @@ const MainInfo = () => {
   const handleInputChange = (e) => {
     const { name, value } = e.target;
 
+    const updatedErrors = errors.filter((error) => error.id !== name);
+    setErrors(updatedErrors);
+
     let updatedValue = value;
     // чистим пробелы, дефисы и делаем заглавные буквы
     if (name === 'nameApplicant' || name === 'surnameApplicant') {
@@ -60,18 +62,21 @@ const MainInfo = () => {
       if (updatedValue.length > 0) {
         updatedValue = updatedValue
           .split(' ')
-          .map(
-            (word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
-          )
+          .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
           .join(' ');
+      }
+      if (updatedValue.length > 0) {
+        updatedValue = updatedValue
+          .split('-')
+          .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+          .join('-');
       }
     }
     // чистим пробелы, дефисы и делаем заглавную букву
     if (name === 'city') {
       updatedValue = value.replace(/\s{2,}/g, ' ').replace(/^\s+|\s+$/g, '');
       if (updatedValue.length > 0) {
-        updatedValue =
-          updatedValue[0].toUpperCase() + updatedValue.slice(1).toLowerCase();
+        updatedValue = updatedValue[0].toUpperCase() + updatedValue.slice(1);
       }
     }
 
@@ -113,18 +118,23 @@ const MainInfo = () => {
     // ошибки:
     let newErrors = [];
     // регулярные выражения для проверки
-    const regexNameSurname = /^[a-zA-Zа-яА-Я\s-]*$/;
-    const regexCity = /^[a-zA-Zа-яА-Я0-9\s-]*$/;
-    const regexPhone = /^\+7\(\d{3}\)\d{3}-\d{2}-\d{2}$/;
+    const regexNameSurname = /^[a-zA-Zа-яА-ЯЁё\s-]*$/;
+    const regexCity = /^[a-zA-Zа-яА-ЯЁё0-9\s-]*$/;
+    const regexPhone =
+      /^\+7\((?:[1-9][0-9]{2}|[0-9][1-9][0-9]|[0-9]{2}[1-9])\)[0-9]{3}-[0-9]{2}-[0-9]{2}$/;
+    // const regexPhone = /^\+7\(\d{3}\)\d{3}-\d{2}-\d{2}$/;
     const regexEmail =
-      /^[a-zA-Z0-9][a-zA-Z0-9._%+-]+(?![._%+-])[a-zA-Z0-9._%+-]*@[a-zA-Z0-9]+\.[a-zA-Z0-9]+$/;
+      /^(?=.{6,})[a-zA-Z0-9](?:[a-zA-Z0-9._%+-]*[a-zA-Z0-9])?@[a-zA-Z0-9]+\.[a-zA-Z0-9]{2,254}$/;
     // проверка поле Имя
     if (formData.nameApplicant.trim() === '') {
       newErrors.push({
         id: 'name',
         text: 'Поле не заполнено',
       });
-    } else if (!regexNameSurname.test(formData.nameApplicant)) {
+    } else if (
+      !regexNameSurname.test(formData.nameApplicant) ||
+      !/[A-Za-zА-Яа-я]/.test(formData.nameApplicant)
+    ) {
       newErrors.push({
         id: 'name',
         text: 'Некорректное значение в поле',
@@ -152,7 +162,10 @@ const MainInfo = () => {
         id: 'surname',
         text: 'Поле не заполнено',
       });
-    } else if (!regexNameSurname.test(formData.surnameApplicant)) {
+    } else if (
+      !regexNameSurname.test(formData.surnameApplicant) ||
+      !/[A-Za-zА-Яа-я]/.test(formData.surnameApplicant)
+    ) {
       newErrors.push({
         id: 'surname',
         text: 'Некорректное значение в поле',
@@ -163,7 +176,7 @@ const MainInfo = () => {
       formData.surnameApplicant.endsWith('-')
     ) {
       newErrors.push({
-        id: 'name',
+        id: 'surname',
         text: 'Удалите дефисы в начале и конце строки',
       });
     }
@@ -179,7 +192,10 @@ const MainInfo = () => {
         id: 'city',
         text: 'Поле не заполнено',
       });
-    } else if (!regexCity.test(formData.city)) {
+    } else if (
+      !regexCity.test(formData.city) ||
+      !/[A-Za-zА-Яа-я]/.test(formData.city)
+    ) {
       newErrors.push({
         id: 'city',
         text: 'Некорректное значение в поле',
@@ -218,7 +234,7 @@ const MainInfo = () => {
     } else if (!regexPhone.test(formData.phone)) {
       newErrors.push({
         id: 'phone',
-        text: 'Некорректное значение в поле. Формат: +7(000)000-00-00',
+        text: 'Некорректное значение индекса',
       });
     }
     if (formData.phone.length !== 16) {
@@ -239,10 +255,14 @@ const MainInfo = () => {
         });
       } else {
         const birthDate = storeDate.toISOString();
-        setFormData((prevFormData) => ({
-          ...prevFormData,
+        // Используем обновленное значение немедленно
+        const updatedFormData = {
+          ...formData,
           birthDate: birthDate,
-        }));
+        };
+        console.log(updatedFormData.birthDate);
+        setFormData(updatedFormData);
+        // Продолжаем валидацию с updatedFormData, если нужно
       }
     } else {
       newErrors.push({

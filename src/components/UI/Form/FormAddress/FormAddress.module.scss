@@ -18,6 +18,10 @@
     &:active {
       color: $colorLinkBtnActive;
     }
+    &:disabled {
+      color: $colorTextUnactive;
+      pointer-events: none;
+    }
   }
   .cancel_button {
     margin-left: 17px;
@@ -31,11 +35,13 @@
     display: flex;
     @include flex(row, flex-start, center);
   }
+
   .select__wrapper {
     position: relative;
     width: 100%;
     max-width: 392px;
     min-width: 125px;
+
     .select {
       width: 100%;
       max-width: 392px;
@@ -67,6 +73,7 @@
         color: $colorTextUnactive;
       }
     }
+
     .select__arrow {
       content: '';
       position: absolute;
@@ -86,9 +93,18 @@
     .open {
       transform: translateY(75%) rotate(225deg);
     }
+    .disabled {
+      background-color: $colorInputDisabled;
+      border: 0.5px solid $colorInputDisabled;
+      color: $colorTextUnactive;
+      pointer-events: none;
+    }
   }
 }
-
+.disabled {
+  color: $colorTextUnactive;
+  pointer-events: none;
+}
 .menu__wrap {
   position: absolute;
   width: 100%;

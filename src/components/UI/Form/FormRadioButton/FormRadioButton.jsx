@@ -1,6 +1,6 @@
 import styles from './FormRadioButton.module.scss';
 
-function FormRadio({
+function FormRadioButton({
   label,
   nameRadio,
   valueFirst,
@@ -10,6 +10,7 @@ function FormRadio({
   labelFirst,
   labelSecond,
   onChange,
+  selectedValue,
 }) {
   return (
     <div className={styles.container}>
@@ -23,6 +24,7 @@ function FormRadio({
           type="radio"
           value={valueFirst}
           id={idFirst}
+          checked={selectedValue === valueFirst}
           onChange={onChange}
         />
         <label className={styles.label} htmlFor={idFirst}>
@@ -34,6 +36,7 @@ function FormRadio({
           type="radio"
           value={valueSecond}
           id={idSecond}
+          checked={selectedValue === valueSecond}
           onChange={onChange}
         />
         <label className={styles.label} htmlFor={idSecond}>
@@ -44,4 +47,4 @@ function FormRadio({
   );
 }
 
-export default FormRadio;
+export default FormRadioButton;

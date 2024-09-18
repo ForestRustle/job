@@ -4,8 +4,8 @@ import { nextStep, prevStep } from '@/store/progressSlice';
 import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import styles from './FormButton.module.scss';
-import ModalPublishResume from '../../../ResumeForm/ModalPublish/ModalPublishResume';
-import ModalPublishVacancy from '@/components/ResumeForm/ModalPublish/ModalPublishVacancy';
+import ModalPublishResume from '@/components/modals/ModalPublish/ModalPublishResume';
+import ModalPublishVacancy from '@/components/modals/ModalPublish/ModalPublishVacancy';
 import { usePathname } from 'next/navigation';
 
 const FormButton = ({ themeBack, onClickNext }) => {
@@ -16,7 +16,7 @@ const FormButton = ({ themeBack, onClickNext }) => {
   const isVacansyStep = Boolean(pathname.includes('createVacancy'));
   // Меняем значение последнего шага в зависивости от страницы
   const lastStep = isVacansyStep ? totalSteps - 4 : totalSteps - 1;
-  
+
   const [isModalOpen, setIsModalOpen] = useState(false); // Состояние для управления видимостью модального окна
 
   const handleNext = () => {
@@ -71,7 +71,14 @@ const FormButton = ({ themeBack, onClickNext }) => {
           Опубликовать
         </button>
       )}
-      {isVacansyStep ?  <ModalPublishResume open={isModalOpen} handleClose={handleCloseModal} /> :  <ModalPublishVacancy open={isModalOpen} handleClose={handleCloseModal} />}
+      {isVacansyStep ? (
+        <ModalPublishResume open={isModalOpen} handleClose={handleCloseModal} />
+      ) : (
+        <ModalPublishVacancy
+          open={isModalOpen}
+          handleClose={handleCloseModal}
+        />
+      )}
     </div>
   );
 };
