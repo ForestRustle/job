@@ -460,23 +460,7 @@ const Additional = () => {
               )
             }
           />
-          <FormInput
-            id={`portfolio-description-${index}`}
-            label="Описание"
-            type="text"
-            inputName={`portfolio-description-${index}`}
-            value={portfolio.description}
-            onChange={(e) =>
-              dispatch(
-                updatePortfolio({
-                  index,
-                  key: 'description',
-                  value: e.target.value,
-                })
-              )
-            }
-          />
-{/* Прикрепить файл */}
+          {/* Прикрепить файл */}
 <button
     onClick={(e) => handleClickFileInput(e, `portfolio-upload-${index}`)}
     className={styles.attachmentButton}
@@ -490,7 +474,7 @@ const Additional = () => {
                 type="button"
                 className={styles.removeFileButton}
                 onClick={(e) => {
-                    e.stopPropagation(); // Prevent the click event from bubbling up
+                    e.stopPropagation();
                     handleRemoveFile('portfolio', index);
                 }}
             >
@@ -519,6 +503,23 @@ const Additional = () => {
         handleFileChange(e, index, 'portfolio');
     }}
 />
+          <FormInput
+            id={`portfolio-description-${index}`}
+            label="Описание"
+            type="text"
+            inputName={`portfolio-description-${index}`}
+            value={portfolio.description}
+            onChange={(e) =>
+              dispatch(
+                updatePortfolio({
+                  index,
+                  key: 'description',
+                  value: e.target.value,
+                })
+              )
+            }
+          />
+
           <button
             id="addPortfolioButton"
             onClick={handleAddPortfolio}
