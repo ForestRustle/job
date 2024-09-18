@@ -1,9 +1,3 @@
-import Button from "@mui/material/Button";
-import Dialog from "@mui/material/Dialog";
-import DialogActions from "@mui/material/DialogActions";
-import DialogContent from "@mui/material/DialogContent";
-import DialogContentText from "@mui/material/DialogContentText";
-import DialogTitle from "@mui/material/DialogTitle";
 import { useEffect } from "react";
 import styles from "./ModalPublishResume.module.scss";
 
@@ -25,38 +19,34 @@ const ModalPublishResume = ({ open, handleClose }) => {
       document.body.style.width = "";
     };
   }, [open]);
+
+  if (!open) return null;
+
   return (
-    <Dialog
-      open={open}
-      onClose={handleClose}
-      aria-labelledby="alert-dialog-title"
-      aria-describedby="alert-dialog-description"
-      PaperProps={{
-        className: styles.modalDialog,
-      }}
-    >
-      <DialogTitle id="alert-dialog-title" className={styles.modalDialogTitle}>
-        Резюме создано
-      </DialogTitle>
-      <DialogContent>
-        <DialogContentText
-          id="alert-dialog-description"
-          className={styles.modalDialogText}
-        >
-          После модерации Вам придёт уведомление
-        </DialogContentText>
-      </DialogContent>
-      <DialogActions className={styles.modalDialogActions}>
-        <Button className={`${styles.modalDialogButton} ${styles.backButton}`}>
-          <span className={styles.firstLetter}>Н</span>а главную
-        </Button>
-        <Button
-          className={`${styles.modalDialogButton} ${styles.resumeButton}`}
-        >
-          <span className={styles.firstLetter}>С</span>мотреть резюме
-        </Button>
-      </DialogActions>
-    </Dialog>
+    <div className={styles.modalOverlay} onClick={handleClose}>
+      <div className={styles.modalDialog} onClick={(e) => e.stopPropagation()}>
+        <h2 id="alert-dialog-title" className={styles.modalDialogTitle}>
+          Резюме создано
+        </h2>
+        <div className={styles.modalDialogContent}>
+          <p id="alert-dialog-description" className={styles.modalDialogText}>
+            После модерации Вам придёт уведомление
+          </p>
+        </div>
+        <div className={styles.modalDialogActions}>
+          <button
+            className={`${styles.modalDialogButton} ${styles.backButton}`}
+          >
+            <span className={styles.firstLetter}>Н</span>а главную
+          </button>
+          <button
+            className={`${styles.modalDialogButton} ${styles.resumeButton}`}
+          >
+            <span className={styles.firstLetter}>С</span>мотреть резюме
+          </button>
+        </div>
+      </div>
+    </div>
   );
 };
 
