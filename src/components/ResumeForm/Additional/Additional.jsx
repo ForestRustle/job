@@ -67,6 +67,26 @@ const Additional = () => {
     }
   };
 
+  const handleChange = (e, index, key) => {
+    let value = e.target.value;
+    
+    value = value.trim();
+    
+    value = value.replace(/\s{2,}/g, ' ');
+  
+    const capitalizedValue = value.charAt(0).toUpperCase() + value.slice(1);
+    
+    dispatch(
+      updateCourse({
+        index,
+        key,
+        value: capitalizedValue,
+      })
+    );
+  };
+  
+  
+
   const handleDeleteCourse = (index) => {
     if (formData.courses.length > 1) {
       dispatch(deleteCourse(index));
@@ -290,9 +310,7 @@ const Additional = () => {
             value={course.institute}
             isCleanedInput={true}
             onChange={(e) =>
-              dispatch(
-                updateCourse({ index, key: 'institute', value: e.target.value })
-              )
+              handleChange(e, index, 'institute')
             }
           />
           <FormInput
@@ -303,9 +321,7 @@ const Additional = () => {
             value={course.faculty}
             isCleanedInput={true}
             onChange={(e) =>
-              dispatch(
-                updateCourse({ index, key: 'faculty', value: e.target.value })
-              )
+              handleChange(e, index, 'faculty')
             }
           />
           <FormInput
@@ -316,13 +332,7 @@ const Additional = () => {
             value={course.speciality}
             isCleanedInput={true}
             onChange={(e) =>
-              dispatch(
-                updateCourse({
-                  index,
-                  key: 'speciality',
-                  value: e.target.value,
-                })
-              )
+              handleChange(e, index, 'speciality')
             }
           />
           <div className={styles.year}>
