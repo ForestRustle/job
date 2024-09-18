@@ -181,8 +181,8 @@ const Experience = () => {
   };
 
   const handleNext = () => {
-    const isValid = true;
-    // const isValid = validateForm();
+    // const isValid = true;
+    const isValid = validateForm();
     if (isValid) {
       dispatch(updatePage3(formData));
     }
