@@ -2,9 +2,10 @@ import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
     languages: [{ language: '', level: '' }],
-    courses: [{ institute: '', faculty: '', speciality: '', year: '' }],
-    portfolios: [{ link: '', description: '' }],
+    courses: [{ institute: '', faculty: '', speciality: '', year: '', certificate: null }],
+    portfolios: [{ link: '', description: '', file: null }],
 };
+
 
 const formDataSlice = createSlice({
     name: 'formData',
@@ -21,7 +22,7 @@ const formDataSlice = createSlice({
             state.languages.splice(action.payload, 1);
         },
         addCourse: (state) => {
-            state.courses.push({ institute: '', faculty: '', speciality: '', year: '' });
+            state.courses.push({ institute: '', faculty: '', speciality: '', year: '', certificate: null });
         },
         updateCourse: (state, action) => {
             const { index, key, value } = action.payload;
@@ -31,7 +32,7 @@ const formDataSlice = createSlice({
             state.courses.splice(action.payload, 1);
         },
         addPortfolio: (state) => {
-            state.portfolios.push({ link: '', description: '' });
+            state.portfolios.push({ link: '', description: '', file: null });
         },
         updatePortfolio: (state, action) => {
             const { index, key, value } = action.payload;
@@ -40,8 +41,25 @@ const formDataSlice = createSlice({
         deletePortfolio: (state, action) => {
             state.portfolios.splice(action.payload, 1);
         },
+        setCertificateFile: (state, action) => {
+            const { index, file } = action.payload;
+            state.courses[index].certificate = file;
+        },
+        setPortfolioFile: (state, action) => {
+            const { index, file } = action.payload;
+            state.portfolios[index].file = file;
+        },
+        removeCertificateFile: (state, action) => {
+            const { index } = action.payload;
+            state.courses[index].certificate = null;
+        },
+        removePortfolioFile: (state, action) => {
+            const { index } = action.payload;
+            state.portfolios[index].file = null;
+        },
     },
 });
+
 
 export const {
     addLanguage,
@@ -54,6 +72,7 @@ export const {
     updatePortfolio,
     deletePortfolio,
 } = formDataSlice.actions;
+
 
 export default formDataSlice.reducer;
 
