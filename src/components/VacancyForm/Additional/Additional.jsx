@@ -9,24 +9,34 @@ import { useDispatch } from 'react-redux';
 const Additional = () => {
   const dispatch = useDispatch;
   const [isRadioSelected, setRadioSelected] = useState(false);
-
+  const [errRadio, setErrRadio] = useState(false);
+  // const lableRadio = document.getElementById("lableRadio");
   const levels = [
     "Среднее", 
     "Среднее специальное",
     "Высшее", 
     "Не требуется"
   ];
-
+  const hendlePublic = () => {
+    if(isRadioSelected) {
+      setErrRadio(false)
+      // lableRadio.styles = "styles.label__title_err"
+      return true}
+    else {
+      setErrRadio(true);
+      return false}
+  }
   return (
     <div className={styles.rightBlock}>
       <div className={styles.rightBlock__education}>
-        <label className={styles.label__title}>Уровень образования кандидата</label>
+        <label id='lableRadio' className={errRadio? styles.label__title_err : styles.label__title}>Уровень образования кандидата</label>
           {levels.map((level, index) => (
             <FormRadio
               key={`${index}`}
               label={level}
               idRadio={`education-${index}`}
               nameRadio={`education-`}
+              onChange={() => setRadioSelected(true)}
               value={level}
             />
           ))}
@@ -38,9 +48,7 @@ const Additional = () => {
         <FormButton 
          nameButtonBack="Назад"
          nameButtonNext="Отправить"
-         onClickNext={() => {
-          dispatch(turnPageNext());
-        }}
+         onClickNext={() => hendlePublic()}
         onClickBack={() => {
           dispatch(turnPageBack());
         }}

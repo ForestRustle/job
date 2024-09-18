@@ -17,8 +17,15 @@
    text-align: left;
    font-weight: 500;
    margin-bottom: 4px;
-   // color: $colorTextError;
-
+}
+.label__title_err {
+   font-family: Fira Sans;
+   font-size: 16px;
+   line-height: 19.2px;
+   text-align: left;
+   font-weight: 500;
+   margin-bottom: 4px;
+   color: $colorTextError;
 }
 .rightBlock__languages{
    margin-bottom: 32px;
