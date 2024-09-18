@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { deleteAddress, addAddress } from '@/store/addressSlice';
 import FormInput from '@/components/UI/Form/FormInput/FormInput';
 
-function FormAddress({ id, onChange, className }) {
+function FormAddress({ id, onChange, className, disabled }) {
   const dispatch = useDispatch();
   const [selectedAddress, setSelectedAddress] = useState('');
   const handleSelectedAddress = (value) => {
@@ -34,7 +34,7 @@ function FormAddress({ id, onChange, className }) {
     };
   }, [selectWrapperRef]);
   const handleSelectClick = () => {
-    setIsOpen(!isOpen);
+    !disabled && setIsOpen(!isOpen);
   };
 
   const storeData = useSelector((state) => state.addresses.addresses);
@@ -66,7 +66,13 @@ function FormAddress({ id, onChange, className }) {
   }, [newAddress]);
   return (
     <div className={styles.addressBlock}>
-      <label className={styles.label} htmlFor="address">
+      <label
+        // className={styles.label}
+        className={
+          disabled ? `${styles.label} ${styles.disabled}` : `${styles.label} `
+        }
+        htmlFor="address"
+      >
         Адрес
       </label>
       <div className={styles.address__selectbox}>
@@ -77,7 +83,11 @@ function FormAddress({ id, onChange, className }) {
           id="address"
         >
           <div
-            className={`${styles.select} ${className}`}
+            className={
+              disabled
+                ? `${styles.select} ${styles.disabled} ${className}`
+                : `${styles.select} ${className}`
+            }
             onClick={handleChange}
             id="currentAddress"
           >
@@ -125,9 +135,10 @@ function FormAddress({ id, onChange, className }) {
         </div>
         {createAddress ? null : (
           <button
+            disabled={disabled}
             className={styles.button}
             onClick={() => {
-              setCreateAddress(true);
+              !disabled && setCreateAddress(true);
             }}
           >
             Добавить адрес

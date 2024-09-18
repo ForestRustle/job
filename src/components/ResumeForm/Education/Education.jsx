@@ -149,10 +149,15 @@ const Education = () => {
               id: `${field}-${count}`,
               text: 'Некорректное значение поля',
             });
+          } else if (field === 'institute' && education[field].length > 100) {
+            newErrors.push({
+              id: `${field}-${count}`,
+              text: 'Введите не более 100 символов',
+            });
           } else if (education[field].length > 50) {
             newErrors.push({
               id: `${field}-${count}`,
-              text: 'Ввдедите не более 50 символов',
+              text: 'Введите не более 50 символов',
             });
           }
         });

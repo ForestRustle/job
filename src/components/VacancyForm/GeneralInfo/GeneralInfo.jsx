@@ -10,17 +10,28 @@ import FormSelect from '@/components/UI/Form/FormSelect/FormSelect';
 import Notification from '@/components/UI/Notification/Notification';
 
 const GeneralInfo = () => {
-  // const [formData, setFormData] = useState({
-  //   profession: storeData.profession || '',
-  //   salary: { min: '', max: '' },
-  //   sity: storeData.sity || '',
-  //   format: storeData.format || [],
-  // });
   const dispatch = useDispatch();
+  const [disabledCity, setDisabledCity] = useState(false);
+  const [disabledExperience, setDisabledExperience] = useState(false);
   const [showNotification, setShowNotification] = useState(false);
   const lastDeletedAddress = useSelector(
     (state) => state.addresses.lastDeletedAddress
   );
+  const storeData = useSelector((state) => state.vacancyData.page0);
+  const [formData, setFormData] = useState({
+    profession: storeData.profession || '',
+    salaryMin: storeData.salaryMin || '',
+    salaryMax: storeData.salaryMax || '',
+    city: storeData.city || '',
+    checkedAddress: storeData.checkedAddress || '',
+    remoteWork: storeData.remoteWork || '',
+    experienceMin: storeData.experienceMin || '',
+    experienceMax: storeData.experienceMax || '',
+    noExperience: storeData.noExperience || '',
+    format: storeData.format || [],
+    schedule: storeData.schedule || [],
+  });
+  const [errors, setErrors] = useState([]);
 
   useEffect(() => {
     setShowNotification(lastDeletedAddress !== '');
@@ -34,7 +45,10 @@ const GeneralInfo = () => {
       }, 1000);
     }
   };
-
+  const handleCheckboxChange = (name, value) => {
+    name === 'remoteWork' && setDisabledCity(!disabledCity);
+    name === 'noexperience' && setDisabledExperience(!disabledExperience);
+  };
   const handleNext = () => {
     return true;
   };
@@ -105,6 +119,7 @@ const GeneralInfo = () => {
               label="Город"
               type="text"
               inputName="city"
+              disabled={disabledCity}
               // value={formData.city}
               // onChange={handleInputChange}
               // className={getErrorClass('city')}
@@ -120,12 +135,12 @@ const GeneralInfo = () => {
             nameCheckbox="remoteWork"
             id="remoteWork"
             // selectedValues={formData.remoteWork}
-            // onChange={(value) => handleCheckboxChange('remoteWork', value)}
+            onChange={(value) => handleCheckboxChange('remoteWork', value)}
             // className={getErrorClass('remoteWork')}
           />
         </div>
         <div className={styles.inputWrapper}>
-          <FormAddress />
+          <FormAddress disabled={disabledCity} />
           {/* {errors.find((error) => error.id === 'salary') && (
             <ErrorMessage
               text={errors.find((error) => error.id === 'salary').text}
@@ -134,7 +149,15 @@ const GeneralInfo = () => {
         </div>
         <div className={styles.inputWrapper}>
           <div className={styles.wrap}>
-            <label className={styles.label}>Опыт работы</label>
+            <label
+              className={
+                disabledExperience
+                  ? `${styles.label} ${styles.disabled}`
+                  : `${styles.label} `
+              }
+            >
+              Опыт работы
+            </label>
             <div className={styles.box}>
               <FormInput
                 // limit="от"
@@ -142,6 +165,7 @@ const GeneralInfo = () => {
                 type="text"
                 inputName="experience"
                 placeholder="от, лет"
+                disabled={disabledExperience}
                 // value={formData.salary}
                 // onChange={handleInputChange}
                 // className={getErrorClass('salary')}
@@ -151,6 +175,7 @@ const GeneralInfo = () => {
                 id="experience"
                 type="text"
                 inputName="experience"
+                disabled={disabledExperience}
                 placeholder="до, лет"
                 // value={formData.salary}
                 // onChange={handleInputChange}
@@ -159,9 +184,9 @@ const GeneralInfo = () => {
             </div>
             <FormCheckbox
               array={['Без опыта']}
-              nameCheckbox="experience"
-              id="experience"
-              // onChange={handleDisabled}
+              nameCheckbox="noexperience"
+              id="noexperience"
+              onChange={(value) => handleCheckboxChange('noexperience', value)}
               // selectedValues={formData.noExperience}
             />
           </div>
