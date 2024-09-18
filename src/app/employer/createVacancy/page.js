@@ -29,8 +29,9 @@ import Nav from "@/components/Nav/Nav";
 import ProgressBarV from "@/components/VacancyForm/ProgressBar/ProgressBarV";
 import VacancyForm from "@/components/VacancyForm/VacancyForm";
 import { useEffect, useState } from "react";
-import ModalCompanyInfo from "../../../components/Modals/ModalCompanyInfo";
-import ModalFillCompanyInfo from "../../../components/Modals/ModalFillCompanyInfo";
+
+import ModalCompanyInfo from "@/components/modals/ModalCompanyInfo";
+import ModalFillCompanyInfo from "@/components/modals/ModalFillCompanyInfo";
 import styles from "./page.module.scss";
 
 const CreateVacancyPage = () => {
