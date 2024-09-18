@@ -248,6 +248,7 @@ const Additional = () => {
           <button
             id="addLanguageButton"
             onClick={handleAddLanguage}
+            type="button"
             className={styles.addButton}
           >
             Добавить язык
@@ -359,6 +360,7 @@ const Additional = () => {
               onClick={(e) =>
                 handleClickFileInput(e, `certificate-upload-${index}`)
               }
+              type="button"
               className={styles.attachmentButton}
             >
               <img src="/images/form/clip.svg" alt="Attachment" />
@@ -399,6 +401,7 @@ const Additional = () => {
           <button
             id="addCourseButton"
             onClick={handleAddCourse}
+            type="button"
             className={styles.addButton}
           >
             Добавить курс
@@ -468,6 +471,7 @@ const Additional = () => {
               handleClickFileInput(e, `portfolio-upload-${index}`)
             }
             className={styles.attachmentButton}
+            type="button"
           >
             <img src="/images/form/clip.svg" alt="Attachment" />
             {portfolioFile ? (
@@ -506,6 +510,7 @@ const Additional = () => {
           <button
             id="addPortfolioButton"
             onClick={handleAddPortfolio}
+            type="button"
             className={styles.addButton}
           >
             Добавить портфолио
