@@ -6,7 +6,7 @@ import styles from './FormAddress.module.scss';
 
 function FormAddress({
   id,
-  onChange,
+  // onChange,
   className,
   showLabel = true,
   error,
