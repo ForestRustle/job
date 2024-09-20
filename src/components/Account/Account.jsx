@@ -14,7 +14,7 @@ const ApplicantAccount = () => {
 
   return (
     <form className={styles.form}>
-      {page === 0 && <About />}
+      {page === 0 && <Support />}
       {page === 1 && <Notifications />}
       {page === 2 && <Security />}
       {page === 3 && <Support />}

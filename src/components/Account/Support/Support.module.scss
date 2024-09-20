@@ -1,2 +1,50 @@
 @import '@/variables';
 @import '@/template';
+
+.container {
+   width: 752px;
+   height: 230px;
+   display: flex;
+   flex-direction: column;
+   gap: 24px;
+}
+.content {
+   width: 752px;
+   height: 230px;
+   display: flex;
+   flex-direction: column;
+   gap: 24px;
+   .content__addBox {
+      width: 407px;
+      height: 19px;
+      gap: 12px;
+   }
+}
+.inputBox {
+   width: 736px;
+   height: 187px;
+   display: flex;
+   flex-direction: column;
+   gap: 8px;
+   border-radius: 10px;
+   .inputBox__lable {
+      font-family: Fira Sans;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 19.2px;
+      text-align: left;
+   }
+   .inputBox__input {
+      // width: 736px;
+      // height: 160px;
+      // padding: 16px 12px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-radius: 10px;
+      background: #F4F7FF;
+      &:placeholder {
+         justify-content: flex-start;
+      }
+   }
+}
