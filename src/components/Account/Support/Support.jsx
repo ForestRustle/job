@@ -15,8 +15,8 @@ const Support = () => {
 
   return <div className={styles.container}>
     <div className={styles.content}>
-      <div className={styles.inputBox}>
-        <label className={styles.inputBox__lable}>Отправить сообщение в службу поддержки</label>
+      <div className={styles.content__inputBox}>
+        <label className={styles.content__inputBox__lable}>Отправить сообщение в службу поддержки</label>
         <FormInput 
           type="text"
           placeholder="Введите не менее 50 символов"
@@ -25,9 +25,16 @@ const Support = () => {
           rows="7"
         />
       </div>
-      <FormButtonSend value="Отправить" handleClick={handleClick}/>
+      <div className={styles.content__addBox}>
+        <button className={styles.content__addBox__btn}>Прикрепить файл</button>
+        <p className={styles.content__addBox__p}>jpg, png, не более 5 Мб</p>
+      </div>
+      <div className={styles.content__addBox}>
+        <button className={styles.content__addBox__btn}>Имя файла</button>
+        <button className={styles.content__addBox__btn_del}></button>
+      </div>
     </div>
-    
+    <FormButtonSend value="Отправить" handleClick={handleClick}/>    
   </div>;
 };
 
