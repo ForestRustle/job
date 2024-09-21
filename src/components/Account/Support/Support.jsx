@@ -4,11 +4,14 @@ import React from 'react';
 import styles from './Support.module.scss';
 import { useSelector, useDispatch } from 'react-redux';
 import FormInput from '@/components/UI/Form/FormText/FormText';
-import FormButton from '@/components/UI/Form/FormButton/FormButton';
+import FormButtonSend from '@/components/UI/Form/FormButtonSend/FormButtonSend';
 
 const Support = () => {
   const page = useSelector((state) => state.page);
   const dispatch = useDispatch();
+  const handleClick = () => {
+    console.log("Click!");
+  }
 
   return <div className={styles.container}>
     <div className={styles.content}>
@@ -22,11 +25,8 @@ const Support = () => {
           rows="7"
         />
       </div>
-      <div className={styles.content__addBox}>
-      </div>
-      
+      <FormButtonSend value="Отправить" handleClick={handleClick}/>
     </div>
-    <FormButton />
     
   </div>;
 };

@@ -17,7 +17,7 @@ const ApplicantAccount = () => {
       {page === 0 && <Support />}
       {page === 1 && <Notifications />}
       {page === 2 && <Security />}
-      {page === 3 && <Support />}
+      {page === 3 && <About />}
     </form>
   );
 };
