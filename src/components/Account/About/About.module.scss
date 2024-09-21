@@ -1,2 +1,105 @@
-@import '@/variables';
-@import '@/template';
+@import "@/template";
+@import "@/variables";
+
+.formCard {
+  display: flex;
+  flex-direction: column;
+  gap: 24;
+
+  .formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0.5rem 1rem;
+  }
+
+  .label {
+    color: $colorTextUnactive;
+    font-family: $font;
+    font-size: 16px;
+    font-weight: 400;
+  }
+
+  .input {
+    color: rgb(19, 19, 21);
+    font-family: $font;
+    font-size: 16px;
+    font-weight: 400;
+    border: none;
+    outline: none;
+    width: 100%;
+    border-radius: 10px;
+    background-color: rgb(244, 247, 255);
+    max-width: 392px;
+    height: 46px;
+    padding: 8px 16px;
+
+    &.error {
+      border-color: rgb(213, 39, 39);
+    }
+  }
+
+  .errorMessage {
+    display: flex;
+    align-items: center;
+    margin-top: 4px;
+
+    .errorIcon {
+      width: 16px;
+      height: 16px;
+      margin-right: 8px;
+    }
+
+    .errorText {
+      color: rgb(213, 39, 39);
+      font-family: $font;
+      font-size: 14px;
+    }
+  }
+}
+
+.button {
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-family: $font;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 16px;
+
+  &.save {
+    background-color: $colorButtonDark;
+    color: $colorTextLight;
+    border: none;
+
+    &:hover {
+      background-color: $colorButtonDarkHover;
+    }
+
+    &:active {
+      background-color: $colorButtonDarkActive;
+    }
+  }
+
+  &.cancel {
+    border: 0.5px solid $colorButtonBorder;
+    color: $colorText;
+    background-color: $colorButtonLight;
+
+    &:hover {
+      background-color: $colorButtonLightHover;
+    }
+
+    &:active {
+      background-color: #e7edff;
+    }
+  }
+}
+
+.notification {
+  background-color: #f0f9f0;
+  color: #2e662e;
+  border: 1px solid #c8e5c8;
+  padding: 1rem;
+  border-radius: 5px;
+  margin-bottom: 1rem;
+}
