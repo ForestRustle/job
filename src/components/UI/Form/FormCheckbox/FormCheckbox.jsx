@@ -22,7 +22,7 @@ function FormCheckbox({
             <div className={styles.customCheckbox}>
               <input
                 id={`${id}-${index}`}
-                className={styles.input}
+                className={styles.input_checkbox}
                 type="checkbox"
                 name={nameCheckbox}
                 value={item}

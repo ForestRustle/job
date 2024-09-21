@@ -30,8 +30,7 @@ const PersonalInfo = ({ about }) => {
     if (name === 'about') {
       updatedValue = value.replace(/\s{2,}/g, ' ').replace(/^\s+|\s+$/g, '');
       if (updatedValue.length > 0) {
-        updatedValue =
-          updatedValue[0].toUpperCase() + updatedValue.slice(1).toLowerCase();
+        updatedValue = updatedValue[0].toUpperCase() + updatedValue.slice(1);
       }
     }
     setFormData((prevFormData) => ({
@@ -75,8 +74,8 @@ const PersonalInfo = ({ about }) => {
   };
 
   const handleNext = () => {
-    // const isValid = true;
-    const isValid = validateForm();
+    const isValid = true;
+    // const isValid = validateForm();
     if (isValid) {
       dispatch(updatePage6(formData));
     }

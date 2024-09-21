@@ -1,3 +1,4 @@
+import { usePathname } from 'next/navigation';
 import styles from './FormSelect.module.scss';
 import { useState, useEffect, useRef } from 'react';
 
@@ -13,8 +14,18 @@ function FormSelect({
   bottom,
   value,
 }) {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const selectWrapperRef = useRef(null);
+  const[selectClass, setSelectClass] = useState(`${styles.select}`);
+
+  useEffect(() => {
+    const newSelectClass = pathname.includes('createVacancy')
+    ? `${styles.select__wrapper_vacancy}`
+    : `${styles.select__wrapper}`
+  
+    setSelectClass(newSelectClass);
+  }, [pathname])
 
   const handleChange = (selectedItem) => {
     setIsOpen(false);
@@ -47,7 +58,7 @@ function FormSelect({
   return (
     <div
       ref={selectWrapperRef}
-      className={styles.select__wrapper}
+      className={selectClass}
       onClick={handleSelectClick}
     >
       <div

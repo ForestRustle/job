@@ -36,6 +36,12 @@
       gap: 13%;
     }
   }
+  .notification {
+    z-index: 20;
+    position: absolute;
+    top: 128px;
+    right: 0;
+  }
 }
 .errorInput {
   border-color: $colorInputBorderError !important;
@@ -45,4 +51,8 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
+}
+.disabled {
+  color: $colorTextUnactive;
+  pointer-events: none;
 }

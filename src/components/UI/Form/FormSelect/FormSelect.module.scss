@@ -11,6 +11,62 @@
     height: 46px;
     padding-right: 40px;
     display: flex;
+    align-items: center;
+    align-content: center;
+    @include flex(column, center, flex-start);
+    background-color: $colorInput;
+    border: 0.5px solid $colorInput;
+    border-radius: 10px;
+    @include font(16px, $colorText, 400);
+    text-align: left;
+    appearance: none;
+    cursor: pointer;
+
+    &:focus {
+      outline: none;
+      border: 0.5px solid $colorInputBorderActive;
+    }
+  }
+  
+  .active {
+    border: 0.5px solid $colorInputBorderActive;
+  }
+  .disabled {
+    background-color: $colorInputDisabled;
+    border: 0.5px solid $colorInputDisabled;
+    color: $colorTextUnactive;
+  }
+  .select__arrow {
+    content: '';
+    position: absolute;
+    right: 23px;
+    top: 39%;
+    width: 6.5px;
+    height: 6.5px;
+    border: solid $colorArrow;
+    border-width: 0 1px 1px 0;
+    transform: rotate(135deg) scaleY(-1);
+    pointer-events: none;
+    transition: transform 0.3s ease;
+  }
+
+  .open {
+    transform: translateY(75%) rotate(225deg);
+  }
+}
+
+.select__wrapper_vacancy {
+  position: relative;
+  display: inline-block;
+  .select {
+    width: 182px;
+    height: 46px;
+    padding: 8px 16px 8px 16px;
+    border-radius: 10px;
+    padding-right: 40px;
+    display: flex;
+    align-items: center;
+    align-content: center;
     @include flex(column, center, flex-start);
     background-color: $colorInput;
     border: 0.5px solid $colorInput;
@@ -32,6 +88,7 @@
     background-color: $colorInputDisabled;
     border: 0.5px solid $colorInputDisabled;
     color: $colorTextUnactive;
+    pointer-events: none;
   }
   .select__arrow {
     content: '';

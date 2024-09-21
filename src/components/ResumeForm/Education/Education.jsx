@@ -16,6 +16,7 @@ import styles from './Education.module.scss';
 
 const Education = () => {
   const dispatch = useDispatch();
+  const birthDate = useSelector((state) => state.resumeData.page2.birthDate);
   const { institutes, multiply } = useSelector(
     ({ educationPlace }) => educationPlace
   );
@@ -42,6 +43,13 @@ const Education = () => {
   ) {
     years.push(i);
   }
+  useEffect(() => {
+    storeData.educations.length > 0 &&
+    storeData.educations[0]['education-1'] === 'Без образования'
+      ? setDisabled(true)
+      : setDisabled(false);
+  }, []);
+
   const handleAddEducationPlace = (e) => {
     e.preventDefault();
     dispatch(addEducationPlace());
@@ -58,8 +66,7 @@ const Education = () => {
       ['faculty', 'speciality', 'institute'].includes(name) &&
       updatedValue.length > 0
     ) {
-      updatedValue =
-        updatedValue[0].toUpperCase() + updatedValue.slice(1).toLowerCase();
+      updatedValue = updatedValue[0].toUpperCase() + updatedValue.slice(1);
     }
 
     setFormData((prevFormData) => {
@@ -83,6 +90,12 @@ const Education = () => {
   };
 
   const handleYearChange = (value, index) => {
+    const birthDateObj = new Date(birthDate);
+    if (birthDateObj > value) {
+      return alert(
+        'Дата окончания обучения не может быть раньше даты рождения'
+      );
+    }
     setFormData((prevFormData) => {
       const newEducations = [...prevFormData.educations];
       newEducations[index] = {
@@ -100,7 +113,7 @@ const Education = () => {
   };
 
   const validateForm = () => {
-    const regex = /^[A-Za-zА-Яа-я0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?]*$/;
+    const regex = /^[A-Za-zА-Яа-яЁё0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?]*$/;
     let newErrors = [];
     if (formData.educations.length < 1) {
       setErrorClass(styles.errorInput);
@@ -136,10 +149,15 @@ const Education = () => {
               id: `${field}-${count}`,
               text: 'Некорректное значение поля',
             });
+          } else if (field === 'institute' && education[field].length > 100) {
+            newErrors.push({
+              id: `${field}-${count}`,
+              text: 'Введите не более 100 символов',
+            });
           } else if (education[field].length > 50) {
             newErrors.push({
               id: `${field}-${count}`,
-              text: 'Ввдедите не более 50 символов',
+              text: 'Введите не более 50 символов',
             });
           }
         });
@@ -228,7 +246,7 @@ const Education = () => {
                         }
                       />
                     ))}
-                    {errors.find(
+                    {/* {errors.find(
                       (error) => error.id === `education-${count}`
                     ) && (
                       <ErrorMessage
@@ -238,7 +256,7 @@ const Education = () => {
                           ).text
                         }
                       />
-                    )}
+                    )} */}
                   </div>
                 </div>
               </div>

@@ -49,7 +49,6 @@
   display: flex;
   @include flex(column, flex-start, flex-start);
   gap: 32px;
-
   .box {
     width: 100%;
     display: flex;
@@ -75,4 +74,7 @@
   flex-direction: column;
   gap: 4px;
   margin-bottom: 20px;
+}
+.aboutSection {
+  padding-right: 20px;
 }

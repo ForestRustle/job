@@ -4,7 +4,14 @@ import { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import styles from './FormAddress.module.scss';
 
-function FormAddress({ id, onChange, className, showLabel = true, error }) {
+function FormAddress({
+  id,
+  // onChange,
+  className,
+  showLabel = true,
+  error,
+  disabled,
+}) {
   const dispatch = useDispatch();
   const [selectedAddress, setSelectedAddress] = useState('');
   const handleSelectedAddress = (value) => {
@@ -35,12 +42,10 @@ function FormAddress({ id, onChange, className, showLabel = true, error }) {
     };
   }, [selectWrapperRef]);
   const handleSelectClick = () => {
-    setIsOpen(!isOpen);
+    !disabled && setIsOpen(!isOpen);
   };
 
-  //стор с адресами
-
-  const storeData = useSelector((state) => state.addresses);
+  const storeData = useSelector((state) => state.addresses.addresses);
   const [newAddress, setNewAddress] = useState('');
   const addresses =
     storeData.length !== 0
@@ -58,13 +63,25 @@ function FormAddress({ id, onChange, className, showLabel = true, error }) {
     }
     setNewAddress(updatedValue);
   };
+  const handleDeleteAddress = (item, index) => {
+    dispatch(deleteAddress({ item, index }));
+    if (item === selectedAddress) {
+      setSelectedAddress('');
+    }
+  };
   useEffect(() => {
     console.log(newAddress);
   }, [newAddress]);
   return (
     <div className={styles.addressBlock}>
       {showLabel && (
-        <label className={styles.label} htmlFor="address">
+        <label
+          // className={styles.label}
+          className={
+            disabled ? `${styles.label} ${styles.disabled}` : `${styles.label} `
+          }
+          htmlFor="address"
+        >
           Адрес
         </label>
       )}
@@ -76,7 +93,11 @@ function FormAddress({ id, onChange, className, showLabel = true, error }) {
           id="address"
         >
           <div
-            className={`${styles.select} ${className}`}
+            className={
+              disabled
+                ? `${styles.select} ${styles.disabled} ${className}`
+                : `${styles.select} ${className}`
+            }
             onClick={handleChange}
             id="currentAddress"
           >
@@ -99,10 +120,7 @@ function FormAddress({ id, onChange, className, showLabel = true, error }) {
                       className={styles.deletebtn}
                       onClick={(e) => {
                         e.preventDefault();
-                        dispatch(deleteAddress(index));
-                        if (item === selectedAddress) {
-                          setSelectedAddress('');
-                        }
+                        handleDeleteAddress(item, index);
                       }}
                     >
                       <img
@@ -127,9 +145,10 @@ function FormAddress({ id, onChange, className, showLabel = true, error }) {
         </div>
         {createAddress ? null : (
           <button
+            disabled={disabled}
             className={styles.button}
             onClick={() => {
-              setCreateAddress(true);
+              !disabled && setCreateAddress(true);
             }}
           >
             Добавить адрес

@@ -15,6 +15,7 @@
   }
   .disabled {
     color: $colorTextUnactive;
+    pointer-events: none;
   }
   .container {
     display: flex;
@@ -26,8 +27,11 @@
     gap: 12px;
     margin: 10px 0;
   }
-  .input {
-    display: none;
+  .input_checkbox {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
   }
   .customCheckboxLabel {
     position: relative;
@@ -36,21 +40,30 @@
     height: 24px;
     border: 0.5px solid $colorCheckboxBorder;
     border-radius: 6px;
-    cursor: pointer;
+
     &:hover {
       border-color: $colorCheckboxBorderHover;
       background-color: $colorCheckboxHover;
+      cursor: pointer;
     }
     &:active {
       border-color: $colorCheckboxBorderActive;
       background-color: $colorCheckboxActive;
+      cursor: pointer;
     }
     &:disabled {
       border-color: $colorCheckboxBorderDisabled;
       background-color: $colorCheckboxDisabled;
+      pointer-events: none;
+    }
+    &:focus {
+      border-color: $colorCheckboxBorderHover;
+      background-color: $colorCheckboxHover;
+      cursor: pointer;
     }
   }
-  .input:checked + .customCheckboxLabel::before {
+
+  .input_checkbox:checked + .customCheckboxLabel::before {
     content: '';
     position: absolute;
     top: 27%;
@@ -62,15 +75,29 @@
     transform: rotate(135deg) scaleY(-1);
     &:hover {
       border: solid $colorMarkHover;
+      cursor: pointer;
     }
     &:active {
       border: solid $colorMarkActive;
+      cursor: pointer;
     }
     &:disabled {
       border: solid $colorCheckboxBorderDisabled;
+      border-color: $colorCheckboxBorderDisabled;
+      background-color: $colorCheckboxDisabled;
+      pointer-events: none;
+    }
+    &:focus {
+      border-color: $colorCheckboxBorderHover;
+      background-color: $colorCheckboxHover;
+      cursor: pointer;
     }
   }
-  .checkbox .input:checked + .customCheckboxLabel {
+  .checkbox .input_checkbox:checked + .customCheckboxLabel {
     border-color: $colorCheckboxBorderActive;
+  }
+  .input_checkbox:focus + .customCheckboxLabel {
+    border-color: $colorCheckboxBorderHover;
+    background-color: $colorCheckboxHover;
   }
 }
