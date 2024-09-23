@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import styles from './Support.module.scss';
 import { useSelector, useDispatch } from 'react-redux';
 import FormInput from '@/components/UI/Form/FormText/FormText';
@@ -9,8 +9,13 @@ import FormButtonSend from '@/components/UI/Form/FormButtonSend/FormButtonSend';
 const Support = () => {
   const page = useSelector((state) => state.page);
   const dispatch = useDispatch();
+  const [isFileAdd, setIaFileAdd] = useState(false);
   const handleClick = () => {
     console.log("Click!");
+  }
+  const handleAddFile = () => {
+    console.log("Add!");
+    setIaFileAdd(true);
   }
 
   return <div className={styles.container}>
@@ -25,14 +30,14 @@ const Support = () => {
           rows="7"
         />
       </div>
-      <div className={styles.content__addBox}>
-        <button className={styles.content__addBox__btn}>Прикрепить файл</button>
-        <p className={styles.content__addBox__p}>jpg, png, не более 5 Мб</p>
-      </div>
-      <div className={styles.content__addBox}>
+      {isFileAdd ? (<div className={styles.content__addBox}>
         <button className={styles.content__addBox__btn}>Имя файла</button>
-        <button className={styles.content__addBox__btn_del}></button>
-      </div>
+        <img src='../../../images/form/delete.svg' className={styles.content__addBox__btn_del}/>
+        </div>)
+        : (<div className={styles.content__addBox}>
+        <button className={styles.content__addBox__btn} onClick={handleAddFile}>Прикрепить файл</button>
+        <p className={styles.content__addBox__p}>jpg, png, не более 5 Мб</p>
+        </div>) }
     </div>
     <FormButtonSend value="Отправить" handleClick={handleClick}/>    
   </div>;
