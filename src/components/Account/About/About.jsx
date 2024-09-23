@@ -167,7 +167,7 @@ const About = () => {
           className={styles.button}
           disabled={isSaving}
         >
-          {isSaving ? "Сохранение..." : "Сохранить"}
+          {"Сохранить"}
         </button>
       </div>
     </div>
