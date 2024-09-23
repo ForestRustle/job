@@ -2,60 +2,79 @@ import styles from './Additional.module.scss';
 import FormButton from '@/components/UI/Form/FormButton/FormButton';
 import FormLanguages from '@/components/UI/Form/FormLanguages/FormLanguages';
 import FormRadio from '@/components/UI/Form/FormRadio/FormRadio';
-import { turnPageBack, turnPageNext } from '@/store/pageSlice';
-import { useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { updatePage } from '@/store/vacancyDataSlice';
+import { useState, useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
 const Additional = () => {
-  const dispatch = useDispatch;
+  const dispatch = useDispatch();
+  const vacancyData = useSelector((state) => state.vacancyData.page2);
+  const languages = useSelector((state) => state.formData.languages);
+  const [formData, setFormData] = useState({
+    levelEducation: vacancyData.levelEducation || '',
+    languages: vacancyData.languages || [],
+  });
   const [isRadioSelected, setRadioSelected] = useState(false);
   const [errRadio, setErrRadio] = useState(false);
   // const lableRadio = document.getElementById("lableRadio");
-  const levels = [
-    "Среднее", 
-    "Среднее специальное",
-    "Высшее", 
-    "Не требуется"
-  ];
+  const levels = ['Среднее', 'Среднее специальное', 'Высшее', 'Не требуется'];
+  useEffect(() => {
+    formData.languages = languages;
+  }, [languages]);
+  const handleRadioChange = (response) => {
+    const updatedValue = response.target.value;
+    setFormData((prevFormData) => ({
+      ...prevFormData,
+      levelEducation: updatedValue,
+    }));
+    setRadioSelected(true);
+  };
+
   const hendlePublic = () => {
-    if(isRadioSelected) {
-      setErrRadio(false)
+    if (isRadioSelected) {
+      setErrRadio(false);
       // lableRadio.styles = "styles.label__title_err"
-      return true}
-    else {
+      dispatch(updatePage({ pageIndex: 2, data: formData }));
+      return true;
+    } else {
       setErrRadio(true);
-      return false}
-  }
+      return false;
+    }
+  };
+  useEffect(() => {
+    console.log(formData);
+  }, [formData]);
   return (
     <div className={styles.rightBlock}>
       <div className={styles.rightBlock__education}>
-        <label id='lableRadio' className={errRadio? styles.label__title_err : styles.label__title}>Уровень образования кандидата</label>
+        <label
+          id="lableRadio"
+          className={errRadio ? styles.label__title_err : styles.label__title}
+        >
+          Уровень образования кандидата
+        </label>
+        <div className={styles.wrap}>
           {levels.map((level, index) => (
             <FormRadio
               key={`${index}`}
               label={level}
               idRadio={`education-${index}`}
               nameRadio={`education-`}
-              onChange={() => setRadioSelected(true)}
+              selectedValue={formData.levelEducation || ''}
+              onChange={handleRadioChange}
               value={level}
             />
           ))}
+        </div>
       </div>
       <div className={styles.rightBlock__languages}>
-         <FormLanguages />
+        <FormLanguages />
       </div>
       <div className={styles.rightBlock__buttons}>
-        <FormButton 
-         nameButtonBack="Назад"
-         nameButtonNext="Отправить"
-         onClickNext={() => hendlePublic()}
-        onClickBack={() => {
-          dispatch(turnPageBack());
-        }}
-         />
+        <FormButton onClickNext={() => hendlePublic()} />
       </div>
     </div>
-  )
+  );
 };
 
 export default Additional;

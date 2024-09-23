@@ -6,14 +6,15 @@ import styles from './FormAddress.module.scss';
 
 function FormAddress({
   id,
-  // onChange,
+  onChange,
   className,
   showLabel = true,
   error,
   disabled,
+  selectedInfo,
 }) {
   const dispatch = useDispatch();
-  const [selectedAddress, setSelectedAddress] = useState('');
+  const [selectedAddress, setSelectedAddress] = useState(selectedInfo || '');
   const handleSelectedAddress = (value) => {
     if (value !== 'Вы еще не добавили ни одного адреса')
       setSelectedAddress(value);

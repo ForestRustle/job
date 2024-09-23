@@ -26,6 +26,9 @@ const PersonalInfo = ({ about }) => {
   const handleInputChange = (e) => {
     const { name, value } = e.target;
 
+    const updatedErrors = errors.filter((error) => error.id !== name);
+    setErrors(updatedErrors);
+
     let updatedValue = value;
     if (name === 'about') {
       updatedValue = value.replace(/\s{2,}/g, ' ').replace(/^\s+|\s+$/g, '');
@@ -74,8 +77,8 @@ const PersonalInfo = ({ about }) => {
   };
 
   const handleNext = () => {
-    const isValid = true;
-    // const isValid = validateForm();
+    // const isValid = true;
+    const isValid = validateForm();
     if (isValid) {
       dispatch(updatePage6(formData));
     }

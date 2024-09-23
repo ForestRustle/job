@@ -8,10 +8,10 @@ const initialState = {
     salaryMax: '',
     city: '',
     checkedAddress: '',
-    remoteWork: '',
+    remoteWork: [],
     experienceMin: '',
     experienceMax: '',
-    noExperience: '',
+    noExperience: [],
     format: [],
     schedule: [],
   },
@@ -29,7 +29,7 @@ const initialState = {
   },
   page2: {
     levelEducation: '',
-    Languages: [],
+    languages: [],
   },
 };
 
