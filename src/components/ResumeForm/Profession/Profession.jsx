@@ -9,7 +9,8 @@ import styles from './Profession.module.scss';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 
 const Profession = () => {
-  const regexProfession = /^[A-Za-zА-Яа-я0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?]*$/;
+  const regexProfession =
+    /^[A-Za-zА-Яа-яЁё0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?]*$/;
   const regexSalary = /^\d+$/;
   const dispatch = useDispatch();
   const storeData = useSelector((state) => state.resumeData.page1);

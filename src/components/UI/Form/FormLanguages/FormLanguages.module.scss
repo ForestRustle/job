@@ -4,13 +4,16 @@
 .container {
   display: flex;
   flex-direction: column;
-  gap: 32px;
-
+  gap: 24px;
+  .languageWrap {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
   .box {
     min-height: fit-content;
     display: flex;
     flex-direction: column;
-    gap: 16px;
     width: 100%;
 
     .label__wrap {
@@ -29,8 +32,14 @@
       display: flex;
       flex-direction: row;
       align-content: center;
-      gap: 16px;
+      gap: 12px;
       width: 100%;
+      > div:nth-child(1) {
+        width: 161px;
+      }
+      > div:nth-child(2) {
+        width: 182px;
+      }
     }
 
     // .date {
@@ -91,48 +100,48 @@
 
 // }
 .label__wrap {
-   font-size: 16px;
-   font-weight: 500;
-   line-height: 19.2px;
-   text-align: left;
-   }
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 19.2px;
+  text-align: left;
+}
 .deletebtn {
-   border: none;
-   cursor: pointer;
-   outline: none;
-   background: #FFFFFF;
+  border: none;
+  cursor: pointer;
+  outline: none;
+  background: #ffffff;
 }
 .deletebtn__label {
-   width: 24px;
-   height: 24px;
+  width: 24px;
+  height: 24px;
 }
 
-.addButtonBox{
-   width: 736px;
-   height: 19px;
-   gap: 8px;
-   display: flex;
-   align-items: center;
-   justify-content: center;
-.addButton {
-   font-size: 16px;
-   font-weight: 400;
-   font-family: $font;
-   line-height: 19.2px;
-   text-align: center;
-   color: #0040E3;
-   background-color: transparent;
-   border: none;
-   cursor: pointer;
-   margin-top: 8px;
+.addButtonBox {
+  width: 736px;
+  height: 19px;
+  gap: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  .addButton {
+    font-size: 16px;
+    font-weight: 400;
+    font-family: $font;
+    line-height: 19.2px;
+    text-align: center;
+    color: #0040e3;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    margin-top: 8px;
 
-   &:hover {
-     color: #0056b3;
-     text-decoration: underline;
-   }
+    &:hover {
+      color: #0056b3;
+      text-decoration: underline;
+    }
 
-   &:active {
-     color: #004085;
-   }
- }
+    &:active {
+      color: #004085;
+    }
+  }
 }
