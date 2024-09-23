@@ -27,19 +27,23 @@
       }
    }
    .content__addBox {
-      width: 407px;
+      width: fit-content;
       height: 19px;
       display: flex;
       gap: 12px;
       .content__addBox__btn {
-         width: fit-content;
+         // width: fit-content;
          height:19px;
+        
+         cursor: pointer;
+      }
+      .content__addBox__btn_label {
+         // width: auto;
          @include font(16px, $colorTextChangeInfo, 400);
          text-decoration: underline;
          text-align: center;
          border: none;
          background: none;
-         cursor: pointer;
       }
       .content__addBox__p {
          width: 259px;

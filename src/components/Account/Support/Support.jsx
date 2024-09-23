@@ -9,13 +9,23 @@ import FormButtonSend from '@/components/UI/Form/FormButtonSend/FormButtonSend';
 const Support = () => {
   const page = useSelector((state) => state.page);
   const dispatch = useDispatch();
-  const [isFileAdd, setIaFileAdd] = useState(false);
+  const [isFileAdd, setIsFileAdd] = useState(false);
   const handleClick = () => {
     console.log("Click!");
   }
-  const handleAddFile = () => {
-    console.log("Add!");
-    setIaFileAdd(true);
+  const handleAddFile = (event) => {
+    setIsFileAdd(true);
+    const actualBtn = document.getElementById('add-button');
+    const fileChosen = document.getElementById('file-chosen');
+    actualBtn.addEventListener('change', function(){
+      fileChosen.textContent = this.files[0].name
+  })
+    
+  }
+  const hendleDelFile = () => {
+    setIsFileAdd(false);
+    const fileChosen = document.getElementById('file-chosen');
+    fileChosen.textContent = "Прикрепить файл";
   }
 
   return <div className={styles.container}>
@@ -30,14 +40,16 @@ const Support = () => {
           rows="7"
         />
       </div>
-      {isFileAdd ? (<div className={styles.content__addBox}>
-        <button className={styles.content__addBox__btn}>Имя файла</button>
-        <img src='../../../images/form/delete.svg' className={styles.content__addBox__btn_del}/>
-        </div>)
-        : (<div className={styles.content__addBox}>
-        <button className={styles.content__addBox__btn} onClick={handleAddFile}>Прикрепить файл</button>
-        <p className={styles.content__addBox__p}>jpg, png, не более 5 Мб</p>
-        </div>) }
+        <div className={styles.content__addBox}>
+          <input className={styles.content__addBox__btn} 
+                type="file" 
+                id='add-button'
+                hidden
+                onClick={handleAddFile}
+           />
+          <label htmlFor="add-button" id="file-chosen" className={styles.content__addBox__btn_label}>Прикрепить файл</label>
+          <p className={styles.content__addBox__p}>{isFileAdd ? (<img src='../../../images/form/delete.svg' className={styles.content__addBox__btn_del}  onClick={hendleDelFile}/>) : "jpg, png, не более 5 Мб" }</p>
+        </div>
     </div>
     <FormButtonSend value="Отправить" handleClick={handleClick}/>    
   </div>;
