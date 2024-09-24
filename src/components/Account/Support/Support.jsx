@@ -10,18 +10,29 @@ const Support = () => {
   const page = useSelector((state) => state.page);
   const dispatch = useDispatch();
   const [isFileAdd, setIsFileAdd] = useState(false);
+  const [addedfile, setAddedFile] = useState(null);
+
   const handleClick = () => {
+
     console.log("Click!");
   }
-  const handleAddFile = (event) => {
-    setIsFileAdd(true);
-    const actualBtn = document.getElementById('add-button');
+
+  const handleAddFile = (e) => {
+    const file = e.target.files[0];
     const fileChosen = document.getElementById('file-chosen');
-    actualBtn.addEventListener('change', function(){
-      fileChosen.textContent = this.files[0].name
-  })
-    
+    fileChosen.textContent = "Прикрепить файл";
+    if (file.size > 5 * 1024 * 1024) {
+      setIsFileAdd(false);
+      alert('Файл должен быть не более 5МБ');
+      return;
+    }
+    else {
+      setIsFileAdd(true);
+      fileChosen.textContent = file.name
+    }
   }
+  
+
   const hendleDelFile = () => {
     setIsFileAdd(false);
     const fileChosen = document.getElementById('file-chosen');
@@ -38,6 +49,7 @@ const Support = () => {
           name="support"
           minlenght="50"
           rows="7"
+          onChange={() => dispatch()}
         />
       </div>
         <div className={styles.content__addBox}>
@@ -45,13 +57,14 @@ const Support = () => {
                 type="file" 
                 id='add-button'
                 hidden
-                onClick={handleAddFile}
+                accept=".pdf, .doc, .docx, .jpg, .jpeg, .png"
+                onChange={(e) => handleAddFile(e)}
            />
           <label htmlFor="add-button" id="file-chosen" className={styles.content__addBox__btn_label}>Прикрепить файл</label>
           <p className={styles.content__addBox__p}>{isFileAdd ? (<img src='../../../images/form/delete.svg' className={styles.content__addBox__btn_del}  onClick={hendleDelFile}/>) : "jpg, png, не более 5 Мб" }</p>
         </div>
     </div>
-    <FormButtonSend value="Отправить" handleClick={handleClick}/>    
+    <FormButtonSend value="Отправить" handleClick={handleClick}/>
   </div>;
 };
 
