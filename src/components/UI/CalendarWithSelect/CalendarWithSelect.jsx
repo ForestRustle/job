@@ -1,38 +1,36 @@
 import { useDispatch, useSelector } from 'react-redux';
-import DatePicker from 'react-datepicker';
-import ru from 'date-fns/locale/ru';
 import './CalendarWithSelect.scss';
-import { setDate } from '@/store/calendarSlice';
-import { useState, useEffect, useRef } from 'react';
+import {
+  setDate,
+  setMonth,
+  setDay,
+  setYear,
+  setDateStringDoc,
+} from '@/store/calendarSlice';
+import { useState, useEffect } from 'react';
 
 const CalendarWithSelect = () => {
   const storeDate = useSelector((state) => {
     const dateString = state.calendar.date;
     return dateString ? new Date(dateString) : null;
   });
+  const storeDateObject = useSelector((state) => {
+    return state.calendar.dateObject;
+  });
 
   const [currentYear, setCurrentYear] = useState(
-    storeDate === null ? new Date().getFullYear() : storeDate.getFullYear()
+    storeDateObject.year ? storeDateObject.year : new Date().getFullYear() - 16
   );
   const [currentMonth, setCurrentMonth] = useState(
-    storeDate === null ? new Date().getMonth() : storeDate.getMonth()
+    storeDateObject.month
+      ? Number(storeDateObject.month.slice(1)) - 1
+      : new Date().getMonth()
   );
-  useEffect(() => {
-    setCurrentMonth(
-      storeDate === null ? new Date().getMonth() : storeDate.getMonth()
-    );
-    setCurrentYear(
-      storeDate === null ? new Date().getFullYear() : storeDate.getFullYear()
-    );
-  }, [storeDate]);
-  const years = [];
-  for (
-    let i = new Date().getFullYear();
-    i !== new Date().getFullYear() - 100;
-    i--
-  ) {
-    years.push(i);
-  }
+  const [selectedDate, setSelectedDate] = useState(storeDate || new Date());
+  const [isOpen, setIsOpen] = useState(false);
+  const [isOpenYear, setIsOpenYear] = useState(false);
+  const dispatch = useDispatch();
+
   const months = [
     'Январь',
     'Февраль',
@@ -47,213 +45,156 @@ const CalendarWithSelect = () => {
     'Ноябрь',
     'Декабрь',
   ];
-  const [selectedDate, setSelectedDate] = useState(new Date());
-  const dispatch = useDispatch();
+  const years = Array.from(
+    { length: 101 },
+    (_, i) => new Date().getFullYear() - 16 - i
+  );
+
+  useEffect(() => {
+    if (storeDateObject.month) {
+      setCurrentMonth(Number(storeDateObject.month.slice(1)) - 1);
+    }
+  }, [storeDateObject.month]);
+
+  useEffect(() => {
+    if (storeDateObject.year) {
+      setCurrentYear(storeDateObject.year);
+    }
+  }, [storeDateObject.year]);
+
   const handleDateChange = (date) => {
     setSelectedDate(date);
     const dateString = date.toISOString();
     dispatch(setDate(dateString));
   };
-
-  const handleMonthChange = (e) => {
-    const newDate = new Date(selectedDate);
-    newDate.setMonth(parseInt(e));
-    setSelectedDate(newDate);
-    dispatch(setDate(newDate));
+  const handleDateClick = (date) => {
+    setSelectedDate(date);
+    const day = date.getDate();
+    const dateString = date.toISOString();
+    dispatch(setDate(dateString));
+    dispatch(
+      setDay(
+        `${'0' + String(day)}`.length > 2
+          ? `${String(day)}`
+          : `${'0' + String(day)}`
+      )
+    );
   };
 
-  const handleYearChange = (e) => {
+  const handleMonthChange = (month) => {
     const newDate = new Date(selectedDate);
-    newDate.setFullYear(parseInt(e));
-    setSelectedDate(newDate);
-    dispatch(setDate(newDate));
-  };
-  const [isOpen, setIsOpen] = useState(false);
-  const [isOpenYear, setIsOpenYear] = useState(false);
-  const selectWrapperRef = useRef(null);
-  const selectWrapperRefYear = useRef(null);
-
-  const handleChange = () => {
+    newDate.setMonth(month);
+    handleDateChange(newDate);
+    dispatch(
+      setMonth(
+        `${'0' + String(month + 1)}`.length > 2
+          ? `${String(month + 1)}`
+          : `${'0' + String(month + 1)}`
+      )
+    );
     setIsOpen(false);
-
-    // проблема с стрелкой - не вовращается пока выбран input
   };
-  const handleChangeYear = () => {
+
+  const handleYearChange = (year) => {
+    const newDate = new Date(selectedDate);
+    newDate.setFullYear(year);
+    handleDateChange(newDate);
+    dispatch(setYear(newDate.getFullYear()));
     setIsOpenYear(false);
-
-    // проблема с стрелкой - не вовращается пока выбран input
   };
 
-  useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (
-        selectWrapperRef.current &&
-        !selectWrapperRef.current.contains(event.target)
-      ) {
-        setIsOpen(false);
-      }
-      if (
-        selectWrapperRefYear.current &&
-        !selectWrapperRefYear.current.contains(event.target)
-      ) {
-        setIsOpenYear(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-    };
-  }, [selectWrapperRef]);
+  const renderCalendar = () => {
+    const firstDay = new Date(currentYear, currentMonth, 1).getDay() || 7;
+    const lastDate = new Date(currentYear, currentMonth + 1, 0).getDate();
+    const prevLastDate = new Date(currentYear, currentMonth, 0).getDate();
 
-  const handleSelectClick = () => {
-    setIsOpen(!isOpen);
-  };
-  const handleSelectClickYear = () => {
-    setIsOpenYear(!isOpenYear);
-  };
-  const [selectedMonth, setSelectedMonth] = useState(months[currentMonth]);
+    const days = [];
+    for (let i = firstDay - 1; i > 0; i--)
+      days.push(
+        <div className="day day--outside-month">{prevLastDate - i + 1}</div>
+      );
+    for (let i = 1; i <= lastDate; i++)
+      days.push(
+        <div
+          className={`day ${
+            i === selectedDate.getDate() &&
+            currentMonth === selectedDate.getMonth() &&
+            currentYear === selectedDate.getFullYear()
+              ? 'day__selected'
+              : ''
+          }  `}
+          // ${selectedDate === new Date() ? 'day--today' : ''}
+          onChange={() =>
+            handleDateChange(new Date(currentYear, currentMonth, i))
+          }
+          onClick={() => {
+            handleDateClick(new Date(currentYear, currentMonth, i));
+          }}
+        >
+          {i}
+        </div>
+      );
+    for (let i = 1; days.length < 42; i++)
+      days.push(<div className="day day--outside-month">{i}</div>);
 
-  const handleSelectedMonth = (value) => {
-    setSelectedMonth(value);
-  };
-  const [selectedYear, setSelectedYear] = useState(currentYear);
-
-  const handleSelectedYear = (value) => {
-    setSelectedYear(value);
+    return days;
   };
 
   return (
     <div className="customcalendar">
       <div className="customcalendar__selectbox">
         <div
-          ref={selectWrapperRef}
-          className="select__wrapper select_month"
-          onClick={handleSelectClick}
+          className={`select__wrapper select_month`}
+          onClick={() => setIsOpen(!isOpen)}
         >
-          <div
-            className={isOpen ? 'select active' : 'select'}
-            onChange={handleChange}
-          >
-            {selectedMonth}
+          <div className={`select ${isOpen ? 'active' : ''}`}>
+            {months[currentMonth]}
           </div>
-          {isOpen ? (
+          {isOpen && (
             <div className="menu__wrap">
               <div className="menu">
-                {months.map((item, index) => (
+                {months.map((month, index) => (
                   <div
                     key={index}
-                    id={index}
-                    index={index}
                     className="option"
-                    onClick={() => {
-                      handleSelectedMonth(item);
-                      handleMonthChange(index);
-                    }}
+                    onClick={() => handleMonthChange(index)}
                   >
-                    {item}
+                    {month}
                   </div>
                 ))}
               </div>
             </div>
-          ) : null}
-          <div
-            className={isOpen ? `select__arrow open` : `select__arrow`}
-          ></div>
+          )}
+          <div className={`select__arrow ${isOpen ? 'open' : ''}`}></div>
         </div>
         <div
-          ref={selectWrapperRefYear}
-          className="select__wrapper select_year"
-          onClick={handleSelectClickYear}
+          className={`select__wrapper select_year`}
+          onClick={() => setIsOpenYear(!isOpenYear)}
         >
-          <div
-            className={isOpenYear ? 'select active' : 'select'}
-            onChange={handleChangeYear}
-          >
-            {selectedYear}
+          <div className={`select ${isOpenYear ? 'active' : ''}`}>
+            {currentYear}
           </div>
-          {isOpenYear ? (
+          {isOpenYear && (
             <div className="menu__wrap">
               <div className="menu">
-                {years.map((item, index) => (
+                {years.map((year, index) => (
                   <div
                     key={index}
-                    id={index}
-                    index={index}
                     className="option"
-                    onClick={() => {
-                      handleSelectedYear(item);
-                      handleYearChange(item);
-                    }}
+                    onClick={() => handleYearChange(year)}
                   >
-                    {item}
+                    {year}
                   </div>
                 ))}
               </div>
             </div>
-          ) : null}
-          <div
-            className={isOpenYear ? `select__arrow open` : `select__arrow`}
-          ></div>
+          )}
+          <div className={`select__arrow ${isOpenYear ? 'open' : ''}`}></div>
         </div>
       </div>
-      <DatePicker
-        selected={selectedDate}
-        onChange={handleDateChange}
-        locale={ru}
-        inline
-        dateFormat="dd.MM.yyyy"
-      />
+      <div className="calendar-grid">{renderCalendar()}</div>
     </div>
   );
 };
 
 export default CalendarWithSelect;
-// return (
-//   <div className="customcalendar">
-//     <div className="customcalendar__selectbox">
-//       <select className="customcalendar__select" onChange={handleMonthChange}>
-//         {months.map((month, index) =>
-//           currentMonth === index ? (
-//             <option
-//               className="customcalendar__item"
-//               key={index}
-//               index={index}
-//               value={index}
-//               selected
-//             >
-//               {month}
-//             </option>
-//           ) : (
-//             <option
-//               className="customcalendar__item"
-//               key={index}
-//               index={index}
-//               value={index}
-//             >
-//               {month}
-//             </option>
-//           )
-//         )}
-//       </select>
-//       <select className="customcalendar__select" onChange={handleYearChange}>
-//         {years.map((year, index) => (
-//           <option
-//             className="customcalendar__item"
-//             key={index}
-//             index={index}
-//             value={year}
-//           >
-//             {year}
-//           </option>
-//         ))}
-//       </select>
-//     </div>
-//     <DatePicker
-//       selected={selectedDate}
-//       onChange={handleDateChange}
-//       locale={ru}
-//       inline
-//       dateFormat="dd.MM.yyyy"
-//     />
-//   </div>
-// );
