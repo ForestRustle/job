@@ -16,7 +16,7 @@ const initialState = {
   },
   page3: {
     message: '',
-    file: '',
+    file: {},
   },
 };
 

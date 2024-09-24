@@ -3,24 +3,24 @@
 
 .container {
    width: 752px;
-   height: 230px;
+   min-height: 230px;
    display: flex;
    flex-direction: column;
    gap: 24px;
 }
 .content {
    width: 752px;
-   height: 230px;
+   height: fit-content;
    display: flex;
    flex-direction: column;
    gap: 24px;
    .content__inputBox {
       width: 736px;
-      height: 187px;
+      height: fit-content;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      border-radius: 10px;
+      border-radius: 10px;//$colorInputBorderError
       .content__inputBox__lable {
          @include font(16px, $colorText, 400);
          line-height: 19.2px;
@@ -56,5 +56,14 @@
          border: none;
          cursor: pointer;
       }
+   }
+   .errorInput {
+      border-color: $colorInputBorderError;
+    }
+   .error {
+      @include font(14px, $colorTextUnactive, 400);
+      line-height: 16.8px;
+      text-align: left;
+      color: $colorTextError;
    }
 }
