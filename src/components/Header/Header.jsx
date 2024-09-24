@@ -19,11 +19,11 @@ const Header = () => {
   const mode = useSelector(({ mode }) => mode);
   const authorization = useSelector(({ authorization }) => authorization);
   
-
   const [filter, setFilter] = useState(false);
   const [button, setButton] = useState(false);
   const [headerClass, setHeaderClass] = useState(`${styles.header}`);
   const pathname = usePathname();
+  
   useEffect(() => {
     pathname.includes('employer')
       ? dispatch(switchToEmployer())

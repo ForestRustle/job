@@ -22,21 +22,10 @@ const Icons = ({ selectedMode }) => {
     });
   }, [pathname]);
 
-//   pathname.includes('createVacancy') ||
-//   pathname.includes('chat') ||
-//   pathname.includes('favorites') ||
-//   pathname.includes('filter')
-//     ? setFilter(true)
-//     : setFilter(false);
-//   pathname.includes('createVacancy') || pathname.includes('createResume')
-//     ? setButton(false)
-//     : setButton(true);
-// }, [pathname];
-
-const hendleToggleBurgerMenu = () => {
-  console.log("It's a Burger Menu");
-  setIsBurgerMenuOpen(!isBurgerMenuOpen);
-}
+  
+  const hendleToggleBurgerMenu = () => {
+    setIsBurgerMenuOpen(!isBurgerMenuOpen);
+  }
 
   return (
     <div className={styles.iconbox}>
@@ -80,14 +69,13 @@ const hendleToggleBurgerMenu = () => {
           />
         </button>
       </Link>
-      <Link href={selectedMode ? '/applicant/account' : '/employer/account'}>
+      {/* <Link href={selectedMode ? '/applicant/account' : '/employer/account'}> */}
         <button
           className={
             activeIcon.account
               ? `${styles.btnicon} ${styles.active}`
               : `${styles.btnicon}`
           }
-          onClick={hendleToggleBurgerMenu}
         >
           <img
             className={styles.btn__item}
@@ -97,10 +85,10 @@ const hendleToggleBurgerMenu = () => {
                 : '/images/header/account.svg'
             }
             alt="Account"
+            onClick={hendleToggleBurgerMenu}
           />
         </button>
-        <BurgerMenu />
-      </Link>
+        {isBurgerMenuOpen ? <BurgerMenu /> : ""}
     </div>
   );
 };
