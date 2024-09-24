@@ -1,7 +1,7 @@
-'use client';
-import styles from './page.module.scss';
-import Account from '@/components/Account/Account';
-import Nav from '@/components/Nav/Nav';
+"use client";
+import Account from "@/components/Account/Account";
+import Nav from "@/components/Nav/Nav";
+import styles from "./page.module.scss";
 
 export default function EmployerAccount() {
   return (
