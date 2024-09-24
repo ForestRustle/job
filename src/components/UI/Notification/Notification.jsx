@@ -1,13 +1,13 @@
-import styles from './Notification.module.scss';
-import { useState, useEffect } from 'react';
-import Image from 'next/image';
+import Image from "next/image";
+import { useEffect, useState } from "react";
+import styles from "./Notification.module.scss";
 
 const Notification = ({ text, btnName, onClick, onClose }) => {
   const imgs = [
-    '/images/notification-success/success-state-0.25.svg',
-    '/images/notification-success/success-state-0.50.svg',
-    '/images/notification-success/success-state-0.75.svg',
-    '/images/notification-success/success-state-1.00.svg',
+    "/images/notification-success/success-state-0.25.svg",
+    "/images/notification-success/success-state-0.50.svg",
+    "/images/notification-success/success-state-0.75.svg",
+    "/images/notification-success/success-state-1.00.svg",
   ];
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isVisible, setIsVisible] = useState(true);

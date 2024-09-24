@@ -18,6 +18,7 @@ const Header = () => {
   const dispatch = useDispatch();
   const mode = useSelector(({ mode }) => mode);
   const authorization = useSelector(({ authorization }) => authorization);
+  
 
   const [filter, setFilter] = useState(false);
   const [button, setButton] = useState(false);
@@ -55,6 +56,11 @@ const Header = () => {
       ? setButton(false)
       : setButton(true);
   }, [pathname]);
+
+  const hendleToggleBurgerMenu = () => {
+    console.log("It's a Burger Menu");
+    setIsBurgerMenuOpen(!isBurgerMenuOpen);
+  }
 
   return (
     <header className={headerClass}>
