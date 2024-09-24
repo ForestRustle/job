@@ -110,8 +110,8 @@ const Profession = () => {
       e.preventDefault();
     }
 
-    // const isValid = validateForm();
-    const isValid = true;
+    const isValid = validateForm();
+    // const isValid = true;
 
     if (isValid) {
       dispatch(updatePage1(formData));
