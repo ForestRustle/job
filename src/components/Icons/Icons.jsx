@@ -3,8 +3,10 @@ import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import styles from './Icons.module.scss';
+import BurgerMenu from '../Header/BurgerMenu/BurgerMenu';
 
 const Icons = ({ selectedMode }) => {
+  const [isBurgerMenuOpen, setIsBurgerMenuOpen] = useState(false);
   const [activeIcon, setActiveIcon] = useState({
     fav: false,
     chat: false,
@@ -19,6 +21,22 @@ const Icons = ({ selectedMode }) => {
       account: pathname.includes('account'),
     });
   }, [pathname]);
+
+//   pathname.includes('createVacancy') ||
+//   pathname.includes('chat') ||
+//   pathname.includes('favorites') ||
+//   pathname.includes('filter')
+//     ? setFilter(true)
+//     : setFilter(false);
+//   pathname.includes('createVacancy') || pathname.includes('createResume')
+//     ? setButton(false)
+//     : setButton(true);
+// }, [pathname];
+
+const hendleToggleBurgerMenu = () => {
+  console.log("It's a Burger Menu");
+  setIsBurgerMenuOpen(!isBurgerMenuOpen);
+}
 
   return (
     <div className={styles.iconbox}>
@@ -69,6 +87,7 @@ const Icons = ({ selectedMode }) => {
               ? `${styles.btnicon} ${styles.active}`
               : `${styles.btnicon}`
           }
+          onClick={hendleToggleBurgerMenu}
         >
           <img
             className={styles.btn__item}
@@ -80,6 +99,7 @@ const Icons = ({ selectedMode }) => {
             alt="Account"
           />
         </button>
+        <BurgerMenu />
       </Link>
     </div>
   );

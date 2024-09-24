@@ -9,14 +9,14 @@ const initialState = {
     phone: '',
   },
   page1: {
-    notifications: true,
+    notifications: false,
   },
   page2: {
     password: '',
   },
   page3: {
     message: '',
-    file: '',
+    file: {},
   },
 };
 
