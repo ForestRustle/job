@@ -247,7 +247,6 @@ const WorkPlaceItem = ({
           inputName="achievements"
           rows={7}
           min={50}
-          placeholder="Введите не менее 50 символов"
           disabled={disabled}
           value={formData.workPeriods[count - 1]?.achievements || ''}
           onChange={handleInputChange}

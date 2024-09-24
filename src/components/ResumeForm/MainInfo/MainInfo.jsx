@@ -295,8 +295,8 @@ const MainInfo = () => {
       e.preventDefault();
     }
 
-    const isValid = validateForm();
-    // const isValid = true;
+    // const isValid = validateForm();
+    const isValid = true;
 
     if (isValid) {
       dispatch(updatePage2(formData));
