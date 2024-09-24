@@ -9,7 +9,7 @@ const initialState = {
     phone: '',
   },
   page1: {
-    notifications: true,
+    notifications: false,
   },
   page2: {
     password: '',

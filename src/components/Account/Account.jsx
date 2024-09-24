@@ -14,10 +14,10 @@ const ApplicantAccount = () => {
 
   return (
     <form className={styles.form}>
-      {page === 0 && <Support />}
+      {page === 0 && <About />}
       {page === 1 && <Notifications />}
       {page === 2 && <Security />}
-      {page === 3 && <About />}
+      {page === 3 && <Support />}
     </form>
   );
 };
