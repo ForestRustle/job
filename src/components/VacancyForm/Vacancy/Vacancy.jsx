@@ -97,96 +97,99 @@ const Vacancy = () => {
 
   return (
     <div className={styles.vacancyForm}>
-      <div className={styles.formWrap}></div>
-      {/* Поле ввода для описания вакансии */}
-      <div className={styles.inputWrapper}>
-        <div className={styles.formGroup}>
-          <label className={styles.title} htmlFor="description">
-            Описание вакансии
-          </label>
-          <textarea
-            id="description"
-            name="description"
-            value={formData.description}
-            onChange={handleChange}
-            placeholder="Введите не менее 50 символов"
-            className={`${styles.textarea} ${getErrorClass('description')}`}
-          />
+      <div className={styles.formWrap}>
+        {/* Поле ввода для описания вакансии */}
+        <div className={styles.inputWrapper}>
+          <div className={styles.formGroup}>
+            <label className={styles.title} htmlFor="description">
+              Описание вакансии
+            </label>
+            <textarea
+              id="description"
+              name="description"
+              value={formData.description}
+              onChange={handleChange}
+              placeholder="Введите не менее 50 символов"
+              className={`${styles.textarea} ${getErrorClass('description')}`}
+            />
+          </div>
+          {errors.find((error) => error.id === 'description') && (
+            <ErrorMessage
+              noimg={true}
+              text={errors.find((error) => error.id === 'description').text}
+            />
+          )}
         </div>
-        {errors.find((error) => error.id === 'description') && (
-          <ErrorMessage
-            noimg={true}
-            text={errors.find((error) => error.id === 'description').text}
-          />
-        )}
-      </div>
-      {/* Поле ввода для требований */}{' '}
-      <div className={styles.inputWrapper}>
-        <div className={styles.formGroup}>
-          <label className={styles.title} htmlFor="requirements">
-            Требования
-          </label>
-          <textarea
-            id="requirements"
-            name="requirements"
-            value={formData.requirements}
-            onChange={handleChange}
-            placeholder="Введите не менее 50 символов"
-            className={`${styles.textarea} ${getErrorClass('requirements')}`}
-          />
+        {/* Поле ввода для требований */}{' '}
+        <div className={styles.inputWrapper}>
+          <div className={styles.formGroup}>
+            <label className={styles.title} htmlFor="requirements">
+              Требования
+            </label>
+            <textarea
+              id="requirements"
+              name="requirements"
+              value={formData.requirements}
+              onChange={handleChange}
+              placeholder="Введите не менее 50 символов"
+              className={`${styles.textarea} ${getErrorClass('requirements')}`}
+            />
+          </div>
+          {errors.find((error) => error.id === 'requirements') && (
+            <ErrorMessage
+              noimg={true}
+              text={errors.find((error) => error.id === 'requirements').text}
+            />
+          )}
         </div>
-        {errors.find((error) => error.id === 'requirements') && (
-          <ErrorMessage
-            noimg={true}
-            text={errors.find((error) => error.id === 'requirements').text}
-          />
-        )}
-      </div>
-      {/* Поле ввода для обязанностей */}{' '}
-      <div className={styles.inputWrapper}>
-        <div className={styles.formGroup}>
-          <label className={styles.title} htmlFor="responsibilities">
-            Обязанности
-          </label>
-          <textarea
-            id="responsibilities"
-            name="responsibilities"
-            value={formData.responsibilities}
-            onChange={handleChange}
-            placeholder="Введите не менее 50 символов"
-            className={`${styles.textarea} ${getErrorClass(
-              'responsibilities'
-            )}`}
-          />
-        </div>{' '}
-        {errors.find((error) => error.id === 'responsibilities') && (
-          <ErrorMessage
-            noimg={true}
-            text={errors.find((error) => error.id === 'responsibilities').text}
-          />
-        )}
-      </div>
-      {/* Поле ввода для условий */}{' '}
-      <div className={styles.inputWrapper}>
-        <div className={styles.formGroup}>
-          <label className={styles.title} htmlFor="conditions">
-            Условия
-          </label>
-          <textarea
-            id="conditions"
-            name="conditions"
-            value={formData.conditions}
-            onChange={handleChange}
-            placeholder="Введите не менее 50 символов"
-            className={`${styles.textarea} ${getErrorClass('conditions')}`}
-          />
+        {/* Поле ввода для обязанностей */}{' '}
+        <div className={styles.inputWrapper}>
+          <div className={styles.formGroup}>
+            <label className={styles.title} htmlFor="responsibilities">
+              Обязанности
+            </label>
+            <textarea
+              id="responsibilities"
+              name="responsibilities"
+              value={formData.responsibilities}
+              onChange={handleChange}
+              placeholder="Введите не менее 50 символов"
+              className={`${styles.textarea} ${getErrorClass(
+                'responsibilities'
+              )}`}
+            />
+          </div>{' '}
+          {errors.find((error) => error.id === 'responsibilities') && (
+            <ErrorMessage
+              noimg={true}
+              text={
+                errors.find((error) => error.id === 'responsibilities').text
+              }
+            />
+          )}
         </div>
-        {errors.find((error) => error.id === 'conditions') && (
-          <ErrorMessage
-            noimg={true}
-            text={errors.find((error) => error.id === 'conditions').text}
-          />
-        )}
+        {/* Поле ввода для условий */}{' '}
+        <div className={styles.inputWrapper}>
+          <div className={styles.formGroup}>
+            <label className={styles.title} htmlFor="conditions">
+              Условия
+            </label>
+            <textarea
+              id="conditions"
+              name="conditions"
+              value={formData.conditions}
+              onChange={handleChange}
+              placeholder="Введите не менее 50 символов"
+              className={`${styles.textarea} ${getErrorClass('conditions')}`}
+            />
+          </div>
+          {errors.find((error) => error.id === 'conditions') && (
+            <ErrorMessage
+              noimg={true}
+              text={errors.find((error) => error.id === 'conditions').text}
+            />
+          )}
+        </div>
       </div>
       {/* Кнопки "Назад" и "Далее" */}
       <FormButton
