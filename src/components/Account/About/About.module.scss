@@ -1,7 +1,8 @@
-@import "@/template";
-@import "@/variables";
+@import '@/template';
+@import '@/variables';
 .form {
   position: relative;
+
   .formCard {
     display: flex;
     flex-direction: column;
@@ -79,4 +80,10 @@
   &:active {
     background-color: $colorButtonDarkActive;
   }
+}
+.notification {
+  z-index: 20;
+  position: absolute;
+  top: 128px;
+  right: 0;
 }

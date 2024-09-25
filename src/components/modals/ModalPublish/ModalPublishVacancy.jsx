@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
-import styles from './ModalPublishResume.module.scss';
+import styles from './ModalPublish.module.scss';
 
-const ModalPublishResume = ({ open, handleClose }) => {
+const ModalPublishVacancy = ({ open, handleClose }) => {
   useEffect(() => {
     if (open) {
       document.body.style.overflow = 'hidden';
@@ -50,4 +50,4 @@ const ModalPublishResume = ({ open, handleClose }) => {
   );
 };
 
-export default ModalPublishResume;
+export default ModalPublishVacancy;
