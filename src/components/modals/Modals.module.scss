@@ -1,5 +1,5 @@
-@import "@/template";
-@import "@/variables";
+@import '@/template';
+@import '@/variables';
 
 .modal_overlay {
   position: fixed;
@@ -58,7 +58,9 @@
     font-family: $font;
     font-size: clamp(16px, 2vw, 20px);
     font-weight: 400;
-    padding: 12px 24px;
+    display: flex;
+    @include flex(row, center, center);
+    width: 180px;
     height: 46px;
     text-transform: none;
     cursor: pointer;

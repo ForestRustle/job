@@ -175,6 +175,8 @@
   font-weight: 400;
   width: 226px;
   height: 46px;
+  display: flex;
+  @include flex(row, center, center);
   border: none;
   cursor: pointer;
 }
