@@ -21,7 +21,7 @@ import styles from './Additional.module.scss';
 const Additional = () => {
   const dispatch = useDispatch();
   const formData = useSelector((state) => state.formData);
-  const [errors, setErrors] = useState({}); // Используем объект для хранения ошибок
+  const [errors, setErrors] = useState({});
 
   // Validate form
   const validateForm = () => {
@@ -70,7 +70,7 @@ const Additional = () => {
     // Валидация ссылки портфолио
 
     formData.portfolios.forEach((portfolio, index) => {
-      if (portfolio.url && !/^(https?:\/\/)?([\da-z.-]+)\.([a-z.]{2,6})([/\w .-]*)*\/?$/.test(portfolio.url)) {
+      if (portfolio.url && !/^(https?:\/\/)?([\da-z.-]+)\.([a-z.]{2,6})([\/\w .-]*)*\/?$/.test(portfolio.url)) {
         newErrors[`portfolio-link-${index}`] =
           'Пожалуйста, введите корректную ссылку';
         isValid = false;
@@ -124,6 +124,18 @@ const Additional = () => {
     }
   };
 
+  const handleDeleteCourse = (index, courseId) => {
+    if (formData.courses.length > 1) {
+      dispatch(deleteCourse(courseId));
+    }
+  };
+
+  const handleDeletePortfolio = (index, portfolioId) => {
+    if (formData.portfolios.length > 1) {
+      dispatch(deletePortfolio(portfolioId));
+    }
+  };
+
   const handleChange = (e, index, key) => {
     let value = e.target.value;
 
@@ -142,18 +154,6 @@ const Additional = () => {
     );
     // Сбрасываем ошибку для этого поля
     setErrors((prevErrors) => ({ ...prevErrors, [`${key}-${index}`]: '' }));
-  };
-
-  const handleDeleteCourse = (index) => {
-    if (formData.courses.length > 1) {
-      dispatch(deleteCourse(index));
-    }
-  };
-
-  const handleDeletePortfolio = (index) => {
-    if (formData.portfolios.length > 1) {
-      dispatch(deletePortfolio(index));
-    }
   };
 
   const handleFileChange = (e, index, type) => {
@@ -302,11 +302,11 @@ const Additional = () => {
                 className={styles.period__btnwrap}
                 onClick={(e) => {
                   e.preventDefault();
-                  handleDeleteCourse(index);
+                  handleDeleteCourse(index, course.id);
                 }}
               >
                 <img
-                  className={ styles.label__deletebtn}
+                  className={styles.label__deletebtn}
                   src="/images/form/delete.svg"
                   alt="Delete"
                 />
@@ -314,7 +314,7 @@ const Additional = () => {
             )}
           </div>
           <FormInput
-            id={`institute-${index}`}
+            id={`institute-${ index}`}
             label="Учебное заведение"
             type="text"
             inputName={`institute-${index}`}
@@ -386,8 +386,8 @@ const Additional = () => {
             </div>
             <button
               onClick={(e) => handleClickFileInput(e, `certificate-upload-${index}`)}
-              type="button"
               className={styles.attachmentButton}
+              type="button"
             >
               <img src="/images/form/clip.svg" alt="Attachment" />
               {course.certificate ? (
@@ -453,7 +453,7 @@ const Additional = () => {
                 className={styles.period__btnwrap}
                 onClick={(e) => {
                   e.preventDefault();
-                  handleDeletePortfolio(index);
+                  handleDeletePortfolio(index, portfolio.id);
                 }}
               >
                 <img
