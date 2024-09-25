@@ -22,8 +22,7 @@
 .formGroup {
   display: flex;
   flex-direction: column;
-  gap: 8px; // Расстояние между элементами
-  padding: 0.5rem 1rem;
+  gap: 10px; // Расстояние между элементами
 }
 
 .label {
@@ -56,6 +55,8 @@
   }
 }
 
+
+
 .errorMessage {
   display: flex; // Флекс-контейнер
   align-items: center; // Центрируем по вертикали
@@ -75,7 +76,31 @@
 }
 
 
-
+.saveButton{
+    position: relative;  
+    padding: 12px 24px;
+    margin-left: 600px;
+    width: 127px;
+    height: 46px;
+    gap: 12px;
+    background-color: $colorButtonDark;
+    color: $colorTextLight;
+    font-family: $font;
+    font-size: 16px;
+    line-height: 19.2px;
+    align-items: center;
+    border: 0.5px solid $colorButtonBorder;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    &:hover {
+      background-color: $colorButtonDarkHover;
+    }
+  
+    &:active {
+      background-color: $colorButtonDarkActive;
+    }
+}
 
 // .currentPassword {
 //   font-family: $font; // Используем вашу переменную шрифта
