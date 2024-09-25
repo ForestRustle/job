@@ -142,7 +142,7 @@ const Education = () => {
           if (!education[field]) {
             newErrors.push({
               id: `${field}-${count}`,
-              text: `Поле не заполнено`,
+              text: ``,
             });
           } else if (!regex.test(education[field])) {
             newErrors.push({

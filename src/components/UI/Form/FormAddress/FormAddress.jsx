@@ -187,7 +187,7 @@ function FormAddress({
           </button>
         </div>
       ) : null}
-      {error && <p className={styles.errorText}>{error}</p>}
+      {error && <div className={styles.errorText}>{error}</div>}
     </div>
   );
 }

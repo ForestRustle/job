@@ -68,7 +68,7 @@ const Profession = () => {
     if (formData.profession.trim() === '') {
       newErrors.push({
         id: 'profession',
-        text: 'Поле не заполнено',
+        text: '',
       });
     } else if (
       !regexProfession.test(formData.profession) ||

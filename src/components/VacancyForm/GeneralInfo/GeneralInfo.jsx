@@ -121,7 +121,7 @@ const GeneralInfo = () => {
     if (formData.profession.trim() === '') {
       newErrors.push({
         id: 'profession',
-        text: 'Поле не заполнено',
+        text: '',
       });
     } else if (
       !regexProfession.test(formData.profession) ||
@@ -178,7 +178,7 @@ const GeneralInfo = () => {
       if (formData.city.trim() === '') {
         newErrors.push({
           id: 'city',
-          text: 'Поле не заполнено',
+          text: '',
         });
       } else if (
         !regexCity.test(formData.city) ||
@@ -200,7 +200,7 @@ const GeneralInfo = () => {
       if (formData.checkedAddress.trim() === '') {
         newErrors.push({
           id: 'address',
-          text: 'Поле не заполнено',
+          text: '',
         });
       } else if (
         !regexProfession.test(formData.checkedAddress) ||
@@ -227,7 +227,7 @@ const GeneralInfo = () => {
       ) {
         newErrors.push({
           id: 'experience',
-          text: 'Поле не заполнено',
+          text: '',
         });
       } else if (
         !regexSalary.test(formData.experienceMin) ||

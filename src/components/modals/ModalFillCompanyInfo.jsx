@@ -5,6 +5,7 @@ import usePreventScroll from '../../hooks/usePreventScroll';
 import FormAddress from '../UI/Form/FormAddress/FormAddress';
 import FormAvatar from '../UI/Form/FormAvatar/FormAvatar';
 import styles from './ModalFillCompanyInfo.module.scss';
+import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 
 const ModalFillCompanyInfo = ({ open, handleNext }) => {
   usePreventScroll(open);
@@ -96,30 +97,38 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
 
   const validateForm = () => {
     const newErrors = {
-      taxNumber: !/^\d{10,12}$/.test(taxNumber)
-        ? 'Неправильный налоговый номер (10-12 цифр)'
+      companyName: !companyName
+        ? 'Поле не заполнено'
+        : companyName.startsWith('-') || companyName.endsWith('-')
+        ? 'Удалите дефис вначале или конце строки'
         : taxNumber.length > 100
         ? 'Введите менее 100 символов'
-        : taxNumber.startsWith('-')
-        ? 'Удалите дефис в начале строки'
-        : taxNumber.endsWith('-')
-        ? 'Удалите дефис в конце строки'
         : '',
-      email: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
-        ? 'Неправильный формат email'
+      taxNumber: !taxNumber
+        ? 'Поле не заполнено'
+        : !/^\d{10,12}$/.test(taxNumber)
+        ? 'Некорретно введен налоговый номер (10-12 цифр)'
+        : '',
+      companyAddress: !companyAddress ? 'Поле не заполнено' : '',
+      //  website:   : .test(website)
+      // ? 'Неправильный формат ссылки'
+      // '',
+      email: !email
+        ? 'Поле не заполнено'
+        : /^(?=.{6,})[a-zA-Z0-9](?:[a-zA-Z0-9._%+-]*[a-zA-Z0-9])?@[a-zA-Z0-9]+\.[a-zA-Z0-9]{2,254}$/.test(
+            email
+          )
+        ? 'Некорректное значение в поле'
         : email.length > 254 || email.length < 6
         ? 'Введите не менее 6 и не более 254 символов'
         : '',
-      phone: !/^\d{10,}$/.test(phone)
+      phone: !phone
+        ? 'Поле не заполнено'
+        : /^\+7\((?:[1-9][0-9]{2}|[0-9][1-9][0-9]|[0-9]{2}[1-9])\)[0-9]{3}-[0-9]{2}-[0-9]{2}$/.test(
+            phone
+          )
         ? 'Номер телефона должен содержать только цифры и минимум 10 цифр'
         : '',
-      companyName: !companyName ? 'Это поле обязательно' : '',
-      companyAddress: !companyAddress ? 'Это поле обязательно' : '',
-      website: !website
-        ? 'Это поле обязательно'
-        : // : .test(website)
-          // ? 'Неправильный формат ссылки'
-          '',
       description:
         description.length < 50 ? 'Введите не менее 50 символов' : '',
     };
@@ -139,11 +148,11 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
     handleNext();
   };
 
-  const handleButtonClick = () => {
-    fileInputRef.current.click();
-  };
+  // const handleButtonClick = () => {
+  //   fileInputRef.current.click();
+  // };
 
-  if (!open) return null;
+  // if (!open) return null;
 
   return (
     <div className={styles.modalOverlay}>
@@ -166,16 +175,23 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                   required
                 />
                 {showErrors && errors.companyName && (
-                  <div className={styles.errorMessage}>
-                    <img
-                      src="/images/modals/error.svg"
-                      alt="Error icon"
-                      className={styles.errorIcon}
-                    />
-                    <span className={styles.errorText}>
-                      {errors.companyName}
-                    </span>
-                  </div>
+                  <ErrorMessage
+                    text={
+                      errors.companyName === 'Поле не заполнено'
+                        ? ''
+                        : errors.companyName
+                    }
+                  />
+                  // <div className={styles.errorMessage}>
+                  //   <img
+                  //     src="/images/modals/error.svg"
+                  //     alt="Error icon"
+                  //     className={styles.errorIcon}
+                  //   />
+                  //   <span className={styles.errorText}>
+                  //     {errors.companyName}
+                  //   </span>
+                  // </div>
                 )}
               </div>
               <div className={styles.formGroup}>
@@ -191,14 +207,21 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                   required
                 />
                 {showErrors && errors.taxNumber && (
-                  <div className={styles.errorMessage}>
-                    <img
-                      src="/images/modals/error.svg"
-                      alt="Error icon"
-                      className={styles.errorIcon}
-                    />
-                    <span className={styles.errorText}>{errors.taxNumber}</span>
-                  </div>
+                  <ErrorMessage
+                    text={
+                      errors.taxNumber === 'Поле не заполнено'
+                        ? ''
+                        : errors.taxNumber
+                    }
+                  />
+                  // <div className={styles.errorMessage}>
+                  //   <img
+                  //     src="/images/modals/error.svg"
+                  //     alt="Error icon"
+                  //     className={styles.errorIcon}
+                  //   />
+                  //   <span className={styles.errorText}>{errors.taxNumber}</span>
+                  // </div>
                 )}
               </div>
               <div className={styles.addressForm}>
@@ -209,27 +232,34 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                     id="companyAddress"
                     onChange={setCompanyAddress}
                     showLabel={false}
-                    className={`${
+                    className={
                       showErrors && errors.companyAddress
                         ? styles.errorBorder
                         : ''
-                    }`}
+                    }
                   />
                 </div>
 
                 {showErrors && errors.companyAddress && (
-                  <div
-                    className={`${styles.addressCompany} ${styles.errorMessage}`}
-                  >
-                    <img
-                      src="/images/modals/error.svg"
-                      alt="Error icon"
-                      className={styles.errorIcon}
-                    />
-                    <span className={styles.errorText}>
-                      {errors.companyAddress}
-                    </span>
-                  </div>
+                  <ErrorMessage
+                    text={
+                      errors.companyAddress === 'Поле не заполнено'
+                        ? ''
+                        : errors.companyAddress
+                    }
+                  />
+                  // <div
+                  //   className={`${styles.addressCompany} ${styles.errorMessage}`}
+                  // >
+                  //   <img
+                  //     src="/images/modals/error.svg"
+                  //     alt="Error icon"
+                  //     className={styles.errorIcon}
+                  //   />
+                  //   <span className={styles.errorText}>
+                  //     {errors.companyAddress}
+                  //   </span>
+                  // </div>
                 )}
               </div>
               <div className={styles.formGroup}>
@@ -243,14 +273,21 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                   required
                 />
                 {showErrors && errors.website && (
-                  <div className={styles.errorMessage}>
-                    <img
-                      src="/images/modals/error.svg"
-                      alt="Error icon"
-                      className={styles.errorIcon}
-                    />
-                    <span className={styles.errorText}>{errors.website}</span>
-                  </div>
+                  <ErrorMessage
+                    text={
+                      errors.website === 'Поле не заполнено'
+                        ? ''
+                        : errors.website
+                    }
+                  />
+                  // <div className={styles.errorMessage}>
+                  //   <img
+                  //     src="/images/modals/error.svg"
+                  //     alt="Error icon"
+                  //     className={styles.errorIcon}
+                  //   />
+                  //   <span className={styles.errorText}>{errors.website}</span>
+                  // </div>
                 )}
               </div>
               <div className={styles.formGroup}>
@@ -266,14 +303,19 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                   required
                 />
                 {showErrors && errors.email && (
-                  <div className={styles.errorMessage}>
-                    <img
-                      src="/images/modals/error.svg"
-                      alt="Error icon"
-                      className={styles.errorIcon}
-                    />
-                    <span className={styles.errorText}>{errors.email}</span>
-                  </div>
+                  <ErrorMessage
+                    text={
+                      errors.email === 'Поле не заполнено' ? '' : errors.email
+                    }
+                  />
+                  // <div className={styles.errorMessage}>
+                  //   <img
+                  //     src="/images/modals/error.svg"
+                  //     alt="Error icon"
+                  //     className={styles.errorIcon}
+                  //   />
+                  //   <span className={styles.errorText}>{errors.email}</span>
+                  // </div>
                 )}
               </div>
               <div className={styles.formGroup}>
@@ -290,14 +332,19 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                   name="phone"
                 />
                 {showErrors && errors.phone && (
-                  <div className={styles.errorMessage}>
-                    <img
-                      src="/images/modals/error.svg"
-                      alt="Error icon"
-                      className={styles.errorIcon}
-                    />
-                    <span className={styles.errorText}>{errors.phone}</span>
-                  </div>
+                  <ErrorMessage
+                    text={
+                      errors.phone === 'Поле не заполнено' ? '' : errors.phone
+                    }
+                  />
+                  // <div className={styles.errorMessage}>
+                  //   <img
+                  //     src="/images/modals/error.svg"
+                  //     alt="Error icon"
+                  //     className={styles.errorIcon}
+                  //   />
+                  //   <span className={styles.errorText}>{errors.phone}</span>
+                  // </div>
                 )}
               </div>
               <div className={styles.formGroup}>

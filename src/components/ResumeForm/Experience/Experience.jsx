@@ -60,19 +60,19 @@ const Experience = () => {
       if (workPeriod.startDate === '') {
         newErrors.push({
           id: `timePeriod_${index}`,
-          text: 'Поле не заполнено: введите дату трудоустройства',
+          text: '',
         });
       }
       if (workPeriod.endDate === '' && !workPeriod.presenttime) {
         newErrors.push({
           id: `timePeriod_${index}`,
-          text: 'Поле не заполнено: введите дату увольнения',
+          text: '',
         });
       }
       if (!workPeriod.company_name) {
         newErrors.push({
           id: `company_name_${index}`,
-          text: 'Поле не заполнено',
+          text: '',
         });
       }
       if (
@@ -105,7 +105,7 @@ const Experience = () => {
       if (!workPeriod.profession) {
         newErrors.push({
           id: `profession_${index}`,
-          text: 'Поле не заполнено',
+          text: '',
         });
       }
       if (
