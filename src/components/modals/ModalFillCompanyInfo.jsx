@@ -87,10 +87,11 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
     setDescription(e.target.value);
   };
 
-  const handleLogoChange = (event) => {
-    const file = event.target.files[0];
-    setLogo(file);
-    setLogoPreview(URL.createObjectURL(file));
+  const handleLogoChange = (imageData) => {
+    setLogo(imageData);
+    // const file = event.target.files[0];
+    // setLogo(file);
+    // setLogoPreview(URL.createObjectURL(file));
   };
 
   const validateForm = () => {
