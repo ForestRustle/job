@@ -84,8 +84,6 @@ const Additional = () => {
       })
     );
   };
-  
-  
 
   const handleDeleteCourse = (index) => {
     if (formData.courses.length > 1) {
@@ -108,7 +106,7 @@ const Additional = () => {
             dispatch(updatePortfolio({ index, key: 'file', value: file }));
         }
     }
-};
+  };
 
   const handleClickFileInput = (event, id) => {
     event.preventDefault();
@@ -121,7 +119,7 @@ const Additional = () => {
     } else if (type === 'portfolio') {
         dispatch(updatePortfolio({ index, key: 'file', value: null }));
     }
-};
+  };
 
   const years = [];
   for (
@@ -178,58 +176,6 @@ const Additional = () => {
             )}
           </div>
           <div className={styles.languageContainer}>
-            {/* <div className={styles.language}>
-              <select
-                className={styles.date}
-                id={`language-${index}`}
-                name={`language-${index}`}
-                value={language.language}
-                onChange={(e) =>
-                  dispatch(
-                    updateLanguage({
-                      index,
-                      key: 'language',
-                      value: e.target.value,
-                    })
-                  )
-                }
-              >
-                <option value="" disabled selected>
-                  Язык
-                </option>
-                {languages.map((languageOption, i) => (
-                  <option key={i} value={languageOption}>
-                    {languageOption}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className={styles.level}>
-              <select
-                className={styles.date}
-                id={`level-${index}`}
-                name={`level-${index}`}
-                value={language.level}
-                onChange={(e) =>
-                  dispatch(
-                    updateLanguage({
-                      index,
-                      key: 'level',
-                      value: e.target.value,
-                    })
-                  )
-                }
-              >
-                <option value="" disabled selected>
-                  Уровень
-                </option>
-                {languageLevels.map((levelOption, i) => (
-                  <option key={i} value={levelOption}>
-                    {levelOption}
-                  </option>
-                ))}
-              </select>
-            </div> */}
             <FormSelect
               array={languages}
               label="Язык"
@@ -265,17 +211,17 @@ const Additional = () => {
               }
             />
           </div>
-          <button
-            id="addLanguageButton"
-            onClick={handleAddLanguage}
-            type="button"
-            className={styles.addButton}
-          >
-            Добавить язык
-          </button>
         </div>
       ))}
-      {/* Повышение квалификации и курсы */}
+      <button
+        id="addLanguageButton"
+        onClick={handleAddLanguage}
+        type="button"
+        className={styles.addButton}
+      >
+        Добавить язык
+      </button>
+
       {formData.courses.map((course, index) => (
         <div
           key={index}
@@ -340,19 +286,6 @@ const Additional = () => {
               Год окончания
             </label>
             <div className={styles.year__box}>
-              {/* <select className={styles.date} id="year">
-                <option value="" disabled selected></option>
-                {years.map((year, index) => (
-                  <option
-                    key={index}
-                    index={index}
-                    value={year}
-                    className={styles.year__item}
-                  >
-                    {year}
-                  </option>
-                ))}
-              </select> */}
               <FormSelect
                 array={years}
                 className={styles.year__item}
@@ -365,62 +298,60 @@ const Additional = () => {
               />
               <Tooltip text="Если еще учитесь, укажите примерный год окончания" />
             </div>
-              {/* Прикрепить сертификат */}
-<button
-    onClick={(e) => handleClickFileInput(e, `certificate-upload-${index}`)}
-    type="button"
-    className={styles.attachmentButton}
->
-    <img src="/images/form/clip.svg" alt="Attachment" />
-    {formData.courses[index]?.certificate ? (
-        <span className={styles.fileInfo}>
-            {formData.courses[index]?.certificate.name}
             <button
-                type="button"
-                className={styles.removeFileButton}
-                onClick={(e) => {
-                    e.stopPropagation();
-                    handleRemoveFile('certificate', index);
-                }}
+              onClick={(e) => handleClickFileInput(e, `certificate-upload-${index}`)}
+              type="button"
+              className={styles.attachmentButton}
             >
-                <img
-                    className={styles.removeFileIcon}
-                    src="/images/form/cleanInput.svg"
-                    alt="Remove"
-                />
+              <img src="/images/form/clip.svg" alt="Attachment" />
+              {formData.courses[index]?.certificate ? (
+                  <span className={styles.fileInfo}>
+                      {formData.courses[index]?.certificate.name}
+                      <button
+                          type="button"
+                          className={styles.removeFileButton}
+                          onClick={(e) => {
+                              e.stopPropagation();
+                              handleRemoveFile('certificate', index);
+                          }}
+                      >
+                          <img
+                              className={styles.removeFileIcon}
+                              src="/images/form/cleanInput.svg"
+                              alt="Remove"
+                          />
+                      </button>
+                  </span>
+              ) : (
+                  'Прикрепить сертификат'
+              )}
             </button>
-        </span>
-    ) : (
-        'Прикрепить сертификат'
-    )}
-</button>
-<input
-    id={`certificate-upload-${index}`}
-    type="file"
-    accept=".pdf, .doc, .docx, .jpg, .jpeg, .png"
-    style={{ display: 'none' }}
-    onChange={(e) => {
-        const file = e.target.files[0];
-        if (file.size > 6 * 1024 * 1024) {
-            alert('Файл должен быть не более 6МБ');
-            return;
-        }
-        handleFileChange(e, index, 'certificate');
-    }}
-/>
+            <input
+              id={`certificate-upload-${index}`}
+              type="file"
+              accept=".pdf, .doc, .docx, .jpg, .jpeg, .png"
+              style={{ display: 'none' }}
+              onChange={(e) => {
+                  const file = e.target.files[0];
+                  if (file.size > 6 * 1024 * 1024) {
+                      alert('Файл должен быть не более 6МБ');
+                      return;
+                  }
+                  handleFileChange(e, index, 'certificate');
+              }}
+            />
           </div>
-          <button
-            id="addCourseButton"
-            onClick={handleAddCourse}
-            type="button"
-            className={styles.addButton}
-          >
-            Добавить курс
-          </button>
         </div>
       ))}
+      <button
+        id="addCourseButton"
+        onClick={handleAddCourse}
+        type="button"
+        className={styles.addButton}
+      >
+        Добавить курс
+      </button>
 
-      {/* Портфолио */}
       {formData.portfolios.map((portfolio, index) => (
         <div
           key={index}
@@ -460,49 +391,48 @@ const Additional = () => {
               )
             }
           />
-          {/* Прикрепить файл */}
-<button
-    onClick={(e) => handleClickFileInput(e, `portfolio-upload-${index}`)}
-    className={styles.attachmentButton}
-    type="button"
->
-    <img src="/images/form/clip.svg" alt="Attachment" />
-    {formData.portfolios[index]?.file ? (
-        <span className={styles.fileInfo}>
-            {formData.portfolios[index]?.file.name}
-            <button
-                type="button"
-                className={styles.removeFileButton}
-                onClick={(e) => {
-                    e.stopPropagation();
-                    handleRemoveFile('portfolio', index);
-                }}
-            >
-                <img
-                    className={styles.removeFileIcon}
-                    src="/images/form/cleanInput.svg"
-                    alt="Remove"
-                />
-            </button>
-        </span>
-    ) : (
-        'Файл'
-    )}
-</button>
-<input
-    id={`portfolio-upload-${index}`}
-    type="file"
-    accept=".pdf, .doc, .docx, .jpg, .jpeg, .png"
-    style={{ display: 'none' }}
-    onChange={(e) => {
-        const file = e.target.files[0];
-        if (file.size > 6 * 1024 * 1024) {
-            alert('Файл должен быть не более 6МБ');
-            return;
-        }
-        handleFileChange(e, index, 'portfolio');
-    }}
-/>
+          <button
+            onClick={(e) => handleClickFileInput(e, `portfolio-upload-${index}`)}
+            className={styles.attachmentButton}
+            type="button"
+          >
+            <img src="/images/form/clip.svg" alt="Attachment" />
+            {formData.portfolios[index]?.file ? (
+                <span className={styles.fileInfo}>
+                    {formData.portfolios[index]?.file.name}
+                    <button
+                        type="button"
+                        className={styles.removeFileButton}
+                        onClick={(e) => {
+                            e.stopPropagation();
+                            handleRemoveFile('portfolio', index);
+                        }}
+                    >
+                        <img
+                            className={styles.removeFileIcon}
+                            src="/images/form/cleanInput.svg"
+                            alt="Remove"
+                        />
+                    </button>
+                </span>
+            ) : (
+                'Файл'
+            )}
+          </button>
+          <input
+            id={`portfolio-upload-${index}`}
+            type="file"
+            accept=".pdf, .doc, .docx, .jpg, .jpeg, .png"
+            style={{ display: 'none' }}
+            onChange={(e) => {
+                const file = e.target.files[0];
+                if (file.size > 6 * 1024 * 1024) {
+                    alert('Файл должен быть не более 6МБ');
+                    return;
+                }
+                handleFileChange(e, index, 'portfolio');
+            }}
+          />
           <FormInput
             id={`portfolio-description-${index}`}
             label="Описание"
@@ -519,17 +449,16 @@ const Additional = () => {
               )
             }
           />
-
-          <button
-            id="addPortfolioButton"
-            onClick={handleAddPortfolio}
-            type="button"
-            className={styles.addButton}
-          >
-            Добавить портфолио
-          </button>
         </div>
       ))}
+      <button
+        id="addPortfolioButton"
+        onClick={handleAddPortfolio}
+        type="button"
+        className={styles.addButton}
+      >
+        Добавить портфолио
+      </button>
 
       <div>
         <FormButton onClickNext={handleNext} />
