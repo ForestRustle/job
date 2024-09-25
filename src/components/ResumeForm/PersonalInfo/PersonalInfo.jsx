@@ -4,7 +4,6 @@ import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { updatePage6 } from '@/store/resumeDataSlice';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
-import FormText from '@/components/UI/Form/FormText/FormText';
 import styles from './PersonalInfo.module.scss';
 
 const PersonalInfo = ({ about }) => {
@@ -117,17 +116,4 @@ const PersonalInfo = ({ about }) => {
 };
 
 export default PersonalInfo;
-{
-  /* <FormText
-          id="about"
-          inputName="personalInfo"
-          rows={7}
-          min={50}
-          placeholder="Введите не менее 50 символов"
-          value={formData.personalInfo}
-          onChange={handleInputChange}
-          className={getErrorClass('about')}
-          onFocus={handleFocus}
-          onBlur={handleBlur}
-        /> */
-}
+

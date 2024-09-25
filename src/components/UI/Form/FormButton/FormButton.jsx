@@ -72,12 +72,12 @@ const FormButton = ({ themeBack, onClickNext }) => {
         </button>
       )}
       {isVacansyStep ? (
-        <ModalPublishResume open={isModalOpen} handleClose={handleCloseModal} />
-      ) : (
         <ModalPublishVacancy
           open={isModalOpen}
           handleClose={handleCloseModal}
         />
+      ) : (
+        <ModalPublishResume open={isModalOpen} handleClose={handleCloseModal} />
       )}
     </div>
   );
