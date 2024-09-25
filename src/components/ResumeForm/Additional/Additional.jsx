@@ -546,6 +546,7 @@ const Additional = () => {
                 })
               )
             }
+            className={styles.portfolioDescription}
           />
         </div>
       ))}
