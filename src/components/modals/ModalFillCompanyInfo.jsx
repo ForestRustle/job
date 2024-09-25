@@ -1,8 +1,9 @@
 'use client';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import usePreventScroll from '../../hooks/usePreventScroll';
 import FormAddress from '../UI/Form/FormAddress/FormAddress';
+import FormAvatar from '../UI/Form/FormAvatar/FormAvatar';
 import styles from './ModalFillCompanyInfo.module.scss';
 
 const ModalFillCompanyInfo = ({ open, handleNext }) => {
@@ -16,6 +17,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
   const [phone, setPhone] = useState('');
   const [description, setDescription] = useState('');
   const [logo, setLogo] = useState(null);
+  const [logoPreview, setLogoPreview] = useState(null);
   const [showErrors, setShowErrors] = useState(false);
   const [errors, setErrors] = useState({
     taxNumber: '',
@@ -27,8 +29,58 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
     description: '',
   });
 
+  const fileInputRef = useRef(null);
+
   const handleFieldChange = (field, setState) => (e) => {
-    setState(e.target.value);
+    let value = e.target.value;
+
+    if (field === 'companyName') {
+      let updatedValue = value
+        .replace(/\s{2,}/g, '  ')
+        .replace(/^\s+|\s+$/g, ' ');
+      if (updatedValue.length > 0) {
+        value = updatedValue[0].toUpperCase() + updatedValue.slice(1);
+      }
+    }
+
+    if (field === 'phone') {
+      const inputValue = value.replace(/\D/g, '');
+      let formattedValue = '+7(';
+
+      if (inputValue.length > 1) formattedValue += `${inputValue.slice(1, 4)}`;
+      if (inputValue.length >= 5)
+        formattedValue += `) ${inputValue.slice(4, 7)}`;
+      if (inputValue.length >= 8)
+        formattedValue += `-${inputValue.slice(7, 9)}`;
+      if (inputValue.length >= 10)
+        formattedValue += `-${inputValue.slice(9, 11)}`;
+
+      const firstThreeDigits = inputValue.slice(1, 4);
+      if (firstThreeDigits === '000') {
+        setState('+7(');
+      } else {
+        setState(formattedValue);
+      }
+    } else if (field === 'taxNumber') {
+      const inputValue = value.replace(/\D/g, '');
+      let formattedValue = '';
+
+      if (inputValue.length > 0) formattedValue += `${inputValue.slice(0, 2)}`;
+      if (inputValue.length >= 3)
+        formattedValue += ` ${inputValue.slice(2, 4)}`;
+      if (inputValue.length >= 5)
+        formattedValue += ` ${inputValue.slice(4, 10)}`;
+      if (inputValue.length >= 11)
+        formattedValue += ` (${inputValue.slice(10, 12)})`;
+
+      setState(formattedValue);
+    } else {
+      setState(value);
+    }
+  };
+
+  const handlePhoneFocus = (setState) => () => {
+    setState('+7(');
   };
 
   const handleDescriptionChange = (e) => {
@@ -36,23 +88,37 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
   };
 
   const handleLogoChange = (event) => {
-    setLogo(event.target.files[0]);
+    const file = event.target.files[0];
+    setLogo(file);
+    setLogoPreview(URL.createObjectURL(file));
   };
 
   const validateForm = () => {
     const newErrors = {
       taxNumber: !/^\d{10,12}$/.test(taxNumber)
         ? 'Неправильный налоговый номер (10-12 цифр)'
+        : taxNumber.length > 100
+        ? 'Введите менее 100 символов'
+        : taxNumber.startsWith('-')
+        ? 'Удалите дефис в начале строки'
+        : taxNumber.endsWith('-')
+        ? 'Удалите дефис в конце строки'
         : '',
       email: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
         ? 'Неправильный формат email'
+        : email.length > 254 || email.length < 6
+        ? 'Введите не менее 6 и не более 254 символов'
         : '',
       phone: !/^\d{10,}$/.test(phone)
         ? 'Номер телефона должен содержать только цифры и минимум 10 цифр'
         : '',
       companyName: !companyName ? 'Это поле обязательно' : '',
       companyAddress: !companyAddress ? 'Это поле обязательно' : '',
-      website: !website ? 'Это поле обязательно' : '',
+      website: !website
+        ? 'Это поле обязательно'
+        : // : .test(website)
+          // ? 'Неправильный формат ссылки'
+          '',
       description:
         description.length < 50 ? 'Введите не менее 50 символов' : '',
     };
@@ -70,6 +136,10 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
     }
 
     handleNext();
+  };
+
+  const handleButtonClick = () => {
+    fileInputRef.current.click();
   };
 
   if (!open) return null;
@@ -215,6 +285,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                   onChange={handleFieldChange('phone', setPhone)}
                   placeholder="+7 (777) 777 77 77"
                   required
+                  onFocus={handlePhoneFocus}
                   name="phone"
                 />
                 {showErrors && errors.phone && (
@@ -237,7 +308,6 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                   rows={7}
                   value={description}
                   onChange={handleDescriptionChange}
-                  // required
                 />
                 {description.length < 50 && (
                   <p className={styles.errorText}>
@@ -247,22 +317,58 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
               </div>
             </div>
             <div className={styles.logoContainer}>
-              <label htmlFor="logo-upload" className={styles.formIcon}>
-                <img
-                  src="/images/modals/camera.svg"
-                  alt="Добавить фото"
-                  width={45}
-                  height={45}
-                />
+              <FormAvatar
+                id="applicantPhoto"
+                nameFile="applicantPhoto"
+                accept=".jpg, .jpeg, .png, .bmp"
+                onImageChange={handleLogoChange}
+                employerAvatar={true}
+              />
+              {/* <label htmlFor="logo-upload" className={styles.formIcon}>
+                {logoPreview ? (
+                  <img
+                    src={logoPreview}
+                    alt="Uploaded logo"
+                    className={styles.logoPreview}
+                  />
+                ) : (
+                  <img
+                    src="/images/modals/camera.svg"
+                    alt="Добавить фото"
+                    width={45}
+                    height={45}
+                  />
+                )}
+
                 <input
                   id="logo-upload"
                   type="file"
                   hidden
-                  accept="image/*"
-                  onChange={handleLogoChange}
+                  ref={fileInputRef}
+                  accept="image/jpeg,image/png,image/jpg,image/bmp,"
+                  // onChange={handleLogoChange}
+                  onChange={(e) => {
+                    const file = e.target.files[0];
+                    if (file.size > 6 * 1024 * 1024) {
+                      alert('Файл должен быть не более 6МБ');
+                      return;
+                    }
+                    handleLogoChange(e);
+                  }}
                 />
               </label>
-              <p className={styles.formLabel}>{logo ? logo.name : 'Логотип'}</p>
+
+              {logo ? (
+                <p className={styles.formLabel}>{logo.name}</p>
+              ) : (
+                <button
+                  type="button"
+                  className={styles.buttonLogo}
+                  onClick={handleButtonClick}
+                >
+                  Добавить фото
+                </button>
+              )} */}
             </div>
           </div>
 
