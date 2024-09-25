@@ -152,12 +152,12 @@ const Experience = () => {
           text: 'Некорректное значение в поле',
         });
       }
-      if (!workPeriod.achievements || workPeriod.achievements.length < 50) {
-        newErrors.push({
-          id: `achievements_${index}`,
-          text: 'Введите не менее 50 символов',
-        });
-      }
+      // if (!workPeriod.achievements || workPeriod.achievements.length < 50) {
+      //   newErrors.push({
+      //     id: `achievements_${index}`,
+      //     text: 'Введите не менее 50 символов',
+      //   });
+      // }
       if (workPeriod.achievements && workPeriod.achievements.length > 1000) {
         newErrors.push({
           id: `achievements_${index}`,

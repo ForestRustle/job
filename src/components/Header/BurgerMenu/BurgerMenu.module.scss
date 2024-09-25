@@ -1,0 +1,17 @@
+@import '@/variables';
+@import '@/template';
+
+.container {
+   width: 392px;
+   height: 362px;
+   padding: 24px 0px 24px 0px;
+   gap: 8px;
+   border-radius: 10px;
+   display: flex;
+   background: $colorBackgroundForm;
+   border: 3px solid rebeccapurple;
+   top: -400px;
+}
+.hiddenContainer {
+   display: none;
+}

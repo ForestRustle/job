@@ -1,11 +1,9 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { useSelector, useDispatch } from 'react-redux';
-import styles from './AboutCompany.module.scss';
+import ModalFillCompanyInfo from "@/components/modals/ModalFillCompanyInfo";
 
 const AboutCompany = () => {
-  return <div>AboutCompany</div>;
+  return <ModalFillCompanyInfo />;
 };
 
 export default AboutCompany;

@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { useSelector, useDispatch } from 'react-redux';
+import { useSelector } from 'react-redux';
 import styles from './Account.module.scss';
 import About from './About/About';
 import Notifications from './Notifications/Notifications';
@@ -11,9 +11,11 @@ import AboutCompany from './AboutCompany/AboutCompany';
 import CompanyVacancies from './CompanyVacancies/CompanyVacancies';
 
 const Account = () => {
-  const page = useSelector((state) => state.page);
-  const mode = useSelector(({ mode }) => mode);
-  const dispatch = useDispatch();
+  const page = useSelector((state) => state.page); 
+  const mode = useSelector(({ mode }) => mode); 
+
+  // console.log('Current page:', page); // Проверим, какое значение у page
+  // console.log('Mode:', mode); // Проверим режим работы
 
   return (
     <>

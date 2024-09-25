@@ -1,7 +1,10 @@
+import Notification from "@/components/UI/Notification/Notification";
 import { useState } from "react";
 import styles from "./About.module.scss";
 
-const About = ({ onShowNotification }) => {
+const About = () => {
+  const [showNotification, setShowNotification] = useState(false);
+
   const [formData, setFormData] = useState({
     name: "Анастасия",
     surname: "Алексеева",
@@ -52,11 +55,20 @@ const About = ({ onShowNotification }) => {
 
       await new Promise((resolve) => setTimeout(resolve, 1000));
       setIsSaving(false);
+      setShowNotification(true);
     }
   };
 
   return (
     <div className={styles.container}>
+      {showNotification && (
+        <div className={styles.notification}>
+          <Notification
+            text="Изменения сохранены"
+            onClose={() => setShowNotification(false)}
+          />
+        </div>
+      )}
       <div onSubmit={handleSubmit} className={`${styles.form}`} role="form">
         <div className={styles.formCard}>
           <div className={styles.formGroup}>
@@ -167,7 +179,7 @@ const About = ({ onShowNotification }) => {
           className={styles.button}
           disabled={isSaving}
         >
-          Сохранить
+          {"Сохранить"}
         </button>
       </div>
     </div>

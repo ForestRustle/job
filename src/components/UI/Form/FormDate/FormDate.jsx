@@ -3,17 +3,37 @@ import React, { useState, useRef, useEffect } from 'react';
 import styles from './FormDate.module.scss';
 import CalendarWithSelect from '../../CalendarWithSelect/CalendarWithSelect';
 import { useDispatch, useSelector } from 'react-redux';
-import { showCalendar, hideCalendar, setDate } from '@/store/calendarSlice';
+import {
+  showCalendar,
+  hideCalendar,
+  setDate,
+  setMonth,
+  setDay,
+  setYear,
+  setDateStringDoc,
+} from '@/store/calendarSlice';
 
-function FormDate({ label, className, selectedValue }) {
+function FormDate({ label, className }) {
   const dispatch = useDispatch();
   const calendarRef = useRef(null);
-  const storeDate = useSelector((state) => {
-    const dateString = state.calendar.date;
-    return dateString ? new Date(dateString) : null;
+  const storeDateObject = useSelector((state) => {
+    return state.calendar.dateObject;
   });
-  const [localDate, setLocalDate] = useState({ day: '', month: '', year: '' });
+  const [errorStyle, setErrorStyle] = useState('');
+  const [localDate, setLocalDate] = useState({
+    day: storeDateObject.day || '',
+    month: storeDateObject.month || '',
+    year: storeDateObject.year || '',
+  });
   const [isOpen, setIsOpen] = useState(false);
+
+  useEffect(() => {
+    setLocalDate((prevDate) => ({
+      day: storeDateObject.day || '',
+      month: storeDateObject.month || '',
+      year: storeDateObject.year || '',
+    }));
+  }, [storeDateObject]);
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -42,31 +62,96 @@ function FormDate({ label, className, selectedValue }) {
     let value = e.target.value.replace(/\D/g, '');
     if (field === 'day') {
       value = value.slice(0, 2);
+      if (value === '00' || value == '0') {
+        value = null;
+      }
       if (parseInt(value) > 31) value = '31';
+      if (
+        localDate.month !== null &&
+        localDate.month.length === 1 &&
+        parseInt(localDate.month) > 0
+      ) {
+        setLocalDate((prevDate) => ({
+          ...prevDate,
+          month: '0' + localDate.month,
+        }));
+      }
     } else if (field === 'month') {
       value = value.slice(0, 2);
       if (parseInt(value) > 12) value = '12';
+
+      if (
+        localDate.day !== null &&
+        localDate.day.length === 1 &&
+        parseInt(localDate.day) > 0
+      ) {
+        setLocalDate((prevDate) => ({
+          ...prevDate,
+          day: '0' + localDate.day,
+        }));
+      }
     } else if (field === 'year') {
       value = value.slice(0, 4);
+      const currentYear = new Date().getFullYear();
+      if (
+        value.length === 4 &&
+        (parseInt(value) > currentYear - 16 || parseInt(value) < 1900)
+      ) {
+        value = '';
+      }
+      if (
+        localDate.day !== null &&
+        localDate.day.length === 1 &&
+        parseInt(localDate.day) > 0
+      ) {
+        setLocalDate((prevDate) => ({
+          ...prevDate,
+          day: '0' + localDate.day,
+        }));
+      }
+      if (
+        localDate.month !== null &&
+        localDate.month.length === 1 &&
+        parseInt(localDate.month) > 0
+      ) {
+        setLocalDate((prevDate) => ({
+          ...prevDate,
+          month: '0' + localDate.month,
+        }));
+      }
     }
     setLocalDate((prevDate) => ({ ...prevDate, [field]: value }));
   };
 
   useEffect(() => {
-    if (localDate.day && localDate.month && localDate.year) {
-      const newDate = new Date(
-        localDate.year,
-        parseInt(localDate.month) - 1,
-        localDate.day
-      );
-      if (newDate.toString() !== 'Invalid Date') {
-        dispatch(setDate(newDate.toISOString()));
+    if (
+      parseInt(localDate.day) > 0 &&
+      parseInt(localDate.month) > 0 &&
+      parseInt(localDate.year) > 0
+    ) {
+      if (localDate.year.length < 4) {
+        setErrorStyle(styles.error);
+      } else {
+        setErrorStyle('');
+        const newDate = new Date(
+          localDate.year,
+          parseInt(localDate.month) - 1,
+          localDate.day
+        );
+        if (newDate.toString() !== 'Invalid Date') {
+          dispatch(setDate(newDate.toISOString()));
+          dispatch(setDay(localDate.day));
+          dispatch(setMonth(localDate.month));
+          dispatch(setYear(localDate.year));
+          dispatch(
+            setDateStringDoc(
+              `${localDate.day}.${localDate.month}.${localDate.year}`
+            )
+          );
+        }
       }
     }
   }, [localDate]);
-
-  const formatDay = (day) => day.toString().padStart(2, '0');
-  const formatMonth = (month) => (month + 1).toString().padStart(2, '0');
 
   return (
     <div className={styles.container}>
@@ -76,7 +161,7 @@ function FormDate({ label, className, selectedValue }) {
       <div className={styles.dateInputContainer}>
         <input
           type="text"
-          value={storeDate ? formatDay(storeDate.getDate()) : localDate.day}
+          value={localDate.day}
           onChange={handleInputChange('day')}
           className={`${styles.dateInput} ${styles.day}  ${className}`}
           onClick={handleCalendarBtnClick}
@@ -85,20 +170,18 @@ function FormDate({ label, className, selectedValue }) {
         />
         <input
           type="text"
-          value={
-            storeDate ? formatMonth(storeDate.getMonth()) : localDate.month
-          }
+          value={localDate.month}
           onChange={handleInputChange('month')}
-          className={`${styles.dateInput} ${styles.month}  ${className}`}
+          className={`${styles.dateInput} ${styles.month}  ${className} `}
           onClick={handleCalendarBtnClick}
           placeholder="ММ"
           maxLength="2"
         />
         <input
           type="text"
-          value={storeDate ? storeDate.getFullYear() : localDate.year}
+          value={localDate.year}
           onChange={handleInputChange('year')}
-          className={`${styles.dateInput} ${styles.year} ${className}`}
+          className={`${styles.dateInput} ${styles.year} ${className} ${errorStyle}`}
           onClick={handleCalendarBtnClick}
           placeholder="ГГГГ"
           maxLength="4"

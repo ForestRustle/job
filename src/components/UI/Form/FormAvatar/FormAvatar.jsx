@@ -2,7 +2,7 @@
 import styles from './FormAvatar.module.scss';
 import { useState } from 'react';
 
-const FormAvatar = ({ accept, nameFile, onImageChange }) => {
+const FormAvatar = ({ accept, nameFile, onImageChange, employerAvatar }) => {
   const [imageUrl, setImageUrl] = useState(null);
 
   const handleImageUpload = (e) => {
@@ -29,61 +29,181 @@ const FormAvatar = ({ accept, nameFile, onImageChange }) => {
   };
 
   return (
-    <div className={styles.box}>
-      <div className={styles.wrap_img}>
-        <div
-          className={
-            imageUrl
-              ? `${styles.boxImage} ${styles.upload}`
-              : `${styles.boxImage}`
-          }
-          onClick={() => document.getElementById('fileInput').click()}
-        >
-          <input
-            className={styles.inputFile}
-            type="file"
-            id="fileInput"
-            name={nameFile}
-            accept={accept}
-            maxsize={6 * 1024 * 1024}
-            onChange={(e) => {
-              const file = e.target.files[0];
-              if (file.size > 6 * 1024 * 1024) {
-                alert('Файл должен быть не более 6МБ');
-                return;
+    <>
+      {employerAvatar ? (
+        <div className={styles.box}>
+          <div className={styles.wrap_img}>
+            <div
+              className={
+                imageUrl
+                  ? `${styles.boxImage} ${styles.upload} ${styles.circle}`
+                  : `${styles.boxImage} ${styles.circle}`
               }
-              handleImageUpload(e);
+              onClick={() => document.getElementById('fileInput').click()}
+            >
+              <input
+                className={styles.inputFile}
+                type="file"
+                id="fileInput"
+                name={nameFile}
+                accept={accept}
+                maxsize={6 * 1024 * 1024}
+                onChange={(e) => {
+                  const file = e.target.files[0];
+                  if (file.size > 6 * 1024 * 1024) {
+                    alert('Файл должен быть не более 6МБ');
+                    return;
+                  }
+                  handleImageUpload(e);
+                }}
+              />
+              {imageUrl ? (
+                <img
+                  id="uploadedImage"
+                  className={styles.image}
+                  alt="Uploaded"
+                  src={imageUrl}
+                />
+              ) : (
+                <img
+                  id="uploadedImage"
+                  className={styles.imageHidden}
+                  alt="Uploaded"
+                  src={imageUrl}
+                />
+              )}
+            </div>
+            {imageUrl && (
+              <div
+                className={`${styles.boxImageReact} ${styles.circle}`}
+                onClick={() => document.getElementById('fileInput').click()}
+              ></div>
+            )}
+          </div>
+
+          <button
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById('fileInput').click();
             }}
-          />
-          {imageUrl ? (
-            <img
-              id="uploadedImage"
-              className={styles.image}
-              alt="Uploaded"
-              src={imageUrl}
-            />
-          ) : (
-            <img
-              id="uploadedImage"
-              className={styles.imageHidden}
-              alt="Uploaded"
-              src={imageUrl}
-            />
-          )}
+            className={styles.deleteButton}
+          >
+            Добавить фото
+          </button>
         </div>
-        {imageUrl && (
-          <div
-            className={`${styles.boxImageReact}`}
-            onClick={() => document.getElementById('fileInput').click()}
-          ></div>
-        )}
-      </div>
-      {imageUrl ? (
-        <button onClick={handleDeleteImage} className={styles.deleteButton}>
-          Удалить фото
-        </button>
-      ) : null}
-    </div>
+      ) : (
+        <div className={styles.box}>
+          <div className={styles.wrap_img}>
+            <div
+              className={
+                imageUrl
+                  ? `${styles.boxImage} ${styles.upload}`
+                  : `${styles.boxImage}`
+              }
+              onClick={() => document.getElementById('fileInput').click()}
+            >
+              <input
+                className={styles.inputFile}
+                type="file"
+                id="fileInput"
+                name={nameFile}
+                accept={accept}
+                maxsize={6 * 1024 * 1024}
+                onChange={(e) => {
+                  const file = e.target.files[0];
+                  if (file.size > 6 * 1024 * 1024) {
+                    alert('Файл должен быть не более 6МБ');
+                    return;
+                  }
+                  handleImageUpload(e);
+                }}
+              />
+              {imageUrl ? (
+                <img
+                  id="uploadedImage"
+                  className={styles.image}
+                  alt="Uploaded"
+                  src={imageUrl}
+                />
+              ) : (
+                <img
+                  id="uploadedImage"
+                  className={styles.imageHidden}
+                  alt="Uploaded"
+                  src={imageUrl}
+                />
+              )}
+            </div>
+            {imageUrl && (
+              <div
+                className={`${styles.boxImageReact} `}
+                onClick={() => document.getElementById('fileInput').click()}
+              ></div>
+            )}
+          </div>
+          {imageUrl ? (
+            <button onClick={handleDeleteImage} className={styles.deleteButton}>
+              Удалить фото
+            </button>
+          ) : null}
+        </div>
+      )}
+    </>
+    // <div className={styles.box}>
+    //   <div className={styles.wrap_img}>
+    //     <div
+    //       className={
+    //         imageUrl
+    //           ? `${styles.boxImage} ${styles.upload}`
+    //           : `${styles.boxImage}`
+    //       }
+    //       onClick={() => document.getElementById('fileInput').click()}
+    //     >
+    //       <input
+    //         className={styles.inputFile}
+    //         type="file"
+    //         id="fileInput"
+    //         name={nameFile}
+    //         accept={accept}
+    //         maxsize={6 * 1024 * 1024}
+    //         onChange={(e) => {
+    //           const file = e.target.files[0];
+    //           if (file.size > 6 * 1024 * 1024) {
+    //             alert('Файл должен быть не более 6МБ');
+    //             return;
+    //           }
+    //           handleImageUpload(e);
+    //         }}
+    //       />
+    //       {imageUrl ? (
+    //         <img
+    //           id="uploadedImage"
+    //           className={styles.image}
+    //           alt="Uploaded"
+    //           src={imageUrl}
+    //         />
+    //       ) : (
+    //         <img
+    //           id="uploadedImage"
+    //           className={styles.imageHidden}
+    //           alt="Uploaded"
+    //           src={imageUrl}
+    //         />
+    //       )}
+    //     </div>
+    //     {imageUrl && (
+    //       <div
+    //         className={`${styles.boxImageReact}`}
+    //         onClick={() => document.getElementById('fileInput').click()}
+    //       ></div>
+    //     )}
+    //   </div>
+    //   {imageUrl ? (
+    //     <button onClick={handleDeleteImage} className={styles.deleteButton}>
+    //       Удалить фото
+    //     </button>
+    //   ) : null}
+    // </div>
   );
 };
 

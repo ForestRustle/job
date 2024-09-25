@@ -153,11 +153,7 @@
   }
 }
 
-.removeFileIcon {
-  width: 11px;
-  height: 11px;
-  background: transparent;
-}
+
 
 .label__wrap {
   font-size: 16px;
@@ -254,9 +250,33 @@
   }
 }
 
+
+.removeFileButton {
+  background-color: transparent; 
+  border: none; 
+  cursor: pointer; 
+  margin-left: 5px; 
+  padding: 0; 
+  display: inline-flex; 
+  align-items: center; 
+  justify-items: center;
+}
+
+.form__page4 .portfolioDescription {
+  width: 100%;
+  max-width: 392px; 
+  height: 160px; 
+  padding: 16px 12px 16px 16px;
+  gap: 12px;
+  border-radius: 10px;
+  background: rgba(244, 247, 255, 1);
+  box-sizing: border-box;
+}
+
 // стили для ошибок - добавить везде
 .errorInput {
   border-color: $colorInputBorderError !important;
+  color: #ff0000;
 }
 .inputWrapper {
   width: 100%;
@@ -264,4 +284,7 @@
   flex-direction: column;
   gap: 4px;
 }
+
+
+
 
