@@ -1,7 +1,7 @@
 import { useState } from "react";
 import styles from "./About.module.scss";
 
-const About = () => {
+const About = ({ onShowNotification }) => {
   const [formData, setFormData] = useState({
     name: "Анастасия",
     surname: "Алексеева",
@@ -167,7 +167,7 @@ const About = () => {
           className={styles.button}
           disabled={isSaving}
         >
-          {"Сохранить"}
+          Сохранить
         </button>
       </div>
     </div>
