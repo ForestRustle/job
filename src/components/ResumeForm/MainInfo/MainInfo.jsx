@@ -233,6 +233,7 @@ const MainInfo = () => {
         text: 'Введите не менее 6 и не более 254 символов',
       });
     }
+    console.log(formData.phone);
     //phone
     if (formData.phone.trim() === '') {
       newErrors.push({

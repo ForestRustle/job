@@ -5,6 +5,7 @@ import { updatePage } from '@/store/vacancyDataSlice';
 import FormButton from '@/components/UI/Form/FormButton/FormButton';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 import styles from './Vacancy.module.scss';
+import { regexProfessionEducationWork } from '@/regex';
 
 const Vacancy = () => {
   const dispatch = useDispatch();
@@ -40,14 +41,14 @@ const Vacancy = () => {
   const validateForm = () => {
     const newErrors = [];
 
-    const regex = /^[A-Za-zА-Яа-я0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?]*$/;
+    // const regex = /^[A-Za-zА-Яа-я0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?]*$/;
     [
       { field: formData.description, id: 'description' },
       { field: formData.requirements, id: 'requirements' },
       { field: formData.responsibilities, id: 'responsibilities' },
       { field: formData.conditions, id: 'conditions' },
     ].forEach((item) => {
-      if (!regex.test(item.field)) {
+      if (!regexProfessionEducationWork.test(item.field)) {
         newErrors.push({
           id: `${item.id}`,
           text: 'Некорректное значение в поле',

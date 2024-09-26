@@ -6,6 +6,17 @@ import FormAddress from '../UI/Form/FormAddress/FormAddress';
 import FormAvatar from '../UI/Form/FormAvatar/FormAvatar';
 import styles from './ModalFillCompanyInfo.module.scss';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
+import FormInput from '../UI/Form/FormInput/FormInput';
+import {
+  regexEmail,
+  regexText,
+  regexTaxNum,
+  regexNameSurname,
+  regexCity,
+  regexPhone,
+  regexProfessionEducationWork,
+  regexUrl,
+} from '@/regex';
 
 const ModalFillCompanyInfo = ({ open, handleNext }) => {
   usePreventScroll(open);
@@ -50,7 +61,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
 
       if (inputValue.length > 1) formattedValue += `${inputValue.slice(1, 4)}`;
       if (inputValue.length >= 5)
-        formattedValue += `) ${inputValue.slice(4, 7)}`;
+        formattedValue += `)${inputValue.slice(4, 7)}`;
       if (inputValue.length >= 8)
         formattedValue += `-${inputValue.slice(7, 9)}`;
       if (inputValue.length >= 10)
@@ -96,12 +107,12 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
   };
 
   const validateForm = () => {
-    const urlPattern =
-      /^(https?:\/\/)?([\w\-]+\.)+[\w\-]+(\/[\w\-._~:\/?#[\]@!$&'()*+,;=]*)?$/;
-    const regexTaxNum = /^\d+ \d+ \d+(\s\(\d+\))?$/;
-    const regexEmail =
-      /^(?=.{6,})[a-zA-Z0-9](?:[a-zA-Z0-9._%+-]*[a-zA-Z0-9])?@[a-zA-Z0-9]+\.[a-zA-Z0-9]{2,254}$/;
-
+    // const urlPattern =
+    //   /^(https?:\/\/)?([\w\-]+\.)+[\w\-]+(\/[\w\-._~:\/?#[\]@!$&'()*+,;=]*)?$/;
+    // const regexTaxNum = /^\d+ \d+ \d+(\s\(\d+\))?$/;
+    // const regexEmail =
+    //   /^(?=.{6,})[a-zA-Z0-9](?:[a-zA-Z0-9._%+-]*[a-zA-Z0-9])?@[a-zA-Z0-9]+\.[a-zA-Z0-9]{2,254}$/;
+    console.log(phone);
     const newErrors = {
       companyName: !companyName
         ? 'Поле не заполнено'
@@ -118,7 +129,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
       companyAddress: !companyAddress ? 'Поле не заполнено' : '',
       website: !website
         ? ''
-        : !urlPattern.test(website)
+        : !regexUrl.test(website)
         ? 'Неправильный формат ссылки'
         : '',
       email: !email
@@ -130,9 +141,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
         : '',
       phone: !phone
         ? 'Поле не заполнено'
-        : /^\+7\((?:[1-9][0-9]{2}|[0-9][1-9][0-9]|[0-9]{2}[1-9])\)[0-9]{3}-[0-9]{2}-[0-9]{2}$/.test(
-            phone
-          )
+        : !regexPhone.test(phone)
         ? 'Номер телефона должен содержать только цифры и минимум 10 цифр'
         : '',
       description:
@@ -337,6 +346,18 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                   onFocus={handlePhoneFocus}
                   name="phone"
                 />
+                {/* <FormInput
+                  id="phone"
+                  label="Номер телефона"
+                  type="phone"
+                  inputName="phone"
+                  placeholder="+7 (777) 777 77 77"
+                  value={phone}
+                  onChange={handleFieldChange('phone', setPhone)}
+                  className={`${styles.formInput} ${
+                    showErrors && errors.phone ? styles.errorBorder : ''
+                  }`}
+                /> */}
                 {showErrors && errors.phone && (
                   <ErrorMessage
                     text={

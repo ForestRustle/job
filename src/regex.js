@@ -11,6 +11,7 @@ export const regexNameSurname = /^[a-zA-Zа-яА-ЯЁё\s-]*$/;
 export const regexCity = /^[a-zA-Zа-яА-ЯЁё0-9\s-]*$/;
 export const regexPhone =
   /^\+7\((?:[1-9][0-9]{2}|[0-9][1-9][0-9]|[0-9]{2}[1-9])\)[0-9]{3}-[0-9]{2}-[0-9]{2}$/;
+// export const regexPhone = /^\+7 \((?!000)\d{3}\) \d{3}-\d{2}-\d{2}$/;
 export const regexSalary = /^\d+$/;
 export const regexProfessionEducationWork =
   /^[A-Za-zА-Яа-яЁё0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?]*$/;
