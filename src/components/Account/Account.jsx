@@ -11,7 +11,7 @@ import AboutCompany from './AboutCompany/AboutCompany';
 import CompanyVacancies from './CompanyVacancies/CompanyVacancies';
 
 const Account = () => {
-  const page = useSelector((state) => state.page); 
+  const page = useSelector((state) => state.pageSave); // находится в pageSliceAccount
   const mode = useSelector(({ mode }) => mode); 
 
   // console.log('Current page:', page); // Проверим, какое значение у page
