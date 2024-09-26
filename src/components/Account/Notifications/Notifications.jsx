@@ -20,7 +20,7 @@ const Notifications = () => {
   }
 
   return <div className={styles.container}>
-    <lable className={styles.container__lable}>Уведомления на Email</lable>
+    <label className={styles.container__lable}>Уведомления на Email</label>
     <FormCheckbox array={notifications}/>
   </div>;
 };
