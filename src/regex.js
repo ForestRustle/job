@@ -1,8 +1,8 @@
 // для проверки на текст
 export const regexText = /[A-Za-zА-Яа-яЁё]/;
-export const regexUrl =
-  /^(https?:\/\/)?([\w\-]+\.)+[\w\-]+(\/[\w\-._~:\/?#[\]@!$&'()*+,;=]*)?$/;
 export const regexUrlSecond =
+  /^(https?:\/\/)?([\w\-]+\.)+[\w\-]+(\/[\w\-._~:\/?#[\]@!$&'()*+,;=]*)?$/;
+export const regexUrl =
   /^(https?:\/\/)?([\da-z.-]+)\.([a-z.]{2,6})([\/\w .-]*)*\/?$/;
 export const regexTaxNum = /^\d+ \d+ \d+(\s\(\d+\))?$/;
 export const regexEmail =

@@ -163,11 +163,11 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
     handleNext();
   };
 
-  // const handleButtonClick = () => {
-  //   fileInputRef.current.click();
-  // };
+  const handleButtonClick = () => {
+    fileInputRef.current.click();
+  };
 
-  // if (!open) return null;
+  if (!open) return null;
 
   return (
     <div className={styles.modalOverlay}>
