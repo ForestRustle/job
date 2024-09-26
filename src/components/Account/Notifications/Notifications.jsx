@@ -5,9 +5,11 @@ import { useSelector, useDispatch } from 'react-redux';
 import styles from './Notifications.module.scss';
 import FormCheckbox from '@/components/UI/Form/FormCheckbox/FormCheckbox';
 import { updatePage } from '@/store/accountApplicantDataSlice';
+// import { updatePage } from '@/store/accountCompanytDataSlice';
 
 const Notifications = () => {
   const page = useSelector((state) => state.page);
+  const mode = useSelector(({ mode }) => mode); 
   const dispatch = useDispatch();
   const [isChecked, setIsChecked] = useState(false);
   const notifications = [
@@ -16,12 +18,14 @@ const Notifications = () => {
   ]
   const hendleChange = () => {
     setIsChecked(!isChecked);
-    dispatch(updatePage(1, isChecked))
+    if(mode) dispatch(updatePage(1, isChecked));
+    else dispatch(updatePage(1, isChecked))
+    
   }
 
   return <div className={styles.container}>
     <label className={styles.container__lable}>Уведомления на Email</label>
-    <FormCheckbox array={notifications}/>
+    <FormCheckbox array={notifications} onChange={hendleChange}/>
   </div>;
 };
 

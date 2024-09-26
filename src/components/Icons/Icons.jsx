@@ -4,9 +4,13 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import styles from './Icons.module.scss';
 import BurgerMenu from '../Header/BurgerMenu/BurgerMenu';
+import { toggleIsBurgerMenuOpen } from '@/store/headerSlice';
+import { useDispatch, useSelector } from 'react-redux';
 
 const Icons = ({ selectedMode }) => {
-  const [isBurgerMenuOpen, setIsBurgerMenuOpen] = useState(false);
+  const dispatch = useDispatch();
+  const isBurgerMenuOpen = useSelector(state => state.header.isBurgerMenuOpen);
+  
   const [activeIcon, setActiveIcon] = useState({
     fav: false,
     chat: false,
@@ -24,7 +28,7 @@ const Icons = ({ selectedMode }) => {
 
   
   const hendleToggleBurgerMenu = () => {
-    setIsBurgerMenuOpen(!isBurgerMenuOpen);
+    dispatch(toggleIsBurgerMenuOpen());
   }
 
   return (

@@ -25,11 +25,15 @@
       @include font(16px, $colorText, 400);
       text-align: left;
       align-items: center;
+      text-decoration: none;
       &:last-child {
-         // text-decoration: overline;
          color: $colorTextError;
       }
+      // &:hover {
+      //    background-color:$colorCircle; // $colorTextUnactive; //$colorMarkHover
+      // }
    }
+   
    .container__item_hidden {
       height: 7px;
       width: 328px;
@@ -37,5 +41,8 @@
       margin-left: 32px;
       border-radius: 0;
       border-bottom: 1px solid $colorItemBorder;
+      // &:hover {
+      //    background-color: $colorBackgroundForm;
+      // }
    }
 }

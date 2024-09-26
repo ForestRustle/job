@@ -7,12 +7,13 @@ import Link from 'next/link';
 import { useDispatch} from 'react-redux';
 import { setPage } from '@/store/pageSliceAccount';
 import { toggleAuthorization } from '@/store/authorizationSlice';
+import { toggleIsBurgerMenuOpen } from '@/store/headerSlice';
 
-const BurgerMenu = () => {
+const BurgerMenu = (setIsBurgerMenuOpen) => {
    const pathname = usePathname();
    const dispatch = useDispatch();
 
-   const isEmployerAuthorizate = pathname.includes('employer');//pathname.includes('applicant')
+   const isEmployerAuthorizate = pathname.includes('employer');
    const employerMenuItems = [
       "Новая вакансия",
       "Вакансии компании",
@@ -51,13 +52,15 @@ const BurgerMenu = () => {
       }
 
       dispatch(setPage(step));
+      dispatch(toggleIsBurgerMenuOpen(false));
    }
 
    return <ul className={styles.container}>
+
       {currentMenuItems.map((item, index) => {
          // Находим индекс элимента массива без значения для отрисовки разделительной черты
          const intervalItem = currentMenuItems.length - 2;
-         // По условию назначаем путь для ссылки
+         // По условию назначаем путь для ссылки (работодатель/соискатель)className={`${styles.container__item__link}`}
          let createURL = (item) => {
             if(item === "Новая вакансия") return "/employer/createVacancy";
             else {
@@ -67,17 +70,11 @@ const BurgerMenu = () => {
          }
          const linkPath = createURL(item);
 
-         return <li key={index} 
-               // По индексу назначаем className для отрисовки item или для отрисовки разделительной черты
-               className={index === intervalItem? 
-               `${styles.container__item} ${styles.container__item_hidden}`
-               : `${styles.container__item}`}
-               onClick={() => hendleNavigate(item)}
-            >
-            <Link href={linkPath}>
-               {item}
-            </Link>
-            </li>
+         return <Link key={index}  href={linkPath}  
+                     className={index === intervalItem? `${styles.container__item} ${styles.container__item_hidden}`:`${styles.container__item}`}
+                      onClick={() => hendleNavigate(item)}>
+                     {item}
+               </Link>
       }
       )}
    </ul>
