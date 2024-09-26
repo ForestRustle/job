@@ -17,6 +17,7 @@ import {
 } from '@/store/formDataSlice';
 import { updatePage5 } from '@/store/resumeDataSlice';
 import styles from './Additional.module.scss';
+import { regexUrl, regexText } from '@/regex';
 
 const Additional = () => {
   const dispatch = useDispatch();
@@ -70,7 +71,12 @@ const Additional = () => {
     // Валидация ссылки портфолио
 
     formData.portfolios.forEach((portfolio, index) => {
-      if (portfolio.url && !/^(https?:\/\/)?([\da-z.-]+)\.([a-z.]{2,6})([\/\w .-]*)*\/?$/.test(portfolio.url)) {
+      if (
+        portfolio.url &&
+        !regexUrl.test(
+          portfolio.url
+        )
+      ) {
         newErrors[`portfolio-link-${index}`] =
           'Пожалуйста, введите корректную ссылку';
         isValid = false;
@@ -314,18 +320,14 @@ const Additional = () => {
             )}
           </div>
           <FormInput
-            id={`institute-${ index}`}
+            id={`institute-${index}`}
             label="Учебное заведение"
             type="text"
             inputName={`institute-${index}`}
             value={course.institute}
             isCleanedInput={true}
             onChange={(e) => handleChange(e, index, 'institute')}
-            className={
-              errors[`institute-${index}`]
-                ? styles.errorInput
-                : ''
-            }
+            className={errors[`institute-${index}`] ? styles.errorInput : ''}
           />
           {errors[`institute-${index}`] && (
             <p className={styles.errorInput}>{errors[`institute-${index}`]}</p>
@@ -338,11 +340,7 @@ const Additional = () => {
             value={course.faculty}
             isCleanedInput={true}
             onChange={(e) => handleChange(e, index, 'faculty')}
-            className={
-              errors[`faculty-${index}`]
-                ? styles.errorInput
-                : ''
-            }
+            className={errors[`faculty-${index}`] ? styles.errorInput : ''}
           />
           {errors[`faculty-${index}`] && (
             <p className={styles.errorInput}>{errors[`faculty-${index}`]}</p>
@@ -355,11 +353,7 @@ const Additional = () => {
             value={course.speciality}
             isCleanedInput={true}
             onChange={(e) => handleChange(e, index, 'speciality')}
-            className={
-              errors[`speciality-${index}`]
-                ? styles.errorInput
-                : ''
-            }
+            className={errors[`speciality-${index}`] ? styles.errorInput : ''}
           />
           {errors[`speciality-${index}`] && (
             <p className={styles.errorInput}>{errors[`speciality-${index}`]}</p>
@@ -385,7 +379,9 @@ const Additional = () => {
               )}
             </div>
             <button
-              onClick={(e) => handleClickFileInput(e, `certificate-upload-${index}`)}
+              onClick={(e) =>
+                handleClickFileInput(e, `certificate-upload-${index}`)
+              }
               className={styles.attachmentButton}
               type="button"
             >
@@ -481,16 +477,18 @@ const Additional = () => {
               )
             }
             className={
-              errors[`portfolio-link-${index}`]
-                ? styles.errorInput
-                : ''
+              errors[`portfolio-link-${index}`] ? styles.errorInput : ''
             }
           />
           {errors[`portfolio-link-${index}`] && (
-            <p className={styles.errorInput}>{errors[`portfolio-link-${index}`]}</p>
+            <p className={styles.errorInput}>
+              {errors[`portfolio-link-${index}`]}
+            </p>
           )}
           <button
-            onClick={(e) => handleClickFileInput(e, `portfolio-upload-${index}`)}
+            onClick={(e) =>
+              handleClickFileInput(e, `portfolio-upload-${index}`)
+            }
             className={styles.attachmentButton}
             type="button"
           >

@@ -7,11 +7,12 @@ import { useDispatch, useSelector } from 'react-redux';
 import { updatePage1 } from '@/store/resumeDataSlice';
 import styles from './Profession.module.scss';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
+import { regexProfessionEducationWork, regexText, regexSalary } from '@/regex';
 
 const Profession = () => {
-  const regexProfession =
-    /^[A-Za-zА-Яа-яЁё0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?]*$/;
-  const regexSalary = /^\d+$/;
+  // const regexProfession =
+  //   /^[A-Za-zА-Яа-яЁё0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?]*$/;
+  // const regexSalary = /^\d+$/;
   const dispatch = useDispatch();
   const storeData = useSelector((state) => state.resumeData.page1);
   const [formData, setFormData] = useState({
@@ -71,8 +72,8 @@ const Profession = () => {
         text: '',
       });
     } else if (
-      !regexProfession.test(formData.profession) ||
-      !/[A-Za-zА-Яа-я]/.test(formData.profession)
+      !regexProfessionEducationWork.test(formData.profession) ||
+      !regexText.test(formData.profession)
     ) {
       newErrors.push({
         id: 'profession',
@@ -136,7 +137,7 @@ const Profession = () => {
           <FormInput
             id="profession"
             label="Профессия"
-            pattern={regexProfession}
+            pattern={regexProfessionEducationWork}
             type="text"
             inputName="profession"
             value={formData.profession}

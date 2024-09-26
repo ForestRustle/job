@@ -10,6 +10,14 @@ import { updatePage2 } from '@/store/resumeDataSlice';
 import { useState, useEffect } from 'react';
 import styles from './MainInfo.module.scss';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
+import {
+  regexEmail,
+  regexText,
+  regexNameSurname,
+  regexCity,
+  regexPhone,
+  regexProfessionEducationWork,
+} from '@/regex';
 
 const MainInfo = () => {
   const dispatch = useDispatch();
@@ -118,13 +126,13 @@ const MainInfo = () => {
     // ошибки:
     let newErrors = [];
     // регулярные выражения для проверки
-    const regexNameSurname = /^[a-zA-Zа-яА-ЯЁё\s-]*$/;
-    const regexCity = /^[a-zA-Zа-яА-ЯЁё0-9\s-]*$/;
-    const regexPhone =
-      /^\+7\((?:[1-9][0-9]{2}|[0-9][1-9][0-9]|[0-9]{2}[1-9])\)[0-9]{3}-[0-9]{2}-[0-9]{2}$/;
-    // const regexPhone = /^\+7\(\d{3}\)\d{3}-\d{2}-\d{2}$/;
-    const regexEmail =
-      /^(?=.{6,})[a-zA-Z0-9](?:[a-zA-Z0-9._%+-]*[a-zA-Z0-9])?@[a-zA-Z0-9]+\.[a-zA-Z0-9]{2,254}$/;
+    // const regexNameSurname = /^[a-zA-Zа-яА-ЯЁё\s-]*$/;
+    // const regexCity = /^[a-zA-Zа-яА-ЯЁё0-9\s-]*$/;
+    // const regexPhone =
+    //   /^\+7\((?:[1-9][0-9]{2}|[0-9][1-9][0-9]|[0-9]{2}[1-9])\)[0-9]{3}-[0-9]{2}-[0-9]{2}$/;
+    // // const regexPhone = /^\+7\(\d{3}\)\d{3}-\d{2}-\d{2}$/;
+    // const regexEmail =
+    //   /^(?=.{6,})[a-zA-Z0-9](?:[a-zA-Z0-9._%+-]*[a-zA-Z0-9])?@[a-zA-Z0-9]+\.[a-zA-Z0-9]{2,254}$/;
     // проверка поле Имя
     if (formData.nameApplicant.trim() === '') {
       newErrors.push({
@@ -133,7 +141,7 @@ const MainInfo = () => {
       });
     } else if (
       !regexNameSurname.test(formData.nameApplicant) ||
-      !/[A-Za-zА-Яа-я]/.test(formData.nameApplicant)
+      !regexText.test(formData.nameApplicant)
     ) {
       newErrors.push({
         id: 'nameApplicant',
@@ -164,7 +172,7 @@ const MainInfo = () => {
       });
     } else if (
       !regexNameSurname.test(formData.surnameApplicant) ||
-      !/[A-Za-zА-Яа-я]/.test(formData.surnameApplicant)
+      !regexText.test(formData.surnameApplicant)
     ) {
       newErrors.push({
         id: 'surnameApplicant',
@@ -194,7 +202,7 @@ const MainInfo = () => {
       });
     } else if (
       !regexCity.test(formData.city) ||
-      !/[A-Za-zА-Яа-я]/.test(formData.city)
+      !regexText.test(formData.city)
     ) {
       newErrors.push({
         id: 'city',

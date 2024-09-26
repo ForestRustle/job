@@ -96,6 +96,12 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
   };
 
   const validateForm = () => {
+    const urlPattern =
+      /^(https?:\/\/)?([\w\-]+\.)+[\w\-]+(\/[\w\-._~:\/?#[\]@!$&'()*+,;=]*)?$/;
+    const regexTaxNum = /^\d+ \d+ \d+(\s\(\d+\))?$/;
+    const regexEmail =
+      /^(?=.{6,})[a-zA-Z0-9](?:[a-zA-Z0-9._%+-]*[a-zA-Z0-9])?@[a-zA-Z0-9]+\.[a-zA-Z0-9]{2,254}$/;
+
     const newErrors = {
       companyName: !companyName
         ? 'Поле не заполнено'
@@ -106,18 +112,18 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
         : '',
       taxNumber: !taxNumber
         ? 'Поле не заполнено'
-        : !/^\d{10,12}$/.test(taxNumber)
+        : !regexTaxNum.test(taxNumber)
         ? 'Некорретно введен налоговый номер (10-12 цифр)'
         : '',
       companyAddress: !companyAddress ? 'Поле не заполнено' : '',
-      //  website:   : .test(website)
-      // ? 'Неправильный формат ссылки'
-      // '',
+      website: !website
+        ? ''
+        : !urlPattern.test(website)
+        ? 'Неправильный формат ссылки'
+        : '',
       email: !email
         ? 'Поле не заполнено'
-        : /^(?=.{6,})[a-zA-Z0-9](?:[a-zA-Z0-9._%+-]*[a-zA-Z0-9])?@[a-zA-Z0-9]+\.[a-zA-Z0-9]{2,254}$/.test(
-            email
-          )
+        : !regexEmail.test(email)
         ? 'Некорректное значение в поле'
         : email.length > 254 || email.length < 6
         ? 'Введите не менее 6 и не более 254 символов'

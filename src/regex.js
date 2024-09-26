@@ -1,0 +1,16 @@
+// для проверки на текст
+export const regexText = /[A-Za-zА-Яа-яЁё]/;
+export const regexUrl =
+  /^(https?:\/\/)?([\w\-]+\.)+[\w\-]+(\/[\w\-._~:\/?#[\]@!$&'()*+,;=]*)?$/;
+export const regexUrlSecond =
+  /^(https?:\/\/)?([\da-z.-]+)\.([a-z.]{2,6})([\/\w .-]*)*\/?$/;
+export const regexTaxNum = /^\d+ \d+ \d+(\s\(\d+\))?$/;
+export const regexEmail =
+  /^(?=.{6,})[a-zA-Z0-9](?:[a-zA-Z0-9._%+-]*[a-zA-Z0-9])?@[a-zA-Z0-9]+\.[a-zA-Z0-9]{2,254}$/;
+export const regexNameSurname = /^[a-zA-Zа-яА-ЯЁё\s-]*$/;
+export const regexCity = /^[a-zA-Zа-яА-ЯЁё0-9\s-]*$/;
+export const regexPhone =
+  /^\+7\((?:[1-9][0-9]{2}|[0-9][1-9][0-9]|[0-9]{2}[1-9])\)[0-9]{3}-[0-9]{2}-[0-9]{2}$/;
+export const regexSalary = /^\d+$/;
+export const regexProfessionEducationWork =
+  /^[A-Za-zА-Яа-яЁё0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?]*$/;
