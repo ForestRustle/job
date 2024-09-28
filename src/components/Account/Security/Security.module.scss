@@ -6,3 +6,174 @@
   padding: 48px 40px;
   border-radius: 10px;
 }
+
+
+
+// .container {
+//   // Добавьте стили для контейнера, если нужно
+// }
+
+.currentPassword {
+  font-family: $font; // Используем вашу переменную шрифта
+  font-size: 20px; // Пример размера шрифта
+  margin-bottom: 16px; // Отступ снизу
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px; // Расстояние между элементами
+}
+
+.label {
+  color: #0a0a0a; // Цвет текста
+  font-family: $font; // Шрифт
+  font-size: 16px; // Размер шрифта
+  font-weight: 400; // Нормальное начертание
+}
+
+.input {
+  color: rgb(19, 19, 21); // Цвет текста
+  font-family: $font; // Шрифт
+  font-size: 16px; // Размер шрифта
+  font-weight: 400; // Нормальное начертание
+  border: none; // Убираем рамку
+  outline: none; // Убираем обводку
+  width: 100%; // Полная ширина
+  border-radius: 10px; // Скругление углов
+  background-color: rgb(244, 247, 255); // Цвет фона
+  max-width: 392px; // Максимальная ширина
+  height: 46px; // Высота
+  padding: 8px 16px; // Внутренние отступы
+
+  &.placeholder {
+    color: #0a0a0a;
+  }
+
+  &.error {
+    border-color: rgb(213, 39, 39); // Цвет рамки при ошибке
+  }
+}
+
+
+
+.errorMessage {
+  display: flex; // Флекс-контейнер
+  align-items: center; // Центрируем по вертикали
+  margin-top: 4px; // Отступ сверху
+
+  .errorIcon {
+    width: 16px; // Ширина иконки ошибки
+    height: 16px; // Высота иконки ошибки
+    margin-right: 8px; // Отступ справа
+  }
+
+  .errorText {
+    color: rgb(213, 39, 39); // Цвет текста ошибки
+    font-family: $font; // Шрифт
+    font-size: 14px; // Размер шрифта
+  }
+}
+
+
+.saveButton{
+    position: relative;  
+    padding: 12px 24px;
+    margin-left: 600px;
+    width: 127px;
+    height: 46px;
+    gap: 12px;
+    background-color: $colorButtonDark;
+    color: $colorTextLight;
+    font-family: $font;
+    font-size: 16px;
+    line-height: 19.2px;
+    align-items: center;
+    border: 0.5px solid $colorButtonBorder;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    &:hover {
+      background-color: $colorButtonDarkHover;
+    }
+  
+    &:active {
+      background-color: $colorButtonDarkActive;
+    }
+}
+
+// .currentPassword {
+//   font-family: $font; // Используем вашу переменную шрифта
+//   font-size: 20px; // Пример размера шрифта
+//   margin-bottom: 16px; // Отступ снизу
+// }
+
+// .formGroup {
+//   display: flex;
+//   flex-direction: column;
+//   gap: 8px; // Расстояние между элементами
+//   padding: 0.5rem 1rem;
+// }
+
+// .label {
+//   color: $colorTextUnactive; // Цвет текста
+//   font-family: $font; // Шрифт
+//   font-size: 16px; // Размер шрифта
+//   font-weight: 400; // Нормальное начертание
+// }
+
+// .inputContainer {
+//   display: flex; // Флекс-контейнер для выравнивания поля ввода и ссылки
+//   align-items: center; // Центрируем по вертикали
+// }
+
+// .input {
+//   color: rgb(19, 19, 21); // Цвет текста
+//   font-family: $font; // Шрифт
+//   font-size: 16px; // Размер шрифта
+//   font-weight: 400; // Нормальное начертание
+//   border: none; // Убираем рамку
+//   outline: none; // Убираем обводку
+//   width: 100%; // Полная ширина
+//   border-radius: 10px; // Скругление углов
+//   background-color: rgb(244, 247, 255); // Цвет фона
+//   max-width: 392px; // Максимальная ширина
+//   height: 46px; // Высота
+//   padding: 8px 16px; // Внутренние отступы
+
+//   &.error {
+//     border-color: rgb(213, 39, 39); // Цвет рамки при ошибке
+//   }
+// }
+
+.changePasswordLink {
+  margin-left: 10px; // Отступ слева
+  text-decoration: underline; // Подчёркивание
+  color: #0a0a0a; // Используйте переменную цвета для ссылки
+  font-size: 14px; // Размер шрифта
+  cursor: pointer; // Указатель курсора при наведении
+
+  &:hover {
+    color: #2f2cf7; // Цвет при наведении, если определён
+  }
+}
+
+// .errorMessage {
+//   display: flex; // Флекс-контейнер
+//   align-items: center; // Центрируем по вертикали
+//   margin-top: 4px; // Отступ сверху
+
+//   .errorIcon {
+//     width: 16px; // Ширина иконки ошибки
+//     height: 16px; // Высота иконки ошибки
+//     margin-right: 8px; // Отступ справа
+//   }
+
+//   .errorText {
+//     color: rgb(213, 39, 39); // Цвет текста ошибки
+//     font-family: $font; // Шрифт
+//     font-size: 14px; // Размер шрифта
+//   }
+// }
+
+

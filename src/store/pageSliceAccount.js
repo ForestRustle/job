@@ -3,7 +3,7 @@ import { createSlice } from '@reduxjs/toolkit';
 const initialState = 0; 
 
 const pageSlice = createSlice({
-    name: 'page',
+    name: 'pageSave',
     initialState,
     reducers: {
         setPage: (state, action) => {
