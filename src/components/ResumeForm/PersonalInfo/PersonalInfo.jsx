@@ -5,6 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { updatePage6 } from '@/store/resumeDataSlice';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 import styles from './PersonalInfo.module.scss';
+import { regexProfessionEducationWork } from '@/regex';
 
 const PersonalInfo = ({ about }) => {
   const dispatch = useDispatch();
@@ -43,9 +44,9 @@ const PersonalInfo = ({ about }) => {
   const validateForm = () => {
     const newErrors = [];
 
-    const regex = /^[A-Za-zА-Яа-я0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?]*$/;
+    // const regex = /^[A-Za-zА-Яа-я0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?]*$/;
 
-    if (!regex.test(formData.personalInfo)) {
+    if (!regexProfessionEducationWork.test(formData.personalInfo)) {
       newErrors.push({
         id: 'about',
         text: 'Некорректное значение в поле',
@@ -116,4 +117,3 @@ const PersonalInfo = ({ about }) => {
 };
 
 export default PersonalInfo;
-

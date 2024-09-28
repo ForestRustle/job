@@ -10,6 +10,13 @@ import { updatePage2 } from '@/store/resumeDataSlice';
 import { useState, useEffect } from 'react';
 import styles from './MainInfo.module.scss';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
+import {
+  regexEmail,
+  regexText,
+  regexNameSurname,
+  regexCity,
+  regexPhone,
+} from '@/regex';
 
 const MainInfo = () => {
   const dispatch = useDispatch();
@@ -118,25 +125,25 @@ const MainInfo = () => {
     // ошибки:
     let newErrors = [];
     // регулярные выражения для проверки
-    const regexNameSurname = /^[a-zA-Zа-яА-ЯЁё\s-]*$/;
-    const regexCity = /^[a-zA-Zа-яА-ЯЁё0-9\s-]*$/;
-    const regexPhone =
-      /^\+7\((?:[1-9][0-9]{2}|[0-9][1-9][0-9]|[0-9]{2}[1-9])\)[0-9]{3}-[0-9]{2}-[0-9]{2}$/;
-    // const regexPhone = /^\+7\(\d{3}\)\d{3}-\d{2}-\d{2}$/;
-    const regexEmail =
-      /^(?=.{6,})[a-zA-Z0-9](?:[a-zA-Z0-9._%+-]*[a-zA-Z0-9])?@[a-zA-Z0-9]+\.[a-zA-Z0-9]{2,254}$/;
+    // const regexNameSurname = /^[a-zA-Zа-яА-ЯЁё\s-]*$/;
+    // const regexCity = /^[a-zA-Zа-яА-ЯЁё0-9\s-]*$/;
+    // const regexPhone =
+    //   /^\+7\((?:[1-9][0-9]{2}|[0-9][1-9][0-9]|[0-9]{2}[1-9])\)[0-9]{3}-[0-9]{2}-[0-9]{2}$/;
+    // // const regexPhone = /^\+7\(\d{3}\)\d{3}-\d{2}-\d{2}$/;
+    // const regexEmail =
+    //   /^(?=.{6,})[a-zA-Z0-9](?:[a-zA-Z0-9._%+-]*[a-zA-Z0-9])?@[a-zA-Z0-9]+\.[a-zA-Z0-9]{2,254}$/;
     // проверка поле Имя
     if (formData.nameApplicant.trim() === '') {
       newErrors.push({
-        id: 'name',
-        text: 'Поле не заполнено',
+        id: 'nameApplicant',
+        text: '',
       });
     } else if (
       !regexNameSurname.test(formData.nameApplicant) ||
-      !/[A-Za-zА-Яа-я]/.test(formData.nameApplicant)
+      !regexText.test(formData.nameApplicant)
     ) {
       newErrors.push({
-        id: 'name',
+        id: 'nameApplicant',
         text: 'Некорректное значение в поле',
       });
     }
@@ -146,28 +153,28 @@ const MainInfo = () => {
     ) {
       console.log('-');
       newErrors.push({
-        id: 'name',
+        id: 'nameApplicant',
         text: 'Удалите дефисы в начале и конце строки',
       });
     }
     if (formData.nameApplicant.length > 30) {
       newErrors.push({
-        id: 'name',
+        id: 'nameApplicant',
         text: 'Введите не более 30 символов',
       });
     }
     // проверка поле Фамилия
     if (formData.surnameApplicant.trim() === '') {
       newErrors.push({
-        id: 'surname',
-        text: 'Поле не заполнено',
+        id: 'surnameApplicant',
+        text: '',
       });
     } else if (
       !regexNameSurname.test(formData.surnameApplicant) ||
-      !/[A-Za-zА-Яа-я]/.test(formData.surnameApplicant)
+      !regexText.test(formData.surnameApplicant)
     ) {
       newErrors.push({
-        id: 'surname',
+        id: 'surnameApplicant',
         text: 'Некорректное значение в поле',
       });
     }
@@ -176,13 +183,13 @@ const MainInfo = () => {
       formData.surnameApplicant.endsWith('-')
     ) {
       newErrors.push({
-        id: 'surname',
+        id: 'surnameApplicant',
         text: 'Удалите дефисы в начале и конце строки',
       });
     }
     if (formData.surnameApplicant.length > 30) {
       newErrors.push({
-        id: 'surname',
+        id: 'surnameApplicant',
         text: 'Введите не более 30 символов',
       });
     }
@@ -190,11 +197,11 @@ const MainInfo = () => {
     if (formData.city.trim() === '') {
       newErrors.push({
         id: 'city',
-        text: 'Поле не заполнено',
+        text: '',
       });
     } else if (
       !regexCity.test(formData.city) ||
-      !/[A-Za-zА-Яа-я]/.test(formData.city)
+      !regexText.test(formData.city)
     ) {
       newErrors.push({
         id: 'city',
@@ -211,7 +218,7 @@ const MainInfo = () => {
     if (formData.email.trim() === '') {
       newErrors.push({
         id: 'email',
-        text: 'Поле не заполнено',
+        text: '',
       });
     } else if (!regexEmail.test(formData.email)) {
       newErrors.push({
@@ -225,11 +232,12 @@ const MainInfo = () => {
         text: 'Введите не менее 6 и не более 254 символов',
       });
     }
+    console.log(formData.phone);
     //phone
     if (formData.phone.trim() === '') {
       newErrors.push({
         id: 'phone',
-        text: 'Поле не может быть пустым',
+        text: '',
       });
     } else if (!regexPhone.test(formData.phone)) {
       newErrors.push({
@@ -267,7 +275,7 @@ const MainInfo = () => {
     } else {
       newErrors.push({
         id: 'date',
-        text: 'Поле не заполнено',
+        text: '',
       });
     }
     //пол
@@ -324,37 +332,39 @@ const MainInfo = () => {
           <div className={styles.inputWrapper}>
             {/* обертка для добавления ошибки после элемента */}
             <FormInput
-              id="name"
+              id="nameApplicant"
               label="Имя"
               type="text"
               inputName="nameApplicant"
               // добавить и изменить для реакции на изменения FormInput (между этими комментариями)
               value={formData.nameApplicant}
               onChange={handleInputChange}
-              className={getErrorClass('name')}
+              className={getErrorClass('nameApplicant')}
               // добавить и изменить для реакции на изменения FormInput (между этими комментариями)
             />
             {/* обертка для добавления ошибки после элемента */}
-            {errors.find((error) => error.id === 'name') && (
+            {errors.find((error) => error.id === 'nameApplicant') && (
               <ErrorMessage
-                text={errors.find((error) => error.id === 'name').text}
+                text={errors.find((error) => error.id === 'nameApplicant').text}
               />
             )}
           </div>
           {/* обертка для добавления ошибки после элемента */}
           <div className={styles.inputWrapper}>
             <FormInput
-              id="surname"
+              id="surnameApplicant"
               label="Фамилия"
               type="text"
               inputName="surnameApplicant"
               value={formData.surnameApplicant}
               onChange={handleInputChange}
-              className={getErrorClass('surname')}
+              className={getErrorClass('surnameApplicant')}
             />
-            {errors.find((error) => error.id === 'surname') && (
+            {errors.find((error) => error.id === 'surnameApplicant') && (
               <ErrorMessage
-                text={errors.find((error) => error.id === 'surname').text}
+                text={
+                  errors.find((error) => error.id === 'surnameApplicant').text
+                }
               />
             )}
           </div>

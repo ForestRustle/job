@@ -9,12 +9,21 @@ import { addAddress, deleteLastDeletedAddress } from '@/store/addressSlice';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 import Notification from '@/components/UI/Notification/Notification';
 import { updatePage } from '@/store/vacancyDataSlice';
+import {
+  regexEmail,
+  regexText,
+  regexNameSurname,
+  regexCity,
+  regexPhone,
+  regexSalary,
+  regexProfessionEducationWork,
+} from '@/regex';
 
 const GeneralInfo = () => {
-  const regexProfession =
-    /^[A-Za-zА-Яа-яЁё0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?]*$/;
-  const regexSalary = /^\d+$/;
-  const regexCity = /^[a-zA-Zа-яА-ЯЁё0-9\s-]*$/;
+  // const regexProfession =
+  //   /^[A-Za-zА-Яа-яЁё0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?]*$/;
+  // const regexSalary = /^\d+$/;
+  // const regexCity = /^[a-zA-Zа-яА-ЯЁё0-9\s-]*$/;
   const dispatch = useDispatch();
 
   const [showNotification, setShowNotification] = useState(false);
@@ -121,11 +130,11 @@ const GeneralInfo = () => {
     if (formData.profession.trim() === '') {
       newErrors.push({
         id: 'profession',
-        text: 'Поле не заполнено',
+        text: '',
       });
     } else if (
-      !regexProfession.test(formData.profession) ||
-      !/[A-Za-zА-Яа-я]/.test(formData.profession)
+      !regexProfessionEducationWork.test(formData.profession) ||
+      !regexText.test(formData.profession)
     ) {
       newErrors.push({
         id: 'profession',
@@ -178,11 +187,11 @@ const GeneralInfo = () => {
       if (formData.city.trim() === '') {
         newErrors.push({
           id: 'city',
-          text: 'Поле не заполнено',
+          text: '',
         });
       } else if (
         !regexCity.test(formData.city) ||
-        !/[A-Za-zА-Яа-я]/.test(formData.city)
+        !regexText.test(formData.city)
       ) {
         newErrors.push({
           id: 'city',
@@ -200,11 +209,11 @@ const GeneralInfo = () => {
       if (formData.checkedAddress.trim() === '') {
         newErrors.push({
           id: 'address',
-          text: 'Поле не заполнено',
+          text: '',
         });
       } else if (
-        !regexProfession.test(formData.checkedAddress) ||
-        !/[A-Za-zА-Яа-я]/.test(formData.checkedAddress)
+        !regexProfessionEducationWork.test(formData.checkedAddress) ||
+        !regexText.test(formData.checkedAddress)
       ) {
         newErrors.push({
           id: 'address',
@@ -227,7 +236,7 @@ const GeneralInfo = () => {
       ) {
         newErrors.push({
           id: 'experience',
-          text: 'Поле не заполнено',
+          text: '',
         });
       } else if (
         !regexSalary.test(formData.experienceMin) ||

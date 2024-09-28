@@ -3,7 +3,7 @@ import { createSlice } from '@reduxjs/toolkit';
 // Начальное состояние с данными для всех страниц
 const initialState = {
   page0: {
-    companyName: '',
+    EmployerName: '',
     taxNumber: '',
     address: '',
     website: '',
@@ -25,11 +25,11 @@ const initialState = {
   },
 };
 
-const accountApplicantData = createSlice({
-  name: 'accountApplicantData',
+const accountEmployerData = createSlice({
+  name: 'accountEmployerData',
   initialState,
   reducers: {
-    updatePage: (state, action) => {
+    updatePageEmployer: (state, action) => {
       const { pageIndex, data } = action.payload;
       if (state[`page${pageIndex}`] !== undefined) {
         state[`page${pageIndex}`] = data;
@@ -38,6 +38,6 @@ const accountApplicantData = createSlice({
   },
 });
 
-export const { updatePage } = accountApplicantData.actions;
+export const { updatePage } = accountEmployerData.actions;
 
-export default accountApplicantData.reducer;
+export default accountEmployerData.reducer;

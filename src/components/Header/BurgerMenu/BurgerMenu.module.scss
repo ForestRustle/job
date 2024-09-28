@@ -2,16 +2,47 @@
 @import '@/template';
 
 .container {
+   position: fixed;
    width: 392px;
-   height: 362px;
-   padding: 24px 0px 24px 0px;
+   max-height: 362px;
+   padding: 24px 0px;
    gap: 8px;
    border-radius: 10px;
    display: flex;
+   flex-direction: column;
    background: $colorBackgroundForm;
-   border: 3px solid rebeccapurple;
-   top: -400px;
-}
-.hiddenContainer {
-   display: none;
+   top: 100px;
+   right: 100px;
+   z-index: 1000;
+   .container__item {
+      display: flex;
+      marker: none;
+      width: 360px;
+      height: 43px;
+      padding: 12px 32px;
+      border-radius: 14px;
+      line-height: 19.2px;
+      @include font(16px, $colorText, 400);
+      text-align: left;
+      align-items: center;
+      text-decoration: none;
+      &:last-child {
+         color: $colorTextError;
+      }
+      // &:hover {
+      //    background-color:$colorCircle; // $colorTextUnactive; //$colorMarkHover
+      // }
+   }
+   
+   .container__item_hidden {
+      height: 7px;
+      width: 328px;
+      padding: 0;
+      margin-left: 32px;
+      border-radius: 0;
+      border-bottom: 1px solid $colorItemBorder;
+      // &:hover {
+      //    background-color: $colorBackgroundForm;
+      // }
+   }
 }
