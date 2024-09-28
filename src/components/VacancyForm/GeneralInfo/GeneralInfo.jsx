@@ -15,6 +15,7 @@ import {
   regexNameSurname,
   regexCity,
   regexPhone,
+  regexSalary,
   regexProfessionEducationWork,
 } from '@/regex';
 

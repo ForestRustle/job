@@ -12,7 +12,7 @@ import CompanyVacancies from './CompanyVacancies/CompanyVacancies';
 
 const Account = () => {
   const page = useSelector((state) => state.pageSave); // находится в pageSliceAccount
-  const mode = useSelector(({ mode }) => mode); 
+  const mode = useSelector(({ mode }) => mode);
 
   // console.log('Current page:', page); // Проверим, какое значение у page
   // console.log('Mode:', mode); // Проверим режим работы
@@ -27,7 +27,7 @@ const Account = () => {
           {page === 3 && <Support />}
         </form>
       ) : (
-        <form className={styles.form}>
+        <form className={`${styles.form} ${page === 2 && styles.vacancypage}`}>
           {page === 0 && <AboutCompany />}
           {page === 1 && <CompanyVacancies />}
           {page === 2 && <Notifications />}
