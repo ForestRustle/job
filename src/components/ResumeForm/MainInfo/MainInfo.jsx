@@ -18,6 +18,7 @@ import {
   regexPhone,
   regexProfessionEducationWork,
 } from '@/regex';
+import FormSelect from '@/components/UI/Form/FormSelect/FormSelect';
 
 const MainInfo = () => {
   const dispatch = useDispatch();
