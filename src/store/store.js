@@ -17,7 +17,7 @@ import addressSlice from './addressSlice';
 import accountApplicantDataSlice from './accountApplicantDataSlice';
 import pageReducer from './pageSliceAccount';
 import headerSlice from './headerSlice';
-
+import accountEmployerDataSlice from './accountEmployerDataSlice';
 
 export const store = configureStore({
   reducer: {
@@ -36,6 +36,7 @@ export const store = configureStore({
     vacancyData: vacancyDataReducer,
     addresses: addressSlice,
     accountApplicantData: accountApplicantDataSlice,
+    accountEmployerData: accountEmployerDataSlice,
     // page: pageReducer,
     header: headerSlice,
     pageSave: pageReducer,

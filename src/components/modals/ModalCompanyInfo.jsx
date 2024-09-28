@@ -18,7 +18,7 @@ const ModalCompanyInfo = ({ open, handleClose, handleNext }) => {
           </p>
         </div>
         <div className={styles.modal_actions}>
-          <Link href="/" passHref>
+          <Link href="/" passHref className={`${styles.link}`}>
             <button
               className={`${styles.modal_dialog_button} ${styles.modal_back_btn}`}
             >
