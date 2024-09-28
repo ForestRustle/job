@@ -36,8 +36,9 @@ export const store = configureStore({
     vacancyData: vacancyDataReducer,
     addresses: addressSlice,
     accountApplicantData: accountApplicantDataSlice,
-    page: pageReducer,
+    // page: pageReducer,
     header: headerSlice,
+    pageSave: pageReducer,
   },
   devTools: true,
 });
