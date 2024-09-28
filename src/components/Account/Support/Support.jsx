@@ -5,7 +5,7 @@ import styles from './Support.module.scss';
 import { useSelector, useDispatch } from 'react-redux';
 import FormInput from '@/components/UI/Form/FormText/FormText';
 import FormButtonSend from '@/components/UI/Form/FormButtonSend/FormButtonSend';
-import { updatePage3 } from '@/store/accountApplicantDataSlice';
+import { updatePage, updatePage3 } from '@/store/accountApplicantDataSlice';
 
 const Support = () => {
   const page = useSelector((state) => state.page);
@@ -57,7 +57,7 @@ const Support = () => {
   const handleClick = () => {
     const isValid = validateForm();
     if (isValid) {
-      dispatch(updatePage(3, {
+      dispatch(updatePage(3, {  //добавить сохранение данных в разные слайсы в зависимости от пользователя(employer/applicant)
         message,
         file: addedfile,
       }));

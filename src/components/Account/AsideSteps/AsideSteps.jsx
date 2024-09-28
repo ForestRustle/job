@@ -7,7 +7,7 @@ import styles from './AsideSteps.module.scss';
 
 const AsideSteps = () => {
   const dispatch = useDispatch();
-  const currentPage = useSelector((state) => state.page); // Получаем текущую страницу
+  const currentPage = useSelector((state) => state.pageSave); // Получаем текущую страницу
 
   const steps = [
     { title: 'О себе', subtitle: 'Личная информация, контакты', pageIndex: 0 },
