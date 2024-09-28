@@ -24,7 +24,7 @@ const accountApplicantData = createSlice({
   name: 'accountApplicantData',
   initialState,
   reducers: {
-    updatePage: (state, action) => {
+    updatePageApplicant: (state, action) => {
       const { pageIndex, data } = action.payload;
       if (state[`page${pageIndex}`] !== undefined) {
         state[`page${pageIndex}`] = data;
