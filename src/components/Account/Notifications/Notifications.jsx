@@ -18,8 +18,8 @@ const Notifications = () => {
   ]
   const hendleChange = () => {
     setIsChecked(!isChecked);
-    if(mode) dispatch(updatePage(1, isChecked));
-    else dispatch(updatePage(1, isChecked))
+    if(mode) dispatch(updatePage(1, isChecked)); 
+    else dispatch(updatePage(1, isChecked)) //добавить сохранение данных в разные слайсы в зависимости от пользователя(employer/applicant)
     
   }
 
