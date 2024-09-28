@@ -15,6 +15,7 @@
     }
     .header__btns {
         gap: 20px;
+        cursor: pointer;
     }
     .header__logowrap {
         max-width: 83px;
@@ -37,6 +38,7 @@
         border: none;
         border-radius: 10px;
         @include font(20px, $colorTextLight, 400);
+        cursor: pointer;
         &:hover {
             background-color: $colorButtonDarkHover;
             transition: background-color 0.3s ease;
