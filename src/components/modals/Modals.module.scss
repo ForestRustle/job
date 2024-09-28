@@ -1,5 +1,5 @@
-@import '@/template';
-@import '@/variables';
+@import "@/template";
+@import "@/variables";
 
 .modal_overlay {
   position: fixed;
@@ -51,6 +51,9 @@
     justify-content: center;
     gap: clamp(12px, 2vw, 32px);
     margin-top: 40px;
+    a {
+      text-decoration: none;
+    }
   }
 
   .modal_dialog_button {

@@ -1,9 +1,9 @@
-'use client';
-import Link from 'next/link';
-import usePreventScroll from '../../hooks/usePreventScroll';
-import styles from './Modals.module.scss';
+"use client";
+import Link from "next/link";
+import usePreventScroll from "../../hooks/usePreventScroll";
+import styles from "./Modals.module.scss";
 
-const ModalCompanyInfo = ({ open, handleClose, handleNext }) => {
+const ModalCompanyInfo = ({ open, handleNext }) => {
   usePreventScroll(open);
 
   if (!open) return null;
