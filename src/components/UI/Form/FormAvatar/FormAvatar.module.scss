@@ -94,36 +94,15 @@
       opacity: 0.2;
     }
   }
-  .circle {
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-  }
-  .circleReact {
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
+  .errorImage {
     z-index: 10;
-    top: 0;
-    left: 0;
-    position: absolute;
-    opacity: 0;
-    display: flex;
-    @include flex(column, center, center);
-    border: 0.5px solid $colorInput;
+    opacity: 1;
+    border: 0.5px solid $colorInputBorderError !important;
+    background-image: url('');
     border-radius: 10px;
-    background-color: $colorInput;
-    background-image: url('/images/form/add_a_photo.svg');
-    background-repeat: no-repeat;
-    background-position: center;
-    &:hover {
-      border: 0.5px solid transparent;
-      cursor: pointer;
-      opacity: 0.5;
-    }
-    &:active {
-      background-color: none;
-      opacity: 0.2;
-    }
+    display: flex;
+    @include flex(row, center, center);
+    @include font(16px, $colorTextError, 400);
+    pointer-events: none;
   }
 }
