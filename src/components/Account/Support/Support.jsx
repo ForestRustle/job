@@ -5,10 +5,12 @@ import styles from './Support.module.scss';
 import { useSelector, useDispatch } from 'react-redux';
 import FormInput from '@/components/UI/Form/FormText/FormText';
 import FormButtonSend from '@/components/UI/Form/FormButtonSend/FormButtonSend';
-import { updatePage, updatePage3 } from '@/store/accountApplicantDataSlice';
+import { updatePageApplicant } from '@/store/accountApplicantDataSlice';
+import { updatePageEmployer } from '@/store/accountEmployerDataSlice';
 
 const Support = () => {
   const page = useSelector((state) => state.page);
+  const mode = useSelector(({ mode }) => mode); 
   const dispatch = useDispatch();
   const [isFileAdd, setIsFileAdd] = useState(false);
   const [addedfile, setAddedFile] = useState(null);
@@ -48,7 +50,6 @@ const Support = () => {
     ) newErrors.push('Некорректное значение в поле');
     if (message.length < 50) newErrors.push('Введите не менее 50 символов');
     if (message.length > 1000) newErrors.push('Введите не более 1000 символов');
-    // if (!addedfile) newErrors.push('Загрузите файл');
     
     setErrors(newErrors);
     return newErrors.length === 0;
@@ -57,11 +58,19 @@ const Support = () => {
   const handleClick = () => {
     const isValid = validateForm();
     if (isValid) {
-      dispatch(updatePage(3, {  //добавить сохранение данных в разные слайсы в зависимости от пользователя(employer/applicant)
-        message,
-        file: addedfile,
-      }));
-    }
+      //добавить сохранение данных в разные слайсы в зависимости от пользователя(employer/applicant)
+      if(mode) {
+        dispatch(updatePageApplicant(3, {  
+          message,
+          file: addedfile,
+        }));
+      } else {
+        dispatch(updatePageEmployer(4, {  
+          message,
+          file: addedfile,
+        }));
+      }
+      }
     return isValid;
   }
 

@@ -38,6 +38,6 @@ const accountEmployerData = createSlice({
   },
 });
 
-export const { updatePage } = accountEmployerData.actions;
+export const { updatePage, updatePageEmployer } = accountEmployerData.actions;
 
 export default accountEmployerData.reducer;
