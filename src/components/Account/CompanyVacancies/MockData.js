@@ -1,6 +1,7 @@
 export const vacanciesData = [
    {
       title: 'Мобильный коммуникационный дизайнер',
+      id: 10001,
       place: 'Москва',
       mode: 'Можно удалённо',
       experience: '1-3 года',
@@ -11,6 +12,7 @@ export const vacanciesData = [
    },
    {
       title: 'Ландшафтный дизайнер',
+      id: 10002,
       place: 'Подольск',
       mode: 'Частичная занятость',
       experience: '3-6 лет',
@@ -21,6 +23,7 @@ export const vacanciesData = [
    },
    {
       title: 'Frontend-разработчик',
+      id: 10003,
       place: 'Санкт-Петербург',
       mode: 'Гибкий график',
       experience: '6-8 лет',
@@ -31,6 +34,7 @@ export const vacanciesData = [
    },
    {
       title: 'DevOps Engeneer',
+      id: 10004,
       place: 'Выборг',
       mode: 'Проектная',
       experience: '5-10 лет',
@@ -41,6 +45,7 @@ export const vacanciesData = [
    },
    {
       title: 'Уборщик складских помещений',
+      id: 10005,
       place: 'Москва',
       mode: 'Сменный график',
       experience: 'Без опыта',
@@ -51,6 +56,7 @@ export const vacanciesData = [
    },
    {
       title: 'QA тестировщик',
+      id: 10006,
       place: 'Москва',
       mode: 'Стажировка',
       experience: '0-3 года',
@@ -61,6 +67,7 @@ export const vacanciesData = [
    },
    {
       title: 'Веб дизайнер',
+      id: 10007,
       place: 'Москва',
       mode: 'Полная занятость',
       experience: '5-10 лет',
@@ -71,6 +78,7 @@ export const vacanciesData = [
    },
    {
       title: 'Водитель автобуса категории С, D, E',
+      id: 10008,
       place: 'Санкт-Петербург',
       mode: 'Вахта',
       experience: '2-5 лет',
@@ -81,6 +89,7 @@ export const vacanciesData = [
    },
    {
       title: 'Старший менеджер технического сопровождения проектов',
+      id: 10009,
       place: 'Москва',
       mode: 'Полный день',
       experience: '1-3 года',
@@ -91,6 +100,7 @@ export const vacanciesData = [
    },
    {
       title: 'Аналитик',
+      id: 10010,
       place: 'Москва',
       mode: 'Можно удалённо',
       experience: '',

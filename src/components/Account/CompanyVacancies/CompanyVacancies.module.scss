@@ -4,6 +4,9 @@
 .container {
    width: 816px;
    min-height: 105px;
+   @include font(16px, $colorText, 400);
+   display: flex;
+   flex-direction: column;
    gap: 40px;
 
    .container__buttons{
@@ -11,7 +14,7 @@
       height: 46px;
       display: flex;
       gap: 16px;
-      @include font(16px, $colorText, 400);
+      // @include font(16px, $colorText, 400);
       text-align: center;
       .container__buttons__button {
          width: fit-content;
@@ -28,6 +31,15 @@
       }
    }
    .container__content{
-      display: flex;
+      width: 816px;
+      min-height: 19px;
+      display: grid;
+      justify-content: center;
+      gap: 32px;
+      // display: flex; 
+      .container__content__message {
+         color: $colorTextUnactive;
+      }
+      
    }
 }
