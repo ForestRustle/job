@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import Notification from '@/components/UI/Notification/Notification';
@@ -5,6 +6,7 @@ import { updatePageApplicant } from '@/store/accountApplicantDataSlice';
 import styles from './About.module.scss';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 import { regexNameSurname } from '@/regex';
+
 
 const About = () => {
   const applicantDataFromResume = useSelector((state) => state.resumeData);
@@ -19,10 +21,12 @@ const About = () => {
   const [showNotification, setShowNotification] = useState(false);
 
   const [formData, setFormData] = useState({
+
     name: dataForThisForm.name || 'Анастасия',
     surname: dataForThisForm.surname || 'Алексеева',
     email: dataForThisForm.email || 'example@gmail.com',
     phone: dataForThisForm.phone || '+7 (777) 777 77 77',
+
   });
 
   const [errors, setErrors] = useState({});
@@ -55,12 +59,13 @@ const About = () => {
       [name]: updatedValue,
     }));
     if (errors[name]) {
-      setErrors((prevErrors) => ({ ...prevErrors, [name]: '' }));
+      setErrors((prevErrors) => ({ ...prevErrors, [name]: "" }));
     }
   };
 
   const validateForm = () => {
     let newErrors = {};
+
     // if (!formData.name) newErrors.name = 'Поле не заполнено';
     if (!formData.name) {
       newErrors.name = 'Поле не заполнено';
@@ -92,13 +97,16 @@ const About = () => {
       newErrors.email = 'Неверный формат email';
     } else if (formData.email.length > 254 || formData.email.length < 6) {
       newErrors.email = 'Введите не менее 6 и не более 254 символов';
+
     }
 
     // добавить форму для автозаполнения для номера + что решат дизайнеры и команда, так как есть конфликт между спецификацией и дизайном
     if (!formData.phone) {
+
       newErrors.phone = 'Поле не заполнено';
+
     } else if (!/^\+7 \(\d{3}\) \d{3} \d{2} \d{2}$/.test(formData.phone)) {
-      newErrors.phone = 'Формат: +7 (XXX) XXX XX XX';
+      newErrors.phone = "Формат: +7 (XXX) XXX XX XX";
     }
 
     setErrors(newErrors);
@@ -141,7 +149,7 @@ const About = () => {
               value={formData.name}
               onChange={handleChange}
               className={`${styles.input} ${
-                errors.name ? styles.errorBorder : ''
+                errors.name ? styles.errorBorder : ""
               }`}
             />
             {errors.name && (
@@ -169,7 +177,7 @@ const About = () => {
               value={formData.surname}
               onChange={handleChange}
               className={`${styles.input} ${
-                errors.surname ? styles.errorBorder : ''
+                errors.surname ? styles.errorBorder : ""
               }`}
             />
             {errors.surname && (
@@ -199,7 +207,7 @@ const About = () => {
               value={formData.email}
               onChange={handleChange}
               className={`${styles.input} ${
-                errors.email ? styles.errorBorder : ''
+                errors.email ? styles.errorBorder : ""
               }`}
             />
             {errors.email && (
@@ -227,7 +235,7 @@ const About = () => {
               value={formData.phone}
               onChange={handleChange}
               className={`${styles.input} ${
-                errors.phone ? styles.errorBorder : ''
+                errors.phone ? styles.errorBorder : ""
               }`}
               placeholder="+7 (XXX) XXX XX XX"
             />
@@ -252,7 +260,7 @@ const About = () => {
           className={styles.button}
           disabled={isSaving}
         >
-          {'Сохранить'}
+          {"Сохранить"}
         </button>
       </div>
     </div>
