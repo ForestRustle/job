@@ -1,2 +1,33 @@
 @import '@/variables';
 @import '@/template';
+
+.container {
+   width: 816px;
+   min-height: 105px;
+   gap: 40px;
+
+   .container__buttons{
+      width: 816px;
+      height: 46px;
+      display: flex;
+      gap: 16px;
+      @include font(16px, $colorText, 400);
+      text-align: center;
+      .container__buttons__button {
+         width: fit-content;
+         min-width: 100px;
+         height: 46px;
+         padding: 8px 16px 8px 16px;
+         border-radius: 10px;
+         border: 0.5px solid $colorCheckboxBorderActive;
+         background: none;
+         &:hover {
+            border-color: $colorIconBackground;
+            background-color: $colorIconBackground;
+         }
+      }
+   }
+   .container__content{
+      display: flex;
+   }
+}

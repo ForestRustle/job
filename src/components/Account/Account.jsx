@@ -28,8 +28,8 @@ const Account = () => {
         </form>
       ) : (
         <form className={`${styles.form} ${page === 2 && styles.vacancypage}`}>
-          {page === 0 && <AboutCompany />}
-          {page === 1 && <CompanyVacancies />}
+          {page === 1 && <AboutCompany />}
+          {page === 0 && <CompanyVacancies />}
           {page === 2 && <Notifications />}
           {page === 3 && <Security />}
           {page === 4 && <Support />}
