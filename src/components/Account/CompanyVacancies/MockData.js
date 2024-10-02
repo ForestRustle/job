@@ -2,7 +2,7 @@ export const vacanciesData = [
    {
       title: 'Мобильный коммуникационный дизайнер',
       id: 10001,
-      location: 'Москва',
+      location: 'Комсомольск-на-Амуре',
       mode: 'Можно удалённо',
       experience: '1-3 года',
       salary: '140 000 ₽',
@@ -20,7 +20,7 @@ export const vacanciesData = [
       datePublish: '',
       isPublish: true,
 
-   },//140 000 ₽
+   },
    {
       title: 'Frontend-разработчик',
       id: 10003,

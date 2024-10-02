@@ -33,6 +33,7 @@
       width: 816px;
       min-height: 19px;
       display: grid;
+      grid-template-columns: 1fr 1fr;
       justify-content: center;
       gap: 32px;
       // display: flex; 
@@ -41,7 +42,7 @@
       }
       .container__content__addBlock {
          width: 392px;
-         height: 241px;
+         min-height: 241px;
          padding: 24px;
          display: flex;
          flex-direction: column;

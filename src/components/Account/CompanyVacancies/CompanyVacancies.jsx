@@ -46,16 +46,9 @@ const CompanyVacancies = () => {
           <img src='/images/card/plus.png' alt='add vacancy' className={styles.addBlock__button}/>
         </Link>
        </div>
-       <VacancyCard />
-      {/* {vacanciesData.map((item) => {
-        return(
-          <div key={item.id}
-            className={styles.container__content__card}
-            onClick={handleViewVacancy}>
-            {item.title}
-          </div>
-        )
-      })} */}
+      {vacanciesData.map((item) => {
+        return <VacancyCard key={item.id} item={item} />
+      })}
     </div>
   </div>;
 };
