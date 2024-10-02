@@ -4,7 +4,7 @@ import Account from '@/components/Account/Account';
 import Nav from '@/components/Nav/Nav';
 import AsideSteps from '@/components/Account/AsideSteps/AsideSteps';
 
-export default function EmployerAccount() {
+export default function ApplicantAccount() {
   return (
     <main className={styles.main}>
       <nav className={styles.nav}>
@@ -13,10 +13,12 @@ export default function EmployerAccount() {
       <div className={styles.container}>
         <aside>
           <div className={styles.sidebarContainer}>
-            <AsideSteps/>
+            <AsideSteps />
           </div>
         </aside>
-        <Account />
+        <div>
+          <Account />
+        </div>
       </div>
     </main>
   );

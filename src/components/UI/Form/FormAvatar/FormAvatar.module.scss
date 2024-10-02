@@ -94,6 +94,19 @@
       opacity: 0.2;
     }
   }
+  .errorImage {
+    z-index: 10;
+    opacity: 1;
+    border: 0.5px solid $colorInputBorderError !important;
+    background-image: url('');
+    padding: 0 10px;
+    border-radius: 10px;
+    display: flex;
+    text-align: center;
+    @include flex(row, center, center);
+    @include font(16px, $colorTextError, 400);
+    pointer-events: none;
+  }
   .circle {
     width: 120px;
     height: 120px;
