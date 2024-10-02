@@ -14,7 +14,6 @@
       height: 46px;
       display: flex;
       gap: 16px;
-      // @include font(16px, $colorText, 400);
       text-align: center;
       .container__buttons__button {
          width: fit-content;
@@ -40,6 +39,28 @@
       .container__content__message {
          color: $colorTextUnactive;
       }
-      
+      .container__content__addBlock {
+         width: 392px;
+         height: 241px;
+         padding: 24px;
+         display: flex;
+         flex-direction: column;
+         gap: 20px;
+         align-items: center;
+         justify-content: center;
+         border-radius: 14px;
+         box-shadow: -1px 1px 20px 0px #5C75CE26;
+         .addBlock__title {
+            width: 344px;
+            height: 24px;
+            @include font(20px, $colorText, 400);
+            line-height: 24px;
+            text-align: center;
+         }
+         .addBlock__button {
+            width: 24px;
+            height: 24px;
+         }
+      }
    }
 }
