@@ -3,7 +3,7 @@ export const vacanciesData = [
       title: 'Мобильный коммуникационный дизайнер',
       id: 10001,
       location: 'Александровск-Сахалинский',
-      mode: 'Можно удалённо',
+      mode: 'можно удалённо',
       experience: '1-3 года',
       salary: '140 000 ₽',
       datePublish: '',
@@ -22,14 +22,14 @@ export const vacanciesData = [
 
    },
    {
-      title: 'Frontend-разработчик',
-      id: 10003,
+      title: 'Водитель автобуса категории С, D, E',
+      id: 10008,
       location: 'Санкт-Петербург',
-      mode: 'Гибкий график',
-      experience: '6-8 лет',
-      salary: '350 000 ₽',
+      mode: 'Вахта',
+      experience: '2-5 лет',
+      salary: '90 000 ₽',
       datePublish: '',
-      isPublish: false,
+      isPublish: true,
 
    },
    {
@@ -77,16 +77,17 @@ export const vacanciesData = [
 
    },
    {
-      title: 'Водитель автобуса категории С, D, E',
-      id: 10008,
+      title: 'Frontend-разработчик',
+      id: 10003,
       location: 'Санкт-Петербург',
-      mode: 'Вахта',
-      experience: '2-5 лет',
-      salary: '90 000 ₽',
+      mode: 'Гибкий график',
+      experience: '6-8 лет',
+      salary: '350 000 ₽',
       datePublish: '',
-      isPublish: true,
+      isPublish: false,
 
    },
+  
    {
       title: 'Старший менеджер технического сопровождения проектов',
       id: 10009,
@@ -102,7 +103,7 @@ export const vacanciesData = [
       title: 'Аналитик',
       id: 10010,
       location: 'Москва',
-      mode: 'Можно удалённо',
+      mode: 'можно удалённо',
       experience: '',
       salary: 'Уровень дохода не указан',
       datePublish: '',

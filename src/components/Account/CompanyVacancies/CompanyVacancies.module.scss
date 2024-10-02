@@ -22,7 +22,7 @@
          padding: 8px 16px 8px 16px;
          border-radius: 10px;
          border: 0.5px solid $colorCheckboxBorderActive;
-         // background: $colorBackgroundForm;
+         background: $colorItemOnHover;
          &:hover {
             border-color: $colorIconBackground;
             background-color: $colorIconBackground;
