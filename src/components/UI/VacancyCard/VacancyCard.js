@@ -12,7 +12,7 @@ const VacancyCard = (item) => {
 
   return (
     <div className={styles.card}>
-      <p className={styles.card__title}>Мобильный </p>
+      <h2 className={styles.card__title}>Мобильный коммуникационный дизайнер интерфейсов</h2>
       <div className={styles.card__content}>
         <div className={styles.data}>
           <img 
@@ -32,9 +32,9 @@ const VacancyCard = (item) => {
       <p className={styles.card__salary}>140 000 ₽</p>
       <div className={styles.card__options}>
         <p className={styles.card__options__days}>осталось 30 дней</p>
-        <div className={styles.card_options__icons}>
-          <img src='/images/card/archive.svg' alt='' className={styles.data__img} />
-          <img src='/images/card/redact.svg' alt='' className={styles.data__img} />
+        <div className={styles.card__options__icons}>
+          <img src='/images/card/archive.svg' alt='archive' className={styles.card__options__icons__img} />
+          <img src='/images/card/redact.svg' alt='redact' className={styles.card__options__icons__img} />
         </div>
       </div>
     </div>
