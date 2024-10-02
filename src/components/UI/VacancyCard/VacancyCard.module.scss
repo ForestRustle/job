@@ -4,7 +4,8 @@
 
 .card {
    width: 392px;
-   height: 270px;
+   // height: 270px;
+   min-height: 241px;
    padding: 24px;
    @include font(16px, $colorText, 400);
    text-align: left;
