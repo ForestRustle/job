@@ -1,25 +1,35 @@
-"use client";
-import ErrorMessage from "@/components/UI/ErrorMessage/ErrorMessage";
-import { regexEmail, regexPhone, regexTaxNum, regexUrl } from "@/regex";
-import Link from "next/link";
-import { useRef, useState } from "react";
-import usePreventScroll from "../../hooks/usePreventScroll";
-import FormAddress from "../UI/Form/FormAddress/FormAddress";
-import FormAvatar from "../UI/Form/FormAvatar/FormAvatar";
-import styles from "./ModalFillCompanyInfo.module.scss";
+
+'use client';
+import Link from 'next/link';
+import { useState, useRef } from 'react';
+import { useSelector, useDispatch } from 'react-redux';
+import usePreventScroll from '../../hooks/usePreventScroll';
+import FormAddress from '../UI/Form/FormAddress/FormAddress';
+import FormAvatar from '../UI/Form/FormAvatar/FormAvatar';
+import styles from './ModalFillCompanyInfo.module.scss';
+import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
+import { updatePage } from '@/store/vacancyDataSlice';
+import { regexEmail, regexTaxNum, regexPhone, regexUrl } from '@/regex';
+
 
 const ModalFillCompanyInfo = ({ open, handleNext }) => {
   usePreventScroll(open);
 
-  const [companyName, setCompanyName] = useState("");
-  const [taxNumber, setTaxNumber] = useState("");
-  const [companyAddress, setCompanyAddress] = useState("");
-  const [website, setWebsite] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
-  const [description, setDescription] = useState("");
-  const [logo, setLogo] = useState(null);
-  const [logoPreview, setLogoPreview] = useState(null);
+
+  const dispatch = useDispatch();
+  const storeData = useSelector((state) => state.vacancyData.page3);
+
+  const [companyName, setCompanyName] = useState(storeData.companyName || '');
+  const [taxNumber, setTaxNumber] = useState(storeData.taxNumber || '');
+  const [companyAddress, setCompanyAddress] = useState(
+    storeData.companyAddress || ''
+  );
+  const [website, setWebsite] = useState(storeData.website || '');
+  const [email, setEmail] = useState(storeData.email || '');
+  const [phone, setPhone] = useState(storeData.phone || '');
+  const [description, setDescription] = useState(storeData.description || '');
+  const [logo, setLogo] = useState(storeData.companyLogo || null);
+
   const [showErrors, setShowErrors] = useState(false);
   const [errors, setErrors] = useState({
     taxNumber: "",
@@ -148,6 +158,18 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
     setShowErrors(true);
     if (validateForm()) {
       return;
+    } else {
+      const formData = {
+        companyName: companyName,
+        taxNumber: taxNumber,
+        companyAddress: companyAddress,
+        website: website,
+        email: email,
+        phone: phone,
+        description: description,
+        companyLogo: logo,
+      };
+      dispatch(updatePage({ pageIndex: 3, data: formData }));
     }
 
     handleNext();
@@ -235,8 +257,9 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
 
                   <FormAddress
                     id="companyAddress"
-                    onChange={setCompanyAddress}
+                    onChange={(value) => setCompanyAddress(value)}
                     showLabel={false}
+                    selectedInfo={companyAddress}
                     className={
                       showErrors && errors.companyAddress
                         ? styles.errorBorder

@@ -1,30 +1,37 @@
 @import "@/template";
 @import "@/variables";
 .form {
-  position: relative;
+  // без необходимости лучше не использовать абсолютное позиционирование - это выбивает из общего потока
+  // position: relative;
+  display: flex;
+  flex-direction: column;
 
   .formCard {
     display: flex;
     flex-direction: column;
-    gap: 24;
+    // gap: 24 -  не работал, так как не было рх
+    gap: 24px;
     margin-bottom: 32px;
 
     .formGroup {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      padding: 0.5rem 1rem;
+
+      //Паддинг сильно смещает в сторону - не соответствует макету
+      // padding: 0.5rem 1rem;
     }
 
     .label {
-      color: $colorTextUnactive;
+      //  не $colorTextUnactive, здесь просто $colorText
+      color: $colorText;
+      margin-bottom: 8px;
       font-family: $font;
       font-size: 16px;
       font-weight: 400;
     }
 
     .input {
-      color: rgb(19, 19, 21);
+      color: $colorText;
       font-family: $font;
       font-size: 16px;
       font-weight: 400;
@@ -36,9 +43,21 @@
       max-width: 392px;
       height: 46px;
       padding: 8px 16px;
-
-      &.error {
-        border-color: rgb(213, 39, 39);
+      &:focus {
+        outline: none;
+        border: 0.5px solid $colorInputBorderActive;
+      }
+      &:active {
+        border: 0.5px solid $colorInputBorderActive;
+      }
+      &:focus {
+        outline: none;
+        border: 0.5px solid $colorInputBorderActive;
+      }
+      &:disabled {
+        background-color: $colorInputDisabled;
+        border: 0.5px solid $colorInputDisabled;
+        color: $colorTextUnactive;
       }
     }
 
@@ -59,12 +78,17 @@
         font-size: 14px;
       }
     }
+    .errorBorder {
+      border: 0.5px solid rgb(213, 39, 39) !important;
+      margin-bottom: 4px;
+    }
   }
 }
 
 .button {
-  position: absolute;
-  right: 40px;
+  // position: absolute;
+  // right: 0px;
+  align-self: flex-end;
   background-color: $colorButtonDark;
   color: $colorTextLight;
   padding: 12px 24px;

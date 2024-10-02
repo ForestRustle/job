@@ -1,7 +1,7 @@
-"use client";
-import Account from "@/components/Account/Account";
-import Nav from "@/components/Nav/Nav";
-import styles from "./page.module.scss";
+'use client';
+import Account from '@/components/Account/Account';
+import Nav from '@/components/Nav/Nav';
+import styles from './page.module.scss';
 
 export default function EmployerAccount() {
   return (
@@ -15,7 +15,9 @@ export default function EmployerAccount() {
             {/* <ProgressBarV /> */}
           </div>
         </aside>
-        <Account />
+        <div>
+          <Account />
+        </div>
       </div>
     </main>
   );
