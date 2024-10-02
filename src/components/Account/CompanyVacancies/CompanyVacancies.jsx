@@ -40,12 +40,12 @@ const CompanyVacancies = () => {
     </div>
     <div className={styles.container__content}>
       {/* <p className={styles.container__content__message}>Нет вакансий</p> */}
-       <div className={styles.container__content__addBlock}>
+      <div className={styles.container__content__addBlock}>
         <p className={styles.addBlock__title}>Добавить новую вакансию</p>
         <Link className={styles.addBlock__button} href="/employer/createVacancy">
           <img src='/images/card/plus.png' alt='add vacancy' className={styles.addBlock__button}/>
         </Link>
-       </div>
+      </div>
       {vacanciesData.map((item) => {
         return <VacancyCard key={item.id} item={item} />
       })}
