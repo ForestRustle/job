@@ -6,6 +6,7 @@ import styles from './CompanyVacancies.module.scss';
 import { setModeStep } from '@/store/CompanyVacanciesSlice';
 import { vacanciesData } from './MockData';
 import Link from 'next/link';
+import VacancyCard from '@/components/UI/VacancyCard/VacancyCard';
 
 const CompanyVacancies = () => {
   const dispatch = useDispatch();//state.companyVacancies.modeStep
@@ -42,10 +43,11 @@ const CompanyVacancies = () => {
        <div className={styles.container__content__addBlock}>
         <p className={styles.addBlock__title}>Добавить новую вакансию</p>
         <Link className={styles.addBlock__button} href="/employer/createVacancy">
-          <img src='/images/form/plus.png' alt='add vacancy' className={styles.addBlock__button}></img>
+          <img src='/images/card/plus.png' alt='add vacancy' className={styles.addBlock__button}/>
         </Link>
        </div>
-      {vacanciesData.map((item) => {
+       <VacancyCard />
+      {/* {vacanciesData.map((item) => {
         return(
           <div key={item.id}
             className={styles.container__content__card}
@@ -53,7 +55,7 @@ const CompanyVacancies = () => {
             {item.title}
           </div>
         )
-      })}
+      })} */}
     </div>
   </div>;
 };
