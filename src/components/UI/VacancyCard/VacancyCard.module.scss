@@ -17,7 +17,7 @@
    background: $colorBackgroundForm;
    .card__title {
       width: 344px;
-      // height: 58px;
+      height: 58px;
       max-height: 58px;
       @include font(24px, $colorText, 500);
       line-height: 28.8px;

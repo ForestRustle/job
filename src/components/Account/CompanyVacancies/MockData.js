@@ -2,7 +2,7 @@ export const vacanciesData = [
    {
       title: 'Мобильный коммуникационный дизайнер',
       id: 10001,
-      location: 'Комсомольск-на-Амуре',
+      location: 'Александровск-Сахалинский',
       mode: 'Можно удалённо',
       experience: '1-3 года',
       salary: '140 000 ₽',
