@@ -34,6 +34,7 @@ const CompanyVacancies = () => {
   }, [])
   //Получаем из store нужный массив вакансий
   const currentVacancies = useSelector(state => state.vacancies.currentVacancies);
+  const archivedVacancies = useSelector(state => state.vacancies.archivedVacancies);
 
   const buttonsList = [
     "Все вакансии",
@@ -50,6 +51,9 @@ const CompanyVacancies = () => {
   }
   const hendelDelete = () => {
     console.log("delete");
+    dispatch(setArchivedVacancies([]));
+    dispatch(setCurrentVacancies());
+    console.log(currentVacancies);
     setIsOpen(false);
   }
 
@@ -66,18 +70,24 @@ const CompanyVacancies = () => {
         )
       })}
     </div>
+    {modeStep === "Архивные" ? 
+      <p className={`${styles.container__delBtn} ${currentVacancies.length === 0 ? styles.container__hidden : ''}`}
+        onClick={() => setIsOpen(true)}
+        >Удалить все архивные вакансии
+      </p> : ''
+    }
     <div className={styles.container__content}>
       {currentVacancies.length === 0 || !currentVacancies ? <p className={styles.container__content__message}>Нет вакансий</p> : 
-        (<>
+        (<> 
           <div className={modeStep === "Все вакансии" || modeStep === "Активные" ? styles.container__content__addBlock : styles.container__hidden}>
             <p className={styles.addBlock__title}>Добавить новую вакансию</p>
             <Link className={styles.addBlock__button} href="/employer/createVacancy">
               <img src='/images/card/plus.png' alt='add vacancy' className={styles.addBlock__button}/>
             </Link>
-            </div>
-            {currentVacancies.map((item) => {
-              return <VacancyCard key={item.id} item={item} />
-            })}
+          </div>
+          {currentVacancies.map((item) => {
+            return <VacancyCard key={item.id} item={item} />
+          })}
         </>)}
     </div>
   </div>;
