@@ -39,9 +39,12 @@
       grid-template-columns: 1fr 1fr;
       justify-content: center;
       gap: 32px;
-      // display: flex; 
       .container__content__message {
-         color: $colorTextUnactive;
+         width: 816px;
+         @include font(16px, $colorTextUnactive, 400);
+         line-height: 19.2px;
+         text-align: center;
+         padding-bottom: 32px;
       }
       .container__content__addBlock {
          width: 392px;

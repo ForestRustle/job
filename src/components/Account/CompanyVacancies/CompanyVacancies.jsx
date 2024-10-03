@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import styles from './CompanyVacancies.module.scss';
 import { vacanciesData } from './MockData';
@@ -13,9 +13,11 @@ import { setActiveVacancies,
   setModeratedVacancies, 
   setModeStep 
 } from '@/store/CompanyVacanciesSlice';
+import ModalDelVacancy from '@/components/modals/ModalDelVacancy/ModalDelVacancy';
 
 const CompanyVacancies = () => {
   const dispatch = useDispatch();
+  const [isOpen, setIsOpen] = useState(false);
   // Получаем из store modeStep - название активной вкладки
   const modeStep = useSelector(state => state.vacancies.modeStep);
   //Получаем массив всех вакансий
@@ -23,12 +25,12 @@ const CompanyVacancies = () => {
   useEffect(() => {
     //Фильтруем массив вакансий и сохраняем в store получившиеся массивы
     dispatch(setAllVacancies(data));
-    let activeVacancies1 = data.filter((item) => item.isPublish === true);
-    dispatch(setActiveVacancies(activeVacancies1));
-    let archivedVacancies1 = data.filter((item) => item.isPublish === false);
-    dispatch(setArchivedVacancies(archivedVacancies1));
-    let moderatedVacancies1 = data.filter((item) => item.isPublish === 'moderate');
-    dispatch(setModeratedVacancies(moderatedVacancies1))
+    let activeVacancies = data.filter((item) => item.is_active === true);
+    dispatch(setActiveVacancies(activeVacancies));
+    let archivedVacancies = data.filter((item) => item.is_archived === true);
+    dispatch(setArchivedVacancies(archivedVacancies));
+    let moderatedVacancies = data.filter((item) => item.is_moderated === true);
+    dispatch(setModeratedVacancies(moderatedVacancies))
   }, [])
   //Получаем из store нужный массив вакансий
   const currentVacancies = useSelector(state => state.vacancies.currentVacancies);
@@ -46,8 +48,13 @@ const CompanyVacancies = () => {
   const handleChangeMode = (mode) => {
     dispatch(setModeStep(mode));
   }
+  const hendelDelete = () => {
+    console.log("delete");
+    setIsOpen(false);
+  }
 
   return <div className={styles.container}>
+    {isOpen? <ModalDelVacancy open={isOpen} hendelDelete={hendelDelete} /> : ''}
     <div className={styles.container__buttons}>
       {buttonsList.map((button, index) => {
         return(
@@ -60,7 +67,7 @@ const CompanyVacancies = () => {
       })}
     </div>
     <div className={styles.container__content}>
-      {currentVacancies.lenght < 1 ? <p className={styles.container__content__message}>Нет вакансий</p> : 
+      {currentVacancies.length === 0 || !currentVacancies ? <p className={styles.container__content__message}>Нет вакансий</p> : 
         (<>
           <div className={modeStep === "Все вакансии" || modeStep === "Активные" ? styles.container__content__addBlock : styles.container__hidden}>
             <p className={styles.addBlock__title}>Добавить новую вакансию</p>
