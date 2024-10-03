@@ -20,6 +20,7 @@ const CompanyVacancies = () => {
   const [isOpen, setIsOpen] = useState(false);
   // Получаем из store modeStep - название активной вкладки
   const modeStep = useSelector(state => state.vacancies.modeStep);
+  // console.log(modeStep);
   //Получаем массив всех вакансий
   const data = vacanciesData;
   useEffect(() => {
@@ -34,7 +35,6 @@ const CompanyVacancies = () => {
   }, [])
   //Получаем из store нужный массив вакансий
   const currentVacancies = useSelector(state => state.vacancies.currentVacancies);
-  const archivedVacancies = useSelector(state => state.vacancies.archivedVacancies);
 
   const buttonsList = [
     "Все вакансии",
@@ -50,19 +50,21 @@ const CompanyVacancies = () => {
     dispatch(setModeStep(mode));
   }
   const hendelDelete = () => {
-    console.log("delete");
     dispatch(setArchivedVacancies([]));
     dispatch(setCurrentVacancies());
-    console.log(currentVacancies);
+    setIsOpen(false);
+  }
+  const hendleCloseModal = () => {
     setIsOpen(false);
   }
 
   return <div className={styles.container}>
-    {isOpen? <ModalDelVacancy open={isOpen} hendelDelete={hendelDelete} /> : ''}
+    {isOpen? <ModalDelVacancy open={isOpen} hendelDelete={hendelDelete} hendleCloseModal={hendleCloseModal} /> : ''}
     <div className={styles.container__buttons}>
       {buttonsList.map((button, index) => {
         return(
           <div key={index} 
+            // className={modeStep === button ? `${styles.container__buttons__button} ${styles.button__active}` : styles.container__buttons__button}
             className={`${styles.container__buttons__button} ${modeStep === button ? styles.button__active : ''}`}
             onClick={() => handleChangeMode(button)}>
             {button}
