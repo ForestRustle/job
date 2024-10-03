@@ -43,28 +43,6 @@ const CompanyVacancies = () => {
     dispatch(setCurrentVacancies());
   }, [modeStep])
 
-  // const data = 
-
-  // let formatDate = () => {
-  //   let today = new Date();
-  //   let y = today.getFullYear();
-  //   let m = today.getMonth() + 1;
-  //   let d = today.getDate();
-  //   let date = d + "/" + m + "/" + y;
-  //   console.log(today);
-  //   console.log(date);
-  //   return date
-  // }
-  // const date = formatDate();
-  // const calculateRemainingDays = (creationDate) => {
-  //   let today = new Date();
-  //   let y = today.getFullYear();
-  //   let m = today.getMonth() + 1;
-  //   let d = today.getDate();
-  //   // calculating the remaining days
-  //   console.log(date);
-
-  // }
   const handleChangeMode = (mode) => {
     dispatch(setModeStep(mode));
   }
