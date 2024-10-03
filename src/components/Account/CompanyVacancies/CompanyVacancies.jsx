@@ -25,26 +25,14 @@ const CompanyVacancies = () => {
     dispatch(setAllVacancies(data));
     let activeVacancies1 = data.filter((item) => item.isPublish === true);
     dispatch(setActiveVacancies(activeVacancies1));
-    // console.log(activeVacancies);
     let archivedVacancies1 = data.filter((item) => item.isPublish === false);
     dispatch(setArchivedVacancies(archivedVacancies1));
-    // console.log(archivedVacancies);
     let moderatedVacancies1 = data.filter((item) => item.isPublish === 'moderate');
     dispatch(setModeratedVacancies(moderatedVacancies1))
-    // console.log(moderateVacancies);
   }, [])
-  //Получаем из store массивы вакансий
-  // const activeVacancies = useSelector(state => state.vacancies.activeVacancies);
-  // const archiveVacancies = useSelector(state => state.vacancies.archiveVacancies);
-  // const moderatedVacancies = useSelector(state => state.vacancies.moderatedVacancies);
+  //Получаем из store нужный массив вакансий
   const currentVacancies = useSelector(state => state.vacancies.currentVacancies);
-  // console.log(activeVacancies);
-  // console.log(archiveVacancies);
-  // console.log(moderateVacancies);
-  // const currentData = [];
-  // function appointCurrentData() {
-  //   if(modeStep === "Все вакансии") 
-  // }
+
   const buttonsList = [
     "Все вакансии",
     "Активные",
@@ -80,9 +68,6 @@ const CompanyVacancies = () => {
   const handleChangeMode = (mode) => {
     dispatch(setModeStep(mode));
   }
-  const handleViewVacancy = () => {
-    console.log("Click!");
-  }
 
   return <div className={styles.container}>
     <div className={styles.container__buttons}>
@@ -97,16 +82,18 @@ const CompanyVacancies = () => {
       })}
     </div>
     <div className={styles.container__content}>
-      {/* <p className={styles.container__content__message}>Нет вакансий</p> */}
-      <div className={styles.container__content__addBlock}>
-        <p className={styles.addBlock__title}>Добавить новую вакансию</p>
-        <Link className={styles.addBlock__button} href="/employer/createVacancy">
-          <img src='/images/card/plus.png' alt='add vacancy' className={styles.addBlock__button}/>
-        </Link>
-      </div>
-      {currentVacancies.map((item) => {
-        return <VacancyCard key={item.id} item={item} />
-      })}
+      {currentVacancies.lenght < 1 ? <p className={styles.container__content__message}>Нет вакансий</p> : 
+        (<>
+          <div className={modeStep === "Все вакансии" || modeStep === "Активные" ? styles.container__content__addBlock : styles.container__hidden}>
+            <p className={styles.addBlock__title}>Добавить новую вакансию</p>
+            <Link className={styles.addBlock__button} href="/employer/createVacancy">
+              <img src='/images/card/plus.png' alt='add vacancy' className={styles.addBlock__button}/>
+            </Link>
+            </div>
+            {currentVacancies.map((item) => {
+              return <VacancyCard key={item.id} item={item} />
+            })}
+        </>)}
     </div>
   </div>;
 };

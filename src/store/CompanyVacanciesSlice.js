@@ -6,7 +6,7 @@ const initialState = {
   archivedVacancies: [],
   moderatedVacancies: [],
   currentVacancies: [],
-  modeStep: 'Все вакансии',
+  modeStep: "Все вакансии",
 };
 
 const CompanyVacanciesSlice = createSlice({
