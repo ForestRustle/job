@@ -19,11 +19,14 @@
          width: fit-content;
          min-width: 100px;
          height: 46px;
+         align-content: center;
          padding: 8px 16px 8px 16px;
          border-radius: 10px;
          border: 0.5px solid $colorCheckboxBorderActive;
          background: $colorItemOnHover;
-         &:hover {
+         cursor: pointer;
+         &:hover,
+         &:active {
             border-color: $colorIconBackground;
             background-color: $colorIconBackground;
          }
@@ -64,5 +67,9 @@
             height: 24px;
          }
       }
+   }
+   .button__active {
+      border-color: $colorIconBackground;
+      background-color: $colorIconBackground;
    }
 }

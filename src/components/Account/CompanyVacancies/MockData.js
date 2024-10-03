@@ -29,7 +29,7 @@ export const vacanciesData = [
       experience: '2-5 лет',
       salary: '90 000 ₽',
       datePublish: '',
-      isPublish: true,
+      isPublish: 'moderate',
 
    },
    {
@@ -40,7 +40,7 @@ export const vacanciesData = [
       experience: '5-10 лет',
       salary: 'Уровень дохода не указан',
       datePublish: '',
-      isPublish: true,
+      isPublish: 'moderate',
 
    },
    {
@@ -62,7 +62,7 @@ export const vacanciesData = [
       experience: '0-3 года',
       salary: '120 000 ₽',
       datePublish: '',
-      isPublish: true,
+      isPublish: false,
 
    },
    {
@@ -73,7 +73,7 @@ export const vacanciesData = [
       experience: '5-10 лет',
       salary: 'Уровень дохода не указан',
       datePublish: '',
-      isPublish: true,
+      isPublish: 'moderate',
 
    },
    {
@@ -84,7 +84,7 @@ export const vacanciesData = [
       experience: '6-8 лет',
       salary: '350 000 ₽',
       datePublish: '',
-      isPublish: false,
+      isPublish: true,
 
    },
   
@@ -107,7 +107,7 @@ export const vacanciesData = [
       experience: '',
       salary: 'Уровень дохода не указан',
       datePublish: '',
-      isPublish: true,
+      isPublish: false,
 
    }
 ]
