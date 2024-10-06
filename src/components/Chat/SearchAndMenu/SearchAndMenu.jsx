@@ -7,12 +7,10 @@ const SearchAndMenu = () => {
 
   return <div className={styles.container}>
     <form className={styles.container__input}>
-      <input className={styles.input} type="search" placeholder="Поиск"/>
+      {/* type="search" */}
+      <input className={styles.input}  placeholder="Поиск"/> 
       <button className={styles.btn} type="submit">search</button>
     </form>
-    {/* <input className={styles.container__input} type='text'/>
-    <i className={styles.container__input_searchBtn}
-      ></i> */}
     <div className={styles.container__chats}>
       <p className={styles.container__chats__message}>У Вас нет начатых диалогов</p>
       <div className={styles.chat}>

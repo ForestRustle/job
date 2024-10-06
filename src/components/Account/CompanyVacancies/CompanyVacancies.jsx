@@ -65,7 +65,6 @@ const CompanyVacancies = () => {
       {buttonsList.map((button, index) => {
         return(
           <div key={index} 
-            // className={modeStep === button ? `${styles.container__buttons__button} ${styles.button__active}` : styles.container__buttons__button}
             className={`${styles.container__buttons__button} ${modeStep === button ? styles.button__active : ''}`}
             onClick={() => handleChangeMode(button)}>
             {button}
