@@ -33,6 +33,6 @@ const accountApplicantData = createSlice({
   },
 });
 
-export const { updatePage, updatePageApplicant } = accountApplicantData.actions;
+export const { updatePageApplicant } = accountApplicantData.actions;
 
 export default accountApplicantData.reducer;
