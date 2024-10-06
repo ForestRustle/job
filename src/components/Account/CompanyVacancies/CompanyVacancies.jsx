@@ -14,6 +14,7 @@ import { setActiveVacancies,
   setModeStep 
 } from '@/store/CompanyVacanciesSlice';
 import ModalDelVacancy from '@/components/modals/ModalDelVacancy/ModalDelVacancy';
+import Tooltip from '@/components/UI/Tooltip/Tooltip';
 
 const CompanyVacancies = () => {
   const dispatch = useDispatch();
@@ -44,7 +45,7 @@ const CompanyVacancies = () => {
   ];
   useEffect(() => {
     dispatch(setCurrentVacancies());
-  }, [modeStep])
+  }, [modeStep, dispatch])
 
   const handleChangeMode = (mode) => {
     dispatch(setModeStep(mode));

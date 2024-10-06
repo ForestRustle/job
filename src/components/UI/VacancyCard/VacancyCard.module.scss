@@ -55,6 +55,7 @@
             @include font(16px, $colorTextUnactive, 400);
             line-height: 19.2px;
             white-space: nowrap;
+            align-content: center;
             overflow: hidden;
             text-overflow: ellipsis;
             cursor: default;
