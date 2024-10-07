@@ -13,6 +13,7 @@ import {
 import FormSelect from '@/components/UI/Form/FormSelect/FormSelect';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 import styles from './Education.module.scss';
+import { regexProfessionEducationWork, regexText } from '@/regex';
 
 const Education = () => {
   const dispatch = useDispatch();
@@ -113,7 +114,7 @@ const Education = () => {
   };
 
   const validateForm = () => {
-    const regex = /^[A-Za-zА-Яа-яЁё0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?]*$/;
+    // const regex = /^[A-Za-zА-Яа-яЁё0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?]*$/;
     let newErrors = [];
     if (formData.educations.length < 1) {
       setErrorClass(styles.errorInput);
@@ -142,9 +143,12 @@ const Education = () => {
           if (!education[field]) {
             newErrors.push({
               id: `${field}-${count}`,
-              text: `Поле не заполнено`,
+              text: ``,
             });
-          } else if (!regex.test(education[field])) {
+          } else if (
+            !regexProfessionEducationWork.test(education[field]) ||
+            !regexText.test(education[field])
+          ) {
             newErrors.push({
               id: `${field}-${count}`,
               text: 'Некорректное значение поля',

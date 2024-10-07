@@ -8,6 +8,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { addWorkPlace } from '@/store/workPlaceSlice';
 import { updatePage3 } from '@/store/resumeDataSlice';
 import styles from './Experience.module.scss';
+import { regexProfessionEducationWork, regexText } from '@/regex';
 
 const Experience = () => {
   const dispatch = useDispatch();
@@ -42,7 +43,7 @@ const Experience = () => {
   const validateForm = () => {
     const newErrors = [];
 
-    const regex = /^[A-Za-zА-Яа-яЁё0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?]*$/;
+    // const regex = /^[A-Za-zА-Яа-яЁё0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?]*$/;
 
     if (!formData.noExperience && formData.workPeriods.length === 0) {
       return alert(
@@ -60,19 +61,19 @@ const Experience = () => {
       if (workPeriod.startDate === '') {
         newErrors.push({
           id: `timePeriod_${index}`,
-          text: 'Поле не заполнено: введите дату трудоустройства',
+          text: '',
         });
       }
       if (workPeriod.endDate === '' && !workPeriod.presenttime) {
         newErrors.push({
           id: `timePeriod_${index}`,
-          text: 'Поле не заполнено: введите дату увольнения',
+          text: '',
         });
       }
       if (!workPeriod.company_name) {
         newErrors.push({
           id: `company_name_${index}`,
-          text: 'Поле не заполнено',
+          text: '',
         });
       }
       if (
@@ -93,8 +94,8 @@ const Experience = () => {
       }
       if (
         workPeriod.company_name &&
-        (!regex.test(workPeriod.company_name) ||
-          !/[A-Za-zА-Яа-я]/.test(workPeriod.company_name))
+        (!regexProfessionEducationWork.test(workPeriod.company_name) ||
+          !regexText.test(workPeriod.company_name))
       ) {
         newErrors.push({
           id: `company_name_${index}`,
@@ -105,13 +106,13 @@ const Experience = () => {
       if (!workPeriod.profession) {
         newErrors.push({
           id: `profession_${index}`,
-          text: 'Поле не заполнено',
+          text: '',
         });
       }
       if (
         workPeriod.profession &&
-        (!regex.test(workPeriod.profession) ||
-          !/[A-Za-zА-Яа-я]/.test(workPeriod.profession))
+        (!regexProfessionEducationWork.test(workPeriod.profession) ||
+          !regexText.test(workPeriod.profession))
       ) {
         newErrors.push({
           id: `profession_${index}`,
@@ -144,8 +145,8 @@ const Experience = () => {
       }
       if (
         workPeriod.responsibilities &&
-        (!regex.test(workPeriod.responsibilities) ||
-          !/[A-Za-zА-Яа-я]/.test(workPeriod.responsibilities))
+        (!regexProfessionEducationWork.test(workPeriod.responsibilities) ||
+          !regexText.test(workPeriod.responsibilities))
       ) {
         newErrors.push({
           id: `responsibilities_${index}`,
@@ -166,8 +167,8 @@ const Experience = () => {
       }
       if (
         workPeriod.achievements &&
-        (!regex.test(workPeriod.achievements) ||
-          !/[A-Za-zА-Яа-я]/.test(workPeriod.achievements))
+        (!regexProfessionEducationWork.test(workPeriod.achievements) ||
+          !regexText.test(workPeriod.achievements))
       ) {
         newErrors.push({
           id: `achievements_${index}`,

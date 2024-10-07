@@ -1,9 +1,9 @@
-'use client';
-import Link from 'next/link';
-import usePreventScroll from '../../hooks/usePreventScroll';
-import styles from './Modals.module.scss';
+"use client";
+import Link from "next/link";
+import usePreventScroll from "../../hooks/usePreventScroll";
+import styles from "./Modals.module.scss";
 
-const ModalCompanyInfo = ({ open, handleClose, handleNext }) => {
+const ModalCompanyInfo = ({ open, handleNext }) => {
   usePreventScroll(open);
 
   if (!open) return null;
@@ -18,7 +18,7 @@ const ModalCompanyInfo = ({ open, handleClose, handleNext }) => {
           </p>
         </div>
         <div className={styles.modal_actions}>
-          <Link href="/" passHref>
+          <Link href="/" passHref className={`${styles.link}`}>
             <button
               className={`${styles.modal_dialog_button} ${styles.modal_back_btn}`}
             >

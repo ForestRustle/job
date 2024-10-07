@@ -1,4 +1,5 @@
 'use client';
+import { regexPhone } from '@/regex';
 import styles from './FormInput.module.scss';
 import { useState, useEffect } from 'react';
 
@@ -94,10 +95,7 @@ function FormInput({
     name: inputName,
     max,
     min,
-    pattern:
-      inputName === 'phone'
-        ? '\\+7\\([0-9]{3}\\)[0-9]{3}-[0-9]{2}-[0-9]{2}'
-        : pattern,
+    pattern: inputName === 'phone' ? regexPhone : pattern,
     size,
     accept,
     placeholder: isFocused && inputName === 'phone' ? '' : placeholder,

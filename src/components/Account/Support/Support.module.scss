@@ -2,68 +2,69 @@
 @import '@/template';
 
 .container {
-   width: 752px;
-   min-height: 230px;
-   display: flex;
-   flex-direction: column;
-   gap: 24px;
+  width: 752px;
+  min-height: 230px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
 }
 .content {
-   width: 752px;
-   height: fit-content;
-   display: flex;
-   flex-direction: column;
-   gap: 24px;
-   .content__inputBox {
-      width: 736px;
-      height: fit-content;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      border-radius: 10px;//$colorInputBorderError
-      .content__inputBox__lable {
-         @include font(16px, $colorText, 400);
-         line-height: 19.2px;
-      }
-   }
-   .content__addBox {
-      width: fit-content;
-      height: 19px;
-      display: flex;
-      gap: 12px;
-      .content__addBox__btn {
-         // width: fit-content;
-         height:19px;
-        
-         cursor: pointer;
-      }
-      .content__addBox__btn_label {
-         // width: auto;
-         @include font(16px, $colorTextChangeInfo, 400);
-         text-decoration: underline;
-         text-align: center;
-         border: none;
-         background: none;
-      }
-      .content__addBox__p {
-         width: 259px;
-         height: 17px;
-         @include font(14px, $colorTextUnactive, 400);
-      }
-      .content__addBox__btn_del {
-         width: 16px;
-         height: 16px;
-         border: none;
-         cursor: pointer;
-      }
-   }
-   .errorInput {
-      border-color: $colorInputBorderError;
+  width: 752px;
+  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  .content__inputBox {
+    width: 736px;
+    height: fit-content;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-radius: 10px;
+    .content__inputBox__lable {
+      @include font(16px, $colorText, 400);
+      line-height: 19.2px;
     }
-   .error {
+  }
+  .content__addBox {
+    width: fit-content;
+    height: 19px;
+    display: flex;
+    gap: 12px;
+    .content__addBox__btn {
+      // width: fit-content;
+      height: 19px;
+      cursor: none;
+    }
+    .content__addBox__btn_label {
+      // width: auto;
+      @include font(16px, $colorTextChangeInfo, 400);
+      text-decoration: underline;
+      text-align: center;
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+    .content__addBox__p {
+      width: 259px;
+      height: 17px;
       @include font(14px, $colorTextUnactive, 400);
-      line-height: 16.8px;
-      text-align: left;
-      color: $colorTextError;
-   }
+      cursor: default;
+    }
+    .content__addBox__btn_del {
+      width: 16px;
+      height: 16px;
+      border: none;
+      cursor: pointer;
+    }
+  }
+  .errorInput {
+    border-color: $colorInputBorderError;
+  }
+  .error {
+    @include font(14px, $colorTextUnactive, 400);
+    line-height: 16.8px;
+    text-align: left;
+    color: $colorTextError;
+  }
 }

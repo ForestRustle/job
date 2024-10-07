@@ -9,6 +9,7 @@
     @include font(20px, $colorText, 400);
     line-height: 24px;
     text-align: center;
+    cursor: pointer;
     &:hover {
         background-color: $colorButtonLightHover;
         transition: background-color 0.3s ease;

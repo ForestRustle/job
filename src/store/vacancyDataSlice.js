@@ -31,6 +31,16 @@ const initialState = {
     levelEducation: '',
     languages: [],
   },
+  page3: {
+    companyName: '',
+    taxNumber: '',
+    companyAddress: '',
+    website: '',
+    email: '',
+    phone: '',
+    description: '',
+    companyLogo: null,
+  },
 };
 
 const vacancyDataSlice = createSlice({

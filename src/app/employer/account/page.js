@@ -16,7 +16,9 @@ export default function EmployerAccount() {
           <AsideSteps/>
           </div>
         </aside>
-        <Account />
+        <div>
+          <Account />
+        </div>
       </div>
     </main>
   );

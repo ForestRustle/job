@@ -1,5 +1,5 @@
-@import '@/template';
-@import '@/variables';
+@import "@/template";
+@import "@/variables";
 
 .modalOverlay {
   position: fixed;
@@ -90,6 +90,18 @@
   max-width: 584px;
   padding: 10px;
   resize: none;
+  &:active {
+    border: 0.5px solid $colorInputBorderActive;
+  }
+  &:focus {
+    outline: none;
+    border: 0.5px solid $colorInputBorderActive;
+  }
+  &:disabled {
+    background-color: $colorInputDisabled;
+    border: 0.5px solid $colorInputDisabled;
+    color: $colorTextUnactive;
+  }
 }
 
 .logoContainer {
@@ -150,7 +162,7 @@
   max-width: 392px;
 }
 .errorBorder {
-  border: 0.5px solid rgb(213, 39, 39);
+  border: 0.5px solid rgb(213, 39, 39) !important;
 }
 .addressCompany {
   padding-left: 1rem;
