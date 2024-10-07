@@ -111,6 +111,12 @@ const MainInfo = () => {
     });
   };
 
+  const handleDateChange = (date) => {
+    // Clear errors related to the date
+    const updatedErrors = errors.filter((error) => error.id !== 'date');
+    setErrors(updatedErrors);
+  };
+
   // Забираем состояние FormRadioButton и записываем в состояние FormData
   const handleRadioChange = (name, response) => {
     const value = response.target.value;
@@ -395,6 +401,7 @@ const MainInfo = () => {
                 label="Дата рождения"
                 className={getErrorClass('date')}
                 selectedValue={formData.birthDate}
+                onChange={handleDateChange}
               />
               {errors.find((error) => error.id === 'date') && (
                 <ErrorMessage

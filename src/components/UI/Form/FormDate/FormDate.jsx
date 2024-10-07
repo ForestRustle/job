@@ -13,7 +13,7 @@ import {
   setDateStringDoc,
 } from '@/store/calendarSlice';
 
-function FormDate({ label, className }) {
+function FormDate({ label, className, onChange }) {
   const dispatch = useDispatch();
   const calendarRef = useRef(null);
   const storeDateObject = useSelector((state) => {
@@ -59,6 +59,7 @@ function FormDate({ label, className }) {
   };
 
   const handleInputChange = (field) => (e) => {
+    onChange();
     let value = e.target.value.replace(/\D/g, '');
     if (field === 'day') {
       value = value.slice(0, 2);

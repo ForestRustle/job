@@ -23,7 +23,7 @@ const CalendarWithSelect = () => {
   );
   const [currentMonth, setCurrentMonth] = useState(
     storeDateObject.month
-      ? Number(storeDateObject.month.slice(1)) - 1
+      ? Number(storeDateObject.month) - 1
       : new Date().getMonth()
   );
   const [selectedDate, setSelectedDate] = useState(storeDate || new Date());
@@ -52,7 +52,7 @@ const CalendarWithSelect = () => {
 
   useEffect(() => {
     if (storeDateObject.month) {
-      setCurrentMonth(Number(storeDateObject.month.slice(1)) - 1);
+      setCurrentMonth(Number(storeDateObject.month) - 1);
     }
   }, [storeDateObject.month]);
 
@@ -67,35 +67,30 @@ const CalendarWithSelect = () => {
     const dateString = date.toISOString();
     dispatch(setDate(dateString));
   };
+
   const handleDateClick = (date) => {
     setSelectedDate(date);
     const day = date.getDate();
     const dateString = date.toISOString();
     dispatch(setDate(dateString));
-    dispatch(
-      setDay(
-        `${'0' + String(day)}`.length > 2
-          ? `${String(day)}`
-          : `${'0' + String(day)}`
-      )
-    );
+    date.length > 1
+      ? dispatch(setMonth(String(day)))
+      : dispatch(setMonth(String(day).padStart(2, '0')));
   };
 
   const handleMonthChange = (month) => {
+    setCurrentMonth(month);
     const newDate = new Date(selectedDate);
     newDate.setMonth(month);
     handleDateChange(newDate);
-    dispatch(
-      setMonth(
-        `${'0' + String(month + 1)}`.length > 2
-          ? `${String(month + 1)}`
-          : `${'0' + String(month + 1)}`
-      )
-    );
+    month.length > 1
+      ? dispatch(setMonth(String(month + 1)))
+      : dispatch(setMonth(String(month + 1).padStart(2, '0')));
     setIsOpen(false);
   };
 
   const handleYearChange = (year) => {
+    setCurrentYear(year);
     const newDate = new Date(selectedDate);
     newDate.setFullYear(year);
     handleDateChange(newDate);
@@ -122,11 +117,7 @@ const CalendarWithSelect = () => {
             currentYear === selectedDate.getFullYear()
               ? 'day__selected'
               : ''
-          }  `}
-          // ${selectedDate === new Date() ? 'day--today' : ''}
-          onChange={() =>
-            handleDateChange(new Date(currentYear, currentMonth, i))
-          }
+          }`}
           onClick={() => {
             handleDateClick(new Date(currentYear, currentMonth, i));
           }}
