@@ -60,7 +60,7 @@ const Additional = () => {
               label={level}
               idRadio={`education-${index}`}
               nameRadio={`education-`}
-              selectedValue={formData.levelEducation || ''}
+              selectedValue={formData.levelEducation || vacancyData?.levelEducation  || ''}
               onChange={handleRadioChange}
               value={level}
             />
