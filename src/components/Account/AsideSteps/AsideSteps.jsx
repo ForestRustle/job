@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { setPage } from '@/store/pageSliceAccount'; // Проверьте правильность импорта
+import { setPage } from '@/store/pageSliceAccount'; 
 import styles from './AsideSteps.module.scss';
 import ModalDeleteAccount from '@/components/modals/ModalDeleteAccount/ModalDeleteAccount';
 
