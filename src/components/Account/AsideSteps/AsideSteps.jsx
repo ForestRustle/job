@@ -1,23 +1,53 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { setPage } from '@/store/pageSliceAccount'; // Проверьте правильность импорта
 import styles from './AsideSteps.module.scss';
+import ModalDeleteAccount from '@/components/modals/ModalDeleteAccount/ModalDeleteAccount';
 
-const AsideSteps = () => {
+const AsideSteps = () => { 
   const dispatch = useDispatch();
   const currentPage = useSelector((state) => state.pageSave); // Получаем текущую страницу
+  const mode = useSelector((state) => state.mode); // Получаем тип пользователя (true для соискателя, false для работодателя)
 
-  const steps = [
+  const [isModalOpen, setModalOpen] = useState(false); // Состояние для модального окна
+
+  // Шаги для соискателя
+  const applicantSteps = [
     { title: 'О себе', subtitle: 'Личная информация, контакты', pageIndex: 0 },
     { title: 'Уведомления', subtitle: 'Настройки email', pageIndex: 1 },
     { title: 'Безопасность', subtitle: 'Смена пароля', pageIndex: 2 },
     { title: 'Поддержка', subtitle: 'Вопрос или предложение', pageIndex: 3 },
   ];
 
+  // Шаги для работодателя
+  const employerSteps = [
+    { title: 'О компании', subtitle: 'Информация о компании', pageIndex: 0 },
+    { title: 'Вакансии компании', subtitle: 'Активные, архивные, на модерации', pageIndex: 1 },
+    { title: 'Уведомления', subtitle: 'Настройки email', pageIndex: 2 },
+    { title: 'Безопасность', subtitle: 'Смена пароля', pageIndex: 3 },
+    { title: 'Поддержка', subtitle: 'Вопрос или предложение', pageIndex: 4 },
+  ];
+
+  // Выбор шагов на основе типа пользователя (mode === true - соискатель, mode === false - работодатель)
+  const steps = mode ? applicantSteps : employerSteps;
+
   const handleStepClick = (index) => {
     dispatch(setPage(index)); // Меняем страницу в Redux
+  };
+
+  const handleDeleteAccountClick = () => {
+    setModalOpen(true); // Открыть модальное окно
+  };
+
+  const handleCloseModal = () => {
+    setModalOpen(false); // Закрыть модальное окно
+  };
+
+  const handleNext = () => {
+    console.log('Next step after deletion');
+    handleCloseModal(); // Закрыть модальное окно после обработки
   };
 
   return (
@@ -36,12 +66,19 @@ const AsideSteps = () => {
       </div>
 
       <button className={styles.goOut}>Выйти</button>
-      <button className={styles.deleteAccount}>Удалить аккаунт</button>
+      <button className={styles.deleteAccount} onClick={handleDeleteAccountClick}>
+        Удалить аккаунт
+      </button>
+
+      {/* Модальное окно для удаления аккаунта */}
+      <ModalDeleteAccount
+        open={isModalOpen}
+        handleClose={handleCloseModal}
+        handleNext={handleNext}
+      />
     </div>
   );
 };
 
 export default AsideSteps;
-
-
 

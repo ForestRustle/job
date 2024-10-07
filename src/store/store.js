@@ -18,6 +18,7 @@ import accountApplicantDataSlice from './accountApplicantDataSlice';
 import pageReducer from './pageSliceAccount';
 import headerSlice from './headerSlice';
 import accountEmployerDataSlice from './accountEmployerDataSlice';
+import CompanyVacanciesSlice from './CompanyVacanciesSlice';
 
 export const store = configureStore({
   reducer: {
@@ -40,6 +41,7 @@ export const store = configureStore({
     // page: pageReducer,
     header: headerSlice,
     pageSave: pageReducer,
+    vacancies: CompanyVacanciesSlice,
   },
   devTools: true,
 });
