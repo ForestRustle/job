@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState } from 'react'; // Импортируем useState для управления состоянием
+import React, { useState } from 'react';
 import styles from './Security.module.scss';
+import Tooltip from '@/components/UI/Tooltip/Tooltip';
 
 const Security = () => {
   return (
@@ -41,16 +42,11 @@ const validatePassword = (password) => {
 };
 
 const PasswordInput = () => {
-  const [password, setPassword] = useState(''); // Текущий пароль
+  const [currentPassword, setCurrentPassword] = useState(''); // Текущий пароль (недоступен для редактирования)
   const [newPassword, setNewPassword] = useState(''); // Новый пароль
   const [error, setError] = useState(''); // Ошибка валидации
   const [isChangingPassword, setIsChangingPassword] = useState(false); // Флаг изменения пароля
-
-  const handleChange = (e) => {
-    setPassword(e.target.value);
-    const validationResult = validatePassword(e.target.value);
-    setError(validationResult);
-  };
+  const [showNewPassword, setShowNewPassword] = useState(false); // Состояние для показа/скрытия нового пароля
 
   const handleChangePasswordClick = () => {
     setIsChangingPassword(true); // Показываем поле для нового пароля
@@ -59,7 +55,7 @@ const PasswordInput = () => {
   const handleNewPasswordChange = (e) => {
     setNewPassword(e.target.value); // Обновляем значение нового пароля
     const validationResult = validatePassword(e.target.value); // Проверяем валидность нового пароля
-    setError(validationResult);
+    setError(validationResult); // Устанавливаем сообщение об ошибке
   };
 
   const handleSaveClick = () => {
@@ -74,44 +70,65 @@ const PasswordInput = () => {
     }
   };
 
+  const toggleNewPasswordVisibility = () => {
+    setShowNewPassword(!showNewPassword); // Переключаем состояние показа/скрытия нового пароля
+  };
+
   return (
     <div className={styles.formGroup}>
-      <label className={styles.label} htmlFor="password">Текущий пароль</label>
-      <div className={styles.inputContainer}>
+      <label className={styles.label} htmlFor="currentPassword">Текущий пароль</label>
+      <div className={styles.buttonContainer}>
         <input
-          id="password"
+          id="currentPassword"
           type="password"
-          value={password}
-          onChange={handleChange}
+          value={currentPassword}
           placeholder="********"
-          className={`${styles.input} ${error ? styles.error : ''}`}
+          readOnly // Поле недоступно для редактирования
+          className={styles.input}
         />
+        {/* Кнопка для изменения пароля */}
         {!isChangingPassword && (
-          <a href="#" className={styles.changePasswordLink} onClick={handleChangePasswordClick}>
+          <button className={styles.changePasswordLink} onClick={handleChangePasswordClick}>
             Изменить пароль
-          </a>
+          </button>
         )}
       </div>
-      {error && (
-        <div className={styles.errorMessage}>
-          <div className={styles.errorIcon}>
-            <span role="img" aria-label="error">❌</span>
-          </div>
-          <div className={styles.errorText}>{error}</div>
-        </div>
-      )}
-      
+
       {isChangingPassword && (
         <div className={styles.formGroup}>
           <label className={styles.label} htmlFor="newPassword">Новый пароль</label>
-          <input
-            id="newPassword"
-            type="password"
-            value={newPassword}
-            onChange={handleNewPasswordChange}
-            placeholder="Введите новый пароль"
-            className={`${styles.input} ${error ? styles.error : ''}`}
-          />
+          <div className={styles.inputContainer}>
+            <input
+              id="newPassword"
+              type={showNewPassword ? 'text' : 'password'}
+              value={newPassword}
+              onChange={handleNewPasswordChange}
+              placeholder="Введите новый пароль"
+              className={`${styles.input} ${error ? styles.error : ''}`}
+            />
+            {/* Иконка для показа/скрытия нового пароля */}
+            <img
+              src="/images/form/visibility_off.svg" // Путь к иконке показать/скрыть пароль
+              alt="toggle visibility"
+              className={styles.icon}
+              onClick={toggleNewPasswordVisibility} // Переключение видимости пароля
+            />
+            <Tooltip 
+              text="&#8226; Минимум 8 символов&#8226; Содержит цифру или символ"
+              size="large" // Указываем размер изображения
+              tooltipStyle={styles.customTooltip} // Кастомные стили для тултипа
+              textStyle={styles.customTextTooltip} // Кастомные стили для текста
+              imgStyle={styles.customImgTooltip} // Кастомные стили для изображения
+            />
+          </div>
+          {error && (
+            <div className={styles.errorMessage}>
+              <div className={styles.errorIcon}>
+                <span role="img" aria-label="error">❌</span>
+              </div>
+              <div className={styles.errorText}>{error}</div>
+            </div>
+          )}
           <button className={styles.saveButton} onClick={handleSaveClick}>
             Сохранить
           </button>
@@ -122,16 +139,3 @@ const PasswordInput = () => {
 };
 
 export default Security;
-
-
-
-
-
-
-
-
-
-
-
-
-
