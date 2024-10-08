@@ -1,0 +1,200 @@
+
+ if (
+      // storeDate.dateObject.day === null ||
+      storeDate.dateObject.day === ''
+    ) {
+      newErrors.push({
+        id: 'date',
+        text: '',
+        // text: 'Заполните дату',
+      });
+      setErrorDate('errorDay');
+    } else {
+      setErrorDate('');
+    }
+    if (
+      // storeDate.dateObject.month === null ||
+      storeDate.dateObject.month === ''
+    ) {
+      newErrors.push({
+        id: 'date',
+        text: '',
+        // text: 'Заполните месяц',
+      });
+      setErrorDate('errorMonth');
+    } else {
+      setErrorDate('');
+    }
+    if (
+      // storeDate.dateObject.year === null ||
+      storeDate.dateObject.year === ''
+    ) {
+      newErrors.push({
+        id: 'date',
+        text: '',
+        // text: 'Заполните год',
+      });
+      setErrorDate('errorYear');
+    } else {
+      setErrorDate('');
+    }
+    
+     if (storeDate.dateStringDoc !== '') {
+      const differnce = Math.abs(
+        new Date(new Date() - storeDate.date).getUTCFullYear() - 1970
+      );
+      if (differnce < 16) {
+        newErrors.push({
+          id: 'date',
+          text: 'Вам меньше 16 лет',
+        });
+      } else {
+        const birthDate = storeDate.date.toISOString();
+        // Используем обновленное значение немедленно
+        const updatedFormData = {
+          ...formData,
+          birthDate: birthDate,
+        };
+        console.log(updatedFormData.birthDate);
+        setFormData(updatedFormData);
+        // Продолжаем валидацию с updatedFormData, если нужно
+      }
+    } else {
+      newErrors.push({
+        id: 'date',
+        text: '',
+      });
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    if (
+      storeDate.dateObject.day === null ||
+      storeDate.dateObject.day === '' ||
+      storeDate.dateObject.month === null ||
+      storeDate.dateObject.month === '' ||
+      storeDate.dateObject.year === null ||
+      storeDate.dateObject.year === ''
+    ) {
+      if (
+        storeDate.dateObject.day === null ||
+        storeDate.dateObject.day === ''
+      ) {
+        newErrors.push({
+          id: 'date',
+          text: '',
+          // text: 'Заполните дату',
+        });
+        setErrorDate('errorDay');
+      } else {
+        setErrorDate('');
+      }
+      if (
+        storeDate.dateObject.month === null ||
+        storeDate.dateObject.month === ''
+      ) {
+        newErrors.push({
+          id: 'date',
+          text: '',
+          // text: 'Заполните месяц',
+        });
+        setErrorDate('errorMonth');
+      } else {
+        setErrorDate('');
+      }
+      if (
+        storeDate.dateObject.year === null ||
+        storeDate.dateObject.year === ''
+      ) {
+        newErrors.push({
+          id: 'date',
+          text: '',
+          // text: 'Заполните год',
+        });
+        setErrorDate('errorYear');
+      } else {
+        setErrorDate('');
+      }
+    } else {
+      const differnce = Math.abs(
+        new Date(new Date() - storeDate.date).getUTCFullYear() - 1970
+      );
+      if (differnce < 16) {
+        newErrors.push({
+          id: 'date',
+          text: 'Вам меньше 16 лет',
+        });
+      } else {
+        const birthDate = storeDate.date.toISOString();
+        // Используем обновленное значение немедленно
+        const updatedFormData = {
+          ...formData,
+          birthDate: birthDate,
+        };
+        console.log(updatedFormData.birthDate);
+        setFormData(updatedFormData);
+        // Продолжаем валидацию с updatedFormData, если нужно
+      }
+    }
+
+
+
+
+
+
+
+
+
+
+    if (
+      // new Date(
+      //   `${storeDate.dateObject.year}-${storeDate.dateObject.month}-${storeDate.dateObject.day}`
+      // ) !== 'Invalid Date'
+      isNaN(
+        new Date(
+          `${storeDate.dateObject.year}-${storeDate.dateObject.month}-${storeDate.dateObject.day}`
+        ).getTime()
+      ) !== NaN
+    ) {
+      const differnce = Math.abs(
+        new Date(new Date() - storeDate.date).getUTCFullYear() - 1970
+      );
+      if (differnce < 16) {
+        newErrors.push({
+          id: 'date',
+          text: 'Вам меньше 16 лет',
+        });
+      } else {
+        console.log(
+          new Date(
+            `${storeDate.dateObject.year}-${storeDate.dateObject.month}-${storeDate.dateObject.day}`
+          )
+        );
+        console.log(
+          new Date(
+            `${storeDate.dateObject.year}-${storeDate.dateObject.month}-${storeDate.dateObject.day}`
+          ).getTime()
+        );
+        // const birthDate = storeDate.date.toISOString();
+        // // Используем обновленное значение немедленно
+        // const updatedFormData = {
+        //   ...formData,
+        //   birthDate: birthDate,
+        // };
+        // setFormData(updatedFormData);
+      }
+    }

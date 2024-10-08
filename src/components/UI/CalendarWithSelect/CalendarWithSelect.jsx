@@ -74,8 +74,8 @@ const CalendarWithSelect = () => {
     const dateString = date.toISOString();
     dispatch(setDate(dateString));
     date.length > 1
-      ? dispatch(setMonth(String(day)))
-      : dispatch(setMonth(String(day).padStart(2, '0')));
+      ? dispatch(setDay(String(day)))
+      : dispatch(setDay(String(day).padStart(2, '0')));
   };
 
   const handleMonthChange = (month) => {

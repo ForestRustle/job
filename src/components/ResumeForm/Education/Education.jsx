@@ -91,20 +91,22 @@ const Education = () => {
   };
 
   const handleYearChange = (value, index) => {
-    const birthDateObj = new Date(birthDate);
-    if (birthDateObj > value) {
+    const birthYearObj = new Date(birthDate).getFullYear();
+    console.log(birthYearObj, value);
+    if (birthYearObj > value) {
       return alert(
         'Дата окончания обучения не может быть раньше даты рождения'
       );
+    } else {
+      setFormData((prevFormData) => {
+        const newEducations = [...prevFormData.educations];
+        newEducations[index] = {
+          ...newEducations[index],
+          year: value,
+        };
+        return { ...prevFormData, educations: newEducations };
+      });
     }
-    setFormData((prevFormData) => {
-      const newEducations = [...prevFormData.educations];
-      newEducations[index] = {
-        ...newEducations[index],
-        year: value,
-      };
-      return { ...prevFormData, educations: newEducations };
-    });
   };
 
   const getErrorClass = (fieldId) => {

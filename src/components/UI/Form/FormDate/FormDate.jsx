@@ -13,7 +13,7 @@ import {
   setDateStringDoc,
 } from '@/store/calendarSlice';
 
-function FormDate({ label, className, onChange }) {
+function FormDate({ label, className, onChange, errorDate }) {
   const dispatch = useDispatch();
   const calendarRef = useRef(null);
   const storeDateObject = useSelector((state) => {
@@ -125,14 +125,17 @@ function FormDate({ label, className, onChange }) {
   };
 
   useEffect(() => {
+    dispatch(setDay(localDate.day));
+    dispatch(setMonth(localDate.month));
+    dispatch(setYear(localDate.year));
     if (
       parseInt(localDate.day) > 0 &&
       parseInt(localDate.month) > 0 &&
       parseInt(localDate.year) > 0
     ) {
-      if (localDate.year.length < 4) {
-        setErrorStyle(styles.error);
-      } else {
+      if (localDate.year.length === 4) {
+        //   setErrorStyle(styles.error);
+        // } else {
         setErrorStyle('');
         const newDate = new Date(
           localDate.year,
@@ -141,9 +144,7 @@ function FormDate({ label, className, onChange }) {
         );
         if (newDate.toString() !== 'Invalid Date') {
           dispatch(setDate(newDate.toISOString()));
-          dispatch(setDay(localDate.day));
-          dispatch(setMonth(localDate.month));
-          dispatch(setYear(localDate.year));
+
           dispatch(
             setDateStringDoc(
               `${localDate.day}.${localDate.month}.${localDate.year}`
@@ -164,7 +165,12 @@ function FormDate({ label, className, onChange }) {
           type="text"
           value={localDate.day}
           onChange={handleInputChange('day')}
-          className={`${styles.dateInput} ${styles.day}  ${className}`}
+          className={`${styles.dateInput} ${styles.day}  
+          //// ${className} 
+          ${
+            errorDate.day === 'errorDay' ? styles.error : null
+            // errorDate === 'errorDay' ? className : null
+          }`}
           onClick={handleCalendarBtnClick}
           placeholder="ДД"
           maxLength="2"
@@ -173,7 +179,12 @@ function FormDate({ label, className, onChange }) {
           type="text"
           value={localDate.month}
           onChange={handleInputChange('month')}
-          className={`${styles.dateInput} ${styles.month}  ${className} `}
+          className={`${styles.dateInput} ${styles.month}  
+          ///// ${className} 
+          ${
+            errorDate.month === 'errorMonth' ? styles.error : null
+            // errorDate === 'errorMonth' ? className : null
+          }`}
           onClick={handleCalendarBtnClick}
           placeholder="ММ"
           maxLength="2"
@@ -182,7 +193,12 @@ function FormDate({ label, className, onChange }) {
           type="text"
           value={localDate.year}
           onChange={handleInputChange('year')}
-          className={`${styles.dateInput} ${styles.year} ${className} ${errorStyle}`}
+          className={`${styles.dateInput} ${styles.year} 
+            // //${className}  
+          ${
+            errorDate.year === 'errorYear' ? styles.error : null
+            // errorDate === 'errorYear' ? className : null
+          }`}
           onClick={handleCalendarBtnClick}
           placeholder="ГГГГ"
           maxLength="4"
