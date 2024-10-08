@@ -10,15 +10,21 @@ import Education from './Education/Education';
 import Additional from './Additional/Additional';
 import PersonalInfo from './PersonalInfo/PersonalInfo';
 import CalendarWithSelect from '../UI/CalendarWithSelect/CalendarWithSelect';
-import { hideCalendar } from '@/store/calendarSlice';
+import {
+  hideCalendar,
+  setDay,
+  setMonth,
+  setYear,
+  setDateStringDoc,
+} from '@/store/calendarSlice';
 
 const ResumeForm = () => {
   const calendarRef = useRef(null);
   const dispatch = useDispatch();
   const page = useSelector(({ page }) => page);
   const calendar = useSelector(({ calendar }) => calendar);
-  const storeDateObject = useSelector((state) => {
-    return state.calendar.dateObject;
+  const storeDate = useSelector((state) => {
+    return state.calendar;
   });
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -34,14 +40,21 @@ const ResumeForm = () => {
   }, [dispatch]);
 
   useEffect(() => {
-    if (
-      storeDateObject.day !== '' &&
-      storeDateObject.month !== '' &&
-      storeDateObject.year !== ''
-    ) {
+    if (storeDate.date !== null) {
+      const localDate = new Date(storeDate.date);
+      dispatch(setDay(localDate.getDate()));
+      dispatch(setMonth(localDate.getMonth() + 1));
+      dispatch(setYear(localDate.getFullYear()));
+      dispatch(
+        setDateStringDoc(
+          `${localDate.getDate()}.${
+            localDate.getMonth() + 1
+          }.${localDate.getFullYear()}`
+        )
+      );
       dispatch(hideCalendar());
     }
-  }, [storeDateObject, dispatch]);
+  }, [storeDate, dispatch]);
 
   return (
     <div className={styles.box}>

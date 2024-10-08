@@ -19,6 +19,7 @@ function FormDate({ label, className, onChange, errorDate }) {
   const storeDateObject = useSelector((state) => {
     return state.calendar.dateObject;
   });
+
   const [errorStyle, setErrorStyle] = useState('');
   const [localDate, setLocalDate] = useState({
     day: storeDateObject.day || '',
@@ -56,6 +57,7 @@ function FormDate({ label, className, onChange, errorDate }) {
   const handleCalendarBtnClickAll = (e) => {
     e.preventDefault();
     dispatch(showCalendar());
+    dispatch(setDate(null));
   };
 
   const handleInputChange = (field) => (e) => {
@@ -144,7 +146,6 @@ function FormDate({ label, className, onChange, errorDate }) {
         );
         if (newDate.toString() !== 'Invalid Date') {
           dispatch(setDate(newDate.toISOString()));
-
           dispatch(
             setDateStringDoc(
               `${localDate.day}.${localDate.month}.${localDate.year}`

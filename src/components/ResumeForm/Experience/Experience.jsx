@@ -42,7 +42,9 @@ const Experience = () => {
 
   const validateForm = () => {
     const newErrors = [];
-
+    if (formData.noExperience === 'Без опыта') {
+      return true;
+    }
     // const regex = /^[A-Za-zА-Яа-яЁё0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?]*$/;
 
     if (!formData.noExperience && formData.workPeriods.length === 0) {
