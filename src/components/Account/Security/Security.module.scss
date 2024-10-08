@@ -146,12 +146,16 @@
 //   }
 // }
 
-.changePasswordLink {
-  margin-left: 10px; // Отступ слева
+.changePasswordLink { // Отступ слева
   text-decoration: underline; // Подчёркивание
   color: #0a0a0a; // Используйте переменную цвета для ссылки
   font-size: 14px; // Размер шрифта
   cursor: pointer; // Указатель курсора при наведении
+  border: none;
+  background: transparent;
+
+
+
 
   &:hover {
     color: #2f2cf7; // Цвет при наведении, если определён
@@ -177,3 +181,132 @@
 // }
 
 
+// Security.module.scss
+
+.container {
+  display: flex;
+  flex-direction: column;
+}
+
+.formGroup {
+  margin-bottom: 20px;
+}
+
+.inputContainer {
+  position: relative; // Для того чтобы иконки позиционировались внутри поля ввода
+}
+
+.input {
+  width: 100%;
+  padding-right: 40px; // Оставляем место для иконок
+}
+
+.icon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  cursor: pointer; // Указываем, что на иконки можно кликать
+}
+
+.error {
+  border-color: red;
+}
+
+.errorMessage {
+  color: red;
+  margin-top: 5px;
+}
+
+.saveButton {
+  margin-top: 10px;
+}
+
+.changePasswordLink {
+  color: blue;
+  cursor: pointer;
+  margin-top: 10px;
+  display: block;
+}
+
+
+// Security.module.scss
+
+.container {
+  display: flex;
+  flex-direction: column;
+}
+
+.formGroup {
+  margin-bottom: 20px;
+}
+
+.inputContainer {
+  position: relative; // Для позиционирования иконок внутри поля ввода
+}
+
+.input {
+  width: 100%;
+  padding-right: 50px; // Оставляем место для иконок
+}
+
+.icon {
+  position: absolute;
+  left: 316px; // Расположение иконок
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px; // Размер иконок
+  height: 24px; // Размер иконок
+  cursor: pointer; // Указываем, что на иконки можно кликать
+}
+
+
+.error {
+  border-color: red;
+}
+
+.errorMessage {
+  color: red;
+  margin-top: 5px;
+}
+
+.saveButton {
+  margin-top: 10px;
+}
+
+.changePasswordLink {
+  color: blue;
+  cursor: pointer;
+  margin-top: 10px;
+  display: block;
+}
+
+
+.customTooltip {
+background-color: #0a0a0a;
+}
+.customTextTooltip {
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 19.2px;
+  text-align: left;
+}
+.customImgTooltip {
+  position: absolute;
+  left: -38px; // Расположение иконок
+  margin-top: -14px;
+}
+
+.buttonContainer {
+  display: flex; // Используем flexbox
+  align-items: center; // Выравнивание по вертикали
+}
+
+.changePasswordLink {
+  margin-left: 16px; // Отступ слева для кнопки
+  transition: background-color 0.3s; // Плавный переход цвета фона
+  gap: 8px; // Отступ между полем ввода и кнопкой
+  margin-bottom: 16px; // Отступ снизу для следующего элемента
+}
