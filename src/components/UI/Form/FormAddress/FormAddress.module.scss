@@ -1,5 +1,5 @@
-@import '@/template';
-@import '@/variables';
+@import "@/template";
+@import "@/variables";
 
 .addressBlock {
   display: flex;
@@ -75,7 +75,7 @@
     }
 
     .select__arrow {
-      content: '';
+      content: "";
       position: absolute;
       right: 23px;
       top: 39%;
