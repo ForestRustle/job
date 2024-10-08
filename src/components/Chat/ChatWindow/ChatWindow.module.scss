@@ -1,2 +1,13 @@
-@import '@/template';
-@import '@/variables';
+@import "@/template";
+@import "@/variables";
+
+.chatContainer {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  hr {
+    border: none;
+    border-top: 1px solid rgb(92, 117, 206);
+    width: 100%;
+  }
+}
