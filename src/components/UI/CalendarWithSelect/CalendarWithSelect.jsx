@@ -27,6 +27,10 @@ const CalendarWithSelect = () => {
       : new Date().getMonth()
   );
   const [selectedDate, setSelectedDate] = useState(storeDate || new Date());
+  // const [selectedDate, setSelectedDate] = useState(new Date(${storeDateObject.day}-${
+  //   {storeDateObject.day
+  //       }.${localDate.getFullYear()}) || new Date());
+
   const [isOpen, setIsOpen] = useState(false);
   const [isOpenYear, setIsOpenYear] = useState(false);
   const dispatch = useDispatch();

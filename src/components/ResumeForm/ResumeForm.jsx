@@ -42,16 +42,16 @@ const ResumeForm = () => {
   useEffect(() => {
     if (storeDate.date !== null) {
       const localDate = new Date(storeDate.date);
-      dispatch(setDay(localDate.getDate()));
-      dispatch(setMonth(localDate.getMonth() + 1));
-      dispatch(setYear(localDate.getFullYear()));
-      dispatch(
-        setDateStringDoc(
-          `${localDate.getDate()}.${
-            localDate.getMonth() + 1
-          }.${localDate.getFullYear()}`
-        )
-      );
+      // dispatch(setDay(localDate.getDate()));
+      // dispatch(setMonth(localDate.getMonth() + 1));
+      // dispatch(setYear(localDate.getFullYear()));
+      // dispatch(
+      //   setDateStringDoc(
+      //     `${localDate.getDate()}.${
+      //       localDate.getMonth() + 1
+      //     }.${localDate.getFullYear()}`
+      //   )
+      // );
       dispatch(hideCalendar());
     }
   }, [storeDate, dispatch]);

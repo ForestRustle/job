@@ -229,6 +229,26 @@ const MainInfo = () => {
         id: 'email',
         text: '',
       });
+    } else if (formData.email.includes('--')) {
+      newErrors.push({
+        id: 'email',
+        text: 'Некорректное значение в поле: подряд два дефиса',
+      });
+    } else if (formData.email.includes('--')) {
+      newErrors.push({
+        id: 'email',
+        text: 'Некорректное значение в поле: подряд два дефиса',
+      });
+    } else if (formData.email.includes('——') || formData.email.includes('––')) {
+      newErrors.push({
+        id: 'email',
+        text: 'Некорректное значение в поле: подряд два тире',
+      });
+    } else if (formData.email.includes('__')) {
+      newErrors.push({
+        id: 'email',
+        text: 'Некорректное значение в поле: подряд два нижних подчеркивания',
+      });
     } else if (!regexEmail.test(formData.email)) {
       newErrors.push({
         id: 'email',
