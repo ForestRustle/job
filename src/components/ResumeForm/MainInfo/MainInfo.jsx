@@ -120,6 +120,8 @@ const MainInfo = () => {
 
   // Забираем состояние FormRadioButton и записываем в состояние FormData
   const handleRadioChange = (name, response) => {
+    const updatedErrors = errors.filter((error) => error.id !== 'sex');
+    setErrors(updatedErrors);
     const value = response.target.value;
     setFormData((prevFormData) => ({
       ...prevFormData,
