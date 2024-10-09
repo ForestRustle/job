@@ -17,6 +17,8 @@ const WorkPlaceItem = ({
   setFormData,
   errors,
   setErrors,
+  periodErrors,
+  setPeriodErrors,
 }) => {
   const dispatch = useDispatch();
   const [disabledTime, setDisabledTime] = useState(false);
@@ -45,10 +47,10 @@ const WorkPlaceItem = ({
   };
 
   const handlePeriodChange = (periodData) => {
-    const updatedErrors = errors.filter(
-      (error) => !error.id.startsWith('timePeriod')
-    );
-    setErrors(updatedErrors);
+    // const updatedErrors = errors.filter(
+    //   (error) => !error.id.startsWith('timePeriod')
+    // );
+    // setErrors(updatedErrors);
 
     setFormData((prevFormData) => {
       const updatedWorkPeriods = [...prevFormData.workPeriods];
@@ -58,6 +60,25 @@ const WorkPlaceItem = ({
       updatedWorkPeriods[count - 1] = {
         ...updatedWorkPeriods[count - 1],
         ...periodData,
+      };
+      return {
+        ...prevFormData,
+        workPeriods: updatedWorkPeriods,
+      };
+    });
+  };
+
+  const handleBlur = (e) => {
+    const { name, value } = e.target;
+    let updatedValue = value.replace(/\s+$/g, '');
+    setFormData((prevFormData) => {
+      const updatedWorkPeriods = [...prevFormData.workPeriods];
+      if (!updatedWorkPeriods[count - 1]) {
+        updatedWorkPeriods[count - 1] = {};
+      }
+      updatedWorkPeriods[count - 1] = {
+        ...updatedWorkPeriods[count - 1],
+        [name]: updatedValue,
       };
       return {
         ...prevFormData,
@@ -81,7 +102,10 @@ const WorkPlaceItem = ({
       }
     }
     if (name === 'responsibilities' || name === 'achievements') {
-      updatedValue = value.replace(/\s{2,}/g, '  ').replace(/^\s+|\s+$/g, ' ');
+      updatedValue = updatedValue.replace(/\s{2,}/g, ' ');
+      if (updatedValue.startsWith(' ')) {
+        updatedValue = updatedValue.slice(1);
+      }
       if (updatedValue.length > 0) {
         updatedValue = updatedValue[0].toUpperCase() + updatedValue.slice(1);
       }
@@ -154,7 +178,9 @@ const WorkPlaceItem = ({
             disabledTime={disabledTime}
             onChange={handlePeriodChange}
             value={formData.workPeriods[count - 1]}
-            className={getErrorClass(`timePeriod`)}
+            periodErrors={periodErrors}
+            setPeriodErrors={setPeriodErrors}
+            // className={getErrorClass(`timePeriod`)}
           />
           {errors.find((error) => error.id === `timePeriod_${count - 1}`) && (
             <ErrorMessage
@@ -226,6 +252,7 @@ const WorkPlaceItem = ({
           value={formData.workPeriods[count - 1]?.responsibilities || ''}
           onChange={handleInputChange}
           className={getErrorClass('responsibilities')}
+          onBlur={handleBlur}
         />
         {errors.find(
           (error) => error.id === `responsibilities_${count - 1}`
@@ -251,6 +278,7 @@ const WorkPlaceItem = ({
           value={formData.workPeriods[count - 1]?.achievements || ''}
           onChange={handleInputChange}
           className={getErrorClass('achievements')}
+          onBlur={handleBlur}
         />
         {errors.find((error) => error.id === `achievements_${count - 1}`) && (
           <ErrorMessage
