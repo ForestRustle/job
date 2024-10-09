@@ -283,10 +283,10 @@ const MainInfo = () => {
     } else if (!regexPhone.test(formData.phone)) {
       newErrors.push({
         id: 'phone',
-        text: 'Некорректное значение индекса',
+        text: 'Некорректное значение в поле',
       });
     }
-    if (formData.phone.length !== 16) {
+    if (formData.phone.length !== 18) {
       newErrors.push({
         id: 'phone',
         text: 'Заполните поле полностью',

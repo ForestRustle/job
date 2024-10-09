@@ -30,14 +30,14 @@ function FormInput({
     const trimmedValue = newValue.trim();
 
     if (inputName === 'phone') {
-      const phonePattern = '+7(000)000-00-00';
+      const phonePattern = '+7 (000) 000 00 00';
       const inputValue = newValue.replace(/\D/g, '');
-      let formattedValue = '+7(';
+      let formattedValue = '+7 (';
 
       for (let i = 1; i < phonePattern.length; i++) {
         if (inputValue[i]) {
-          if (i === 4) formattedValue += ')';
-          else if (i === 7 || i === 9) formattedValue += '-';
+          if (i === 4) formattedValue += ') ';
+          else if (i === 7 || i === 9) formattedValue += ' ';
           formattedValue += inputValue[i];
         } else {
           break;
@@ -63,21 +63,23 @@ function FormInput({
   const handleFocus = () => {
     setIsFocused(true);
     if (inputName === 'phone' && !inputValue) {
-      setInputValue('+7(');
+      setInputValue('+7 (');
     }
   };
 
   const handleBlur = () => {
     setIsFocused(false);
-    if (inputName === 'phone' && inputValue === '+7(') {
+    if (inputName === 'phone' && inputValue === '+7 (') {
       setInputValue('');
     }
   };
+
   const handleKeyDown = (e) => {
     if (e.key === 'Enter') {
       e.preventDefault();
     }
   };
+
   const clean = () => {
     setInputValue('');
     setIsClean(false);
@@ -104,7 +106,7 @@ function FormInput({
     onChange: handleInputChange,
     onFocus: handleFocus,
     onBlur: handleBlur,
-    maxLength: inputName === 'phone' ? 16 : undefined,
+    maxLength: inputName === 'phone' ? 18 : undefined,
     onKeyDown: handleKeyDown,
   };
 
