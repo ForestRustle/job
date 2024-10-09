@@ -11,6 +11,14 @@ import workPlaceSlice from './workPlaceSlice';
 import educationPlaceSlice from './educationPlaceSlice';
 import formDataSlice from './formDataSlice';
 import calendarSlice from './calendarSlice';
+import resumeDataSlice from './resumeDataSlice';
+import vacancyDataReducer from './vacancyDataSlice';
+import addressSlice from './addressSlice';
+import accountApplicantDataSlice from './accountApplicantDataSlice';
+import pageReducer from './pageSliceAccount';
+import headerSlice from './headerSlice';
+import accountEmployerDataSlice from './accountEmployerDataSlice';
+import CompanyVacanciesSlice from './CompanyVacanciesSlice';
 
 export const store = configureStore({
   reducer: {
@@ -25,7 +33,17 @@ export const store = configureStore({
     educationPlace: educationPlaceSlice,
     formData: formDataSlice,
     calendar: calendarSlice,
+    resumeData: resumeDataSlice,
+    vacancyData: vacancyDataReducer,
+    addresses: addressSlice,
+    accountApplicantData: accountApplicantDataSlice,
+    accountEmployerData: accountEmployerDataSlice,
+    // page: pageReducer,
+    header: headerSlice,
+    pageSave: pageReducer,
+    vacancies: CompanyVacanciesSlice,
   },
+  devTools: true,
 });
 
 export default store;

@@ -6,10 +6,14 @@
   display: flex;
   @include flex(column, flex-start, flex-start);
   gap: 24px;
+  .period {
+    width: 100%;
+  }
   .period__label {
     white-space: nowrap;
     line-height: 19.2px;
     @include font(16px, $colorText, 500);
+    margin-bottom: 8px;
   }
   .disabled {
     color: $colorTextUnactive;
@@ -36,4 +40,13 @@
     height: 1px;
     background-color: $colorLine;
   }
+}
+.errorInput {
+  border-color: $colorInputBorderError !important;
+}
+.inputWrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }

@@ -1,14 +1,25 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useSelector } from 'react-redux';
 import styles from './Period.module.scss';
+import FormSelect from '@/components/UI/Form/FormSelect/FormSelect';
 
-function Period({ disabled, disabledTime }) {
+function Period({
+  disabled,
+  disabledTime,
+  onChange,
+  value,
+  className,
+  periodErrors,
+  setPeriodErrors,
+}) {
   const startYear = new Date(1970, 0, 1).getFullYear();
   const endYear = new Date().getFullYear();
   const years = [];
   for (let i = endYear; i !== startYear - 1; i--) {
     years.push(i);
   }
+  const birthDate = useSelector((state) => state.resumeData.page2.birthDate);
 
   const months = [
     'Январь',
@@ -25,82 +36,141 @@ function Period({ disabled, disabledTime }) {
     'Декабрь',
   ];
 
-  const [selectedStartMonth, setSelectedStartMonth] = useState('');
-  const [selectedStartYear, setSelectedStartYear] = useState('');
-  const [selectedEndMonth, setSelectedEndMonth] = useState('');
-  const [selectedEndYear, setSelectedEndYear] = useState('');
+  const [selectedStartMonth, setSelectedStartMonth] = useState(
+    value?.startMonth || ''
+  );
+  const [selectedStartYear, setSelectedStartYear] = useState(
+    value?.startYear || ''
+  );
+  const [selectedEndMonth, setSelectedEndMonth] = useState(
+    value?.endMonth || ''
+  );
+  const [selectedEndYear, setSelectedEndYear] = useState(value?.endYear || '');
 
-  const handleStartMonthChange = (e) => setSelectedStartMonth(e.target.value);
-  const handleStartYearChange = (e) => setSelectedStartYear(e.target.value);
-  const handleEndMonthChange = (e) => setSelectedEndMonth(e.target.value);
-  const handleEndYearChange = (e) => setSelectedEndYear(e.target.value);
+  useEffect(() => {
+    validateAndUpdatePeriod();
+  }, [
+    selectedStartMonth,
+    selectedStartYear,
+    selectedEndMonth,
+    selectedEndYear,
+    disabledTime,
+  ]);
 
+  const handleStartMonthChange = (selectedValue) => {
+    setSelectedStartMonth(selectedValue);
+    if (periodErrors.startMonth) {
+      setPeriodErrors((prev) => ({ ...prev, startMonth: false }));
+    }
+  };
+
+  const handleStartYearChange = (selectedValue) => {
+    setSelectedStartYear(selectedValue);
+    if (periodErrors.startYear) {
+      setPeriodErrors((prev) => ({ ...prev, startYear: false }));
+    }
+  };
+
+  const handleEndMonthChange = (selectedValue) => {
+    setSelectedEndMonth(selectedValue);
+    if (periodErrors.endMonth) {
+      setPeriodErrors((prev) => ({ ...prev, endMonth: false }));
+    }
+  };
+
+  const handleEndYearChange = (selectedValue) => {
+    setSelectedEndYear(selectedValue);
+    if (periodErrors.endYear) {
+      setPeriodErrors((prev) => ({ ...prev, endYear: false }));
+    }
+  };
+
+  const validateAndUpdatePeriod = () => {
+    console.log(1);
+    const startDate =
+      selectedStartYear === ''
+        ? ''
+        : new Date(selectedStartYear, months.indexOf(selectedStartMonth));
+    let endDate;
+
+    if (disabledTime) {
+      endDate = new Date();
+    } else if (selectedEndYear && selectedEndMonth) {
+      endDate = new Date(selectedEndYear, months.indexOf(selectedEndMonth));
+      if (startDate > endDate) {
+        setSelectedEndMonth(selectedStartMonth);
+        setSelectedEndYear(selectedStartYear);
+        endDate = new Date(
+          selectedStartYear,
+          months.indexOf(selectedStartMonth)
+        );
+      }
+    }
+
+    if (birthDate && startDate) {
+      const birthDateObj = new Date(birthDate);
+      if (birthDateObj > startDate) {
+        setSelectedStartMonth('');
+        setSelectedStartYear('');
+        return alert(
+          'Дата выхода на работу не может быть раньше даты рождения'
+        );
+      }
+    }
+
+    onChange({
+      startMonth: selectedStartMonth,
+      startYear: selectedStartYear,
+      endMonth: disabledTime ? '' : selectedEndMonth || '',
+      endYear: disabledTime ? '' : selectedEndYear || '',
+      startDate: startDate ? startDate.toISOString() : '',
+      endDate: endDate ? endDate.toISOString() : '',
+    });
+  };
   return (
     <div className={styles.container}>
       <div className={styles.wrap}>
-        <select
-          className={styles.date}
+        <FormSelect
+          label="Месяц"
+          array={months}
           disabled={disabled}
-          value={selectedStartMonth}
           onChange={handleStartMonthChange}
-        >
-          <option className={styles.date_placeholder} value="" disabled hidden>
-            Месяц
-          </option>
-          {months.map((month, index) => (
-            <option key={index} value={month} className={styles.date__item}>
-              {month}
-            </option>
-          ))}
-        </select>
-        <select
-          className={styles.date}
+          value={selectedStartMonth}
+          // className={`${
+          //   periodErrors.startMonth === 'startMonth' ? className : null
+          // }`}
+          className={`${periodErrors.startMonth ? styles.errorInput : ''}`}
+        />
+        <FormSelect
+          label="Год"
+          array={years}
           disabled={disabled}
-          value={selectedStartYear}
           onChange={handleStartYearChange}
-        >
-          <option className={styles.date__placeholder} value="" disabled hidden>
-            Год
-          </option>
-          {years.map((year, index) => (
-            <option key={index} value={year} className={styles.date__item}>
-              {year}
-            </option>
-          ))}
-        </select>
+          value={selectedStartYear}
+          // className={className}
+          className={`${periodErrors.startYear ? styles.errorInput : ''}`}
+        />
       </div>
       <div> &#8212;</div>
       <div className={styles.wrap}>
-        <select
-          className={styles.date}
-          disabled={disabled ? disabled : disabledTime}
-          value={selectedEndMonth}
+        <FormSelect
+          label="Месяц"
+          array={months}
+          disabled={disabled || disabledTime}
           onChange={handleEndMonthChange}
-        >
-          <option value="" disabled hidden>
-            Месяц
-          </option>
-          {months.map((month, index) => (
-            <option key={index} value={month} className={styles.date__item}>
-              {month}
-            </option>
-          ))}
-        </select>
-        <select
-          className={styles.date}
-          disabled={disabled ? disabled : disabledTime}
-          value={selectedEndYear}
+          value={selectedEndMonth}
+          // className={className}
+          className={`${periodErrors.endMonth ? styles.errorInput : ''}`}
+        />
+        <FormSelect
+          label="Год"
+          array={years}
+          disabled={disabled || disabledTime}
           onChange={handleEndYearChange}
-        >
-          <option value="" disabled hidden>
-            Год
-          </option>
-          {years.map((year, index) => (
-            <option key={index} value={year} className={styles.date__item}>
-              {year}
-            </option>
-          ))}
-        </select>
+          value={selectedEndYear}
+          // className={className}
+          className={`${periodErrors.endYear ? styles.errorInput : ''}`}
+        />
       </div>
     </div>
   );

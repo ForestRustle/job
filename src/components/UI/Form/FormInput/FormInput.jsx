@@ -1,8 +1,10 @@
 'use client';
+import { regexPhone } from '@/regex';
 import styles from './FormInput.module.scss';
 import { useState, useEffect } from 'react';
 
 function FormInput({
+  value,
   limit,
   id,
   label,
@@ -16,18 +18,94 @@ function FormInput({
   placeholder,
   disabled,
   isCleanedInput,
+  onChange,
+  className,
 }) {
-  const [inputValue, setInputValue] = useState('');
+  const [inputValue, setInputValue] = useState(value || '');
   const [isClean, setIsClean] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
 
+  const handleInputChange = (e) => {
+    let newValue = e.target.value;
+    const trimmedValue = newValue.trim();
+
+    if (inputName === 'phone') {
+      const phonePattern = '+7(000)000-00-00';
+      const inputValue = newValue.replace(/\D/g, '');
+      let formattedValue = '+7(';
+
+      for (let i = 1; i < phonePattern.length; i++) {
+        if (inputValue[i]) {
+          if (i === 4) formattedValue += ')';
+          else if (i === 7 || i === 9) formattedValue += '-';
+          formattedValue += inputValue[i];
+        } else {
+          break;
+        }
+      }
+
+      newValue = formattedValue;
+    }
+
+    setInputValue(newValue);
+    setIsClean(trimmedValue !== '' && isCleanedInput);
+
+    if (typeof onChange === 'function') {
+      onChange({
+        target: {
+          name: inputName,
+          value: newValue,
+        },
+      });
+    }
+  };
+
+  const handleFocus = () => {
+    setIsFocused(true);
+    if (inputName === 'phone' && !inputValue) {
+      setInputValue('+7(');
+    }
+  };
+
+  const handleBlur = () => {
+    setIsFocused(false);
+    if (inputName === 'phone' && inputValue === '+7(') {
+      setInputValue('');
+    }
+  };
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+    }
+  };
   const clean = () => {
     setInputValue('');
     setIsClean(false);
+    if (typeof onChange === 'function') {
+      onChange({ target: { name: inputName, value: '' } });
+    }
   };
 
-  const handleInputChange = (e) => {
-    setInputValue(e.target.value.trim());
-    setIsClean(e.target.value.trim() !== '' && isCleanedInput);
+  const inputProps = {
+    className: isClean
+      ? `${styles.input} ${styles.padding} ${className}`
+      : `${styles.input} ${className}`,
+    id,
+    type: inputName === 'phone' ? 'tel' : type,
+    name: inputName,
+    max,
+    min,
+    pattern: inputName === 'phone' ? regexPhone : pattern,
+    size,
+    accept,
+    placeholder: isFocused && inputName === 'phone' ? '' : placeholder,
+    disabled,
+    value: inputValue,
+    onChange: handleInputChange,
+    onFocus: handleFocus,
+    onBlur: handleBlur,
+    maxLength: inputName === 'phone' ? 16 : undefined,
+    onKeyDown: handleKeyDown,
   };
 
   return (
@@ -45,23 +123,8 @@ function FormInput({
       {limit ? (
         <div className={styles.container}>
           <input
-            className={
-              isClean
-                ? `${styles.input} ${styles.inputCustom} ${styles.padding}`
-                : `${styles.input} ${styles.inputCustom}`
-            }
-            id={id}
-            type={type}
-            name={inputName}
-            max={max}
-            min={min}
-            pattern={pattern}
-            size={size}
-            accept={accept}
-            placeholder={placeholder}
-            disabled={disabled}
-            value={inputValue}
-            onChange={handleInputChange}
+            {...inputProps}
+            className={`${inputProps.className} ${styles.inputCustom}`}
           />
           <span className={styles.customPlaceholder}>{limit}</span>
           {isClean && (
@@ -76,23 +139,7 @@ function FormInput({
         </div>
       ) : (
         <div className={styles.container}>
-          <input
-            className={
-              isClean ? `${styles.input} ${styles.padding}` : `${styles.input} `
-            }
-            id={id}
-            type={type}
-            name={inputName}
-            max={max}
-            min={min}
-            pattern={pattern}
-            size={size}
-            accept={accept}
-            placeholder={placeholder}
-            disabled={disabled}
-            value={inputValue}
-            onChange={handleInputChange}
-          />
+          <input {...inputProps} />
           {isClean && (
             <button onClick={clean} className={styles.clean}>
               <img src="/images/form/clean-input.svg" alt="clean" />

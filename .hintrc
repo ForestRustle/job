@@ -7,7 +7,9 @@
       "default",
       {
         "ignore": [
-          "-moz-appearance"
+          "-moz-appearance",
+          "min-height: fit-content",
+          "user-select"
         ]
       }
     ]

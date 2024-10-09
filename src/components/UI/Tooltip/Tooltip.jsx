@@ -1,14 +1,18 @@
 import styles from './Tooltip.module.scss';
 
-const Tooltip = ({ text }) => {
+const Tooltip = ({ text, size = 'small', tooltipStyle, textStyle, imgStyle }) => {
+  const imageSrc = size === 'large' 
+    ? '/images/form/info_large.svg' 
+    : '/images/form/info_small.svg'; 
+
   return (
-    <div className={styles.tooltip}>
+    <div className={`${styles.tooltip} ${tooltipStyle}`}> {/* Добавляем кастомные стили для тултипа */}
       <img
-        className={styles.tooltip__img}
-        src="/images/form/info_16_16.svg"
+        className={`${styles.tooltip__img} ${imgStyle}`} // Добавляем кастомные стили для изображения
+        src={imageSrc}
         alt="info"
       />
-      <div className={styles.tooltiptext}>{text}</div>
+      <div className={`${styles.tooltiptext} ${textStyle}`}>{text}</div> {/* Добавляем кастомные стили для текста */}
     </div>
   );
 };

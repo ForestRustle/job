@@ -28,57 +28,132 @@
       &:disabled {
         color: $colorTextUnactive;
       }
-      .customcalendar__item {
-        display: flex;
-        @include flex(row, flex-start, center);
-        background-color: $colorBackgroundForm;
-        border: none;
-        @include font(16px, $colorText, 400);
-        line-height: 19.2px;
-        text-align: left;
-        box-shadow: -1px 1px 20px 0px $borderBlurActive;
-      }
     }
   }
 }
-.react-datepicker {
-  width: 336px;
-  border: none;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
+.select_year {
+  width: 93px;
 }
-.react-datepicker__month {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
+.select_month {
+  width: 127px;
+}
+.select__wrapper {
+  position: relative;
+  display: inline-block;
+
+  .select {
+    width: 100%;
+    padding: 8px 16px;
+
+    height: 46px;
+    padding-right: 40px;
+    display: flex;
+    @include flex(column, center, flex-start);
+    cursor: pointer;
+    @include font(16px, $colorText, 400);
+    line-height: 19.2px;
+    text-align: left;
+    border: none;
+    &:focus {
+      outline: none;
+      border: 0.5px solid $colorInputBorderActive;
+      border-radius: 10px;
+    }
+    &:disabled {
+      color: $colorTextUnactive;
+    }
+  }
+  .active {
+    outline: none;
+    border: 0.5px solid $colorInputBorderActive;
+    border-radius: 10px;
+  }
+  .select__arrow {
+    content: '';
+    position: absolute;
+    right: 23px;
+    top: 39%;
+    width: 6.5px;
+    height: 6.5px;
+    border: solid $colorArrow;
+    border-width: 0 1px 1px 0;
+    transform: rotate(135deg) scaleY(-1);
+    pointer-events: none;
+    transition: transform 0.3s ease;
+  }
+
+  .open {
+    transform: translateY(75%) rotate(225deg);
+  }
 }
 
-.react-datepicker__current-month {
-  @include font(16px, $colorText, 400);
+.menu__wrap {
+  position: absolute;
+  width: 100%;
+  max-height: 228px;
+  top: 54px;
+  left: 0px;
+  padding: 16px 8px;
+  background-color: $colorBackgroundForm;
+  border: none;
+  border-radius: 10px;
+  box-shadow: -1px 1px 20px 0px $borderBlurActive;
+  z-index: 1000;
+  .menu {
+    max-height: 196px;
+    display: flex;
+    @include flex(column, flex-start, flex-start);
+    gap: 8px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 12px;
+  }
+  .option {
+    padding: 12px 12px 12px 16px;
+    min-width: 33px;
+    background-color: $colorBackgroundForm;
+    @include font(16px, $colorText, 400);
+    line-height: 19.2px;
+    text-align: left;
+    &:hover {
+      border-radius: 14px;
+      background-color: $colorCheckboxHover;
+      cursor: pointer;
+    }
+    &:active {
+      border-radius: 14px;
+      background-color: $colorCheckboxActive;
+      cursor: pointer;
+    }
+    .deletebtn {
+      display: flex;
+      @include flex(column, center, center);
+      border: none;
+      background-color: transparent;
+    }
+  }
+}
+.placeholder {
+  @include font(16px, $colorTextUnactive, 400);
   line-height: 19.2px;
+  text-align: left;
 }
-.react-datepicker__aria-live {
-  display: none;
+.bottom {
+  position: absolute;
+  top: -232px;
 }
-.react-datepicker__day-names {
-  display: none;
-}
-.react-datepicker__week {
-  height: 48px;
+.calendar-grid {
+  width: 100%;
   display: grid;
-  justify-content: center;
-  align-items: center;
   grid-template-columns: repeat(7, 1fr);
 }
-.react-datepicker__day {
-  height: 100%;
+.day {
+  height: 48px;
   display: flex;
-  justify-content: center;
-  align-items: center;
+  @include flex(row, center, center);
   @include font(16px, $colorText, 400);
+  cursor: pointer;
   &:hover {
-    cursor: pointer;
     width: 40px;
     height: 40px;
     margin: 4px;
@@ -86,28 +161,24 @@
     background-color: $colorCheckboxHover;
   }
 }
-.react-datepicker__day--outside-month {
-  @include font(16px, $colorTextUnactive, 400);
+.day--outside-month {
+  color: $colorTextUnactive;
   pointer-events: none;
 }
-
-.react-datepicker__day--selected {
+.day--today {
+  width: 40px;
+  height: 40px;
+  margin: 4px;
+  border-radius: 10px;
+  @include font(16px, $colorText, 400);
+  background-color: transparent;
+  border: 0.5px solid $colorLine;
+}
+.day__selected {
   width: 40px;
   height: 40px;
   margin: 4px;
   border-radius: 10px;
   background-color: $colorButtonDarkActive;
-  @include font(16px, $colorBackgroundForm, 400);
-}
-.react-datepicker__day--today {
-  width: 40px;
-  height: 40px;
-  margin: 4px;
-  border-radius: 10px;
-  background-color: $colorItemOnHover;
-  @include font(16px, $colorText, 400);
-}
-.react-datepicker__header,
-.react-datepicker__navigation {
-  display: none;
+  color: $colorBackgroundForm;
 }

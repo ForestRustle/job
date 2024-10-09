@@ -1,7 +1,8 @@
-'use client';
-import React, { useState } from 'react';
-import FormButton from '../../UI/Form/FormButton/FormButton';
-import FormInput from '../../UI/Form/FormInput/FormInput';
+import React, { useState, useEffect } from 'react';
+import FormButton from '@/components/UI/Form/FormButton/FormButton';
+import FormInput from '@/components/UI/Form/FormInput/FormInput';
+import FormSelect from '@/components/UI/Form/FormSelect/FormSelect';
+import Tooltip from '@/components/UI/Tooltip/Tooltip';
 import { useDispatch, useSelector } from 'react-redux';
 import {
   addCourse,
@@ -14,14 +15,78 @@ import {
   updateCourse,
   updatePortfolio,
 } from '@/store/formDataSlice';
+import { updatePage5 } from '@/store/resumeDataSlice';
 import styles from './Additional.module.scss';
+import { regexUrl, regexText } from '@/regex';
 
 const Additional = () => {
   const dispatch = useDispatch();
-  const formData = useSelector(({ formData }) => formData);
+  const formData = useSelector((state) => state.formData);
+  const [errors, setErrors] = useState({});
 
-  const [certificateFile, setCertificateFile] = useState(null);
-  const [portfolioFile, setPortfolioFile] = useState(null);
+  // Validate form
+  const validateForm = () => {
+    let newErrors = {};
+    let isValid = true;
+
+    // Валидация языков
+    formData.languages.forEach((language, index) => {
+      if (language.level && !language.language) {
+        newErrors[`language-${index}`] = 'Пожалуйста, выберите язык';
+        isValid = false;
+      }
+      if (language.language && !language.level) {
+        newErrors[`level-${index}`] = 'Пожалуйста, выберите уровень языка';
+        isValid = false;
+      }
+    });
+
+    // Валидация курсов
+    formData.courses.forEach((course, index) => {
+      const { institute, faculty, speciality, year } = course;
+
+      // Проверяем, если хотя бы одно поле заполнено
+      if (institute || faculty || speciality || year) {
+        if (!institute) {
+          newErrors[`institute-${index}`] =
+            'Пожалуйста, укажите учебное заведение';
+          isValid = false;
+        }
+        if (!faculty) {
+          newErrors[`faculty-${index}`] = 'Пожалуйста, укажите факультет';
+          isValid = false;
+        }
+        if (!speciality) {
+          newErrors[`speciality-${index}`] =
+            'Пожалуйста, укажите специальность';
+          isValid = false;
+        }
+        if (!year) {
+          newErrors[`year-${index}`] = 'Пожалуйста, укажите год окончания';
+          isValid = false;
+        }
+      }
+    });
+
+    // Валидация ссылки портфолио
+
+    formData.portfolios.forEach((portfolio, index) => {
+      if (
+        portfolio.url &&
+        !regexUrl.test(
+          portfolio.url
+        )
+      ) {
+        newErrors[`portfolio-link-${index}`] =
+          'Пожалуйста, введите корректную ссылку';
+        isValid = false;
+      }
+    });
+
+    setErrors(newErrors);
+
+    return isValid && Object.keys(newErrors).length === 0;
+  };
 
   const languages = [
     'Русский',
@@ -65,41 +130,87 @@ const Additional = () => {
     }
   };
 
-  const handleDeleteCourse = (index) => {
+  const handleDeleteCourse = (index, courseId) => {
     if (formData.courses.length > 1) {
-      dispatch(deleteCourse(index));
+      dispatch(deleteCourse(courseId));
     }
   };
 
-  const handleDeletePortfolio = (index) => {
+  const handleDeletePortfolio = (index, portfolioId) => {
     if (formData.portfolios.length > 1) {
-      dispatch(deletePortfolio(index));
+      dispatch(deletePortfolio(portfolioId));
     }
   };
 
-  const handleFileChange = (event, type) => {
-    const file = event.target.files[0];
-    if (type === 'certificate') {
-      setCertificateFile(file);
-    } else if (type === 'portfolio') {
-      setPortfolioFile(file);
+  const handleChange = (e, index, key) => {
+    let value = e.target.value;
+
+    value = value.trim();
+
+    value = value.replace(/\s{2,}/g, ' ');
+
+    const capitalizedValue = value.charAt(0).toUpperCase() + value.slice(1);
+
+    dispatch(
+      updateCourse({
+        index,
+        key,
+        value: capitalizedValue,
+      })
+    );
+    // Сбрасываем ошибку для этого поля
+    setErrors((prevErrors) => ({ ...prevErrors, [`${key}-${index}`]: '' }));
+  };
+
+  const handleFileChange = (e, index, type) => {
+    const file = e.target.files[0];
+    if (file) {
+      if (type === 'certificate') {
+        dispatch(updateCourse({ index, key: 'certificate', value: file }));
+      } else if (type === 'portfolio') {
+        dispatch(updatePortfolio({ index, key: 'file', value: file }));
+      }
     }
   };
 
   const handleClickFileInput = (event, id) => {
-    event.preventDefault(); // Prevent default button behavior
+    event.preventDefault();
     document.getElementById(id)?.click();
   };
 
-  const handleRemoveFile = (type, event) => {
-    event.preventDefault(); // Prevent default button behavior
-    event.stopPropagation(); // Prevent triggering file input
+  const handleRemoveFile = (type, index) => {
     if (type === 'certificate') {
-      setCertificateFile(null);
+      dispatch(updateCourse({ index, key: 'certificate', value: null }));
     } else if (type === 'portfolio') {
-      setPortfolioFile(null);
+      dispatch(updatePortfolio({ index, key: 'file', value: null }));
     }
   };
+
+  const years = [];
+  for (
+    let i = new Date().getFullYear() + 10;
+    i !== new Date(1970, 0, 1).getFullYear() - 1;
+    i--
+  ) {
+    years.push(i);
+  }
+
+  const handleNext = (e) => {
+    if (e && e.preventDefault) {
+      e.preventDefault();
+    }
+
+    const isValid = validateForm();
+
+    if (isValid) {
+      dispatch(updatePage5(formData));
+    }
+    return isValid;
+  };
+
+  useEffect(() => {
+    console.log(formData);
+  }, [formData]);
 
   return (
     <div className={styles.form__page4}>
@@ -122,7 +233,7 @@ const Additional = () => {
                 }}
               >
                 <img
-                  className={styles.period__deletebtn}
+                  className={styles.label__deletebtn}
                   src="/images/form/delete.svg"
                   alt="Delete"
                 />
@@ -130,64 +241,58 @@ const Additional = () => {
             )}
           </div>
           <div className={styles.languageContainer}>
-            <div className={styles.language}>
-              <select
-                className={styles.date}
-                id={`language-${index}`}
-                name={`language-${index}`}
-                value={language.language}
-                onChange={(e) =>
-                  dispatch(
-                    updateLanguage({
-                      index,
-                      key: 'language',
-                      value: e.target.value,
-                    })
-                  )
-                }
-              >
-                {languages.map((languageOption, i) => (
-                  <option key={i} value={languageOption}>
-                    {languageOption}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className={styles.level}>
-              <select
-                className={styles.date}
-                id={`level-${index}`}
-                name={`level-${index}`}
-                value={language.level}
-                onChange={(e) =>
-                  dispatch(
-                    updateLanguage({
-                      index,
-                      key: 'level',
-                      value: e.target.value,
-                    })
-                  )
-                }
-              >
-                {languageLevels.map((levelOption, i) => (
-                  <option key={i} value={levelOption}>
-                    {levelOption}
-                  </option>
-                ))}
-              </select>
-            </div>
+            <FormSelect
+              array={languages}
+              label="Язык"
+              className={styles.date}
+              id={`language-${index}`}
+              name={`language-${index}`}
+              value={language.language}
+              onChange={(selectedValue) =>
+                dispatch(
+                  updateLanguage({
+                    index,
+                    key: 'language',
+                    value: selectedValue,
+                  })
+                )
+              }
+            />
+            {errors[`language-${index}`] && (
+              <p className={styles.errorInput}>{errors[`language-${index}`]}</p>
+            )}
+            <FormSelect
+              array={languageLevels}
+              label="Уровень"
+              className={styles.date}
+              id={`level-${index}`}
+              name={`level-${index}`}
+              value={language.level}
+              onChange={(selectedValue) =>
+                dispatch(
+                  updateLanguage({
+                    index,
+                    key: 'level',
+                    value: selectedValue,
+                  })
+                )
+              }
+            />
+            {errors[`level-${index}`] && (
+              <p className={styles.errorInput}>{errors[`level-${index}`]}</p>
+            )}
           </div>
-          <button
-            id="addLanguageButton"
-            onClick={handleAddLanguage}
-            className={styles.addButton}
-          >
-            Добавить язык
-          </button>
         </div>
       ))}
+      <button
+        id="addLanguageButton"
+        onClick={handleAddLanguage}
+        type="button"
+        className={styles.addButton}
+      >
+        Добавить язык
+      </button>
 
-      {/* Повышение квалификации и курсы */}
       {formData.courses.map((course, index) => (
         <div
           key={index}
@@ -203,11 +308,11 @@ const Additional = () => {
                 className={styles.period__btnwrap}
                 onClick={(e) => {
                   e.preventDefault();
-                  handleDeleteCourse(index);
+                  handleDeleteCourse(index, course.id);
                 }}
               >
                 <img
-                  className={styles.period__deletebtn}
+                  className={styles.label__deletebtn}
                   src="/images/form/delete.svg"
                   alt="Delete"
                 />
@@ -220,81 +325,77 @@ const Additional = () => {
             type="text"
             inputName={`institute-${index}`}
             value={course.institute}
-            onChange={(e) =>
-              dispatch(
-                updateCourse({ index, key: 'institute', value: e.target.value })
-              )
-            }
+            isCleanedInput={true}
+            onChange={(e) => handleChange(e, index, 'institute')}
+            className={errors[`institute-${index}`] ? styles.errorInput : ''}
           />
+          {errors[`institute-${index}`] && (
+            <p className={styles.errorInput}>{errors[`institute-${index}`]}</p>
+          )}
           <FormInput
             id={`faculty-${index}`}
             label="Факультет"
             type="text"
             inputName={`faculty-${index}`}
             value={course.faculty}
-            onChange={(e) =>
-              dispatch(
-                updateCourse({ index, key: 'faculty', value: e.target.value })
-              )
-            }
+            isCleanedInput={true}
+            onChange={(e) => handleChange(e, index, 'faculty')}
+            className={errors[`faculty-${index}`] ? styles.errorInput : ''}
           />
+          {errors[`faculty-${index}`] && (
+            <p className={styles.errorInput}>{errors[`faculty-${index}`]}</p>
+          )}
           <FormInput
             id={`speciality-${index}`}
             label="Специальность"
             type="text"
             inputName={`speciality-${index}`}
             value={course.speciality}
-            onChange={(e) =>
-              dispatch(
-                updateCourse({
-                  index,
-                  key: 'speciality',
-                  value: e.target.value,
-                })
-              )
-            }
+            isCleanedInput={true}
+            onChange={(e) => handleChange(e, index, 'speciality')}
+            className={errors[`speciality-${index}`] ? styles.errorInput : ''}
           />
+          {errors[`speciality-${index}`] && (
+            <p className={styles.errorInput}>{errors[`speciality-${index}`]}</p>
+          )}
           <div className={styles.year}>
-            <label htmlFor={`year-${index}`} className={styles.year__label}>
+            <label htmlFor="year" className={styles.year__label}>
               Год окончания
             </label>
             <div className={styles.year__box}>
-              <select
-                className={styles.date}
-                id={`year-${index}`}
+              <FormSelect
+                array={years}
+                className={styles.year__item}
                 value={course.year}
-                onChange={(e) =>
+                onChange={(selectedValue) =>
                   dispatch(
-                    updateCourse({ index, key: 'year', value: e.target.value })
+                    updateCourse({ index, key: 'year', value: selectedValue })
                   )
                 }
-              >
-                {Array.from(
-                  { length: 53 },
-                  (_, i) => new Date().getFullYear() - i
-                ).map((year, i) => (
-                  <option key={i} value={year}>
-                    {year}
-                  </option>
-                ))}
-              </select>
-              <img src="/images/form/info_16_16.svg" alt="info" />
+              />
+              <Tooltip text="Если еще учитесь, укажите примерный год окончания" />
+              {errors[`year-${index}`] && (
+                <p className={styles.error}>{errors[`year-${index}`]}</p>
+              )}
             </div>
-            {/* Прикрепить сертификат */}
             <button
               onClick={(e) =>
                 handleClickFileInput(e, `certificate-upload-${index}`)
               }
               className={styles.attachmentButton}
+              type="button"
             >
               <img src="/images/form/clip.svg" alt="Attachment" />
-              {certificateFile ? (
+              {course.certificate ? (
                 <span className={styles.fileInfo}>
-                  {certificateFile.name}
+                  {course.certificate.name}
                   <button
                     type="button"
                     className={styles.removeFileButton}
-                    onClick={(e) => handleRemoveFile('certificate', e)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleRemoveFile('certificate', index);
+                    }}
                   >
                     <img
                       className={styles.removeFileIcon}
@@ -318,21 +419,21 @@ const Additional = () => {
                   alert('Файл должен быть не более 6МБ');
                   return;
                 }
-                handleFileChange(e, 'certificate');
+                handleFileChange(e, index, 'certificate');
               }}
             />
           </div>
-          <button
-            id="addCourseButton"
-            onClick={handleAddCourse}
-            className={styles.addButton}
-          >
-            Добавить курс
-          </button>
         </div>
       ))}
+      <button
+        id="addCourseButton"
+        onClick={handleAddCourse}
+        type="button"
+        className={styles.addButton}
+      >
+        Добавить курс
+      </button>
 
-      {/* Портфолио */}
       {formData.portfolios.map((portfolio, index) => (
         <div
           key={index}
@@ -348,11 +449,11 @@ const Additional = () => {
                 className={styles.period__btnwrap}
                 onClick={(e) => {
                   e.preventDefault();
-                  handleDeletePortfolio(index);
+                  handleDeletePortfolio(index, portfolio.id);
                 }}
               >
                 <img
-                  className={styles.period__deletebtn}
+                  className={styles.label__deletebtn}
                   src="/images/form/delete.svg"
                   alt="Delete"
                 />
@@ -363,45 +464,45 @@ const Additional = () => {
             id={`portfolio-link-${index}`}
             label="Ссылка"
             type="text"
+            placeholder="Введите адрес"
             inputName={`portfolio-link-${index}`}
-            value={portfolio.link}
-            onChange={(e) =>
-              dispatch(
-                updatePortfolio({ index, key: 'link', value: e.target.value })
-              )
-            }
-          />
-          <FormInput
-            id={`portfolio-description-${index}`}
-            label="Описание"
-            type="text"
-            inputName={`portfolio-description-${index}`}
-            value={portfolio.description}
+            value={portfolio.url || ''}
             onChange={(e) =>
               dispatch(
                 updatePortfolio({
                   index,
-                  key: 'description',
+                  key: 'url',
                   value: e.target.value,
                 })
               )
             }
+            className={
+              errors[`portfolio-link-${index}`] ? styles.errorInput : ''
+            }
           />
-          {/* Прикрепить файл */}
+          {errors[`portfolio-link-${index}`] && (
+            <p className={styles.errorInput}>
+              {errors[`portfolio-link-${index}`]}
+            </p>
+          )}
           <button
             onClick={(e) =>
               handleClickFileInput(e, `portfolio-upload-${index}`)
             }
             className={styles.attachmentButton}
+            type="button"
           >
             <img src="/images/form/clip.svg" alt="Attachment" />
-            {portfolioFile ? (
+            {portfolio.file ? (
               <span className={styles.fileInfo}>
-                {portfolioFile.name}
+                {portfolio.file.name}
                 <button
                   type="button"
                   className={styles.removeFileButton}
-                  onClick={(e) => handleRemoveFile('portfolio', e)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleRemoveFile('portfolio', index);
+                  }}
                 >
                   <img
                     className={styles.removeFileIcon}
@@ -425,21 +526,39 @@ const Additional = () => {
                 alert('Файл должен быть не более 6МБ');
                 return;
               }
-              handleFileChange(e, 'portfolio');
+              handleFileChange(e, index, 'portfolio');
             }}
           />
-          <button
-            id="addPortfolioButton"
-            onClick={handleAddPortfolio}
-            className={styles.addButton}
-          >
-            Добавить портфолио
-          </button>
+          <FormInput
+            id={`portfolio-description-${index}`}
+            label="Описание"
+            type="text"
+            inputName={`portfolio-description-${index}`}
+            value={portfolio.description}
+            onChange={(e) =>
+              dispatch(
+                updatePortfolio({
+                  index,
+                  key: 'description',
+                  value: e.target.value,
+                })
+              )
+            }
+            className={styles.portfolioDescription}
+          />
         </div>
       ))}
+      <button
+        id="addPortfolioButton"
+        onClick={handleAddPortfolio}
+        type="button"
+        className={styles.addButton}
+      >
+        Добавить портфолио
+      </button>
 
       <div>
-        <FormButton />
+        <FormButton onClickNext={handleNext} />
       </div>
     </div>
   );

@@ -11,8 +11,8 @@ const Footer = () => {
                     <div className={styles.footer__logowrap}>
                         <Image
                             className={styles.footer__logo}
-                            src="/images/footer/logo.png"
-                            alt="Logo" width={83} height={32}
+                            src="/images/footer/Logo.png"
+                            alt="Logo" width={76} height={32}
                         />
                     </div>
                 </Link>
@@ -28,7 +28,7 @@ const Footer = () => {
         <div className={styles.column}>
         <Link href="/download">Скачай приложение</Link>
           <div className={styles.qrCode}>
-            <Image src="/images/footer/qr.png" alt="QR-код" width={60} height={60} />
+            <Image src="/images/footer/qr.png" alt="QR-код" width={55} height={55} />
           </div>
         </div>
         
@@ -39,7 +39,7 @@ const Footer = () => {
       </div>
       
       <div className={styles.footerBottom}>
-        <span className={styles.copyright}>© company 2024</span>
+        <span className={styles.copyright}>&copy; company 2024</span>
         <div className={styles.privacyPolicyWrapper}>
           <Link href="/privacy" className={styles.privacyPolicy}>
             Политика конфиденциальности

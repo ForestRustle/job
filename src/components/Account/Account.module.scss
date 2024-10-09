@@ -1,0 +1,13 @@
+@import '@/variables';
+@import '@/template';
+
+.form {
+  background-color: $colorBackgroundForm;
+  padding: 40px 32px;
+  border-radius: 10px;
+}
+.vacancypage {
+  background-color: transparent;
+  padding: 0px;
+  border-radius: 0px;
+}

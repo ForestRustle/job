@@ -10,7 +10,13 @@ import Education from './Education/Education';
 import Additional from './Additional/Additional';
 import PersonalInfo from './PersonalInfo/PersonalInfo';
 import CalendarWithSelect from '../UI/CalendarWithSelect/CalendarWithSelect';
-import { hideCalendar } from '@/store/calendarSlice';
+import {
+  hideCalendar,
+  setDay,
+  setMonth,
+  setYear,
+  setDateStringDoc,
+} from '@/store/calendarSlice';
 
 const ResumeForm = () => {
   const calendarRef = useRef(null);

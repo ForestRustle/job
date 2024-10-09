@@ -1,6 +1,6 @@
 import styles from './FormRadioButton.module.scss';
 
-function FormRadio({
+function FormRadioButton({
   label,
   nameRadio,
   valueFirst,
@@ -9,36 +9,59 @@ function FormRadio({
   idSecond,
   labelFirst,
   labelSecond,
+  onChange,
+  selectedValue,
 }) {
+  const handleKeyDown = (event) => {
+    if (event.key === 'Tab') {
+      if (event.target.id === idFirst && !event.shiftKey) {
+        document.getElementById(idSecond).focus();
+        event.preventDefault();
+      }
+    }
+  };
+
   return (
     <div className={styles.container}>
-      {label ? (
-        <label className={styles.container__title}>{label}</label>
-      ) : null}
-      <div className={styles.box}>
-        <input
-          className={styles.input}
-          name={nameRadio}
-          type="radio"
-          value={valueFirst}
-          id={idFirst}
-        />
-        <label className={styles.label} htmlFor={idFirst}>
-          {labelFirst}
+      {label && (
+        <div className={styles.container__title} id={`${nameRadio}-group`}>
+          {label}
+        </div>
+      )}
+      <div
+        className={styles.box}
+        role="group"
+        aria-labelledby={`${nameRadio}-group`}
+      >
+        <label className={styles.radioWrapper}>
+          <input
+            className={styles.input}
+            name={nameRadio}
+            type="radio"
+            value={valueFirst}
+            id={idFirst}
+            checked={selectedValue === valueFirst}
+            onChange={onChange}
+            onKeyDown={handleKeyDown}
+          />
+          <span className={styles.label}>{labelFirst}</span>
         </label>
-        <input
-          className={styles.input}
-          name={nameRadio}
-          type="radio"
-          value={valueSecond}
-          id={idSecond}
-        />
-        <label className={styles.label} htmlFor={idSecond}>
-          {labelSecond}
+        <label className={styles.radioWrapper}>
+          <input
+            className={styles.input}
+            name={nameRadio}
+            type="radio"
+            value={valueSecond}
+            id={idSecond}
+            checked={selectedValue === valueSecond}
+            onChange={onChange}
+            onKeyDown={handleKeyDown}
+          />
+          <span className={styles.label}>{labelSecond}</span>
         </label>
       </div>
     </div>
   );
 }
 
-export default FormRadio;
+export default FormRadioButton;

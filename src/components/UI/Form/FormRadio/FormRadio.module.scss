@@ -2,7 +2,11 @@
 @import '@/variables';
 
 .container {
-  margin: 21px 0;
+  width: 334px;
+  height: 40px;
+  padding: 8px 0px 8px 0px;
+  gap: 12px;
+  // margin: 10.5px 0;
   display: flex;
   @include flex(row, flex-start, center);
   gap: 12px;

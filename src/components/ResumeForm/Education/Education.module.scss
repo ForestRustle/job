@@ -4,13 +4,17 @@
   display: flex;
   @include flex(column, flex-start, flex-start);
   gap: 32px;
+  z-index: 0;
+
   .box {
+    padding-right: 20px;
     max-height: 861px;
     overflow-y: auto;
     width: 100%;
     display: flex;
     @include flex(column, flex-start, flex-start);
     gap: 24px;
+    z-index: 0;
     .place {
       width: 100%;
       display: flex;
@@ -18,6 +22,11 @@
       gap: 24px;
       .radio {
         width: 100%;
+        .radio__education {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+        }
         .label__wrap {
           width: 100%;
           display: flex;
@@ -63,6 +72,12 @@
         display: flex;
         @include flex(row, flex-start, center);
         gap: 8px;
+        > div:nth-child(1) {
+          width: 93px;
+        }
+      }
+      .year_disabled {
+        color: $colorTextUnactive;
       }
     }
     .date {
@@ -103,6 +118,7 @@
         border-radius: 10px;
       }
     }
+
     .addButton {
       @include font(16px, $colorLinkBtn, 400);
       border: none;
@@ -117,4 +133,16 @@
       }
     }
   }
+}
+.errorInput {
+  border-color: $colorInputBorderError !important;
+}
+.inputWrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.errorColor {
+  color: $colorTextError !important;
 }

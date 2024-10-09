@@ -3,8 +3,14 @@ import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import styles from './Icons.module.scss';
+import BurgerMenu from '../Header/BurgerMenu/BurgerMenu';
+import { toggleIsBurgerMenuOpen } from '@/store/headerSlice';
+import { useDispatch, useSelector } from 'react-redux';
 
 const Icons = ({ selectedMode }) => {
+  const dispatch = useDispatch();
+  const isBurgerMenuOpen = useSelector(state => state.header.isBurgerMenuOpen);
+  
   const [activeIcon, setActiveIcon] = useState({
     fav: false,
     chat: false,
@@ -19,6 +25,11 @@ const Icons = ({ selectedMode }) => {
       account: pathname.includes('account'),
     });
   }, [pathname]);
+
+  
+  const hendleToggleBurgerMenu = () => {
+    dispatch(toggleIsBurgerMenuOpen());
+  }
 
   return (
     <div className={styles.iconbox}>
@@ -62,7 +73,7 @@ const Icons = ({ selectedMode }) => {
           />
         </button>
       </Link>
-      <Link href={selectedMode ? '/applicant/account' : '/employer/account'}>
+      {/* <Link href={selectedMode ? '/applicant/account' : '/employer/account'}> */}
         <button
           className={
             activeIcon.account
@@ -78,9 +89,10 @@ const Icons = ({ selectedMode }) => {
                 : '/images/header/account.svg'
             }
             alt="Account"
+            onClick={hendleToggleBurgerMenu}
           />
         </button>
-      </Link>
+        {isBurgerMenuOpen ? <BurgerMenu /> : ""}
     </div>
   );
 };
