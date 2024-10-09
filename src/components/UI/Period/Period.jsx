@@ -4,7 +4,15 @@ import { useSelector } from 'react-redux';
 import styles from './Period.module.scss';
 import FormSelect from '@/components/UI/Form/FormSelect/FormSelect';
 
-function Period({ disabled, disabledTime, onChange, value, className }) {
+function Period({
+  disabled,
+  disabledTime,
+  onChange,
+  value,
+  className,
+  periodErrors,
+  setPeriodErrors,
+}) {
   const startYear = new Date(1970, 0, 1).getFullYear();
   const endYear = new Date().getFullYear();
   const years = [];
@@ -49,16 +57,36 @@ function Period({ disabled, disabledTime, onChange, value, className }) {
     disabledTime,
   ]);
 
-  const handleStartMonthChange = (selectedValue) =>
+  const handleStartMonthChange = (selectedValue) => {
     setSelectedStartMonth(selectedValue);
-  const handleStartYearChange = (selectedValue) =>
+    if (periodErrors.startMonth) {
+      setPeriodErrors((prev) => ({ ...prev, startMonth: false }));
+    }
+  };
+
+  const handleStartYearChange = (selectedValue) => {
     setSelectedStartYear(selectedValue);
-  const handleEndMonthChange = (selectedValue) =>
+    if (periodErrors.startYear) {
+      setPeriodErrors((prev) => ({ ...prev, startYear: false }));
+    }
+  };
+
+  const handleEndMonthChange = (selectedValue) => {
     setSelectedEndMonth(selectedValue);
-  const handleEndYearChange = (selectedValue) =>
+    if (periodErrors.endMonth) {
+      setPeriodErrors((prev) => ({ ...prev, endMonth: false }));
+    }
+  };
+
+  const handleEndYearChange = (selectedValue) => {
     setSelectedEndYear(selectedValue);
+    if (periodErrors.endYear) {
+      setPeriodErrors((prev) => ({ ...prev, endYear: false }));
+    }
+  };
 
   const validateAndUpdatePeriod = () => {
+    console.log(1);
     const startDate =
       selectedStartYear === ''
         ? ''
@@ -99,7 +127,6 @@ function Period({ disabled, disabledTime, onChange, value, className }) {
       endDate: endDate ? endDate.toISOString() : '',
     });
   };
-
   return (
     <div className={styles.container}>
       <div className={styles.wrap}>
@@ -109,7 +136,10 @@ function Period({ disabled, disabledTime, onChange, value, className }) {
           disabled={disabled}
           onChange={handleStartMonthChange}
           value={selectedStartMonth}
-          className={className}
+          // className={`${
+          //   periodErrors.startMonth === 'startMonth' ? className : null
+          // }`}
+          className={`${periodErrors.startMonth ? styles.errorInput : ''}`}
         />
         <FormSelect
           label="Год"
@@ -117,7 +147,8 @@ function Period({ disabled, disabledTime, onChange, value, className }) {
           disabled={disabled}
           onChange={handleStartYearChange}
           value={selectedStartYear}
-          className={className}
+          // className={className}
+          className={`${periodErrors.startYear ? styles.errorInput : ''}`}
         />
       </div>
       <div> &#8212;</div>
@@ -128,7 +159,8 @@ function Period({ disabled, disabledTime, onChange, value, className }) {
           disabled={disabled || disabledTime}
           onChange={handleEndMonthChange}
           value={selectedEndMonth}
-          className={className}
+          // className={className}
+          className={`${periodErrors.endMonth ? styles.errorInput : ''}`}
         />
         <FormSelect
           label="Год"
@@ -136,7 +168,8 @@ function Period({ disabled, disabledTime, onChange, value, className }) {
           disabled={disabled || disabledTime}
           onChange={handleEndYearChange}
           value={selectedEndYear}
-          className={className}
+          // className={className}
+          className={`${periodErrors.endYear ? styles.errorInput : ''}`}
         />
       </div>
     </div>

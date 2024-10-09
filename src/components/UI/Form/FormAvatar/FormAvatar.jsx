@@ -2,10 +2,15 @@
 import styles from './FormAvatar.module.scss';
 import { useState } from 'react';
 
-const FormAvatar = ({ accept, nameFile, onImageChange, employerAvatar }) => {
-  const [imageUrl, setImageUrl] = useState(null);
+const FormAvatar = ({
+  accept,
+  nameFile,
+  onImageChange,
+  employerAvatar,
+  storeImage,
+}) => {
+  const [imageUrl, setImageUrl] = useState(storeImage || null);
   const [imageError, setImageError] = useState(false);
-  console.log(employerAvatar);
   const handleImageUpload = (e) => {
     const file = e.target.files[0];
     const reader = new FileReader();
