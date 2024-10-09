@@ -33,7 +33,15 @@ const Experience = () => {
   const handleDisabled = (e) => {
     setDisabled(!disabled);
     const value = e.target.checked ? 'Без опыта' : '';
-    value === '' ? validateForm() : setErrors([]);
+    value === ''
+      ? validateForm()
+      : setErrors([]) &&
+        setPeriodErrors({
+          startMonth: false,
+          startYear: false,
+          endMonth: false,
+          endYear: false,
+        });
     setFormData((prevFormData) => ({
       ...prevFormData,
       noExperience: value,

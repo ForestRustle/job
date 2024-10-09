@@ -217,10 +217,7 @@ const Education = () => {
                         className={styles.label__btnwrap}
                         onClick={(e) => {
                           e.preventDefault();
-                          if (
-                            institutes.length !== 1
-                            // formData.educations > 1
-                          ) {
+                          if (institutes.length > 1) {
                             dispatch(deleteEducationPlace(count));
                             setFormData((prevFormData) => ({
                               ...prevFormData,
@@ -230,6 +227,7 @@ const Education = () => {
                             }));
                           }
                         }}
+                        disabled={institutes.length <= 1}
                       >
                         <img
                           className={styles.label__deletebtn}
