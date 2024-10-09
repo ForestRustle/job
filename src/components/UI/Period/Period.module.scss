@@ -53,12 +53,13 @@
     @include font(16px, $colorTextUnactive, 400);
   }
 }
-.errorInput {
-  border-color: $colorInputBorderError !important;
-}
+
 .inputWrapper {
   width: 100%;
   display: flex;
   flex-direction: column;
   gap: 4px;
+}
+.errorInput {
+  border-color: $colorInputBorderError !important;
 }

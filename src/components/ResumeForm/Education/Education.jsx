@@ -91,20 +91,22 @@ const Education = () => {
   };
 
   const handleYearChange = (value, index) => {
-    const birthDateObj = new Date(birthDate);
-    if (birthDateObj > value) {
+    const birthYearObj = new Date(birthDate).getFullYear();
+    console.log(birthYearObj, value);
+    if (birthYearObj > value) {
       return alert(
         'Дата окончания обучения не может быть раньше даты рождения'
       );
+    } else {
+      setFormData((prevFormData) => {
+        const newEducations = [...prevFormData.educations];
+        newEducations[index] = {
+          ...newEducations[index],
+          year: value,
+        };
+        return { ...prevFormData, educations: newEducations };
+      });
     }
-    setFormData((prevFormData) => {
-      const newEducations = [...prevFormData.educations];
-      newEducations[index] = {
-        ...newEducations[index],
-        year: value,
-      };
-      return { ...prevFormData, educations: newEducations };
-    });
   };
 
   const getErrorClass = (fieldId) => {
@@ -205,8 +207,7 @@ const Education = () => {
             <div className={styles.place} key={count} id={count}>
               <div className={styles.radio}>
                 <div className={styles.radio__education}>
-                  {' '}
-                  {multiply ? (
+                  {institutes.length !== 1 ? (
                     <div className={styles.label__wrap}>
                       <label className={`${styles.label__title} ${errorStyle}`}>
                         Уровень образования
@@ -214,15 +215,19 @@ const Education = () => {
                       <div className={styles.label__line}></div>
                       <button
                         className={styles.label__btnwrap}
-                        onClick={() => {
-                          dispatch(deleteEducationPlace(count));
-                          setFormData((prevFormData) => ({
-                            ...prevFormData,
-                            educations: prevFormData.educations.filter(
-                              (_, i) => i !== index
-                            ),
-                          }));
+                        onClick={(e) => {
+                          e.preventDefault();
+                          if (institutes.length > 1) {
+                            dispatch(deleteEducationPlace(count));
+                            setFormData((prevFormData) => ({
+                              ...prevFormData,
+                              educations: prevFormData.educations.filter(
+                                (_, i) => i !== index
+                              ),
+                            }));
+                          }
                         }}
+                        disabled={institutes.length <= 1}
                       >
                         <img
                           className={styles.label__deletebtn}

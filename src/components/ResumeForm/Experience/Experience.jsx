@@ -20,6 +20,12 @@ const Experience = () => {
   const workPlace = useSelector(({ workPlace }) => workPlace);
   const [disabled, setDisabled] = useState(false);
   const [errors, setErrors] = useState([]);
+  const [periodErrors, setPeriodErrors] = useState({
+    startMonth: false,
+    startYear: false,
+    endMonth: false,
+    endYear: false,
+  });
   useEffect(() => {
     storeData.noExperience === '' ? setDisabled(false) : setDisabled(true);
   }, []);
@@ -27,7 +33,17 @@ const Experience = () => {
   const handleDisabled = (e) => {
     setDisabled(!disabled);
     const value = e.target.checked ? 'Без опыта' : '';
-    value === '' ? validateForm() : setErrors([]);
+    if (value === '') {
+      validateForm();
+    } else {
+      setErrors([]);
+      setPeriodErrors({
+        startMonth: false,
+        startYear: false,
+        endMonth: false,
+        endYear: false,
+      });
+    }
     setFormData((prevFormData) => ({
       ...prevFormData,
       noExperience: value,
@@ -42,7 +58,9 @@ const Experience = () => {
 
   const validateForm = () => {
     const newErrors = [];
-
+    if (formData.noExperience === 'Без опыта') {
+      return true;
+    }
     // const regex = /^[A-Za-zА-Яа-яЁё0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?]*$/;
 
     if (!formData.noExperience && formData.workPeriods.length === 0) {
@@ -58,17 +76,33 @@ const Experience = () => {
     // Валидация каждого WorkPlaceItem
     formData.workPeriods.forEach((workPeriod, index) => {
       // company
-      if (workPeriod.startDate === '') {
+      if (workPeriod.startMonth === '') {
         newErrors.push({
           id: `timePeriod_${index}`,
           text: '',
         });
+        setPeriodErrors((prev) => ({ ...prev, startMonth: true }));
       }
-      if (workPeriod.endDate === '' && !workPeriod.presenttime) {
+      if (workPeriod.startYear === '') {
         newErrors.push({
           id: `timePeriod_${index}`,
           text: '',
         });
+        setPeriodErrors((prev) => ({ ...prev, startYear: true }));
+      }
+      if (workPeriod.endMonth === '' && !workPeriod.presenttime) {
+        newErrors.push({
+          id: `timePeriod_${index}`,
+          text: '',
+        });
+        setPeriodErrors((prev) => ({ ...prev, endMonth: true }));
+      }
+      if (workPeriod.endYear === '' && !workPeriod.presenttime) {
+        newErrors.push({
+          id: `timePeriod_${index}`,
+          text: '',
+        });
+        setPeriodErrors((prev) => ({ ...prev, endYear: true }));
       }
       if (!workPeriod.company_name) {
         newErrors.push({
@@ -153,12 +187,12 @@ const Experience = () => {
           text: 'Некорректное значение в поле',
         });
       }
-      // if (!workPeriod.achievements || workPeriod.achievements.length < 50) {
-      //   newErrors.push({
-      //     id: `achievements_${index}`,
-      //     text: 'Введите не менее 50 символов',
-      //   });
-      // }
+      if (workPeriod.achievements && workPeriod.achievements.length < 50) {
+        newErrors.push({
+          id: `achievements_${index}`,
+          text: 'Введите не менее 50 символов',
+        });
+      }
       if (workPeriod.achievements && workPeriod.achievements.length > 1000) {
         newErrors.push({
           id: `achievements_${index}`,
@@ -222,6 +256,8 @@ const Experience = () => {
             setFormData={setFormData}
             errors={errors}
             setErrors={setErrors}
+            periodErrors={periodErrors}
+            setPeriodErrors={setPeriodErrors}
           />
         ))}
         <button

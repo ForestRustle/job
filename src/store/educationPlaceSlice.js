@@ -15,6 +15,9 @@ export const educationPlaceSlice = createSlice({
           (institute) => institute !== idToDelete
         );
       }
+      if (state.institutes.length === 0) {
+        state.institutes.push(1);
+      }
       state.multiply = state.institutes.length > 1;
     },
   },

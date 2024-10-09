@@ -20,11 +20,11 @@ import {
 
 const MainInfo = () => {
   const dispatch = useDispatch();
-
+  const [errorDate, setErrorDate] = useState({ day: '', month: '', year: '' });
   // достаем дату из стора для календаря
   const storeDate = useSelector((state) => {
-    const dateString = state.calendar.date;
-    return dateString ? new Date(dateString) : null;
+    const dateString = state.calendar;
+    return dateString ? dateString : null;
   });
 
   // стор для записывания полученных со страницы данных
@@ -111,8 +111,29 @@ const MainInfo = () => {
     });
   };
 
+  const handleDateChange = (date) => {
+    // Clear errors related to the date
+    const updatedErrors = errors.filter((error) => error.id !== 'date');
+    setErrors(updatedErrors);
+    setErrorDate({ day: '', month: '', year: '' });
+    setFormData((prevFormData) => ({
+      ...prevFormData,
+      birthDate: storeDate.date,
+    }));
+  };
+  useEffect(() => {
+    if (storeDate && storeDate.date) {
+      setFormData((prevFormData) => ({
+        ...prevFormData,
+        birthDate: storeDate.date,
+      }));
+    }
+  }, [storeDate]);
+
   // Забираем состояние FormRadioButton и записываем в состояние FormData
   const handleRadioChange = (name, response) => {
+    const updatedErrors = errors.filter((error) => error.id !== 'sex');
+    setErrors(updatedErrors);
     const value = response.target.value;
     setFormData((prevFormData) => ({
       ...prevFormData,
@@ -220,6 +241,26 @@ const MainInfo = () => {
         id: 'email',
         text: '',
       });
+    } else if (formData.email.includes('--')) {
+      newErrors.push({
+        id: 'email',
+        text: 'Некорректное значение в поле: подряд два дефиса',
+      });
+    } else if (formData.email.includes('--')) {
+      newErrors.push({
+        id: 'email',
+        text: 'Некорректное значение в поле: подряд два дефиса',
+      });
+    } else if (formData.email.includes('——') || formData.email.includes('––')) {
+      newErrors.push({
+        id: 'email',
+        text: 'Некорректное значение в поле: подряд два тире',
+      });
+    } else if (formData.email.includes('__')) {
+      newErrors.push({
+        id: 'email',
+        text: 'Некорректное значение в поле: подряд два нижних подчеркивания',
+      });
     } else if (!regexEmail.test(formData.email)) {
       newErrors.push({
         id: 'email',
@@ -252,17 +293,85 @@ const MainInfo = () => {
       });
     }
     //дата
-    if (storeDate !== null) {
+    if (storeDate.dateObject.day === null || storeDate.dateObject.day === '') {
+      // newErrors.push({
+      //   id: 'date',
+      //   text: '',
+      //   // text: 'Заполните дату',
+      // });
+      setErrorDate((prevDate) => ({
+        ...prevDate,
+        day: 'errorDay',
+      }));
+    } else {
+      setErrorDate((prevDate) => ({
+        ...prevDate,
+        day: '',
+      }));
+    }
+    if (
+      storeDate.dateObject.month === null ||
+      storeDate.dateObject.month === ''
+    ) {
+      // newErrors.push({
+      //   id: 'date',
+      //   text: '',
+      //   // text: 'Заполните месяц',
+      // });
+      setErrorDate((prevDate) => ({
+        ...prevDate,
+        month: 'errorMonth',
+      }));
+    } else {
+      setErrorDate((prevDate) => ({
+        ...prevDate,
+        month: '',
+      }));
+    }
+    if (
+      storeDate.dateObject.year === null ||
+      storeDate.dateObject.year === ''
+    ) {
+      // newErrors.push({
+      //   id: 'date',
+      //   text: '',
+      //   // text: 'Заполните год',
+      // });
+      setErrorDate((prevDate) => ({
+        ...prevDate,
+        year: 'errorYear',
+      }));
+    } else {
+      setErrorDate((prevDate) => ({
+        ...prevDate,
+        year: '',
+      }));
+    }
+    if (
+      storeDate.dateObject.day !== null &&
+      storeDate.dateObject.day !== '' &&
+      storeDate.dateObject.month !== null &&
+      storeDate.dateObject.month !== '' &&
+      storeDate.dateObject.year !== null &&
+      storeDate.dateObject.year !== ''
+    ) {
       const differnce = Math.abs(
-        new Date(new Date() - storeDate).getUTCFullYear() - 1970
+        new Date(new Date() - new Date(storeDate.date)).getUTCFullYear() - 1970
       );
+
       if (differnce < 16) {
         newErrors.push({
           id: 'date',
           text: 'Вам меньше 16 лет',
         });
+        setErrorDate((prevDate) => ({
+          ...prevDate,
+          day: 'errorDay',
+          month: 'errorMonth',
+          year: 'errorYear',
+        }));
       } else {
-        const birthDate = storeDate.toISOString();
+        const birthDate = storeDate.date;
         // Используем обновленное значение немедленно
         const updatedFormData = {
           ...formData,
@@ -272,13 +381,7 @@ const MainInfo = () => {
         setFormData(updatedFormData);
         // Продолжаем валидацию с updatedFormData, если нужно
       }
-    } else {
-      newErrors.push({
-        id: 'date',
-        text: '',
-      });
-    }
-    //пол
+    } //пол
     if (formData.sex.trim() === '') {
       newErrors.push({
         id: 'sex',
@@ -325,6 +428,7 @@ const MainInfo = () => {
             nameFile="applicantPhoto"
             accept=".jpg, .jpeg, .png, .bmp"
             onImageChange={handleAvatarChange}
+            storeImage={formData.avatarFile}
           />
         </div>
         <div className={styles.formbox}>
@@ -393,8 +497,10 @@ const MainInfo = () => {
             <div className={styles.inputWrapper}>
               <FormDate
                 label="Дата рождения"
-                className={getErrorClass('date')}
+                // className={getErrorClass('date')}
                 selectedValue={formData.birthDate}
+                errorDate={errorDate}
+                onChange={handleDateChange}
               />
               {errors.find((error) => error.id === 'date') && (
                 <ErrorMessage
