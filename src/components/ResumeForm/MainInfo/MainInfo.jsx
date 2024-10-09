@@ -116,7 +116,19 @@ const MainInfo = () => {
     const updatedErrors = errors.filter((error) => error.id !== 'date');
     setErrors(updatedErrors);
     setErrorDate({ day: '', month: '', year: '' });
+    setFormData((prevFormData) => ({
+      ...prevFormData,
+      birthDate: storeDate.date,
+    }));
   };
+  useEffect(() => {
+    if (storeDate && storeDate.date) {
+      setFormData((prevFormData) => ({
+        ...prevFormData,
+        birthDate: storeDate.date,
+      }));
+    }
+  }, [storeDate]);
 
   // Забираем состояние FormRadioButton и записываем в состояние FormData
   const handleRadioChange = (name, response) => {

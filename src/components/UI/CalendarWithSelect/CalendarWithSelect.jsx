@@ -6,6 +6,7 @@ import {
   setDay,
   setYear,
   setDateStringDoc,
+  hideCalendar,
 } from '@/store/calendarSlice';
 import { useState, useEffect } from 'react';
 
@@ -17,6 +18,9 @@ const CalendarWithSelect = () => {
   const storeDateObject = useSelector((state) => {
     return state.calendar.dateObject;
   });
+  const showCalendar = useSelector((state) => {
+    return state.calendar.showCalendar;
+  });
 
   const [currentYear, setCurrentYear] = useState(
     storeDateObject.year ? storeDateObject.year : new Date().getFullYear() - 16
@@ -27,9 +31,6 @@ const CalendarWithSelect = () => {
       : new Date().getMonth()
   );
   const [selectedDate, setSelectedDate] = useState(storeDate || new Date());
-  // const [selectedDate, setSelectedDate] = useState(new Date(${storeDateObject.day}-${
-  //   {storeDateObject.day
-  //       }.${localDate.getFullYear()}) || new Date());
 
   const [isOpen, setIsOpen] = useState(false);
   const [isOpenYear, setIsOpenYear] = useState(false);
@@ -70,16 +71,36 @@ const CalendarWithSelect = () => {
     setSelectedDate(date);
     const dateString = date.toISOString();
     dispatch(setDate(dateString));
+    dispatch(
+      setDateStringDoc(
+        `${date.getDate()}.${date.getMonth() + 1}.${date.getFullYear()}`
+      )
+    );
   };
 
   const handleDateClick = (date) => {
     setSelectedDate(date);
-    const day = date.getDate();
+    let day = date.getDate();
     const dateString = date.toISOString();
     dispatch(setDate(dateString));
-    date.length > 1
-      ? dispatch(setDay(String(day)))
-      : dispatch(setDay(String(day).padStart(2, '0')));
+    day.length > 1 ? (day = String(day)) : (day = String(day).padStart(2, '0'));
+    dispatch(setDay(day));
+    // date.length > 1
+    //   ? dispatch(setDay(String(day)))
+    //   : dispatch(setDay(String(day).padStart(2, '0')));
+    if (showCalendar) {
+      let month = date.getMonth();
+      month.length > 1
+        ? (month = String(month + 1))
+        : (month = String(month + 1).padStart(2, '0'));
+      // month.length > 1
+      //   ? dispatch(setMonth(String(month + 1)))
+      //   : dispatch(setMonth(String(month + 1).padStart(2, '0')));
+      dispatch(setMonth(month));
+      dispatch(setYear(date.getFullYear()));
+      dispatch(setDateStringDoc(`${day}.${month}.${date.getFullYear()}`));
+      dispatch(hideCalendar());
+    }
   };
 
   const handleMonthChange = (month) => {

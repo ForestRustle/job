@@ -57,7 +57,6 @@ function FormDate({ label, className, onChange, errorDate }) {
   const handleCalendarBtnClickAll = (e) => {
     e.preventDefault();
     dispatch(showCalendar());
-    dispatch(setDate(null));
   };
 
   const handleInputChange = (field) => (e) => {

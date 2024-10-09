@@ -23,9 +23,7 @@ const ResumeForm = () => {
   const dispatch = useDispatch();
   const page = useSelector(({ page }) => page);
   const calendar = useSelector(({ calendar }) => calendar);
-  const storeDate = useSelector((state) => {
-    return state.calendar;
-  });
+
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (calendarRef.current && !calendarRef.current.contains(event.target)) {
@@ -38,23 +36,6 @@ const ResumeForm = () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
   }, [dispatch]);
-
-  useEffect(() => {
-    if (storeDate.date !== null) {
-      const localDate = new Date(storeDate.date);
-      // dispatch(setDay(localDate.getDate()));
-      // dispatch(setMonth(localDate.getMonth() + 1));
-      // dispatch(setYear(localDate.getFullYear()));
-      // dispatch(
-      //   setDateStringDoc(
-      //     `${localDate.getDate()}.${
-      //       localDate.getMonth() + 1
-      //     }.${localDate.getFullYear()}`
-      //   )
-      // );
-      dispatch(hideCalendar());
-    }
-  }, [storeDate, dispatch]);
 
   return (
     <div className={styles.box}>

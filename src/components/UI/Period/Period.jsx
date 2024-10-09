@@ -86,6 +86,7 @@ function Period({
   };
 
   const validateAndUpdatePeriod = () => {
+    console.log(1);
     const startDate =
       selectedStartYear === ''
         ? ''
