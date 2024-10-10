@@ -529,7 +529,7 @@ const Additional = () => {
               handleFileChange(e, index, 'portfolio');
             }}
           />
-          <FormInput
+          <textarea
             id={`portfolio-description-${index}`}
             label="Описание"
             type="text"
