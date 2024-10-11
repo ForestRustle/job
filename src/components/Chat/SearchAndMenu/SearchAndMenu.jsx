@@ -2,6 +2,7 @@ import { useDispatch } from 'react-redux';
 import styles from './SearchAndMenu.module.scss';
 
 const SearchAndMenu = () => {
+  // usePreventScroll
   // const dispatch = useDispatch();
   const dataChats = [];
 
