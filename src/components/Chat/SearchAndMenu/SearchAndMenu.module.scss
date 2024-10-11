@@ -61,7 +61,7 @@
       height: 628px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 12px;
       .container__chats__message {
          width: 392px;
          min-height: 98px;
@@ -82,10 +82,21 @@
          border-radius: 14px;
          background: $colorItem;
          .chat__avatar {
+            position: relative;
             width: 56px;
             height: 56px;
             border-radius: 30px;
-            background-color: $colorTextSuccess;
+            
+         }
+         .chat__avatar__span {
+            position: absolute;
+            z-index: 10;
+            width: 10px;
+            height: 10px;
+            border-radius: 100px;
+            top: 325px;
+            left: 152px;
+            background-color: blueviolet;
          }
          .chat__content {
             width: 272px;
@@ -111,22 +122,33 @@
                //    @include font(16, $colorTextUnactive, 400);
                // }
             }
-            .chat__content__message {
-               width: 272px;
-               height: 19px;
-               // gap: 28px;
-               padding-right: 64px;
-               font-size: 16;
-               white-space: nowrap;
-               // align-content: center;
-               overflow: hidden;
-               text-overflow: ellipsis;
+            .chat__content__middle {
+               display: flex;
 
-               // @include font(16, $colorTextUnactive, 400);
+               .chat__content__middle__message {
+                  width: 272px;
+                  height: 19px;
+                  // gap: 28px;
+                  padding-right: 64px;
+                  font-size: 16;
+                  white-space: nowrap;
+                  // align-content: center;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+   
+                  // @include font(16, $colorTextUnactive, 400);
+               }
+               .chat__content__middle__net {
+                  width: 16px;
+                  height: 16px;
+                  border-radius: 100px;
+                   background-color: blueviolet;
+               }
             }
+           
             .chat__content__status {
                margin-top: 4px;
-               // @include font(16, $colorTextUnactive, 400);
+               @include font(16, $colorTextUnactive, 400);
                display: none;
             }
             .chat__content__status_invitation {
