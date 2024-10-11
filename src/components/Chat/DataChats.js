@@ -1,7 +1,7 @@
 export const applicantChats = [
    {
       id: 343363644,
-      author: "Сбераналитика",
+      employer: "Сбераналитика",
       resiver: 112,
       responded: true,
       status: null,
@@ -13,7 +13,7 @@ export const applicantChats = [
    },
    {
       id: 67585959,
-      author: "ООО Клиника плюс",
+      employer: "ООО Клиника плюс",
       resiver: 112,
       responded: true,
       status: null,
@@ -25,7 +25,7 @@ export const applicantChats = [
    },
    {
       id: 89567456346346,
-      author: "Юндекс краунд",
+      employer: "Юндекс краунд",
       resiver: 112,
       responded: true,
       status: false,
@@ -37,7 +37,7 @@ export const applicantChats = [
    },
    {
       id: 936688386200,
-      author: "Мой дом",
+      employer: "Мой дом",
       resiver: 112,
       responded: true,
       status: true,
@@ -52,7 +52,7 @@ export const applicantChats = [
 export const employerChats = [
    {
       id: 343363644,
-      author: "Сбераналитика",
+      employer: "Сбераналитика",
       resiver: 112,
       responded: true,
       status: null,
@@ -64,7 +64,7 @@ export const employerChats = [
    },
    {
       id: 936688386200,
-      author: "Мой дом",
+      employer: "Мой дом",
       resiver: 112,
       responded: true,
       status: true,
@@ -76,7 +76,7 @@ export const employerChats = [
    },
    {
       id: 67585959,
-      author: "ООО Клиника плюс",
+      employer: "ООО Клиника плюс",
       resiver: 112,
       responded: true,
       status: null,
@@ -88,7 +88,7 @@ export const employerChats = [
    },
    {
       id: 89567456346346,
-      author: "Юндекс краунд",
+      employer: "Юндекс краунд",
       resiver: 112,
       responded: true,
       status: false,

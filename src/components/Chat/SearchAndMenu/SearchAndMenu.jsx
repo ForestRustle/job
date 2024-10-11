@@ -4,18 +4,30 @@ import { useDispatch, useSelector } from 'react-redux';
 import styles from './SearchAndMenu.module.scss';
 import { applicantChats, employerChats } from '../DataChats'
 import { useEffect } from 'react';
-import { setAllChats } from '@/store/chatsSlice';
+import { setAllChats, setCurrentChat } from '@/store/chatsSlice';
 
 const SearchAndMenu = () => {
   const mode = useSelector(({ mode }) => mode); 
   // usePreventScroll
   const dispatch = useDispatch();
   const chatsData = mode === true ? applicantChats : employerChats;
+  const dataChats = useSelector(state => state.userChats.allChats);
+  const currentChat = useSelector(state => state.userChats.currentChat);
 
   useEffect(() => {
     dispatch(setAllChats(chatsData));
   }, [chatsData])
-  const dataChats = useSelector(state => state.userChats.allChats);
+
+  const hendleSelectChat = (id) => {
+    const newCurrentChat = chatsData.find(el => el.id === id);
+    console.log(id);
+    console.log(newCurrentChat);
+    dispatch(setCurrentChat(newCurrentChat));
+  }
+
+  // useEffect(() => {
+
+  // }, [dispatch])
 
   return <div className={styles.container}>
     <form className={styles.container__input}>
@@ -27,14 +39,15 @@ const SearchAndMenu = () => {
       
       {dataChats.length === 0? <p className={styles.container__chats__message}>У Вас нет начатых диалогов</p>:
         dataChats.map((chat) => {
-
+          const id = chat.id;
+          
           return (
-            <div className={styles.chat} key={chat.id}>
+            <div className={id === currentChat.id ? `${styles.chat} ${styles.chat_active}` : styles.chat} key={chat.id} onClick={() => hendleSelectChat(id)}>
               <img className={styles.chat__avatar} src={chat.avatarUrl} alt='avatar'/>
               <p className={styles.chat__avatar__span}></p>
               <div className={styles.chat__content}>
                 <div className={styles.chat__content__title}>
-                  <h3 className={styles.chat__content__title__header}>{chat.author}</h3>
+                  <h3 className={styles.chat__content__title__header}>{chat.employer}</h3>
                 <p className={styles.chat__content__title__time}>{chat.time}</p>
                 </div>
                 <div className={chat.lastMessage.length === 0? styles.hidden : styles.chat__content__middle}>

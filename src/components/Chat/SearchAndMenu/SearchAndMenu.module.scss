@@ -62,6 +62,7 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
+      
       .container__chats__message {
          width: 392px;
          min-height: 98px;
@@ -81,6 +82,7 @@
          padding: 16px;
          border-radius: 14px;
          background: $colorItem;
+         cursor: pointer;
          .chat__avatar {
             position: relative;
             width: 56px;
@@ -137,7 +139,6 @@
                   // align-content: center;
                   overflow: hidden;
                   text-overflow: ellipsis;
-   
                   // @include font(16, $colorTextUnactive, 400);
                }
                .chat__content__middle__net {
@@ -147,14 +148,11 @@
                    background-color: $colorCircleActive;
                }
             }
-           
             .chat__content__status {
                width: 252px;
                height: 19px;
-
                margin-top: 4px;
-               @include font(16, $colorTextUnactive, 400);
-               // display: none;
+               @include font(16, $colorCircleActive, 400);
             }
             .chat__content__status_invitation {
                color: $colorTextSuccess;
@@ -163,6 +161,9 @@
                color: $colorTextError;
             }
          }
+      }
+      .chat_active {
+         background: $colorIconBackground;
       }
    }
 }
