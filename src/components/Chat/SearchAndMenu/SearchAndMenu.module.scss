@@ -89,14 +89,16 @@
             
          }
          .chat__avatar__span {
-            position: absolute;
+            // position: absolute;
             z-index: 10;
             width: 10px;
             height: 10px;
             border-radius: 100px;
-            top: 325px;
-            left: 152px;
-            background-color: blueviolet;
+            // top: 325px;
+            // left: 152px;
+            margin-left: -26px;
+            margin-top: 45px;
+            background-color: $colorTextSuccess;
          }
          .chat__content {
             width: 272px;
@@ -142,14 +144,17 @@
                   width: 16px;
                   height: 16px;
                   border-radius: 100px;
-                   background-color: blueviolet;
+                   background-color: $colorCircleActive;
                }
             }
            
             .chat__content__status {
+               width: 252px;
+               height: 19px;
+
                margin-top: 4px;
                @include font(16, $colorTextUnactive, 400);
-               display: none;
+               // display: none;
             }
             .chat__content__status_invitation {
                color: $colorTextSuccess;

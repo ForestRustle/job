@@ -1,8 +1,8 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice, current } from '@reduxjs/toolkit';
 
 const initialState = {
-  allChats: [],
-
+   allChats: [],
+   currentChat: {},
 };
 
 const UserChatsSlice = createSlice({
@@ -12,9 +12,12 @@ const UserChatsSlice = createSlice({
     setAllChats: (state, action) => {
       state.allChats = action.payload;
     },
+    setCurrentChat: (state, action) => {
+      state.currentChat = action.payload;
+    },
   },
 });
 
-export const { setAllChats } = UserChatsSlice.actions;
+export const { setAllChats, setCurrentChat } = UserChatsSlice.actions;
 
 export default UserChatsSlice.reducer;
