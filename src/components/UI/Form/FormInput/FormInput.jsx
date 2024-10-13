@@ -13,6 +13,7 @@ function FormInput({
   pattern,
   size,
   accept,
+  maxLength,
   min,
   max,
   placeholder,
@@ -28,8 +29,13 @@ function FormInput({
   const handleInputChange = (e) => {
     let newValue = e.target.value;
     const trimmedValue = newValue.trim();
-
-    if (inputName === 'phone') {
+    if (type === 'text') {
+      if (newValue.length > 0) {
+        newValue = newValue.replace(/\s{2,}/g, ' ');
+        newValue = newValue[0].toUpperCase() + newValue.slice(1);
+      }
+    }
+    if (inputName === 'tel') {
       const phonePattern = '+7 (000) 000 00 00';
       const inputValue = newValue.replace(/\D/g, '');
       let formattedValue = '+7 (';
@@ -62,14 +68,14 @@ function FormInput({
 
   const handleFocus = () => {
     setIsFocused(true);
-    if (inputName === 'phone' && !inputValue) {
+    if (inputName === 'tel' && !inputValue) {
       setInputValue('+7 (');
     }
   };
 
   const handleBlur = () => {
     setIsFocused(false);
-    if (inputName === 'phone' && inputValue === '+7 (') {
+    if (inputName === 'tel' && inputValue === '+7 (') {
       setInputValue('');
     }
   };
@@ -93,20 +99,20 @@ function FormInput({
       ? `${styles.input} ${styles.padding} ${className}`
       : `${styles.input} ${className}`,
     id,
-    type: inputName === 'phone' ? 'tel' : type,
+    type: inputName === 'tel' ? 'tel' : type,
     name: inputName,
     max,
     min,
-    pattern: inputName === 'phone' ? regexPhone : pattern,
+    pattern: inputName === 'tel' ? regexPhone : pattern,
     size,
     accept,
-    placeholder: isFocused && inputName === 'phone' ? '' : placeholder,
+    placeholder: isFocused && inputName === 'tel' ? '' : placeholder,
     disabled,
     value: inputValue,
     onChange: handleInputChange,
     onFocus: handleFocus,
     onBlur: handleBlur,
-    maxLength: inputName === 'phone' ? 18 : undefined,
+    maxLength: inputName === 'tel' ? 18 : undefined,
     onKeyDown: handleKeyDown,
   };
 
@@ -126,7 +132,9 @@ function FormInput({
         <div className={styles.container}>
           <input
             {...inputProps}
-            className={`${inputProps.className} ${styles.inputCustom}`}
+            className={`${inputProps.className} ${styles.inputCustom} ${
+              type === 'number' && styles.number_input
+            }`}
           />
           <span className={styles.customPlaceholder}>{limit}</span>
           {isClean && (

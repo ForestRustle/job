@@ -345,22 +345,24 @@ const GeneralInfo = () => {
               <FormInput
                 limit="от"
                 id="salary"
-                type="text"
+                type="number"
                 inputName="salaryMin"
                 value={formData.salaryMin}
                 onChange={handleInputChange}
-                className={getErrorClass('salaryMin')}
+                className={getErrorClass('salary')}
+                pattern={regexSalary}
               />
               <FormInput
                 // limit="до"
                 id="salary"
-                type="text"
+                type="number"
                 inputName="salaryMax"
                 placeholder="до, &#x20bd;"
                 // placeholder=", &#x20bd;"
                 value={formData.salaryMax}
+                pattern={regexSalary}
                 onChange={handleInputChange}
-                className={getErrorClass('salaryMax')}
+                className={getErrorClass('salary')}
               />
             </div>
           </div>
@@ -412,6 +414,7 @@ const GeneralInfo = () => {
             disabled={disabledCity}
             id="address"
             selectedInfo={formData.checkedAddress}
+            className={getErrorClass('address')}
             onChange={(value) =>
               setFormData((prevFormData) => ({
                 ...prevFormData,

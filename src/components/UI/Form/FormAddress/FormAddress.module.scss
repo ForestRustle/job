@@ -1,5 +1,5 @@
-@import "@/template";
-@import "@/variables";
+@import '@/template';
+@import '@/variables';
 
 .addressBlock {
   display: flex;
@@ -50,13 +50,15 @@
       padding: 8px 16px;
       height: 46px;
       padding-right: 40px;
-      display: flex;
-      @include flex(row, space-between, center);
-
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      display: block;
       background-color: $colorInput;
       border: 0.5px solid $colorInput;
       border-radius: 10px;
       @include font(16px, $colorText, 400);
+      line-height: 30px;
       text-align: left;
       appearance: none;
       cursor: pointer;
@@ -75,7 +77,7 @@
     }
 
     .select__arrow {
-      content: "";
+      content: '';
       position: absolute;
       right: 23px;
       top: 39%;
@@ -126,7 +128,7 @@
     width: 100%;
     display: flex;
     @include flex(row, space-between, center);
-
+    gap: 5px;
     background-color: $colorBackgroundForm;
     @include font(16px, $colorText, 400);
     line-height: 19.2px;
@@ -141,6 +143,7 @@
       background-color: $colorCheckboxActive;
       cursor: pointer;
     }
+
     .deletebtn {
       display: flex;
       @include flex(column, center, center);
@@ -149,10 +152,14 @@
     }
     .item {
       padding: 12px 0;
+      max-width: 302px;
       width: 100%;
       @include font(16px, $colorText, 400);
       line-height: 19.2px;
       text-align: left;
+      white-space: normal;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
     }
   }
 }
@@ -164,4 +171,7 @@
   > div:nth-child(1) {
     max-width: 392px;
   }
+}
+.errorBorder {
+  border-color: $colorInputBorderError !important;
 }

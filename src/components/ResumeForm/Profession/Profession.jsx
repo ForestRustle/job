@@ -151,7 +151,7 @@ const Profession = () => {
             limit="от"
             id="salary"
             label="Заработная плата"
-            type="text"
+            type="number"
             pattern={regexSalary}
             inputName="salary"
             value={formData.salary}

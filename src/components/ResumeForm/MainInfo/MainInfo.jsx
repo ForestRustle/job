@@ -246,11 +246,6 @@ const MainInfo = () => {
         id: 'email',
         text: 'Некорректное значение в поле: подряд два дефиса',
       });
-    } else if (formData.email.includes('--')) {
-      newErrors.push({
-        id: 'email',
-        text: 'Некорректное значение в поле: подряд два дефиса',
-      });
     } else if (formData.email.includes('——') || formData.email.includes('––')) {
       newErrors.push({
         id: 'email',
@@ -277,18 +272,18 @@ const MainInfo = () => {
     //phone
     if (formData.phone.trim() === '') {
       newErrors.push({
-        id: 'phone',
+        id: 'tel',
         text: '',
       });
     } else if (!regexPhone.test(formData.phone)) {
       newErrors.push({
-        id: 'phone',
+        id: 'tel',
         text: 'Некорректное значение в поле',
       });
     }
     if (formData.phone.length !== 18) {
       newErrors.push({
-        id: 'phone',
+        id: 'tel',
         text: 'Заполните поле полностью',
       });
     }
@@ -564,18 +559,18 @@ const MainInfo = () => {
           </div>
           <div className={styles.inputWrapper}>
             <FormInput
-              id="phone"
+              id="tel"
               label="Номер телефона"
-              type="phone"
-              inputName="phone"
+              type="tel"
+              inputName="tel"
               placeholder="+7 (777) 777 77 77"
               value={formData.phone}
               onChange={handleInputChange}
-              className={getErrorClass('phone')}
+              className={getErrorClass('tel')}
             />
-            {errors.find((error) => error.id === 'phone') && (
+            {errors.find((error) => error.id === 'tel') && (
               <ErrorMessage
-                text={errors.find((error) => error.id === 'phone').text}
+                text={errors.find((error) => error.id === 'tel').text}
               />
             )}
           </div>
