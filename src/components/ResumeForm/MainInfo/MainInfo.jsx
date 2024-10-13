@@ -297,13 +297,20 @@ const MainInfo = () => {
         text: '',
       });
     }
-    if (formData.phone.length !== 18) {
+    if (formData.phone.length < 18) {
       newErrors.push({
         id: 'tel',
         text: errorMinSymbols(11),
         // text: 'Заполните поле полностью',
       });
-    } else if (!regexPhone.test(formData.phone)) {
+    } else if (formData.phone.length > 18) {
+      newErrors.push({
+        id: 'tel',
+        text: errorMaxSymbols(11),
+        // text: 'Заполните поле полностью',
+      });
+    }
+    if (!regexPhone.test(formData.phone)) {
       newErrors.push({
         id: 'tel',
         text: errorSymbol,

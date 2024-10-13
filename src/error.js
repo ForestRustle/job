@@ -1,3 +1,5 @@
+export const errorEmpty = `Заполните поле`;
+
 export const errorMinSymbols = (amount) => {
   return `Введите не менее ${amount} символов`;
 };
@@ -24,6 +26,4 @@ export const errorUserAge = `Вам меньше 16 лет`;
 export const errorChoice = `Значение не выбрано`;
 export const errorEndYear = `Выберите год окончания`;
 export const errorEducationLevel = `Выберите уровень образования`;
-export const error = ``;
-export const error = ``;
-export const error = ``;
+export const errorUrlFormat = `Введите ссылку в формате URL`;

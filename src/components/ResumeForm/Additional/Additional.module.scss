@@ -153,8 +153,6 @@
   }
 }
 
-
-
 .label__wrap {
   font-size: 16px;
   font-weight: 500;
@@ -250,15 +248,14 @@
   }
 }
 
-
 .removeFileButton {
-  background-color: transparent; 
-  border: none; 
-  cursor: pointer; 
-  margin-left: 5px; 
-  padding: 0; 
-  display: inline-flex; 
-  align-items: center; 
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  margin-left: 5px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
   justify-items: center;
 }
 
@@ -280,18 +277,18 @@
   resize: none;
   box-sizing: border-box;
 
-    &:active {
-      border: 0.5px solid $colorInputBorderActive;
-    }
-    &:focus {
-      outline: none;
-      border: 0.5px solid $colorInputBorderActive;
-    }
+  &:active {
+    border: 0.5px solid $colorInputBorderActive;
+  }
+  &:focus {
+    outline: none;
+    border: 0.5px solid $colorInputBorderActive;
+  }
 }
 
 .errorInput {
   border-color: $colorInputBorderError !important;
-  color: #ff0000;
+  // color: #ff0000;
 }
 
 .inputWrapper {

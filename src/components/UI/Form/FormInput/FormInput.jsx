@@ -29,6 +29,9 @@ function FormInput({
   const handleInputChange = (e) => {
     let newValue = e.target.value;
     const trimmedValue = newValue.trim();
+    if (trimmedValue === '') {
+      newValue = newValue.trim();
+    }
     if (type === 'text') {
       if (newValue.length > 0) {
         newValue = newValue.replace(/\s{2,}/g, ' ');

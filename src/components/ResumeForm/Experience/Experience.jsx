@@ -8,7 +8,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { addWorkPlace } from '@/store/workPlaceSlice';
 import { updatePage3 } from '@/store/resumeDataSlice';
 import styles from './Experience.module.scss';
-import { regexProfessionEducationWork, regexText } from '@/regex';
+import { regexLetterNumberSymbol, regexText } from '@/regex';
 import { errorMaxSymbols, errorMinSymbols, errorSymbol } from '@/error';
 
 const Experience = () => {
@@ -131,7 +131,7 @@ const Experience = () => {
       }
       if (
         workPeriod.company_name &&
-        (!regexProfessionEducationWork.test(workPeriod.company_name) ||
+        (!regexLetterNumberSymbol.test(workPeriod.company_name) ||
           !regexText.test(workPeriod.company_name))
       ) {
         newErrors.push({
@@ -149,7 +149,7 @@ const Experience = () => {
       }
       if (
         workPeriod.profession &&
-        (!regexProfessionEducationWork.test(workPeriod.profession) ||
+        (!regexLetterNumberSymbol.test(workPeriod.profession) ||
           !regexText.test(workPeriod.profession))
       ) {
         newErrors.push({
@@ -185,7 +185,7 @@ const Experience = () => {
       }
       if (
         workPeriod.responsibilities &&
-        (!regexProfessionEducationWork.test(workPeriod.responsibilities) ||
+        (!regexLetterNumberSymbol.test(workPeriod.responsibilities) ||
           !regexText.test(workPeriod.responsibilities))
       ) {
         newErrors.push({
@@ -210,7 +210,7 @@ const Experience = () => {
       }
       if (
         workPeriod.achievements &&
-        (!regexProfessionEducationWork.test(workPeriod.achievements) ||
+        (!regexLetterNumberSymbol.test(workPeriod.achievements) ||
           !regexText.test(workPeriod.achievements))
       ) {
         newErrors.push({

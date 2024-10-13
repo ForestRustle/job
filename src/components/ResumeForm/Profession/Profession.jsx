@@ -7,7 +7,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { updatePage1 } from '@/store/resumeDataSlice';
 import styles from './Profession.module.scss';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
-import { regexProfessionEducationWork, regexText, regexSalary } from '@/regex';
+import { regexLetterNumberSymbol, regexText, regexSalary } from '@/regex';
 import { errorMaxSymbols, errorSymbol } from '@/error';
 
 const Profession = () => {
@@ -70,7 +70,7 @@ const Profession = () => {
         text: '',
       });
     } else if (
-      !regexProfessionEducationWork.test(formData.profession) ||
+      !regexLetterNumberSymbol.test(formData.profession) ||
       !regexText.test(formData.profession)
     ) {
       newErrors.push({
@@ -135,7 +135,7 @@ const Profession = () => {
           <FormInput
             id="profession"
             label="Профессия"
-            pattern={regexProfessionEducationWork}
+            pattern={regexLetterNumberSymbol}
             type="text"
             inputName="profession"
             value={formData.profession}

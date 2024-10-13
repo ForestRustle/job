@@ -17,4 +17,6 @@ export const regexCity = /^[a-zA-Zа-яА-ЯЁё0-9\s-]*$/;
 export const regexPhone = /^\+7 \((?!000)\d{3}\) \d{3} \d{2} \d{2}$/;
 export const regexSalary = /^\d+$/;
 export const regexProfessionEducationWork =
-  /^[A-Za-zА-Яа-яЁё0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?]*$/;
+  /^[A-Za-zА-Яа-яЁё0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?«»]*$/;
+export const regexLetterNumberSymbol =
+  /^[A-Za-zА-Яа-яЁё0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?«»]*$/;
