@@ -35,7 +35,7 @@ function FormInput({
         newValue = newValue[0].toUpperCase() + newValue.slice(1);
       }
     }
-    if (inputName === 'tel') {
+    if (type === 'tel') {
       const phonePattern = '+7 (000) 000 00 00';
       const inputValue = newValue.replace(/\D/g, '');
       let formattedValue = '+7 (';
@@ -99,20 +99,20 @@ function FormInput({
       ? `${styles.input} ${styles.padding} ${className}`
       : `${styles.input} ${className}`,
     id,
-    type: inputName === 'tel' ? 'tel' : type,
+    type: type === 'tel' ? 'tel' : type,
     name: inputName,
     max,
     min,
     pattern: inputName === 'tel' ? regexPhone : pattern,
     size,
     accept,
-    placeholder: isFocused && inputName === 'tel' ? '' : placeholder,
+    placeholder: isFocused && type === 'tel' ? '' : placeholder,
     disabled,
     value: inputValue,
     onChange: handleInputChange,
     onFocus: handleFocus,
     onBlur: handleBlur,
-    maxLength: inputName === 'tel' ? 18 : undefined,
+    maxLength: type === 'tel' ? 18 : undefined,
     onKeyDown: handleKeyDown,
   };
 

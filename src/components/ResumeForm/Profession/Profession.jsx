@@ -1,5 +1,5 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import FormButton from '@/components/UI/Form/FormButton/FormButton';
 import FormInput from '@/components/UI/Form/FormInput/FormInput';
 import FormCheckbox from '@/components/UI/Form/FormCheckbox/FormCheckbox';
@@ -8,11 +8,9 @@ import { updatePage1 } from '@/store/resumeDataSlice';
 import styles from './Profession.module.scss';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 import { regexProfessionEducationWork, regexText, regexSalary } from '@/regex';
+import { errorMaxSymbols, errorSymbol } from '@/error';
 
 const Profession = () => {
-  // const regexProfession =
-  //   /^[A-Za-zА-Яа-яЁё0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?]*$/;
-  // const regexSalary = /^\d+$/;
   const dispatch = useDispatch();
   const storeData = useSelector((state) => state.resumeData.page1);
   const [formData, setFormData] = useState({
@@ -77,26 +75,33 @@ const Profession = () => {
     ) {
       newErrors.push({
         id: 'profession',
-        text: 'Некорректное значение в поле',
+        text: errorSymbol,
+        // text: 'Некорректное значение в поле',
       });
     }
     if (formData.profession.length > 100) {
       newErrors.push({
         id: 'profession',
-        text: 'Введите не более 100 символов',
+        text: errorMaxSymbols(100),
+        // text: 'Введите не более 100 символов',
       });
     }
     // зарплата
     if (formData.salary.trim() !== '') {
+      if (!regexSalary.test(formData.salary)) {
+        newErrors.push({
+          id: 'salary',
+          text: errorSymbol,
+          // text: 'Некорректное значение в поле',
+        });
+      }
       if (
-        !regexSalary.test(formData.salary) ||
         parseInt(formData.salary) > 2147483647 ||
         formData.salary.length > 10
-        // ||         parseInt(formData.salary) < 40000
       ) {
         newErrors.push({
           id: 'salary',
-          text: 'Некорректное значение в поле',
+          text: errorMaxSymbols(10),
         });
       }
     }
@@ -110,10 +115,7 @@ const Profession = () => {
     if (e && e.preventDefault) {
       e.preventDefault();
     }
-
     const isValid = validateForm();
-    // const isValid = true;
-
     if (isValid) {
       dispatch(updatePage1(formData));
     }

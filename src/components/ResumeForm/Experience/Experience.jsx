@@ -9,6 +9,7 @@ import { addWorkPlace } from '@/store/workPlaceSlice';
 import { updatePage3 } from '@/store/resumeDataSlice';
 import styles from './Experience.module.scss';
 import { regexProfessionEducationWork, regexText } from '@/regex';
+import { errorMaxSymbols, errorMinSymbols, errorSymbol } from '@/error';
 
 const Experience = () => {
   const dispatch = useDispatch();
@@ -117,13 +118,15 @@ const Experience = () => {
       ) {
         newErrors.push({
           id: `company_name_${index}`,
-          text: 'Удалите дефисы в начале и конце строки',
+          text: errorSymbol + ': дефис вначале или конце строки',
+          // text: 'Удалите дефисы в начале и конце строки',
         });
       }
       if (workPeriod.company_name && workPeriod.company_name.length > 100) {
         newErrors.push({
           id: `company_name_${index}`,
-          text: 'Введите не более 100 символов',
+          text: errorMaxSymbols(100),
+          // text: 'Введите не более 100 символов',
         });
       }
       if (
@@ -133,7 +136,8 @@ const Experience = () => {
       ) {
         newErrors.push({
           id: `company_name_${index}`,
-          text: 'Некорректное значение в поле',
+          text: errorSymbol,
+          // text: 'Некорректное значение в поле',
         });
       }
       // profession
@@ -150,13 +154,13 @@ const Experience = () => {
       ) {
         newErrors.push({
           id: `profession_${index}`,
-          text: 'Некорректное значение в поле',
+          text: errorSymbol,
         });
       }
       if (workPeriod.profession && workPeriod.profession.length > 100) {
         newErrors.push({
           id: `profession_${index}`,
-          text: 'Введите не более 100 символов',
+          text: errorMaxSymbols(100),
         });
       }
       if (
@@ -165,7 +169,8 @@ const Experience = () => {
       ) {
         newErrors.push({
           id: `responsibilities_${index}`,
-          text: 'Введите не менее 50 символов',
+          text: errorMinSymbols(50),
+          // text: 'Введите не менее 50 символов',
         });
       }
       if (
@@ -174,7 +179,8 @@ const Experience = () => {
       ) {
         newErrors.push({
           id: `responsibilities_${index}`,
-          text: 'Введите не более 1000 символов',
+          text: errorMaxSymbols(1000),
+          // text: 'Введите не более 1000 символов',
         });
       }
       if (
@@ -184,19 +190,22 @@ const Experience = () => {
       ) {
         newErrors.push({
           id: `responsibilities_${index}`,
-          text: 'Некорректное значение в поле',
+          text: errorSymbol,
+          // text: 'Некорректное значение в поле',
         });
       }
       if (workPeriod.achievements && workPeriod.achievements.length < 50) {
         newErrors.push({
           id: `achievements_${index}`,
-          text: 'Введите не менее 50 символов',
+          text: errorMinSymbols(50),
+          // text: 'Введите не менее 50 символов',
         });
       }
       if (workPeriod.achievements && workPeriod.achievements.length > 1000) {
         newErrors.push({
           id: `achievements_${index}`,
-          text: 'Введите не более 1000 символов',
+          text: errorMaxSymbols(1000),
+          // text: 'Введите не более 1000 символов',
         });
       }
       if (
@@ -206,7 +215,8 @@ const Experience = () => {
       ) {
         newErrors.push({
           id: `achievements_${index}`,
-          text: 'Некорректное значение в поле',
+          text: errorSymbol,
+          // text: 'Некорректное значение в поле',
         });
       }
     });
@@ -216,7 +226,6 @@ const Experience = () => {
   };
 
   const handleNext = () => {
-    // const isValid = true;
     const isValid = validateForm();
     if (isValid) {
       dispatch(updatePage3(formData));
