@@ -99,8 +99,12 @@ function FormInput({
 
   const inputProps = {
     className: isClean
-      ? `${styles.input} ${styles.padding} ${className}`
-      : `${styles.input} ${className}`,
+      ? `${styles.input} ${styles.padding} ${className} ${
+          type === 'number' && styles.number_input
+        }`
+      : `${styles.input} ${className} ${
+          type === 'number' && styles.number_input
+        }`,
     id,
     type: type === 'tel' ? 'tel' : type,
     name: inputName,
@@ -135,9 +139,7 @@ function FormInput({
         <div className={styles.container}>
           <input
             {...inputProps}
-            className={`${inputProps.className} ${styles.inputCustom} ${
-              type === 'number' && styles.number_input
-            }`}
+            className={`${inputProps.className} ${styles.inputCustom} `}
           />
           <span className={styles.customPlaceholder}>{limit}</span>
           {isClean && (

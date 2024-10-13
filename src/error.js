@@ -27,3 +27,32 @@ export const errorChoice = `Значение не выбрано`;
 export const errorEndYear = `Выберите год окончания`;
 export const errorEducationLevel = `Выберите уровень образования`;
 export const errorUrlFormat = `Введите ссылку в формате URL`;
+export const errorTaxNumberFormat =
+  'Некорретно введен налоговый номер (10-12 цифр)';
+export const errorMaxSalary = (amount) => {
+  return `Максимальное значение поля ${amount}`;
+};
+export const errorDifference = `Значение «до» не может превышать значение «от»`;
+export const errorExperienceRange = (firstCount, secondCount) => {
+  return `Введите значение от ${firstCount} до ${secondCount}`;
+};
+
+// import {
+//   errorEmpty,
+//   errorExperienceRange,
+//   errorFileFormat,
+//   errorFileSize,
+//   errorPhoneFormat,
+//   errorEmailFormat,
+//   errorMaxSalary,
+//   errorMaxSymbols,
+//   errorUserAge,
+//   errorMinSymbols,
+//   errorEndYear,
+//   errorChoice,
+//   errorEducationLevel,
+//   errorUrlFormat,
+//   errorTaxNumberFormat,
+//   errorDifference,
+//   errorSymbol,
+// } from '@/error';

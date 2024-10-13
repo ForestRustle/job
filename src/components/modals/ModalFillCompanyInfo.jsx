@@ -16,6 +16,15 @@ import {
   regexUrl,
   regexProfessionEducationWork,
 } from '@/regex';
+import {
+  errorEmpty,
+  errorMaxSymbols,
+  errorMinSymbols,
+  errorSymbol,
+  errorTaxNumberFormat,
+  errorPhoneFormat,
+  errorUrlFormat,
+} from '@/error';
 
 const ModalFillCompanyInfo = ({ open, handleNext }) => {
   usePreventScroll(open);
@@ -151,53 +160,55 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
     //   /^(?=.{6,})[a-zA-Z0-9](?:[a-zA-Z0-9._%+-]*[a-zA-Z0-9])?@[a-zA-Z0-9]+\.[a-zA-Z0-9]{2,254}$/;
     const newErrors = {
       companyName: !companyName
-        ? 'Поле не заполнено'
+        ? errorEmpty
         : !regexProfessionEducationWork.test(companyName)
-        ? 'Некорректное значение в поле'
+        ? errorSymbol
         : companyName.startsWith('-') || companyName.endsWith('-')
-        ? 'Удалите дефис вначале или конце строки'
+        ? errorSymbol + ': дефис в начале или конце'
         : companyName.length > 100
-        ? 'Введите менее 100 символов'
+        ? errorMaxSymbols(100)
         : '',
       taxNumber: !taxNumber
-        ? 'Поле не заполнено'
+        ? errorEmpty
         : !regexTaxNum.test(taxNumber)
-        ? 'Некорретно введен налоговый номер (10-12 цифр)'
+        ? errorTaxNumberFormat
         : taxNumber.length < 12
-        ? 'Заполните налоговый номер полностью'
+        ? errorMinSymbols(10)
         : '',
-      companyAddress: !companyAddress ? 'Поле не заполнено' : '',
-      website: !website
-        ? ''
-        : !regexUrl.test(website)
-        ? 'Неправильный формат ссылки'
-        : '',
+      companyAddress: !companyAddress ? errorEmpty : '',
+      website: !website ? '' : !regexUrl.test(website) ? errorUrlFormat : '',
       email: !email
-        ? 'Поле не заполнено'
+        ? errorEmpty
         : email.includes('--')
-        ? 'Некорректное значение в поле: подряд два дефиса'
+        ? errorSymbol + ': подряд два дефиса'
         : email.includes('——')
-        ? 'Некорректное значение в поле: подряд два тире'
+        ? errorSymbol + ': подряд два тире'
         : email.includes('––')
-        ? 'Некорректное значение в поле: подряд два тире'
+        ? errorSymbol + ': подряд два тире'
         : email.includes('__')
-        ? 'Некорректное значение в поле: подряд два нижних подчеркивания'
+        ? errorSymbol + ': подряд два __'
         : !regexEmail.test(email)
-        ? 'Некорректное значение в поле'
-        : email.length > 254 || email.length < 6
-        ? 'Введите не менее 6 и не более 254 символов'
+        ? errorSymbol
+        : email.length < 6
+        ? errorMinSymbols(6)
+        : email.length > 254
+        ? errorMaxSymbols(254)
         : '',
-      tel: !phone
-        ? 'Поле не заполнено'
+      phone: !phone
+        ? errorEmpty
+        : phone.length < 18
+        ? errorMinSymbols(11)
+        : phone.length > 18
+        ? errorMaxSymbols(11)
         : !regexPhone.test(phone)
-        ? 'Номер телефона должен содержать только цифры и минимум 11 цифр'
+        ? errorPhoneFormat
         : '',
       description: !description
-        ? 'Поле не заполнено'
+        ? errorEmpty
         : description.length < 50
-        ? 'Введите не менее 50 символов'
+        ? errorMinSymbols(50)
         : description.length > 1000
-        ? 'Введите не более 50 символов'
+        ? errorMaxSymbols(1000)
         : '',
     };
 
@@ -258,7 +269,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                 {showErrors && errors.companyName && (
                   <ErrorMessage
                     text={
-                      errors.companyName === 'Поле не заполнено'
+                      errors.companyName === errorEmpty
                         ? ''
                         : errors.companyName
                     }
@@ -291,9 +302,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                 {showErrors && errors.taxNumber && (
                   <ErrorMessage
                     text={
-                      errors.taxNumber === 'Поле не заполнено'
-                        ? ''
-                        : errors.taxNumber
+                      errors.taxNumber === errorEmpty ? '' : errors.taxNumber
                     }
                   />
                   // <div className={styles.errorMessage}>
@@ -332,7 +341,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                 {showErrors && errors.companyAddress && (
                   <ErrorMessage
                     text={
-                      errors.companyAddress === 'Поле не заполнено'
+                      errors.companyAddress === errorEmpty
                         ? ''
                         : errors.companyAddress
                     }
@@ -363,11 +372,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                 />
                 {showErrors && errors.website && (
                   <ErrorMessage
-                    text={
-                      errors.website === 'Поле не заполнено'
-                        ? ''
-                        : errors.website
-                    }
+                    text={errors.website === errorEmpty ? '' : errors.website}
                   />
                   // <div className={styles.errorMessage}>
                   //   <img
@@ -393,9 +398,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                 />
                 {showErrors && errors.email && (
                   <ErrorMessage
-                    text={
-                      errors.email === 'Поле не заполнено' ? '' : errors.email
-                    }
+                    text={errors.email === errorEmpty ? '' : errors.email}
                   />
                   // <div className={styles.errorMessage}>
                   //   <img
@@ -427,16 +430,14 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                   inputName="tel"
                   placeholder="+7 (777) 777 77 77"
                   value={phone}
-                  onChange={handleFieldChange('tel', setPhone)}
+                  onChange={handleFieldChange('phone', setPhone)}
                   className={`${styles.formInput} ${
-                    showErrors && errors.tel ? styles.errorBorder : ''
+                    showErrors && errors.phone ? styles.errorBorder : ''
                   }`}
                 />
                 {showErrors && errors.phone && (
                   <ErrorMessage
-                    text={
-                      errors.phone === 'Поле не заполнено' ? '' : errors.phone
-                    }
+                    text={errors.phone === errorEmpty ? '' : errors.phone}
                   />
                   // <div className={styles.errorMessage}>
                   //   <img
@@ -461,7 +462,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                 {showErrors && errors.description && (
                   <ErrorMessage
                     text={
-                      errors.description === 'Поле не заполнено'
+                      errors.description === errorEmpty
                         ? ''
                         : errors.description
                     }

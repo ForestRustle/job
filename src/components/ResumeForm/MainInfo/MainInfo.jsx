@@ -22,6 +22,7 @@ import {
   errorEmailFormat,
   errorMaxSymbols,
   errorMinSymbols,
+  errorPhoneFormat,
   errorSymbol,
   errorUserAge,
 } from '@/error';
@@ -313,7 +314,7 @@ const MainInfo = () => {
     if (!regexPhone.test(formData.phone)) {
       newErrors.push({
         id: 'tel',
-        text: errorSymbol,
+        text: errorPhoneFormat,
         // text: 'Некорректное значение в поле',
       });
     }
