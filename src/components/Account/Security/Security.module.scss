@@ -37,7 +37,7 @@
   font-family: $font; // Шрифт
   font-size: 16px; // Размер шрифта
   font-weight: 400; // Нормальное начертание
-  border: none; // Убираем рамку
+  border: 1px solid transparent; /* Установите прозрачную границу */
   outline: none; // Убираем обводку
   width: 100%; // Полная ширина
   border-radius: 10px; // Скругление углов
@@ -45,13 +45,19 @@
   max-width: 392px; // Максимальная ширина
   height: 46px; // Высота
   padding: 8px 16px; // Внутренние отступы
+  box-sizing: border-box;
 
   &.placeholder {
     color: #0a0a0a;
   }
 
   &.error {
-    border-color: rgb(213, 39, 39); // Цвет рамки при ошибке
+    border-color: rgb(213, 39, 39); 
+  }
+
+
+  &:focus {
+    border: 1px solid #2f2cf7;
   }
 }
 
@@ -288,25 +294,64 @@
 background-color: #0a0a0a;
 }
 .customTextTooltip {
-  font-size: 28px;
+  font-size: 14px;
   font-weight: 400;
   line-height: 19.2px;
   text-align: left;
 }
 .customImgTooltip {
   position: absolute;
-  left: -38px; // Расположение иконок
+  left: -38px; 
   margin-top: -14px;
 }
+
+
+.customTooltip ul {
+  padding-left: 8px;    // Отступ от левого края для списка
+}
+
 
 .buttonContainer {
   display: flex; // Используем flexbox
   align-items: center; // Выравнивание по вертикали
 }
 
-.changePasswordLink {
-  margin-left: 16px; // Отступ слева для кнопки
-  transition: background-color 0.3s; // Плавный переход цвета фона
-  gap: 8px; // Отступ между полем ввода и кнопкой
-  margin-bottom: 16px; // Отступ снизу для следующего элемента
+.changePasswordButton {
+  margin-left: 10px; // Отступ для кнопки правее поля пароля
+  background-color: transparent;
+  border: none;
+  color: #007bff;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.notification {
+  z-index: 20;
+  position: absolute;
+  top: 128px;
+  right: 13vw;
+}
+
+
+
+
+.errorText ul {
+  list-style: none; /* Убираем стандартные маркеры списка */
+  padding: 0;
+}
+
+.errorText ul li {
+  position: relative;
+  margin-bottom: 8px;
+}
+
+.errorText ul li::before {
+  content: ''; /* Псевдоэлемент для отображения иконки */
+  position: absolute;
+  left: -20px;
+  top: 4px;
+  width: 10px;
+  height: 10px;
+  background-image: url('/images/form/state-error.svg'); /* Путь к вашей иконке */
+  background-size: cover; /* Иконка будет адаптироваться под размер блока */
 }
