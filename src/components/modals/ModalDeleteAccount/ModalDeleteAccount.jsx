@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import Link from 'next/link';
 import usePreventScroll from '../../../hooks/usePreventScroll';
+import FormCheckbox from '../../UI/Form/FormCheckbox/FormCheckbox'; // Ensure import is correct
 import styles from './ModalDeleteAccount.module.scss';
 
 const ModalDeleteAccount = ({ open, handleClose, handleNext }) => {
@@ -10,21 +11,31 @@ const ModalDeleteAccount = ({ open, handleClose, handleNext }) => {
   const [isConfirmed, setIsConfirmed] = useState(false);
   const overlayRef = useRef(null);
   const [showNewPassword, setShowNewPassword] = useState(false);
+  const [error, setError] = useState(''); // State for error messages
+  const correctPassword = 'testPassword123'; // Hardcoded password
+
+  const handleModalClose = () => {
+    setShowNewPassword(false); // Hide the password on close
+    setCurrentPassword(''); // Optionally reset the password input
+    setError(''); // Clear any error message
+    handleClose(); // Close the modal
+  };
 
   if (!open) return null;
 
   const handleOverlayClick = (event) => {
     if (overlayRef.current && event.target === overlayRef.current) {
-      handleClose();
+      handleModalClose(); // Use the new close handler
     }
   };
 
   const handlePasswordChange = (event) => {
     setCurrentPassword(event.target.value);
+    setError(''); // Reset error when user types
   };
 
   const handleCheckboxChange = (event) => {
-    setIsConfirmed(event.target.checked);
+    setIsConfirmed(event.target.checked); // Update state on click
   };
 
   const toggleNewPasswordVisibility = () => {
@@ -33,9 +44,14 @@ const ModalDeleteAccount = ({ open, handleClose, handleNext }) => {
 
   const isDeleteButtonEnabled = currentPassword !== '' && isConfirmed;
 
-  // Генерация строки с * вместо символов
-  const getHiddenPassword = (password) => {
-    return '*'.repeat(password.length);
+  const handleDeleteAccount = () => {
+    if (currentPassword === correctPassword) {
+      setError('');
+      handleModalClose(); // Close the delete account modal
+      handleNext(); // Open the next modal
+    } else {
+      setError('Пароль не подходит. Пожалуйста, попробуйте снова.'); // "Password does not match. Please try again."
+    }
   };
 
   return (
@@ -47,19 +63,17 @@ const ModalDeleteAccount = ({ open, handleClose, handleNext }) => {
             Вы можете решить Ваш вопрос через <a href="">поддержку</a>
           </p>
 
-          {/* Поле для пароля */}
           <div className={styles.modal_input_group}>
             <label htmlFor="currentPassword" className={styles.modal_label}>Текущий пароль:</label>
             <div className={styles.inputContainer}>
               <input
-                type="text"
+                type={showNewPassword ? "text" : "password"}
                 id="currentPassword"
-                value={showNewPassword ? currentPassword : getHiddenPassword(currentPassword)}
+                value={currentPassword}
                 onChange={handlePasswordChange}
                 className={`${styles.modal_input} ${!showNewPassword && styles.hiddenPassword}`}
                 autoComplete="new-password"
               />
-              {/* Иконка для показа/скрытия пароля */}
               <img
                 src="/images/form/visibility_off.svg"
                 alt="toggle visibility"
@@ -67,35 +81,30 @@ const ModalDeleteAccount = ({ open, handleClose, handleNext }) => {
                 onClick={toggleNewPasswordVisibility}
               />
             </div>
+            {error && <p className={styles.error_message}>{error}</p>}
           </div>
 
-          {/* Чекбокс подтверждения */}
-          <div className={styles.modal_checkbox_group}>
-            <input
-              type="checkbox"
-              id="confirmCheckbox"
-              checked={isConfirmed}
-              onChange={handleCheckboxChange}
-              className={styles.modal_checkbox}
-            />
-            <label htmlFor="confirmCheckbox" className={styles.modal_checkbox_label}>
-              Вы подтверждаете, что все Ваши данные будут удалены без возможности восстановления
-            </label>
-          </div>
+          <FormCheckbox
+            label={null}
+            array={['Вы подтверждаете, что все Ваши данные будут удалены без возможности восстановления']}
+            nameCheckbox="confirmCheckbox"
+            id="confirmCheckbox"
+            onChange={handleCheckboxChange}
+            disabled={false}
+          />
         </div>
 
-        {/* Действия */}
         <div className={styles.modal_actions}>
           <Link href="/" passHref>
             <button
               className={`${styles.modal_dialog_button} ${styles.modal_back_btn}`}
-              onClick={handleClose}
+              onClick={handleModalClose}
             >
               <span className={styles.first_letter}>Отмена</span>
             </button>
           </Link>
           <button
-            onClick={handleNext}
+            onClick={handleDeleteAccount}
             className={`${styles.modal_dialog_button} ${styles.modal_next_btn} ${!isDeleteButtonEnabled ? styles.disabled_button : ''}`}
             disabled={!isDeleteButtonEnabled}
           >

@@ -154,3 +154,38 @@
   transform: translateY(-50%);
   cursor: pointer;
 }
+
+.error_message {
+  color: red;
+}
+
+
+.modal_next_btn {
+  width: 226px;
+  height: 46px;
+  padding: 12px 24px 12px 24px;
+  gap: 12px;
+  border-radius: 10px;
+  background-color: rgba(92, 117, 206, 1);
+  color: rgba(255, 255, 255, 1);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 24px;
+  text-align: center;
+
+}
+
+.modal_back_btn {
+  width: 226px;
+  height: 46px;
+  padding: 12px 24px 12px 24px;
+  gap: 8px;
+  border-radius: 10px;
+  border: 0.5px solid rgba(92, 117, 206, 1);
+  color: rgba(19, 19, 21, 1);
+  background-color: rgba(255, 255, 255, 1);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 24px;
+  text-align: center;
+}
