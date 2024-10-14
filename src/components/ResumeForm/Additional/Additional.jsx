@@ -22,6 +22,7 @@ import { regexUrl, regexText } from '@/regex';
 const Additional = () => {
   const dispatch = useDispatch();
   const formData = useSelector((state) => state.formData);
+  const birthDate = useSelector((state) => state.resumeData.page2.birthDate);
   const [errors, setErrors] = useState({});
 
   // Validate form
@@ -64,18 +65,21 @@ const Additional = () => {
         if (!year) {
           newErrors[`year-${index}`] = 'Пожалуйста, укажите год окончания';
           isValid = false;
+        } else {
+          const birthYear = new Date(birthDate).getFullYear();
+          if (year < birthYear) {
+            newErrors[`year-${index}`] = 'Год окончания не может быть раньше года рождения';
+            isValid = false;
+          }
         }
       }
     });
 
     // Валидация ссылки портфолио
-
     formData.portfolios.forEach((portfolio, index) => {
       if (
         portfolio.url &&
-        !regexUrl.test(
-          portfolio.url
-        )
+        !regexUrl.test(portfolio.url)
       ) {
         newErrors[`portfolio-link-${index}`] =
           'Пожалуйста, введите корректную ссылку';
@@ -206,6 +210,17 @@ const Additional = () => {
       dispatch(updatePage5(formData));
     }
     return isValid;
+  };
+
+  const handleYearChange = (selectedValue, index) => {
+    const birthYear = new Date(birthDate).getFullYear();
+    if (selectedValue < birthYear) {
+      alert('Год окончания не может быть раньше года рождения');
+      return;
+    }
+    dispatch(
+      updateCourse({ index, key: 'year', value: selectedValue })
+    );
   };
 
   useEffect(() => {
@@ -367,11 +382,7 @@ const Additional = () => {
                 array={years}
                 className={styles.year__item}
                 value={course.year}
-                onChange={(selectedValue) =>
-                  dispatch(
-                    updateCourse({ index, key: 'year', value: selectedValue })
-                  )
-                }
+                onChange={(selectedValue) => handleYearChange(selectedValue, index)}
               />
               <Tooltip text="Если еще учитесь, укажите примерный год окончания" />
               {errors[`year-${index}`] && (
