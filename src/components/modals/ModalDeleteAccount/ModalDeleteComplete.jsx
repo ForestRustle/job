@@ -6,12 +6,12 @@ import styles from './ModalDeleteComplete.module.scss';
 const ModalDeleteComplete = ({ open, handleClose, handleNext }) => {
   usePreventScroll(open);
 
-  const [reason, setReason] = useState(''); // State for input reason
+  const [reason, setReason] = useState(''); 
   const overlayRef = useRef(null);
   
   const handleModalClose = () => {
-    setReason(''); // Clear reason input
-    handleClose(); // Close the modal
+    setReason(''); 
+    handleClose(); 
   };
 
   if (!open) return null;
@@ -23,13 +23,13 @@ const ModalDeleteComplete = ({ open, handleClose, handleNext }) => {
   };
 
   const handleReasonChange = (event) => {
-    setReason(event.target.value); // Update state on input change
+    setReason(event.target.value); 
   };
 
   const handleSendReason = () => {
-    alert(`Reason sent: ${reason}`); // Replace this with actual logic
-    handleModalClose(); // Close the modal after sending
-    handleNext(); // Open the next modal if needed
+    alert(`Reason sent: ${reason}`); 
+    handleModalClose(); 
+    handleNext(); 
   };
 
   return (

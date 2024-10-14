@@ -65,7 +65,7 @@ const AsideSteps = () => {
         {steps.map((step, index) => (
           <div
             key={index}
-            className={`${styles.step} ${currentPage === step.pageIndex ? styles.active : ''}`} // Добавляем класс для активного шага
+            className={`${styles.step} ${currentPage === step.pageIndex ? styles.active : ''}`} 
             onClick={() => handleStepClick(step.pageIndex)}
           >
             <h3 className={styles.stepTitle}>{step.title}</h3>
@@ -74,12 +74,12 @@ const AsideSteps = () => {
         ))}
       </div>
 
-      <button className={styles.goOut} onClick={handleLogout}>Выйти</button> {/* Добавляем onClick для выхода */}
+      <button className={styles.goOut} onClick={handleLogout}>Выйти</button>
       <button className={styles.deleteAccount} onClick={handleDeleteAccountClick}>
         Удалить аккаунт
       </button>
 
-      {/* Модальное окно для удаления аккаунта */}
+
       <ModalDeleteAccount
         open={isModalOpen}
         handleClose={handleCloseModal}
