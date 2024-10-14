@@ -33,8 +33,8 @@ export const errorMaxSalary = (amount) => {
   return `Максимальное значение поля ${amount}`;
 };
 export const errorDifference = `Значение «до» не может превышать значение «от»`;
-export const errorExperienceRange = (firstCount, secondCount) => {
-  return `Введите значение от ${firstCount} до ${secondCount}`;
+export const errorExperienceRange = (firstCount, secondCount, field = '') => {
+  return `Введите в поле ${field} значение от ${firstCount} до ${secondCount}`;
 };
 
 // import {
