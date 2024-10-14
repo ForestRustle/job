@@ -42,7 +42,6 @@ const Additional = () => {
     'image/jpg',
     'image/png',
   ];
-  const birthDate = useSelector((state) => state.resumeData.page2.birthDate);
   const birthYear = new Date(birthDate).getFullYear();
 
   // Validate form
