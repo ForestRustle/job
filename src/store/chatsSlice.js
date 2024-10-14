@@ -3,6 +3,8 @@ import { createSlice, current } from '@reduxjs/toolkit';
 const initialState = {
    allChats: [],
    currentChat: {},
+   inputValue: '',
+   currentChatlist: [],
 };
 
 const UserChatsSlice = createSlice({
@@ -15,9 +17,15 @@ const UserChatsSlice = createSlice({
     setCurrentChat: (state, action) => {
       state.currentChat = action.payload;
     },
+    setInputValue: (state, action) => {
+      state.inputValue = action.payload;
+    },
+    setCurrentChatList: (state, action) => {
+
+    },
   },
 });
 
-export const { setAllChats, setCurrentChat } = UserChatsSlice.actions;
+export const { setAllChats, setCurrentChat, setInputValue, setCurrentChatList } = UserChatsSlice.actions;
 
 export default UserChatsSlice.reducer;

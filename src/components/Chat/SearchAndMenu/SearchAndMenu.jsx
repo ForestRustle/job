@@ -4,36 +4,44 @@ import { useDispatch, useSelector } from 'react-redux';
 import styles from './SearchAndMenu.module.scss';
 import { applicantChats, employerChats } from '../DataChats'
 import { useEffect } from 'react';
-import { setAllChats, setCurrentChat } from '@/store/chatsSlice';
+import { setAllChats, setCurrentChat, setInputValue, setCurrentChatList } from '@/store/chatsSlice';
 
 const SearchAndMenu = () => {
   const mode = useSelector(({ mode }) => mode); 
-  // usePreventScroll
   const dispatch = useDispatch();
+  
   const chatsData = mode === true ? applicantChats : employerChats;
   const dataChats = useSelector(state => state.userChats.allChats);
   const currentChat = useSelector(state => state.userChats.currentChat);
-
+  const inputValue = useSelector(state => state.userChats.inputValue);
+  // const currentChat = useSelector(state => state.userChats.currentChat);
+  console.log(inputValue);
   useEffect(() => {
     dispatch(setAllChats(chatsData));
-  }, [chatsData])
+    // dispatch(setCurrentChat(chatsData[0]));
+  }, [])
 
   const hendleSelectChat = (id) => {
     const newCurrentChat = chatsData.find(el => el.id === id);
-    console.log(id);
-    console.log(newCurrentChat);
+    // console.log(id);
+    // console.log(newCurrentChat);
     dispatch(setCurrentChat(newCurrentChat));
   }
-
-  // useEffect(() => {
-
-  // }, [dispatch])
+  const hendleSearch = () => {
+    let newChatsList = allChats.filter((el) =>{
+      let name = mode ? el.employer : el.applicant;
+      console.log(name);
+      name.includes(inputValue);
+    });
+    console.log(newChatsList);
+  }
+  // usePreventScroll
 
   return <div className={styles.container}>
     <form className={styles.container__input}>
-      {/* type="search" */}  
-      <input className={styles.input}  placeholder="Поиск"/> 
-      <button className={styles.btn} type="submit">search</button>
+      {/* type="search" || type="text"*/}  
+      <input className={styles.input}  placeholder="Поиск" onChange={(e) => dispatch(setInputValue(e.target.value))}/> 
+      <button className={styles.btn} type="submit" onClick={hendleSearch}>search</button>
     </form>
     <div className={styles.container__chats}>
       
