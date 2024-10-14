@@ -5,7 +5,8 @@ import { updatePage } from '@/store/vacancyDataSlice';
 import FormButton from '@/components/UI/Form/FormButton/FormButton';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 import styles from './Vacancy.module.scss';
-import { regexProfessionEducationWork } from '@/regex';
+import { regexLetterNumberSymbol, regexProfessionEducationWork } from '@/regex';
+import { errorMaxSymbols, errorMinSymbols, errorSymbol } from '@/error';
 
 const Vacancy = () => {
   const dispatch = useDispatch();
@@ -55,19 +56,19 @@ const Vacancy = () => {
       if (item.field.length < 50) {
         newErrors.push({
           id: `${item.id}`,
-          text: 'Введите не менее 50 символов',
+          text: errorMinSymbols(50),
         });
       }
       if (item.field.length > 1000) {
         newErrors.push({
           id: `${item.id}`,
-          text: 'Введите не более 1000 символов',
+          text: errorMaxSymbols(1000),
         });
       }
-      if (!regexProfessionEducationWork.test(item.field)) {
+      if (!regexLetterNumberSymbol.test(item.field)) {
         newErrors.push({
           id: `${item.id}`,
-          text: 'Некорректное значение в поле',
+          text: errorSymbol,
         });
       }
     });
@@ -162,13 +163,17 @@ const Vacancy = () => {
               value={formData.responsibilities}
               onChange={handleChange}
               placeholder="Введите не менее 50 символов"
-              className={`${styles.textarea} ${getErrorClass('responsibilities')}`}
+              className={`${styles.textarea} ${getErrorClass(
+                'responsibilities'
+              )}`}
             />
           </div>
           {errors.find((error) => error.id === 'responsibilities') && (
             <ErrorMessage
               noimg={true}
-              text={errors.find((error) => error.id === 'responsibilities').text}
+              text={
+                errors.find((error) => error.id === 'responsibilities').text
+              }
             />
           )}
         </div>

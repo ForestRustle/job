@@ -13,7 +13,13 @@ import {
 import FormSelect from '@/components/UI/Form/FormSelect/FormSelect';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 import styles from './Education.module.scss';
-import { regexProfessionEducationWork, regexText } from '@/regex';
+import { regexLetterNumberSymbol, regexText } from '@/regex';
+import {
+  errorEducationLevel,
+  errorEndYear,
+  errorMaxSymbols,
+  errorSymbol,
+} from '@/error';
 
 const Education = () => {
   const dispatch = useDispatch();
@@ -92,7 +98,6 @@ const Education = () => {
 
   const handleYearChange = (value, index) => {
     const birthYearObj = new Date(birthDate).getFullYear();
-    console.log(birthYearObj, value);
     if (birthYearObj > value) {
       return alert(
         'Дата окончания обучения не может быть раньше даты рождения'
@@ -123,7 +128,7 @@ const Education = () => {
       setErrorStyle(styles.errorColor);
       newErrors.push({
         id: `education`,
-        text: 'Выберите уровень образования',
+        text: errorEducationLevel,
       });
     } else {
       setErrorStyle('');
@@ -134,7 +139,7 @@ const Education = () => {
       if (!education[`education-${count}`]) {
         newErrors.push({
           id: `education-${count}`,
-          text: 'Выберите уровень образования',
+          text: errorEducationLevel,
         });
         setErrorStyle(styles.errorColor);
       } else {
@@ -148,22 +153,25 @@ const Education = () => {
               text: ``,
             });
           } else if (
-            !regexProfessionEducationWork.test(education[field]) ||
+            !regexLetterNumberSymbol.test(education[field]) ||
             !regexText.test(education[field])
           ) {
             newErrors.push({
               id: `${field}-${count}`,
-              text: 'Некорректное значение поля',
+              text: errorSymbol,
+              // text: 'Некорректное значение поля',
             });
           } else if (field === 'institute' && education[field].length > 100) {
             newErrors.push({
               id: `${field}-${count}`,
-              text: 'Введите не более 100 символов',
+              text: errorMaxSymbols(100),
+              // text: 'Введите не более 100 символов',
             });
           } else if (education[field].length > 50) {
             newErrors.push({
               id: `${field}-${count}`,
-              text: 'Введите не более 50 символов',
+              text: errorMaxSymbols(50),
+              // text: 'Введите не более 50 символов',
             });
           }
         });
@@ -172,7 +180,7 @@ const Education = () => {
         education[`education-${count}`] !== 'Без образования' &&
         !education.year
       ) {
-        newErrors.push({ id: `year-${count}`, text: 'Выберите год окончания' });
+        newErrors.push({ id: `year-${count}`, text: errorEndYear });
       }
     });
 
