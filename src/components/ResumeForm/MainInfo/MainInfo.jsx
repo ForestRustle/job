@@ -294,26 +294,26 @@ const MainInfo = () => {
     //phone
     if (formData.phone.trim() === '') {
       newErrors.push({
-        id: 'tel',
+        id: 'phone',
         text: '',
       });
     }
     if (formData.phone.length < 18) {
       newErrors.push({
-        id: 'tel',
+        id: 'phone',
         text: errorMinSymbols(11),
         // text: 'Заполните поле полностью',
       });
     } else if (formData.phone.length > 18) {
       newErrors.push({
-        id: 'tel',
+        id: 'phone',
         text: errorMaxSymbols(11),
         // text: 'Заполните поле полностью',
       });
     }
     if (!regexPhone.test(formData.phone)) {
       newErrors.push({
-        id: 'tel',
+        id: 'phone',
         text: errorPhoneFormat,
         // text: 'Некорректное значение в поле',
       });
@@ -582,11 +582,11 @@ const MainInfo = () => {
               placeholder="+7 (777) 777 77 77"
               value={formData.phone}
               onChange={handleInputChange}
-              className={getErrorClass('tel')}
+              className={getErrorClass('phone')}
             />
-            {errors.find((error) => error.id === 'tel') && (
+            {errors.find((error) => error.id === 'phone') && (
               <ErrorMessage
-                text={errors.find((error) => error.id === 'tel').text}
+                text={errors.find((error) => error.id === 'phone').text}
               />
             )}
           </div>

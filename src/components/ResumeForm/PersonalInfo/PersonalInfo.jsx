@@ -25,21 +25,20 @@ const PersonalInfo = ({ about }) => {
   const [errors, setErrors] = useState([]);
 
   const handleInputChange = (e) => {
-    const { name, value } = e.target;
+    const name = e.target.name;
+    let value = e.target.value;
 
     const updatedErrors = errors.filter((error) => error.id !== name);
     setErrors(updatedErrors);
 
-    let updatedValue = value;
-    if (name === 'about') {
-      updatedValue = value.replace(/\s{2,}/g, ' ').replace(/^\s+|\s+$/g, '');
-      if (updatedValue.length > 0) {
-        updatedValue = updatedValue[0].toUpperCase() + updatedValue.slice(1);
-      }
+    value = value.replace(/\s{2,}/g, ' ').replace(/^\s+|\s+$/g, '');
+    if (value.length > 0) {
+      value = value[0].toUpperCase() + value.slice(1);
     }
+
     setFormData((prevFormData) => ({
       ...prevFormData,
-      [name]: updatedValue,
+      [name]: value,
     }));
   };
   const validateForm = () => {
@@ -108,6 +107,7 @@ const PersonalInfo = ({ about }) => {
         />
         {errors.find((error) => error.id === 'about') && (
           <ErrorMessage
+            noimg={true}
             text={errors.find((error) => error.id === 'about').text}
           />
         )}
