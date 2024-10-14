@@ -14,12 +14,7 @@ import FormSelect from '@/components/UI/Form/FormSelect/FormSelect';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 import styles from './Education.module.scss';
 import { regexLetterNumberSymbol, regexText } from '@/regex';
-import {
-  errorEducationLevel,
-  errorEndYear,
-  errorMaxSymbols,
-  errorSymbol,
-} from '@/error';
+import { errorEmpty, errorMaxSymbols, errorSymbol } from '@/error';
 
 const Education = () => {
   const dispatch = useDispatch();
@@ -128,7 +123,7 @@ const Education = () => {
       setErrorStyle(styles.errorColor);
       newErrors.push({
         id: `education`,
-        text: errorEducationLevel,
+        text: errorEmpty,
       });
     } else {
       setErrorStyle('');
@@ -139,7 +134,7 @@ const Education = () => {
       if (!education[`education-${count}`]) {
         newErrors.push({
           id: `education-${count}`,
-          text: errorEducationLevel,
+          text: errorEmpty,
         });
         setErrorStyle(styles.errorColor);
       } else {
@@ -180,7 +175,7 @@ const Education = () => {
         education[`education-${count}`] !== 'Без образования' &&
         !education.year
       ) {
-        newErrors.push({ id: `year-${count}`, text: errorEndYear });
+        newErrors.push({ id: `year-${count}`, text: errorEmpty });
       }
     });
 

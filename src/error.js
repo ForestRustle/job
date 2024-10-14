@@ -16,16 +16,14 @@ export const errorPhoneFormat = `Введите телефон в формате
 
 export const errorEmailFormat = `Введите адрес почты в формате example@domain.com`;
 
-// по figma
+// !по figma
 export const errorUserAge = `Вам меньше 16 лет`;
 
-// по спецификации
-//export const errorUserAge = `Минимальный возраст для регистрации 16 лет`;
+// !по спецификации
+// export const errorUserAge = `Минимальный возраст для регистрации 16 лет`;
 
 //нет в спец-ции
 export const errorChoice = `Значение не выбрано`;
-export const errorEndYear = `Выберите год окончания`;
-export const errorEducationLevel = `Выберите уровень образования`;
 export const errorUrlFormat = `Введите ссылку в формате URL`;
 export const errorTaxNumberFormat =
   'Некорретно введен налоговый номер (10-12 цифр)';
