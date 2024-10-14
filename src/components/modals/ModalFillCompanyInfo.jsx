@@ -1,20 +1,33 @@
-
 'use client';
 import Link from 'next/link';
 import { useState, useRef } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import usePreventScroll from '../../hooks/usePreventScroll';
 import FormAddress from '../UI/Form/FormAddress/FormAddress';
+import FormInput from '../UI/Form/FormInput/FormInput';
 import FormAvatar from '../UI/Form/FormAvatar/FormAvatar';
 import styles from './ModalFillCompanyInfo.module.scss';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 import { updatePage } from '@/store/vacancyDataSlice';
-import { regexEmail, regexTaxNum, regexPhone, regexUrl } from '@/regex';
-
+import {
+  regexEmail,
+  regexTaxNum,
+  regexPhone,
+  regexUrl,
+  regexProfessionEducationWork,
+} from '@/regex';
+import {
+  errorEmpty,
+  errorMaxSymbols,
+  errorMinSymbols,
+  errorSymbol,
+  errorTaxNumberFormat,
+  errorPhoneFormat,
+  errorUrlFormat,
+} from '@/error';
 
 const ModalFillCompanyInfo = ({ open, handleNext }) => {
   usePreventScroll(open);
-
 
   const dispatch = useDispatch();
   const storeData = useSelector((state) => state.vacancyData.page3);
@@ -32,13 +45,13 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
 
   const [showErrors, setShowErrors] = useState(false);
   const [errors, setErrors] = useState({
-    taxNumber: "",
-    email: "",
-    phone: "",
-    companyName: "",
-    companyAddress: "",
-    website: "",
-    description: "",
+    taxNumber: '',
+    email: '',
+    phone: '',
+    companyName: '',
+    companyAddress: '',
+    website: '',
+    description: '',
   });
 
   const fileInputRef = useRef(null);
@@ -46,44 +59,60 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
   const handleFieldChange = (field, setState) => (e) => {
     let value = e.target.value;
 
-    if (field === "companyName") {
+    setErrors((prevErrors) => ({
+      ...prevErrors,
+      [field]: '',
+    }));
+
+    if (field === 'companyName') {
       let updatedValue = value
-        .replace(/\s{2,}/g, "  ")
-        .replace(/^\s+|\s+$/g, " ");
+        .replace(/\s{2,}/g, '  ')
+        .replace(/^\s+|\s+$/g, ' ');
       if (updatedValue.length > 0) {
         value = updatedValue[0].toUpperCase() + updatedValue.slice(1);
       }
     }
-
-    if (field === "phone") {
-      const inputValue = value.replace(/\D/g, "");
-      let formattedValue = "+7(";
-
-      if (inputValue.length > 1) formattedValue += `${inputValue.slice(1, 4)}`;
-      if (inputValue.length >= 5)
-        formattedValue += `)${inputValue.slice(4, 7)}`;
-      if (inputValue.length >= 8)
-        formattedValue += `-${inputValue.slice(7, 9)}`;
-      if (inputValue.length >= 10)
-        formattedValue += `-${inputValue.slice(9, 11)}`;
-
-      const firstThreeDigits = inputValue.slice(1, 4);
-      if (firstThreeDigits === "000") {
-        setState("+7(");
-      } else {
-        setState(formattedValue);
+    if (field === 'description') {
+      value = value.replace(/\s{2,}/g, ' ');
+      if (value.startsWith(' ')) {
+        value = value.slice(1);
       }
-    } else if (field === "taxNumber") {
-      const inputValue = value.replace(/\D/g, "");
-      let formattedValue = "";
+      if (value.length > 0) {
+        value = value[0].toUpperCase() + value.slice(1);
+      }
+    }
 
+    // if (field === 'tel') {
+    //   const inputValue = value.replace(/\D/g, "");
+    //   let formattedValue = "+7(";
+
+    //   if (inputValue.length > 1) formattedValue += `${inputValue.slice(1, 4)}`;
+    //   if (inputValue.length >= 5)
+    //     formattedValue += `)${inputValue.slice(4, 7)}`;
+    //   if (inputValue.length >= 8)
+    //     formattedValue += `-${inputValue.slice(7, 9)}`;
+    //   if (inputValue.length >= 10)
+    //     formattedValue += `-${inputValue.slice(9, 11)}`;
+
+    //   const firstThreeDigits = inputValue.slice(1, 4);
+    //   if (firstThreeDigits === "000") {
+    //     setState("+7(");
+    //   } else {
+    //     setState(formattedValue);
+    //   }
+    // } else
+    if (field === 'taxNumber') {
+      const inputValue = value.replace(/\D/g, '');
+
+      let formattedValue = '';
       if (inputValue.length > 0) formattedValue += `${inputValue.slice(0, 2)}`;
       if (inputValue.length >= 3)
         formattedValue += ` ${inputValue.slice(2, 4)}`;
       if (inputValue.length >= 5)
         formattedValue += ` ${inputValue.slice(4, 10)}`;
       if (inputValue.length >= 11)
-        formattedValue += ` (${inputValue.slice(10, 12)})`;
+        formattedValue += ` (${inputValue.slice(10, 12)}`;
+      if (inputValue.length >= 12) formattedValue += `)`;
 
       setState(formattedValue);
     } else {
@@ -91,12 +120,29 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
     }
   };
 
-  const handlePhoneFocus = (setState) => () => {
-    setState("+7(");
+  const handleKeyDown = (event) => {
+    if (event.key === 'Backspace' && taxNumber.endsWith(')')) {
+      const newValue = taxNumber.slice(0, -1);
+      setTaxNumber(newValue);
+      event.preventDefault();
+    }
   };
+  // const handlePhoneFocus = (setState) => () => {
+  //   setState("+7(");
+  // };
 
   const handleDescriptionChange = (e) => {
-    setDescription(e.target.value);
+    let value = e.target.value;
+
+    value = value.replace(/\s{2,}/g, ' ');
+    if (value.startsWith(' ')) {
+      value = value.slice(1);
+    }
+    if (value.length > 0) {
+      value = value[0].toUpperCase() + value.slice(1);
+    }
+
+    setDescription(value);
   };
 
   const handleLogoChange = (imageData) => {
@@ -112,45 +158,63 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
     // const regexTaxNum = /^\d+ \d+ \d+(\s\(\d+\))?$/;
     // const regexEmail =
     //   /^(?=.{6,})[a-zA-Z0-9](?:[a-zA-Z0-9._%+-]*[a-zA-Z0-9])?@[a-zA-Z0-9]+\.[a-zA-Z0-9]{2,254}$/;
-    console.log(phone);
     const newErrors = {
       companyName: !companyName
-        ? "Поле не заполнено"
-        : companyName.startsWith("-") || companyName.endsWith("-")
-        ? "Удалите дефис вначале или конце строки"
-        : taxNumber.length > 100
-        ? "Введите менее 100 символов"
-        : "",
+        ? errorEmpty
+        : !regexProfessionEducationWork.test(companyName)
+        ? errorSymbol
+        : companyName.startsWith('-') || companyName.endsWith('-')
+        ? errorSymbol + ': дефис в начале или конце'
+        : companyName.length > 100
+        ? errorMaxSymbols(100)
+        : '',
       taxNumber: !taxNumber
-        ? "Поле не заполнено"
+        ? errorEmpty
         : !regexTaxNum.test(taxNumber)
-        ? "Некорретно введен налоговый номер (10-12 цифр)"
-        : "",
-      companyAddress: !companyAddress ? "Поле не заполнено" : "",
-      website: !website
-        ? ""
-        : !regexUrl.test(website)
-        ? "Неправильный формат ссылки"
-        : "",
+        ? errorTaxNumberFormat
+        : taxNumber.length < 12
+        ? errorMinSymbols(10)
+        : '',
+      companyAddress: !companyAddress ? errorEmpty : '',
+      website: !website ? '' : !regexUrl.test(website) ? errorUrlFormat : '',
       email: !email
-        ? "Поле не заполнено"
+        ? errorEmpty
+        : email.includes('--')
+        ? errorSymbol + ': подряд два дефиса'
+        : email.includes('——')
+        ? errorSymbol + ': подряд два тире'
+        : email.includes('––')
+        ? errorSymbol + ': подряд два тире'
+        : email.includes('__')
+        ? errorSymbol + ': подряд два __'
         : !regexEmail.test(email)
-        ? "Некорректное значение в поле"
-        : email.length > 254 || email.length < 6
-        ? "Введите не менее 6 и не более 254 символов"
-        : "",
+        ? errorSymbol
+        : email.length < 6
+        ? errorMinSymbols(6)
+        : email.length > 254
+        ? errorMaxSymbols(254)
+        : '',
       phone: !phone
-        ? "Поле не заполнено"
+        ? errorEmpty
+        : phone.length < 18
+        ? errorMinSymbols(11)
+        : phone.length > 18
+        ? errorMaxSymbols(11)
         : !regexPhone.test(phone)
-        ? "Номер телефона должен содержать только цифры и минимум 10 цифр"
-        : "",
-      description:
-        description.length < 50 ? "Введите не менее 50 символов" : "",
+        ? errorPhoneFormat
+        : '',
+      description: !description
+        ? errorEmpty
+        : description.length < 50
+        ? errorMinSymbols(50)
+        : description.length > 1000
+        ? errorMaxSymbols(1000)
+        : '',
     };
 
     setErrors(newErrors);
 
-    return Object.values(newErrors).some((error) => error !== "");
+    return Object.values(newErrors).some((error) => error !== '');
   };
 
   const handleFormSubmit = (e) => {
@@ -195,17 +259,18 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                 <label className={styles.formLabel}>Название компании</label>
                 <input
                   className={`${styles.formInput} ${
-                    showErrors && errors.companyName ? styles.errorBorder : ""
+                    showErrors && errors.companyName ? styles.errorBorder : ''
                   }`}
                   value={companyName}
-                  onChange={handleFieldChange("companyName", setCompanyName)}
+                  onChange={handleFieldChange('companyName', setCompanyName)}
                   required
+                  maxLength={100}
                 />
                 {showErrors && errors.companyName && (
                   <ErrorMessage
                     text={
-                      errors.companyName === "Поле не заполнено"
-                        ? ""
+                      errors.companyName === errorEmpty
+                        ? ''
                         : errors.companyName
                     }
                   />
@@ -227,18 +292,17 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                 </label>
                 <input
                   className={`${styles.formInput} ${
-                    showErrors && errors.taxNumber ? styles.errorBorder : ""
+                    showErrors && errors.taxNumber ? styles.errorBorder : ''
                   }`}
                   value={taxNumber}
-                  onChange={handleFieldChange("taxNumber", setTaxNumber)}
+                  onKeyDown={handleKeyDown}
+                  onChange={handleFieldChange('taxNumber', setTaxNumber)}
                   required
                 />
                 {showErrors && errors.taxNumber && (
                   <ErrorMessage
                     text={
-                      errors.taxNumber === "Поле не заполнено"
-                        ? ""
-                        : errors.taxNumber
+                      errors.taxNumber === errorEmpty ? '' : errors.taxNumber
                     }
                   />
                   // <div className={styles.errorMessage}>
@@ -257,13 +321,19 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
 
                   <FormAddress
                     id="companyAddress"
-                    onChange={(value) => setCompanyAddress(value)}
+                    onChange={(value) => {
+                      setCompanyAddress(value);
+                      setErrors((prevErrors) => ({
+                        ...prevErrors,
+                        companyAddress: '',
+                      }));
+                    }}
                     showLabel={false}
                     selectedInfo={companyAddress}
                     className={
                       showErrors && errors.companyAddress
                         ? styles.errorBorder
-                        : ""
+                        : ''
                     }
                   />
                 </div>
@@ -271,8 +341,8 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                 {showErrors && errors.companyAddress && (
                   <ErrorMessage
                     text={
-                      errors.companyAddress === "Поле не заполнено"
-                        ? ""
+                      errors.companyAddress === errorEmpty
+                        ? ''
                         : errors.companyAddress
                     }
                   />
@@ -294,19 +364,15 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                 <label className={styles.formLabel}>Сайт компании</label>
                 <input
                   className={`${styles.formInput} ${
-                    showErrors && errors.website ? styles.errorBorder : ""
+                    showErrors && errors.website ? styles.errorBorder : ''
                   }`}
                   value={website}
-                  onChange={handleFieldChange("website", setWebsite)}
+                  onChange={handleFieldChange('website', setWebsite)}
                   required
                 />
                 {showErrors && errors.website && (
                   <ErrorMessage
-                    text={
-                      errors.website === "Поле не заполнено"
-                        ? ""
-                        : errors.website
-                    }
+                    text={errors.website === errorEmpty ? '' : errors.website}
                   />
                   // <div className={styles.errorMessage}>
                   //   <img
@@ -322,19 +388,17 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                 <label className={styles.formLabel}>Email</label>
                 <input
                   className={`${styles.formInput} ${
-                    showErrors && errors.email ? styles.errorBorder : ""
+                    showErrors && errors.email ? styles.errorBorder : ''
                   }`}
                   type="email"
                   value={email}
-                  onChange={handleFieldChange("email", setEmail)}
+                  onChange={handleFieldChange('email', setEmail)}
                   placeholder="example@gmail.com"
                   required
                 />
                 {showErrors && errors.email && (
                   <ErrorMessage
-                    text={
-                      errors.email === "Поле не заполнено" ? "" : errors.email
-                    }
+                    text={errors.email === errorEmpty ? '' : errors.email}
                   />
                   // <div className={styles.errorMessage}>
                   //   <img
@@ -347,35 +411,33 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                 )}
               </div>
               <div className={styles.formGroup}>
-                <label className={styles.formLabel}>Номер телефона</label>
-                <input
+                {/* <label className={styles.formLabel}>Номер телефона</label> */}
+                {/* <input
                   className={`${styles.formInput} ${
                     showErrors && errors.phone ? styles.errorBorder : ""
                   }`}
                   value={phone}
-                  onChange={handleFieldChange("phone", setPhone)}
+                  onChange={handleFieldChange('tel', setPhone)}
                   placeholder="+7 (777) 777 77 77"
                   required
                   onFocus={handlePhoneFocus}
-                  name="phone"
-                />
-                {/* <FormInput
-                  id="phone"
+                  name='tel'
+                /> */}
+                <FormInput
+                  id="tel"
                   label="Номер телефона"
-                  type="phone"
-                  inputName="phone"
+                  type="tel"
+                  inputName="tel"
                   placeholder="+7 (777) 777 77 77"
                   value={phone}
                   onChange={handleFieldChange('phone', setPhone)}
                   className={`${styles.formInput} ${
                     showErrors && errors.phone ? styles.errorBorder : ''
                   }`}
-                /> */}
+                />
                 {showErrors && errors.phone && (
                   <ErrorMessage
-                    text={
-                      errors.phone === "Поле не заполнено" ? "" : errors.phone
-                    }
+                    text={errors.phone === errorEmpty ? '' : errors.phone}
                   />
                   // <div className={styles.errorMessage}>
                   //   <img
@@ -390,18 +452,34 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
               <div className={styles.formGroup}>
                 <label className={styles.formLabel}>Описание компании</label>
                 <textarea
-                  className={`${styles.formInputDescription} ${
-                    description.length < 50 ? styles.errorBorder : ""
+                  className={`${styles.formInputDescription}  ${
+                    showErrors && errors.description ? styles.errorBorder : ''
                   }`}
+                  onChange={handleFieldChange('description', setDescription)}
                   rows={7}
                   value={description}
-                  onChange={handleDescriptionChange}
                 />
-                {description.length < 50 && (
+                {showErrors && errors.description && (
+                  <ErrorMessage
+                    text={
+                      errors.description === errorEmpty
+                        ? ''
+                        : errors.description
+                    }
+                    noimg={true}
+                  />
+                  //
+                )}
+                {/* {description.length < 50 && (
                   <p className={styles.errorText}>
                     Введите не менее 50 символов
                   </p>
                 )}
+                {description.length > 1000 && (
+                  <p className={styles.errorText}>
+                    Введите не более 1000 символов
+                  </p>
+                )} */}
               </div>
             </div>
             <div className={styles.logoContainer}>
@@ -411,6 +489,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                 accept=".jpg, .jpeg, .png, .bmp"
                 onImageChange={handleLogoChange}
                 employerAvatar={true}
+                storeImage={logo}
               />
               {/* <label htmlFor="logo-upload" className={styles.formIcon}>
                 {logoPreview ? (

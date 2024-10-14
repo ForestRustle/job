@@ -17,6 +17,15 @@ import {
   regexCity,
   regexPhone,
 } from '@/regex';
+import {
+  errorChoice,
+  errorEmailFormat,
+  errorMaxSymbols,
+  errorMinSymbols,
+  errorPhoneFormat,
+  errorSymbol,
+  errorUserAge,
+} from '@/error';
 
 const MainInfo = () => {
   const dispatch = useDispatch();
@@ -145,14 +154,6 @@ const MainInfo = () => {
   const validateForm = () => {
     // ошибки:
     let newErrors = [];
-    // регулярные выражения для проверки
-    // const regexNameSurname = /^[a-zA-Zа-яА-ЯЁё\s-]*$/;
-    // const regexCity = /^[a-zA-Zа-яА-ЯЁё0-9\s-]*$/;
-    // const regexPhone =
-    //   /^\+7\((?:[1-9][0-9]{2}|[0-9][1-9][0-9]|[0-9]{2}[1-9])\)[0-9]{3}-[0-9]{2}-[0-9]{2}$/;
-    // // const regexPhone = /^\+7\(\d{3}\)\d{3}-\d{2}-\d{2}$/;
-    // const regexEmail =
-    //   /^(?=.{6,})[a-zA-Z0-9](?:[a-zA-Z0-9._%+-]*[a-zA-Z0-9])?@[a-zA-Z0-9]+\.[a-zA-Z0-9]{2,254}$/;
     // проверка поле Имя
     if (formData.nameApplicant.trim() === '') {
       newErrors.push({
@@ -165,7 +166,8 @@ const MainInfo = () => {
     ) {
       newErrors.push({
         id: 'nameApplicant',
-        text: 'Некорректное значение в поле',
+        text: errorSymbol,
+        // text: 'Некорректное значение в поле',
       });
     }
     if (
@@ -175,13 +177,15 @@ const MainInfo = () => {
       console.log('-');
       newErrors.push({
         id: 'nameApplicant',
-        text: 'Удалите дефисы в начале и конце строки',
+        text: errorSymbol + ': дефис вначале или конце строки',
+        // text: 'Удалите дефисы в начале и конце строки',
       });
     }
     if (formData.nameApplicant.length > 30) {
       newErrors.push({
         id: 'nameApplicant',
-        text: 'Введите не более 30 символов',
+        text: errorMaxSymbols(30),
+        // text: 'Введите не более 30 символов',
       });
     }
     // проверка поле Фамилия
@@ -190,14 +194,6 @@ const MainInfo = () => {
         id: 'surnameApplicant',
         text: '',
       });
-    } else if (
-      !regexNameSurname.test(formData.surnameApplicant) ||
-      !regexText.test(formData.surnameApplicant)
-    ) {
-      newErrors.push({
-        id: 'surnameApplicant',
-        text: 'Некорректное значение в поле',
-      });
     }
     if (
       formData.surnameApplicant.startsWith('-') ||
@@ -205,13 +201,26 @@ const MainInfo = () => {
     ) {
       newErrors.push({
         id: 'surnameApplicant',
-        text: 'Удалите дефисы в начале и конце строки',
+        text: errorSymbol + ': дефис в начале или конце',
+        // text: 'Удалите дефисы в начале и конце строки',
       });
     }
+    if (
+      !regexNameSurname.test(formData.surnameApplicant) ||
+      !regexText.test(formData.surnameApplicant)
+    ) {
+      newErrors.push({
+        id: 'surnameApplicant',
+        // text: 'Некорректное значение в поле',
+        text: errorSymbol,
+      });
+    }
+
     if (formData.surnameApplicant.length > 30) {
       newErrors.push({
         id: 'surnameApplicant',
-        text: 'Введите не более 30 символов',
+        text: errorMaxSymbols(30),
+        // text: 'Введите не более 30 символов',
       });
     }
     // город
@@ -226,13 +235,15 @@ const MainInfo = () => {
     ) {
       newErrors.push({
         id: 'city',
-        text: 'Некорректное значение в поле',
+        text: errorSymbol,
+        // text: 'Некорректное значение в поле',
       });
     }
     if (formData.city.length > 50) {
       newErrors.push({
         id: 'city',
-        text: 'Введите не более 50 символов',
+        text: errorMaxSymbols(50),
+        // text: 'Введите не более 50 символов',
       });
     }
     //email
@@ -244,61 +255,72 @@ const MainInfo = () => {
     } else if (formData.email.includes('--')) {
       newErrors.push({
         id: 'email',
-        text: 'Некорректное значение в поле: подряд два дефиса',
-      });
-    } else if (formData.email.includes('--')) {
-      newErrors.push({
-        id: 'email',
-        text: 'Некорректное значение в поле: подряд два дефиса',
+        text: errorSymbol + ': подряд два дефиса',
+        // text: 'Некорректное значение в поле: подряд два дефиса',
       });
     } else if (formData.email.includes('——') || formData.email.includes('––')) {
       newErrors.push({
         id: 'email',
-        text: 'Некорректное значение в поле: подряд два тире',
+        text: errorSymbol + ': подряд два тире',
+        // text: 'Некорректное значение в поле: подряд два тире',
       });
     } else if (formData.email.includes('__')) {
       newErrors.push({
         id: 'email',
-        text: 'Некорректное значение в поле: подряд два нижних подчеркивания',
+        text: errorSymbol + ': подряд два __',
+        // text: 'Некорректное значение в поле: подряд два нижних подчеркивания',
       });
     } else if (!regexEmail.test(formData.email)) {
       newErrors.push({
         id: 'email',
-        text: 'Некорректное значение в поле',
+        text: errorEmailFormat,
+        // text: 'Некорректное значение в поле',
       });
     }
-    if (formData.email.length > 254 || formData.email.length < 6) {
+    if (formData.email.length < 6) {
       newErrors.push({
         id: 'email',
-        text: 'Введите не менее 6 и не более 254 символов',
+        text: errorMinSymbols(6),
+        // text: 'Введите не менее 6 и не более 254 символов',
       });
     }
-    console.log(formData.phone);
+    if (formData.email.length > 254) {
+      newErrors.push({
+        id: 'email',
+        text: errorMaxSymbols(254),
+        // text: 'Введите не менее 6 и не более 254 символов',
+      });
+    }
     //phone
     if (formData.phone.trim() === '') {
       newErrors.push({
-        id: 'phone',
+        id: 'tel',
         text: '',
       });
-    } else if (!regexPhone.test(formData.phone)) {
+    }
+    if (formData.phone.length < 18) {
       newErrors.push({
-        id: 'phone',
-        text: 'Некорректное значение индекса',
+        id: 'tel',
+        text: errorMinSymbols(11),
+        // text: 'Заполните поле полностью',
+      });
+    } else if (formData.phone.length > 18) {
+      newErrors.push({
+        id: 'tel',
+        text: errorMaxSymbols(11),
+        // text: 'Заполните поле полностью',
       });
     }
-    if (formData.phone.length !== 16) {
+    if (!regexPhone.test(formData.phone)) {
       newErrors.push({
-        id: 'phone',
-        text: 'Заполните поле полностью',
+        id: 'tel',
+        text: errorPhoneFormat,
+        // text: 'Некорректное значение в поле',
       });
     }
+
     //дата
     if (storeDate.dateObject.day === null || storeDate.dateObject.day === '') {
-      // newErrors.push({
-      //   id: 'date',
-      //   text: '',
-      //   // text: 'Заполните дату',
-      // });
       setErrorDate((prevDate) => ({
         ...prevDate,
         day: 'errorDay',
@@ -313,11 +335,6 @@ const MainInfo = () => {
       storeDate.dateObject.month === null ||
       storeDate.dateObject.month === ''
     ) {
-      // newErrors.push({
-      //   id: 'date',
-      //   text: '',
-      //   // text: 'Заполните месяц',
-      // });
       setErrorDate((prevDate) => ({
         ...prevDate,
         month: 'errorMonth',
@@ -332,11 +349,6 @@ const MainInfo = () => {
       storeDate.dateObject.year === null ||
       storeDate.dateObject.year === ''
     ) {
-      // newErrors.push({
-      //   id: 'date',
-      //   text: '',
-      //   // text: 'Заполните год',
-      // });
       setErrorDate((prevDate) => ({
         ...prevDate,
         year: 'errorYear',
@@ -362,7 +374,8 @@ const MainInfo = () => {
       if (differnce < 16) {
         newErrors.push({
           id: 'date',
-          text: 'Вам меньше 16 лет',
+          text: errorUserAge,
+          // text: 'Вам меньше 16 лет',
         });
         setErrorDate((prevDate) => ({
           ...prevDate,
@@ -385,7 +398,7 @@ const MainInfo = () => {
     if (formData.sex.trim() === '') {
       newErrors.push({
         id: 'sex',
-        text: 'Значение не выбрано',
+        text: errorChoice,
       });
     }
 
@@ -405,10 +418,7 @@ const MainInfo = () => {
     if (e && e.preventDefault) {
       e.preventDefault();
     }
-
     const isValid = validateForm();
-    // const isValid = true;
-
     if (isValid) {
       dispatch(updatePage2(formData));
     }
@@ -417,6 +427,7 @@ const MainInfo = () => {
 
   useEffect(() => {
     console.log(formData);
+    console.log(errors);
   }, [formData]);
 
   return (
@@ -564,18 +575,18 @@ const MainInfo = () => {
           </div>
           <div className={styles.inputWrapper}>
             <FormInput
-              id="phone"
+              id="tel"
               label="Номер телефона"
-              type="phone"
+              type="tel"
               inputName="phone"
               placeholder="+7 (777) 777 77 77"
               value={formData.phone}
               onChange={handleInputChange}
-              className={getErrorClass('phone')}
+              className={getErrorClass('tel')}
             />
-            {errors.find((error) => error.id === 'phone') && (
+            {errors.find((error) => error.id === 'tel') && (
               <ErrorMessage
-                text={errors.find((error) => error.id === 'phone').text}
+                text={errors.find((error) => error.id === 'tel').text}
               />
             )}
           </div>

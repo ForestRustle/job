@@ -76,3 +76,11 @@
     padding-right: 40px;
   }
 }
+.number_input {
+  -moz-appearance: textfield;
+}
+
+.number_input::-webkit-inner-spin-button,
+.number_input::-webkit-outer-spin-button {
+  display: none;
+}
