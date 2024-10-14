@@ -1,6 +1,6 @@
 'use client';
 import styles from './page.module.scss';
-import Account from '@/components/Account/Account';
+import Account from '@/components/Account/AccountApplicant';
 import Nav from '@/components/Nav/Nav';
 import AsideSteps from '@/components/Account/AsideSteps/AsideSteps';
 

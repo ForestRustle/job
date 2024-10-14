@@ -1,4 +1,5 @@
 'use client';
+import { errorFileFormat } from '@/error';
 import styles from './FormAvatar.module.scss';
 import { useState } from 'react';
 
@@ -24,7 +25,7 @@ const FormAvatar = ({
 
     reader.readAsDataURL(file);
   };
-
+  const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/bmp'];
   const handleDeleteImage = () => {
     setImageUrl(null);
     document
@@ -119,6 +120,9 @@ const FormAvatar = ({
                   if (file.size > 6 * 1024 * 1024) {
                     // alert('Файл должен быть не более 6МБ');
                     setImageError(true);
+                    return;
+                  } else if (!validTypes.includes(file.type)) {
+                    alert(errorFileFormat);
                     return;
                   } else {
                     setImageError(false);

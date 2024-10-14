@@ -18,7 +18,7 @@ const Account = () => {
   // console.log('Mode:', mode); // Проверим режим работы
 
   return (
-    <form className={`${styles.form} ${page === 2 && styles.vacancypage}`}>
+    <form className={`${styles.form} ${page === 1 && styles.vacancypage}`}>
       {page === 0 && <AboutCompany />}
       {page === 1 && <CompanyVacancies />}
       {page === 2 && <Notifications />}
