@@ -107,3 +107,4 @@ const ModalDeleteAccount = ({ open, handleClose, handleNext }) => {
 };
 
 export default ModalDeleteAccount;
+
