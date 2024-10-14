@@ -63,6 +63,9 @@ const Education = () => {
 
   const handleInputChange = (e, index) => {
     const { name, value } = e.target;
+    setErrors((prevErrors) =>
+      prevErrors.filter((error) => error.id !== `${name}-${index + 1}`)
+    );
     let updatedValue = value.replace(/\s{2,}/g, ' ').trim();
     if (
       ['faculty', 'speciality', 'institute'].includes(name) &&
@@ -80,6 +83,9 @@ const Education = () => {
 
   const handleRadioChange = (name, response, index) => {
     const value = response.target.value;
+    setErrorClass('');
+    setErrorStyle('');
+    setErrors([]);
     const updatedDisabled = value === 'Без образования';
 
     setFormData((prevFormData) => {
@@ -92,6 +98,9 @@ const Education = () => {
   };
 
   const handleYearChange = (value, index) => {
+    setErrors((prevErrors) =>
+      prevErrors.filter((error) => error.id !== `year-${index + 1}`)
+    );
     const birthYearObj = new Date(birthDate).getFullYear();
     if (birthYearObj > value) {
       return alert(
@@ -306,7 +315,12 @@ const Education = () => {
                 </div>
               ))}
               <div className={styles.year}>
-                <label htmlFor={`year-${count}`} className={styles.year__label}>
+                <label
+                  htmlFor={`year-${count}`}
+                  className={`${styles.year__label} ${
+                    disabled && styles.year_disabled
+                  }`}
+                >
                   Год окончания
                 </label>
                 <div className={styles.year__box}>
