@@ -3,10 +3,14 @@ import { createSlice } from '@reduxjs/toolkit';
 // Начальное состояние с данными для всех страниц
 const initialState = {
   page0: {
-    name: '',
-    surname: '',
-    email: '',
-    phone: '',
+    // name: '',
+    // surname: '',
+    // email: '',
+    // phone: '',
+    name: 'Анастасия',
+    surname: 'Алексеева',
+    email: 'example@gmail.com',
+    phone: '+7 (777) 777 77 77',
   },
   page1: {
     notifications: false,

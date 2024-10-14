@@ -14,12 +14,7 @@ import FormSelect from '@/components/UI/Form/FormSelect/FormSelect';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 import styles from './Education.module.scss';
 import { regexLetterNumberSymbol, regexText } from '@/regex';
-import {
-  errorEducationLevel,
-  errorEndYear,
-  errorMaxSymbols,
-  errorSymbol,
-} from '@/error';
+import { errorEmpty, errorMaxSymbols, errorSymbol } from '@/error';
 
 const Education = () => {
   const dispatch = useDispatch();
@@ -68,6 +63,9 @@ const Education = () => {
 
   const handleInputChange = (e, index) => {
     const { name, value } = e.target;
+    setErrors((prevErrors) =>
+      prevErrors.filter((error) => error.id !== `${name}-${index + 1}`)
+    );
     let updatedValue = value.replace(/\s{2,}/g, ' ').trim();
     if (
       ['faculty', 'speciality', 'institute'].includes(name) &&
@@ -85,6 +83,9 @@ const Education = () => {
 
   const handleRadioChange = (name, response, index) => {
     const value = response.target.value;
+    setErrorClass('');
+    setErrorStyle('');
+    setErrors([]);
     const updatedDisabled = value === 'Без образования';
 
     setFormData((prevFormData) => {
@@ -97,6 +98,9 @@ const Education = () => {
   };
 
   const handleYearChange = (value, index) => {
+    setErrors((prevErrors) =>
+      prevErrors.filter((error) => error.id !== `year-${index + 1}`)
+    );
     const birthYearObj = new Date(birthDate).getFullYear();
     if (birthYearObj > value) {
       return alert(
@@ -128,7 +132,7 @@ const Education = () => {
       setErrorStyle(styles.errorColor);
       newErrors.push({
         id: `education`,
-        text: errorEducationLevel,
+        text: errorEmpty,
       });
     } else {
       setErrorStyle('');
@@ -139,7 +143,7 @@ const Education = () => {
       if (!education[`education-${count}`]) {
         newErrors.push({
           id: `education-${count}`,
-          text: errorEducationLevel,
+          text: errorEmpty,
         });
         setErrorStyle(styles.errorColor);
       } else {
@@ -180,7 +184,7 @@ const Education = () => {
         education[`education-${count}`] !== 'Без образования' &&
         !education.year
       ) {
-        newErrors.push({ id: `year-${count}`, text: errorEndYear });
+        newErrors.push({ id: `year-${count}`, text: errorEmpty });
       }
     });
 
@@ -311,7 +315,12 @@ const Education = () => {
                 </div>
               ))}
               <div className={styles.year}>
-                <label htmlFor={`year-${count}`} className={styles.year__label}>
+                <label
+                  htmlFor={`year-${count}`}
+                  className={`${styles.year__label} ${
+                    disabled && styles.year_disabled
+                  }`}
+                >
                   Год окончания
                 </label>
                 <div className={styles.year__box}>

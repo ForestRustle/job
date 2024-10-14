@@ -39,7 +39,7 @@ function FormInput({
       }
     }
     if (type === 'tel') {
-      const phonePattern = '+7 (000) 000 00 00';
+      const phonePattern = '+7 (777) 777 77 77';
       const inputValue = newValue.replace(/\D/g, '');
       let formattedValue = '+7 (';
 
