@@ -32,6 +32,7 @@ import {
 const Additional = () => {
   const dispatch = useDispatch();
   const formData = useSelector((state) => state.formData);
+  const birthDate = useSelector((state) => state.resumeData.page2.birthDate);
   const [errors, setErrors] = useState({});
   const validTypes = [
     'application/pdf',
@@ -113,12 +114,18 @@ const Additional = () => {
           newErrors[`year-${index}`] = errorEmpty;
           // 'Пожалуйста, укажите год окончания';
           isValid = false;
+        } else {
+          const birthYear = new Date(birthDate).getFullYear();
+          if (year < birthYear) {
+            newErrors[`year-${index}`] =
+              'Год окончания не может быть раньше года рождения';
+            isValid = false;
+          }
         }
       }
     });
 
     // Валидация ссылки портфолио
-
     formData.portfolios.forEach((portfolio, index) => {
       if (portfolio.url && !regexUrl.test(portfolio.url)) {
         newErrors[`portfolio-link-${index}`] = errorUrlFormat;
@@ -264,6 +271,15 @@ const Additional = () => {
       dispatch(updatePage5(formData));
     }
     return isValid;
+  };
+
+  const handleYearChange = (selectedValue, index) => {
+    const birthYear = new Date(birthDate).getFullYear();
+    if (selectedValue < birthYear) {
+      alert('Год окончания не может быть раньше года рождения');
+      return;
+    }
+    dispatch(updateCourse({ index, key: 'year', value: selectedValue }));
   };
 
   useEffect(() => {
