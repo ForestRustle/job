@@ -1,7 +1,6 @@
-import React, { useState, useRef } from 'react';
-import Link from 'next/link';
+import React, { useState } from 'react';
 import usePreventScroll from '../../../hooks/usePreventScroll';
-import FormCheckbox from '../../UI/Form/FormCheckbox/FormCheckbox'; // Ensure import is correct
+import FormCheckbox from '../../UI/Form/FormCheckbox/FormCheckbox'; 
 import styles from './ModalDeleteAccount.module.scss';
 
 const ModalDeleteAccount = ({ open, handleClose, handleNext }) => {
@@ -9,33 +8,26 @@ const ModalDeleteAccount = ({ open, handleClose, handleNext }) => {
 
   const [currentPassword, setCurrentPassword] = useState('');
   const [isConfirmed, setIsConfirmed] = useState(false);
-  const overlayRef = useRef(null);
   const [showNewPassword, setShowNewPassword] = useState(false);
-  const [error, setError] = useState(''); // State for error messages
-  const correctPassword = 'testPassword123'; // Hardcoded password
+  const [error, setError] = useState(''); 
+  const correctPassword = 'testPassword123'; 
 
   const handleModalClose = () => {
-    setShowNewPassword(false); // Hide the password on close
-    setCurrentPassword(''); // Optionally reset the password input
-    setError(''); // Clear any error message
-    handleClose(); // Close the modal
+    setShowNewPassword(false); 
+    setCurrentPassword(''); 
+    setError(''); 
+    handleClose(); 
   };
 
   if (!open) return null;
 
-  const handleOverlayClick = (event) => {
-    if (overlayRef.current && event.target === overlayRef.current) {
-      handleModalClose(); // Use the new close handler
-    }
-  };
-
   const handlePasswordChange = (event) => {
     setCurrentPassword(event.target.value);
-    setError(''); // Reset error when user types
+    setError(''); 
   };
 
   const handleCheckboxChange = (event) => {
-    setIsConfirmed(event.target.checked); // Update state on click
+    setIsConfirmed(event.target.checked); 
   };
 
   const toggleNewPasswordVisibility = () => {
@@ -47,15 +39,15 @@ const ModalDeleteAccount = ({ open, handleClose, handleNext }) => {
   const handleDeleteAccount = () => {
     if (currentPassword === correctPassword) {
       setError('');
-      handleModalClose(); // Close the delete account modal
-      handleNext(); // Open the next modal
+      handleModalClose(); 
+      handleNext(); 
     } else {
-      setError('Пароль не подходит. Пожалуйста, попробуйте снова.'); // "Password does not match. Please try again."
+      setError('Пароль не подходит. Пожалуйста, попробуйте снова.'); 
     }
   };
 
   return (
-    <div ref={overlayRef} className={styles.modal_overlay} onClick={handleOverlayClick}>
+    <div className={styles.modal_overlay}>
       <div className={styles.modal_info}>
         <h2 className={styles.modal_title}>Удалить аккаунт</h2>
         <div className={styles.modal_content}>
@@ -95,14 +87,12 @@ const ModalDeleteAccount = ({ open, handleClose, handleNext }) => {
         </div>
 
         <div className={styles.modal_actions}>
-          <Link href="/" passHref>
-            <button
-              className={`${styles.modal_dialog_button} ${styles.modal_back_btn}`}
-              onClick={handleModalClose}
-            >
-              <span className={styles.first_letter}>Отмена</span>
-            </button>
-          </Link>
+          <button
+            className={`${styles.modal_dialog_button} ${styles.modal_back_btn}`}
+            onClick={handleModalClose}
+          >
+            <span className={styles.first_letter}>Отмена</span>
+          </button>
           <button
             onClick={handleDeleteAccount}
             className={`${styles.modal_dialog_button} ${styles.modal_next_btn} ${!isDeleteButtonEnabled ? styles.disabled_button : ''}`}
