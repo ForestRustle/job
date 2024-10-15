@@ -8,7 +8,7 @@ import ModalPublishResume from '@/components/modals/ModalPublish/ModalPublishRes
 import ModalPublishVacancy from '@/components/modals/ModalPublish/ModalPublishVacancy';
 import { usePathname } from 'next/navigation';
 
-const FormButton = ({ themeBack, onClickNext }) => {
+const FormButton = ({ themeBack, onClickNext, onClickBack }) => {
   const dispatch = useDispatch();
   const pathname = usePathname();
   const { currentStep, totalSteps } = useSelector((state) => state.progress);
@@ -21,7 +21,6 @@ const FormButton = ({ themeBack, onClickNext }) => {
 
   const handleNext = () => {
     const canProceed = onClickNext();
-    console.log(canProceed);
     if (canProceed) {
       dispatch(nextStep());
       dispatch(turnPageNext());
@@ -29,8 +28,11 @@ const FormButton = ({ themeBack, onClickNext }) => {
   };
 
   const handlePrev = () => {
-    dispatch(prevStep());
-    dispatch(turnPageBack());
+    const canProceed = onClickBack();
+    if (canProceed) {
+      dispatch(prevStep());
+      dispatch(turnPageBack());
+    }
   };
 
   const handlePublish = () => {
