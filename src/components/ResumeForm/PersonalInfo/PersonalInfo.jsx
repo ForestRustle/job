@@ -85,6 +85,14 @@ const PersonalInfo = ({ about }) => {
     return isValid;
   };
 
+  const handleBack = (e) => {
+    if (e && e.preventDefault) {
+      e.preventDefault();
+    }
+    dispatch(updatePage6(formData));
+    return true;
+  };
+
   useEffect(() => {
     console.log(formData);
   }, [formData]);
@@ -112,7 +120,7 @@ const PersonalInfo = ({ about }) => {
           />
         )}
       </div>
-      <FormButton onClickNext={handleNext} />
+      <FormButton onClickNext={handleNext} onClickBack={handleBack} />
     </div>
   );
 };
