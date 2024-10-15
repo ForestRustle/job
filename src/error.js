@@ -30,7 +30,7 @@ export const errorTaxNumberFormat =
 export const errorMaxSalary = (amount) => {
   return `Максимальное значение поля ${amount}`;
 };
-export const errorDifference = `Значение «до» не может превышать значение «от»`;
+export const errorDifference = `Значение «от» не может превышать значение «до»`;
 export const errorExperienceRange = (firstCount, secondCount, field = '') => {
   return `Введите в поле ${field} значение от ${firstCount} до ${secondCount}`;
 };

@@ -1,6 +1,7 @@
 'use client';
 import styles from './Filter.module.scss';
 import { useState } from 'react';
+import FilterProfession from './FilterProfession/FilterProfession';
 
 const Filter = ({ forResume, forVacancy, isBig }) => {
   const infoLabel = {
@@ -33,6 +34,7 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
     } else {
       setFilterDataForResume((prev) => ({ ...prev, [type]: value }));
     }
+    console.log(activeInput, filterDataForVacancy, filterDataForResume);
   };
   const [activeForm, setActiveForm] = useState(false);
   const [activeInput, setActiveInput] = useState({
@@ -46,6 +48,11 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
       className={`${styles.filterSearch} ${activeForm && styles.form_active}`}
     >
       <form className={`${styles.filter__form}`}>
+        {activeInput.first ? (
+          <div className={styles.first_window}>
+            <FilterProfession />
+          </div>
+        ) : null}
         <div
           className={`${styles.filter__wrap} ${
             activeInput.first && styles.wrap_active
@@ -75,6 +82,7 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
             }}
           />
         </div>
+
         <div className={styles.line}></div>
         <div
           className={`${styles.filter__wrap} ${
