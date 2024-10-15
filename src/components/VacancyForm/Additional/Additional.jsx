@@ -30,6 +30,10 @@ const Additional = () => {
     setRadioSelected(true);
   };
 
+  const handleBack = () => {
+    dispatch(updatePage({ pageIndex: 2, data: formData }));
+    return true;
+  };
   const hendlePublic = () => {
     if (isRadioSelected) {
       setErrRadio(false);
@@ -60,7 +64,9 @@ const Additional = () => {
               label={level}
               idRadio={`education-${index}`}
               nameRadio={`education-`}
-              selectedValue={formData.levelEducation || vacancyData?.levelEducation  || ''}
+              selectedValue={
+                formData.levelEducation || vacancyData?.levelEducation || ''
+              }
               onChange={handleRadioChange}
               value={level}
             />
@@ -71,7 +77,10 @@ const Additional = () => {
         <FormLanguages />
       </div>
       <div className={styles.rightBlock__buttons}>
-        <FormButton onClickNext={() => hendlePublic()} />
+        <FormButton
+          onClickNext={() => hendlePublic()}
+          onClickBack={handleBack}
+        />
       </div>
     </div>
   );

@@ -425,6 +425,15 @@ const MainInfo = () => {
     return isValid;
   };
 
+  const handleBack = (e) => {
+    if (e && e.preventDefault) {
+      e.preventDefault();
+    }
+    dispatch(updatePage2(formData));
+
+    return true;
+  };
+
   useEffect(() => {
     console.log(formData);
     console.log(errors);
@@ -595,6 +604,7 @@ const MainInfo = () => {
       <FormButton
         // добавить вызов функции проверки и записи
         onClickNext={handleNext}
+        onClickBack={handleBack}
       />
     </div>
   );
