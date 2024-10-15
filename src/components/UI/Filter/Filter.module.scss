@@ -42,28 +42,33 @@
         max-width: 105px;
       }
     }
-    .filter__input {
-      @include font(16px, $colorText, 500);
-      line-height: 19.2px;
-      overflow: hidden;
-      width: 100%;
-      border: none;
-      &:active {
-        border: none;
-      }
-      &:focus {
-        outline: none;
-      }
-      // &:nth-child(1) {
-      //     width: 105px;
-      // }
-      // &:nth-child(2) {
-      //     width: 76px;
-      // }
-      // &:nth-child(3) {
-      //     width: 105px;
-      // }
-    }
+    // .filter__input {
+    //   @include font(16px, $colorText, 500);
+    //   line-height: 19.2px;
+    //   overflow: hidden;
+    //   width: 100%;
+    //   border: none;
+    //   &:active {
+    //     border: none;
+    //     @include font(16px, $colorText, 500);
+    //   }
+    //   &:hover {
+    //     @include font(16px, $colorTextUnactive, 500);
+    //   }
+    //   &:focus {
+    //     @include font(16px, $colorText, 500);
+    //     outline: none;
+    //   }
+    //   // &:nth-child(1) {
+    //   //     width: 105px;
+    //   // }
+    //   // &:nth-child(2) {
+    //   //     width: 76px;
+    //   // }
+    //   // &:nth-child(3) {
+    //   //     width: 105px;
+    //   // }
+    // }
   }
   .filter__search {
     padding: 6.66px 7px;
@@ -87,6 +92,134 @@
     }
   }
 }
+
+.filterSearch {
+  padding: 0px 12px 0px 0px;
+  width: 100%;
+  max-width: 1028px;
+  height: 70px;
+  display: flex;
+  @include flex(row, space-between, center);
+  gap: 12px;
+  border-radius: 14px;
+  box-shadow: -1px 1px 20px 0px $borderBlur;
+  background-color: $colorItem;
+  &:hover {
+    box-shadow: -1px 1px 20px 0px $borderBlurActive;
+    background-color: $colorFilterHover;
+  }
+  &:focus {
+    box-shadow: -1px 1px 20px 0px $borderBlurActive;
+    background-color: $colorFilterHover;
+  }
+  &:active {
+    box-shadow: -1px 1px 20px 0px $borderBlurActive;
+    background-color: $colorFilterHover;
+  }
+  .filter__form {
+    display: grid;
+    width: 100%;
+    grid-template-columns:
+      calc((402px / 956px) * 100%) 1px calc((276px / 956px) * 100%)
+      1px calc((262px / 956px) * 100%);
+
+    gap: 2px;
+    align-items: center;
+    .filter__wrap {
+      padding: 12px 40px;
+      display: flex;
+      @include flex(column, flex-start, flex-start);
+      gap: 8px;
+      border-radius: 12px;
+      &:nth-child(5) {
+        padding-right: 12px;
+      }
+      &:hover {
+        background-color: $colorFilterBackgroundHover;
+      }
+      &:focus,
+      &:active {
+        background-color: $colorFilterBackgroundActive;
+      }
+    }
+    .wrap_active {
+      background-color: $colorFilterBackgroundActive;
+    }
+    .filter__label {
+      @include font(16px, $colorText, 500);
+      line-height: 19.2px;
+    }
+  }
+
+  .filter__search {
+    height: 48px;
+    width: 48px;
+    background-color: $colorButtonDark;
+    border: none;
+    border-radius: 10px;
+    @include font(20px, $colorTextLight, 400);
+    &:hover {
+      background-color: $colorButtonDarkHover;
+      transition: background-color 0.3s ease;
+    }
+    &:active {
+      background-color: $colorButtonDarkActive;
+    }
+    .filter__img {
+      width: 22.42px;
+      height: 23.26px;
+
+      display: block;
+      margin: 0 auto;
+    }
+  }
+}
+
+.filter__input {
+  @include font(16px, $colorText, 400);
+  line-height: 19.2px;
+
+  width: 100%;
+  border: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+  background-color: transparent;
+  &:active {
+    border: none;
+    @include font(16px, $colorText, 400);
+  }
+  &:hover {
+    @include font(16px, $colorTextUnactive, 400);
+  }
+  &:focus {
+    @include font(16px, $colorText, 400);
+    outline: none;
+  }
+  &::placeholder {
+    @include font(16px, $colorTextUnactive, 400);
+  }
+  // &:nth-child(1) {
+  //     width: 105px;
+  // }
+  // &:nth-child(2) {
+  //     width: 76px;
+  // }
+  // &:nth-child(3) {
+  //     width: 105px;
+  // }
+}
+.form_active {
+  box-shadow: -1px 1px 20px 0px $borderBlurActive;
+  background-color: $colorFilterHover;
+}
 .active {
   box-shadow: -1px 1px 20px 0px $borderBlurActive;
+}
+.line {
+  height: 32px;
+  width: 1px;
+  border: none;
+  background-color: $colorLine;
 }
