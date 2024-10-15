@@ -1,4 +1,26 @@
 @import '@/variables';
 @import '@/template';
 
-// стили главной страницы (поиск)
+.main {
+  margin: 0 100px 60px 100px;
+  display: flex;
+  @include flex(column, flex-start, flex-start);
+  .filter {
+    margin: 12px 0 32px 0;
+    display: flex;
+    @include flex(row, center, center);
+    width: 100%;
+  }
+  .new {
+    margin: 22px 0 32px 0;
+    @include font(20px, $colorText, 500);
+    line-height: 24px;
+    width: 100%;
+  }
+  .container {
+    display: grid;
+    grid-template-columns: 40.16% 57.26%;
+    gap: 32px;
+    width: 100%;
+  }
+}
