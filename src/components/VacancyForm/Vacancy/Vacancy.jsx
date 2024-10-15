@@ -92,6 +92,15 @@ const Vacancy = () => {
     return isValid;
   };
 
+  const handleBack = (e) => {
+    if (e && e.preventDefault) {
+      e.preventDefault();
+    }
+    dispatch(updatePage({ pageIndex: 1, data: formData }));
+
+    return true;
+  };
+
   const getErrorClass = (fieldId) => {
     return errors.some((error) => error.id === fieldId)
       ? styles.errorInput
@@ -206,6 +215,7 @@ const Vacancy = () => {
       <FormButton
         // добавить вызов функции проверки и записи
         onClickNext={handleNext}
+        onClickBack={handleBack}
       />
     </div>
   );

@@ -366,6 +366,15 @@ const GeneralInfo = () => {
     return isValid;
   };
 
+  const handleBack = (e) => {
+    if (e && e.preventDefault) {
+      e.preventDefault();
+    }
+    dispatch(updatePage({ pageIndex: 0, data: formData }));
+
+    return true;
+  };
+
   const getErrorClass = (fieldId) => {
     return errors.some((error) => error.id === fieldId)
       ? styles.errorInput
@@ -620,7 +629,11 @@ const GeneralInfo = () => {
           />
         </div>
       </div>{' '}
-      <FormButton themeBack="none" onClickNext={handleNext} />
+      <FormButton
+        themeBack="none"
+        onClickNext={handleNext}
+        onClickBack={handleBack}
+      />
     </div>
   );
 };

@@ -272,6 +272,16 @@ const Additional = () => {
     return isValid;
   };
 
+  const handleBack = (e) => {
+    if (e && e.preventDefault) {
+      e.preventDefault();
+    }
+    dispatch(updatePage5(formData));
+
+    return true;
+  };
+  // onClickBack={handleBack}
+
   const handleYearChange = (selectedValue, index) => {
     const birthYear = new Date(birthDate).getFullYear();
     if (selectedValue < birthYear) {
@@ -737,7 +747,7 @@ const Additional = () => {
       </button>
 
       <div>
-        <FormButton onClickNext={handleNext} />
+        <FormButton onClickNext={handleNext} onClickBack={handleBack} />
       </div>
     </div>
   );
