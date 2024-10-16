@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import styles from './SearchAndMenu.module.scss';
 import { applicantChats, employerChats } from '../DataChats'
 import { useEffect } from 'react';
-import { setAllChats, setCurrentChat, setInputValue, setCurrentChatList } from '@/store/chatsSlice';
+import { setAllChats, setCurrentChat, setInputValue, setCurrentChatsList } from '@/store/chatsSlice';
 
 const SearchAndMenu = () => {
   const mode = useSelector(({ mode }) => mode); 
@@ -14,6 +14,7 @@ const SearchAndMenu = () => {
   const dataChats = useSelector(state => state.userChats.allChats);
   const currentChat = useSelector(state => state.userChats.currentChat);
   const inputValue = useSelector(state => state.userChats.inputValue);
+  const setCurrentChatList = useSelector(state => state.userChats.currentChatList);
   // const currentChat = useSelector(state => state.userChats.currentChat);
   console.log(inputValue);
   useEffect(() => {
@@ -27,35 +28,36 @@ const SearchAndMenu = () => {
     // console.log(newCurrentChat);
     dispatch(setCurrentChat(newCurrentChat));
   }
-  const hendleSearch = () => {
-    let newChatsList = allChats.filter((el) =>{
-      let name = mode ? el.employer : el.applicant;
-      console.log(name);
-      name.includes(inputValue);
-    });
+  const hendleSearch = (inputValue) => {
+    let newChatsList = dataChats.filter((el) => 
+      el.applicant?.toLowerCase().includes(inputValue.toLowerCase()) 
+      || el.employer?.toLowerCase().includes(inputValue.toLowerCase())
+    );
     console.log(newChatsList);
+    dispatch(setCurrentChatsList(newChatsList));
+      
   }
   // usePreventScroll
-
   return <div className={styles.container}>
     <form className={styles.container__input}>
       {/* type="search" || type="text"*/}  
       <input className={styles.input}  placeholder="Поиск" onChange={(e) => dispatch(setInputValue(e.target.value))}/> 
-      <button className={styles.btn} type="submit" onClick={hendleSearch}>search</button>
+      <p className={styles.btn} type="submit" onClick={() => hendleSearch(inputValue)}>search</p>
     </form>
     <div className={styles.container__chats}>
       
       {dataChats.length === 0? <p className={styles.container__chats__message}>У Вас нет начатых диалогов</p>:
         dataChats.map((chat) => {
-          const id = chat.id;
+          let id = chat.id;
+          let name = mode? chat.applicant : chat.employer;
           
           return (
-            <div className={id === currentChat.id ? `${styles.chat} ${styles.chat_active}` : styles.chat} key={chat.id} onClick={() => hendleSelectChat(id)}>
+            <div className={id === currentChat.id ? `${styles.chat} ${styles.chat_active}` : styles.chat} key={id} onClick={() => hendleSelectChat(id)}>
               <img className={styles.chat__avatar} src={chat.avatarUrl} alt='avatar'/>
               <p className={styles.chat__avatar__span}></p>
               <div className={styles.chat__content}>
                 <div className={styles.chat__content__title}>
-                  <h3 className={styles.chat__content__title__header}>{chat.employer}</h3>
+                  <h3 className={styles.chat__content__title__header}>{name}</h3>
                 <p className={styles.chat__content__title__time}>{chat.time}</p>
                 </div>
                 <div className={chat.lastMessage.length === 0? styles.hidden : styles.chat__content__middle}>

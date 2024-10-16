@@ -1,7 +1,7 @@
 export const applicantChats = [
    {
-      id: 343363644,
-      employer: "Сбераналитика",
+      id: 343363,
+      applicant: "Алиса Алисова",
       resiver: 112,
       responded: true,
       status: null,
@@ -13,7 +13,7 @@ export const applicantChats = [
    },
    {
       id: 67585959,
-      employer: "ООО Клиника плюс",
+      applicant: "Иван Иванов",
       resiver: 112,
       responded: true,
       status: null,
@@ -25,7 +25,7 @@ export const applicantChats = [
    },
    {
       id: 89567456346346,
-      employer: "Юндекс краунд",
+      applicant: "Алиса Алисова",
       resiver: 112,
       responded: true,
       status: false,
@@ -37,7 +37,7 @@ export const applicantChats = [
    },
    {
       id: 936688386200,
-      employer: "Мой дом",
+      applicant: "Петр Петров",
       resiver: 112,
       responded: true,
       status: true,
