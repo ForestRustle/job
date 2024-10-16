@@ -13,11 +13,12 @@ const SearchAndMenu = () => {
   const chatsData = mode === true ? applicantChats : employerChats; //employerChats : applicantChats;
 
   useEffect(() => {
-    dispatch(setAllChats(chatsData));
     dispatch(setCurrentChatsList(chatsData));
-    // dispatch(setCurrentChat(chatsData[0]));
+    dispatch(setAllChats(chatsData));
+    
   }, [chatsData])
-  const dataChats = useSelector(state => state.userChats.allChats);
+
+  // const dataChats = useSelector(state => state.userChats.allChats);
   const currentChatsList = useSelector(state => state.userChats.currentChatsList);
   const currentChat = useSelector(state => state.userChats.currentChat);
   const inputValue = useSelector(state => state.userChats.inputValue);
@@ -28,17 +29,17 @@ const SearchAndMenu = () => {
 
 
   const hendleSelectChat = (id) => {
-    const newCurrentChat = dataChats.find(el => el.id === id);
+    const newCurrentChat = currentChatsList.find(el => el.id === id);
     dispatch(setCurrentChat(newCurrentChat));
   }
   const hendleSearch = (inputValue) => {
-    let newChatsList = dataChats.filter((el) => 
+    let newChatsList = currentChatsList.filter((el) => 
       el.applicant?.toLowerCase().includes(inputValue.toLowerCase()) 
       || el.employer?.toLowerCase().includes(inputValue.toLowerCase())
     );
     console.log(newChatsList);
-    // dispatch(setCurrentChatsList(newChatsList));
-    dispatch(setAllChats(newChatsList));
+    dispatch(setCurrentChatsList(newChatsList));
+    // dispatch(setAllChats(newChatsList));
   }
   // usePreventScroll
   return <div className={styles.container}>
@@ -49,8 +50,8 @@ const SearchAndMenu = () => {
     </form>
     <div className={styles.container__chats}>
       
-      {dataChats.length === 0? <p className={styles.container__chats__message}>У Вас нет начатых диалогов</p>:
-        dataChats.map((chat) => {
+      {currentChatsList.length === 0? <p className={styles.container__chats__message}>У Вас нет начатых диалогов</p>:
+        currentChatsList.map((chat) => {
           let id = chat.id;
           let name = mode === true ? chat.employer : chat.applicant; //chat.applicant : chat.employer;
           

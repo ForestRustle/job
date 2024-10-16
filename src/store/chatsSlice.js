@@ -4,7 +4,7 @@ const initialState = {
    allChats: [],
    currentChat: {},
    inputValue: '',
-   currentChatslist: [],
+   currentChatsList: [],
 };
 
 const UserChatsSlice = createSlice({
@@ -21,7 +21,7 @@ const UserChatsSlice = createSlice({
       state.inputValue = action.payload;
     },
     setCurrentChatsList: (state, action) => {
-      state.currentChatslist = action.payload;
+      state.currentChatsList = action.payload;
     },
   },
 });
