@@ -2,9 +2,9 @@
 @import '@/template';
 
 .filter {
-  padding: 4.37px 12px;
   width: 100%;
   max-width: 438px;
+  // max-width: 461px;
   height: 48px;
   display: flex;
   @include flex(row, space-between, center);
@@ -15,36 +15,31 @@
     box-shadow: -1px 1px 20px 0px $borderBlurActive;
   }
   .filter__box {
-    display: flex;
-    @include flex(row, space-between, center);
+    display: grid;
+    width: 100%;
+    // grid-template-columns:
+    //   calc((145px / 405px) * 100%) 1px calc((139px / 405px) * 100%)
+    //   1px calc((105px / 405px) * 100%);
+
+    grid-template-columns:
+      calc((145px / 382px) * 100%) 1px calc((116px / 382px) * 100%)
+      1px calc((105px / 382px) * 100%);
+    gap: 3.5px;
+    align-items: center;
     .filter__item {
-      padding: 0 20px;
+      padding: 14.5px 20px;
       display: flex;
       @include flex(row, center, center);
-      height: 32px;
+
       border: none;
-      &:nth-child(1) {
-        padding: 0 20px 0 8px;
-        // width: 139px;
-        width: 100%;
-        max-width: 139px;
-      }
-      &:nth-child(2) {
-        border-left: 1px solid $colorLine;
-        border-right: 1px solid $colorLine;
-        // width: 125px;
-        width: 100%;
-        max-width: 125px;
-      }
-      &:nth-child(3) {
-        // width: 105px;
-        width: 100%;
-        max-width: 105px;
-      }
     }
   }
   .filter__search {
-    padding: 6.66px 7px;
+    margin: 8px 12px;
+    min-width: 32px;
+    height: 32px;
+    display: flex;
+    @include flex(row, center, center);
     background-color: $colorButtonDark;
     border: none;
     border-radius: 10px;
@@ -221,6 +216,18 @@
     left: calc((678px / 1024px) * 100% + 10px);
   }
 }
+.windows_min {
+  width: 100%;
+  max-width: 438px;
+}
 .errorInput {
   border-color: $colorInputBorderError !important;
+}
+.second_min {
+  position: absolute;
+  left: calc((145px / 438px) * 100%);
+}
+.third_min {
+  position: absolute;
+  left: calc((261px / 438px) * 100%);
 }

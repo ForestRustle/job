@@ -10,8 +10,8 @@ const FilterSchedule = ({ currentSchedule, onSelect }) => {
   const [selectedSchedules, setSelectedSchedules] = useState(() => {
     if (Array.isArray(currentSchedule)) {
       return currentSchedule;
-    } else if (typeof currentSchedule === 'string') {
-      return currentSchedule.split(',').map((item) => item.trim());
+      // } else if (typeof currentSchedule === 'string') {
+      //   return currentSchedule.split(',').map((item) => item.trim());
     } else {
       return [];
     }

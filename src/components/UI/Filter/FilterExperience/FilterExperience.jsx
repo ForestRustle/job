@@ -38,14 +38,18 @@ const FilterExperience = ({ currentExperience, onSelect }) => {
   const [errors, setErrors] = useState([]);
 
   const [formData, setFormData] = useState({
-    experienceMin: '',
-    experienceMax: '',
-    noExperience: [],
+    experienceMin: currentExperience.experienceMin || '',
+    experienceMax: currentExperience.experienceMax || '',
+    noExperience: currentExperience.noExperience || [],
   });
+  // const [formData, setFormData] = useState({
+  //   experienceMin: '',
+  //   experienceMax: '',
+  //   noExperience: [],
+  // });
 
   const [disabledExperience, setDisabledExperience] = useState(
-    // storeData.noExperience.length !== 0 ? true :
-    false
+    formData.noExperience.length !== 0 ? true : false
   );
 
   const handleCheckboxChange = (name, response) => {
@@ -72,6 +76,13 @@ const FilterExperience = ({ currentExperience, onSelect }) => {
         ? currentValues.filter((item) => item !== value)
         : [...currentValues, value];
 
+      if (value === 'Без опыта') {
+        return {
+          experienceMin: '',
+          experienceMax: '',
+          noExperience: updatedValues,
+        };
+      }
       return {
         ...prevFormData,
         [name]: updatedValues,
@@ -100,62 +111,76 @@ const FilterExperience = ({ currentExperience, onSelect }) => {
     setErrors(updatedErrors);
 
     value = value.trim();
-    let newErrors = [];
-
-    if (name === 'experienceMin') {
-      if (!regexSalary.test(value)) {
-        newErrors.push({
-          id: 'experienceMin',
-          text: errorSymbol + ' в поле "от"',
-        });
-      }
-      if (parseInt(value) < 1 || parseInt(value) > 5) {
-        newErrors.push({
-          id: 'experienceMin',
-          text: errorExperienceRange(1, 5, '"от"'),
-        });
-      }
-      if (formData.experienceMax.trim() !== '') {
-        if (value.trim() !== '' && formData.experienceMax.trim() !== '') {
-          if (parseInt(formData.experienceMax) - parseInt(value) < 0) {
-            newErrors.push({
-              id: 'experience',
-              text: errorDifference,
-            });
-          }
-        }
-      }
-    }
-
-    if (name === 'experienceMax') {
-      if (!regexSalary.test(value)) {
-        newErrors.push({
-          id: 'experienceMax',
-          text: errorSymbol + ' в поле "до"',
-        });
-      }
-      if (parseInt(value) < 1 || parseInt(value) > 10) {
-        newErrors.push({
-          id: 'experienceMax',
-          text: errorExperienceRange(1, 10, '"до"'),
-        });
-      }
-      if (formData.experienceMin.trim() !== '') {
-        if (formData.experienceMin.trim() !== '' && value.trim() !== '') {
-          if (parseInt(value) - parseInt(formData.experienceMin) < 0) {
-            newErrors.push({
-              id: 'experience',
-              text: errorDifference,
-            });
-          }
-        }
-      }
-    }
 
     setFormData((prevFormData) => ({
       ...prevFormData,
       [name]: value,
     }));
+  };
+
+  const validateForm = () => {
+    let newErrors = [];
+
+    if (!disabledExperience) {
+      if (formData.experienceMin.trim() !== '') {
+        if (
+          parseInt(formData.experienceMin) < 1 ||
+          parseInt(formData.experienceMin) > 5
+        ) {
+          newErrors.push({
+            id: 'experienceMin',
+            text: errorExperienceRange(1, 5, '"от"'),
+          });
+        }
+      }
+      if (formData.experienceMax.trim() !== '') {
+        if (
+          parseInt(formData.experienceMax) < 1 ||
+          parseInt(formData.experienceMax) > 10
+        ) {
+          newErrors.push({
+            id: 'experienceMax',
+            text: errorExperienceRange(1, 10, '"до"'),
+          });
+        }
+      }
+      if (
+        formData.experienceMin.trim() !== '' &&
+        formData.experienceMax.trim() !== ''
+      ) {
+        if (
+          parseInt(formData.experienceMax) - parseInt(formData.experienceMin) <
+          0
+        ) {
+          newErrors.push({
+            id: 'experience',
+            text: errorDifference,
+          });
+        }
+      }
+      if (
+        formData.experienceMin !== '' &&
+        !regexSalary.test(formData.experienceMin)
+      ) {
+        newErrors.push({
+          id: 'experienceMin',
+          text: errorSymbol + ' в поле "от"',
+        });
+      }
+      if (
+        formData.experienceMax !== '' &&
+        !regexSalary.test(formData.experienceMax)
+      ) {
+        newErrors.push({
+          id: 'experienceMax',
+          text: errorSymbol + ' в поле "до"',
+        });
+      }
+    }
+
+    setErrors(newErrors);
+
+    return newErrors.length === 0;
   };
 
   const getErrorClass = (fieldId) => {
@@ -165,34 +190,8 @@ const FilterExperience = ({ currentExperience, onSelect }) => {
   };
 
   useEffect(() => {
-    if (formData.noExperience.length > 0) {
-      onSelect(formData.noExperience);
-    }
-    if (
-      formData.noExperience.length === 0 &&
-      formData.experienceMax.length === 0 &&
-      formData.experienceMin.length === 0
-    ) {
-      onSelect(formData.noExperience);
-    }
-    if (
-      formData.experienceMax.length > 0 &&
-      formData.experienceMin.length === 0
-    ) {
-      onSelect(`До ${formData.experienceMax} лет`);
-    }
-    if (
-      formData.experienceMax.length === 0 &&
-      formData.experienceMin.length > 0
-    ) {
-      onSelect(`От ${formData.experienceMin} лет`);
-    }
-    if (
-      formData.experienceMax.length > 0 &&
-      formData.experienceMin.length > 0
-    ) {
-      onSelect(`От ${formData.experienceMin} до ${formData.experienceMax} лет`);
-    }
+    validateForm();
+    onSelect(formData);
   }, [formData]);
 
   return (
@@ -208,6 +207,8 @@ const FilterExperience = ({ currentExperience, onSelect }) => {
             value={formData.experienceMin}
             disabled={disabledExperience}
             onChange={handleInputChange}
+            min={1}
+            max={5}
             className={
               getErrorClass('experience') || getErrorClass('experienceMin')
             }
@@ -218,6 +219,8 @@ const FilterExperience = ({ currentExperience, onSelect }) => {
             type="number"
             inputName="experienceMax"
             placeholder="до, лет"
+            min={1}
+            max={10}
             value={formData.experienceMax}
             disabled={disabledExperience}
             onChange={handleInputChange}

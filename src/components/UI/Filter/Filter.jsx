@@ -1,13 +1,15 @@
 'use client';
 import styles from './Filter.module.scss';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import FilterProfession from './FilterProfession/FilterProfession';
 import FilterRegion from './FilterRegion/FilterRegion';
 import FilterSchedule from './FilterSchedule/FilterSchedule';
 import FilterExperience from './FilterExperience/FilterExperience';
 import { regexCity, regexLetterNumberSymbol } from '@/regex';
+import Link from 'next/link';
 
 const Filter = ({ forResume, forVacancy, isBig }) => {
+  const filterRef = useRef(null);
   const [activeForm, setActiveForm] = useState(false);
   const [activeInput, setActiveInput] = useState({
     first: false,
@@ -40,18 +42,32 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
   const [filterDataForResume, setFilterDataForResume] = useState({
     profession: '',
     region: '',
-    experience: '',
+    experience: { experienceMin: '', experienceMax: '', noExperience: [] },
   });
 
+  const showExperience = (from, to, noExperience) => {
+    if (noExperience.length > 0) {
+      return noExperience;
+    }
+    if (from.length === 0 && to.length === 0 && noExperience.length === 0) {
+      return ``;
+    }
+    if (to.length > 0 && from.length === 0) {
+      return `До ${to} лет`;
+    }
+    if (to.length === 0 && from.length > 0) {
+      return `От ${from} лет`;
+    }
+    if (to.length > 0 && from.length > 0) {
+      return `От ${from} до ${to} лет`;
+    }
+  };
+
   const handleClickOutside = (e) => {
-    if (activeWindow.first) {
-      setActiveWindow((prev) => ({ ...prev, first: false }));
-    }
-    if (activeWindow.second) {
-      setActiveWindow((prev) => ({ ...prev, second: false }));
-    }
-    if (activeWindow.third) {
-      setActiveWindow((prev) => ({ ...prev, third: false }));
+    if (filterRef.current && !filterRef.current.contains(e.target)) {
+      setActiveWindow({ first: false, second: false, third: false });
+      setActiveForm(false);
+      setActiveInput({ first: false, second: false, third: false });
     }
   };
 
@@ -122,7 +138,7 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
   const handleScheduleSelect = (schedule) => {
     setFilterDataForVacancy((prev) => ({
       ...prev,
-      schedule: schedule.join(', '),
+      schedule: schedule,
     }));
     // setActiveWindow((prev) => ({ ...prev, third: false }));
   };
@@ -137,122 +153,227 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
   useEffect(() => {
     console.log(activeWindow, filterDataForVacancy, filterDataForResume);
   }, [activeWindow, filterDataForVacancy, filterDataForResume]);
-  return isBig ? (
-    <div className={styles.filter_wrap}>
-      <div
-        className={`${styles.filterSearch} ${activeForm && styles.form_active}`}
-      >
-        <form className={`${styles.filter__form}`}>
-          <div
-            className={`${styles.filter__wrap} ${
-              activeInput.first && styles.wrap_active
-            }  `}
-          >
-            <label className={styles.filter__label} htmlFor="firstField">
-              {infoLabel.labelFieldFirst}
-            </label>
-            <input
-              id="firstField"
-              name="profession"
-              onChange={(e) => handleInputChange(e, 'profession')}
-              type="text"
-              className={styles.filter__input}
-              maxLength={100}
-              value={
-                forVacancy
-                  ? filterDataForVacancy.profession
-                  : filterDataForResume.profession
-              }
-              placeholder="Введите название"
-              onBlur={() => {
-                setActiveForm(false);
-                setActiveInput((prev) => ({ ...prev, first: false }));
-              }}
-              onFocus={() => {
-                setActiveForm(true);
-                setActiveInput((prev) => ({ ...prev, first: true }));
-              }}
-            />
-          </div>
-          <div className={styles.line}></div>
+  return (
+    <div
+      className={`${styles.filter_wrap} ${styles.windows_min}`}
+      ref={filterRef}
+    >
+      {isBig ? (
+        <div
+          className={`${styles.filterSearch} ${
+            activeForm && styles.form_active
+          }`}
+        >
+          <form className={`${styles.filter__form}`}>
+            <div
+              className={`${styles.filter__wrap} ${
+                activeInput.first && styles.wrap_active
+              }  `}
+            >
+              <label className={styles.filter__label} htmlFor="firstField">
+                {infoLabel.labelFieldFirst}
+              </label>
+              <input
+                id="firstField"
+                name="profession"
+                onChange={(e) => handleInputChange(e, 'profession')}
+                type="text"
+                className={styles.filter__input}
+                maxLength={100}
+                value={
+                  forVacancy
+                    ? filterDataForVacancy.profession
+                    : filterDataForResume.profession
+                }
+                placeholder="Введите название"
+                onBlur={() => {
+                  setActiveForm(false);
+                  setActiveInput((prev) => ({ ...prev, first: false }));
+                }}
+                onFocus={() => {
+                  setActiveForm(true);
+                  setActiveInput((prev) => ({ ...prev, first: true }));
+                }}
+              />
+            </div>
+            <div className={styles.line}></div>
 
-          <div
-            className={`${styles.filter__wrap} ${
-              activeInput.second && styles.wrap_active
-            }  `}
-          >
-            <label className={styles.filter__label} htmlFor="secondField">
-              {infoLabel.labelFieldSecond}
-            </label>
-            <input
-              id="secondField"
-              name="region"
-              onChange={(e) => handleInputChange(e, 'region')}
-              type="text"
-              className={styles.filter__input}
-              maxLength={50}
-              value={
-                forVacancy
-                  ? filterDataForVacancy.region
-                  : filterDataForResume.region
-              }
-              placeholder="Введите название"
-              onBlur={() => {
-                setActiveForm(false);
-                setActiveInput((prev) => ({ ...prev, second: false }));
-              }}
-              onFocus={() => {
-                setActiveForm(true);
-                setActiveInput((prev) => ({ ...prev, second: true }));
-                setActiveWindow((prev) => ({ ...prev, second: true }));
-              }}
+            <div
+              className={`${styles.filter__wrap} ${
+                activeInput.second && styles.wrap_active
+              }  `}
+            >
+              <label className={styles.filter__label} htmlFor="secondField">
+                {infoLabel.labelFieldSecond}
+              </label>
+              <input
+                id="secondField"
+                name="region"
+                onChange={(e) => handleInputChange(e, 'region')}
+                type="text"
+                className={styles.filter__input}
+                maxLength={50}
+                value={
+                  forVacancy
+                    ? filterDataForVacancy.region
+                    : filterDataForResume.region
+                }
+                placeholder="Введите название"
+                onBlur={() => {
+                  setActiveForm(false);
+                  setActiveInput((prev) => ({ ...prev, second: false }));
+                }}
+                onFocus={() => {
+                  setActiveForm(true);
+                  setActiveInput((prev) => ({ ...prev, second: true }));
+                  setActiveWindow((prev) => ({ ...prev, second: true }));
+                }}
+              />
+            </div>
+            <div className={styles.line}></div>
+            <div
+              className={`${styles.filter__wrap} ${
+                activeInput.third && styles.wrap_active
+              }  `}
+            >
+              <label className={styles.filter__label} htmlFor="thirdField">
+                {infoLabel.labelFieldThird}
+              </label>
+              <input
+                id="thirdField"
+                name={forVacancy ? 'schedule' : 'experience'}
+                onChange={(e) =>
+                  handleInputChange(e, forVacancy ? 'schedule' : 'experience')
+                }
+                type="text"
+                className={styles.filter__input}
+                placeholder="Выберите"
+                value={
+                  forVacancy
+                    ? filterDataForVacancy.schedule
+                    : // : filterDataForResume.experience
+                      showExperience(
+                        filterDataForResume.experience.experienceMin,
+                        filterDataForResume.experience.experienceMax,
+                        filterDataForResume.experience.noExperience
+                      )
+                }
+                onBlur={() => {
+                  setActiveForm(false);
+                  setActiveInput((prev) => ({ ...prev, third: false }));
+                }}
+                onFocus={() => {
+                  setActiveForm(true);
+                  setActiveInput((prev) => ({ ...prev, third: true }));
+                  setActiveWindow((prev) => ({ ...prev, third: true }));
+                }}
+              />
+            </div>
+          </form>
+          <button className={`${styles.filter__search}`} type="submit">
+            <img
+              className={styles.filter__img}
+              src="/images/header/search.svg"
+              alt="Search"
             />
-          </div>
-          <div className={styles.line}></div>
-
-          <div
-            className={`${styles.filter__wrap} ${
-              activeInput.third && styles.wrap_active
-            }  `}
-          >
-            <label className={styles.filter__label} htmlFor="thirdField">
-              {infoLabel.labelFieldThird}
-            </label>
-            <input
-              id="thirdField"
-              name={forVacancy ? 'schedule' : 'experience'}
-              onChange={(e) =>
-                handleInputChange(e, forVacancy ? 'schedule' : 'experience')
-              }
-              type="text"
-              className={styles.filter__input}
-              placeholder="Выберите"
-              value={
-                forVacancy
-                  ? filterDataForVacancy.schedule
-                  : filterDataForResume.experience
-              }
-              onBlur={() => {
-                setActiveForm(false);
-                setActiveInput((prev) => ({ ...prev, third: false }));
-              }}
-              onFocus={() => {
-                setActiveForm(true);
-                setActiveInput((prev) => ({ ...prev, third: true }));
-                setActiveWindow((prev) => ({ ...prev, third: true }));
-              }}
+          </button>
+        </div>
+      ) : (
+        <div className={`${styles.filter}  ${activeForm && styles.active}`}>
+          <form className={styles.filter__box}>
+            <div className={styles.filter__item}>
+              <input
+                id="firstField"
+                name="profession"
+                onChange={(e) => handleInputChange(e, 'profession')}
+                type="text"
+                className={styles.filter__input}
+                maxLength={100}
+                value={
+                  forVacancy
+                    ? filterDataForVacancy.profession
+                    : filterDataForResume.profession
+                }
+                placeholder="Введите название"
+                onBlur={() => {
+                  setActiveForm(false);
+                  setActiveInput((prev) => ({ ...prev, first: false }));
+                }}
+                onFocus={() => {
+                  setActiveForm(true);
+                  setActiveInput((prev) => ({ ...prev, first: true }));
+                }}
+              />
+            </div>
+            <div className={styles.line}></div>
+            <div className={styles.filter__item}>
+              <input
+                id="secondField"
+                name="region"
+                onChange={(e) => handleInputChange(e, 'region')}
+                type="text"
+                className={styles.filter__input}
+                maxLength={50}
+                value={
+                  forVacancy
+                    ? filterDataForVacancy.region
+                    : filterDataForResume.region
+                }
+                placeholder="Введите название"
+                onBlur={() => {
+                  setActiveForm(false);
+                  setActiveInput((prev) => ({ ...prev, second: false }));
+                }}
+                onFocus={() => {
+                  setActiveForm(true);
+                  setActiveInput((prev) => ({ ...prev, second: true }));
+                  setActiveWindow((prev) => ({ ...prev, second: true }));
+                }}
+              />
+            </div>
+            <div className={styles.line}></div>
+            <div className={styles.filter__item}>
+              <input
+                id="thirdField"
+                name={forVacancy ? 'schedule' : 'experience'}
+                onChange={(e) =>
+                  handleInputChange(e, forVacancy ? 'schedule' : 'experience')
+                }
+                type="text"
+                className={styles.filter__input}
+                placeholder="Выберите"
+                value={
+                  forVacancy
+                    ? filterDataForVacancy.schedule
+                    : // : filterDataForResume.experience
+                      showExperience(
+                        filterDataForResume.experience.experienceMin,
+                        filterDataForResume.experience.experienceMax,
+                        filterDataForResume.experience.noExperience
+                      )
+                }
+                onBlur={() => {
+                  setActiveForm(false);
+                  setActiveInput((prev) => ({ ...prev, third: false }));
+                }}
+                onFocus={() => {
+                  setActiveForm(true);
+                  setActiveInput((prev) => ({ ...prev, third: true }));
+                  setActiveWindow((prev) => ({ ...prev, third: true }));
+                }}
+              />
+            </div>
+          </form>
+          <button className={styles.filter__search}>
+            <img
+              className={styles.filter__img}
+              src="/images/header/search.svg"
+              alt="Search"
             />
-          </div>
-        </form>
-        <button className={`${styles.filter__search}`} type="submit">
-          <img
-            className={styles.filter__img}
-            src="/images/header/search.svg"
-            alt="Search"
-          />
-        </button>
-      </div>
-      <div className={styles.windows}>
+          </button>
+        </div>
+      )}
+      <div className={`${styles.windows} ${!isBig && styles.windows_min}`}>
         {activeWindow.first ? (
           <div className={styles.first_window}>
             <FilterProfession
@@ -266,7 +387,9 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
           </div>
         ) : null}
         {activeWindow.second ? (
-          <div className={styles.second_window}>
+          <div
+            className={`${styles.second_window} ${!isBig && styles.second_min}`}
+          >
             <FilterRegion
               currentRegion={
                 forVacancy
@@ -278,7 +401,9 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
           </div>
         ) : null}
         {activeWindow.third ? (
-          <div className={styles.third_window}>
+          <div
+            className={`${styles.third_window} ${!isBig && styles.third_min}`}
+          >
             {forVacancy ? (
               <FilterSchedule
                 currentSchedule={filterDataForVacancy.schedule}
@@ -293,77 +418,6 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
           </div>
         ) : null}
       </div>
-    </div>
-  ) : (
-    <div className={`${styles.filter}  ${activeForm && styles.active}`}>
-      <form className={styles.filter__box}>
-        <div className={styles.filter__item}>
-          <input
-            id="firstField"
-            onChange={(e) => handleInputChange(e, 'profession')}
-            type="text"
-            className={styles.filter__input}
-            value={
-              forVacancy
-                ? filterDataForVacancy.profession
-                : filterDataForResume.profession
-            }
-            onBlur={() => {
-              setActiveForm(false);
-            }}
-            onFocus={() => {
-              setActiveForm(true);
-            }}
-          />
-        </div>
-        <div className={styles.filter__item}>
-          <input
-            id="secondField"
-            onChange={(e) => handleInputChange(e, 'region')}
-            type="text"
-            className={styles.filter__input}
-            value={
-              forVacancy
-                ? filterDataForVacancy.region
-                : filterDataForResume.region
-            }
-            onBlur={() => {
-              setActiveForm(false);
-            }}
-            onFocus={() => {
-              setActiveForm(true);
-            }}
-          />
-        </div>
-        <div className={styles.filter__item}>
-          <input
-            id="thirdField"
-            onChange={(e) =>
-              handleInputChange(e, forVacancy ? 'schedule' : 'experience')
-            }
-            type="text"
-            className={styles.filter__input}
-            value={
-              forVacancy
-                ? filterDataForVacancy.schedule
-                : filterDataForResume.experience
-            }
-            onBlur={() => {
-              setActiveForm(false);
-            }}
-            onFocus={() => {
-              setActiveForm(true);
-            }}
-          />
-        </div>
-      </form>
-      <button className={styles.filter__search}>
-        <img
-          className={styles.filter__img}
-          src="/images/header/search.svg"
-          alt="Search"
-        />
-      </button>
     </div>
   );
 };
