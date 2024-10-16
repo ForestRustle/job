@@ -4,28 +4,31 @@ import { useDispatch, useSelector } from 'react-redux';
 import styles from './SearchAndMenu.module.scss';
 import { applicantChats, employerChats } from '../DataChats'
 import { useEffect } from 'react';
-import { setAllChats, setCurrentChat, setInputValue, setCurrentChatsList } from '@/store/chatsSlice';
+import { setAllChats, setCurrentChat, setCurrentChatsList, setInputValue } from '@/store/chatsSlice';
 
 const SearchAndMenu = () => {
   const mode = useSelector(({ mode }) => mode); 
   const dispatch = useDispatch();
   
-  const chatsData = mode === true ? applicantChats : employerChats;
-  const dataChats = useSelector(state => state.userChats.allChats);
-  const currentChat = useSelector(state => state.userChats.currentChat);
-  const inputValue = useSelector(state => state.userChats.inputValue);
-  const setCurrentChatList = useSelector(state => state.userChats.currentChatList);
-  // const currentChat = useSelector(state => state.userChats.currentChat);
-  console.log(inputValue);
+  const chatsData = mode === true ? applicantChats : employerChats; //employerChats : applicantChats;
+
   useEffect(() => {
     dispatch(setAllChats(chatsData));
+    dispatch(setCurrentChatsList(chatsData));
     // dispatch(setCurrentChat(chatsData[0]));
-  }, [])
+  }, [chatsData])
+  const dataChats = useSelector(state => state.userChats.allChats);
+  const currentChatsList = useSelector(state => state.userChats.currentChatsList);
+  const currentChat = useSelector(state => state.userChats.currentChat);
+  const inputValue = useSelector(state => state.userChats.inputValue);
+  
+  useEffect(() => {
+    console.log(currentChatsList);
+  }, [dispatch])
+
 
   const hendleSelectChat = (id) => {
-    const newCurrentChat = chatsData.find(el => el.id === id);
-    // console.log(id);
-    // console.log(newCurrentChat);
+    const newCurrentChat = dataChats.find(el => el.id === id);
     dispatch(setCurrentChat(newCurrentChat));
   }
   const hendleSearch = (inputValue) => {
@@ -34,8 +37,8 @@ const SearchAndMenu = () => {
       || el.employer?.toLowerCase().includes(inputValue.toLowerCase())
     );
     console.log(newChatsList);
-    dispatch(setCurrentChatsList(newChatsList));
-      
+    // dispatch(setCurrentChatsList(newChatsList));
+    dispatch(setAllChats(newChatsList));
   }
   // usePreventScroll
   return <div className={styles.container}>
@@ -49,7 +52,7 @@ const SearchAndMenu = () => {
       {dataChats.length === 0? <p className={styles.container__chats__message}>У Вас нет начатых диалогов</p>:
         dataChats.map((chat) => {
           let id = chat.id;
-          let name = mode? chat.applicant : chat.employer;
+          let name = mode === true ? chat.employer : chat.applicant; //chat.applicant : chat.employer;
           
           return (
             <div className={id === currentChat.id ? `${styles.chat} ${styles.chat_active}` : styles.chat} key={id} onClick={() => hendleSelectChat(id)}>

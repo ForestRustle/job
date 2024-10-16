@@ -1,4 +1,4 @@
-export const applicantChats = [
+export const employerChats = [
    {
       id: 343363,
       applicant: "Алиса Алисова",
@@ -8,8 +8,8 @@ export const applicantChats = [
       isOnline: true,
       read: false,
       avatarUrl: "/images/chats/avatars/avatar1.png",
-      lastMessage: "Добрый день! Мы рады, что вы откликнулись на нашу вакансию. Мы рассмотрим ваше резюме и вернёмся с ответом в течении 3 дней.",
-      time: "12:00",
+      lastMessage: "Добрый день! Подскажите, пожалуйста, возможно ли работать удалённо?",
+      time: "13:058",
    },
    {
       id: 67585959,
@@ -49,7 +49,7 @@ export const applicantChats = [
    }
 ];
 
-export const employerChats = [
+export const applicantChats = [
    {
       id: 343363644,
       employer: "Сбераналитика",
