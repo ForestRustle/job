@@ -3,7 +3,36 @@ import styles from './FilterSchedule.module.scss';
 import { useState } from 'react';
 import FormCheckbox from '../../Form/FormCheckbox/FormCheckbox';
 
-const FilterSchedule = ({ onClick }) => {
+const FilterSchedule = ({ currentSchedule, onSelect }) => {
+  // const [selectedSchedules, setSelectedSchedules] = useState(
+  //   currentSchedule ? currentSchedule : []
+  // );
+  const [selectedSchedules, setSelectedSchedules] = useState(() => {
+    if (Array.isArray(currentSchedule)) {
+      return currentSchedule;
+    } else if (typeof currentSchedule === 'string') {
+      return currentSchedule.split(',').map((item) => item.trim());
+    } else {
+      return [];
+    }
+  });
+
+  const handleCheckboxChange = (event) => {
+    const value = event.target.value;
+    setSelectedSchedules((prevSelectedSchedules) => {
+      let updatedSchedules;
+      if (prevSelectedSchedules.includes(value)) {
+        updatedSchedules = prevSelectedSchedules.filter(
+          (item) => item !== value
+        );
+      } else {
+        updatedSchedules = [...prevSelectedSchedules, value];
+      }
+      onSelect(updatedSchedules);
+      return updatedSchedules;
+    });
+  };
+
   return (
     <div className={styles.schedule}>
       <FormCheckbox
@@ -16,8 +45,8 @@ const FilterSchedule = ({ onClick }) => {
           'Вахта',
         ]}
         nameCheckbox="schedule"
-        // selectedValues={formData.schedule}
-        // onChange={(value) => handleCheckboxChange('schedule', value)}
+        selectedValues={selectedSchedules}
+        onChange={(event) => handleCheckboxChange(event)}
       />
     </div>
   );

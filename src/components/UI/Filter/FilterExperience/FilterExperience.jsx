@@ -34,7 +34,7 @@ import {
   errorSymbol,
 } from '@/error';
 
-const FilterExperience = ({ onClick }) => {
+const FilterExperience = ({ currentExperience, onSelect }) => {
   const [errors, setErrors] = useState([]);
 
   const [formData, setFormData] = useState({
@@ -163,6 +163,37 @@ const FilterExperience = ({ onClick }) => {
       ? styles.errorInput
       : '';
   };
+
+  useEffect(() => {
+    if (formData.noExperience.length > 0) {
+      onSelect(formData.noExperience);
+    }
+    if (
+      formData.noExperience.length === 0 &&
+      formData.experienceMax.length === 0 &&
+      formData.experienceMin.length === 0
+    ) {
+      onSelect(formData.noExperience);
+    }
+    if (
+      formData.experienceMax.length > 0 &&
+      formData.experienceMin.length === 0
+    ) {
+      onSelect(`До ${formData.experienceMax} лет`);
+    }
+    if (
+      formData.experienceMax.length === 0 &&
+      formData.experienceMin.length > 0
+    ) {
+      onSelect(`От ${formData.experienceMin} лет`);
+    }
+    if (
+      formData.experienceMax.length > 0 &&
+      formData.experienceMin.length > 0
+    ) {
+      onSelect(`От ${formData.experienceMin} до ${formData.experienceMax} лет`);
+    }
+  }, [formData]);
 
   return (
     <div className={styles.experience}>

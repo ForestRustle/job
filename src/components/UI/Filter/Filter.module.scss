@@ -66,6 +66,12 @@
   }
 }
 
+.filter_wrap {
+  width: 100%;
+  display: flex;
+  @include flex(column, flex-start, center);
+  gap: 0;
+}
 .filterSearch {
   padding: 0px 12px 0px 0px;
   width: 100%;
@@ -175,7 +181,6 @@
   }
 }
 .form_active {
-  position: relative;
   box-shadow: -1px 1px 20px 0px $borderBlurActive;
   background-color: $colorFilterHover;
 }
@@ -188,24 +193,34 @@
   border: none;
   background-color: $colorLine;
 }
-.first_window {
-  position: absolute;
+
+.windows {
+  position: relative;
+  height: 0;
   width: 100%;
-  max-width: 402px;
-  top: 82px;
-  left: 0;
+  max-width: 1028px;
+  .first_window {
+    position: absolute;
+    width: 100%;
+    max-width: 402px;
+    top: 12px;
+    left: 0;
+  }
+  .second_window {
+    position: absolute;
+    width: 100%;
+    max-width: 618px;
+    top: 12px;
+    left: calc((402px / 1024px) * 100% + 5px);
+  }
+  .third_window {
+    position: absolute;
+    width: 100%;
+    max-width: 334px;
+    top: 12px;
+    left: calc((678px / 1024px) * 100% + 10px);
+  }
 }
-.second_window {
-  position: absolute;
-  width: 100%;
-  max-width: 618px;
-  top: 82px;
-  left: calc((402px / 1024px) * 100% + 5px);
-}
-.third_window {
-  position: absolute;
-  width: 100%;
-  max-width: 334px;
-  top: 82px;
-  left: calc((678px / 1024px) * 100% + 10px);
+.errorInput {
+  border-color: $colorInputBorderError !important;
 }
