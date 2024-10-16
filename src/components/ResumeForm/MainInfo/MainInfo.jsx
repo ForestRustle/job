@@ -136,6 +136,9 @@ const MainInfo = () => {
         ...prevFormData,
         birthDate: storeDate.date,
       }));
+      const updatedErrors = errors.filter((error) => error.id !== 'date');
+      setErrors(updatedErrors);
+      setErrorDate({ day: '', month: '', year: '' });
     }
   }, [storeDate]);
 

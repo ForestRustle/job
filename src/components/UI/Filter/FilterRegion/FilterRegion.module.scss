@@ -15,6 +15,9 @@
   .region__checkbox {
     width: 100%;
     max-width: 554px;
+    margin: 16px 32px 16px 32px;
+  }
+  .cities {
     margin: 16px 32px 0px 32px;
     padding-bottom: 8px;
     border-bottom: 1px solid $colorLine;
@@ -51,5 +54,9 @@
       background-color: $colorCheckboxActive;
       cursor: pointer;
     }
+  }
+  .option_active {
+    border-radius: 14px;
+    background-color: $colorCheckboxActive;
   }
 }
