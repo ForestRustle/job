@@ -1,10 +1,9 @@
 @import '@/variables';
 @import '@/template';
 
-.menu__wrap {
+.menu {
   width: 100%;
   max-width: 402px;
-  min-width: 125px;
   padding: 24px 16px;
   display: flex;
   @include flex(column, flex-start, flex-start);
@@ -15,17 +14,12 @@
   box-shadow: -1px 1px 20px 0px $borderBlurActive;
   z-index: 10;
   .option {
-    padding: 0 16px;
+    padding: 12px 16px;
+    max-width: 370px;
     width: 100%;
     display: flex;
-    @include flex(row, space-between, center);
+    @include flex(row, flex-start, center);
     background-color: $colorBackgroundForm;
-    @include font(16px, $colorText, 400);
-    line-height: 19.2px;
-    text-align: left;
-    padding: 12px 16px;
-    max-width: 338px;
-    width: 100%;
     @include font(16px, $colorText, 400);
     line-height: 19.2px;
     text-align: left;

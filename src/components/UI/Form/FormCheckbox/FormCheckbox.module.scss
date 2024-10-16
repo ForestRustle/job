@@ -20,12 +20,17 @@
   .container {
     display: flex;
     @include flex(column, flex-start, flex-start);
+    gap: 8px;
   }
   .checkbox {
     display: flex;
     @include flex(row, flex-start, center);
     gap: 12px;
-    margin: 10px 0;
+    margin: 12px 0;
+    > div {
+      display: flex;
+      @include flex(column, flex-start, center);
+    }
   }
   .input_checkbox {
     position: absolute;

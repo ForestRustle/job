@@ -5,7 +5,7 @@ import { useState } from 'react';
 const FilterProfession = ({ onClick }) => {
   const professions = ['Дизайнер', 'Маркетолог', 'Юрист', 'Сапожник'];
   return (
-    <div className={styles.menu__wrap}>
+    <div className={styles.menu}>
       {professions.map((item, index) => (
         <div key={index} className={styles.option} onClick={onClick}>
           {item}

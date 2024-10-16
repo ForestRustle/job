@@ -42,33 +42,6 @@
         max-width: 105px;
       }
     }
-    // .filter__input {
-    //   @include font(16px, $colorText, 500);
-    //   line-height: 19.2px;
-    //   overflow: hidden;
-    //   width: 100%;
-    //   border: none;
-    //   &:active {
-    //     border: none;
-    //     @include font(16px, $colorText, 500);
-    //   }
-    //   &:hover {
-    //     @include font(16px, $colorTextUnactive, 500);
-    //   }
-    //   &:focus {
-    //     @include font(16px, $colorText, 500);
-    //     outline: none;
-    //   }
-    //   // &:nth-child(1) {
-    //   //     width: 105px;
-    //   // }
-    //   // &:nth-child(2) {
-    //   //     width: 76px;
-    //   // }
-    //   // &:nth-child(3) {
-    //   //     width: 105px;
-    //   // }
-    // }
   }
   .filter__search {
     padding: 6.66px 7px;
@@ -200,17 +173,9 @@
   &::placeholder {
     @include font(16px, $colorTextUnactive, 400);
   }
-  // &:nth-child(1) {
-  //     width: 105px;
-  // }
-  // &:nth-child(2) {
-  //     width: 76px;
-  // }
-  // &:nth-child(3) {
-  //     width: 105px;
-  // }
 }
 .form_active {
+  position: relative;
   box-shadow: -1px 1px 20px 0px $borderBlurActive;
   background-color: $colorFilterHover;
 }
@@ -222,4 +187,25 @@
   width: 1px;
   border: none;
   background-color: $colorLine;
+}
+.first_window {
+  position: absolute;
+  width: 100%;
+  max-width: 402px;
+  top: 82px;
+  left: 0;
+}
+.second_window {
+  position: absolute;
+  width: 100%;
+  max-width: 618px;
+  top: 82px;
+  left: calc((402px / 1024px) * 100% + 5px);
+}
+.third_window {
+  position: absolute;
+  width: 100%;
+  max-width: 334px;
+  top: 82px;
+  left: calc((678px / 1024px) * 100% + 10px);
 }

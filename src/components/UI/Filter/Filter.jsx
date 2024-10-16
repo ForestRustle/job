@@ -2,6 +2,10 @@
 import styles from './Filter.module.scss';
 import { useState } from 'react';
 import FilterProfession from './FilterProfession/FilterProfession';
+import FilterRegion from './FilterRegion/FilterRegion';
+import FilterSchedule from './FilterSchedule/FilterSchedule';
+import FilterExperience from './FilterExperience/FilterExperience';
+import { regexCity, regexLetterNumberSymbol } from '@/regex';
 
 const Filter = ({ forResume, forVacancy, isBig }) => {
   const infoLabel = {
@@ -27,13 +31,38 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
     region: '',
     experience: '',
   });
-  const handleInputChange = (e, type) => {
-    const { value } = e.target;
-    if (forVacancy) {
-      setFilterDataForVacancy((prev) => ({ ...prev, [type]: value }));
-    } else {
-      setFilterDataForResume((prev) => ({ ...prev, [type]: value }));
+  const handleInputChange = (e, nameField) => {
+    let value = e.target.value;
+    const name = e.target.name;
+
+    const trimmedValue = value.trim();
+    if (trimmedValue === '') {
+      value = trimmedValue;
     }
+
+    const type = e.target.type;
+
+    if (type === 'text') {
+      if (value.length > 0) {
+        value = value.replace(/\s{2,}/g, ' ');
+        value = value[0].toUpperCase() + value.slice(1);
+      }
+    }
+
+    if (name === 'region' && !regexCity.test(value)) {
+      value = value.slice(0, -1);
+    }
+
+    if (name === 'profession' && !regexLetterNumberSymbol.test(value)) {
+      value = value.slice(0, -1);
+    }
+
+    if (forVacancy) {
+      setFilterDataForVacancy((prev) => ({ ...prev, [nameField]: value }));
+    } else {
+      setFilterDataForResume((prev) => ({ ...prev, [nameField]: value }));
+    }
+
     console.log(activeInput, filterDataForVacancy, filterDataForResume);
   };
   const [activeForm, setActiveForm] = useState(false);
@@ -63,15 +92,17 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
           </label>
           <input
             id="firstField"
+            name="profession"
             onChange={(e) => handleInputChange(e, 'profession')}
             type="text"
             className={styles.filter__input}
-            placeholder="Введите название"
+            maxLength={100}
             value={
               forVacancy
                 ? filterDataForVacancy.profession
                 : filterDataForResume.profession
             }
+            placeholder="Введите название"
             onBlur={() => {
               setActiveForm(false);
               setActiveInput((prev) => ({ ...prev, first: false }));
@@ -84,6 +115,11 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
         </div>
 
         <div className={styles.line}></div>
+        {activeInput.second ? (
+          <div className={styles.second_window}>
+            <FilterRegion />
+          </div>
+        ) : null}
         <div
           className={`${styles.filter__wrap} ${
             activeInput.second && styles.wrap_active
@@ -94,15 +130,17 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
           </label>
           <input
             id="secondField"
+            name="region"
             onChange={(e) => handleInputChange(e, 'region')}
             type="text"
             className={styles.filter__input}
-            placeholder="Введите название"
+            maxLength={50}
             value={
               forVacancy
                 ? filterDataForVacancy.region
                 : filterDataForResume.region
             }
+            placeholder="Введите название"
             onBlur={() => {
               setActiveForm(false);
               setActiveInput((prev) => ({ ...prev, second: false }));
@@ -114,6 +152,11 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
           />
         </div>
         <div className={styles.line}></div>
+        {activeInput.third ? (
+          <div className={styles.third_window}>
+            {forVacancy ? <FilterSchedule /> : <FilterExperience />}
+          </div>
+        ) : null}
         <div
           className={`${styles.filter__wrap} ${
             activeInput.third && styles.wrap_active
@@ -124,6 +167,7 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
           </label>
           <input
             id="thirdField"
+            name={forVacancy ? 'schedule' : 'experience'}
             onChange={(e) =>
               handleInputChange(e, forVacancy ? 'schedule' : 'experience')
             }
