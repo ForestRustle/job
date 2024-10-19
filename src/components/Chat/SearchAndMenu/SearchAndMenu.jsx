@@ -33,7 +33,7 @@ const SearchAndMenu = () => {
     dispatch(setCurrentChat(newCurrentChat));
   }
   const hendleSearch = (inputValue) => {
-    let newChatsList = currentChatsList.filter((el) => 
+    let newChatsList = chatsData.filter((el) => 
       el.applicant?.toLowerCase().includes(inputValue.toLowerCase()) 
       || el.employer?.toLowerCase().includes(inputValue.toLowerCase())
     );
@@ -49,7 +49,7 @@ const SearchAndMenu = () => {
       <p className={styles.btn} type="submit" onClick={() => hendleSearch(inputValue)}>search</p>
     </form>
     <div className={styles.container__chats}>
-      
+
       {currentChatsList.length === 0? <p className={styles.container__chats__message}>У Вас нет начатых диалогов</p>:
         currentChatsList.map((chat) => {
           let id = chat.id;
@@ -76,19 +76,7 @@ const SearchAndMenu = () => {
           )
         })
       }
-      {/* <div className={styles.chat}>
-        <img className={styles.chat__avatar}/>
-        <div className={styles.chat__content}>
-          <div className={styles.chat__content__title}>
-            <h3 className={styles.chat__content__title__header}>Алиса Алисова</h3>
-            <p className={styles.chat__content__title__time}>13:58</p>
-          </div>
-          <p className={styles.chat__content__message}>Добрый день! Подскажите, пожалуйста, возможно ли работать удалённо?</p>
-         
-          <p className={styles.chat__content__status}>Вы пригласили</p> 
-       </div>
-      </div> */}
-    </div> {/* _invitation   _refusal */}
+    </div> 
   </div>;
 };
 
