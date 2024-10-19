@@ -2,10 +2,13 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
 const path = 'https://nominatim.openstreetmap.org/search';
 
-export const getData = createAsyncThunk(
-  'citiesAndRegions/getData',
+export const getCityandRegionData = createAsyncThunk(
+  'citiesAndRegions/getCityandRegionData',
   async (query, thunkAPI) => {
     try {
+      // const state = thunkAPI.getState();
+      // const userText = state.citiesAndRegions.userText;
+
       const params = new URLSearchParams({
         q: query,
         country: 'Russia',
@@ -25,6 +28,30 @@ export const getData = createAsyncThunk(
             item.type === 'town' ||
             item.type === 'village'
         );
+        // const filteredData = data.filter(
+        //   (item) =>
+        //     (item.type === 'city' ||
+        //       item.type === 'state' ||
+        //       item.type === 'town' ||
+        //       item.type === 'village') &&
+        //     (item.display_name.toLowerCase().includes(userText.toLowerCase()) ||
+        //       (item.address.state &&
+        //         item.address.state
+        //           .toLowerCase()
+        //           .includes(userText.toLowerCase())) ||
+        //       (item.address.city &&
+        //         item.address.city
+        //           .toLowerCase()
+        //           .includes(userText.toLowerCase())) ||
+        //       (item.address.town &&
+        //         item.address.town
+        //           .toLowerCase()
+        //           .includes(userText.toLowerCase())) ||
+        //       (item.address.village &&
+        //         item.address.village
+        //           .toLowerCase()
+        //           .includes(userText.toLowerCase())))
+        // );
         return filteredData;
       } else {
         throw new Error('Failed to fetch data');
@@ -38,6 +65,7 @@ export const getData = createAsyncThunk(
 
 const initialState = {
   data: '',
+  userText: '',
   isLoading: false,
 };
 
@@ -45,25 +73,25 @@ const cityAndRegionSlice = createSlice({
   name: 'citiesAndRegions',
   initialState,
   reducers: {
-    updateAbout: (state, action) => {
-      state.about = action.payload;
+    updateUserText: (state, action) => {
+      state.userText = action.payload;
     },
   },
   extraReducers: (builder) => {
-    builder.addCase(getData.pending, (state, action) => {
+    builder.addCase(getCityandRegionData.pending, (state, action) => {
       state.isLoading = true;
     });
-    builder.addCase(getData.fulfilled, (state, action) => {
+    builder.addCase(getCityandRegionData.fulfilled, (state, action) => {
       state.isLoading = false;
       state.data = action.payload;
     });
-    builder.addCase(getData.rejected, (state, action) => {
+    builder.addCase(getCityandRegionData.rejected, (state, action) => {
       state.isLoading = false;
       console.log('Fetch error');
     });
   },
 });
 
-export const { updateAbout } = cityAndRegionSlice.actions;
+export const { updateUserText } = cityAndRegionSlice.actions;
 
 export default cityAndRegionSlice.reducer;

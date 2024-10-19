@@ -1,8 +1,14 @@
 import FormCheckbox from '../../Form/FormCheckbox/FormCheckbox';
 import styles from './FilterRegion.module.scss';
+import { useSelector, useDispatch } from 'react-redux';
+import { updateUserText } from '@/store/cityAndRegionSlice';
+
 import { useState } from 'react';
 
 const FilterRegion = ({ onSelect, currentRegion }) => {
+  const [selected, setSeleted] = useState(
+    currentRegion === 'Любой город' ? 'Любой город' : ''
+  );
   const cities = [
     'Москва',
     'Ростов',
@@ -22,12 +28,11 @@ const FilterRegion = ({ onSelect, currentRegion }) => {
     'Барнаул',
     'Белгород',
   ];
-  const [selected, setSeleted] = useState(
-    currentRegion === 'Любой город' ? 'Любой город' : ''
-  );
   const filteredRegions = cities.filter((region) =>
     region.toLowerCase().includes(currentRegion.toLowerCase())
   );
+  const dispatch = useDispatch();
+  const citiesAndRegions = useSelector();
   return (
     <div className={styles.region}>
       <div
