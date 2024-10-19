@@ -19,7 +19,11 @@ import pageReducer from './pageSliceAccount';
 import headerSlice from './headerSlice';
 import accountEmployerDataSlice from './accountEmployerDataSlice';
 import CompanyVacanciesSlice from './CompanyVacanciesSlice';
+<<<<<<< HEAD
 import cityAndRegionSlice from './cityAndRegionSlice';
+=======
+import UserChatsSlice from './chatsSlice';
+>>>>>>> dev
 
 export const store = configureStore({
   reducer: {
@@ -43,7 +47,11 @@ export const store = configureStore({
     header: headerSlice,
     pageSave: pageReducer,
     vacancies: CompanyVacanciesSlice,
+<<<<<<< HEAD
     citiesAndRegions: cityAndRegionSlice,
+=======
+    userChats: UserChatsSlice,
+>>>>>>> dev
   },
   devTools: true,
 });
