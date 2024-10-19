@@ -91,7 +91,12 @@ const GeneralInfo = () => {
     }
     if (name === 'noExperience') {
       setDisabledExperience(!disabledExperience);
-      const updatedErrors = errors.filter((error) => error.id !== 'experience');
+      const updatedErrors = errors.filter(
+        (error) =>
+          error.id !== 'experience' &&
+          error.id !== 'experienceMin' &&
+          error.id !== 'experienceMax'
+      );
       setErrors(updatedErrors);
     }
 
