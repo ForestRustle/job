@@ -18,14 +18,17 @@ const Header = () => {
   const dispatch = useDispatch();
   const mode = useSelector(({ mode }) => mode);
   const authorization = useSelector(({ authorization }) => authorization);
-  
+
   const [filter, setFilter] = useState(false);
   const [button, setButton] = useState(false);
   const [headerClass, setHeaderClass] = useState(`${styles.header}`);
   const pathname = usePathname();
-  
+
   useEffect(() => {
     pathname.includes('employer')
+      ? dispatch(switchToEmployer())
+      : dispatch(switchToApplicant());
+    pathname.includes('resumes')
       ? dispatch(switchToEmployer())
       : dispatch(switchToApplicant());
     const newHeaderClass = pathname.includes('employer/chat')
@@ -60,7 +63,7 @@ const Header = () => {
   const hendleToggleBurgerMenu = () => {
     console.log("It's a Burger Menu");
     setIsBurgerMenuOpen(!isBurgerMenuOpen);
-  }
+  };
 
   return (
     <header className={headerClass}>
