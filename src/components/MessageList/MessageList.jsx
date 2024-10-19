@@ -11,6 +11,7 @@ const MessageList = ({ messages }) => {
           ) : null}
           <Message message={message} />
         </div>
+        
       ))}
     </div>
   );
