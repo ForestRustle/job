@@ -155,7 +155,7 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
   }, [activeWindow, filterDataForVacancy, filterDataForResume]);
   return (
     <div
-      className={`${styles.filter_wrap} ${styles.windows_min}`}
+      className={`${styles.filter_wrap} ${!isBig && styles.windows_min}`}
       ref={filterRef}
     >
       {isBig ? (

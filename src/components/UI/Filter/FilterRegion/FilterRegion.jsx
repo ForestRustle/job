@@ -50,21 +50,23 @@ const FilterRegion = ({ onSelect, currentRegion }) => {
         />
       </div>
       {currentRegion.length > 0 && currentRegion !== 'Любой город' && (
-        <div className={styles.region__wrap}>
-          {filteredRegions.map((item, index) => (
-            <div
-              key={index}
-              className={`${styles.option} ${
-                currentRegion === item && styles.option_active
-              }`}
-              onClick={(e) => {
-                e.preventDefault();
-                onSelect(item);
-              }}
-            >
-              {item}
-            </div>
-          ))}
+        <div className={styles.wrap}>
+          <div className={styles.region__wrap}>
+            {filteredRegions.map((item, index) => (
+              <div
+                key={index}
+                className={`${styles.option} ${
+                  currentRegion === item && styles.option_active
+                }`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onSelect(item);
+                }}
+              >
+                {item}
+              </div>
+            ))}
+          </div>
         </div>
       )}
     </div>
