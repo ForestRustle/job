@@ -4,9 +4,10 @@ import styles from './ApplicantCard.module.scss';
 // import { useDispatch, useSelector } from 'react-redux';
 
 const ApplicantCard = () => {
-
-const getAge = (birthDate) => Math.floor((new Date() - new Date(birthDate).getTime()) / 3.15576e+10);
-
+   // Назначаем функции для рассчёта возраста и опыта
+   const getAge = (birthDate) => Math.floor((new Date() - new Date(birthDate).getTime()) / 3.15576e+10);
+   const getExpPeriod = (start, end) => Math.floor(end - start);
+   // Получаем данные с бэка (сейчас исп моковые)
    const data = {
       id: "123124234",
       first_name: "Алиса",
@@ -18,7 +19,7 @@ const getAge = (birthDate) => Math.floor((new Date() - new Date(birthDate).getTi
          id: "54656465",
          responsibility: [],
          achievements: [],
-         start_mont: 3,
+         start_mont: 4,
          start_year: 2019,
          end_month: 7,
          end_year: 2020,
@@ -34,23 +35,51 @@ const getAge = (birthDate) => Math.floor((new Date() - new Date(birthDate).getTi
       photo: '/images/chats/user.svg',
       no_experience: false,
    };
-   
+   //Высчитываем возраст соискателя на сегодняшний день
    const userAge = Number(getAge(data.birth_date));
-   const getAgeString = (age) => {
-      const count = age % 10;
-      let year = "";
-      if(count === 1) year = "год";
+   // Назначаем функции для склонения слов год и месяц в отображении опыта работы
+   const getYearString = (x) => {
+      const count = x % 10;
+      let result = "";
+      
+      if(count === 1) result = "год";
       else {
-         if(count > 1 && count <= 4) year = "года";
-         else year = "лет";
+         if(count > 1 && count <= 4) result = "года";
+         else result = "лет";
       }
-      let result = age + " " + year;
-      console.log(result);
       return result
    };
-   let ageString = getAgeString(userAge);
+   // const getMonthString = (x) => {
+   //    const count = x % 10;
+   //    let result = "";
+   //    if(count === 1) result = "месяц";
+   //    else {
+   //       if(count > 1 && count <= 4) result = "месяца";
+   //       else result = "месяцев";
+   //    }
+   //    return result
+   // };
 
-   const exp = "1-3 года"
+   let ageString = `${userAge} ${getYearString(userAge)}`;
+   let expYears = Number(getExpPeriod(data.experience.start_year, data.experience.end_year));
+   let expMonths = Number(getExpPeriod(data.experience.start_mont, data.experience.end_month));
+ 
+   const calcExp = (expYears, expMonths) => {
+      if(expMonths <= 0) {
+         expYears --;
+         expMonths = 12 + expMonths;
+         if(expMonths === 12) {
+            expYears ++;
+            expMonths = 0;
+            return [expYears, expMonths]
+         }
+         return [expYears, expMonths];
+      }
+      else return [expYears, expMonths];
+   }
+   let currentExpYear = calcExp(expYears, expMonths)[0] + " " + getYearString(calcExp(expYears, expMonths)[0]);
+   let currentExpMonth = calcExp(expYears, expMonths)[1] + " мес";
+   const exp = `${currentExpYear} ${currentExpMonth}`;
    return (
       <div className={styles.card}>
          <div className={styles.card__header}>
