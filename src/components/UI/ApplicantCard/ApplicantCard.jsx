@@ -39,16 +39,24 @@ const ApplicantCard = () => {
    const userAge = Number(getAge(data.birth_date));
    // Назначаем функции для склонения слов год и месяц в отображении опыта работы
    const getYearString = (x) => {
-      const count = x % 10;
+      const count = x 
       let result = "";
-      
-      if(count === 1) result = "год";
-      else {
-         if(count > 1 && count <= 4) result = "года";
-         else result = "лет";
-      }
+
+      if(count >= 10 && count <= 20) {
+         result = "лет";
+         return result
+      }else {
+         const count = x % 10;
+         result = "";
+         if(count === 1) result = "год";
+         else {
+            if(count > 1 && count <= 4) result = "года";
+            else result = "лет";
+         }
       return result
    };
+      }
+      
    // const getMonthString = (x) => {
    //    const count = x % 10;
    //    let result = "";
@@ -60,10 +68,10 @@ const ApplicantCard = () => {
    //    return result
    // };
 
-   let ageString = `${userAge} ${getYearString(userAge)}`;
+   // Получаем года и месяцы опыта с округлением в меньшую сторону(в том числе отрицательные значения)
    let expYears = Number(getExpPeriod(data.experience.start_year, data.experience.end_year));
    let expMonths = Number(getExpPeriod(data.experience.start_mont, data.experience.end_month));
- 
+   // Высчитываем опыт
    const calcExp = (expYears, expMonths) => {
       if(expMonths <= 0) {
          expYears --;
@@ -77,9 +85,11 @@ const ApplicantCard = () => {
       }
       else return [expYears, expMonths];
    }
+   //Создаём валидные строки для отображения возраста и опыта
    let currentExpYear = calcExp(expYears, expMonths)[0] + " " + getYearString(calcExp(expYears, expMonths)[0]);
    let currentExpMonth = calcExp(expYears, expMonths)[1] + " мес";
    const exp = `${currentExpYear} ${currentExpMonth}`;
+   const ageString = `${userAge} ${getYearString(userAge)}`;
    return (
       <div className={styles.card}>
          <div className={styles.card__header}>

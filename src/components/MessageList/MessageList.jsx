@@ -1,6 +1,5 @@
 import Message from "@/components/Message/Message";
 import styles from "./MessageList.module.scss";
-import ApplicantCard from "../UI/ApplicantCard/ApplicantCard";
 
 const MessageList = ({ messages }) => {
   return (
@@ -14,7 +13,6 @@ const MessageList = ({ messages }) => {
         </div>
         
       ))}
-      <ApplicantCard />
     </div>
   );
 };
