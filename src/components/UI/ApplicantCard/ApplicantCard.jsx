@@ -90,6 +90,7 @@ const ApplicantCard = () => {
    let currentExpMonth = calcExp(expYears, expMonths)[1] + " мес";
    const exp = `${currentExpYear} ${currentExpMonth}`;
    const ageString = `${userAge} ${getYearString(userAge)}`;
+   
    return (
       <div className={styles.card}>
          <div className={styles.card__header}>

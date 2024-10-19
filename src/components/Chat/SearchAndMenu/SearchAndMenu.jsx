@@ -1,12 +1,17 @@
 'use client'
 
-import { useDispatch, useSelector } from 'react-redux';
 import styles from './SearchAndMenu.module.scss';
+import { useDispatch, useSelector } from 'react-redux';
 import { applicantChats, employerChats } from '../DataChats'
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { setAllChats, setCurrentChat, setCurrentChatsList, setInputValue } from '@/store/chatsSlice';
+import ChatSkeleton from '@/components/UI/ChatSkeleton/ChatSkeleton';
 
 const SearchAndMenu = () => {
+  // Создаём стэйт загрузки для отображения/скрытия скелетонов
+  const [isLoad, setIsLoad] = useState(true);
+  // назначаем нужное количество отображаемых скелетонов
+  const n = 5;
   const mode = useSelector(({ mode }) => mode); 
   const dispatch = useDispatch();
   
@@ -15,10 +20,9 @@ const SearchAndMenu = () => {
   useEffect(() => {
     dispatch(setCurrentChatsList(chatsData));
     dispatch(setAllChats(chatsData));
-    
+    setIsLoad(false);
   }, [chatsData])
 
-  // const dataChats = useSelector(state => state.userChats.allChats);
   const currentChatsList = useSelector(state => state.userChats.currentChatsList);
   const currentChat = useSelector(state => state.userChats.currentChat);
   const inputValue = useSelector(state => state.userChats.inputValue);
@@ -50,8 +54,8 @@ const SearchAndMenu = () => {
     </form>
     <div className={styles.container__chats}>
 
-      {currentChatsList.length === 0? <p className={styles.container__chats__message}>У Вас нет начатых диалогов</p>:
-        currentChatsList.map((chat) => {
+    {currentChatsList.length === 0 ? (isLoad ? [...Array(n)].map((item, index) => <ChatSkeleton key={index} /> )  : <p className={styles.container__chats__message}>У Вас нет начатых диалогов</p>)
+      : (currentChatsList.map((chat) => {
           let id = chat.id;
           let name = mode === true ? chat.employer : chat.applicant; //chat.applicant : chat.employer;
           
@@ -75,7 +79,7 @@ const SearchAndMenu = () => {
             </div>
           )
         })
-      }
+    )}
     </div> 
   </div>;
 };
