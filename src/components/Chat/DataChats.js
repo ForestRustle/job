@@ -9,7 +9,7 @@ export const employerChats = [
       read: false,
       avatarUrl: "/images/chats/avatars/avatar1.png",
       lastMessage: "Добрый день! Подскажите, пожалуйста, возможно ли работать удалённо?",
-      time: "13:058",
+      time: "13:58",
    },
    {
       id: 67585959,
