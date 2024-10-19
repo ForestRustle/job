@@ -32,7 +32,9 @@ const FilterRegion = ({ onSelect, currentRegion }) => {
     region.toLowerCase().includes(currentRegion.toLowerCase())
   );
   const dispatch = useDispatch();
-  const citiesAndRegions = useSelector();
+  const citiesAndRegions = useSelector((state) => {
+    return state.citiesAndRegions;
+  });
   return (
     <div className={styles.region}>
       <div
