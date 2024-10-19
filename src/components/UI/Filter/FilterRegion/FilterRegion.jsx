@@ -1,9 +1,11 @@
 import FormCheckbox from '../../Form/FormCheckbox/FormCheckbox';
 import styles from './FilterRegion.module.scss';
 import { useSelector, useDispatch } from 'react-redux';
-import { updateUserText } from '@/store/cityAndRegionSlice';
-
-import { useState } from 'react';
+import {
+  updateUserText,
+  getCityandRegionData,
+} from '@/store/cityAndRegionSlice';
+import { useEffect, useState } from 'react';
 
 const FilterRegion = ({ onSelect, currentRegion }) => {
   const [selected, setSeleted] = useState(
@@ -33,14 +35,21 @@ const FilterRegion = ({ onSelect, currentRegion }) => {
   );
   const dispatch = useDispatch();
   const citiesAndRegions = useSelector((state) => {
-    return state.citiesAndRegions;
+    return state.citiesAndRegions.data;
   });
+  useEffect(() => {
+    dispatch(updateUserText(currentRegion));
+    dispatch(getCityandRegionData(currentRegion));
+    console.log(citiesAndRegions);
+  }),
+    [currentRegion];
   return (
     <div className={styles.region}>
       <div
         className={`${styles.region__checkbox} ${
           currentRegion.length > 0 &&
           currentRegion !== 'Любой город' &&
+          citiesAndRegions.length > 1 &&
           styles.cities
         }`}
       >
@@ -56,26 +65,28 @@ const FilterRegion = ({ onSelect, currentRegion }) => {
           selectedValues={selected}
         />
       </div>
-      {currentRegion.length > 0 && currentRegion !== 'Любой город' && (
-        <div className={styles.wrap}>
-          <div className={styles.region__wrap}>
-            {filteredRegions.map((item, index) => (
-              <div
-                key={index}
-                className={`${styles.option} ${
-                  currentRegion === item && styles.option_active
-                }`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  onSelect(item);
-                }}
-              >
-                {item}
-              </div>
-            ))}
+      {currentRegion.length > 0 &&
+        currentRegion !== 'Любой город' &&
+        citiesAndRegions.length > 1 && (
+          <div className={styles.wrap}>
+            <div className={styles.region__wrap}>
+              {citiesAndRegions.map((item, index) => (
+                <div
+                  key={index}
+                  className={`${styles.option} ${
+                    currentRegion === item && styles.option_active
+                  }`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onSelect(item);
+                  }}
+                >
+                  {item}
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-      )}
+        )}
     </div>
   );
 };
