@@ -1,3 +1,4 @@
+import usePreventScroll from "../../hooks/usePreventScroll";
 import styles from "./SecondEmployerModal.module.scss";
 
 const SecondEmployerModal = ({
@@ -7,6 +8,7 @@ const SecondEmployerModal = ({
   message,
   setMessage,
 }) => {
+  usePreventScroll(true);
   return (
     <div className={styles.modal_overlay}>
       <div className={styles.modal}>
@@ -18,7 +20,7 @@ const SecondEmployerModal = ({
         <textarea
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="Введите ваше сообщение"
+          placeholder=""
         />
         <div className={styles.modal_buttons}>
           <button onClick={onPrev} className={styles.button}>

@@ -5,7 +5,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { updatePage6 } from '@/store/resumeDataSlice';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 import styles from './PersonalInfo.module.scss';
-import { regexProfessionEducationWork } from '@/regex';
+import { regexLetterNumberSymbol } from '@/regex';
+import { errorMaxSymbols, errorMinSymbols, errorSymbol } from '@/error';
 
 const PersonalInfo = ({ about }) => {
   const dispatch = useDispatch();
@@ -24,21 +25,20 @@ const PersonalInfo = ({ about }) => {
   const [errors, setErrors] = useState([]);
 
   const handleInputChange = (e) => {
-    const { name, value } = e.target;
+    const name = e.target.name;
+    let value = e.target.value;
 
     const updatedErrors = errors.filter((error) => error.id !== name);
     setErrors(updatedErrors);
 
-    let updatedValue = value;
-    if (name === 'about') {
-      updatedValue = value.replace(/\s{2,}/g, ' ').replace(/^\s+|\s+$/g, '');
-      if (updatedValue.length > 0) {
-        updatedValue = updatedValue[0].toUpperCase() + updatedValue.slice(1);
-      }
+    value = value.replace(/\s{2,}/g, ' ').replace(/^\s+|\s+$/g, '');
+    if (value.length > 0) {
+      value = value[0].toUpperCase() + value.slice(1);
     }
+
     setFormData((prevFormData) => ({
       ...prevFormData,
-      [name]: updatedValue,
+      [name]: value,
     }));
   };
   const validateForm = () => {
@@ -46,22 +46,22 @@ const PersonalInfo = ({ about }) => {
 
     // const regex = /^[A-Za-zА-Яа-я0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?]*$/;
 
-    if (!regexProfessionEducationWork.test(formData.personalInfo)) {
+    if (!regexLetterNumberSymbol.test(formData.personalInfo)) {
       newErrors.push({
         id: 'about',
-        text: 'Некорректное значение в поле',
+        text: errorSymbol,
       });
     }
     if (formData.personalInfo.length > 0 && formData.personalInfo.length < 50) {
       newErrors.push({
         id: 'about',
-        text: 'Введите не менее 50 символов',
+        text: errorMinSymbols(50),
       });
     }
     if (formData.personalInfo.length > 1000) {
       newErrors.push({
         id: 'about',
-        text: 'Введите не более 1000 символов',
+        text: errorMaxSymbols(1000),
       });
     }
 
@@ -83,6 +83,14 @@ const PersonalInfo = ({ about }) => {
       dispatch(updatePage6(formData));
     }
     return isValid;
+  };
+
+  const handleBack = (e) => {
+    if (e && e.preventDefault) {
+      e.preventDefault();
+    }
+    dispatch(updatePage6(formData));
+    return true;
   };
 
   useEffect(() => {
@@ -107,11 +115,12 @@ const PersonalInfo = ({ about }) => {
         />
         {errors.find((error) => error.id === 'about') && (
           <ErrorMessage
+            noimg={true}
             text={errors.find((error) => error.id === 'about').text}
           />
         )}
       </div>
-      <FormButton onClickNext={handleNext} />
+      <FormButton onClickNext={handleNext} onClickBack={handleBack} />
     </div>
   );
 };

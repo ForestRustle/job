@@ -1,11 +1,13 @@
 import Link from "next/link";
+import usePreventScroll from "../../hooks/usePreventScroll";
 import styles from "./ThirdEmployerModal.module.scss";
 
 const ThirdEmployerModal = ({ onClose }) => {
+  usePreventScroll(true);
   return (
     <div className={styles.modal_overlay}>
       <div className={styles.modal}>
-        <h2>Приглашение отправлено!</h2>
+        <h2>Приглашение отправлено</h2>
         <p>Вы можете проверить статус вашего приглашения в чате.</p>
         <div className={styles.modal_buttons}>
           <button onClick={onClose} className={styles.button}>

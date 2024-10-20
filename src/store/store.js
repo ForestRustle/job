@@ -20,6 +20,9 @@ import resumeDataSlice from "./resumeDataSlice";
 import vacancyDataReducer from "./vacancyDataSlice";
 import workPlaceSlice from "./workPlaceSlice";
 
+import UserChatsSlice from './chatsSlice';
+
+import cityAndRegionSlice from './cityAndRegionSlice';
 export const store = configureStore({
   reducer: {
     mode: modeSlice,
@@ -42,6 +45,9 @@ export const store = configureStore({
     header: headerSlice,
     pageSave: pageReducer,
     vacancies: CompanyVacanciesSlice,
+    citiesAndRegions: cityAndRegionSlice,
+
+    userChats: UserChatsSlice,
   },
   devTools: true,
 });

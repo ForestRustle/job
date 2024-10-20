@@ -18,12 +18,27 @@ import {
   regexSalary,
   regexProfessionEducationWork,
 } from '@/regex';
+import {
+  errorEmpty,
+  errorExperienceRange,
+  errorFileFormat,
+  errorFileSize,
+  errorPhoneFormat,
+  errorEmailFormat,
+  errorMaxSalary,
+  errorMaxSymbols,
+  errorUserAge,
+  errorMinSymbols,
+  errorEndYear,
+  errorChoice,
+  errorEducationLevel,
+  errorUrlFormat,
+  errorTaxNumberFormat,
+  errorDifference,
+  errorSymbol,
+} from '@/error';
 
 const GeneralInfo = () => {
-  // const regexProfession =
-  //   /^[A-Za-zА-Яа-яЁё0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?]*$/;
-  // const regexSalary = /^\d+$/;
-  // const regexCity = /^[a-zA-Zа-яА-ЯЁё0-9\s-]*$/;
   const dispatch = useDispatch();
 
   const [showNotification, setShowNotification] = useState(false);
@@ -76,7 +91,12 @@ const GeneralInfo = () => {
     }
     if (name === 'noExperience') {
       setDisabledExperience(!disabledExperience);
-      const updatedErrors = errors.filter((error) => error.id !== 'experience');
+      const updatedErrors = errors.filter(
+        (error) =>
+          error.id !== 'experience' &&
+          error.id !== 'experienceMin' &&
+          error.id !== 'experienceMax'
+      );
       setErrors(updatedErrors);
     }
 
@@ -99,7 +119,30 @@ const GeneralInfo = () => {
   const handleInputChange = (e) => {
     const { name, value } = e.target;
 
-    const updatedErrors = errors.filter((error) => error.id !== name);
+    const idsToRemove = [];
+
+    if (name === 'salaryMin' || name === 'salaryMax') {
+      idsToRemove.push(
+        'salary',
+        name === 'salaryMin' ? 'salaryMin' : 'salaryMax'
+      );
+    } else {
+      idsToRemove.push(name);
+    }
+
+    if (name === 'experienceMin' || name === 'experienceMax') {
+      idsToRemove.push(
+        'experience',
+        name === 'experienceMin' ? 'experienceMin' : 'experienceMax'
+      );
+    } else {
+      idsToRemove.push(name);
+    }
+
+    let updatedErrors = errors.filter(
+      (error) => !idsToRemove.includes(error.id)
+    );
+
     setErrors(updatedErrors);
 
     let updatedValue = value;
@@ -138,38 +181,60 @@ const GeneralInfo = () => {
     ) {
       newErrors.push({
         id: 'profession',
-        text: 'Некорректное значение в поле',
+        text: errorSymbol,
       });
     }
     if (formData.profession.length > 100) {
       newErrors.push({
         id: 'profession',
-        text: 'Введите не более 100 символов',
+        text: errorMaxSymbols(100),
       });
     }
 
     // зарплата
     if (formData.salaryMin.trim() !== '') {
-      if (
-        !regexSalary.test(formData.salaryMin) ||
-        parseInt(formData.salaryMin) > 2147483647 ||
-        formData.salaryMin.length > 10
-      ) {
+      if (formData.salaryMin.length > 10) {
         newErrors.push({
-          id: 'salary',
-          text: 'Некорректное значение в поле',
+          id: 'salaryMin',
+          // id: 'salary',
+          text: errorMaxSymbols(10) + ' в поле "от"',
+        });
+      }
+      if (!regexSalary.test(formData.salaryMin)) {
+        newErrors.push({
+          id: 'salaryMin',
+          // id: 'salary',
+          text: errorSymbol + ' в поле "от"',
+        });
+      }
+      if (parseInt(formData.salaryMin) > 2147483647) {
+        newErrors.push({
+          id: 'salaryMin',
+          // id: 'salary',
+          text: errorMaxSalary(2147483647) + ' в поле "от"',
         });
       }
     }
     if (formData.salaryMax.trim() !== '') {
-      if (
-        !regexSalary.test(formData.salaryMax) ||
-        parseInt(formData.salaryMax) > 2147483647 ||
-        formData.salaryMax.length > 10
-      ) {
+      if (formData.salaryMax.length > 10) {
         newErrors.push({
-          id: 'salary',
-          text: 'Некорректное значение в поле',
+          id: 'salaryMax',
+          // id: 'salary',
+          text: errorMaxSymbols(10) + ' в поле "до"',
+        });
+      }
+      if (!regexSalary.test(formData.salaryMax)) {
+        newErrors.push({
+          id: 'salaryMax',
+          // id: 'salary',
+          text: errorSymbol + ' в поле "до"',
+        });
+      }
+      if (parseInt(formData.salaryMax) > 2147483647) {
+        newErrors.push({
+          id: 'salaryMax',
+          // id: 'salary',
+          text: errorMaxSalary(2147483647) + ' в поле "до"',
         });
       }
     }
@@ -177,7 +242,7 @@ const GeneralInfo = () => {
       if (parseInt(formData.salaryMax) - parseInt(formData.salaryMin) < 0) {
         newErrors.push({
           id: 'salary',
-          text: 'Некорректное значение в поле',
+          text: errorDifference,
         });
       }
     }
@@ -195,13 +260,13 @@ const GeneralInfo = () => {
       ) {
         newErrors.push({
           id: 'city',
-          text: 'Некорректное значение в поле',
+          text: errorSymbol,
         });
       }
       if (formData.city.length > 50) {
         newErrors.push({
           id: 'city',
-          text: 'Введите не более 50 символов',
+          text: errorMaxSymbols(50),
         });
       }
 
@@ -217,13 +282,13 @@ const GeneralInfo = () => {
       ) {
         newErrors.push({
           id: 'address',
-          text: 'Некорректное значение в поле',
+          text: errorSymbol,
         });
       }
       if (formData.checkedAddress.length > 100) {
         newErrors.push({
           id: 'address',
-          text: 'Введите не более 100 символов',
+          text: errorMaxSymbols(100),
         });
       }
     }
@@ -242,18 +307,25 @@ const GeneralInfo = () => {
         !regexSalary.test(formData.experienceMin) ||
         !regexSalary.test(formData.experienceMax)
       ) {
-        newErrors.push({
-          id: 'experience',
-          text: 'Некорректное значение в поле',
-        });
+        if (!regexSalary.test(formData.experienceMin)) {
+          newErrors.push({
+            id: 'experienceMin',
+            text: errorSymbol + ' в поле "от"',
+          });
+        } else if (!regexSalary.test(formData.experienceMax)) {
+          newErrors.push({
+            id: 'experienceMax',
+            text: errorSymbol + ' в поле "до"',
+          });
+        }
       }
       if (
         parseInt(formData.experienceMin) < 1 ||
         parseInt(formData.experienceMin) > 5
       ) {
         newErrors.push({
-          id: 'experience',
-          text: 'Введите значение от 1 до 5',
+          id: 'experienceMin',
+          text: errorExperienceRange(1, 5, '"от"'),
         });
       }
       if (
@@ -261,8 +333,8 @@ const GeneralInfo = () => {
         parseInt(formData.experienceMax) > 10
       ) {
         newErrors.push({
-          id: 'experience',
-          text: 'Введите значение от 1 до 10',
+          id: 'experienceMax',
+          text: errorExperienceRange(1, 10, '"до"'),
         });
       }
       if (
@@ -275,7 +347,7 @@ const GeneralInfo = () => {
         ) {
           newErrors.push({
             id: 'experience',
-            text: 'Некорректное значение в поле: значение «до» не может быть меньше значения «От»',
+            text: errorDifference,
           });
         }
       }
@@ -297,6 +369,15 @@ const GeneralInfo = () => {
       dispatch(updatePage({ pageIndex: 0, data: formData }));
     }
     return isValid;
+  };
+
+  const handleBack = (e) => {
+    if (e && e.preventDefault) {
+      e.preventDefault();
+    }
+    dispatch(updatePage({ pageIndex: 0, data: formData }));
+
+    return true;
   };
 
   const getErrorClass = (fieldId) => {
@@ -344,32 +425,55 @@ const GeneralInfo = () => {
             <div className={styles.box}>
               <FormInput
                 limit="от"
-                id="salary"
-                type="text"
+                id="salaryMin"
+                type="number"
                 inputName="salaryMin"
                 value={formData.salaryMin}
                 onChange={handleInputChange}
-                className={getErrorClass('salaryMin')}
+                className={
+                  getErrorClass('salary') || getErrorClass('salaryMin')
+                }
+                pattern={regexSalary}
               />
               <FormInput
                 // limit="до"
                 id="salary"
-                type="text"
+                type="salaryMax"
                 inputName="salaryMax"
                 placeholder="до, &#x20bd;"
                 // placeholder=", &#x20bd;"
                 value={formData.salaryMax}
+                pattern={regexSalary}
                 onChange={handleInputChange}
-                className={getErrorClass('salaryMax')}
+                className={
+                  getErrorClass('salary') || getErrorClass('salaryMax')
+                }
               />
             </div>
           </div>
-          {errors.find((error) => error.id === 'salary') && (
+
+          {/* {errors.find((error) => error.id === 'salaryMin') &&
+          errors.find((error) => error.id === 'salaryMax') &&
+          errors.find((error) => error.id === 'salaryMin').text ===
+            errors.find((error) => error.id === 'salaryMax').text ? (
             <ErrorMessage
-              text={errors.find((error) => error.id === 'salary').text}
+              text={errors.find((error) => error.id === 'salaryMin').text}
             />
-          )}
-          {/* {errors.find((error) => error.id === 'salaryMin') && (
+          ) : (
+            <>
+              {errors.find((error) => error.id === 'salaryMin') && (
+                <ErrorMessage
+                  text={errors.find((error) => error.id === 'salaryMin').text}
+                />
+              )}
+              {errors.find((error) => error.id === 'salaryMax') && (
+                <ErrorMessage
+                  text={errors.find((error) => error.id === 'salaryMax').text}
+                />
+              )}
+            </>
+          )} */}
+          {errors.find((error) => error.id === 'salaryMin') && (
             <ErrorMessage
               text={errors.find((error) => error.id === 'salaryMin').text}
             />
@@ -378,7 +482,12 @@ const GeneralInfo = () => {
             <ErrorMessage
               text={errors.find((error) => error.id === 'salaryMax').text}
             />
-          )} */}
+          )}
+          {errors.find((error) => error.id === 'salary') && (
+            <ErrorMessage
+              text={errors.find((error) => error.id === 'salary').text}
+            />
+          )}
         </div>
         <div className={styles.city}>
           <div className={styles.inputWrapper}>
@@ -412,12 +521,17 @@ const GeneralInfo = () => {
             disabled={disabledCity}
             id="address"
             selectedInfo={formData.checkedAddress}
-            onChange={(value) =>
+            className={getErrorClass('address')}
+            onChange={(value) => {
+              const updatedErrors = errors.filter(
+                (error) => error.id !== 'address'
+              );
+              setErrors(updatedErrors);
               setFormData((prevFormData) => ({
                 ...prevFormData,
                 checkedAddress: value,
-              }))
-            }
+              }));
+            }}
           />
           {errors.find((error) => error.id === 'address') && (
             <ErrorMessage
@@ -425,8 +539,8 @@ const GeneralInfo = () => {
             />
           )}
         </div>
-        <div className={styles.inputWrapper}>
-          <div className={styles.wrap}>
+        <div className={styles.wrap}>
+          <div className={styles.inputWrapper}>
             <label
               className={
                 disabledExperience
@@ -440,39 +554,53 @@ const GeneralInfo = () => {
               <FormInput
                 // limit="от"
                 id="experience"
-                type="text"
+                type="number"
                 inputName="experienceMin"
                 placeholder="от, лет"
                 disabled={disabledExperience}
                 value={formData.experienceMin}
                 onChange={handleInputChange}
-                className={getErrorClass('experience')}
+                className={
+                  getErrorClass('experience') || getErrorClass('experienceMin')
+                }
               />
               <FormInput
                 // limit="до"
                 id="experience"
-                type="text"
+                type="number"
                 inputName="experienceMax"
                 disabled={disabledExperience}
                 placeholder="до, лет"
                 value={formData.experienceMax}
                 onChange={handleInputChange}
-                className={getErrorClass('experience')}
+                className={
+                  getErrorClass('experience') || getErrorClass('experienceMax')
+                }
               />
             </div>
-            <FormCheckbox
-              array={['Без опыта']}
-              nameCheckbox="noExperience"
-              id="experience"
-              onChange={(value) => handleCheckboxChange('noExperience', value)}
-              selectedValues={formData.noExperience}
-            />
+            {errors.find((error) => error.id === 'experienceMin') && (
+              <ErrorMessage
+                text={errors.find((error) => error.id === 'experienceMin').text}
+              />
+            )}
+            {errors.find((error) => error.id === 'experienceMax') && (
+              <ErrorMessage
+                text={errors.find((error) => error.id === 'experienceMax').text}
+              />
+            )}
+            {errors.find((error) => error.id === 'experience') && (
+              <ErrorMessage
+                text={errors.find((error) => error.id === 'experience').text}
+              />
+            )}
           </div>
-          {errors.find((error) => error.id === 'experience') && (
-            <ErrorMessage
-              text={errors.find((error) => error.id === 'experience').text}
-            />
-          )}
+          <FormCheckbox
+            array={['Без опыта']}
+            nameCheckbox="noExperience"
+            id="experience"
+            onChange={(value) => handleCheckboxChange('noExperience', value)}
+            selectedValues={formData.noExperience}
+          />
         </div>
         <div className={styles.checkbox}>
           <FormCheckbox
@@ -506,7 +634,11 @@ const GeneralInfo = () => {
           />
         </div>
       </div>{' '}
-      <FormButton themeBack="none" onClickNext={handleNext} />
+      <FormButton
+        themeBack="none"
+        onClickNext={handleNext}
+        onClickBack={handleBack}
+      />
     </div>
   );
 };

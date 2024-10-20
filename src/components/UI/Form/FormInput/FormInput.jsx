@@ -13,6 +13,7 @@ function FormInput({
   pattern,
   size,
   accept,
+  maxLength,
   min,
   max,
   placeholder,
@@ -28,16 +29,24 @@ function FormInput({
   const handleInputChange = (e) => {
     let newValue = e.target.value;
     const trimmedValue = newValue.trim();
-
-    if (inputName === 'phone') {
-      const phonePattern = '+7(000)000-00-00';
+    if (trimmedValue === '') {
+      newValue = newValue.trim();
+    }
+    if (type === 'text') {
+      if (newValue.length > 0) {
+        newValue = newValue.replace(/\s{2,}/g, ' ');
+        newValue = newValue[0].toUpperCase() + newValue.slice(1);
+      }
+    }
+    if (type === 'tel') {
+      const phonePattern = '+7 (777) 777 77 77';
       const inputValue = newValue.replace(/\D/g, '');
-      let formattedValue = '+7(';
+      let formattedValue = '+7 (';
 
       for (let i = 1; i < phonePattern.length; i++) {
         if (inputValue[i]) {
-          if (i === 4) formattedValue += ')';
-          else if (i === 7 || i === 9) formattedValue += '-';
+          if (i === 4) formattedValue += ') ';
+          else if (i === 7 || i === 9) formattedValue += ' ';
           formattedValue += inputValue[i];
         } else {
           break;
@@ -62,22 +71,24 @@ function FormInput({
 
   const handleFocus = () => {
     setIsFocused(true);
-    if (inputName === 'phone' && !inputValue) {
-      setInputValue('+7(');
+    if (inputName === 'tel' && !inputValue) {
+      setInputValue('+7 (');
     }
   };
 
   const handleBlur = () => {
     setIsFocused(false);
-    if (inputName === 'phone' && inputValue === '+7(') {
+    if (inputName === 'tel' && inputValue === '+7 (') {
       setInputValue('');
     }
   };
+
   const handleKeyDown = (e) => {
     if (e.key === 'Enter') {
       e.preventDefault();
     }
   };
+
   const clean = () => {
     setInputValue('');
     setIsClean(false);
@@ -88,23 +99,27 @@ function FormInput({
 
   const inputProps = {
     className: isClean
-      ? `${styles.input} ${styles.padding} ${className}`
-      : `${styles.input} ${className}`,
+      ? `${styles.input} ${styles.padding} ${className} ${
+          type === 'number' && styles.number_input
+        }`
+      : `${styles.input} ${className} ${
+          type === 'number' && styles.number_input
+        }`,
     id,
-    type: inputName === 'phone' ? 'tel' : type,
+    type: type === 'tel' ? 'tel' : type,
     name: inputName,
     max,
     min,
-    pattern: inputName === 'phone' ? regexPhone : pattern,
+    pattern: inputName === 'tel' ? regexPhone : pattern,
     size,
     accept,
-    placeholder: isFocused && inputName === 'phone' ? '' : placeholder,
+    placeholder: isFocused && type === 'tel' ? '' : placeholder,
     disabled,
     value: inputValue,
     onChange: handleInputChange,
     onFocus: handleFocus,
     onBlur: handleBlur,
-    maxLength: inputName === 'phone' ? 16 : undefined,
+    maxLength: type === 'tel' ? 18 : undefined,
     onKeyDown: handleKeyDown,
   };
 
@@ -124,7 +139,7 @@ function FormInput({
         <div className={styles.container}>
           <input
             {...inputProps}
-            className={`${inputProps.className} ${styles.inputCustom}`}
+            className={`${inputProps.className} ${styles.inputCustom} `}
           />
           <span className={styles.customPlaceholder}>{limit}</span>
           {isClean && (

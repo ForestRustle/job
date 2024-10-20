@@ -1,3 +1,5 @@
+"use client";
+import usePreventScroll from "../../hooks/usePreventScroll";
 import styles from "./FirstEmployerModal.module.scss";
 
 const FirstEmployerModal = ({
@@ -12,7 +14,10 @@ const FirstEmployerModal = ({
     { id: 1, title: "Web Designer", salary: "140,000 ₽", location: "Москва" },
     { id: 2, title: "UX/UI Designer", salary: "140,000 ₽", location: "Москва" },
     { id: 3, title: "Sales Manager", salary: "140,000 ₽", location: "Москва" },
+    { id: 4, title: "Sales Manager", salary: "140,000 ₽", location: "Москва" },
+    { id: 5, title: "UX/UI Designer", salary: "140,000 ₽", location: "Москва" },
   ];
+  usePreventScroll(true);
 
   return (
     <div className={styles.modal_overlay}>

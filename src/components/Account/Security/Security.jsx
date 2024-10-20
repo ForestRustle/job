@@ -1,139 +1,204 @@
-'use client';
-
 import React, { useState } from 'react';
 import styles from './Security.module.scss';
 import Tooltip from '@/components/UI/Tooltip/Tooltip';
+import Notification from '@/components/UI/Notification/Notification';
 
 const Security = () => {
-  return (
-    <div className={styles.container}>
-      <PasswordInput />
-    </div>
-  );
-};
+  const [currentPassword, setCurrentPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [errors, setErrors] = useState([]);
+  const [isChangingPassword, setIsChangingPassword] = useState(false);
+  const [showCurrentPassword, setShowCurrentPassword] = useState(false);
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showNotification, setShowNotification] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+  const [currentPasswordFocused, setCurrentPasswordFocused] = useState(false);
+  const [newPasswordFocused, setNewPasswordFocused] = useState(false);
 
-// Валидация пароля
-const validatePassword = (password) => {
-  if (password.length < 8 || password.length > 50) {
-    return 'Пароль должен содержать от 8 до 50 символов.';
-  }
-
-  const validCharacters = /^[A-Za-z0-9!@#$%^&*()_+={}\[\]:;"'<>,.?/~`-]*$/;
-  if (!validCharacters.test(password)) {
-    return 'Пароль может содержать только латинские буквы, цифры и специальные символы.';
-  }
-
-  const hasNumber = /[0-9]/;
-  if (!hasNumber.test(password)) {
-    return 'Пароль должен содержать хотя бы одну цифру.';
-  }
-
-  const hasSpecialCharacter = /[!@#$%^&*()_+={}\[\]:;"'<>,.?/~`-]/;
-  if (!hasSpecialCharacter.test(password)) {
-    return 'Пароль должен содержать хотя бы один специальный символ.';
-  }
-
-  const hasSpaces = /\s/;
-  if (hasSpaces.test(password)) {
-    return 'Пароль не должен содержать пробелы.';
-  }
-
-  return null;
-};
-
-const PasswordInput = () => {
-  const [currentPassword, setCurrentPassword] = useState(''); // Текущий пароль (недоступен для редактирования)
-  const [newPassword, setNewPassword] = useState(''); // Новый пароль
-  const [error, setError] = useState(''); // Ошибка валидации
-  const [isChangingPassword, setIsChangingPassword] = useState(false); // Флаг изменения пароля
-  const [showNewPassword, setShowNewPassword] = useState(false); // Состояние для показа/скрытия нового пароля
+  // Предположим, что у нас есть функция для получения сохраненного пароля
+  const getSavedPassword = () => {
+    return 'testPassword123'; // Пример сохраненного пароля
+  };
 
   const handleChangePasswordClick = () => {
-    setIsChangingPassword(true); // Показываем поле для нового пароля
+    setIsChangingPassword(true);
+    setErrors([]);
+  };
+
+  const handleCurrentPasswordChange = (e) => {
+    setCurrentPassword(e.target.value);
+    setErrors([]);
   };
 
   const handleNewPasswordChange = (e) => {
-    setNewPassword(e.target.value); // Обновляем значение нового пароля
-    const validationResult = validatePassword(e.target.value); // Проверяем валидность нового пароля
-    setError(validationResult); // Устанавливаем сообщение об ошибке
+    setNewPassword(e.target.value);
+    setErrors([]);
   };
 
-  const handleSaveClick = () => {
-    const validationResult = validatePassword(newPassword);
-    if (!validationResult) {
-      console.log('Новый пароль сохранён:', newPassword);
-      // Здесь можно добавить логику для сохранения нового пароля, например, отправить на сервер
-      setNewPassword(''); // Сброс поля нового пароля
-      setIsChangingPassword(false); // Скрываем поле нового пароля
-    } else {
-      setError(validationResult); // Устанавливаем сообщение об ошибке
+  const validatePassword = (password) => {
+    const validationErrors = [];
+    if (password.length < 8) {
+      validationErrors.push('Пароль должен содержать минимум 8 символов');
     }
+    if (!/^[A-Za-z\d!@#$%^&*]+$/.test(password)) {
+      validationErrors.push('Допустима только латиница');
+    }
+    if (!(/\d/.test(password) || /[!@#$%^&*]/.test(password))) {
+      validationErrors.push('Пароль должен содержать хотя бы одну цифру или специальный символ');
+    }
+    if (/\s/.test(password)) {
+      validationErrors.push('Пароль не может содержать пробелы');
+    }
+    return validationErrors;
+  };
+
+  const handleSaveClick = async (e) => {
+    e.preventDefault();
+
+    if (currentPassword !== getSavedPassword()) {
+      setErrors(['Введенный пароль не совпадает с текущим паролем.']);
+      return;
+    }
+
+    const validationResult = validatePassword(newPassword);
+    if (validationResult.length > 0) {
+      setErrors(validationResult);
+      return;
+    }
+
+    setIsSaving(true);
+    await new Promise((resolve) => setTimeout(resolve, 1000)); // Имитация асинхронного сохранения
+    setIsSaving(false);
+    setShowNotification(true);
+    setCurrentPassword('');
+    setNewPassword('');
+    setIsChangingPassword(false);
+    setErrors([]);
+  };
+
+  const toggleCurrentPasswordVisibility = () => {
+    setShowCurrentPassword(!showCurrentPassword);
   };
 
   const toggleNewPasswordVisibility = () => {
-    setShowNewPassword(!showNewPassword); // Переключаем состояние показа/скрытия нового пароля
+    setShowNewPassword(!showNewPassword);
   };
 
   return (
-    <div className={styles.formGroup}>
-      <label className={styles.label} htmlFor="currentPassword">Текущий пароль</label>
-      <div className={styles.buttonContainer}>
-        <input
-          id="currentPassword"
-          type="password"
-          value={currentPassword}
-          placeholder="********"
-          readOnly // Поле недоступно для редактирования
-          className={styles.input}
-        />
-        {/* Кнопка для изменения пароля */}
-        {!isChangingPassword && (
-          <button className={styles.changePasswordLink} onClick={handleChangePasswordClick}>
-            Изменить пароль
-          </button>
-        )}
-      </div>
-
-      {isChangingPassword && (
-        <div className={styles.formGroup}>
-          <label className={styles.label} htmlFor="newPassword">Новый пароль</label>
-          <div className={styles.inputContainer}>
-            <input
-              id="newPassword"
-              type={showNewPassword ? 'text' : 'password'}
-              value={newPassword}
-              onChange={handleNewPasswordChange}
-              placeholder="Введите новый пароль"
-              className={`${styles.input} ${error ? styles.error : ''}`}
-            />
-            {/* Иконка для показа/скрытия нового пароля */}
-            <img
-              src="/images/form/visibility_off.svg" // Путь к иконке показать/скрыть пароль
-              alt="toggle visibility"
-              className={styles.icon}
-              onClick={toggleNewPasswordVisibility} // Переключение видимости пароля
-            />
-            <Tooltip 
-              text="&#8226; Минимум 8 символов&#8226; Содержит цифру или символ"
-              size="large" // Указываем размер изображения
-              tooltipStyle={styles.customTooltip} // Кастомные стили для тултипа
-              textStyle={styles.customTextTooltip} // Кастомные стили для текста
-              imgStyle={styles.customImgTooltip} // Кастомные стили для изображения
-            />
-          </div>
-          {error && (
-            <div className={styles.errorMessage}>
-              <div className={styles.errorIcon}>
-                <span role="img" aria-label="error">❌</span>
-              </div>
-              <div className={styles.errorText}>{error}</div>
-            </div>
-          )}
-          <button className={styles.saveButton} onClick={handleSaveClick}>
-            Сохранить
-          </button>
+    <div className={styles.container}>
+      {showNotification && (
+        <div className={styles.notification}>
+          <Notification
+            text="Пароль изменен"
+            onClose={() => setShowNotification(false)}
+          />
         </div>
       )}
+      <div className={styles.formGroup}>
+        <label className={styles.label}>Текущий пароль</label>
+        <div className={styles.inputContainer}>
+        <input
+          id="currentPassword"
+          type={showCurrentPassword ? 'text' : 'password'}
+          value={currentPassword}
+          onChange={handleCurrentPasswordChange}
+          onFocus={() => setCurrentPasswordFocused(true)}
+          onBlur={() => setCurrentPasswordFocused(false)}
+          placeholder="********"
+          className={styles.input}
+          readOnly={!isChangingPassword} 
+          disabled={!isChangingPassword} 
+        />
+          {currentPasswordFocused && (
+            <>
+              <img
+                src="/images/form/visibility_off.svg"
+                alt="toggle visibility"
+                className={styles.icon}
+                onClick={toggleCurrentPasswordVisibility}
+              />
+              <Tooltip 
+                text="Введите ваш текущий пароль"
+                size="large"
+                tooltipStyle={styles.customTooltip}
+                textStyle={styles.customTextTooltip}
+                imgStyle={styles.customImgTooltip}
+              />
+            </>
+          )}
+
+          {!isChangingPassword && (
+            <button className={styles.changePasswordButton} onClick={handleChangePasswordClick}>
+              Изменить пароль
+            </button>
+          )}
+        </div>
+
+        {isChangingPassword && (
+          <>
+            <div className={styles.formGroup}>
+              <label className={styles.label}>Новый пароль</label>
+              <div className={styles.inputContainer}>
+                <input
+                  id="newPassword"
+                  type={showNewPassword ? 'text' : 'password'}
+                  value={newPassword}
+                  onChange={handleNewPasswordChange}
+                  onFocus={() => setNewPasswordFocused(true)}
+                  onBlur={() => setNewPasswordFocused(false)}
+                  placeholder="Введите новый пароль"
+                  className={`${styles.input} ${errors.length > 0 ? styles.errorBorder : ''}`}
+                />
+                {newPasswordFocused && (
+                  <>
+                    <img
+                      src="/images/form/visibility_off.svg"
+                      alt="toggle visibility"
+                      className={styles.icon}
+                      onClick={toggleNewPasswordVisibility}
+                    />
+                    <Tooltip 
+                      text={
+                        <ul>
+                          <li>Минимум 8 символов</li>
+                          <li>Содержит цифру или символ</li>
+                        </ul>
+                      }
+                      size="large"
+                      tooltipStyle={styles.customTooltip}
+                      textStyle={styles.customTextTooltip}
+                      imgStyle={styles.customImgTooltip}
+                    />
+                  </>
+                )}
+              </div>
+            </div>
+
+            {errors.length > 0 && (
+  <div className={styles.errorMessage}>
+    <div className={styles.errorIcon}>
+      <span role="img" aria-label="error"><img src="" alt="" /></span>
+    </div>
+    <div className={styles.errorText}>
+      <ul>
+        {errors.map((error, index) => (
+          <li key={index}>{error}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+)}
+
+            <button
+              className={styles.saveButton}
+              onClick={handleSaveClick}
+              disabled={isSaving}
+            >
+              Сохранить
+            </button>
+          </>
+        )}
+      </div>
     </div>
   );
 };

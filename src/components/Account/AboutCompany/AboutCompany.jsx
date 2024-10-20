@@ -1,220 +1,97 @@
-"use client";
-import { useRef, useState } from "react";
-
-import FormAddress from "@/components/UI/Form/FormAddress/FormAddress";
-import FormAvatar from "@/components/UI/Form/FormAvatar/FormAvatar";
-
-import styles from "./AboutCompany.module.scss";
+'use client';
+import Link from 'next/link';
+import { useState, useRef } from 'react';
+import { useSelector, useDispatch } from 'react-redux';
+import FormAddress from '@/components/UI/Form/FormAddress/FormAddress';
+import FormInput from '@/components/UI/Form/FormInput/FormInput';
+import FormAvatar from '@/components/UI/Form/FormAvatar/FormAvatar';
+import styles from './AboutCompany.module.scss';
+import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
+import Notification from '@/components/UI/Notification/Notification';
+import { updatePageEmployer } from '@/store/accountEmployerDataSlice';
+import {
+  regexEmail,
+  regexTaxNum,
+  regexPhone,
+  regexUrl,
+  regexProfessionEducationWork,
+} from '@/regex';
+import {
+  errorEmpty,
+  errorMaxSymbols,
+  errorMinSymbols,
+  errorSymbol,
+  errorTaxNumberFormat,
+  errorPhoneFormat,
+  errorUrlFormat,
+} from '@/error';
 
 const AboutCompany = () => {
-  // const [companyName, setCompanyName] = useState("");
-  // const [taxNumber, setTaxNumber] = useState("");
-  // const [companyAddress, setCompanyAddress] = useState("");
-  // const [website, setWebsite] = useState("");
-  // const [email, setEmail] = useState("");
-  // const [phone, setPhone] = useState("");
-  // const [description, setDescription] = useState("");
-  // const [logo, setLogo] = useState(null);
-  // const [logoPreview, setLogoPreview] = useState(null);
-  // const [showErrors, setShowErrors] = useState(false);
-  // const [errors, setErrors] = useState({
-  //   taxNumber: "",
-  //   email: "",
-  //   phone: "",
-  //   companyName: "",
-  //   companyAddress: "",
-  //   website: "",
-  //   description: "",
-  // });
+  const dispatch = useDispatch();
 
-  // const fileInputRef = useRef(null);
-
-  // const handleFieldChange = (field, setState) => (e) => {
-  //   let value = e.target.value;
-
-  //   if (field === "companyName") {
-  //     let updatedValue = value
-  //       .replace(/\s{2,}/g, "  ")
-  //       .replace(/^\s+|\s+$/g, " ");
-  //     if (updatedValue.length > 0) {
-  //       value = updatedValue[0].toUpperCase() + updatedValue.slice(1);
-  //     }
-  //   }
-
-  //   if (field === "phone") {
-  //     const inputValue = value.replace(/\D/g, "");
-  //     let formattedValue = "+7(";
-
-  //     if (inputValue.length > 1) formattedValue += `${inputValue.slice(1, 4)}`;
-  //     if (inputValue.length >= 5)
-  //       formattedValue += `) ${inputValue.slice(4, 7)}`;
-  //     if (inputValue.length >= 8)
-  //       formattedValue += `-${inputValue.slice(7, 9)}`;
-  //     if (inputValue.length >= 10)
-  //       formattedValue += `-${inputValue.slice(9, 11)}`;
-
-  //     const firstThreeDigits = inputValue.slice(1, 4);
-  //     if (firstThreeDigits === "000") {
-  //       setState("+7(");
-  //     } else {
-  //       setState(formattedValue);
-  //     }
-  //   } else if (field === "taxNumber") {
-  //     const inputValue = value.replace(/\D/g, "");
-  //     let formattedValue = "";
-
-  //     if (inputValue.length > 0) formattedValue += `${inputValue.slice(0, 2)}`;
-  //     if (inputValue.length >= 3)
-  //       formattedValue += ` ${inputValue.slice(2, 4)}`;
-  //     if (inputValue.length >= 5)
-  //       formattedValue += ` ${inputValue.slice(4, 10)}`;
-  //     if (inputValue.length >= 11)
-  //       formattedValue += ` (${inputValue.slice(10, 12)})`;
-
-  //     setState(formattedValue);
-  //   } else {
-  //     setState(value);
-  //   }
-  // };
-
-  // const handlePhoneFocus = (setState) => () => {
-  //   setState("+7(");
-  // };
-
-  // const handleDescriptionChange = (e) => {
-  //   setDescription(e.target.value);
-  // };
-
-  // const handleLogoChange = (imageData) => {
-  //   setLogo(imageData);
-  //   // const file = event.target.files[0];
-  //   // setLogo(file);
-  //   // setLogoPreview(URL.createObjectURL(file));
-  // };
-
-  // const validateForm = () => {
-  //   const newErrors = {
-  //     taxNumber: !/^\d{10,12}$/.test(taxNumber)
-  //       ? "Неправильный налоговый номер (10-12 цифр)"
-  //       : taxNumber.length > 100
-  //       ? "Введите менее 100 символов"
-  //       : taxNumber.startsWith("-")
-  //       ? "Удалите дефис в начале строки"
-  //       : taxNumber.endsWith("-")
-  //       ? "Удалите дефис в конце строки"
-  //       : "",
-  //     email: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
-  //       ? "Неправильный формат email"
-  //       : email.length > 254 || email.length < 6
-  //       ? "Введите не менее 6 и не более 254 символов"
-  //       : "",
-  //     phone: !/^\d{10,}$/.test(phone)
-  //       ? "Номер телефона должен содержать только цифры и минимум 10 цифр"
-  //       : "",
-  //     companyName: !companyName ? "Это поле обязательно" : "",
-  //     companyAddress: !companyAddress ? "Это поле обязательно" : "",
-  //     website: !website
-  //       ? "Это поле обязательно"
-  //       : // : .test(website)
-  //         // ? 'Неправильный формат ссылки'
-  //         "",
-  //     description:
-  //       description.length < 50 ? "Введите не менее 50 символов" : "",
-  //   };
-
-  //   setErrors(newErrors);
-
-  //   return Object.values(newErrors).some((error) => error !== "");
-  // };
-
-  // const handleFormSubmit = (e) => {
-  //   e.preventDefault();
-  //   setShowErrors(true);
-  //   if (validateForm()) {
-  //     return;
-  //   }
-  // };
-
-  // const handleButtonClick = () => {
-  //   fileInputRef.current.click();
-  // };
-  const [companyName, setCompanyName] = useState("");
-  const [taxNumber, setTaxNumber] = useState("");
-  const [companyAddress, setCompanyAddress] = useState("");
-  const [website, setWebsite] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
-  const [description, setDescription] = useState("");
-  const [logo, setLogo] = useState(null);
-  const [showErrors, setShowErrors] = useState(false);
+  const employerDataFromAccount = useSelector(
+    (state) => state.accountEmployerData
+  );
+  const dataForThisForm = {
+    taxNumber: employerDataFromAccount.page0.taxNumber,
+    email: employerDataFromAccount.page0.email,
+    phone: employerDataFromAccount.page0.phone,
+    companyName: employerDataFromAccount.page0.companyName,
+    companyAddress: employerDataFromAccount.page0.companyAddress,
+    website: employerDataFromAccount.page0.website,
+    description: employerDataFromAccount.page0.description,
+    companyLogo: employerDataFromAccount.page0.companyLogo,
+  };
+  const [showNotification, setShowNotification] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
   const [errors, setErrors] = useState({
-    taxNumber: "",
-    email: "",
-    phone: "",
-    companyName: "",
-    companyAddress: "",
-    website: "",
-    description: "",
+    taxNumber: '',
+    email: '',
+    phone: '',
+    companyName: '',
+    companyAddress: '',
+    website: '',
+    description: '',
   });
+  const [showErrors, setShowErrors] = useState(false);
 
-  const fileInputRef = useRef(null);
+  const [companyName, setCompanyName] = useState(dataForThisForm.companyName);
+  const [taxNumber, setTaxNumber] = useState(dataForThisForm.taxNumber);
+  const [companyAddress, setCompanyAddress] = useState(
+    dataForThisForm.companyAddress
+  );
+  const [website, setWebsite] = useState(dataForThisForm.website);
+  const [email, setEmail] = useState(dataForThisForm.email);
+  const [phone, setPhone] = useState(dataForThisForm.phone);
+  const [description, setDescription] = useState(dataForThisForm.description);
+  const [logo, setLogo] = useState(dataForThisForm.companyLogo || null);
 
   const handleFieldChange = (field, setState) => (e) => {
     let value = e.target.value;
 
-    // Логика форматирования для поля названия компании
-    if (field === "companyName") {
+    setErrors((prevErrors) => ({
+      ...prevErrors,
+      [field]: '',
+    }));
+
+    if (field === 'companyName') {
       let updatedValue = value
-        .replace(/\s{2,}/g, "  ")
-        .replace(/^\s+|\s+$/g, " ");
+        .replace(/\s{2,}/g, '  ')
+        .replace(/^\s+|\s+$/g, ' ');
       if (updatedValue.length > 0) {
         value = updatedValue[0].toUpperCase() + updatedValue.slice(1);
       }
     }
-
-    // Логика для форматирования телефона
-    if (field === "phone") {
-      const inputValue = value.replace(/\D/g, "");
-      let formattedValue = "+7(";
-
-      if (inputValue.length > 1) formattedValue += `${inputValue.slice(1, 4)}`;
-      if (inputValue.length >= 5)
-        formattedValue += `) ${inputValue.slice(4, 7)}`;
-      if (inputValue.length >= 8)
-        formattedValue += `-${inputValue.slice(7, 9)}`;
-      if (inputValue.length >= 10)
-        formattedValue += `-${inputValue.slice(9, 11)}`;
-
-      const firstThreeDigits = inputValue.slice(1, 4);
-      if (firstThreeDigits === "000") {
-        setState("+7(");
-      } else {
-        setState(formattedValue);
+    if (field === 'description') {
+      value = value.replace(/\s{2,}/g, ' ');
+      if (value.startsWith(' ')) {
+        value = value.slice(1);
       }
-    } else if (field === "taxNumber") {
-      const inputValue = value.replace(/\D/g, "");
-      let formattedValue = "";
-
-      if (inputValue.length > 0) formattedValue += `${inputValue.slice(0, 2)}`;
-      if (inputValue.length >= 3)
-        formattedValue += ` ${inputValue.slice(2, 4)}`;
-      if (inputValue.length >= 5)
-        formattedValue += ` ${inputValue.slice(4, 10)}`;
-      if (inputValue.length >= 11)
-        formattedValue += ` (${inputValue.slice(10, 12)})`;
-
-      setState(formattedValue);
-    } else {
-      setState(value);
+      if (value.length > 0) {
+        value = value[0].toUpperCase() + value.slice(1);
+      }
     }
-  };
-
-  const handlePhoneFocus = (setState) => () => {
-    setState("+7(");
-  };
-
-  const handleDescriptionChange = (e) => {
-    setDescription(e.target.value);
+    setState(value);
   };
 
   const handleLogoChange = (imageData) => {
@@ -223,87 +100,121 @@ const AboutCompany = () => {
 
   const validateForm = () => {
     const newErrors = {
-      taxNumber: !/^\d{10,12}$/.test(taxNumber)
-        ? "Неправильный налоговый номер (10-12 цифр)"
-        : taxNumber.length > 100
-        ? "Введите менее 100 символов"
-        : taxNumber.startsWith("-")
-        ? "Удалите дефис в начале строки"
-        : taxNumber.endsWith("-")
-        ? "Удалите дефис в конце строки"
-        : "",
-      email: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
-        ? "Неправильный формат email"
-        : email.length > 254 || email.length < 6
-        ? "Введите не менее 6 и не более 254 символов"
-        : "",
-      phone: !/^\d{10,}$/.test(phone)
-        ? "Номер телефона должен содержать только цифры и минимум 10 цифр"
-        : "",
-      companyName: !companyName ? "Это поле обязательно" : "",
-      companyAddress: !companyAddress ? "Это поле обязательно" : "",
-      website: !website ? "Это поле обязательно" : "",
-      description:
-        description.length < 50 ? "Введите не менее 50 символов" : "",
+      companyName: !companyName
+        ? errorEmpty
+        : !regexProfessionEducationWork.test(companyName)
+        ? errorSymbol
+        : companyName.startsWith('-') || companyName.endsWith('-')
+        ? errorSymbol + ': дефис в начале или конце'
+        : companyName.length > 100
+        ? errorMaxSymbols(100)
+        : '',
+      taxNumber: !taxNumber
+        ? errorEmpty
+        : !regexTaxNum.test(taxNumber)
+        ? errorTaxNumberFormat
+        : taxNumber.length < 12
+        ? errorMinSymbols(10)
+        : '',
+      companyAddress: !companyAddress ? errorEmpty : '',
+      website: !website ? '' : !regexUrl.test(website) ? errorUrlFormat : '',
+      email: !email
+        ? errorEmpty
+        : email.includes('--')
+        ? errorSymbol + ': подряд два дефиса'
+        : email.includes('——')
+        ? errorSymbol + ': подряд два тире'
+        : email.includes('––')
+        ? errorSymbol + ': подряд два тире'
+        : email.includes('__')
+        ? errorSymbol + ': подряд два __'
+        : !regexEmail.test(email)
+        ? errorSymbol
+        : email.length < 6
+        ? errorMinSymbols(6)
+        : email.length > 254
+        ? errorMaxSymbols(254)
+        : '',
+      phone: !phone
+        ? errorEmpty
+        : phone.length < 18
+        ? errorMinSymbols(11)
+        : phone.length > 18
+        ? errorMaxSymbols(11)
+        : !regexPhone.test(phone)
+        ? errorPhoneFormat
+        : '',
+      description: !description
+        ? errorEmpty
+        : description.length < 50
+        ? errorMinSymbols(50)
+        : description.length > 1000
+        ? errorMaxSymbols(1000)
+        : '',
     };
 
     setErrors(newErrors);
 
-    // Если есть хоть одна ошибка, вернуть true (есть ошибки)
-    return Object.values(newErrors).some((error) => error !== "");
+    return Object.values(newErrors).some((error) => error !== '');
   };
 
-  const handleFormSubmit = (e) => {
+  const handleFormSubmit = async (e) => {
     e.preventDefault();
     setShowErrors(true);
-
-    // Проверка валидации формы
-    if (validateForm()) {
-      return; // Прерываем отправку формы, если есть ошибки
+    if (!validateForm()) {
+      setIsSaving(true);
+      const formData = {
+        companyName: companyName,
+        taxNumber: taxNumber,
+        companyAddress: companyAddress,
+        website: website,
+        email: email,
+        phone: phone,
+        description: description,
+        companyLogo: logo,
+      };
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      setIsSaving(false);
+      setShowNotification(true);
+      dispatch(updatePageEmployer({ pageIndex: 0, data: formData }));
     }
-
-    // Здесь отправляем форму, если нет ошибок
-    console.log("Форма отправлена успешно!", {
-      companyName,
-      taxNumber,
-      companyAddress,
-      website,
-      email,
-      phone,
-      description,
-      logo,
-    });
   };
 
   return (
-    <div className={styles.pageContainer}>
+    <div className={styles.modalContent}>
+      {showNotification && (
+        <div className={styles.notification}>
+          <Notification
+            text="Изменения сохранены"
+            onClose={() => setShowNotification(false)}
+          />
+        </div>
+      )}
       <div
         role="form"
-        onSubmit={handleFormSubmit}
-        className={styles.formContainer}
+        // onSubmit={handleFormSubmit}
+        className={styles.formModal}
         noValidate
       >
-        <div className={styles.content}>
+        <div className={styles.formContainer}>
           <div className={styles.formFields}>
             <div className={styles.formGroup}>
               <label className={styles.formLabel}>Название компании</label>
               <input
                 className={`${styles.formInput} ${
-                  showErrors && errors.companyName ? styles.errorBorder : ""
+                  showErrors && errors.companyName ? styles.errorBorder : ''
                 }`}
                 value={companyName}
-                onChange={handleFieldChange("companyName", setCompanyName)}
-                required
+                onChange={handleFieldChange('companyName', setCompanyName)}
+                // required
+                maxLength={100}
               />
               {showErrors && errors.companyName && (
-                <div className={styles.errorMessage}>
-                  <img
-                    src="/images/modals/error.svg"
-                    alt="Error icon"
-                    className={styles.errorIcon}
-                  />
-                  <span className={styles.errorText}>{errors.companyName}</span>
-                </div>
+                <ErrorMessage
+                  text={
+                    errors.companyName === errorEmpty ? '' : errors.companyName
+                  }
+                />
               )}
             </div>
             <div className={styles.formGroup}>
@@ -312,22 +223,16 @@ const AboutCompany = () => {
               </label>
               <input
                 className={`${styles.formInput} ${
-                  showErrors && errors.taxNumber ? styles.errorBorder : ""
+                  showErrors && errors.taxNumber ? styles.errorBorder : ''
                 }`}
                 value={taxNumber}
-                onChange={handleFieldChange("taxNumber", setTaxNumber)}
-                placeholder="50 50 223344 (12)"
-                required
+                onChange={handleFieldChange('taxNumber', setTaxNumber)}
+                disabled
               />
               {showErrors && errors.taxNumber && (
-                <div className={styles.errorMessage}>
-                  <img
-                    src="/images/modals/error.svg"
-                    alt="Error icon"
-                    className={styles.errorIcon}
-                  />
-                  <span className={styles.errorText}>{errors.taxNumber}</span>
-                </div>
+                <ErrorMessage
+                  text={errors.taxNumber === errorEmpty ? '' : errors.taxNumber}
+                />
               )}
             </div>
             <div className={styles.addressForm}>
@@ -336,128 +241,124 @@ const AboutCompany = () => {
 
                 <FormAddress
                   id="companyAddress"
-                  onChange={setCompanyAddress}
+                  onChange={(value) => {
+                    setCompanyAddress(value);
+                    setErrors((prevErrors) => ({
+                      ...prevErrors,
+                      companyAddress: '',
+                    }));
+                  }}
                   showLabel={false}
-                  className={`${
+                  selectedInfo={companyAddress}
+                  className={
                     showErrors && errors.companyAddress
                       ? styles.errorBorder
-                      : ""
-                  }`}
+                      : ''
+                  }
                 />
               </div>
 
               {showErrors && errors.companyAddress && (
-                <div
-                  className={`${styles.addressCompany} ${styles.errorMessage}`}
-                >
-                  <img
-                    src="/images/modals/error.svg"
-                    alt="Error icon"
-                    className={styles.errorIcon}
-                  />
-                  <span className={styles.errorText}>
-                    {errors.companyAddress}
-                  </span>
-                </div>
+                <ErrorMessage
+                  text={
+                    errors.companyAddress === errorEmpty
+                      ? ''
+                      : errors.companyAddress
+                  }
+                />
               )}
             </div>
             <div className={styles.formGroup}>
               <label className={styles.formLabel}>Сайт компании</label>
               <input
                 className={`${styles.formInput} ${
-                  showErrors && errors.website ? styles.errorBorder : ""
+                  showErrors && errors.website ? styles.errorBorder : ''
                 }`}
                 value={website}
-                onChange={handleFieldChange("website", setWebsite)}
-                required
+                onChange={handleFieldChange('website', setWebsite)}
               />
               {showErrors && errors.website && (
-                <div className={styles.errorMessage}>
-                  <img
-                    src="/images/modals/error.svg"
-                    alt="Error icon"
-                    className={styles.errorIcon}
-                  />
-                  <span className={styles.errorText}>{errors.website}</span>
-                </div>
+                <ErrorMessage
+                  text={errors.website === errorEmpty ? '' : errors.website}
+                />
               )}
             </div>
             <div className={styles.formGroup}>
               <label className={styles.formLabel}>Email</label>
               <input
                 className={`${styles.formInput} ${
-                  showErrors && errors.email ? styles.errorBorder : ""
+                  showErrors && errors.email ? styles.errorBorder : ''
                 }`}
                 type="email"
                 value={email}
-                onChange={handleFieldChange("email", setEmail)}
+                onChange={handleFieldChange('email', setEmail)}
                 placeholder="example@gmail.com"
-                required
               />
               {showErrors && errors.email && (
-                <div className={styles.errorMessage}>
-                  <img
-                    src="/images/modals/error.svg"
-                    alt="Error icon"
-                    className={styles.errorIcon}
-                  />
-                  <span className={styles.errorText}>{errors.email}</span>
-                </div>
+                <ErrorMessage
+                  text={errors.email === errorEmpty ? '' : errors.email}
+                />
               )}
             </div>
             <div className={styles.formGroup}>
-              <label className={styles.formLabel}>Номер телефона</label>
-              <input
-                className={`${styles.formInput} ${
-                  showErrors && errors.phone ? styles.errorBorder : ""
-                }`}
-                value={phone}
-                onChange={handleFieldChange("phone", setPhone)}
+              <FormInput
+                id="phone"
+                label="Номер телефона"
+                type="tel"
+                inputName="phone"
                 placeholder="+7 (777) 777 77 77"
-                required
-                onFocus={handlePhoneFocus}
-                name="phone"
+                value={phone}
+                onChange={handleFieldChange('phone', setPhone)}
+                className={`${styles.formInput} ${
+                  errors.phone ? styles.errorBorder : ''
+                }`}
               />
+
               {showErrors && errors.phone && (
-                <div className={styles.errorMessage}>
-                  <img
-                    src="/images/modals/error.svg"
-                    alt="Error icon"
-                    className={styles.errorIcon}
-                  />
-                  <span className={styles.errorText}>{errors.phone}</span>
-                </div>
+                <ErrorMessage
+                  text={errors.phone === errorEmpty ? '' : errors.phone}
+                />
               )}
             </div>
             <div className={styles.formGroup}>
               <label className={styles.formLabel}>Описание компании</label>
               <textarea
-                className={`${styles.formInputDescription} ${
-                  description.length < 50 ? styles.errorBorder : ""
+                className={`${styles.formInputDescription}  ${
+                  showErrors && errors.description ? styles.errorBorder : ''
                 }`}
+                onChange={handleFieldChange('description', setDescription)}
                 rows={7}
                 value={description}
-                onChange={handleDescriptionChange}
               />
-              {description.length < 50 && (
-                <p className={styles.errorText}>Введите не менее 50 символов</p>
+              {showErrors && errors.description && (
+                <ErrorMessage
+                  text={
+                    errors.description === errorEmpty ? '' : errors.description
+                  }
+                  noimg={true}
+                />
               )}
             </div>
           </div>
-
           <div className={styles.logoContainer}>
             <FormAvatar
-              id="companyLogo"
-              nameFile="companyLogo"
+              id="applicantPhoto"
+              nameFile="applicantPhoto"
               accept=".jpg, .jpeg, .png, .bmp"
               onImageChange={handleLogoChange}
               employerAvatar={true}
+              storeImage={logo}
             />
           </div>
         </div>
 
         <div className={styles.formActions}>
-          <button type="submit" className={styles.submitButton}>
+          <button
+            type="submit"
+            className={styles.nextButton}
+            onClick={handleFormSubmit}
+            disabled={isSaving}
+          >
             Сохранить
           </button>
         </div>

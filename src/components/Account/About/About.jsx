@@ -1,32 +1,42 @@
-
 import { useState, useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import Notification from '@/components/UI/Notification/Notification';
 import { updatePageApplicant } from '@/store/accountApplicantDataSlice';
 import styles from './About.module.scss';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
-import { regexNameSurname } from '@/regex';
-
+import FormInput from '@/components/UI/Form/FormInput/FormInput';
+import { regexEmail, regexNameSurname, regexPhone } from '@/regex';
+import {
+  errorEmailFormat,
+  errorEmpty,
+  errorMaxSalary,
+  errorMaxSymbols,
+  errorMinSymbols,
+  errorPhoneFormat,
+  errorSymbol,
+} from '@/error';
 
 const About = () => {
-  const applicantDataFromResume = useSelector((state) => state.resumeData);
+  // const applicantDataFromResume = useSelector((state) => state.resumeData);
+  const applicantDataFromAccount = useSelector(
+    (state) => state.accountApplicantData
+  );
+
   const dispatch = useDispatch();
   const dataForThisForm = {
-    name: applicantDataFromResume.page2.nameApplicant,
-    surname: applicantDataFromResume.page2.surnameApplicant,
-    email: applicantDataFromResume.page2.email,
-    phone: applicantDataFromResume.page2.phone,
+    name: applicantDataFromAccount.page0.name,
+    surname: applicantDataFromAccount.page0.surname,
+    email: applicantDataFromAccount.page0.email,
+    phone: applicantDataFromAccount.page0.phone,
   };
-  dispatch(updatePageApplicant({ pageIndex: 0, data: dataForThisForm }));
+
   const [showNotification, setShowNotification] = useState(false);
 
   const [formData, setFormData] = useState({
-
     name: dataForThisForm.name || 'Анастасия',
     surname: dataForThisForm.surname || 'Алексеева',
     email: dataForThisForm.email || 'example@gmail.com',
     phone: dataForThisForm.phone || '+7 (777) 777 77 77',
-
   });
 
   const [errors, setErrors] = useState({});
@@ -59,54 +69,52 @@ const About = () => {
       [name]: updatedValue,
     }));
     if (errors[name]) {
-      setErrors((prevErrors) => ({ ...prevErrors, [name]: "" }));
+      setErrors((prevErrors) => ({ ...prevErrors, [name]: '' }));
     }
   };
 
   const validateForm = () => {
     let newErrors = {};
 
-    // if (!formData.name) newErrors.name = 'Поле не заполнено';
+    // if (!formData.name) newErrors.name = errorEmpty;
     if (!formData.name) {
-      newErrors.name = 'Поле не заполнено';
+      newErrors.name = errorEmpty;
     } else if (!regexNameSurname.test(formData.name)) {
-      newErrors.name = 'Некорректное значение в поле';
+      newErrors.name = errorSymbol;
     } else if (formData.name.startsWith('-') || formData.name.endsWith('-')) {
-      newErrors.name = 'Удалите дефисы в начале и конце строки';
+      newErrors.name = errorSymbol + ': дефис вначале или конце строки';
     } else if (formData.name.length > 30) {
-      newErrors.name = 'Введите не более 30 символов';
+      newErrors.name = errorMaxSymbols(30);
     }
-    // if (!formData.surname) newErrors.surname = 'Поле не заполнено';
+    // if (!formData.surname) newErrors.surname = errorEmpty;
     if (!formData.surname) {
-      newErrors.surname = 'Поле не заполнено';
+      newErrors.surname = errorEmpty;
     } else if (!regexNameSurname.test(formData.surname)) {
-      newErrors.surname = 'Некорректное значение в поле';
+      newErrors.surname = errorSymbol;
     } else if (
       formData.surname.startsWith('-') ||
       formData.surname.endsWith('-')
     ) {
-      newErrors.surname = 'Удалите дефисы в начале и конце строки';
+      newErrors.surname = errorSymbol + ': дефис вначале или конце строки';
     } else if (formData.surname.length > 30) {
-      newErrors.surname = 'Введите не более 30 символов';
+      newErrors.surname = errorMaxSymbols(30);
     }
     if (!formData.email) {
-      newErrors.email = 'Поле не заполнено';
-    } else if (
-      !/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(formData.email)
-    ) {
-      newErrors.email = 'Неверный формат email';
-    } else if (formData.email.length > 254 || formData.email.length < 6) {
-      newErrors.email = 'Введите не менее 6 и не более 254 символов';
-
+      newErrors.email = errorEmpty;
+    } else if (!regexEmail.test(formData.email)) {
+      newErrors.email = errorEmailFormat;
+    } else if (formData.email.length > 254) {
+      newErrors.email = errorMaxSymbols(254);
+    }
+    if (formData.email.length < 6) {
+      newErrors.email = errorMinSymbols(6);
     }
 
     // добавить форму для автозаполнения для номера + что решат дизайнеры и команда, так как есть конфликт между спецификацией и дизайном
     if (!formData.phone) {
-
-      newErrors.phone = 'Поле не заполнено';
-
-    } else if (!/^\+7 \(\d{3}\) \d{3} \d{2} \d{2}$/.test(formData.phone)) {
-      newErrors.phone = "Формат: +7 (XXX) XXX XX XX";
+      newErrors.phone = errorEmpty;
+    } else if (!regexPhone.test(formData.phone)) {
+      newErrors.phone = errorPhoneFormat;
     }
 
     setErrors(newErrors);
@@ -149,12 +157,12 @@ const About = () => {
               value={formData.name}
               onChange={handleChange}
               className={`${styles.input} ${
-                errors.name ? styles.errorBorder : ""
+                errors.name ? styles.errorBorder : ''
               }`}
             />
             {errors.name && (
               <ErrorMessage
-                text={errors.name === 'Поле не заполнено' ? '' : errors.name}
+                text={errors.name === errorEmpty ? '' : errors.name}
               />
               // <div className={styles.errorMessage}>
               //   <img
@@ -177,14 +185,12 @@ const About = () => {
               value={formData.surname}
               onChange={handleChange}
               className={`${styles.input} ${
-                errors.surname ? styles.errorBorder : ""
+                errors.surname ? styles.errorBorder : ''
               }`}
             />
             {errors.surname && (
               <ErrorMessage
-                text={
-                  errors.surname === 'Поле не заполнено' ? '' : errors.surname
-                }
+                text={errors.surname === errorEmpty ? '' : errors.surname}
               />
               // <div className={styles.errorMessage}>
               //   <img
@@ -207,12 +213,12 @@ const About = () => {
               value={formData.email}
               onChange={handleChange}
               className={`${styles.input} ${
-                errors.email ? styles.errorBorder : ""
+                errors.email ? styles.errorBorder : ''
               }`}
             />
             {errors.email && (
               <ErrorMessage
-                text={errors.email === 'Поле не заполнено' ? '' : errors.email}
+                text={errors.email === errorEmpty ? '' : errors.email}
               />
               // <div className={styles.errorMessage}>
               //   <img
@@ -225,7 +231,7 @@ const About = () => {
             )}
           </div>
           <div className={styles.formGroup}>
-            <label htmlFor="phone" className={styles.label}>
+            {/* <label htmlFor="phone" className={styles.label}>
               Номер телефона
             </label>
             <input
@@ -235,13 +241,25 @@ const About = () => {
               value={formData.phone}
               onChange={handleChange}
               className={`${styles.input} ${
-                errors.phone ? styles.errorBorder : ""
+                errors.phone ? styles.errorBorder : ''
               }`}
               placeholder="+7 (XXX) XXX XX XX"
+            /> */}
+            <FormInput
+              id="phone"
+              label="Номер телефона"
+              type="tel"
+              inputName="phone"
+              placeholder="+7 (777) 777 77 77"
+              value={formData.phone}
+              onChange={handleChange}
+              className={`${styles.input} ${
+                errors.phone ? styles.errorBorder : ''
+              }`}
             />
             {errors.phone && (
               <ErrorMessage
-                text={errors.phone === 'Поле не заполнено' ? '' : errors.phone}
+                text={errors.phone === errorEmpty ? '' : errors.phone}
               />
               // <div className={styles.errorMessage}>
               //   <img
@@ -260,7 +278,7 @@ const About = () => {
           className={styles.button}
           disabled={isSaving}
         >
-          {"Сохранить"}
+          {'Сохранить'}
         </button>
       </div>
     </div>

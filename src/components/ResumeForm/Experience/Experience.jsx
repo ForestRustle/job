@@ -8,7 +8,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { addWorkPlace } from '@/store/workPlaceSlice';
 import { updatePage3 } from '@/store/resumeDataSlice';
 import styles from './Experience.module.scss';
-import { regexProfessionEducationWork, regexText } from '@/regex';
+import { regexLetterNumberSymbol, regexText } from '@/regex';
+import { errorMaxSymbols, errorMinSymbols, errorSymbol } from '@/error';
 
 const Experience = () => {
   const dispatch = useDispatch();
@@ -117,23 +118,26 @@ const Experience = () => {
       ) {
         newErrors.push({
           id: `company_name_${index}`,
-          text: 'Удалите дефисы в начале и конце строки',
+          text: errorSymbol + ': дефис вначале или конце строки',
+          // text: 'Удалите дефисы в начале и конце строки',
         });
       }
       if (workPeriod.company_name && workPeriod.company_name.length > 100) {
         newErrors.push({
           id: `company_name_${index}`,
-          text: 'Введите не более 100 символов',
+          text: errorMaxSymbols(100),
+          // text: 'Введите не более 100 символов',
         });
       }
       if (
         workPeriod.company_name &&
-        (!regexProfessionEducationWork.test(workPeriod.company_name) ||
+        (!regexLetterNumberSymbol.test(workPeriod.company_name) ||
           !regexText.test(workPeriod.company_name))
       ) {
         newErrors.push({
           id: `company_name_${index}`,
-          text: 'Некорректное значение в поле',
+          text: errorSymbol,
+          // text: 'Некорректное значение в поле',
         });
       }
       // profession
@@ -145,18 +149,18 @@ const Experience = () => {
       }
       if (
         workPeriod.profession &&
-        (!regexProfessionEducationWork.test(workPeriod.profession) ||
+        (!regexLetterNumberSymbol.test(workPeriod.profession) ||
           !regexText.test(workPeriod.profession))
       ) {
         newErrors.push({
           id: `profession_${index}`,
-          text: 'Некорректное значение в поле',
+          text: errorSymbol,
         });
       }
       if (workPeriod.profession && workPeriod.profession.length > 100) {
         newErrors.push({
           id: `profession_${index}`,
-          text: 'Введите не более 100 символов',
+          text: errorMaxSymbols(100),
         });
       }
       if (
@@ -165,7 +169,8 @@ const Experience = () => {
       ) {
         newErrors.push({
           id: `responsibilities_${index}`,
-          text: 'Введите не менее 50 символов',
+          text: errorMinSymbols(50),
+          // text: 'Введите не менее 50 символов',
         });
       }
       if (
@@ -174,39 +179,44 @@ const Experience = () => {
       ) {
         newErrors.push({
           id: `responsibilities_${index}`,
-          text: 'Введите не более 1000 символов',
+          text: errorMaxSymbols(1000),
+          // text: 'Введите не более 1000 символов',
         });
       }
       if (
         workPeriod.responsibilities &&
-        (!regexProfessionEducationWork.test(workPeriod.responsibilities) ||
+        (!regexLetterNumberSymbol.test(workPeriod.responsibilities) ||
           !regexText.test(workPeriod.responsibilities))
       ) {
         newErrors.push({
           id: `responsibilities_${index}`,
-          text: 'Некорректное значение в поле',
+          text: errorSymbol,
+          // text: 'Некорректное значение в поле',
         });
       }
       if (workPeriod.achievements && workPeriod.achievements.length < 50) {
         newErrors.push({
           id: `achievements_${index}`,
-          text: 'Введите не менее 50 символов',
+          text: errorMinSymbols(50),
+          // text: 'Введите не менее 50 символов',
         });
       }
       if (workPeriod.achievements && workPeriod.achievements.length > 1000) {
         newErrors.push({
           id: `achievements_${index}`,
-          text: 'Введите не более 1000 символов',
+          text: errorMaxSymbols(1000),
+          // text: 'Введите не более 1000 символов',
         });
       }
       if (
         workPeriod.achievements &&
-        (!regexProfessionEducationWork.test(workPeriod.achievements) ||
+        (!regexLetterNumberSymbol.test(workPeriod.achievements) ||
           !regexText.test(workPeriod.achievements))
       ) {
         newErrors.push({
           id: `achievements_${index}`,
-          text: 'Некорректное значение в поле',
+          text: errorSymbol,
+          // text: 'Некорректное значение в поле',
         });
       }
     });
@@ -216,12 +226,20 @@ const Experience = () => {
   };
 
   const handleNext = () => {
-    // const isValid = true;
     const isValid = validateForm();
     if (isValid) {
       dispatch(updatePage3(formData));
     }
     return isValid;
+  };
+
+  const handleBack = (e) => {
+    if (e && e.preventDefault) {
+      e.preventDefault();
+    }
+    dispatch(updatePage3(formData));
+
+    return true;
   };
 
   useEffect(() => {
@@ -272,6 +290,7 @@ const Experience = () => {
       <FormButton
         // добавить вызов функции проверки и записи
         onClickNext={handleNext}
+        onClickBack={handleBack}
       />
     </div>
   );

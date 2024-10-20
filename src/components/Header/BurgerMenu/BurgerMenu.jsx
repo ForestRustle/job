@@ -60,7 +60,7 @@ const BurgerMenu = (setIsBurgerMenuOpen) => {
       {currentMenuItems.map((item, index) => {
          // Находим индекс элимента массива без значения для отрисовки разделительной черты
          const intervalItem = currentMenuItems.length - 2;
-         // По условию назначаем путь для ссылки (работодатель/соискатель)className={`${styles.container__item__link}`}
+         // По условию назначаем путь для ссылки (работодатель/соискатель)
          let createURL = (item) => {
             if(item === "Новая вакансия") return "/employer/createVacancy";
             else {

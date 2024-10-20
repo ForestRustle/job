@@ -17,8 +17,8 @@
 .modal {
   background-color: $colorBackgroundForm;
   border-radius: 14px;
-  padding: 60px 20px;
-  max-width: 500px;
+  padding: 60px;
+  max-width: 604px;
   width: 100%;
   text-align: center;
 
@@ -27,20 +27,24 @@
     font-family: $font;
     font-size: 30px;
     font-weight: 500;
-    margin-bottom: 20px;
+    margin-bottom: 28px;
   }
 
   p {
-    color: $colorText;
+    color: #222222;
     font-family: $font;
-    font-size: 18px;
-    margin-bottom: 40px;
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 52px;
   }
 
   .modal_buttons {
     display: flex;
     justify-content: center;
     gap: clamp(12px, 2vw, 32px);
+  }
+  .modal_buttons a {
+    text-decoration: none;
   }
 
   .button {
@@ -50,7 +54,7 @@
     font-weight: 400;
     display: flex;
     @include flex(row, center, center);
-    width: 180px;
+    width: 226px;
     height: 46px;
     text-transform: none;
     cursor: pointer;

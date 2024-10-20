@@ -5,7 +5,8 @@ import { updatePage } from '@/store/vacancyDataSlice';
 import FormButton from '@/components/UI/Form/FormButton/FormButton';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 import styles from './Vacancy.module.scss';
-import { regexProfessionEducationWork } from '@/regex';
+import { regexLetterNumberSymbol, regexProfessionEducationWork } from '@/regex';
+import { errorMaxSymbols, errorMinSymbols, errorSymbol } from '@/error';
 
 const Vacancy = () => {
   const dispatch = useDispatch();
@@ -23,47 +24,51 @@ const Vacancy = () => {
   const handleChange = (e) => {
     const { name, value } = e.target;
 
-    const updatedErrors = errors.filter((error) => error.id !== name);
-    setErrors(updatedErrors);
-
     let updatedValue = value
       .replace(/\s{2,}/g, '  ')
       .replace(/^\s+|\s+$/g, ' ');
+
     if (updatedValue.length > 0) {
       updatedValue = updatedValue[0].toUpperCase() + updatedValue.slice(1);
     }
+
     setFormData({
       ...formData,
       [name]: updatedValue,
     });
+
+    // Clear errors for the field as the user types if it passes validation
+    const updatedErrors = errors.filter((error) => error.id !== name);
+    if (updatedValue.length >= 50) {
+      setErrors(updatedErrors);
+    }
   };
 
   const validateForm = () => {
     const newErrors = [];
 
-    // const regex = /^[A-Za-zА-Яа-я0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?]*$/;
     [
       { field: formData.description, id: 'description' },
       { field: formData.requirements, id: 'requirements' },
       { field: formData.responsibilities, id: 'responsibilities' },
       { field: formData.conditions, id: 'conditions' },
     ].forEach((item) => {
-      if (!regexProfessionEducationWork.test(item.field)) {
+      if (item.field.length < 50) {
         newErrors.push({
           id: `${item.id}`,
-          text: 'Некорректное значение в поле',
-        });
-      }
-      if (item.field.length === 0 && item.field.length < 50) {
-        newErrors.push({
-          id: `${item.id}`,
-          text: 'Введите не менее 50 символов',
+          text: errorMinSymbols(50),
         });
       }
       if (item.field.length > 1000) {
         newErrors.push({
           id: `${item.id}`,
-          text: 'Введите не более 1000 символов',
+          text: errorMaxSymbols(1000),
+        });
+      }
+      if (!regexLetterNumberSymbol.test(item.field)) {
+        newErrors.push({
+          id: `${item.id}`,
+          text: errorSymbol,
         });
       }
     });
@@ -72,6 +77,7 @@ const Vacancy = () => {
 
     return newErrors.length === 0;
   };
+
   // Функция для сохранения данных и перехода на следующую страницу
   const handleNext = (e) => {
     if (e && e.preventDefault) {
@@ -79,13 +85,22 @@ const Vacancy = () => {
     }
 
     const isValid = validateForm();
-    // const isValid = true;
 
     if (isValid) {
       dispatch(updatePage({ pageIndex: 1, data: formData }));
     }
     return isValid;
   };
+
+  const handleBack = (e) => {
+    if (e && e.preventDefault) {
+      e.preventDefault();
+    }
+    dispatch(updatePage({ pageIndex: 1, data: formData }));
+
+    return true;
+  };
+
   const getErrorClass = (fieldId) => {
     return errors.some((error) => error.id === fieldId)
       ? styles.errorInput
@@ -121,7 +136,8 @@ const Vacancy = () => {
             />
           )}
         </div>
-        {/* Поле ввода для требований */}{' '}
+
+        {/* Поле ввода для требований */}
         <div className={styles.inputWrapper}>
           <div className={styles.formGroup}>
             <label className={styles.title} htmlFor="requirements">
@@ -143,7 +159,8 @@ const Vacancy = () => {
             />
           )}
         </div>
-        {/* Поле ввода для обязанностей */}{' '}
+
+        {/* Поле ввода для обязанностей */}
         <div className={styles.inputWrapper}>
           <div className={styles.formGroup}>
             <label className={styles.title} htmlFor="responsibilities">
@@ -159,7 +176,7 @@ const Vacancy = () => {
                 'responsibilities'
               )}`}
             />
-          </div>{' '}
+          </div>
           {errors.find((error) => error.id === 'responsibilities') && (
             <ErrorMessage
               noimg={true}
@@ -169,7 +186,8 @@ const Vacancy = () => {
             />
           )}
         </div>
-        {/* Поле ввода для условий */}{' '}
+
+        {/* Поле ввода для условий */}
         <div className={styles.inputWrapper}>
           <div className={styles.formGroup}>
             <label className={styles.title} htmlFor="conditions">
@@ -192,10 +210,12 @@ const Vacancy = () => {
           )}
         </div>
       </div>
+
       {/* Кнопки "Назад" и "Далее" */}
       <FormButton
         // добавить вызов функции проверки и записи
         onClickNext={handleNext}
+        onClickBack={handleBack}
       />
     </div>
   );

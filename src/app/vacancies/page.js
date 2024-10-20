@@ -1,30 +1,29 @@
-// import styles from './page.module.scss';
-
-// export default function SearchVacancy() {
-//     return <main className={styles.main}>searchVacancy</main>;
-// }
 "use client";
-import ResponseModalForEmployer from "@/components/ResponseModalForEmployer/ResponseModalForEmployer"; // Импорт модального окна
+import ResponseModalForEmployer from "@/components/ResponseModalForEmployer/ResponseModalForEmployer";
+import Filter from "@/components/UI/Filter/Filter";
 import { useState } from "react";
 import styles from "./page.module.scss";
 
 export default function SearchVacancy() {
-  const [isModalOpen, setIsModalOpen] = useState(false); // Управление состоянием для показа модального окна
-
-  const handleOpenModal = () => {
-    setIsModalOpen(true); // Открыть модальное окно
-  };
-
-  const handleCloseModal = () => {
-    setIsModalOpen(false); // Закрыть модальное окно
-  };
-
+  const [showResponseModal, setShowResponseModal] = useState(false);
   return (
     <main className={styles.main}>
-      <h1>Поиск вакансий</h1>
-      <button onClick={handleOpenModal}>Откликнуться на вакансию</button>
+      <div className={styles.filter}>
+        <Filter isBig={true} forVacancy={true} />
+      </div>
 
-      {isModalOpen && <ResponseModalForEmployer onClose={handleCloseModal} />}
+      <div className={styles.new}>Новые вакансии</div>
+      <div className={styles.container}>
+        <aside>Асайд</aside>
+        <button onClick={() => setShowResponseModal(true)}>
+          SearchVacancy
+        </button>
+        {showResponseModal && (
+          <ResponseModalForEmployer
+            onClose={() => setShowResponseModal(false)}
+          />
+        )}
+      </div>
     </main>
   );
 }
