@@ -1,8 +1,8 @@
 "use client";
 import Account from "@/components/Account/Account";
+import AsideSteps from "@/components/Account/AsideSteps/AsideSteps";
 import Nav from "@/components/Nav/Nav";
 import styles from "./page.module.scss";
-import AsideSteps from '@/components/Account/AsideSteps/AsideSteps';
 
 export default function EmployerAccount() {
   return (
@@ -13,7 +13,7 @@ export default function EmployerAccount() {
       <div className={styles.container}>
         <aside>
           <div className={styles.sidebarContainer}>
-          <AsideSteps/>
+            <AsideSteps />
           </div>
         </aside>
         <div>
