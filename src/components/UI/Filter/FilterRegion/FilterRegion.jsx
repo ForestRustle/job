@@ -40,6 +40,7 @@ const FilterRegion = ({ onSelect, currentRegion }) => {
   useEffect(() => {
     dispatch(updateUserText(currentRegion));
     dispatch(getCityandRegionData(currentRegion));
+    // dispatch(getCityandRegionData());
     console.log(citiesAndRegions);
   }),
     [currentRegion];
@@ -47,9 +48,9 @@ const FilterRegion = ({ onSelect, currentRegion }) => {
     <div className={styles.region}>
       <div
         className={`${styles.region__checkbox} ${
-          currentRegion.length > 0 &&
+          currentRegion.length > 3 &&
           currentRegion !== 'Любой город' &&
-          citiesAndRegions.length > 1 &&
+          citiesAndRegions.length > 0 &&
           styles.cities
         }`}
       >
@@ -65,9 +66,9 @@ const FilterRegion = ({ onSelect, currentRegion }) => {
           selectedValues={selected}
         />
       </div>
-      {currentRegion.length > 0 &&
+      {currentRegion.length > 3 &&
         currentRegion !== 'Любой город' &&
-        citiesAndRegions.length > 1 && (
+        citiesAndRegions.length > 0 && (
           <div className={styles.wrap}>
             <div className={styles.region__wrap}>
               {citiesAndRegions.map((item, index) => (

@@ -19,6 +19,7 @@ import pageReducer from './pageSliceAccount';
 import headerSlice from './headerSlice';
 import accountEmployerDataSlice from './accountEmployerDataSlice';
 import CompanyVacanciesSlice from './CompanyVacanciesSlice';
+import registrationSlice from './registrationSlice';
 
 import UserChatsSlice from './chatsSlice';
 
@@ -48,6 +49,8 @@ export const store = configureStore({
     citiesAndRegions: cityAndRegionSlice,
 
     userChats: UserChatsSlice,
+
+    registration: registrationSlice,
   },
   devTools: true,
 });

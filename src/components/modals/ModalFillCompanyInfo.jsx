@@ -15,6 +15,7 @@ import {
   regexPhone,
   regexUrl,
   regexProfessionEducationWork,
+  regexLetterNumberSymbol,
 } from '@/regex';
 import {
   errorEmpty,
@@ -161,7 +162,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
     const newErrors = {
       companyName: !companyName
         ? errorEmpty
-        : !regexProfessionEducationWork.test(companyName)
+        : !regexLetterNumberSymbol.test(companyName)
         ? errorSymbol
         : companyName.startsWith('-') || companyName.endsWith('-')
         ? errorSymbol + ': дефис в начале или конце'

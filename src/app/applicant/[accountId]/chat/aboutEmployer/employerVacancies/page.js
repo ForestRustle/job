@@ -1,15 +1,15 @@
 import styles from './page.module.scss';
 import Nav from '@/components/Nav/Nav';
 
-export default function aboutEmployer() {
+export default function Vacancy() {
   return (
     <main className={styles.main}>
       <nav className={styles.nav}>
-        <Nav page="Вакансия" isChatAboutCompany={true} />
+        <Nav page="Вакансии компании" isChatAboutVacancy={true} />
       </nav>
       <div className={styles.container}>
         <aside>Асайд</aside>
-        <div>aboutEmployer</div>
+        <div>Вакансия</div>
       </div>
     </main>
   );

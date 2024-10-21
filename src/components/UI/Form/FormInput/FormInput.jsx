@@ -21,6 +21,7 @@ function FormInput({
   isCleanedInput,
   onChange,
   className,
+  forModalSign,
 }) {
   const [inputValue, setInputValue] = useState(value || '');
   const [isClean, setIsClean] = useState(false);
@@ -55,6 +56,21 @@ function FormInput({
 
       newValue = formattedValue;
     }
+    if (inputName === 'tux_number') {
+      const inputValue = newValue.replace(/\D/g, '');
+
+      let formattedValue = '';
+      if (inputValue.length > 0) formattedValue += `${inputValue.slice(0, 2)}`;
+      if (inputValue.length >= 3)
+        formattedValue += ` ${inputValue.slice(2, 4)}`;
+      if (inputValue.length >= 5)
+        formattedValue += ` ${inputValue.slice(4, 10)}`;
+      if (inputValue.length >= 11)
+        formattedValue += ` (${inputValue.slice(10, 12)}`;
+      if (inputValue.length >= 12) formattedValue += `)`;
+
+      newValue = formattedValue;
+    }
 
     setInputValue(newValue);
     setIsClean(trimmedValue !== '' && isCleanedInput);
@@ -82,10 +98,19 @@ function FormInput({
       setInputValue('');
     }
   };
-
+  const handleKeyDownTax = (e) => {
+    if (e.key === 'Backspace' && e.target.value.endsWith(')')) {
+      const newValue = e.target.value.slice(0, -1);
+      setInputValue(newValue);
+      e.preventDefault();
+    }
+  };
   const handleKeyDown = (e) => {
     if (e.key === 'Enter') {
       e.preventDefault();
+    }
+    if (inputName === 'tux_number') {
+      handleKeyDownTax(e);
     }
   };
 
@@ -129,7 +154,11 @@ function FormInput({
         <label
           htmlFor={id}
           className={
-            disabled ? `${styles.label} ${styles.disabled}` : styles.label
+            disabled
+              ? `${styles.label} ${styles.disabled} ${
+                  forModalSign && styles.labelModal
+                }`
+              : `${styles.label} ${forModalSign && styles.labelModal}`
           }
         >
           {label}

@@ -150,9 +150,6 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
     // setActiveWindow((prev) => ({ ...prev, third: false }));
   };
 
-  useEffect(() => {
-    console.log(activeWindow, filterDataForVacancy, filterDataForResume);
-  }, [activeWindow, filterDataForVacancy, filterDataForResume]);
   return (
     <div
       className={`${styles.filter_wrap} ${!isBig && styles.windows_min}`}
