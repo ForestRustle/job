@@ -9,9 +9,6 @@ const NavForDev = () => {
           <Link href="/applicant/1/createResume">Создать резюме</Link>
         </li>
         <li>
-          <Link href="/employer/1/createVacancy">Создать вакансию</Link>
-        </li>
-        <li>
           <Link href="/applicant/1/account">Личный кабинет соискателя</Link>
         </li>
         <li>
@@ -28,6 +25,20 @@ const NavForDev = () => {
         <li>
           <Link href="/applicant/1/chat/aboutEmployer">O компании из чата</Link>
         </li>
+
+        <li>
+          <Link href="/vacancies">Поиск вакансий</Link>
+        </li>
+
+        <li>
+          <Link href="/vacancies/filter">Фильтр вакансий</Link>
+        </li>
+      </ul>
+      <ul>
+        <li>
+          <Link href="/employer/1/createVacancy">Создать вакансию</Link>
+        </li>
+
         <li>
           <Link href="/employer/1/account">Личный кабинет работодателя</Link>
         </li>
@@ -36,14 +47,9 @@ const NavForDev = () => {
         </li>
 
         <li>
-          <Link href="/vacancies">Поиск вакансий</Link>
-        </li>
-        <li>
           <Link href="/resumes">Поиск резюме</Link>
         </li>
-        <li>
-          <Link href="/vacancies/filter">Фильтр вакансий</Link>
-        </li>
+
         <li>
           <Link href="/resumes/filter">Фильтр резюме</Link>
         </li>

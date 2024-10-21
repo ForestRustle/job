@@ -46,8 +46,51 @@ const ModalSignUp = ({ open }) => {
   const employerId = 1;
   const dispatch = useDispatch();
   const storeData = useSelector(({ registration }) => registration);
-  const [sendMoreTime, setSendMoreTime] = useState('djkfdj');
-  const [disabled, setDisabled] = useState(true);
+  const [sendMoreTime, setSendMoreTime] = useState('Отправить снова');
+  const [disabled, setDisabled] = useState(false);
+  const [seconds, setSeconds] = useState(0);
+  const [isActive, setIsActive] = useState(false);
+
+  useEffect(() => {
+    let timer;
+    if (isActive && seconds > 0) {
+      timer = setInterval(() => {
+        setSeconds((prevSeconds) => prevSeconds - 1);
+      }, 1000);
+    } else if (seconds === 0 && isActive) {
+      setIsActive(false);
+      setSendMoreTime('Отправить снова');
+      setDisabled(false);
+    }
+
+    return () => clearInterval(timer);
+  }, [isActive, seconds]);
+
+  useEffect(() => {
+    if (seconds > 0) {
+      const minutes = Math.floor(seconds / 60);
+      const remainingSeconds = seconds % 60;
+      setSendMoreTime(
+        `Отправить снова через ${minutes
+          .toString()
+          .padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`
+      );
+    }
+  }, [seconds]);
+
+  const startTimer = () => {
+    setSeconds(60);
+    setDisabled(true);
+    setIsActive(true);
+  };
+
+  const handleResend = () => {
+    if (!disabled) {
+      onResend();
+      startTimer();
+    }
+  };
+
   const [showedPage, setShowedPage] = useState({
     mode: true,
     step1: false,
@@ -605,6 +648,7 @@ const ModalSignUp = ({ open }) => {
                           email: storeData.verify.email || null,
                           otp: null,
                         });
+                        startTimer();
                       }
                     }}
                   >
@@ -694,7 +738,7 @@ const ModalSignUp = ({ open }) => {
                     disabled={disabled}
                     // onClick={(e) => {
                     //   e.preventDefault();
-
+                    // handleResend();
                     // }}
                   >
                     {sendMoreTime}

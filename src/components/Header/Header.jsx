@@ -29,10 +29,9 @@ const Header = () => {
   const pathname = usePathname();
 
   useEffect(() => {
-    pathname.includes('employer')
-      ? dispatch(switchToEmployer())
-      : dispatch(switchToApplicant());
     pathname.includes('resumes')
+      ? dispatch(switchToEmployer())
+      : pathname.includes('employer')
       ? dispatch(switchToEmployer())
       : dispatch(switchToApplicant());
     const newHeaderClass = pathname.includes('employer/chat')

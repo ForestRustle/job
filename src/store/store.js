@@ -20,10 +20,9 @@ import headerSlice from './headerSlice';
 import accountEmployerDataSlice from './accountEmployerDataSlice';
 import CompanyVacanciesSlice from './CompanyVacanciesSlice';
 import registrationSlice from './registrationSlice';
-
 import UserChatsSlice from './chatsSlice';
-
 import cityAndRegionSlice from './cityAndRegionSlice';
+
 export const store = configureStore({
   reducer: {
     mode: modeSlice,

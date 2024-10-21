@@ -1,7 +1,11 @@
-import styles from './page.module.scss';
-import Filter from '@/components/UI/Filter/Filter';
+"use client";
+import ResponseModalForEmployer from "@/components/ResponseModalForEmployer/ResponseModalForEmployer";
+import Filter from "@/components/UI/Filter/Filter";
+import { useState } from "react";
+import styles from "./page.module.scss";
 
 export default function SearchVacancy() {
+  const [showResponseModal, setShowResponseModal] = useState(false);
   return (
     <main className={styles.main}>
       <div className={styles.filter}>
@@ -11,7 +15,14 @@ export default function SearchVacancy() {
       <div className={styles.new}>Новые вакансии</div>
       <div className={styles.container}>
         <aside>Асайд</aside>
-        <div>SearchVacancy</div>
+        <button onClick={() => setShowResponseModal(true)}>
+          SearchVacancy
+        </button>
+        {showResponseModal && (
+          <ResponseModalForEmployer
+            onClose={() => setShowResponseModal(false)}
+          />
+        )}
       </div>
     </main>
   );
