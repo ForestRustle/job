@@ -6,11 +6,18 @@ import styles from './Icons.module.scss';
 import BurgerMenu from '../Header/BurgerMenu/BurgerMenu';
 import { toggleIsBurgerMenuOpen } from '@/store/headerSlice';
 import { useDispatch, useSelector } from 'react-redux';
+import {
+  linkHrefApplicantFav,
+  linkHrefApplicantChat,
+  linkHrefEmployerChat,
+} from '@/Links';
 
 const Icons = ({ selectedMode }) => {
   const dispatch = useDispatch();
-  const isBurgerMenuOpen = useSelector(state => state.header.isBurgerMenuOpen);
-  
+  const isBurgerMenuOpen = useSelector(
+    (state) => state.header.isBurgerMenuOpen
+  );
+
   const [activeIcon, setActiveIcon] = useState({
     fav: false,
     chat: false,
@@ -26,15 +33,14 @@ const Icons = ({ selectedMode }) => {
     });
   }, [pathname]);
 
-  
   const hendleToggleBurgerMenu = () => {
     dispatch(toggleIsBurgerMenuOpen());
-  }
+  };
 
   return (
     <div className={styles.iconbox}>
       {selectedMode ? (
-        <Link href="/applicant/favorites">
+        <Link href={linkHrefApplicantFav}>
           <button
             className={
               activeIcon.fav
@@ -54,7 +60,11 @@ const Icons = ({ selectedMode }) => {
           </button>
         </Link>
       ) : null}
-      <Link href={selectedMode ? '/applicant/chat' : '/employer/chat'}>
+      <Link
+        href={
+          selectedMode ? ` ${linkHrefApplicantChat}` : `${linkHrefEmployerChat}`
+        }
+      >
         <button
           className={
             activeIcon.chat
@@ -74,25 +84,25 @@ const Icons = ({ selectedMode }) => {
         </button>
       </Link>
       {/* <Link href={selectedMode ? '/applicant/account' : '/employer/account'}> */}
-        <button
-          className={
+      <button
+        className={
+          activeIcon.account
+            ? `${styles.btnicon} ${styles.active}`
+            : `${styles.btnicon}`
+        }
+      >
+        <img
+          className={styles.btn__item}
+          src={
             activeIcon.account
-              ? `${styles.btnicon} ${styles.active}`
-              : `${styles.btnicon}`
+              ? '/images/header/account_active.svg'
+              : '/images/header/account.svg'
           }
-        >
-          <img
-            className={styles.btn__item}
-            src={
-              activeIcon.account
-                ? '/images/header/account_active.svg'
-                : '/images/header/account.svg'
-            }
-            alt="Account"
-            onClick={hendleToggleBurgerMenu}
-          />
-        </button>
-        {isBurgerMenuOpen ? <BurgerMenu /> : ""}
+          alt="Account"
+          onClick={hendleToggleBurgerMenu}
+        />
+      </button>
+      {isBurgerMenuOpen ? <BurgerMenu /> : ''}
     </div>
   );
 };

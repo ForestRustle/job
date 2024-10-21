@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import usePreventScroll from '../../../hooks/usePreventScroll';
+import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 import { useDispatch, useSelector } from 'react-redux';
 import {
   showModal,
@@ -56,9 +57,12 @@ const ModalLogIn = ({ open }) => {
 
   const validateForm = () => {
     let newErrors = [];
-
-    //email
-    if (formData.email.trim() === '') {
+    if (formData.email === null) {
+      newErrors.push({
+        id: 'email',
+        text: '',
+      });
+    } else if (formData.email !== null && formData.email.trim() === '') {
       newErrors.push({
         id: 'email',
         text: '',
@@ -83,14 +87,12 @@ const ModalLogIn = ({ open }) => {
         id: 'email',
         text: errorEmailFormat,
       });
-    }
-    if (formData.email.length < 6) {
+    } else if (formData.email.length < 6) {
       newErrors.push({
         id: 'email',
         text: errorMinSymbols(6),
       });
-    }
-    if (formData.email.length > 254) {
+    } else if (formData.email.length > 254) {
       newErrors.push({
         id: 'email',
         text: errorMaxSymbols(254),
@@ -178,7 +180,10 @@ const ModalLogIn = ({ open }) => {
               className={styles.btn}
               onClick={(e) => {
                 e.preventDefault();
-                dispatch(toggleAuthorization());
+                if (validateForm()) {
+                  dispatch(toggleAuthorization());
+                  dispatch(hideModalLog());
+                }
               }}
             >
               Войти

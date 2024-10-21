@@ -16,6 +16,7 @@ import styles from './Header.module.scss';
 import { showModalLog } from '@/store/modalSlice';
 import ModalLogIn from '../modals/ModalLogIn/ModalLogIn';
 import ModalSignUp from '../modals/ModalSignUp/ModalSignUp';
+import { linkHrefResumes, linkHrefVacancies } from '@/Links';
 
 const Header = () => {
   const dispatch = useDispatch();
@@ -83,7 +84,7 @@ const Header = () => {
         {mode ? (
           <Link
             className={styles.link}
-            href="/resumes"
+            href={linkHrefResumes}
             // onClick={() => dispatch(toggleMode())}
           >
             Работодателям
@@ -91,7 +92,7 @@ const Header = () => {
         ) : (
           <Link
             className={styles.link}
-            href="/vacancies"
+            href={linkHrefVacancies}
             // onClick={() => dispatch(toggleMode())}
           >
             Соискателям
