@@ -1,48 +1,38 @@
 import React, { useState } from 'react';
 import usePreventScroll from '../../../hooks/usePreventScroll';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
+import FormPassword from '@/components/UI/Form/FormPassword/FormPassword';
 import { useDispatch, useSelector } from 'react-redux';
-import {
-  showModal,
-  hideModal,
-  hideModalLog,
-  showModalSign,
-} from '@/store/modalSlice';
+import { hideModalLog, showModalSign } from '@/store/modalSlice';
 import FormInput from '@/components/UI/Form/FormInput/FormInput';
+import { regexEmail } from '@/regex';
 import {
-  regexEmail,
-  regexText,
-  regexNameSurname,
-  regexCity,
-  regexPhone,
-} from '@/regex';
-import {
-  errorChoice,
   errorEmailFormat,
   errorMaxSymbols,
   errorMinSymbols,
-  errorPhoneFormat,
   errorSymbol,
-  errorUserAge,
 } from '@/error';
 import styles from './ModalLogIn.module.scss';
-import { toggleAuthorization } from '@/store/authorizationSlice';
-// { open, handleClose, handleNext }
+import {
+  switchToAutorization,
+  toggleAuthorization,
+} from '@/store/authorizationSlice';
+
+const testPasswordToautorization = 'testPass1234';
 
 const ModalLogIn = ({ open }) => {
   usePreventScroll(open);
 
   const dispatch = useDispatch();
-  // const open = useSelector((state) => {
-  //   state.modal;
-  // });
-
+  // данные для формы
   const [formData, setFormData] = useState({
     email: '',
     password: '',
   });
+  //ошибки
   const [errors, setErrors] = useState([]);
-
+  const [passwordErrors, setPasswordErrors] = useState([]);
+  //изменение в полях
   const handleInputChange = (e) => {
     const { name, value } = e.target;
 
@@ -54,7 +44,7 @@ const ModalLogIn = ({ open }) => {
       [name]: value,
     }));
   };
-
+  //валидация
   const validateForm = () => {
     let newErrors = [];
     if (formData.email === null) {
@@ -98,11 +88,17 @@ const ModalLogIn = ({ open }) => {
         text: errorMaxSymbols(254),
       });
     }
+    if (passwordErrors.length > 0) {
+      newErrors.push({
+        id: 'password',
+        text: passwordErrors,
+      });
+    }
 
     setErrors(newErrors);
     return newErrors.length === 0;
   };
-
+  // кдассы при ошибке
   const getErrorClass = (fieldId) => {
     return errors.some((error) => error.id === fieldId)
       ? styles.errorInput
@@ -146,43 +142,32 @@ const ModalLogIn = ({ open }) => {
               />
               {errors.find((error) => error.id === 'email') && (
                 <ErrorMessage
+                  biggerText={true}
                   text={errors.find((error) => error.id === 'email').text}
                 />
               )}
             </div>
-            <div className={styles.inputWrapper}>
-              <FormInput
-                id="password"
-                label="Пароль"
-                type="password"
-                inputName="password"
-                value={formData.password}
-                onChange={handleInputChange}
-                forModalSign={true}
-                className={getErrorClass('password')}
-              />
-              {errors.find((error) => error.id === 'password') && (
-                <ErrorMessage
-                  text={errors.find((error) => error.id === 'password').text}
-                />
-              )}
-              <button
-                className={styles.link}
-                onClick={() => {
-                  e.preventDefault();
-                  dispatch(hideModalLog());
-                }}
-              >
-                Забыли пароль?
-              </button>
-            </div>
+
+            <FormPassword
+              forModalSign={true}
+              label={'Пароль'}
+              value={formData.password}
+              inputName={'password'}
+              onError={(errors) => setPasswordErrors(errors)}
+              onChange={handleInputChange}
+              biggerErrorText={true}
+            />
+
             <button
               className={styles.btn}
               onClick={(e) => {
                 e.preventDefault();
                 if (validateForm()) {
-                  dispatch(toggleAuthorization());
-                  dispatch(hideModalLog());
+                  //!логика проверки пароля
+                  if (formData.password === testPasswordToautorization) {
+                    dispatch(switchToAutorization());
+                    dispatch(hideModalLog());
+                  }
                 }
               }}
             >

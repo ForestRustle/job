@@ -7,9 +7,25 @@ export const authorizationSlice = createSlice({
     toggleAuthorization: (state) => {
       return !state;
     },
+    switchToAutorization: (state) => {
+      if (state === false) {
+        return true;
+      }
+      return state;
+    },
+    disableAutorization: (state) => {
+      if (state === true) {
+        return false;
+      }
+      return state;
+    },
   },
 });
 
-export const { toggleAuthorization } = authorizationSlice.actions;
+export const {
+  toggleAuthorization,
+  disableAutorization,
+  switchToAutorization,
+} = authorizationSlice.actions;
 
 export default authorizationSlice.reducer;

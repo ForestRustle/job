@@ -2,15 +2,20 @@
 @import '@/template';
 
 .tooltip {
+  z-index: 50000;
   position: relative;
   display: inline-block;
+  display: flex;
+  @include flex(row, center, center);
   &:hover .tooltiptext {
     visibility: visible;
     opacity: 1;
   }
   .tooltiptext {
+    z-index: 50000;
     visibility: hidden;
-    width: 224px;
+    max-width: 224px;
+    min-width: 150px;
     box-shadow: -1px 1px 20px 0px $borderBlur;
     background-color: $colorBackgroundForm;
     @include font(14px, $colorTextUnactive, 400);

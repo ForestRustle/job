@@ -1,53 +1,69 @@
 import React, { useEffect, useState } from 'react';
 import usePreventScroll from '../../../hooks/usePreventScroll';
-import FormSelect from '@/components/UI/Form/FormSelect/FormSelect';
+import FormPassword from '@/components/UI/Form/FormPassword/FormPassword';
 import FormRadio from '@/components/UI/Form/FormRadio/FormRadio';
 import { useDispatch, useSelector } from 'react-redux';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
-import {
-  showModal,
-  hideModal,
-  hideModalLog,
-  showModalSign,
-  hideModalSign,
-  showModalLog,
-} from '@/store/modalSlice';
+import { hideModalSign, showModalLog } from '@/store/modalSlice';
 import FormInput from '@/components/UI/Form/FormInput/FormInput';
 import {
   regexEmail,
   regexText,
   regexNameSurname,
-  regexCity,
-  regexPhone,
   regexLetterNumberSymbol,
   regexTaxNum,
 } from '@/regex';
 import {
   errorChoice,
   errorEmailFormat,
-  errorEmpty,
   errorMaxSymbols,
   errorMinSymbols,
-  errorPhoneFormat,
   errorTaxNumberFormat,
   errorSymbol,
-  errorUserAge,
 } from '@/error';
 import styles from './ModalSignUp.module.scss';
-import { toggleAuthorization } from '@/store/authorizationSlice';
-import { applicantChats } from '@/components/Chat/DataChats';
-import { registerLocale } from 'react-datepicker';
+import {
+  disableAutorization,
+  switchToAutorization,
+  toggleAuthorization,
+} from '@/store/authorizationSlice';
 import { updateRegistration } from '@/store/registrationSlice';
 import Link from 'next/link';
+import FormOtp from '@/components/UI/Form/FormOtp/FormOtp';
+import { linkHrefCreateResume, linkHrefCreateVacancy } from '@/Links';
+import store from '@/store/store';
+import { switchToApplicant, switchToEmployer } from '@/store/modeSlice';
+
+const verifyOtpForTest = '1111';
 
 const ModalSignUp = ({ open }) => {
   usePreventScroll(open);
-  const applicantId = 1;
-  const employerId = 1;
+  // данные для обновления стора
   const dispatch = useDispatch();
   const storeData = useSelector(({ registration }) => registration);
-  const [sendMoreTime, setSendMoreTime] = useState('Отправить снова');
+  // ошибки пароля
+  const [passwordErrors, setPasswordErrors] = useState([]);
+  //ошибки форм
+  const [errors, setErrors] = useState([]);
+  // ошибка верификации
+  const [errorOtp, setErrorOtp] = useState(false);
+  // отслеживает состояние страниц окна
+  const [showedPage, setShowedPage] = useState({
+    mode: true,
+    step1: false,
+    applicant: false,
+    employer: false,
+    step2: false,
+    verified: false,
+  });
+  // данные формы
+  const [formData, setFormData] = useState({
+    mode: storeData.mode.mode || null,
+  });
+
+  // счетчик времени для шага 2
   const [disabled, setDisabled] = useState(false);
+  const [sendMoreTime, setSendMoreTime] = useState('Отправить снова');
   const [seconds, setSeconds] = useState(0);
   const [isActive, setIsActive] = useState(false);
 
@@ -91,40 +107,7 @@ const ModalSignUp = ({ open }) => {
     }
   };
 
-  const [showedPage, setShowedPage] = useState({
-    mode: true,
-    step1: false,
-    applicant: false,
-    employer: false,
-    step2: false,
-    verified: false,
-  });
-  const [formData, setFormData] = useState(
-    showedPage.mode
-      ? { mode: storeData.mode.mode || null }
-      : showedPage.step1
-      ? showedPage.applicant
-        ? {
-            email: storeData.applicant.email || null,
-            first_name: storeData.applicant.first_name || null,
-            last_name: storeData.applicant.last_name || null,
-            password: storeData.applicant.password || null,
-          }
-        : showedPage.employer
-        ? {
-            email: storeData.employer.email || null,
-            company_name: storeData.employer.company_name || null,
-            tux_number: storeData.employer.tux_number || null,
-            password: storeData.employer.password || null,
-          }
-        : null
-      : showedPage.step2
-      ? {
-          email: storeData.verify.email || null,
-          otp: null,
-        }
-      : null
-  );
+  // отслеживает почту для верификационного кода
   useEffect(() => {
     if (showedPage.step2)
       setFormData((prevFormData) => ({
@@ -133,9 +116,41 @@ const ModalSignUp = ({ open }) => {
       }));
   }, [storeData.verify.email]);
 
-  const modes = ['Я ищу работу', 'Я ищу сотрудников'];
-  const [errors, setErrors] = useState([]);
+  // отслеживает ввод 4-хзначного верификационного кода
+  useEffect(() => {
+    if (formData.otp && formData.otp.length === 4) {
+      dispatch(
+        updateRegistration({
+          nameKey: 'verify',
+          data: formData,
+        })
+      );
+    }
+  }, [formData]);
 
+  //!для проверки кода
+  useEffect(() => {
+    if (storeData.verify.otp === verifyOtpForTest) {
+      setShowedPage((prev) => ({
+        ...prev,
+        step2: false,
+        verified: true,
+      }));
+      setErrorOtp(false);
+      dispatch(switchToAutorization());
+      showedPage.applicant
+        ? dispatch(switchToApplicant())
+        : dispatch(switchToEmployer());
+    } else {
+      setErrorOtp(true);
+      dispatch(disableAutorization());
+    }
+  }, [storeData.verify.otp]);
+
+  // данные для первого окна
+  const modes = ['Я ищу работу', 'Я ищу сотрудников'];
+
+  //изменение радиокнопки
   const handleRadioChange = (response) => {
     const value = response.target.value;
     setShowedPage((prev) => ({
@@ -152,17 +167,22 @@ const ModalSignUp = ({ open }) => {
     setErrors([]);
   };
 
+  // изменение полей
   const handleInputChange = (e) => {
     const { name, value } = e.target;
 
     const updatedErrors = errors.filter((error) => error.id !== name);
     setErrors(updatedErrors);
 
+    setErrorOtp(false);
+
     setFormData((prevFormData) => ({
       ...prevFormData,
       [name]: value,
     }));
   };
+
+  //валидация формы
   const validateForm = () => {
     let newErrors = [];
     if (showedPage.mode) {
@@ -174,6 +194,12 @@ const ModalSignUp = ({ open }) => {
       }
     }
     if (showedPage.step1) {
+      if (passwordErrors.length > 0) {
+        newErrors.push({
+          id: 'password',
+          text: passwordErrors,
+        });
+      }
       if (formData.email === null) {
         newErrors.push({
           id: 'email',
@@ -338,6 +364,7 @@ const ModalSignUp = ({ open }) => {
     return newErrors.length === 0;
   };
 
+  // добавление класса при ошибке
   const getErrorClass = (fieldId) => {
     return errors.some((error) => error.id === fieldId)
       ? styles.errorInput
@@ -384,6 +411,7 @@ const ModalSignUp = ({ open }) => {
                   ))}
                   {errors.find((error) => error.id === 'mode') && (
                     <ErrorMessage
+                      biggerText={true}
                       text={errors.find((error) => error.id === 'mode').text}
                     />
                   )}
@@ -482,6 +510,7 @@ const ModalSignUp = ({ open }) => {
                     />
                     {errors.find((error) => error.id === 'first_name') && (
                       <ErrorMessage
+                        biggerText={true}
                         text={
                           errors.find((error) => error.id === 'first_name').text
                         }
@@ -503,6 +532,7 @@ const ModalSignUp = ({ open }) => {
                     />
                     {errors.find((error) => error.id === 'last_name') && (
                       <ErrorMessage
+                        biggerText={true}
                         text={
                           errors.find((error) => error.id === 'last_name').text
                         }
@@ -524,6 +554,7 @@ const ModalSignUp = ({ open }) => {
                     />
                     {errors.find((error) => error.id === 'company_name') && (
                       <ErrorMessage
+                        biggerText={true}
                         text={
                           errors.find((error) => error.id === 'company_name')
                             .text
@@ -545,6 +576,7 @@ const ModalSignUp = ({ open }) => {
                     />
                     {errors.find((error) => error.id === 'tux_number') && (
                       <ErrorMessage
+                        biggerText={true}
                         text={
                           errors.find((error) => error.id === 'tux_number').text
                         }
@@ -566,29 +598,20 @@ const ModalSignUp = ({ open }) => {
                   />
                   {errors.find((error) => error.id === 'email') && (
                     <ErrorMessage
+                      biggerText={true}
                       text={errors.find((error) => error.id === 'email').text}
                     />
                   )}
                 </div>
-                <div className={styles.inputWrapper}>
-                  <FormInput
-                    id="password"
-                    label="Пароль"
-                    type="password"
-                    inputName="password"
-                    value={formData.password}
-                    onChange={handleInputChange}
-                    forModalSign={true}
-                    className={getErrorClass('password')}
-                  />
-                  {errors.find((error) => error.id === 'password') && (
-                    <ErrorMessage
-                      text={
-                        errors.find((error) => error.id === 'password').text
-                      }
-                    />
-                  )}
-                </div>
+                <FormPassword
+                  forModalSign={true}
+                  label={'Пароль'}
+                  value={formData.password}
+                  inputName={'password'}
+                  onError={(errors) => setPasswordErrors(errors)}
+                  onChange={handleInputChange}
+                  biggerErrorText={true}
+                />
                 <div className={styles.btn_wrap}>
                   <div className={styles.agree_block}>
                     Нажимая Зарегистрироваться, Вы соглашаетесь
@@ -731,15 +754,28 @@ const ModalSignUp = ({ open }) => {
                     Введите код, отправленный на почту
                   </div>
                   <div className={styles.otp_form_email}>{formData.email}</div>
+                  <div className={styles.wrap_otp_input}>
+                    <FormOtp
+                      value={formData.otp}
+                      onChange={handleInputChange}
+                      inputName={'otp'}
+                      biggerErrorText={true}
+                    />
+                    {errorOtp && (
+                      <div className={styles.otp_error}>
+                        Проверьте правильность ввода или отправьте новый код
+                      </div>
+                    )}
+                  </div>
                 </div>
                 <div className={styles.btn_wrap_step_two}>
                   <button
                     className={`${styles.link} ${styles.underline}`}
                     disabled={disabled}
-                    // onClick={(e) => {
-                    //   e.preventDefault();
-                    // handleResend();
-                    // }}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleResend();
+                    }}
                   >
                     {sendMoreTime}
                   </button>
@@ -773,27 +809,6 @@ const ModalSignUp = ({ open }) => {
                     Ввести другой адрес
                   </button>
                 </div>
-                {/* <button
-                  className={`${styles.link} ${styles.top}`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    if (validateForm()) {
-                      setShowedPage((prev) => ({
-                        ...prev,
-                        step2: false,
-                        verified: true,
-                      }));
-                      dispatch(
-                        updateRegistration({
-                          nameKey: 'verify',
-                          data: formData,
-                        })
-                      );
-                    }
-                  }}
-                >
-                  Продолжить
-                </button> */}
               </form>
             </div>
           </>
@@ -807,7 +822,7 @@ const ModalSignUp = ({ open }) => {
               {showedPage.applicant ? (
                 <Link
                   className={`${styles.btn} `}
-                  href={`/applicant/${applicantId}/createResume`}
+                  href={`${linkHrefCreateResume}`}
                   onClick={(e) => {
                     e.preventDefault();
                     dispatch(hideModalSign());
@@ -824,7 +839,7 @@ const ModalSignUp = ({ open }) => {
               ) : (
                 <Link
                   className={`${styles.btn} `}
-                  href={`/employer/${employerId}/createVacancy`}
+                  href={`${linkHrefCreateVacancy}`}
                   onClick={(e) => {
                     e.preventDefault();
                     dispatch(hideModalSign());

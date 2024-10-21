@@ -17,7 +17,8 @@
 
 .modal_info {
   max-width: 604px;
-
+  overflow-y: auto;
+  overflow-x: hidden;
   width: 100%;
   padding: 60px 0px;
   display: flex;
@@ -214,4 +215,18 @@
 }
 .errorInput {
   border-color: $colorInputBorderError !important;
+}
+.wrap_otp_input {
+  width: 100%;
+  max-width: 239px;
+  display: flex;
+  @include flex(column, center, center);
+  gap: 8px;
+  .otp_error {
+    display: flex;
+    @include flex(column, center, center);
+    text-align: center;
+    @include font(16px, $colorTextError, 400);
+    line-height: 19.2px;
+  }
 }
