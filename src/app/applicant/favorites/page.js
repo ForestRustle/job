@@ -1,3 +1,4 @@
+import EmployerCard from '@/components/UI/EmployerCard/EmployerCard';
 import styles from './page.module.scss';
 import Nav from '@/components/Nav/Nav';
 
@@ -8,8 +9,10 @@ export default function Favorites() {
         <Nav page="Избранное" />
       </nav>
       <div className={styles.container}>
-        <aside>Асайд</aside>
-        <div>Избранное</div>
+        <aside className={styles.container__aside}>
+          <EmployerCard />
+        </aside>
+        <div className={styles.container__content}>Избранное</div>
       </div>
     </main>
   );

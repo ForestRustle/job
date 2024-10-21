@@ -12,9 +12,29 @@
     width: 100%;
   }
   .container {
+    padding: 0;
+    margin: 0;
     display: grid;
     grid-template-columns: 40.16% 57.26%;
     gap: 32px;
     width: 100%;
+    width: 1,240px;
+    height: fit-content;
+    // height: 1,365px;
+    .container__aside {
+      width: 498px;
+      height: fit-content;
+      // height: 822px;
+      gap: 24px;
+    }
+    .container__content {
+      width: 710px;
+      height: fit-content;
+      // height: 1,365px;
+      padding: 32px;
+      gap: 32px;
+      border-radius: 10px;
+      background: $colorBackgroundForm;  
+    }
   }
 }
