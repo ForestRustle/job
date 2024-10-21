@@ -4,22 +4,22 @@ import React from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import styles from './EmployerCard.module.scss';
 
-const EmployerCard = () => {
+const EmployerCard = (props) => {
    const dispatch = useDispatch();
-   // const modeStep = useSelector(state => state.vacancies.modeStep); {`${data.photo}`}  {data.first_name}  {data.last_name}
+   const data = props;
+   
+   // const modeStep = useSelector(state => state.vacancies.modeStep);  {data.first_name}  {data.last_name} {data.job_title}
 
     return(
       <div className={styles.card}>
          <div className={styles.card__header}>
             <div className={styles.card__header__logo}>
-               <img className={styles.card__header__logo__img} src="/images/chats/avatars/avatar1.png" alt="avatar"/>
-               <p className={styles.card__header__logo__title}>Сбераналитика</p>
+               <img className={styles.card__header__logo__img} src={`${data.avatarUrl}`}  alt="avatar"/>
+               <p className={styles.card__header__logo__title}>{data.employer}</p>
             </div>
             <img className={styles.card__header__logo__fav} src="/images/card/heart.svg" />
          </div>
-            {/* <p className={styles.card__header__age}>{ageString}</p>
-         </div>
-         <h3 className={styles.card__title}>{data.job_title}</h3>
+         {/* <h3 className={styles.card__title}>Веб-дизайнер</h3>
          <div className={styles.card__data}>
             <div className={styles.card__data__city}>
                <img className={styles.card__data__img} src="/images/card/location.svg" alt="location"/>

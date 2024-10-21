@@ -39,4 +39,11 @@
          padding: 3px 1px 2px 1px;
       }
    }
+   .card__title {
+      width: 450px;
+      height: 29px;
+      @include font(24px, $colorText, 500);
+      line-height: 28.8px;
+      text-align: left;
+   }
 }
