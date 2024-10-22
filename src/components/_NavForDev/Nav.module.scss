@@ -8,7 +8,7 @@
   @include flex(row, flex-start, flex-start);
   gap: 150px;
 
-  > ul {
+  > ol {
     display: flex;
     @include flex(column, flex-start, flex-start);
     gap: 25px;

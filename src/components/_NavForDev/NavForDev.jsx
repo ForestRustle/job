@@ -19,7 +19,7 @@ import {
 const NavForDev = () => {
   return (
     <nav className={styles.nav}>
-      <ul>
+      <ol>
         <li>
           <Link href={linkHrefCreateResume}>Создать резюме</Link>
         </li>
@@ -48,8 +48,8 @@ const NavForDev = () => {
         <li>
           <Link href={linkHrefVacanciesFilter}>Фильтр вакансий</Link>
         </li>
-      </ul>
-      <ul>
+      </ol>
+      <ol>
         <li>
           <Link href={linkHrefCreateVacancy}>Создать вакансию</Link>
         </li>
@@ -70,7 +70,7 @@ const NavForDev = () => {
         <li>
           <Link href={linkHrefResumesFilter}>Фильтр резюме</Link>
         </li>
-      </ul>
+      </ol>
     </nav>
     // <nav className={styles.nav}>
     //   <ul>

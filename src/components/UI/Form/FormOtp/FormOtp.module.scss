@@ -44,11 +44,12 @@
     gap: 4px;
   }
 }
-.number_input {
-  -moz-appearance: textfield;
-}
 
 .number_input::-webkit-inner-spin-button,
 .number_input::-webkit-outer-spin-button {
   display: none;
+}
+.number_input {
+  -moz-appearance: textfield;
+  appearance: textfield;
 }

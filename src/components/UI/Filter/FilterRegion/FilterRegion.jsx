@@ -6,51 +6,57 @@ import {
   getCityandRegionData,
 } from '@/store/cityAndRegionSlice';
 import { useEffect, useState } from 'react';
+import { cities } from '@/data/cities';
 
 const FilterRegion = ({ onSelect, currentRegion }) => {
   const [selected, setSeleted] = useState(
     currentRegion === 'Любой город' ? 'Любой город' : ''
   );
-  const cities = [
-    'Москва',
-    'Ростов',
-    'Калуга',
-    'Иркутск',
-    'Алушта',
-    'Феодосия',
-    'Ялта',
-    'Севастополь',
-    'Симферополь',
-    'Абакан',
-    'Адлер',
-    'Анапа',
-    'Ангарск',
-    'Архангельск',
-    'Астрахань',
-    'Барнаул',
-    'Белгород',
-  ];
-  const filteredRegions = cities.filter((region) =>
-    region.toLowerCase().includes(currentRegion.toLowerCase())
-  );
   const dispatch = useDispatch();
   const citiesAndRegions = useSelector((state) => {
     return state.citiesAndRegions.data;
   });
-  useEffect(() => {
-    dispatch(updateUserText(currentRegion));
-    dispatch(getCityandRegionData(currentRegion));
-    // dispatch(getCityandRegionData());
-    console.log(citiesAndRegions);
-  }),
-    [currentRegion];
+
+  const citiesFiltered = [
+    ...new Set(
+      cities.filter((region) =>
+        region.toLowerCase().includes(currentRegion.toLowerCase())
+      )
+    ),
+  ];
+  // cities.filter((region) =>
+  //   region.toLowerCase().includes(currentRegion.toLowerCase())
+  // )
+
+  const filteredRegions = citiesAndRegions
+    .filter(
+      (item) =>
+        item.type === 'state' ||
+        item.type === 'administrative' ||
+        item.type === 'city' ||
+        item.type === 'town' ||
+        item.type === 'village'
+    )
+    .map((item, index) => {
+      return item.name;
+    });
+  const uniqueFilteredRegions = [...new Set(filteredRegions)];
+  const regionsForMap = citiesFiltered;
+  // uniqueFilteredRegions.length > 0 ? uniqueFilteredRegions : citiesFiltered;
+
+  // useEffect(() => {
+  //   dispatch(updateUserText(currentRegion));
+  //   dispatch(getCityandRegionData(currentRegion));
+  //   console.log(uniqueFilteredRegions, regionsForMap);
+  // }),
+  //   [currentRegion];
   return (
     <div className={styles.region}>
       <div
         className={`${styles.region__checkbox} ${
           currentRegion.length > 3 &&
           currentRegion !== 'Любой город' &&
-          citiesAndRegions.length > 0 &&
+          regionsForMap.length > 0 &&
           styles.cities
         }`}
       >
@@ -68,10 +74,10 @@ const FilterRegion = ({ onSelect, currentRegion }) => {
       </div>
       {currentRegion.length > 3 &&
         currentRegion !== 'Любой город' &&
-        citiesAndRegions.length > 0 && (
+        regionsForMap.length > 0 && (
           <div className={styles.wrap}>
             <div className={styles.region__wrap}>
-              {citiesAndRegions.map((item, index) => (
+              {regionsForMap.map((item, index) => (
                 <div
                   key={index}
                   className={`${styles.option} ${
