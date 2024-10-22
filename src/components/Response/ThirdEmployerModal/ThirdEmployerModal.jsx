@@ -1,5 +1,5 @@
 import Link from "next/link";
-import usePreventScroll from "../../hooks/usePreventScroll";
+import usePreventScroll from "../../../hooks/usePreventScroll";
 import styles from "./ThirdEmployerModal.module.scss";
 
 const ThirdEmployerModal = ({ onClose }) => {

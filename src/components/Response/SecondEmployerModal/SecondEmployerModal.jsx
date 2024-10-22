@@ -1,4 +1,4 @@
-import usePreventScroll from "../../hooks/usePreventScroll";
+import usePreventScroll from "../../../hooks/usePreventScroll";
 import styles from "./SecondEmployerModal.module.scss";
 
 const SecondEmployerModal = ({

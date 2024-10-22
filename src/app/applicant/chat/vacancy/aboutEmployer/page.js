@@ -1,5 +1,6 @@
-import styles from './page.module.scss';
-import Nav from '@/components/Nav/Nav';
+import AboutEmployerFromChat from "@/components/AboutEmployerFromChat/AboutEmployerFromChat";
+import Nav from "@/components/Nav/Nav";
+import styles from "./page.module.scss";
 
 export default function aboutEmployer() {
   return (
@@ -7,9 +8,10 @@ export default function aboutEmployer() {
       <nav className={styles.nav}>
         <Nav page="Вакансия" isChatAboutCompany={true} />
       </nav>
-      <div className={styles.container}>
-        <aside>Асайд</aside>
-        <div>aboutEmployer</div>
+      <div>
+        {/* <aside>Асайд</aside>
+        <div>aboutEmployer</div> */}
+        <AboutEmployerFromChat />
       </div>
     </main>
   );
