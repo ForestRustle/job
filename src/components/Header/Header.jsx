@@ -13,10 +13,15 @@ import { toggleAuthorization } from '@/store/authorizationSlice';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import styles from './Header.module.scss';
+import { showModalLog } from '@/store/modalSlice';
+import ModalLogIn from '../modals/ModalLogIn/ModalLogIn';
+import ModalSignUp from '../modals/ModalSignUp/ModalSignUp';
+import { linkHrefResumes, linkHrefVacancies } from '@/Links';
 
 const Header = () => {
   const dispatch = useDispatch();
   const mode = useSelector(({ mode }) => mode);
+  const modal = useSelector(({ modal }) => modal);
   const authorization = useSelector(({ authorization }) => authorization);
 
   const [filter, setFilter] = useState(false);
@@ -25,10 +30,9 @@ const Header = () => {
   const pathname = usePathname();
 
   useEffect(() => {
-    pathname.includes('employer')
-      ? dispatch(switchToEmployer())
-      : dispatch(switchToApplicant());
     pathname.includes('resumes')
+      ? dispatch(switchToEmployer())
+      : pathname.includes('employer')
       ? dispatch(switchToEmployer())
       : dispatch(switchToApplicant());
     const newHeaderClass = pathname.includes('employer/chat')
@@ -80,7 +84,7 @@ const Header = () => {
         {mode ? (
           <Link
             className={styles.link}
-            href="/resumes"
+            href={linkHrefResumes}
             // onClick={() => dispatch(toggleMode())}
           >
             Работодателям
@@ -88,7 +92,7 @@ const Header = () => {
         ) : (
           <Link
             className={styles.link}
-            href="/vacancies"
+            href={linkHrefVacancies}
             // onClick={() => dispatch(toggleMode())}
           >
             Соискателям
@@ -105,12 +109,15 @@ const Header = () => {
         ) : (
           <button
             className={styles.header__authorized}
-            onClick={() => dispatch(toggleAuthorization())}
+            onClick={() => dispatch(showModalLog())}
+            // onClick={() => dispatch(toggleAuthorization())}
           >
             Войти
           </button>
         )}
       </div>
+      <ModalLogIn open={modal.isLogModalOpen} />
+      <ModalSignUp open={modal.isSignModalOpen} />
     </header>
   );
 };

@@ -1,26 +1,9 @@
 'use client';
 import styles from './FilterProfession.module.scss';
 import { useState } from 'react';
+import { professions } from '@/data/profession';
 
 const FilterProfession = ({ currentProfession, onSelect }) => {
-  const professions = [
-    'Дизайнер',
-    'Маркетолог',
-    'Юрист',
-    'Сапожник',
-    'Авиадиспетчер',
-    'Авиаконструктор',
-    'Авиационный инженер',
-    'Авиационный механик (авиамеханик)',
-    'Авиационный техник (авиатехник)',
-    'Автоэксперт',
-    'Агент по недвижимости',
-    'Агент по сбыту энергии',
-    'Агент по таможенному оформлению',
-    'Агент рекламный',
-    ' Агент страховой',
-    'Агроном',
-  ];
   const filteredProfessions = professions.filter((profession) =>
     profession.toLowerCase().includes(currentProfession.toLowerCase())
   );

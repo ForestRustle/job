@@ -19,20 +19,11 @@ const Nav = ({ page, isChatAboutCompany, isChatAboutVacancy }) => {
       {isChatAboutCompany && (
         <>
           <Link
-            className={`${styles.nav__item} ${styles.main}  ${styles.noline}`}
-            href={mode ? '/vacancies' : '/resumes'}
-          >
-            Поиск
-          </Link>
-          <span className={`${styles.nav__item} ${styles.graph}`}>
-            &nbsp;/&nbsp;
-          </span>
-          <Link
             className={`${styles.nav__item} ${styles.main} ${styles.noline}`}
             // нужно вставить ссылку на страницу с выбранной вакансией и нужно придумать как ее передать
-            href={'/applicant/chat/vacancy'}
+            href={'/applicant/1/chat'}
           >
-            Вакансия
+            Чат и отклики
           </Link>
           <span className={`${styles.nav__item} ${styles.graph}`}>
             &nbsp;/&nbsp;
@@ -43,10 +34,21 @@ const Nav = ({ page, isChatAboutCompany, isChatAboutVacancy }) => {
       {isChatAboutVacancy && (
         <>
           <Link
-            className={`${styles.nav__item} ${styles.main}  ${styles.noline}`}
-            href={mode ? '/vacancies' : '/resumes'}
+            className={`${styles.nav__item} ${styles.main} ${styles.noline}`}
+            // нужно вставить ссылку на страницу с выбранной вакансией и нужно придумать как ее передать
+            href={'/applicant/1/chat'}
           >
-            Поиск
+            Чат и отклики
+          </Link>
+          <span className={`${styles.nav__item} ${styles.graph}`}>
+            &nbsp;/&nbsp;
+          </span>
+          <Link
+            className={`${styles.nav__item} ${styles.main} ${styles.noline}`}
+            // нужно вставить ссылку на страницу с выбранной вакансией и нужно придумать как ее передать
+            href={'/applicant/1/chat/aboutEmployer'}
+          >
+            О компании
           </Link>
           <span className={`${styles.nav__item} ${styles.graph}`}>
             &nbsp;/&nbsp;

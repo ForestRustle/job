@@ -8,10 +8,18 @@ export const modeSlice = createSlice({
       return !state;
     },
     switchToApplicant: (state) => {
-      return true;
+      if (state === false) {
+        return true;
+      }
+      return state;
+      // return true;
     },
     switchToEmployer: (state) => {
-      return false;
+      if (state === true) {
+        return false;
+      }
+      return state;
+      // return false;
     },
   },
 });
