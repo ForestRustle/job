@@ -111,7 +111,7 @@ const ApplicantCard = () => {
                <p className={styles.card__data__title}>{data.no_experience? "нет опыта" : exp}</p>
             </div>
          </div>
-         <h2 className={styles.card__salary}>{data.salary.length > 0 ? `${data.salary} ₽` : "₽ по договоренности"}</h2>
+         <h2 className={styles.card__salary}>{data.salary.length > 0 ? `${data.salary} ₽` : "оплата по договоренности, ₽"}</h2>
       </div>
    )
 }
