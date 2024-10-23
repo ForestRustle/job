@@ -1,5 +1,5 @@
 "use client";
-import usePreventScroll from "../../hooks/usePreventScroll";
+import usePreventScroll from "../../../hooks/usePreventScroll";
 import styles from "./FirstEmployerModal.module.scss";
 
 const FirstEmployerModal = ({

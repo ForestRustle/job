@@ -1,5 +1,5 @@
 "use client";
-import ResponseModalForAccount from "@/components/ResponseModalForAccount/ResponseModalForAccount";
+import ResponseModalForAccount from "@/components/Response/ResponseModalForAccount/ResponseModalForAccount";
 import Filter from "@/components/UI/Filter/Filter";
 import { useState } from "react";
 import styles from "./page.module.scss";
