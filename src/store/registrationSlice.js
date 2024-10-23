@@ -1,5 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
-
+// в бэкенгд файл пенесено
 // Начальное состояние с данными для всех страниц
 const initialState = {
   mode: {

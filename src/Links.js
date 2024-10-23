@@ -1,5 +1,5 @@
-const applicantId = 1;
-const employerId = 1;
+const applicantId = '1';
+const employerId = '1';
 
 //! нужна функция для автоапдейта индексов
 //! или нужно передавать индекс как аргумент

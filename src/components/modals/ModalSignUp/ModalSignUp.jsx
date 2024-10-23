@@ -27,7 +27,10 @@ import {
   switchToAutorization,
   toggleAuthorization,
 } from '@/store/authorizationSlice';
-import { updateRegistration } from '@/store/registrationSlice';
+import {
+  updateRegistrationData,
+  updateAuthorizationData,
+} from '@/store/backend/autorizationAndRegistrationSlice';
 import Link from 'next/link';
 import FormOtp from '@/components/UI/Form/FormOtp/FormOtp';
 import { linkHrefCreateResume, linkHrefCreateVacancy } from '@/Links';
@@ -40,7 +43,10 @@ const ModalSignUp = ({ open }) => {
   usePreventScroll(open);
   // данные для обновления стора
   const dispatch = useDispatch();
-  const storeData = useSelector(({ registration }) => registration);
+  const storeData = useSelector(
+    ({ autorizationAndRegistration }) =>
+      autorizationAndRegistration.registrationData
+  );
   // ошибки пароля
   const [passwordErrors, setPasswordErrors] = useState([]);
   //ошибки форм
@@ -120,7 +126,7 @@ const ModalSignUp = ({ open }) => {
   useEffect(() => {
     if (formData.otp && formData.otp.length === 4) {
       dispatch(
-        updateRegistration({
+        updateRegistrationData({
           nameKey: 'verify',
           data: formData,
         })
@@ -427,7 +433,10 @@ const ModalSignUp = ({ open }) => {
                         step1: true,
                       }));
                       dispatch(
-                        updateRegistration({ nameKey: 'mode', data: formData })
+                        updateRegistrationData({
+                          nameKey: 'mode',
+                          data: formData,
+                        })
                       );
                       if (showedPage.applicant) {
                         setFormData({
@@ -470,13 +479,13 @@ const ModalSignUp = ({ open }) => {
                     setFormData({ mode: storeData.mode.mode || null });
                     showedPage.applicant
                       ? dispatch(
-                          updateRegistration({
+                          updateRegistrationData({
                             nameKey: 'applicant',
                             data: formData,
                           })
                         )
                       : dispatch(
-                          updateRegistration({
+                          updateRegistrationData({
                             nameKey: 'employer',
                             data: formData,
                           })
@@ -647,19 +656,19 @@ const ModalSignUp = ({ open }) => {
                         }));
                         showedPage.applicant
                           ? dispatch(
-                              updateRegistration({
+                              updateRegistrationData({
                                 nameKey: 'applicant',
                                 data: formData,
                               })
                             )
                           : dispatch(
-                              updateRegistration({
+                              updateRegistrationData({
                                 nameKey: 'employer',
                                 data: formData,
                               })
                             );
                         dispatch(
-                          updateRegistration({
+                          updateRegistrationData({
                             nameKey: 'verify',
                             data: {
                               email: formData.email,
