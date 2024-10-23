@@ -1,10 +1,10 @@
 import EmployerCard from '@/components/UI/EmployerCard/EmployerCard';
 import styles from './page.module.scss';
 import Nav from '@/components/Nav/Nav';
-import { applicantChats } from '@/components/Chat/DataChats';
+import { vacanciesData } from '@/components/Account/CompanyVacancies/MockData';
 
 export default function Favorites() {
-  const data = applicantChats;
+  const data =  vacanciesData;
   return (
     <main className={styles.main}>
       <nav className={styles.nav}>
@@ -13,7 +13,7 @@ export default function Favorites() {
       <div className={styles.container}>
         <aside className={styles.container__aside}>
           {data.map((item, index) => {
-            return <EmployerCard key={index} data={item} />
+            return <EmployerCard key={item.id} item={item}  />
             })}
           
         </aside>

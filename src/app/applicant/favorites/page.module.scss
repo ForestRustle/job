@@ -12,8 +12,6 @@
     width: 100%;
   }
   .container {
-    padding: 0;
-    margin: 0;
     display: grid;
     grid-template-columns: 40.16% 57.26%;
     gap: 32px;
@@ -25,6 +23,8 @@
       width: 498px;
       height: fit-content;
       // height: 822px;
+      display: flex;
+      flex-direction: column;
       gap: 24px;
     }
     .container__content {
@@ -32,6 +32,8 @@
       height: fit-content;
       // height: 1,365px;
       padding: 32px;
+      display: flex;
+      flex-direction: column;
       gap: 32px;
       border-radius: 10px;
       background: $colorBackgroundForm;  

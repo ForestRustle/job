@@ -1,6 +1,7 @@
 export const vacanciesData = [
    {
       position: 'Мобильный коммуникационный дизайнер',
+      employer: "Сбераналитика",
       id: 10001,
       city: 'Александровск-Сахалинский',
       remote_is_available: true,
@@ -13,9 +14,11 @@ export const vacanciesData = [
       is_active: false,
       is_archived: true,
       is_moderated: false,
+      avatarUrl: "/images/chats/avatars/avatar1.png",
    },
    {
       position: 'Ландшафтный дизайнер',
+      employer: "ООО Клиника плюс",
       id: 10002,
       city: 'Подольск',
       remote_is_available: false,
@@ -28,9 +31,11 @@ export const vacanciesData = [
       is_active: true,
       is_archived: false,
       is_moderated: false,
+      avatarUrl: "/images/chats/avatars/avatar2.png",
    },
    {
       position: 'Водитель автобуса категории С, D, E',
+      employer: "Мой дом",
       id: 10008,
       city: 'Санкт-Петербург',
       remote_is_available: false,
@@ -43,9 +48,11 @@ export const vacanciesData = [
       is_active: true,
       is_archived: false,
       is_moderated: false,
+      avatarUrl: "/images/chats/avatars/avatar4.png",
    },
    {
       position: 'DevOps Engeneer',
+      employer: "ООО Клиника плюс",
       id: 10004,
       city: 'Выборг',
       remote_is_available: true,
@@ -58,9 +65,11 @@ export const vacanciesData = [
       is_active: false,
       is_archived: false,
       is_moderated: true,
+      avatarUrl: "/images/chats/avatars/avatar2.png",
    },
    {
       position: 'Уборщик складских помещений',
+      employer: "Юндекс краунд",
       id: 10005,
       city: 'Москва',
       remote_is_available: false,
@@ -73,9 +82,11 @@ export const vacanciesData = [
       is_active: false,
       is_archived: true,
       is_moderated: false,
+      avatarUrl: "/images/chats/avatars/avatar3.png",
    },
    {
       position: 'QA тестировщик',
+      employer: "ООО Клиника плюс",
       id: 10006,
       city: 'Москва',
       remote_is_available: true,
@@ -88,9 +99,11 @@ export const vacanciesData = [
       is_active: true,
       is_archived: false,
       is_moderated: false,
+      avatarUrl: "/images/chats/avatars/avatar2.png",
    },
    {
       position: 'Веб дизайнер',
+      employer: "Мой дом",
       id: 10007,
       city: 'Москва',
       remote_is_available: false,
@@ -103,9 +116,11 @@ export const vacanciesData = [
       is_active: true,
       is_archived: false,
       is_moderated: false,
+      avatarUrl: "/images/chats/avatars/avatar4.png",
    },
    {
       position: 'Frontend-разработчик',
+      employer: "Юндекс краунд",
       id: 10003,
       city: 'Санкт-Петербург',
       remote_is_available: false,
@@ -118,10 +133,12 @@ export const vacanciesData = [
       is_active: false,
       is_archived: true,
       is_moderated: false,
+      avatarUrl: "/images/chats/avatars/avatar3.png",
    },
   
    {
       position: 'Старший менеджер технического сопровождения проектов',
+      employer: "ООО Клиника плюс",
       id: 10009,
       city: 'Москва',
       remote_is_available: false,
@@ -134,9 +151,11 @@ export const vacanciesData = [
       is_active: true,
       is_archived: false,
       is_moderated: false,
+      avatarUrl: "/images/chats/avatars/avatar2.png",
    },
    {
       position: 'Аналитик',
+      employer: "Сбераналитика",
       id: 10010,
       city: 'Москва',
       remote_is_available: true,
@@ -149,5 +168,6 @@ export const vacanciesData = [
       is_active: false,
       is_archived: false,
       is_moderated: true,
+      avatarUrl: "/images/chats/avatars/avatar1.png",
    }
 ]
