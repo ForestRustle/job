@@ -1,5 +1,5 @@
 import Link from "next/link";
-import usePreventScroll from "../../hooks/usePreventScroll";
+import usePreventScroll from "../../../hooks/usePreventScroll";
 import styles from "./SecondModalForAccount.module.scss";
 
 const SecondModalForAccount = ({ onClose }) => {

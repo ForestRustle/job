@@ -42,7 +42,7 @@ const ModalDeleteAccount = ({ open, handleClose, handleNext }) => {
       handleModalClose(); 
       handleNext(); 
     } else {
-      setError('Пароль не подходит. Пожалуйста, попробуйте снова.'); 
+      setError('Неверный пароль'); 
     }
   };
 

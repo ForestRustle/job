@@ -1,5 +1,5 @@
 "use client";
-import ResponseModalForEmployer from "@/components/ResponseModalForEmployer/ResponseModalForEmployer";
+import ResponseModalForEmployer from "@/components/Response/ResponseModalForEmployer/ResponseModalForEmployer";
 import Filter from "@/components/UI/Filter/Filter";
 import { useState } from "react";
 import styles from "./page.module.scss";
