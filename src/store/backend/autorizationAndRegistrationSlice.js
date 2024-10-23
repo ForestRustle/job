@@ -101,6 +101,7 @@ export const postResendEmailData = createAsyncThunk(
   }
 );
 
+//! authorization
 export const postAutorizationData = createAsyncThunk(
   'autorizationAndRegistration/postAutorizationData',
   async (autorizationData, thunkAPI) => {
