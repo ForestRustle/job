@@ -10,9 +10,11 @@
    gap: 20px;
    border-radius: 14px;
    @include font(20px, $colorText, 400);
-   border: 2px;
-   border: 2px solid $colorItemBorder;
+   border: 0.5px solid $colorButtonBorderDisabled;
    background: $colorBackgroundForm;   
+   &:active {
+      border: 2px solid $colorItemBorder;
+   }
    .card__header {
       width: 450px;
       height: 36px;
