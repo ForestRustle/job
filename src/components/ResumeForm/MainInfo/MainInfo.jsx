@@ -272,6 +272,11 @@ const MainInfo = () => {
         text: errorSymbol + ': подряд два тире',
         // text: 'Некорректное значение в поле: подряд два тире',
       });
+    } else if (formData.email.includes('..')) {
+      newErrors.push({
+        id: 'email',
+        text: errorSymbol + ': подряд две точки',
+      });
     } else if (formData.email.includes('__')) {
       newErrors.push({
         id: 'email',

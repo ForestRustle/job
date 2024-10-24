@@ -188,6 +188,8 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
         ? errorSymbol + ': подряд два тире'
         : email.includes('__')
         ? errorSymbol + ': подряд два __'
+        : email.includes('..')
+        ? errorSymbol + ': подряд две точки'
         : !regexEmail.test(email)
         ? errorSymbol
         : email.length < 6
