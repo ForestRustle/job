@@ -169,7 +169,7 @@ const FormAvatar = ({
               }}
               className={styles.deleteButton}
             >
-              Добавить фото
+              Добавить лого
             </button>
           )}
           {imageUrl ? (

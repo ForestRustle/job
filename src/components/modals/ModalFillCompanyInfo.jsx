@@ -25,6 +25,7 @@ import {
   errorTaxNumberFormat,
   errorPhoneFormat,
   errorUrlFormat,
+  errorEmailFormat,
 } from '@/error';
 
 const ModalFillCompanyInfo = ({ open, handleNext }) => {
@@ -191,7 +192,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
         : email.includes('..')
         ? errorSymbol + ': подряд две точки'
         : !regexEmail.test(email)
-        ? errorSymbol
+        ? errorEmailFormat
         : email.length < 6
         ? errorMinSymbols(6)
         : email.length > 254
@@ -267,7 +268,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                   value={companyName}
                   onChange={handleFieldChange('companyName', setCompanyName)}
                   required
-                  maxLength={100}
+                  // maxLength={100}
                 />
                 {showErrors && errors.companyName && (
                   <ErrorMessage

@@ -23,6 +23,7 @@ import {
   errorTaxNumberFormat,
   errorPhoneFormat,
   errorUrlFormat,
+  errorEmailFormat,
 } from '@/error';
 
 const AboutCompany = () => {
@@ -123,12 +124,14 @@ const AboutCompany = () => {
         ? errorSymbol + ': подряд два дефиса'
         : email.includes('——')
         ? errorSymbol + ': подряд два тире'
+        : email.includes('..')
+        ? errorSymbol + ': подряд две точки'
         : email.includes('––')
         ? errorSymbol + ': подряд два тире'
         : email.includes('__')
         ? errorSymbol + ': подряд два __'
         : !regexEmail.test(email)
-        ? errorSymbol
+        ? errorEmailFormat
         : email.length < 6
         ? errorMinSymbols(6)
         : email.length > 254

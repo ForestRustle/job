@@ -113,6 +113,10 @@ const About = () => {
     // добавить форму для автозаполнения для номера + что решат дизайнеры и команда, так как есть конфликт между спецификацией и дизайном
     if (!formData.phone) {
       newErrors.phone = errorEmpty;
+    } else if (formData.phone.length < 18) {
+      newErrors.phone = errorMinSymbols(11);
+    } else if (formData.phone.length > 18) {
+      newErrors.phone = errorMinSymbols(11);
     } else if (!regexPhone.test(formData.phone)) {
       newErrors.phone = errorPhoneFormat;
     }
