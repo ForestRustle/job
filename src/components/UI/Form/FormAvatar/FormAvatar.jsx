@@ -174,7 +174,7 @@ const FormAvatar = ({
           )}
           {imageUrl ? (
             <button onClick={handleDeleteImage} className={styles.deleteButton}>
-              Удалить фото
+              Удалить лого
             </button>
           ) : (
             imageError && (
