@@ -1,2 +1,140 @@
 @import '@/variables';
 @import '@/template';
+
+
+.sorter {
+  width: 100%;
+  padding: 1rem;
+
+  .sorterContent {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .leftSection {
+    flex-shrink: 0;
+
+    .count {
+      font-weight: 500;
+    }
+  }
+
+  .divider {
+    width: 1px;
+    height: 24px;
+    background-color: #e5e7eb;
+    margin: 0 1rem;
+  }
+
+  .centerSection {
+    flex-grow: 1;
+    display: flex;
+    justify-content: flex-start; // Изменено с center на flex-start
+    gap: 1rem;
+    
+    .filterOptions {
+      display: flex;
+      gap: 1rem;
+      position: relative;
+    }
+  }
+
+  .rightSection {
+    flex-shrink: 0;
+  }
+
+  .filterItem {
+    position: relative;
+
+    button {
+      padding: 0.5rem 1rem;
+      border: 1px solid #e5e7eb;
+      border-radius: 0.375rem;
+      background: none;
+      cursor: pointer;
+
+      &:hover {
+        background-color: #f3f4f6;
+      }
+    }
+  }
+
+  .dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 10;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.375rem;
+    padding: 0.5rem;
+    margin-top: 0.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  }
+
+  .sortButtonContainer {
+    position: relative;
+
+    .sortButton {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      border: 1px solid #e5e7eb;
+      border-radius: 0.375rem;
+      background: none;
+      cursor: pointer;
+
+      &:hover {
+        background-color: #f3f4f6;
+      }
+    }
+
+    .sortMenu {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      z-index: 10;
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 0.375rem;
+      padding: 0.5rem;
+      margin-top: 0.5rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      
+      .sortOption {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 0.5rem;
+        border: none;
+        background: none;
+        cursor: pointer;
+
+        &:hover {
+          background-color: #f3f4f6;
+        }
+      }
+    }
+  }
+
+  .clearFilters {
+    padding: 0.5rem 1rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.375rem;
+    background: none;
+    cursor: pointer;
+    color: #6b7280;
+
+    &:hover {
+      background-color: #f3f4f6;
+    }
+  }
+
+  .sortIcon {
+    width: 20px;
+    height: 20px;
+  }
+}
