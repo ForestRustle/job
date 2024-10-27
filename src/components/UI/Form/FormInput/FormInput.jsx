@@ -30,8 +30,26 @@ function FormInput({
   const handleInputChange = (e) => {
     let newValue = e.target.value;
     const trimmedValue = newValue.trim();
+
+    if (type === 'email' || inputName === 'email') {
+      newValue = newValue.trim();
+      if (newValue.length > 0) {
+        newValue = newValue.replace(/\s{2,}/g, ' ');
+      }
+    } else {
+      const trimmedValue = newValue.trim();
+      if (trimmedValue === '') {
+        newValue = newValue.trim();
+      }
+      if (newValue.startsWith(' ')) {
+        newValue = newValue.slice(1);
+      }
+    }
     if (trimmedValue === '') {
       newValue = newValue.trim();
+    }
+    if (newValue.startsWith(' ')) {
+      newValue = newValue.slice(1);
     }
     if (type === 'text') {
       if (newValue.length > 0) {
@@ -39,6 +57,12 @@ function FormInput({
         newValue = newValue[0].toUpperCase() + newValue.slice(1);
       }
     }
+    if (type === 'url') {
+      if (newValue.length > 0) {
+        newValue = newValue.replace(/\s{2,}/g, ' ');
+      }
+    }
+
     if (type === 'tel') {
       const phonePattern = '+7 (777) 777 77 77';
       const inputValue = newValue.replace(/\D/g, '');
@@ -94,10 +118,19 @@ function FormInput({
 
   const handleBlur = () => {
     setIsFocused(false);
-    if (inputName === 'tel' && inputValue === '+7 (') {
+
+    const trimmedValue = inputValue.trimEnd();
+    setInputValue(trimmedValue);
+
+    if (inputName === 'tel' && trimmedValue === '+7 (') {
       setInputValue('');
     }
+
+    if (typeof onChange === 'function' && trimmedValue !== inputValue) {
+      onChange({ target: { name: inputName, value: trimmedValue } });
+    }
   };
+
   const handleKeyDownTax = (e) => {
     if (e.key === 'Backspace' && e.target.value.endsWith(')')) {
       const newValue = e.target.value.slice(0, -1);

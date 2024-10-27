@@ -229,6 +229,11 @@ const ModalSignUp = ({ open }) => {
           id: 'email',
           text: errorSymbol + ': подряд два тире',
         });
+      } else if (formData.email.includes('..')) {
+        newErrors.push({
+          id: 'email',
+          text: errorSymbol + ': подряд две точки',
+        });
       } else if (formData.email.includes('__')) {
         newErrors.push({
           id: 'email',

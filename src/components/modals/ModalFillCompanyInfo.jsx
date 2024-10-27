@@ -25,6 +25,7 @@ import {
   errorTaxNumberFormat,
   errorPhoneFormat,
   errorUrlFormat,
+  errorEmailFormat,
 } from '@/error';
 
 const ModalFillCompanyInfo = ({ open, handleNext }) => {
@@ -73,6 +74,9 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
         value = updatedValue[0].toUpperCase() + updatedValue.slice(1);
       }
     }
+    if (field === 'email') {
+      value = value.trim();
+    }
     if (field === 'description') {
       value = value.replace(/\s{2,}/g, ' ');
       if (value.startsWith(' ')) {
@@ -83,25 +87,6 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
       }
     }
 
-    // if (field === 'tel') {
-    //   const inputValue = value.replace(/\D/g, "");
-    //   let formattedValue = "+7(";
-
-    //   if (inputValue.length > 1) formattedValue += `${inputValue.slice(1, 4)}`;
-    //   if (inputValue.length >= 5)
-    //     formattedValue += `)${inputValue.slice(4, 7)}`;
-    //   if (inputValue.length >= 8)
-    //     formattedValue += `-${inputValue.slice(7, 9)}`;
-    //   if (inputValue.length >= 10)
-    //     formattedValue += `-${inputValue.slice(9, 11)}`;
-
-    //   const firstThreeDigits = inputValue.slice(1, 4);
-    //   if (firstThreeDigits === "000") {
-    //     setState("+7(");
-    //   } else {
-    //     setState(formattedValue);
-    //   }
-    // } else
     if (field === 'taxNumber') {
       const inputValue = value.replace(/\D/g, '');
 
@@ -188,8 +173,10 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
         ? errorSymbol + ': подряд два тире'
         : email.includes('__')
         ? errorSymbol + ': подряд два __'
+        : email.includes('..')
+        ? errorSymbol + ': подряд две точки'
         : !regexEmail.test(email)
-        ? errorSymbol
+        ? errorEmailFormat
         : email.length < 6
         ? errorMinSymbols(6)
         : email.length > 254
@@ -257,7 +244,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
           <div className={styles.formContainer}>
             <div className={styles.formFields}>
               <div className={styles.formGroup}>
-                <label className={styles.formLabel}>Название компании</label>
+                {/* <label className={styles.formLabel}>Название компании</label>
                 <input
                   className={`${styles.formInput} ${
                     showErrors && errors.companyName ? styles.errorBorder : ''
@@ -265,7 +252,18 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                   value={companyName}
                   onChange={handleFieldChange('companyName', setCompanyName)}
                   required
-                  maxLength={100}
+                  // maxLength={100}
+                /> */}
+                <FormInput
+                  className={`${styles.formInput} ${
+                    showErrors && errors.companyName ? styles.errorBorder : ''
+                  }`}
+                  value={companyName}
+                  onChange={handleFieldChange('companyName', setCompanyName)}
+                  id="companyName"
+                  label="Название компании"
+                  type="text"
+                  inputName="companyName"
                 />
                 {showErrors && errors.companyName && (
                   <ErrorMessage
@@ -362,7 +360,18 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                 )}
               </div>
               <div className={styles.formGroup}>
-                <label className={styles.formLabel}>Сайт компании</label>
+                <FormInput
+                  className={`${styles.formInput} ${
+                    showErrors && errors.website ? styles.errorBorder : ''
+                  }`}
+                  value={website}
+                  onChange={handleFieldChange('website', setWebsite)}
+                  id="website"
+                  label="Сайт компании"
+                  type="url"
+                  inputName="website"
+                />
+                {/* <label className={styles.formLabel}>Сайт компании</label>
                 <input
                   className={`${styles.formInput} ${
                     showErrors && errors.website ? styles.errorBorder : ''
@@ -370,7 +379,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                   value={website}
                   onChange={handleFieldChange('website', setWebsite)}
                   required
-                />
+                /> */}
                 {showErrors && errors.website && (
                   <ErrorMessage
                     text={errors.website === errorEmpty ? '' : errors.website}
@@ -386,7 +395,19 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                 )}
               </div>
               <div className={styles.formGroup}>
-                <label className={styles.formLabel}>Email</label>
+                <FormInput
+                  className={`${styles.formInput} ${
+                    showErrors && errors.email ? styles.errorBorder : ''
+                  }`}
+                  type="email"
+                  value={email}
+                  onChange={handleFieldChange('email', setEmail)}
+                  placeholder="example@gmail.com"
+                  id="email"
+                  label="Email"
+                  inputName="email"
+                />
+                {/* <label className={styles.formLabel}>Email</label>
                 <input
                   className={`${styles.formInput} ${
                     showErrors && errors.email ? styles.errorBorder : ''
@@ -396,7 +417,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                   onChange={handleFieldChange('email', setEmail)}
                   placeholder="example@gmail.com"
                   required
-                />
+                /> */}
                 {showErrors && errors.email && (
                   <ErrorMessage
                     text={errors.email === errorEmpty ? '' : errors.email}
