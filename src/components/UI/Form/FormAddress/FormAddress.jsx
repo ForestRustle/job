@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import styles from './FormAddress.module.scss';
 import ErrorMessage from '../../ErrorMessage/ErrorMessage';
+import { regexLetterNumberSymbol, regexText } from '@/regex';
+import { errorEmpty, errorMaxSymbols, errorSymbol } from '@/error';
 
 function FormAddress({
   id,
@@ -16,7 +18,7 @@ function FormAddress({
 }) {
   const dispatch = useDispatch();
   const [selectedAddress, setSelectedAddress] = useState(selectedInfo || '');
-  const [errorInputChange, setErrorInputChange] = useState(null);
+  const [errorInputChange, setErrorInputChange] = useState([]);
   const handleSelectedAddress = (value) => {
     if (value !== 'Вы еще не добавили ни одного адреса')
       setSelectedAddress(value);
@@ -54,17 +56,26 @@ function FormAddress({
     storeData.length !== 0
       ? storeData
       : ['Вы еще не добавили ни одного адреса'];
+
   const handleInputChange = (e) => {
+    setErrorInputChange([]);
+    let newErrors = [];
     let value = e.target.value;
     if (value.length > 0) {
       value = value.replace(/\s{2,}/g, ' ').replace(/^\s+|\s+$/g, '');
       value = value[0].toUpperCase() + value.slice(1);
     }
+
     if (value.length > 100) {
-      setErrorInputChange('Введите не более 100 символов');
-    } else {
-      setErrorInputChange(null);
+      newErrors.push(errorMaxSymbols(100));
     }
+    if (!regexLetterNumberSymbol.test(value) || !regexText.test(value)) {
+      newErrors.push(errorSymbol);
+    }
+    if (value.length === 0) {
+      newErrors = [errorEmpty];
+    }
+    setErrorInputChange(newErrors);
     setNewAddress(value);
   };
   const handleDeleteAddress = (item, index) => {
@@ -165,7 +176,7 @@ function FormAddress({
             type="text"
             inputName="address"
             onChange={handleInputChange}
-            className={errorInputChange && styles.errorBorder}
+            className={errorInputChange.length > 0 && styles.errorBorder}
             value={newAddress}
             maxLength={100}
           />
@@ -173,12 +184,13 @@ function FormAddress({
             className={`${styles.button} ${styles.cancel_button}`}
             onClick={() => {
               setCreateAddress(false);
+              setErrorInputChange([]);
             }}
           >
             Отменить
           </button>
           <button
-            disabled={errorInputChange !== null}
+            disabled={errorInputChange.length > 0}
             className={`${styles.button} ${styles.save_button} `}
             onClick={(e) => {
               e.preventDefault();
@@ -187,6 +199,7 @@ function FormAddress({
               }
               setCreateAddress(false);
               setNewAddress('');
+              setErrorInputChange([]);
             }}
           >
             Сохранить
@@ -194,7 +207,10 @@ function FormAddress({
         </div>
       ) : null}
       {error && <div className={styles.errorText}>{error}</div>}
-      {errorInputChange && <ErrorMessage text={errorInputChange} />}
+      {errorInputChange.length > 0 &&
+        errorInputChange.map((error, index) => (
+          <ErrorMessage key={index} text={error !== errorEmpty ? error : ''} />
+        ))}
     </div>
   );
 }

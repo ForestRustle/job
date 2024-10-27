@@ -73,7 +73,9 @@ const AboutCompany = () => {
       ...prevErrors,
       [field]: '',
     }));
-
+    if (field === 'email') {
+      value = value.trim();
+    }
     if (field === 'companyName') {
       let updatedValue = value
         .replace(/\s{2,}/g, '  ')
@@ -116,7 +118,8 @@ const AboutCompany = () => {
         : taxNumber.length < 12
         ? errorMinSymbols(10)
         : '',
-      companyAddress: !companyAddress ? errorEmpty : '',
+      companyAddress:
+        !companyAddress || companyAddress === '' ? errorEmpty : '',
       website: !website ? '' : !regexUrl.test(website) ? errorUrlFormat : '',
       email: !email
         ? errorEmpty
@@ -124,12 +127,12 @@ const AboutCompany = () => {
         ? errorSymbol + ': подряд два дефиса'
         : email.includes('——')
         ? errorSymbol + ': подряд два тире'
-        : email.includes('..')
-        ? errorSymbol + ': подряд две точки'
         : email.includes('––')
         ? errorSymbol + ': подряд два тире'
         : email.includes('__')
         ? errorSymbol + ': подряд два __'
+        : email.includes('..')
+        ? errorSymbol + ': подряд две точки'
         : !regexEmail.test(email)
         ? errorEmailFormat
         : email.length < 6
@@ -201,7 +204,18 @@ const AboutCompany = () => {
         <div className={styles.formContainer}>
           <div className={styles.formFields}>
             <div className={styles.formGroup}>
-              <label className={styles.formLabel}>Название компании</label>
+              <FormInput
+                className={`${styles.formInput} ${
+                  showErrors && errors.companyName ? styles.errorBorder : ''
+                }`}
+                value={companyName}
+                onChange={handleFieldChange('companyName', setCompanyName)}
+                id="companyName"
+                label="Название компании"
+                type="text"
+                inputName="companyName"
+              />
+              {/* <label className={styles.formLabel}>Название компании</label>
               <input
                 className={`${styles.formInput} ${
                   showErrors && errors.companyName ? styles.errorBorder : ''
@@ -210,7 +224,7 @@ const AboutCompany = () => {
                 onChange={handleFieldChange('companyName', setCompanyName)}
                 // required
                 maxLength={100}
-              />
+              /> */}
               {showErrors && errors.companyName && (
                 <ErrorMessage
                   text={
@@ -271,13 +285,24 @@ const AboutCompany = () => {
               )}
             </div>
             <div className={styles.formGroup}>
-              <label className={styles.formLabel}>Сайт компании</label>
+              {/* <label className={styles.formLabel}>Сайт компании</label>
               <input
                 className={`${styles.formInput} ${
                   showErrors && errors.website ? styles.errorBorder : ''
                 }`}
                 value={website}
                 onChange={handleFieldChange('website', setWebsite)}
+              /> */}
+              <FormInput
+                className={`${styles.formInput} ${
+                  showErrors && errors.website ? styles.errorBorder : ''
+                }`}
+                value={website}
+                onChange={handleFieldChange('website', setWebsite)}
+                id="website"
+                label="Сайт компании"
+                type="url"
+                inputName="website"
               />
               {showErrors && errors.website && (
                 <ErrorMessage
@@ -286,7 +311,19 @@ const AboutCompany = () => {
               )}
             </div>
             <div className={styles.formGroup}>
-              <label className={styles.formLabel}>Email</label>
+              <FormInput
+                className={`${styles.formInput} ${
+                  showErrors && errors.email ? styles.errorBorder : ''
+                }`}
+                type="email"
+                value={email}
+                onChange={handleFieldChange('email', setEmail)}
+                placeholder="example@gmail.com"
+                id="email"
+                label="Email"
+                inputName="email"
+              />
+              {/* <label className={styles.formLabel}>Email</label>
               <input
                 className={`${styles.formInput} ${
                   showErrors && errors.email ? styles.errorBorder : ''
@@ -295,7 +332,8 @@ const AboutCompany = () => {
                 value={email}
                 onChange={handleFieldChange('email', setEmail)}
                 placeholder="example@gmail.com"
-              />
+              /> */}
+
               {showErrors && errors.email && (
                 <ErrorMessage
                   text={errors.email === errorEmpty ? '' : errors.email}

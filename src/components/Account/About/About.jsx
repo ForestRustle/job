@@ -63,7 +63,9 @@ const About = () => {
           .join('-');
       }
     }
-
+    if (name === 'email') {
+      updatedValue = updatedValue.trim();
+    }
     setFormData((prevData) => ({
       ...prevData,
       [name]: updatedValue,
@@ -110,6 +112,26 @@ const About = () => {
       newErrors.email = errorMinSymbols(6);
     }
 
+    if (formData.email.trim() === '') {
+      newErrors.email = errorEmpty;
+    } else if (formData.email.includes('--')) {
+      newErrors.email = errorSymbol + ': подряд два дефиса';
+    } else if (formData.email.includes('——') || formData.email.includes('––')) {
+      newErrors.email = errorSymbol + ': подряд два тире';
+    } else if (formData.email.includes('..')) {
+      newErrors.email = errorSymbol + ': подряд две точки';
+    } else if (formData.email.includes('__')) {
+      newErrors.email = errorSymbol + ': подряд два __';
+    } else if (!regexEmail.test(formData.email)) {
+      newErrors.email = errorEmailFormat;
+    }
+    if (formData.email.length < 6) {
+      newErrors.email = errorMinSymbols(6);
+    }
+    if (formData.email.length > 254) {
+      newErrors.email = errorMaxSymbols(254);
+    }
+
     // добавить форму для автозаполнения для номера + что решат дизайнеры и команда, так как есть конфликт между спецификацией и дизайном
     if (!formData.phone) {
       newErrors.phone = errorEmpty;
@@ -151,13 +173,24 @@ const About = () => {
       <div onSubmit={handleSubmit} className={`${styles.form}`} role="form">
         <div className={styles.formCard}>
           <div className={styles.formGroup}>
-            <label htmlFor="name" className={styles.label}>
+            {/* <label htmlFor="name" className={styles.label}>
               Имя
             </label>
             <input
               type="text"
               id="name"
               name="name"
+              value={formData.name}
+              onChange={handleChange}
+              className={`${styles.input} ${
+                errors.name ? styles.errorBorder : ''
+              }`}
+            /> */}
+            <FormInput
+              label="Имя"
+              type="text"
+              id="name"
+              inputName="name"
               value={formData.name}
               onChange={handleChange}
               className={`${styles.input} ${
@@ -179,12 +212,24 @@ const About = () => {
             )}
           </div>
           <div className={styles.formGroup}>
-            <label htmlFor="surname" className={styles.label}>
+            {/* <label htmlFor="surname" className={styles.label}>
               Фамилия
             </label>
             <input
               type="text"
               id="surname"
+              name="surname"
+              value={formData.surname}
+              onChange={handleChange}
+              className={`${styles.input} ${
+                errors.surname ? styles.errorBorder : ''
+              }`}
+            /> */}
+
+            <FormInput
+              id="surname"
+              label="Фамилия"
+              type="text"
               name="surname"
               value={formData.surname}
               onChange={handleChange}
@@ -207,7 +252,7 @@ const About = () => {
             )}
           </div>
           <div className={styles.formGroup}>
-            <label htmlFor="email" className={styles.label}>
+            {/* <label htmlFor="email" className={styles.label}>
               Email
             </label>
             <input
@@ -219,6 +264,18 @@ const About = () => {
               className={`${styles.input} ${
                 errors.email ? styles.errorBorder : ''
               }`}
+            />{' '} */}
+            <FormInput
+              className={`${styles.formInput} ${
+                showErrors && errors.email ? styles.errorBorder : ''
+              }`}
+              type="email"
+              value={formData.email}
+              onChange={handleChange}
+              placeholder="example@gmail.com"
+              id="email"
+              label="Email"
+              inputName="email"
             />
             {errors.email && (
               <ErrorMessage
