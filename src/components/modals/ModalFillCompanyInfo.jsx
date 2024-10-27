@@ -87,25 +87,6 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
       }
     }
 
-    // if (field === 'tel') {
-    //   const inputValue = value.replace(/\D/g, "");
-    //   let formattedValue = "+7(";
-
-    //   if (inputValue.length > 1) formattedValue += `${inputValue.slice(1, 4)}`;
-    //   if (inputValue.length >= 5)
-    //     formattedValue += `)${inputValue.slice(4, 7)}`;
-    //   if (inputValue.length >= 8)
-    //     formattedValue += `-${inputValue.slice(7, 9)}`;
-    //   if (inputValue.length >= 10)
-    //     formattedValue += `-${inputValue.slice(9, 11)}`;
-
-    //   const firstThreeDigits = inputValue.slice(1, 4);
-    //   if (firstThreeDigits === "000") {
-    //     setState("+7(");
-    //   } else {
-    //     setState(formattedValue);
-    //   }
-    // } else
     if (field === 'taxNumber') {
       const inputValue = value.replace(/\D/g, '');
 
