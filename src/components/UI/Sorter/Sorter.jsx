@@ -61,6 +61,39 @@ const Sorter = ({ forResume = false, forVacancy = false, count = 0 }) => {
   const filterRefs = useRef(filters.map(() => React.createRef()));
   const sortMenuRef = useRef(null);
 
+  const getFilterLabel = (filter) => {
+    switch (filter) {
+      case "Зарплата":
+        return selectedFilters.salaryFrom 
+          ? `От ${selectedFilters.salaryFrom}₽`
+          : filter;
+      case "Опыт":
+        if (selectedFilters.experienceFrom || selectedFilters.experienceTo) {
+          const from = selectedFilters.experienceFrom ? `от ${selectedFilters.experienceFrom}` : '';
+          const to = selectedFilters.experienceTo ? `до ${selectedFilters.experienceTo}` : '';
+          return `${from}${from && to ? ' ' : ''}${to}`;
+        }
+        return filter;
+      case "Формат":
+        if (Array.isArray(selectedFilters.format) && selectedFilters.format.length > 0) {
+          return selectedFilters.format.join(', ');
+        }
+        return filter;
+      case "График":
+        if (Array.isArray(selectedFilters.schedule) && selectedFilters.schedule.length > 0) {
+          return selectedFilters.schedule.join(', ');
+        }
+        return filter;
+      case "Образование":
+        if (Array.isArray(selectedFilters.education) && selectedFilters.education.length > 0) {
+          return selectedFilters.education.join(', ');
+        }
+        return filter;
+      default:
+        return filter;
+    }
+  };
+
   const isFilterActive = (filter) => {
     switch (filter) {
       case "Зарплата":
@@ -108,7 +141,6 @@ const Sorter = ({ forResume = false, forVacancy = false, count = 0 }) => {
 
   useEffect(() => {
     const handleClickOutside = (event) => {
-      // Проверка кликов вне фильтров и меню сортировки
       if (
         !sortMenuRef.current?.contains(event.target) &&
         !filterRefs.current.some((ref) => ref.current?.contains(event.target))
@@ -146,7 +178,7 @@ const Sorter = ({ forResume = false, forVacancy = false, count = 0 }) => {
                   onClick={() => toggleFilter(filter)}
                   className={isFilterActive(filter) ? styles.active : ''}
                 >
-                  {filter}
+                  {getFilterLabel(filter)}
                 </button>
                 {showFilter === filter && (
                   <div className={styles.dropdown} onClick={(e) => e.stopPropagation()}>
