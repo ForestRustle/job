@@ -103,16 +103,16 @@ const Security = () => {
         <label className={styles.label}>Текущий пароль</label>
         <div className={styles.inputContainer}>
           <input
-             id="currentPassword"
-             type={showCurrentPassword ? 'text' : 'password'}
-             value={currentPassword}
-             onChange={handleCurrentPasswordChange}
-             onFocus={() => setCurrentPasswordFocused(true)}
-             onBlur={() => setCurrentPasswordFocused(false)}
-             placeholder="********"
-             className={styles.input}
-             readOnly={!isChangingPassword}
-             disabled={!isChangingPassword}
+            id="currentPassword"
+            type={showCurrentPassword ? 'text' : 'password'}
+            value={currentPassword}
+            onChange={handleCurrentPasswordChange}
+            onFocus={() => setCurrentPasswordFocused(true)}
+            onBlur={() => setCurrentPasswordFocused(false)}
+            placeholder="********"
+            className={styles.input}
+            readOnly={!isChangingPassword}
+            disabled={!isChangingPassword}
           />
           {currentPasswordFocused && (
             <>
