@@ -58,13 +58,17 @@ const AsideSteps = () => {
   };
 
   const handleSkip = () => {
-    setGoodbyeModalOpen(true); // Open goodbye modal on skip
+    setGoodbyeModalOpen(true); 
   };
 
   const handleLogout = () => {
     localStorage.removeItem('token');
     dispatch({ type: 'LOGOUT' });
     router.push('/');
+  };
+
+  const goToSupport = () => {
+    dispatch(setPage(mode ? 3 : 4)); 
   };
 
   return (
@@ -94,14 +98,16 @@ const AsideSteps = () => {
         open={isDeleteModalOpen}
         handleClose={() => setDeleteModalOpen(false)}
         handleNext={handleDeleteModalSuccess}
-      />
+        mode={mode}
+        goToSupport={goToSupport} 
+        />
 
       {/* Второе модальное окно - указание причины */}
       <ModalDeleteComplete
         open={isCompleteModalOpen}
         handleClose={handleCompleteModalClose}
         handleNext={handleFinalStep}
-        handleSkip={handleSkip} // Pass the skip handler
+        handleSkip={handleSkip} 
       />
 
       {/* Третье модальное окно - прощание */}
