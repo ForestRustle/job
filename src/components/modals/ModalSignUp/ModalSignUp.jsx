@@ -32,14 +32,16 @@ import {
   updateAuthorizationData,
   postApplicantData,
   postEmployerData,
-} from '@/store/backend/autorizationAndRegistrationSlice';
+  postVerifyData,
+  postResendEmailData,
+} from '@/store/API/autorizationAndRegistrationSlice';
 import Link from 'next/link';
 import FormOtp from '@/components/UI/Form/FormOtp/FormOtp';
 import { linkHrefCreateResume, linkHrefCreateVacancy } from '@/Links';
 import store from '@/store/store';
 import { switchToApplicant, switchToEmployer } from '@/store/modeSlice';
 
-const verifyOtpForTest = '1111';
+// const verifyOtpForTest = '1111';
 
 const ModalSignUp = ({ open }) => {
   usePreventScroll(open);
@@ -110,8 +112,8 @@ const ModalSignUp = ({ open }) => {
 
   const handleResend = () => {
     if (!disabled) {
-      onResend();
       startTimer();
+      dispatch(postResendEmailData(formData.email));
     }
   };
 
@@ -138,7 +140,46 @@ const ModalSignUp = ({ open }) => {
 
   //!для проверки кода
   useEffect(() => {
-    if (storeData.verify.otp === verifyOtpForTest) {
+    setErrorOtp(false);
+    if (storeData.verify.otp !== null) {
+      if (storeData.verify.otp.length === 4) {
+        dispatch(postVerifyData(formData));
+        if (storeData.verified) {
+          setShowedPage((prev) => ({
+            ...prev,
+            step2: false,
+            verified: true,
+          }));
+          setErrorOtp(false);
+          dispatch(switchToAutorization());
+          showedPage.applicant
+            ? dispatch(switchToApplicant())
+            : dispatch(switchToEmployer());
+        } else {
+          setErrorOtp(true);
+          dispatch(disableAutorization());
+        }
+      }
+    }
+
+    // if (storeData.verify.otp === verifyOtpForTest) {
+    //   setShowedPage((prev) => ({
+    //     ...prev,
+    //     step2: false,
+    //     verified: true,
+    //   }));
+    //   setErrorOtp(false);
+    //   dispatch(switchToAutorization());
+    //   showedPage.applicant
+    //     ? dispatch(switchToApplicant())
+    //     : dispatch(switchToEmployer());
+    // } else {
+    //   setErrorOtp(true);
+    //   dispatch(disableAutorization());
+    // }
+  }, [storeData.verify.otp]);
+  useEffect(() => {
+    if (storeData.verified === 'Код верный') {
       setShowedPage((prev) => ({
         ...prev,
         step2: false,
@@ -153,7 +194,7 @@ const ModalSignUp = ({ open }) => {
       setErrorOtp(true);
       dispatch(disableAutorization());
     }
-  }, [storeData.verify.otp]);
+  }, [storeData.verified]);
 
   // данные для первого окна
   const modes = ['Я ищу работу', 'Я ищу сотрудников'];
@@ -388,7 +429,11 @@ const ModalSignUp = ({ open }) => {
 
   return (
     <div className={styles.modal_overlay}>
-      <div className={styles.modal_info}>
+      <div
+        className={`${styles.modal_info}${
+          showedPage.step1 && styles.modalData
+        }${showedPage.step2 && styles.modalVerify}`}
+      >
         {showedPage.mode && (
           <>
             <div className={styles.modal_header}>

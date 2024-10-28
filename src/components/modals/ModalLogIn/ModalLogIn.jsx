@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import usePreventScroll from '../../../hooks/usePreventScroll';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 import FormPassword from '@/components/UI/Form/FormPassword/FormPassword';
@@ -17,18 +17,30 @@ import {
   switchToAutorization,
   toggleAuthorization,
 } from '@/store/authorizationSlice';
+import { postAutorizationData } from '@/store/API/autorizationAndRegistrationSlice';
 
-const testPasswordToautorization = 'testPass1234';
+// const testPasswordToautorization = 'testPass1234';
 
 const ModalLogIn = ({ open }) => {
   usePreventScroll(open);
 
   const dispatch = useDispatch();
+  const storeData = useSelector(
+    ({ autorizationAndRegistration }) =>
+      autorizationAndRegistration.autorizationData
+  );
   // данные для формы
   const [formData, setFormData] = useState({
-    email: '',
-    password: '',
+    email: '' || storeData.email,
+    password: '' || storeData.password,
   });
+  useEffect(() => {
+    if (storeData.verified) {
+      //! Нужна логика отображения - кто зашел: соискатель или работодатель
+      dispatch(switchToAutorization());
+      dispatch(hideModalLog());
+    }
+  }, [storeData.verified]);
   //ошибки
   const [errors, setErrors] = useState([]);
   const [passwordErrors, setPasswordErrors] = useState([]);
@@ -168,11 +180,7 @@ const ModalLogIn = ({ open }) => {
               onClick={(e) => {
                 e.preventDefault();
                 if (validateForm()) {
-                  //!логика проверки пароля
-                  if (formData.password === testPasswordToautorization) {
-                    dispatch(switchToAutorization());
-                    dispatch(hideModalLog());
-                  }
+                  dispatch(postAutorizationData(formData));
                 }
               }}
             >

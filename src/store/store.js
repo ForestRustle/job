@@ -22,7 +22,7 @@ import CompanyVacanciesSlice from './CompanyVacanciesSlice';
 import registrationSlice from './registrationSlice';
 import UserChatsSlice from './chatsSlice';
 import cityAndRegionSlice from './cityAndRegionSlice';
-import autorizationAndRegistrationSlice from './backend/autorizationAndRegistrationSlice';
+import autorizationAndRegistrationSlice from './API/autorizationAndRegistrationSlice';
 
 export const store = configureStore({
   reducer: {
