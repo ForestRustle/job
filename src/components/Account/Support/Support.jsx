@@ -7,10 +7,12 @@ import FormInput from '@/components/UI/Form/FormText/FormText';
 import FormButtonSend from '@/components/UI/Form/FormButtonSend/FormButtonSend';
 import { updatePageApplicant } from '@/store/accountApplicantDataSlice';
 import { updatePageEmployer } from '@/store/accountEmployerDataSlice';
+import { errorFileFormat, errorFileSize } from '@/error';
 
 const Support = () => {
   const page = useSelector((state) => state.page);
   const mode = useSelector(({ mode }) => mode); 
+  // console.log(mode);
   const dispatch = useDispatch();
   const [isFileAdd, setIsFileAdd] = useState(false);
   const [addedfile, setAddedFile] = useState(null);
@@ -21,10 +23,23 @@ const Support = () => {
     const file = e.target.files[0];
     const fileChosen = document.getElementById('file-chosen');
     setAddedFile(null);
-    fileChosen.textContent = "Прикрепить файл";
+
+    const validTypes = [
+      'image/jpeg',
+      'image/jpg',
+      'image/png',
+    ];
+
+    fileChosen.textContent = "Прикрепить файл"; 
     if (file.size > 5 * 1024 * 1024) {
       setIsFileAdd(false);
-      alert('Файл должен быть не более 5МБ');
+      alert(errorFileSize(5));
+      return;
+    }
+    if (!validTypes.includes(file.type)) {
+      console.log(Boolean(validTypes.includes(file.type)));
+      setIsFileAdd(false);
+      alert(errorFileFormat);
       return;
     }
     else {
@@ -56,6 +71,8 @@ const Support = () => {
   }
 
   const handleClick = () => {
+    const getInput = document.getElementById("input");
+    
     const isValid = validateForm();
     if (isValid) {
       //добавить сохранение данных в разные слайсы в зависимости от пользователя(employer/applicant)
@@ -64,13 +81,19 @@ const Support = () => {
           message,
           file: addedfile,
         }));
+        setMessage("");
+        getInput.value = '';
       } else {
         dispatch(updatePageEmployer(4, {  
           message,
           file: addedfile,
         }));
+        setMessage("");
+        getInput.value = '';
       }
       }
+      
+      console.log("click");
     return isValid;
   }
 
@@ -79,6 +102,7 @@ const Support = () => {
       <div className={styles.content__inputBox}>
         <label className={styles.content__inputBox__lable}>Отправить сообщение в службу поддержки</label>
         <FormInput 
+          id="input"
           type="text"
           placeholder="Введите не менее 50 символов"
           name="support"
@@ -95,17 +119,17 @@ const Support = () => {
             <p className={styles.error}>{errors[0]}</p>
           )}
       </div>
-        <div className={styles.content__addBox}>
-          <input className={styles.content__addBox__btn} 
-                type="file" 
-                id='add-button'
-                hidden
-                accept=".pdf, .doc, .docx, .jpg, .jpeg, .png"
-                onChange={(e) => handleAddFile(e)}
-           />
-          <label htmlFor="add-button" id="file-chosen" className={styles.content__addBox__btn_label}>Прикрепить файл</label>
-          <p className={styles.content__addBox__p}>{isFileAdd ? (<img src='../../../images/form/delete.svg' className={styles.content__addBox__btn_del}  onClick={hendleDelFile}/>) : "jpg, png, не более 5 Мб" }</p>
-        </div>
+      <div className={styles.content__addBox}>
+        <input className={styles.content__addBox__btn} 
+              type="file" 
+              id='add-button'
+              hidden
+              accept=".jpeg, .png"
+              onChange={(e) => handleAddFile(e)}
+         />
+        <label htmlFor="add-button" id="file-chosen" className={styles.content__addBox__btn_label}>Прикрепить файл</label>
+        <p className={styles.content__addBox__p}>{isFileAdd ? (<img src='../../../images/form/delete.svg' className={styles.content__addBox__btn_del}  onClick={hendleDelFile}/>) : "jpg, png, не более 5 Мб" }</p>
+      </div>
     </div>
     <FormButtonSend value="Отправить" handleClick={handleClick}/>
   </div>;
