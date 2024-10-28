@@ -5,26 +5,77 @@ export const postApplicantData = createAsyncThunk(
   'autorizationAndRegistration/postApplicantData',
   async (applicantData, thunkAPI) => {
     try {
+      // const response = await fetch('/api/registration/applicant/', {
       const response = await fetch(`${path}/registration/applicant/`, {
         method: 'POST',
+        // mode: no - cors,
         headers: {
           'Content-Type': 'application/json',
+          //  'Origin': 'http://localhost:3000',
+          //  'Access-Control-Allow-Origin': 'http://localhost:3000',
+
+          // 'Access-Control-Request-Method': 'POST',
+          // 'Access-Control-Request-Headers': 'content-type',
         },
         body: JSON.stringify(applicantData),
       });
-      if (response.ok) {
-        const responseApplicantData = await response.json();
-        console.log(response, responseApplicantData);
-        return responseApplicantData;
-      } else {
-        throw new Error('Failed to post data about applicant');
+
+      console.log('Response status:', response.status);
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.log('Error response:', errorText);
+        throw new Error(`HTTP error! status: ${response.status}`);
       }
+
+      const responseApplicantData = await response.json();
+      return responseApplicantData;
     } catch (error) {
-      console.error(error);
-      return thunkAPI.rejectWithValue(error);
+      console.error('Registration error:', error);
+      return thunkAPI.rejectWithValue({ message: error.message });
     }
   }
 );
+// export const postApplicantData = createAsyncThunk(
+//   'autorizationAndRegistration/postApplicantData',
+//   async (applicantData, thunkAPI) => {
+//     try {
+//       const response = await fetch(
+//         'https://api.test.job.akatosphere.ru/registration/applicant/',
+//         {
+//           method: 'POST',
+//           headers: {
+//             'Content-Type': 'application/json',
+//             Origin: 'http://localhost:3000',
+
+//             'Access-Control-Request-Method': 'POST',
+//             'Access-Control-Request-Headers': 'content-type',
+//           },
+
+//           body: JSON.stringify(applicantData),
+//         }
+//       );
+
+//       if (!response.ok) {
+//         const errorData = await response.json().catch(() => ({}));
+//         throw new Error(
+//           errorData.message || `HTTP error! status: ${response.status}`
+//         );
+//       }
+
+//       const responseApplicantData = await response.json();
+//       return responseApplicantData;
+//     } catch (error) {
+//       console.error('Registration error details:', {
+//         message: error.message,
+//         stack: error.stack,
+//       });
+//       return thunkAPI.rejectWithValue({
+//         message: error.message || 'Failed to post data about applicant',
+//       });
+//     }
+//   }
+// );
 
 export const postEmployerData = createAsyncThunk(
   'autorizationAndRegistration/postEmployerData',
@@ -46,7 +97,7 @@ export const postEmployerData = createAsyncThunk(
       }
     } catch (error) {
       console.error(error);
-      return thunkAPI.rejectWithValue(error);
+      return thunkAPI.rejectWithValue({ message: error.message });
     }
   }
 );
@@ -71,7 +122,7 @@ export const postVerifyData = createAsyncThunk(
       }
     } catch (error) {
       console.error(error);
-      return thunkAPI.rejectWithValue(error);
+      return thunkAPI.rejectWithValue({ message: error.message });
     }
   }
 );
@@ -96,7 +147,7 @@ export const postResendEmailData = createAsyncThunk(
       }
     } catch (error) {
       console.error(error);
-      return thunkAPI.rejectWithValue(error);
+      return thunkAPI.rejectWithValue({ message: error.message });
     }
   }
 );
@@ -122,7 +173,7 @@ export const postAutorizationData = createAsyncThunk(
       }
     } catch (error) {
       console.error(error);
-      return thunkAPI.rejectWithValue(error);
+      return thunkAPI.rejectWithValue({ message: error.message });
     }
   }
 );
@@ -147,7 +198,7 @@ export const postAutorizationRefreshData = createAsyncThunk(
       }
     } catch (error) {
       console.error(error);
-      return thunkAPI.rejectWithValue(error);
+      return thunkAPI.rejectWithValue({ message: error.message });
     }
   }
 );
