@@ -267,7 +267,7 @@ const About = () => {
             />{' '} */}
             <FormInput
               className={`${styles.formInput} ${
-                showErrors && errors.email ? styles.errorBorder : ''
+                errors.email ? styles.errorBorder : ''
               }`}
               type="email"
               value={formData.email}
