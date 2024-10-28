@@ -72,10 +72,6 @@ function FormPassword({
     return validationErrors.length === 0;
   };
 
-  useEffect(() => {
-    console.log(inputValue, hiddenInput);
-  }, [inputValue, hiddenInput]);
-
   return (
     <div className={styles.box}>
       <label

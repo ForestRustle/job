@@ -5,13 +5,21 @@ export const postApplicantData = createAsyncThunk(
   'autorizationAndRegistration/postApplicantData',
   async (applicantData, thunkAPI) => {
     try {
-      const response = await fetch(`${path}/registration/applicant/`, {
+      // const response = await fetch(`${path}/registration/applicant/`, {
+      const response = await fetch(`/registration/applicant/`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify(applicantData),
+        // body: JSON.stringify({
+        //   email: applicantData.email,
+        //   first_name: applicantData.first_name,
+        //   last_name: applicantData.last_name,
+        //   password: applicantData.password,
+        // }),
       });
+      console.log(applicantData);
       if (response.ok) {
         const responseApplicantData = await response.json();
         console.log(response, responseApplicantData);
@@ -21,7 +29,7 @@ export const postApplicantData = createAsyncThunk(
       }
     } catch (error) {
       console.error(error);
-      return thunkAPI.rejectWithValue(error);
+      return thunkAPI.rejectWithValue({ message: error.message });
     }
   }
 );
@@ -46,7 +54,7 @@ export const postEmployerData = createAsyncThunk(
       }
     } catch (error) {
       console.error(error);
-      return thunkAPI.rejectWithValue(error);
+      return thunkAPI.rejectWithValue({ message: error.message });
     }
   }
 );
@@ -71,7 +79,7 @@ export const postVerifyData = createAsyncThunk(
       }
     } catch (error) {
       console.error(error);
-      return thunkAPI.rejectWithValue(error);
+      return thunkAPI.rejectWithValue({ message: error.message });
     }
   }
 );
@@ -96,7 +104,7 @@ export const postResendEmailData = createAsyncThunk(
       }
     } catch (error) {
       console.error(error);
-      return thunkAPI.rejectWithValue(error);
+      return thunkAPI.rejectWithValue({ message: error.message });
     }
   }
 );
@@ -122,7 +130,7 @@ export const postAutorizationData = createAsyncThunk(
       }
     } catch (error) {
       console.error(error);
-      return thunkAPI.rejectWithValue(error);
+      return thunkAPI.rejectWithValue({ message: error.message });
     }
   }
 );
@@ -147,7 +155,7 @@ export const postAutorizationRefreshData = createAsyncThunk(
       }
     } catch (error) {
       console.error(error);
-      return thunkAPI.rejectWithValue(error);
+      return thunkAPI.rejectWithValue({ message: error.message });
     }
   }
 );
