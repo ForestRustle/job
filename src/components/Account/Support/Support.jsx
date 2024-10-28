@@ -19,6 +19,20 @@ const Support = () => {
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState([]);
 
+  const hendleChageMessage = (e) => {
+    let message = e.target.value;
+    message = message.replace(/\s{2,}/g, ' ');
+    if (message.startsWith(' ')) {
+      message = message.slice(1);
+    }
+    if (message.length > 0) {
+      message =
+      message[0].toUpperCase() + message.slice(1);
+    }
+    setMessage(message);
+    validateForm(); 
+  }
+
   const handleAddFile = (e) => {
     const file = e.target.files[0];
     const fileChosen = document.getElementById('file-chosen');
@@ -110,9 +124,22 @@ const Support = () => {
           maxLength="1001"
           rows="7"
           onChange={(e) => {
-            setMessage(e.target.value);
+            let message = e.target.value;
+            message = message.replace(/\s{2,}/g, ' ');
+            if (message.startsWith(' ')) {
+              message = message.slice(1);
+            }
+            if (message.length > 0) {
+              message =
+              message[0].toUpperCase() + message.slice(1);
+            }
+            setMessage(message);
             validateForm(); 
           }}
+          // onChange={(e) => {
+          //   setMessage(e.target.value);
+          //   validateForm(); 
+          // }}
           className={errors.length>0 ? styles.errorInput : ""}
         />
           {errors.length>0 && (
