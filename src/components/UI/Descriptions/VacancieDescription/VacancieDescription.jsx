@@ -40,7 +40,21 @@ const VacancieDescription = () => {
       </div>
 
       <div className={styles.card__description}>
-
+         <p className={styles.card__description__info}>Мы ИТ-компания Экосистемы Сбера и работаем под брендом СберАналитика.
+         СберАналитика – это аналитическая платформа, продукты которой помогают нашим клиентам открывать и развивать бизнес, изучать конкурентов, управлять рисками и оценивать аудиторию.
+         На данный момент у нас открыта вакансия аналитик данных в команду, которая занимается страховыми и корпоративными продуктами. Продукт - витрины данных по продуктам управления благосостоянием</p>
+         <div className={styles.card__description__smallBox}>
+            <div className={styles.smallBox__header }>
+               <h2 className={styles.smallBox__header__title }>График и формат</h2>
+               <span className={styles.smallBox__header__perion}></span>
+            </div>
+            <div className={styles.smallBox__content}>
+               
+            </div>
+         </div>
+         <div className={styles.card__description__smallBox}></div>
+         <div className={styles.card__description__bigBox}></div>
+         <div className={styles.card__description__bigBox}></div>
       </div>
    </div>
       
