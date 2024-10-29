@@ -7,7 +7,7 @@ import styles from './EmployerCard.module.scss';
 const EmployerCard = (props) => {
    const dispatch = useDispatch();
    const data = props.item;
-   console.log(data);
+   // console.log(data);
    const exp = "2 года"
    // const modeStep = useSelector(state => state.vacancies.modeStep);  {data.first_name}  {data.last_name} {data.job_title}
 
