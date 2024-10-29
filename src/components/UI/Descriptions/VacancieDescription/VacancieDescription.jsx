@@ -48,7 +48,7 @@ const VacancieDescription = () => {
          На данный момент у нас открыта вакансия аналитик данных в команду, которая занимается страховыми и корпоративными продуктами. Продукт - витрины данных по продуктам управления благосостоянием</p>
          <div className={styles.smallBox}>
             <div className={styles.smallBox__header }>
-               <h2 className={styles.smallBox__header__title }>График и формат</h2>
+               <h2 className={styles.smallBox__header__title}>График и формат</h2>
                <span className={styles.smallBox__header__period}></span>
             </div>
             <div className={styles.smallBox__content}>
@@ -58,13 +58,51 @@ const VacancieDescription = () => {
                </div>
                <div className={styles.smallBox__content__str}>
                   <p className={styles.smallBox__content__str__title}>формат</p>
-                  <p className={styles.smallBox__content__str__data}></p>
+                  <p className={styles.smallBox__content__str__data}>{data.work_format}</p>
                </div>
             </div>
          </div>
-         <div className={styles.card__description__smallBox}></div>
-         <div className={styles.card__description__bigBox}></div>
-         <div className={styles.card__description__bigBox}></div>
+         <div className={styles.smallBox}>
+            <div className={styles.smallBox__header }>
+               <h2 className={styles.smallBox__header__title }>Требования</h2>
+               <span className={styles.smallBox__header__period}></span>
+            </div>
+            <div className={styles.smallBox__content}>
+               {/* {data.qualification_requirements} */}
+               <p className={styles.smallBox__content__str}>— Аналитический склад ума;</p>
+               <p className={styles.smallBox__content__str}> — Основной стек: SQL, Hadoop/Spark/Hive, Confluence, JIRA, Другие СУБД</p>
+            </div>
+         </div>
+         <div className={styles.bigBox}>
+            <div className={styles.bigBox__header}>
+               <h2 className={styles.bigBox__header__title}>Обязанности</h2>
+               <span className={styles.bigBox__header__period}></span>
+            </div>
+            {/* {data.responsibilities} */}
+            <div className={styles.bigBox__content}>
+            — Работа с входящими бизнес-требованиями;<br></br>
+            — Поиск и профилирование источников данных;<br></br>
+            — Разработка прототипа витрины данных;<br></br>
+            — Оформление требований для разработки;<br></br>
+            — Тестирование разработанного функционала;<br></br>
+            — Формирование требований к качеству данных;<br></br>
+            — Выполнение функций 3ЛС по инцидентам<br></br>
+            </div>
+         </div>
+         <div className={styles.bigBox}>
+            <div className={styles.bigBox__header}>
+               <h2 className={styles.bigBox__header__title}>Условия</h2>
+               <span className={styles.bigBox__header__period}></span>
+            </div>
+            {/* {data.conditions} */}
+            <div className={styles.bigBox__content}>
+               — Оформление в штат по ТК РФ;<br></br>
+               — Годовой бонус по результатам работы;<br></br>
+               — Офис Поклонная ул., 3, корпус А, БЦ «Poklonka Place»;<br></br>
+               — Скидки от участников и партнеров Экосистемы;<br></br>
+               — Интересные, сложные, амбициозные задачи<br></br>
+            </div>
+         </div>
       </div>
    </div>
       

@@ -3,7 +3,8 @@
 
 .card {
    width: 710px;
-   height: 1365px;
+   height: fit-content;
+   // height: 1365px;
    padding: 32px;
    display: flex;
    flex-direction: column;
@@ -139,21 +140,20 @@
             width: 646px;
             height: 29px;
             display: flex;
+            align-items: center;
             gap: 8px;
             .smallBox__header__title  {
-               width: 201px;
+               width: fit-content;
                height: 29px;
+               white-space: nowrap;
                @include font(24px, $colorText, 500);
                line-height: 28.8px;
                text-align: left;
             }
             .smallBox__header__period {
-               width: 437px;
-               height: 0px;
-               border: 1px 0px 0px 0px;
-               opacity: 0px;
-               // angle: -180 deg;
-
+               width: 100%;
+               height: 0;
+               border: 1px solid $colorItemBorder;
             }
          }
          .smallBox__content {
@@ -184,8 +184,40 @@
             }
          }
       }
-      // .card__description__smallBox {}
-      // .card__description__bigBox {}
+      .bigBox {
+         width: 646px;
+         // height: 272px;
+         height: fit-content;
+         display: flex;
+         flex-direction: column;
+         gap: 20px;
+         .bigBox__header {
+            width: 646px;
+            height: 29px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            .bigBox__header__title {
+               width: 148px;
+               height: 29px;
+               @include font(24px, $colorText, 500);
+               line-height: 28.8px;
+               text-align: left;
+            }
+            .bigBox__header__period {
+               width: 490px;
+               height: 0;
+               border: 1px solid $colorItemBorder;
+            }
+         }
+         .bigBox__content {
+            width: 646px;
+            height: fit-content;
+            @include font(18px, $colorText, 400);
+            line-height: 25.2px;
+            text-align: left;
+         }
+      }
       // .card__description__bigBox {}
       // background-color: blue; responsibilities at work requirements at work
    }
