@@ -11,32 +11,6 @@ const EmployerCard = (props) => {
    const exp = "2 года"
    // const modeStep = useSelector(state => state.vacancies.modeStep);  {data.first_name}  {data.last_name} {data.job_title}
    
-   const host ='api.test.job.akatosphere.ru/';
-   async function getAllVacancies(){
-      const response = await fetch(`${host}vacancies/employer/`, { mode: 'no-cors', headers: { "Content-Type": "application/json", }});
-      if(!response.ok) {
-        throw new Error("Произошла ошибка");
-      } 
-      const data = response.json();
-      console.log(data);
-      return data;
-    }
-   //  getAllVacancies().then(data => console.log(data));
-
-   
-   // async function getAllVacancies(){
-   //    try {
-   //       const response = await fetch('api.test.job.akatosphere.ru/vacancies/employer/', { 
-   //          method: Get,
-   //          mode: 'no-cors',
-   //          headers: { "Content-Type": "application/json", }});
-   //       const json = await response.json();
-   //       console.log(json);
-   //    } catch (error) {
-   //       console.log(error);
-   //    }
-   // } 
-   // getAllVacancies().then(data => console.log(data));
     return(
       <div className={styles.card}>
          <div className={styles.card__header}>

@@ -84,30 +84,37 @@ const Support = () => {
     return newErrors.length === 0;
   }
 
+   const clearState = () => {
+      const getInput = document.getElementById("input");
+      const fileChosen = document.getElementById('file-chosen');
+      setMessage("");
+      getInput.value = '';
+      fileChosen.textContent = "Прикрепить файл"; 
+      setIsFileAdd(false);
+      setAddedFile(null);
+   }
+
   const handleClick = () => {
     const getInput = document.getElementById("input");
-    
+    const fileChosen = document.getElementById('file-chosen');
+
     const isValid = validateForm();
     if (isValid) {
-      //добавить сохранение данных в разные слайсы в зависимости от пользователя(employer/applicant)
+      //добавить сохранение данных в разные слайсы в зависимости от пользователя(employer/applicant) и очистить стэйт
       if(mode) {
         dispatch(updatePageApplicant(3, {  
           message,
           file: addedfile,
         }));
-        setMessage("");
-        getInput.value = '';
+        clearState();
       } else {
         dispatch(updatePageEmployer(4, {  
           message,
           file: addedfile,
         }));
-        setMessage("");
-        getInput.value = '';
+        clearState();
       }
-      }
-      
-      console.log("click");
+    }
     return isValid;
   }
 
@@ -123,6 +130,7 @@ const Support = () => {
           minlenght="50"
           maxLength="1001"
           rows="7"
+          value={message}
           onChange={(e) => {
             let message = e.target.value;
             message = message.replace(/\s{2,}/g, ' ');
@@ -136,10 +144,6 @@ const Support = () => {
             setMessage(message);
             validateForm(); 
           }}
-          // onChange={(e) => {
-          //   setMessage(e.target.value);
-          //   validateForm(); 
-          // }}
           className={errors.length>0 ? styles.errorInput : ""}
         />
           {errors.length>0 && (
