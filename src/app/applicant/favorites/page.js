@@ -6,6 +6,7 @@ import { vacanciesData } from '@/components/Account/CompanyVacancies/MockData';
 import VacancieDescription from '@/components/UI/Descriptions/VacancieDescription/VacancieDescription';
 import { useSelector } from 'react-redux';
 import { useEffect } from 'react';
+import ResumeDescription from '@/components/UI/Descriptions/ResumeDescriptions/ResumeDescriptions';
 
 export default function Favorites() {
   const currentCardId = useSelector(state => state.favPage.currentId);
@@ -29,7 +30,8 @@ export default function Favorites() {
             </div>}
         </aside>
         <div className={styles.container__content}>
-          {data ? <VacancieDescription /> 
+          {data ? <ResumeDescription />
+          // <VacancieDescription /> 
           : <div className={styles.container__content__Box}>
             <p className={styles.container__content__Box__message}>Добавьте вакансию в избранное, чтобы не потерять контакты</p>
           </div>}
