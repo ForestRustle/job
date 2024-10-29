@@ -9,10 +9,10 @@ const TokenRefresh = () => {
   const ACCESS_TOKEN_TIME = useCookieExpirationTime('access_token');
   const REFRESH_TOKEN_TIME = useCookieExpirationTime('refresh_token');
   console.log(
-    'Token ' + ACCESS_TOKEN,
-    'TokenTime ' + ACCESS_TOKEN_TIME,
-    'Token ' + REFRESH_TOKEN,
-    'TokenTime ' + REFRESH_TOKEN_TIME
+    'ACCESS_TOKEN ' + ACCESS_TOKEN,
+    'ACCESS_TOKEN_TIME ' + ACCESS_TOKEN_TIME,
+    'REFRESH_TOKEN ' + REFRESH_TOKEN,
+    'REFRESH_TOKEN_TIME ' + REFRESH_TOKEN_TIME
   );
   const dispatch = useDispatch();
   const refreshTimerRef = useRef(null);
