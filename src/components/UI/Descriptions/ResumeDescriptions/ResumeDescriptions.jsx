@@ -3,14 +3,11 @@
 import React from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import styles from '../VacancieDescription/VacancieDescription.module.scss';
-import { vacanciesData } from '@/components/Account/CompanyVacancies/MockData';
+import { resumeData } from '@/components/Account/CompanyVacancies/MockData';
 
 const ResumeDescription = () => {
-   const currentCardId = useSelector(state => state.favPage.currentId);
    
-   // const data = vacanciesData[0];
-   const dataItem = currentCardId ? vacanciesData[currentCardId] : vacanciesData[0];
-   const data = dataItem;
+   const data = resumeData[0];
    const exp = '1-3 года';
    
    return <div className={styles.card}>

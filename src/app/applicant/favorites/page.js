@@ -30,8 +30,7 @@ export default function Favorites() {
             </div>}
         </aside>
         <div className={styles.container__content}>
-          {data ? <ResumeDescription />
-          // <VacancieDescription /> 
+          {data ? <VacancieDescription /> 
           : <div className={styles.container__content__Box}>
             <p className={styles.container__content__Box__message}>Добавьте вакансию в избранное, чтобы не потерять контакты</p>
           </div>}
