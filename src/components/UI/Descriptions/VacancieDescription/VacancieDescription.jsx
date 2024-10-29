@@ -6,9 +6,8 @@ import styles from './VacancieDescription.module.scss';
 import { vacanciesData } from '@/components/Account/CompanyVacancies/MockData';
 
 const VacancieDescription = () => {
-   const dispatch = useDispatch();
    const data = vacanciesData[0];
-   const exp = '2 года';
+   const exp = '1-3 года';
    
    return <div className={styles.card}>
       <div className={styles.card__info}>
@@ -54,7 +53,7 @@ const VacancieDescription = () => {
             <div className={styles.smallBox__content}>
                <div className={styles.smallBox__content__str}>
                   <p className={styles.smallBox__content__str__title}>график</p>
-                  <p className={styles.smallBox__content__str__data}>{data.remote_is_available? "Удалённая работа" : `${data.work_format}`}</p>
+                  <p className={styles.smallBox__content__str__data}>{data.work_schedule}</p>
                </div>
                <div className={styles.smallBox__content__str}>
                   <p className={styles.smallBox__content__str__title}>формат</p>

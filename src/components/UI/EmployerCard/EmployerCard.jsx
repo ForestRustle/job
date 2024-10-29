@@ -1,18 +1,21 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import styles from './EmployerCard.module.scss';
+import { setCurrentId } from '@/store/favPageSlice';
 
 const EmployerCard = (props) => {
    const dispatch = useDispatch();
+   const currentCardId = useSelector(state => state.favPage.currentId);
+
    const data = props.item;
-   // console.log(data);
-   const exp = "2 года"
-   // const modeStep = useSelector(state => state.vacancies.modeStep);  {data.first_name}  {data.last_name} {data.job_title}
+   const exp = '1-3 года';
+
+   const hendleClick = (id) => dispatch(setCurrentId(id));
 
     return(
-      <div className={styles.card}>
+      <div className={`${styles.card} ${currentCardId===data.id ? styles.card_active : ''}`} onClick={() => hendleClick(data.id)}>
          <div className={styles.card__header}>
             <div className={styles.card__header__logo}>
                <img className={styles.card__header__logo__img} src={`${data.avatarUrl}`}  alt="avatar"/>

@@ -19,6 +19,7 @@ import progressSlice from "./progressSlice";
 import resumeDataSlice from "./resumeDataSlice";
 import vacancyDataReducer from "./vacancyDataSlice";
 import workPlaceSlice from "./workPlaceSlice";
+import favPageSlice from "./favPageSlice"
 
 import UserChatsSlice from './chatsSlice';
 
@@ -47,6 +48,7 @@ export const store = configureStore({
     vacancies: CompanyVacanciesSlice,
     citiesAndRegions: cityAndRegionSlice,
 
+    favPage: favPageSlice,
     userChats: UserChatsSlice,
   },
   devTools: true,
