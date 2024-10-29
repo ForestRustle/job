@@ -7,8 +7,7 @@ import ApplicantCard from "@/components/UI/ApplicantCard/ApplicantCard";
 import ResumeDescription from "@/components/UI/Descriptions/ResumeDescriptions/ResumeDescription";
 
 export default function SearchResume() {
-  const [showResponseModalAccount, setShowResponseModalAccount] =
-    useState(false);
+  
 
   return (
     <main className={styles.main}>
@@ -24,14 +23,7 @@ export default function SearchResume() {
         <div className={styles.content}>
           <ResumeDescription />
         </div>
-        {/* <button onClick={() => setShowResponseModalAccount(true)}>
-          SearchResume
-        </button>
-        {showResponseModalAccount && (
-          <ResponseModalForAccount
-            onClose={() => setShowResponseModalAccount(false)}
-          />
-        )} */}
+       
       </div>
     </main>
   );

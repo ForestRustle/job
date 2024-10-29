@@ -1,11 +1,14 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import styles from './ResumeDescription.module.scss';
 import { resumeData } from '@/components/Account/CompanyVacancies/MockData';
+import ResponseModalForAccount from '@/components/Response/ResponseModalForAccount/ResponseModalForAccount';
 
 const ResumeDescription = () => {
+   const [showResponseModalAccount, setShowResponseModalAccount] = useState(false);
+
    const getAge = (birthDate) => Math.floor((new Date() - new Date(birthDate).getTime()) / 3.15576e+10);
    const getExpPeriod = (start, end) => Math.floor(end - start);
    // Получаем данные с бэка (сейчас исп моковые)
@@ -81,17 +84,16 @@ const ResumeDescription = () => {
                   <p className={styles.head__extra__txt}>Опыт работы: {exp}</p>
                </div>
             </div>
-            <button className={styles.card__info__btn}>Пригласить</button>
+            <button className={styles.card__info__btn} onClick={() => setShowResponseModalAccount(true)}>Пригласить</button>
+            {showResponseModalAccount && (
+               <ResponseModalForAccount
+                  onClose={() => setShowResponseModalAccount(false)}
+               />
+            )}
          </div>
       </div>
 
       <div className={styles.card__description}>
-         
-         <p className={styles.card__description__info}>
-            {/* {data.description} */}
-            Мы ИТ-компания Экосистемы Сбера и работаем под брендом СберАналитика.
-         СберАналитика – это аналитическая платформа, продукты которой помогают нашим клиентам открывать и развивать бизнес, изучать конкурентов, управлять рисками и оценивать аудиторию.
-         На данный момент у нас открыта вакансия аналитик данных в команду, которая занимается страховыми и корпоративными продуктами. Продукт - витрины данных по продуктам управления благосостоянием</p>
          <div className={styles.smallBox}>
             <div className={styles.smallBox__header }>
                <h2 className={styles.smallBox__header__title}>График и формат</h2>
@@ -100,56 +102,50 @@ const ResumeDescription = () => {
             <div className={styles.smallBox__content}>
                <div className={styles.smallBox__content__str}>
                   <p className={styles.smallBox__content__str__title}>график</p>
-                  <p className={styles.smallBox__content__str__data}>{data.work_schedule}</p>
+                  <p className={styles.smallBox__content__str__data}>Любой, кроме вахты</p>
                </div>
                <div className={styles.smallBox__content__str}>
                   <p className={styles.smallBox__content__str__title}>формат</p>
-                  <p className={styles.smallBox__content__str__data}>{data.work_format}</p>
+                  <p className={styles.smallBox__content__str__data}>Полная, частичная занятость</p>
                </div>
             </div>
          </div>
          <div className={styles.smallBox}>
             <div className={styles.smallBox__header }>
-               <h2 className={styles.smallBox__header__title }>Требования</h2>
+               <h2 className={styles.smallBox__header__title }>Опыт работы</h2>
                <span className={styles.smallBox__header__period}></span>
             </div>
             <div className={styles.smallBox__content}>
-               {/* {data.qualification_requirements} */}
-               <p className={styles.smallBox__content__str}>— Аналитический склад ума;</p>
-               <p className={styles.smallBox__content__str}> — Основной стек: SQL, Hadoop/Spark/Hive, Confluence, JIRA, Другие СУБД</p>
-            </div>
-         </div>
-         <div className={styles.bigBox}>
-            <div className={styles.bigBox__header}>
-               <h2 className={styles.bigBox__header__title}>Обязанности</h2>
-               <span className={styles.bigBox__header__period}></span>
-            </div>
-            {/* {data.responsibilities} */}
-            <div className={styles.bigBox__content}>
-            — Работа с входящими бизнес-требованиями;<br></br>
-            — Поиск и профилирование источников данных;<br></br>
-            — Разработка прототипа витрины данных;<br></br>
-            — Оформление требований для разработки;<br></br>
-            — Тестирование разработанного функционала;<br></br>
-            — Формирование требований к качеству данных;<br></br>
-            — Выполнение функций 3ЛС по инцидентам<br></br>
-            </div>
-         </div>
-         <div className={styles.bigBox}>
-            <div className={styles.bigBox__header}>
-               <h2 className={styles.bigBox__header__title}>Условия</h2>
-               <span className={styles.bigBox__header__period}></span>
-            </div>
-            {/* {data.conditions} */}
-            <div className={styles.bigBox__content}>
-               — Оформление в штат по ТК РФ;<br></br>
-               — Годовой бонус по результатам работы;<br></br>
-               — Офис Поклонная ул., 3, корпус А, БЦ «Poklonka Place»;<br></br>
-               — Скидки от участников и партнеров Экосистемы;<br></br>
-               — Интересные, сложные, амбициозные задачи<br></br>
+            <div className={styles.smallBox__content__str}>
+                  <p className={styles.smallBox__content__str__title}>январь 2024 - настоящее время</p>
+                  <div className={styles.exp}>
+                     <div className={styles.exp__header}>
+                        <p className={styles.exp__title}>Экосистема Альфа</p>
+                        <p className={styles.exp__txt}>UI/UX дизайнер</p>
+                     </div>
+                     <div className={styles.exp__main}>
+                        <p className={styles.exp__main__title}>Обязанности</p>
+                        <p className={styles.exp__main__txt}>Разработка сервиса по поиску работы.
+                        Работа в коллективе из четырех дизайнеров, создание сайта с нуля по ТЗ заказчика</p>
+                     </div>
+                     <div className={styles.exp__main}>
+                        <p className={styles.exp__main__title}>Достижения</p>
+                        <p className={styles.exp__main__txt}>На основе исследований собран элементарный прототип
+                        Дизайн передан разработчикам</p>
+                     </div>
+                  </div>
+               </div>
             </div>
          </div>
       </div>
+       {/* <button onClick={() => setShowResponseModalAccount(true)}>
+          SearchResume
+        </button>
+        {showResponseModalAccount && (
+          <ResponseModalForAccount
+            onClose={() => setShowResponseModalAccount(false)}
+          />
+        )} */}
    </div>
       
 };
