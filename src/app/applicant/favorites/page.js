@@ -3,6 +3,7 @@ import styles from './page.module.scss';
 import Nav from '@/components/Nav/Nav';
 import { vacanciesData } from '@/components/Account/CompanyVacancies/MockData';
 import ApplicantCard from '@/components/UI/ApplicantCard/ApplicantCard';
+import VacancieDescription from '@/components/UI/Descriptions/VacancieDescription/VacancieDescription';
 
 export default function Favorites() {
     const data =  vacanciesData;
@@ -15,7 +16,7 @@ export default function Favorites() {
       </nav>
       <div className={styles.container}>
         <aside className={styles.container__aside}>
-          {data ? <><ApplicantCard /> 
+          {data ? <>
             {data.map((item, index) => {
             return <EmployerCard key={item.id} item={item}  />
             })}
@@ -25,7 +26,11 @@ export default function Favorites() {
             </div>}
         </aside>
         <div className={styles.container__content}>
-          <p className={styles.container__content__message}>Добавьте вакансию в избранное, чтобы не потерять контакты</p>
+          <VacancieDescription />
+          {/* <div className={styles.container__content__Box}>
+            <p className={styles.container__content__Box__message}>Добавьте вакансию в избранное, чтобы не потерять контакты</p>
+          </div> */}
+          
         </div>
       </div>
     </main>
