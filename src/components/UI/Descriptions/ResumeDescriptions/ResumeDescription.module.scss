@@ -8,114 +8,81 @@
    padding: 32px;
    display: flex;
    flex-direction: column;
-   gap: 32px;
+   gap: 40px;
    border-radius: 10px;
-   // background: $colorBackgroundForm;
-   
+   background: $colorBackgroundForm;
    .card__info {
       width: 646px;
-      height: 249px;
+      height: 212px;
       display: flex;
-      flex-direction: column;
-      gap: 32px;
-      padding-bottom: 24px;
-      .card__info__head {
-         width: 646px;
-         height: 147px;
-         display: flex;
-         flex-direction: column;
-         gap: 20px;
-         .title {
-            width: 646px;
-            height: 36px;
+      gap: 24px;
+      .card__info__img {
+         width: 172px;
+         height: 210px;
+         border-radius: 10px;
+      }
+      .card__info__data {
+         width: 450px;
+         height: 212px;
+         // gap: 24px;
+         .head {
+            width: 450px;
+            height: 142px;
             display: flex;
-            align-items: center;
-            gap: 20px;
-            .title__position {
-               width: 405px;
-               height: 36px;
-               @include font(30px, $colorText, 500);
-               line-height: 36px;
-               letter-spacing: 0.02em;
-
-               text-align: left;
-               white-space: nowrap;
-               overflow: hidden;
-               text-overflow: ellipsis;
-            }
-            .title__logo {
-               width: 221px;
-               height: 36px;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 24px;
+            .head__title {
+               width: 450px;
+               height: 72px;
                display: flex;
-               align-items: center;
-               gap: 8px;
-               .title__logo__img {
-                  width: 36px;
-                  height: 36px;
-               }
-               .title__logo__company {
-                  width: 145px;
+               flex-direction: column;
+               gap: 12px;
+               .head__title__name {
+                  width: 450px;
                   height: 24px;
                   @include font(20px, $colorText, 400);
                   line-height: 24px;
                   text-align: left;
-                  white-space: nowrap;
-                  overflow: hidden;
-                  text-overflow: ellipsis;
                }
-               .title__logo__chevron {
-                  width: 24px;
-                  height: 24px;
+               .head__title__position {
+                  width: 450px;
+                  height: 36px;
+                  @include font(30px, $colorText, 500);
+                  line-height: 36px;
+                  letter-spacing: 0.02em;
+                  text-align: left;
                }
             }
-         }
-         .extra {
-            width: 646px;
-            height: 91px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            .extra__box {
-               width: 646px;
-               height: 25px;
+            .head__extra {
+               width: 450px;
+               height: 54px;
                display: flex;
+               flex-direction: column;
                gap: 4px;
-               @include font(18px, $colorTextUnactive, 400);
-               line-height: 25.2px;
-               text-align: left;
-               .extra__box__img {
-                  width: 24px;
-                  height: 24px;
+               .head__extra__txt {
+                  width: 450px;
+                  height: 25px;
+                  @include font(18px, $colorTextUnactive, 400);
+                  font-weight: 400;
+                  line-height: 25.2px;
+                  text-align: left;
                }
             }
          }
-      }
-      .card__info__bottom {
-         width: 286px;
-         height: 70px;
-         display: flex;
-         align-items: center;
-         gap: 16px;
-         .card__info__bottom__btn {
+         .card__info__btn {
             all: unset;
             width: 224px;
             height: 46px;
-            padding: 12px 24px;
+            // padding: 12px 24px;
             border-radius: 10px;
             background: $colorButtonDark;
             @include font(20px, $colorTextLight, 400);
             line-height: 24px;
             text-align: center;
-            cursor: pointer;
-         }
-         .card__info__bottom__like {
-            width: 46px;
-            height: 46px;
-            padding: 11px;
-            border-radius: 10px;
-
          }
       }
+
    }
    .card__description {
       width: 646px;

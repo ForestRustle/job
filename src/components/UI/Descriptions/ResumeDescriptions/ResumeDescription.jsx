@@ -2,40 +2,86 @@
 
 import React from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import styles from '../VacancieDescription/VacancieDescription.module.scss';
+import styles from './ResumeDescription.module.scss';
 import { resumeData } from '@/components/Account/CompanyVacancies/MockData';
 
 const ResumeDescription = () => {
-   
+   const getAge = (birthDate) => Math.floor((new Date() - new Date(birthDate).getTime()) / 3.15576e+10);
+   const getExpPeriod = (start, end) => Math.floor(end - start);
+   // Получаем данные с бэка (сейчас исп моковые)
    const data = resumeData[0];
-   const exp = '1-3 года';
-   
+   // const exp = '1-3 года';
+   //Высчитываем возраст соискателя на сегодняшний день
+   const userAge = Number(getAge(data.birth_date));
+   // Назначаем функции для склонения слов год и месяц в отображении опыта работы
+   const getYearString = (x) => {
+      const count = x 
+      let result = "";
+
+      if(count >= 10 && count <= 20) {
+         result = "лет";
+         return result
+      }else {
+         const count = x % 10;
+         result = "";
+         if(count === 1) result = "год";
+         else {
+            if(count > 1 && count <= 4) result = "года";
+            else result = "лет";
+         }
+      return result
+   };
+      }
+      
+   const getMonthString = (x) => {
+      const count = x % 10;
+      let result = "";
+      if(count === 1) result = "месяц";
+      else {
+         if(count > 1 && count <= 4) result = "месяца";
+         else result = "месяцев";
+      }
+      return result
+   };
+
+   // Получаем года и месяцы опыта с округлением в меньшую сторону(в том числе отрицательные значения)
+   let expYears = Number(getExpPeriod(data.experience.start_year, data.experience.end_year));
+   let expMonths = Number(getExpPeriod(data.experience.start_mont, data.experience.end_month));
+   // Высчитываем опыт
+   const calcExp = (expYears, expMonths) => {
+      if(expMonths <= 0) {
+         expYears --;
+         expMonths = 12 + expMonths;
+         if(expMonths === 12) {
+            expYears ++;
+            expMonths = 0;
+            return [expYears, expMonths]
+         }
+         return [expYears, expMonths];
+      }
+      else return [expYears, expMonths];
+   }
+   //Создаём валидные строки для отображения возраста и опыта
+   let currentExpYear = calcExp(expYears, expMonths)[0] + " " + getYearString(calcExp(expYears, expMonths)[0]);
+   let currentExpMonth = calcExp(expYears, expMonths)[1] + " " + getMonthString(expMonths);
+   const exp = `${currentExpYear} ${currentExpMonth}`;
+   const ageString = `${userAge} ${getYearString(userAge)}`;
+
    return <div className={styles.card}>
       <div className={styles.card__info}>
-         <div className={styles.card__info__head}>
-            <div className={styles.title}>
-               <h3 className={styles.title__position}>{data.position}</h3>
-               <div className={styles.title__logo}>
-                  <img className={styles.title__logo__img} src={`${data.avatarUrl}`} alt='logo'/>
-                  <p className={styles.title__logo__company}>{data.employer}</p>
-                  <img className={styles.title__logo__chevron} src='/images/card/chevron.svg' alt='logo'/>
+         <img className={styles.card__info__img} src={`${data.photo}`} alt='avatar' />
+         <div className={styles.card__info__data}>
+            <div className={styles.head}>
+               <div className={styles.head__title}>
+                  <p className={styles.head__title__name}>{data.first_name} {data.last_name}</p>
+                  <p className={styles.head__title__position}>{data.job_title}</p>
+               </div>
+               <div className={styles.head__extra}>
+                  <p className={styles.head__extra__txt}>{data.city}, {ageString}</p>
+                  <p className={styles.head__extra__txt}>Опыт работы: {exp}</p>
                </div>
             </div>
-            <div className={styles.extra}>
-               <div className={styles.extra__box}>
-                  <img className={styles.extra__box__img} src="/images/card/location.svg" alt="location"/>
-                  <p className={styles.extra__box__title}>{data.city}, {data.address}</p>
-               </div>
-               <div className={styles.extra__box}>
-                  <img className={styles.extra__box__img} src="/images/card/experience.svg" alt="experience"/>
-                  <p className={styles.extra__box__title}>Опыт работы: {data.no_experience? "нет опыта" : exp}</p>
-               </div>
-               <p className={styles.extra__box}>Опубликовано вчера в 19:00</p>
-            </div>
-         </div>
-         <div className={styles.card__info__bottom}>
-            <button className={styles.card__info__bottom__btn}>Откликнуться</button>
-            <img className={styles.card__info__bottom__like} src='/images/card/hearts-fill.png' alt='like'/>
+            <button className={styles.card__info__btn}>Пригласить</button>
          </div>
       </div>
 

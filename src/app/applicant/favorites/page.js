@@ -6,7 +6,7 @@ import { vacanciesData } from '@/components/Account/CompanyVacancies/MockData';
 import VacancieDescription from '@/components/UI/Descriptions/VacancieDescription/VacancieDescription';
 import { useSelector } from 'react-redux';
 import { useEffect } from 'react';
-import ResumeDescription from '@/components/UI/Descriptions/ResumeDescriptions/ResumeDescriptions';
+import ResumeDescription from '@/components/UI/Descriptions/ResumeDescriptions/ResumeDescription';
 
 export default function Favorites() {
   const currentCardId = useSelector(state => state.favPage.currentId);
