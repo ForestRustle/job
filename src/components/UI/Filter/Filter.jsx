@@ -151,7 +151,7 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
   };
 
   useEffect(() => {
-    // console.log(activeWindow, filterDataForVacancy, filterDataForResume);
+    console.log(activeWindow, filterDataForVacancy, filterDataForResume);
   }, [activeWindow, filterDataForVacancy, filterDataForResume]);
   return (
     <div

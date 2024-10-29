@@ -12,7 +12,9 @@ const EmployerCard = (props) => {
    const data = props.item;
    const exp = '1-3 года';
 
-   const hendleClick = (id) => dispatch(setCurrentId(id));
+   const hendleClick = (id) => {
+      dispatch(setCurrentId(id))
+   };
 
     return(
       <div className={`${styles.card} ${currentCardId===data.id ? styles.card_active : ''}`} onClick={() => hendleClick(data.id)}>
@@ -35,7 +37,7 @@ const EmployerCard = (props) => {
             </div>
          </div>
          {/*   {data.salary.length > 0 ? `${data.salary} ₽` : "₽ по договоренности"}   */}
-         <h2 className={styles.card__salary}>{`${data.salary_to} - ${data.salary_from}`}</h2>
+         <h2 className={styles.card__salary}>{data.salary_to && data.salary_from? `${data.salary_to} - ${data.salary_from}`: "₽ по договоренности"}</h2>
    </div>
     )
 }
