@@ -211,7 +211,6 @@ const autorizationAndRegistrationSlice = createSlice({
     autorizationData: {
       email: null,
       password: null,
-      verified: '',
     },
     keys: {},
     isLoading: false,
@@ -277,11 +276,6 @@ const autorizationAndRegistrationSlice = createSlice({
     });
     //! post authorization
     builder.addCase(postAutorizationData.fulfilled, (state, action) => {
-      if (action.payload.legth === 2) {
-        state.autorizationData.verified = true;
-      } else {
-        state.autorizationData.verified = false;
-      }
       console.log('Post autorization');
     });
     builder.addCase(postAutorizationData.rejected, (state, action) => {

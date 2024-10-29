@@ -18,11 +18,14 @@ import {
   toggleAuthorization,
 } from '@/store/authorizationSlice';
 import { postAutorizationData } from '@/store/API/autorizationAndRegistrationSlice';
+import { useCookie } from '@/hooks/useCookie';
 
 // const testPasswordToautorization = 'testPass1234';
 
 const ModalLogIn = ({ open }) => {
   usePreventScroll(open);
+
+  const ACCESS_TOKEN = useCookie('access_token');
 
   const dispatch = useDispatch();
   const storeData = useSelector(
@@ -35,12 +38,12 @@ const ModalLogIn = ({ open }) => {
     password: '' || storeData.password,
   });
   useEffect(() => {
-    if (storeData.verified) {
+    if (ACCESS_TOKEN) {
       //! Нужна логика отображения - кто зашел: соискатель или работодатель
       dispatch(switchToAutorization());
       dispatch(hideModalLog());
     }
-  }, [storeData.verified]);
+  }, [ACCESS_TOKEN]);
   //ошибки
   const [errors, setErrors] = useState([]);
   const [passwordErrors, setPasswordErrors] = useState([]);
