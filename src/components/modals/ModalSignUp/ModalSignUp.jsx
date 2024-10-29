@@ -30,6 +30,8 @@ import {
 import {
   updateRegistrationData,
   updateAuthorizationData,
+  postApplicantData,
+  postEmployerData,
 } from '@/store/backend/autorizationAndRegistrationSlice';
 import Link from 'next/link';
 import FormOtp from '@/components/UI/Form/FormOtp/FormOtp';
@@ -672,6 +674,9 @@ const ModalSignUp = ({ open }) => {
                                 data: formData,
                               })
                             );
+                        showedPage.applicant
+                          ? dispatch(postApplicantData(formData))
+                          : dispatch(postEmployerData(formData));
                         dispatch(
                           updateRegistrationData({
                             nameKey: 'verify',
