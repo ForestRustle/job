@@ -78,7 +78,7 @@ const Support = () => {
     if (message && (!regex.test(message) ||
         !/[A-Za-zА-Яа-я]/.test(message))
     ) newErrors.push('Некорректное значение в поле');
-    if (message.length < 50) newErrors.push('Введите не менее 50 символов');
+    if (message.length < 49) newErrors.push('Введите не менее 50 символов');
     if (message.length > 1000) newErrors.push('Введите не более 1000 символов');
     
     setErrors(newErrors);
