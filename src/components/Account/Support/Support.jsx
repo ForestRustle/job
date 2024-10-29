@@ -8,16 +8,17 @@ import FormButtonSend from '@/components/UI/Form/FormButtonSend/FormButtonSend';
 import { updatePageApplicant } from '@/store/accountApplicantDataSlice';
 import { updatePageEmployer } from '@/store/accountEmployerDataSlice';
 import { errorFileFormat, errorFileSize } from '@/error';
+import Notification from '@/components/UI/Notification/Notification';
 
 const Support = () => {
   const page = useSelector((state) => state.page);
   const mode = useSelector(({ mode }) => mode); 
-  // console.log(mode);
   const dispatch = useDispatch();
   const [isFileAdd, setIsFileAdd] = useState(false);
   const [addedfile, setAddedFile] = useState(null);
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState([]);
+  const [showNotification, setShowNotification] = useState(false);
 
   const hendleChageMessage = (e) => {
     let message = e.target.value;
@@ -92,6 +93,7 @@ const Support = () => {
       fileChosen.textContent = "Прикрепить файл"; 
       setIsFileAdd(false);
       setAddedFile(null);
+      setShowNotification(true);
    }
 
   const handleClick = () => {
@@ -119,6 +121,14 @@ const Support = () => {
   }
 
   return <div className={styles.container}>
+        {showNotification && (
+        <div className={styles.notification}>
+          <Notification
+            text="Сообщение отправлено"
+            onClose={() => setShowNotification(false)}
+          />
+        </div>
+      )}
     <div className={styles.content}>
       <div className={styles.content__inputBox}>
         <label className={styles.content__inputBox__lable}>Отправить сообщение в службу поддержки</label>
