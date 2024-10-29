@@ -11,13 +11,14 @@ const EmployerCard = (props) => {
 
    const data = props.item;
    const exp = '1-3 года';
+   const index = props.index;
 
-   const hendleClick = (id) => {
-      dispatch(setCurrentId(id))
+   const hendleClick = (index) => {
+      dispatch(setCurrentId(index))
    };
 
     return(
-      <div className={`${styles.card} ${currentCardId===data.id ? styles.card_active : ''}`} onClick={() => hendleClick(data.id)}>
+      <div className={`${styles.card} ${currentCardId===index ? styles.card_active : ''}`} onClick={() => hendleClick(index)}>
          <div className={styles.card__header}>
             <div className={styles.card__header__logo}>
                <img className={styles.card__header__logo__img} src={`${data.avatarUrl}`}  alt="avatar"/>

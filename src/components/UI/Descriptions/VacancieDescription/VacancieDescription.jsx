@@ -6,7 +6,13 @@ import styles from './VacancieDescription.module.scss';
 import { vacanciesData } from '@/components/Account/CompanyVacancies/MockData';
 
 const VacancieDescription = () => {
-   const data = vacanciesData[0];
+   const currentCardId = useSelector(state => state.favPage.currentId);
+   // const currentCardId = useSelector(state => state.favPage.currentId);
+   // const dataItem = currentCardId? vacanciesData.filter(el => el.id === currentCardId) : [];   //для поиска через id
+   // const data = props.data;
+   
+   const dataItem = currentCardId ? vacanciesData[currentCardId] : vacanciesData[0];
+   const data = dataItem;
    const exp = '1-3 года';
    
    return <div className={styles.card}>

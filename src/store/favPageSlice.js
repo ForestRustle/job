@@ -2,7 +2,7 @@ import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
    allCards: [],
-  currentId: null,
+  currentId: 0,
 };
 
 const favPageSlice = createSlice({
