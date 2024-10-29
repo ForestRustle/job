@@ -7,7 +7,6 @@ import ApplicantCard from "@/components/UI/ApplicantCard/ApplicantCard";
 import ResumeDescription from "@/components/UI/Descriptions/ResumeDescriptions/ResumeDescription";
 
 export default function SearchResume() {
-  
 
   return (
     <main className={styles.main}>
