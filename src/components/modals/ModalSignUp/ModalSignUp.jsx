@@ -34,6 +34,7 @@ import {
   postEmployerData,
   postVerifyData,
   postResendEmailData,
+  postAutorizationData,
 } from '@/store/API/autorizationAndRegistrationSlice';
 import Link from 'next/link';
 import FormOtp from '@/components/UI/Form/FormOtp/FormOtp';
@@ -138,13 +139,26 @@ const ModalSignUp = ({ open }) => {
     }
   }, [formData]);
 
-  //!для проверки кода
+  //!для проверки кода и авторизации
   useEffect(() => {
     setErrorOtp(false);
     if (storeData.verify.otp !== null) {
       if (storeData.verify.otp.length === 4) {
         dispatch(postVerifyData(formData));
         if (storeData.verified) {
+          showedPage.applicant
+            ? dispatch(
+                postAutorizationData({
+                  email: storeData.applicant.email,
+                  password: storeData.applicant.password,
+                })
+              )
+            : dispatch(
+                postAutorizationData({
+                  email: storeData.employer.email,
+                  password: storeData.employer.password,
+                })
+              );
           setShowedPage((prev) => ({
             ...prev,
             step2: false,
