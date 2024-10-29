@@ -5,7 +5,7 @@ export default function Vacancy() {
   return (
     <main className={styles.main}>
       <nav className={styles.nav}>
-        <Nav page="Вакансия" isChatAboutVacancy={true} />
+        <Nav page="Вакансии компании" isChatAboutVacancy={true} />
       </nav>
       <div className={styles.container}>
         <aside>Асайд</aside>

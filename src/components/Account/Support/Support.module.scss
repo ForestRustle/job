@@ -8,6 +8,12 @@
   flex-direction: column;
   gap: 32px;
 }
+.notification {
+  z-index: 20;
+  position: absolute;
+  top: 128px;
+  right: 13vw;
+}
 .content {
   width: 752px;
   height: fit-content;

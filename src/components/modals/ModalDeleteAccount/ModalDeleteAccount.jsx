@@ -1,33 +1,33 @@
+'use client';
+
 import React, { useState } from 'react';
 import usePreventScroll from '../../../hooks/usePreventScroll';
 import FormCheckbox from '../../UI/Form/FormCheckbox/FormCheckbox'; 
 import styles from './ModalDeleteAccount.module.scss';
 
-const ModalDeleteAccount = ({ open, handleClose, handleNext }) => {
+const ModalDeleteAccount = ({ open, handleClose, handleNext, mode, goToSupport }) => {
   usePreventScroll(open);
 
   const [currentPassword, setCurrentPassword] = useState('');
   const [isConfirmed, setIsConfirmed] = useState(false);
   const [showNewPassword, setShowNewPassword] = useState(false);
-  const [error, setError] = useState(''); 
-  const correctPassword = 'testPassword123'; 
+  const [error, setError] = useState('');
+  const correctPassword = 'testPassword123';
 
   const handleModalClose = () => {
-    setShowNewPassword(false); 
-    setCurrentPassword(''); 
-    setError(''); 
-    handleClose(); 
+    setShowNewPassword(false);
+    setCurrentPassword('');
+    setError('');
+    handleClose();
   };
-
-  if (!open) return null;
 
   const handlePasswordChange = (event) => {
     setCurrentPassword(event.target.value);
-    setError(''); 
+    setError('');
   };
 
   const handleCheckboxChange = (event) => {
-    setIsConfirmed(event.target.checked); 
+    setIsConfirmed(event.target.checked);
   };
 
   const toggleNewPasswordVisibility = () => {
@@ -39,12 +39,20 @@ const ModalDeleteAccount = ({ open, handleClose, handleNext }) => {
   const handleDeleteAccount = () => {
     if (currentPassword === correctPassword) {
       setError('');
-      handleModalClose(); 
-      handleNext(); 
+      handleModalClose();
+      handleNext();
     } else {
-      setError('Неверный пароль'); 
+      setError('Неверный пароль');
     }
   };
+
+  const handleSupportClick = (e) => {
+    e.preventDefault();
+    handleModalClose();
+    goToSupport(); 
+  };
+
+  if (!open) return null;
 
   return (
     <div className={styles.modal_overlay}>
@@ -52,7 +60,7 @@ const ModalDeleteAccount = ({ open, handleClose, handleNext }) => {
         <h2 className={styles.modal_title}>Удалить аккаунт</h2>
         <div className={styles.modal_content}>
           <p className={styles.modal_content_text}>
-            Вы можете решить Ваш вопрос через <a href="">поддержку</a>
+            Вы можете решить Ваш вопрос через <a href="" onClick={handleSupportClick}>поддержку</a>
           </p>
 
           <div className={styles.modal_input_group}>
@@ -107,4 +115,3 @@ const ModalDeleteAccount = ({ open, handleClose, handleNext }) => {
 };
 
 export default ModalDeleteAccount;
-

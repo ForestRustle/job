@@ -20,6 +20,7 @@ import {
 import {
   errorChoice,
   errorEmailFormat,
+  errorEmpty,
   errorMaxSymbols,
   errorMinSymbols,
   errorPhoneFormat,
@@ -122,7 +123,9 @@ const MainInfo = () => {
 
   const handleDateChange = (date) => {
     // Clear errors related to the date
-    const updatedErrors = errors.filter((error) => error.id !== 'date');
+    const updatedErrors = errors.filter(
+      (error) => error.id !== 'date' && error.id !== 'errorDate'
+    );
     setErrors(updatedErrors);
     setErrorDate({ day: '', month: '', year: '' });
     setFormData((prevFormData) => ({
@@ -136,7 +139,9 @@ const MainInfo = () => {
         ...prevFormData,
         birthDate: storeDate.date,
       }));
-      const updatedErrors = errors.filter((error) => error.id !== 'date');
+      const updatedErrors = errors.filter(
+        (error) => error.id !== 'date' && error.id !== 'errorDate'
+      );
       setErrors(updatedErrors);
       setErrorDate({ day: '', month: '', year: '' });
     }
@@ -267,6 +272,11 @@ const MainInfo = () => {
         text: errorSymbol + ': подряд два тире',
         // text: 'Некорректное значение в поле: подряд два тире',
       });
+    } else if (formData.email.includes('..')) {
+      newErrors.push({
+        id: 'email',
+        text: errorSymbol + ': подряд две точки',
+      });
     } else if (formData.email.includes('__')) {
       newErrors.push({
         id: 'email',
@@ -323,11 +333,34 @@ const MainInfo = () => {
     }
 
     //дата
+    if (formData.birthDate === null || formData.birthDate === '') {
+      setErrorDate((prevDate) => ({
+        ...prevDate,
+        day: 'errorDay',
+        month: 'errorMonth',
+        year: 'errorYear',
+      }));
+      newErrors.push({
+        id: 'errorDate',
+        text: errorEmpty,
+      });
+    } else {
+      setErrorDate((prevDate) => ({
+        ...prevDate,
+        day: '',
+        month: '',
+        year: '',
+      }));
+    }
     if (storeDate.dateObject.day === null || storeDate.dateObject.day === '') {
       setErrorDate((prevDate) => ({
         ...prevDate,
         day: 'errorDay',
       }));
+      newErrors.push({
+        id: 'errorDate',
+        text: errorEmpty,
+      });
     } else {
       setErrorDate((prevDate) => ({
         ...prevDate,
@@ -342,6 +375,10 @@ const MainInfo = () => {
         ...prevDate,
         month: 'errorMonth',
       }));
+      newErrors.push({
+        id: 'errorDate',
+        text: errorEmpty,
+      });
     } else {
       setErrorDate((prevDate) => ({
         ...prevDate,
@@ -356,6 +393,10 @@ const MainInfo = () => {
         ...prevDate,
         year: 'errorYear',
       }));
+      newErrors.push({
+        id: 'errorDate',
+        text: errorEmpty,
+      });
     } else {
       setErrorDate((prevDate) => ({
         ...prevDate,
@@ -386,6 +427,10 @@ const MainInfo = () => {
           month: 'errorMonth',
           year: 'errorYear',
         }));
+        newErrors.push({
+          id: 'errorDate',
+          text: errorEmpty,
+        });
       } else {
         const birthDate = storeDate.date;
         // Используем обновленное значение немедленно

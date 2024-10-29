@@ -1,4 +1,5 @@
 export const errorEmpty = `Заполните поле`;
+// export const errorEmpty = '';
 
 export const errorMinSymbols = (amount) => {
   return `Введите не менее ${amount} символов`;

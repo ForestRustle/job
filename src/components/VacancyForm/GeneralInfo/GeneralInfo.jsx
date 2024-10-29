@@ -438,7 +438,7 @@ const GeneralInfo = () => {
               <FormInput
                 // limit="до"
                 id="salary"
-                type="salaryMax"
+                type="number"
                 inputName="salaryMax"
                 placeholder="до, &#x20bd;"
                 // placeholder=", &#x20bd;"

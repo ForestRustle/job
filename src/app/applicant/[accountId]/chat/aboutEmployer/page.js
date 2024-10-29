@@ -6,7 +6,7 @@ export default function aboutEmployer() {
   return (
     <main className={styles.main}>
       <nav className={styles.nav}>
-        <Nav page="Вакансия" isChatAboutCompany={true} />
+        <Nav page="О компании" isChatAboutCompany={true} />
       </nav>
       <div>
         {/* <aside>Асайд</aside>

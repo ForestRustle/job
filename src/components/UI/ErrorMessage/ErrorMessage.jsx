@@ -1,10 +1,14 @@
 import styles from './ErrorMessage.module.scss';
 
-const ErrorMessage = ({ noimg, text }) => {
+const ErrorMessage = ({ noimg, text, center, biggerText }) => {
   return (
     <>
       {text !== '' ? (
-        <div className={`${styles.errorbox} ${styles.errorMessage}`}>
+        <div
+          className={`${styles.errorbox} ${styles.errorMessage} ${
+            center && styles.center
+          } ${biggerText && styles.biggerText}`}
+        >
           {noimg ? null : (
             <img
               className={styles.errorimg}
@@ -12,7 +16,13 @@ const ErrorMessage = ({ noimg, text }) => {
               alt="error"
             />
           )}
-          <div className={styles.errortext}>{text}</div>
+          <div
+            className={`${styles.errortext} ${center && styles.center} ${
+              biggerText && styles.biggerText
+            }`}
+          >
+            {text}
+          </div>
         </div>
       ) : null}
     </>
