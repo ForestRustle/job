@@ -17,13 +17,8 @@ const UserMode = () => {
   const ACCESS_TOKEN = useCookie('access_token');
   const REFRESH_TOKEN = useCookie('refresh_token');
   const user_id = useUserId('access_token');
+
   useEffect(() => {
-    if (typeof window === 'undefined') return;
-    if (!ACCESS_TOKEN || !REFRESH_TOKEN) {
-      return;
-    }
-    dispatch(getApplicantData(user_id));
-    dispatch(getEmployerData(user_id));
     if (userData.applicant.user.email) {
       dispatch(switchToApplicant());
       dispatch(switchToAutorization());
@@ -32,7 +27,17 @@ const UserMode = () => {
       dispatch(switchToEmployer());
       dispatch(switchToAutorization());
     }
+  }, [userData.applicant.user.email, userData.employer.user.email]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (!ACCESS_TOKEN || !REFRESH_TOKEN) {
+      return;
+    }
+    dispatch(getApplicantData(user_id));
+    dispatch(getEmployerData(user_id));
   }, [ACCESS_TOKEN, REFRESH_TOKEN]);
+
   return null;
 };
 
