@@ -22,7 +22,8 @@ import CompanyVacanciesSlice from './CompanyVacanciesSlice';
 import registrationSlice from './registrationSlice';
 import UserChatsSlice from './chatsSlice';
 import cityAndRegionSlice from './cityAndRegionSlice';
-import autorizationAndRegistrationSlice from './API/autorizationAndRegistrationSlice';
+import autorizationAndRegistrationSlice from './backend/autorizationAndRegistrationSlice';
+import favPageSlice from './favPageSlice';
 import accountUserSlice from './API/accountUserSlice';
 
 export const store = configureStore({
@@ -49,6 +50,7 @@ export const store = configureStore({
     vacancies: CompanyVacanciesSlice,
     citiesAndRegions: cityAndRegionSlice,
 
+    favPage: favPageSlice,
     userChats: UserChatsSlice,
 
     registration: registrationSlice,
