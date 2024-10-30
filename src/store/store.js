@@ -23,6 +23,7 @@ import registrationSlice from './registrationSlice';
 import UserChatsSlice from './chatsSlice';
 import cityAndRegionSlice from './cityAndRegionSlice';
 import autorizationAndRegistrationSlice from './backend/autorizationAndRegistrationSlice';
+import favPageSlice from './favPageSlice'
 
 export const store = configureStore({
   reducer: {
@@ -48,6 +49,7 @@ export const store = configureStore({
     vacancies: CompanyVacanciesSlice,
     citiesAndRegions: cityAndRegionSlice,
 
+    favPage: favPageSlice,
     userChats: UserChatsSlice,
 
     registration: registrationSlice,
