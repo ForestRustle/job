@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import styles from './ResumeDescription.module.scss';
 import { resumeData } from '@/components/Account/CompanyVacancies/MockData';
-import ResponseModalForAccount from '@/components/Response/ResponseModalForAccount/ResponseModalForAccount';
+import ResponseModalForEmployer from '@/components/Response/ResponseModalForEmployer/ResponseModalForEmployer';
 
 const ResumeDescription = () => {
    const [showResponseModalAccount, setShowResponseModalAccount] = useState(false);
@@ -86,7 +86,7 @@ const ResumeDescription = () => {
             </div>
             <button className={styles.card__info__btn} onClick={() => setShowResponseModalAccount(true)}>Пригласить</button>
             {showResponseModalAccount && (
-               <ResponseModalForAccount
+               <ResponseModalForEmployer
                   onClose={() => setShowResponseModalAccount(false)}
                />
             )}

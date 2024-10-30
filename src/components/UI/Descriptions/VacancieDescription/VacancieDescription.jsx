@@ -1,11 +1,13 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import styles from './VacancieDescription.module.scss';
 import { vacanciesData } from '@/components/Account/CompanyVacancies/MockData';
+import ResponseModalForAccount from '@/components/Response/ResponseModalForAccount/ResponseModalForAccount';
 
 const VacancieDescription = () => {
+   const [showResponseModalAccount, setShowResponseModalAccount] = useState(false);
    const currentCardId = useSelector(state => state.favPage.currentId);
    // const currentCardId = useSelector(state => state.favPage.currentId);
    // const dataItem = currentCardId? vacanciesData.filter(el => el.id === currentCardId) : [];   //для поиска через id
@@ -39,8 +41,13 @@ const VacancieDescription = () => {
             </div>
          </div>
          <div className={styles.card__info__bottom}>
-            <button className={styles.card__info__bottom__btn}>Откликнуться</button>
+            <button className={styles.card__info__bottom__btn} onClick={() => setShowResponseModalAccount(true)}>Откликнуться</button>
             <img className={styles.card__info__bottom__like} src='/images/card/hearts-fill.png' alt='like'/>
+            {showResponseModalAccount && (
+               <ResponseModalForAccount
+                  onClose={() => setShowResponseModalAccount(false)}
+               />
+            )}
          </div>
       </div>
 
