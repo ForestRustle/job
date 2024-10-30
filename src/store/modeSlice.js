@@ -12,14 +12,12 @@ export const modeSlice = createSlice({
         return true;
       }
       return state;
-      // return true;
     },
     switchToEmployer: (state) => {
       if (state === true) {
         return false;
       }
       return state;
-      // return false;
     },
   },
 });
