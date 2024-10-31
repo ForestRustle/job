@@ -37,9 +37,12 @@ const ModalLogIn = ({ open }) => {
     email: '' || storeData.email,
     password: '' || storeData.password,
   });
+  if (ACCESS_TOKEN) {
+    dispatch(switchToAutorization());
+    dispatch(hideModalLog());
+  }
   useEffect(() => {
     if (ACCESS_TOKEN) {
-      //! Нужна логика отображения - кто зашел: соискатель или работодатель
       dispatch(switchToAutorization());
       dispatch(hideModalLog());
     }

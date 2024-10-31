@@ -8,6 +8,7 @@ import {
 } from '@/store/API/accountUserSlice';
 import { switchToApplicant, switchToEmployer } from '@/store/modeSlice';
 import { switchToAutorization } from '@/store/authorizationSlice';
+import Cookies from 'js-cookie';
 
 const UserMode = () => {
   const userData = useSelector((state) => {
@@ -20,10 +21,20 @@ const UserMode = () => {
 
   useEffect(() => {
     if (userData.applicant.user.email) {
+      Cookies.set('user_mode', 'applicant', {
+        expires: 7,
+        secure: true,
+        sameSite: 'strict',
+      });
       dispatch(switchToApplicant());
       dispatch(switchToAutorization());
     }
     if (userData.employer.user.email) {
+      Cookies.set('user_mode', 'employer', {
+        expires: 7,
+        secure: true,
+        sameSite: 'strict',
+      });
       dispatch(switchToEmployer());
       dispatch(switchToAutorization());
     }
