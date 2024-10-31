@@ -27,6 +27,7 @@ const ModalLogIn = ({ open }) => {
 
   const ACCESS_TOKEN = useCookie('access_token');
 
+  const [submit, setSubmit] = useState(false);
   const dispatch = useDispatch();
   const storeData = useSelector(
     ({ autorizationAndRegistration }) =>
@@ -37,16 +38,24 @@ const ModalLogIn = ({ open }) => {
     email: '' || storeData.email,
     password: '' || storeData.password,
   });
-  if (ACCESS_TOKEN) {
-    dispatch(switchToAutorization());
-    dispatch(hideModalLog());
-  }
+  // if (ACCESS_TOKEN) {
+  //   dispatch(switchToAutorization());
+  //   dispatch(hideModalLog());
+  // }
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (validateForm()) {
+      dispatch(postAutorizationData(formData));
+    }
+    setSubmit(true);
+  };
   useEffect(() => {
     if (ACCESS_TOKEN) {
       dispatch(switchToAutorization());
       dispatch(hideModalLog());
+      setSubmit(false);
     }
-  }, [ACCESS_TOKEN]);
+  }, [ACCESS_TOKEN, submit]);
   //ошибки
   const [errors, setErrors] = useState([]);
   const [passwordErrors, setPasswordErrors] = useState([]);
@@ -150,7 +159,7 @@ const ModalLogIn = ({ open }) => {
           <h2 className={styles.modal_title}>Вход</h2>
         </div>
         <div className={styles.modal_wrap}>
-          <form className={styles.modal_content}>
+          <form className={styles.modal_content} onSubmit={handleSubmit}>
             <div className={styles.inputWrapper}>
               <FormInput
                 id="email"
@@ -181,15 +190,7 @@ const ModalLogIn = ({ open }) => {
               biggerErrorText={true}
             />
 
-            <button
-              className={styles.btn}
-              onClick={(e) => {
-                e.preventDefault();
-                if (validateForm()) {
-                  dispatch(postAutorizationData(formData));
-                }
-              }}
-            >
+            <button className={styles.btn} onClick={handleSubmit}>
               Войти
             </button>
           </form>

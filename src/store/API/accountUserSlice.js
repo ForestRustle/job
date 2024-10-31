@@ -4,6 +4,7 @@ import { path } from './path';
 
 const ACCESS_TOKEN = useCookie('access_token');
 
+//! get
 export const getApplicantData = createAsyncThunk(
   'accountUser/getApplicantData',
   async (user_id, thunkAPI) => {
@@ -53,6 +54,124 @@ export const getEmployerData = createAsyncThunk(
       const employerData = await response.json();
       console.log(response, employerData);
       return employerData;
+    } catch (error) {
+      console.error('Get data error:', error);
+      return thunkAPI.rejectWithValue({ message: error.message });
+    }
+  }
+);
+//! patch
+export const patchApplicantData = createAsyncThunk(
+  'accountUser/patchApplicantData',
+  async ({ user_id, data }, thunkAPI) => {
+    try {
+      const response = await fetch(`${path}/applicant/${user_id}/`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${ACCESS_TOKEN}`,
+        },
+        body: JSON.stringify(data),
+      });
+      console.log('Response status:', response.status);
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.log('Error response:', errorText);
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const applicantData = await response.json();
+      console.log(response, applicantData);
+      return applicantData;
+    } catch (error) {
+      console.error('Get data error:', error);
+      return thunkAPI.rejectWithValue({ message: error.message });
+    }
+  }
+);
+
+export const patchEmployerData = createAsyncThunk(
+  'accountUser/patchEmployerData',
+  async ({ user_id, data }, thunkAPI) => {
+    try {
+      const response = await fetch(`${path}/employer/${user_id}/`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${ACCESS_TOKEN}`,
+        },
+        body: JSON.stringify(data),
+      });
+      console.log('Response status:', response.status);
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.log('Error response:', errorText);
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const employerData = await response.json();
+      console.log(response, employerData);
+      return employerData;
+    } catch (error) {
+      console.error('Get data error:', error);
+      return thunkAPI.rejectWithValue({ message: error.message });
+    }
+  }
+);
+//! delete
+export const deleteApplicantData = createAsyncThunk(
+  'accountUser/deleteApplicantData',
+  async ({ user_id, data }, thunkAPI) => {
+    try {
+      const response = await fetch(`${path}/applicant/${user_id}/delete/`, {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${ACCESS_TOKEN}`,
+        },
+        body: JSON.stringify(data),
+      });
+      console.log('Response status:', response.status);
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.log('Error response:', errorText);
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      console.log('User was deleted');
+      return;
+    } catch (error) {
+      console.error('Get data error:', error);
+      return thunkAPI.rejectWithValue({ message: error.message });
+    }
+  }
+);
+
+export const deleteEmployerData = createAsyncThunk(
+  'accountUser/deleteEmployerData',
+  async (user_id, thunkAPI) => {
+    try {
+      const response = await fetch(`${path}/employer/${user_id}/delete/`, {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${ACCESS_TOKEN}`,
+        },
+        body: JSON.stringify(data),
+      });
+      console.log('Response status:', response.status);
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.log('Error response:', errorText);
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      console.log('User was deleted');
+      return;
     } catch (error) {
       console.error('Get data error:', error);
       return thunkAPI.rejectWithValue({ message: error.message });
@@ -120,7 +239,51 @@ const accountUserSlice = createSlice({
       console.log('Fail to get user data');
     });
     //!patch
+    builder.addCase(patchApplicantData.pending, (state, action) => {
+      state.isLoading = true;
+    });
+    builder.addCase(patchApplicantData.fulfilled, (state, action) => {
+      state.isLoading = false;
+      state.applicant = action.payload;
+    });
+    builder.addCase(patchApplicantData.rejected, (state, action) => {
+      state.isLoading = false;
+      console.log('Fail to get user data');
+    });
+    builder.addCase(patchEmployerData.pending, (state, action) => {
+      state.isLoading = true;
+    });
+    builder.addCase(patchEmployerData.fulfilled, (state, action) => {
+      state.isLoading = false;
+      state.employer = action.payload;
+    });
+    builder.addCase(patchEmployerData.rejected, (state, action) => {
+      state.isLoading = false;
+      console.log('Fail to get user data');
+    });
     //!Delete
+    builder.addCase(deleteApplicantData.pending, (state, action) => {
+      state.isLoading = true;
+    });
+    builder.addCase(deleteApplicantData.fulfilled, (state, action) => {
+      state.isLoading = false;
+      state.applicant = action.payload;
+    });
+    builder.addCase(deleteApplicantData.rejected, (state, action) => {
+      state.isLoading = false;
+      console.log('Fail to get user data');
+    });
+    builder.addCase(deleteEmployerData.pending, (state, action) => {
+      state.isLoading = true;
+    });
+    builder.addCase(deleteEmployerData.fulfilled, (state, action) => {
+      state.isLoading = false;
+      state.employer = action.payload;
+    });
+    builder.addCase(deleteEmployerData.rejected, (state, action) => {
+      state.isLoading = false;
+      console.log('Fail to get user data');
+    });
   },
 });
 
