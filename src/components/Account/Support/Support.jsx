@@ -7,6 +7,8 @@ import FormInput from '@/components/UI/Form/FormText/FormText';
 import FormButtonSend from '@/components/UI/Form/FormButtonSend/FormButtonSend';
 import { updatePageApplicant } from '@/store/accountApplicantDataSlice';
 import { updatePageEmployer } from '@/store/accountEmployerDataSlice';
+import { errorFileFormat, errorFileSize } from '@/error';
+import Notification from '@/components/UI/Notification/Notification';
 
 const Support = () => {
   const page = useSelector((state) => state.page);
@@ -16,15 +18,43 @@ const Support = () => {
   const [addedfile, setAddedFile] = useState(null);
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState([]);
+  const [showNotification, setShowNotification] = useState(false);
+
+  const hendleChageMessage = (e) => {
+    let message = e.target.value;
+    message = message.replace(/\s{2,}/g, ' ');
+    if (message.startsWith(' ')) {
+      message = message.slice(1);
+    }
+    if (message.length > 0) {
+      message =
+      message[0].toUpperCase() + message.slice(1);
+    }
+    setMessage(message);
+    validateForm(); 
+  }
 
   const handleAddFile = (e) => {
     const file = e.target.files[0];
     const fileChosen = document.getElementById('file-chosen');
     setAddedFile(null);
-    fileChosen.textContent = "Прикрепить файл";
+
+    const validTypes = [
+      'image/jpeg',
+      'image/jpg',
+      'image/png',
+    ];
+
+    fileChosen.textContent = "Прикрепить файл"; 
     if (file.size > 5 * 1024 * 1024) {
       setIsFileAdd(false);
-      alert('Файл должен быть не более 5МБ');
+      alert(errorFileSize(5));
+      return;
+    }
+    if (!validTypes.includes(file.type)) {
+      console.log(Boolean(validTypes.includes(file.type)));
+      setIsFileAdd(false);
+      alert(errorFileFormat);
       return;
     }
     else {
@@ -48,45 +78,80 @@ const Support = () => {
     if (message && (!regex.test(message) ||
         !/[A-Za-zА-Яа-я]/.test(message))
     ) newErrors.push('Некорректное значение в поле');
-    if (message.length < 50) newErrors.push('Введите не менее 50 символов');
+    if (message.length < 49) newErrors.push('Введите не менее 50 символов');
     if (message.length > 1000) newErrors.push('Введите не более 1000 символов');
     
     setErrors(newErrors);
     return newErrors.length === 0;
   }
 
+   const clearState = () => {
+      const getInput = document.getElementById("input");
+      const fileChosen = document.getElementById('file-chosen');
+      setMessage("");
+      getInput.value = '';
+      fileChosen.textContent = "Прикрепить файл"; 
+      setIsFileAdd(false);
+      setAddedFile(null);
+      setShowNotification(true);
+   }
+
   const handleClick = () => {
+    const getInput = document.getElementById("input");
+    const fileChosen = document.getElementById('file-chosen');
+
     const isValid = validateForm();
     if (isValid) {
-      //добавить сохранение данных в разные слайсы в зависимости от пользователя(employer/applicant)
+      //добавить сохранение данных в разные слайсы в зависимости от пользователя(employer/applicant) и очистить стэйт
       if(mode) {
         dispatch(updatePageApplicant(3, {  
           message,
           file: addedfile,
         }));
+        clearState();
       } else {
         dispatch(updatePageEmployer(4, {  
           message,
           file: addedfile,
         }));
+        clearState();
       }
-      }
+    }
     return isValid;
   }
 
   return <div className={styles.container}>
+        {showNotification && (
+        <div className={styles.notification}>
+          <Notification
+            text="Сообщение отправлено"
+            onClose={() => setShowNotification(false)}
+          />
+        </div>
+      )}
     <div className={styles.content}>
       <div className={styles.content__inputBox}>
         <label className={styles.content__inputBox__lable}>Отправить сообщение в службу поддержки</label>
         <FormInput 
+          id="input"
           type="text"
           placeholder="Введите не менее 50 символов"
           name="support"
           minlenght="50"
           maxLength="1001"
           rows="7"
+          value={message}
           onChange={(e) => {
-            setMessage(e.target.value);
+            let message = e.target.value;
+            message = message.replace(/\s{2,}/g, ' ');
+            if (message.startsWith(' ')) {
+              message = message.slice(1);
+            }
+            if (message.length > 0) {
+              message =
+              message[0].toUpperCase() + message.slice(1);
+            }
+            setMessage(message);
             validateForm(); 
           }}
           className={errors.length>0 ? styles.errorInput : ""}
@@ -95,17 +160,17 @@ const Support = () => {
             <p className={styles.error}>{errors[0]}</p>
           )}
       </div>
-        <div className={styles.content__addBox}>
-          <input className={styles.content__addBox__btn} 
-                type="file" 
-                id='add-button'
-                hidden
-                accept=".pdf, .doc, .docx, .jpg, .jpeg, .png"
-                onChange={(e) => handleAddFile(e)}
-           />
-          <label htmlFor="add-button" id="file-chosen" className={styles.content__addBox__btn_label}>Прикрепить файл</label>
-          <p className={styles.content__addBox__p}>{isFileAdd ? (<img src='../../../images/form/delete.svg' className={styles.content__addBox__btn_del}  onClick={hendleDelFile}/>) : "jpg, png, не более 5 Мб" }</p>
-        </div>
+      <div className={styles.content__addBox}>
+        <input className={styles.content__addBox__btn} 
+              type="file" 
+              id='add-button'
+              hidden
+              accept=".jpeg, .png"
+              onChange={(e) => handleAddFile(e)}
+         />
+        <label htmlFor="add-button" id="file-chosen" className={styles.content__addBox__btn_label}>Прикрепить файл</label>
+        <p className={styles.content__addBox__p}>{isFileAdd ? (<img src='../../../images/form/delete.svg' className={styles.content__addBox__btn_del}  onClick={hendleDelFile}/>) : "jpg, png, не более 5 Мб" }</p>
+      </div>
     </div>
     <FormButtonSend value="Отправить" handleClick={handleClick}/>
   </div>;
