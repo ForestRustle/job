@@ -16,10 +16,11 @@
 }
 
 .modal_info {
-  max-width: 604px;
-  max-height: 568px;
+  // max-height: 95vh;
   height: 100%;
   width: 100%;
+  max-width: 604px;
+  max-height: 568px;
   padding: 60px 0px;
   overflow-x: hidden;
   overflow-y: auto;

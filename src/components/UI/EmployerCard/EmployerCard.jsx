@@ -1,18 +1,24 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import styles from './EmployerCard.module.scss';
+import { setCurrentId } from '@/store/favPageSlice';
 
 const EmployerCard = (props) => {
    const dispatch = useDispatch();
+   const currentCardId = useSelector(state => state.favPage.currentId);
+
    const data = props.item;
-   console.log(data);
-   const exp = "2 года"
-   // const modeStep = useSelector(state => state.vacancies.modeStep);  {data.first_name}  {data.last_name} {data.job_title}
+   const exp = '1-3 года';
+   const index = props.index;
+
+   const hendleClick = (index) => {
+      dispatch(setCurrentId(index))
+   };
 
     return(
-      <div className={styles.card}>
+      <div className={`${styles.card} ${currentCardId===index ? styles.card_active : ''}`} onClick={() => hendleClick(index)}>
          <div className={styles.card__header}>
             <div className={styles.card__header__logo}>
                <img className={styles.card__header__logo__img} src={`${data.avatarUrl}`}  alt="avatar"/>
@@ -32,7 +38,7 @@ const EmployerCard = (props) => {
             </div>
          </div>
          {/*   {data.salary.length > 0 ? `${data.salary} ₽` : "₽ по договоренности"}   */}
-         <h2 className={styles.card__salary}>{`${data.salary_to} - ${data.salary_from}`}</h2>
+         <h2 className={styles.card__salary}>{data.salary_to && data.salary_from? `${data.salary_to} - ${data.salary_from}`: "₽ по договоренности"}</h2>
    </div>
     )
 }

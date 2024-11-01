@@ -1,17 +1,18 @@
 "use client";
 import { configureStore } from "@reduxjs/toolkit";
+
+import autorizationAndRegistrationSlice from "./API/autorizationAndRegistrationSlice";
 import CompanyVacanciesSlice from "./CompanyVacanciesSlice";
 import aboutSlice from "./aboutSlice";
 import accountApplicantDataSlice from "./accountApplicantDataSlice";
 import accountEmployerDataSlice from "./accountEmployerDataSlice";
 import addressSlice from "./addressSlice";
 import authorizationSlice from "./authorizationSlice";
-import { apiSlice } from "./backend/apiSlice"; //api slice
-import autorizationAndRegistrationSlice from "./backend/autorizationAndRegistrationSlice";
 import calendarSlice from "./calendarSlice";
 import UserChatsSlice from "./chatsSlice";
 import cityAndRegionSlice from "./cityAndRegionSlice";
 import educationPlaceSlice from "./educationPlaceSlice";
+import favPageSlice from "./favPageSlice";
 import formDataSlice from "./formDataSlice";
 import formSlice from "./formSlice";
 import headerSlice from "./headerSlice";
@@ -49,14 +50,13 @@ export const store = configureStore({
     vacancies: CompanyVacanciesSlice,
     citiesAndRegions: cityAndRegionSlice,
 
+    favPage: favPageSlice,
     userChats: UserChatsSlice,
 
     registration: registrationSlice,
     autorizationAndRegistration: autorizationAndRegistrationSlice,
-    [apiSlice.reducerPath]: apiSlice.reducer, //api
   },
-  middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware().concat(apiSlice.middleware), // добавляем middleware для работы с query
+
   devTools: true,
 });
 

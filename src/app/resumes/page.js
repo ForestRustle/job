@@ -3,10 +3,10 @@ import ResponseModalForAccount from "@/components/Response/ResponseModalForAccou
 import Filter from "@/components/UI/Filter/Filter";
 import { useState } from "react";
 import styles from "./page.module.scss";
+import ApplicantCard from "@/components/UI/ApplicantCard/ApplicantCard";
+import ResumeDescription from "@/components/UI/Descriptions/ResumeDescriptions/ResumeDescription";
 
 export default function SearchResume() {
-  const [showResponseModalAccount, setShowResponseModalAccount] =
-    useState(false);
 
   return (
     <main className={styles.main}>
@@ -16,15 +16,13 @@ export default function SearchResume() {
 
       <div className={styles.new}>Новые резюме</div>
       <div className={styles.container}>
-        <aside>Асайд</aside>
-        <button onClick={() => setShowResponseModalAccount(true)}>
-          SearchResume
-        </button>
-        {showResponseModalAccount && (
-          <ResponseModalForAccount
-            onClose={() => setShowResponseModalAccount(false)}
-          />
-        )}
+        <aside className={styles.aside}>
+          <ApplicantCard />
+        </aside>
+        <div className={styles.content}>
+          <ResumeDescription />
+        </div>
+       
       </div>
     </main>
   );

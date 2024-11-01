@@ -8,11 +8,12 @@ import {
   errorMinSymbols,
   errorSymbol,
 } from "@/error";
+import { useCookie } from "@/hooks/useCookie";
 import { regexEmail } from "@/regex";
 import { switchToAutorization } from "@/store/authorizationSlice";
 import { hideModalLog, showModalSign } from "@/store/modalSlice";
-import { useState } from "react";
-import { useDispatch } from "react-redux";
+import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import usePreventScroll from "../../../hooks/usePreventScroll";
 import styles from "./ModalLogIn.module.scss";
 const testPasswordToautorization = "testPass1234";
@@ -20,16 +21,41 @@ const testPasswordToautorization = "testPass1234";
 const ModalLogIn = ({ open }) => {
   usePreventScroll(open);
 
+  const ACCESS_TOKEN = useCookie("access_token");
+
+  const [submit, setSubmit] = useState(false);
   const dispatch = useDispatch();
-
+  const storeData = useSelector(
+    ({ autorizationAndRegistration }) =>
+      autorizationAndRegistration.autorizationData
+  );
+  // данные для формы
   const [formData, setFormData] = useState({
-    email: "",
-    password: "",
+    email: "" || storeData.email,
+    password: "" || storeData.password,
   });
-  const [showPasswordRecovery, setShowPasswordRecovery] = useState(false); // Новое состояние для восстановления пароля
-
+  // if (ACCESS_TOKEN) {
+  //   dispatch(switchToAutorization());
+  //   dispatch(hideModalLog());
+  // }
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (validateForm()) {
+      dispatch(postAutorizationData(formData));
+    }
+    setSubmit(true);
+  };
+  useEffect(() => {
+    if (ACCESS_TOKEN) {
+      dispatch(switchToAutorization());
+      dispatch(hideModalLog());
+      setSubmit(false);
+    }
+  }, [ACCESS_TOKEN, submit]);
+  //ошибки
   const [errors, setErrors] = useState([]);
   const [passwordErrors, setPasswordErrors] = useState([]);
+  const [showPasswordRecovery, setShowPasswordRecovery] = useState(false);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -144,7 +170,7 @@ const ModalLogIn = ({ open }) => {
           <h2 className={styles.modal_title}>Вход</h2>
         </div>
         <div className={styles.modal_wrap}>
-          <form className={styles.modal_content}>
+          <form className={styles.modal_content} onSubmit={handleSubmit}>
             <div className={styles.inputWrapper}>
               <FormInput
                 id="email"
@@ -175,18 +201,7 @@ const ModalLogIn = ({ open }) => {
               biggerErrorText={true}
             />
 
-            <button
-              className={styles.btn}
-              onClick={(e) => {
-                e.preventDefault();
-                if (validateForm()) {
-                  if (formData.password === testPasswordToautorization) {
-                    dispatch(switchToAutorization());
-                    dispatch(hideModalLog());
-                  }
-                }
-              }}
-            >
+            <button className={styles.btn} onClick={handleSubmit}>
               Войти
             </button>
           </form>
