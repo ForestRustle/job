@@ -29,10 +29,14 @@
 }
 .modalData {
   height: 100%;
+  border-radius: 14px;
+  background-color: $colorBackgroundForm;
   max-height: 838px;
 }
 .modalVerify {
   height: 100%;
+  border-radius: 14px;
+  background-color: $colorBackgroundForm;
   max-height: 545px;
 }
 .modal_header_wrap {

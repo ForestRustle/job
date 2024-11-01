@@ -41,7 +41,13 @@ export const postEmployerData = createAsyncThunk(
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(employerData),
+        // body: JSON.stringify(employerData),
+        body: JSON.stringify({
+          company_name: employerData.company_name,
+          tux_number: useUnformateTaxNumber(employerData.tux_number),
+          email: employerData.email,
+          password: employerData.password,
+        }),
       });
 
       console.log('Response status:', response.status);
