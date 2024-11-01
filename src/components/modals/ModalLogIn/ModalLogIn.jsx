@@ -190,7 +190,7 @@ const ModalLogIn = ({ open }) => {
               biggerErrorText={true}
             />
 
-            <button className={styles.btn} onClick={handleSubmit}>
+            <button type="submit" className={styles.btn} onClick={handleSubmit}>
               Войти
             </button>
           </form>
