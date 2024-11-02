@@ -58,10 +58,10 @@
 // };
 
 // export default FirstEmployerModal;
-"use client";
-import { useGetVacanciesQuery } from "@/store/backend/apiSlice"; // Импортируем нужный хук из RTK Query
-import usePreventScroll from "../../../hooks/usePreventScroll";
-import styles from "./FirstEmployerModal.module.scss";
+'use client';
+// import { useGetVacanciesQuery } from "@/store/backend/apiSlice"; // Импортируем нужный хук из RTK Query
+import usePreventScroll from '../../../hooks/usePreventScroll';
+import styles from './FirstEmployerModal.module.scss';
 
 const FirstEmployerModal = ({
   onClose,
