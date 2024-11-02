@@ -1,5 +1,5 @@
-@import "@/variables";
-@import "@/template";
+@import '@/variables';
+@import '@/template';
 
 .successbox {
   display: flex;
@@ -13,7 +13,7 @@
   .successtext {
     display: flex;
     align-items: center;
-    @include font(16px, $colorTextError, 400);
+    @include font(16px, $colorTextSuccess, 400);
   }
 
   .biggerText {

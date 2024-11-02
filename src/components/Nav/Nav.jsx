@@ -2,8 +2,20 @@
 import Link from 'next/link';
 import { useSelector } from 'react-redux';
 import styles from './Nav.module.scss';
+import {
+  linkHrefEmployerAccount,
+  linkHrefApplicantChat,
+  linkHrefAccountVacancy,
+  linkHrefApplicantAboutEmployer,
+} from '@/Links';
 
-const Nav = ({ page, isChatAboutCompany, isChatAboutVacancy }) => {
+const Nav = ({
+  page,
+  isChatAboutCompany,
+  isChatAboutVacancy,
+  isEditVacancy,
+  isVacancy,
+}) => {
   const mode = useSelector(({ mode }) => mode);
   return (
     <nav className={styles.nav}>
@@ -21,7 +33,7 @@ const Nav = ({ page, isChatAboutCompany, isChatAboutVacancy }) => {
           <Link
             className={`${styles.nav__item} ${styles.main} ${styles.noline}`}
             // нужно вставить ссылку на страницу с выбранной вакансией и нужно придумать как ее передать
-            href={'/applicant/1/chat'}
+            href={linkHrefApplicantChat}
           >
             Чат и отклики
           </Link>
@@ -36,7 +48,7 @@ const Nav = ({ page, isChatAboutCompany, isChatAboutVacancy }) => {
           <Link
             className={`${styles.nav__item} ${styles.main} ${styles.noline}`}
             // нужно вставить ссылку на страницу с выбранной вакансией и нужно придумать как ее передать
-            href={'/applicant/1/chat'}
+            href={linkHrefApplicantChat}
           >
             Чат и отклики
           </Link>
@@ -46,9 +58,71 @@ const Nav = ({ page, isChatAboutCompany, isChatAboutVacancy }) => {
           <Link
             className={`${styles.nav__item} ${styles.main} ${styles.noline}`}
             // нужно вставить ссылку на страницу с выбранной вакансией и нужно придумать как ее передать
-            href={'/applicant/1/chat/aboutEmployer'}
+            href={linkHrefApplicantAboutEmployer}
           >
             О компании
+          </Link>
+          <span className={`${styles.nav__item} ${styles.graph}`}>
+            &nbsp;/&nbsp;
+          </span>
+        </>
+      )}
+      {isVacancy && (
+        <>
+          <Link
+            className={`${styles.nav__item} ${styles.main} ${styles.noline}`}
+            // нужно вставить ссылку на страницу с выбранной вакансией и нужно придумать как ее передать
+            href={linkHrefEmployerAccount}
+          >
+            Аккаунт
+          </Link>
+          <span className={`${styles.nav__item} ${styles.graph}`}>
+            &nbsp;/&nbsp;
+          </span>
+          <Link
+            className={`${styles.nav__item} ${styles.main} ${styles.noline}`}
+            // нужно вставить ссылку на страницу с выбранной вакансией и нужно придумать как ее передать
+            href={linkHrefEmployerAccount}
+            //! передать статус степа
+            // onClick={}
+          >
+            Вакансии компании
+          </Link>
+          <span className={`${styles.nav__item} ${styles.graph}`}>
+            &nbsp;/&nbsp;
+          </span>
+        </>
+      )}
+      {isEditVacancy && (
+        <>
+          <Link
+            className={`${styles.nav__item} ${styles.main} ${styles.noline}`}
+            // нужно вставить ссылку на страницу с выбранной вакансией и нужно придумать как ее передать
+            href={linkHrefEmployerAccount}
+          >
+            Аккаунт
+          </Link>
+          <span className={`${styles.nav__item} ${styles.graph}`}>
+            &nbsp;/&nbsp;
+          </span>
+          <Link
+            className={`${styles.nav__item} ${styles.main} ${styles.noline}`}
+            // нужно вставить ссылку на страницу с выбранной вакансией и нужно придумать как ее передать
+            href={linkHrefEmployerAccount}
+            //! передать статус степа
+            // onClick={}
+          >
+            Вакансии компании
+          </Link>
+          <span className={`${styles.nav__item} ${styles.graph}`}>
+            &nbsp;/&nbsp;
+          </span>
+          <Link
+            className={`${styles.nav__item} ${styles.main} ${styles.noline}`}
+            // нужно вставить ссылку на страницу с выбранной вакансией и нужно придумать как ее передать
+            href={linkHrefAccountVacancy}
+          >
+            Вакансия
           </Link>
           <span className={`${styles.nav__item} ${styles.graph}`}>
             &nbsp;/&nbsp;

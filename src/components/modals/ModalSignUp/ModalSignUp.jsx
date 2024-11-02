@@ -126,6 +126,7 @@ const ModalSignUp = ({ open }) => {
 
   // отслеживает ввод 4-хзначного верификационного кода
   useEffect(() => {
+    console.log(formData);
     if (formData.otp && formData.otp.length === 4) {
       dispatch(
         updateRegistrationData({
@@ -229,8 +230,10 @@ const ModalSignUp = ({ open }) => {
 
   // изменение полей
   const handleInputChange = (e) => {
-    const { name, value } = e.target;
-
+    let { name, value } = e.target;
+    // if (name === 'tux_number') {
+    //   value = value.replace('(', '').replace(')', '').split(' ').join('');
+    // }
     const updatedErrors = errors.filter((error) => error.id !== name);
     setErrors(updatedErrors);
 
@@ -441,9 +444,10 @@ const ModalSignUp = ({ open }) => {
   return (
     <div className={styles.modal_overlay}>
       <div
-        className={`${styles.modal_info}${
-          showedPage.step1 && styles.modalData
-        }${showedPage.step2 && styles.modalVerify}`}
+        className={`${styles.modal_info}
+        // ${showedPage.step1 && styles.modalData}
+        // ${showedPage.step2 && styles.modalVerify}
+        `}
       >
         {showedPage.mode && (
           <>

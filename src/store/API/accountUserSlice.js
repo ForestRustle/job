@@ -1,6 +1,7 @@
 import { useCookie } from '@/hooks/useCookie';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { path } from './path';
+import { useFormateTaxNumber } from '@/hooks/useFormateTaxNumber';
 
 const ACCESS_TOKEN = useCookie('access_token');
 
@@ -52,6 +53,9 @@ export const getEmployerData = createAsyncThunk(
       }
 
       const employerData = await response.json();
+      if (employerData.tux_number) {
+        employerData.tux_number = useFormateTaxNumber(employerData.tux_number);
+      }
       console.log(response, employerData);
       return employerData;
     } catch (error) {
@@ -101,7 +105,19 @@ export const patchEmployerData = createAsyncThunk(
           'Content-Type': 'application/json',
           Authorization: `Bearer ${ACCESS_TOKEN}`,
         },
-        body: JSON.stringify(data),
+        // body: JSON.stringify(data),
+        body: JSON.stringify({
+          company_name: data.company_name,
+          tux_number: useUnformateTaxNumber(data.tux_number),
+          logo: data.logo,
+          legal_address: data.legal_address,
+          url: data.url,
+          description: data.description,
+          user: {
+            email: data.user.email,
+            phone: data.user.phone,
+          },
+        }),
       });
       console.log('Response status:', response.status);
 
@@ -112,6 +128,9 @@ export const patchEmployerData = createAsyncThunk(
       }
 
       const employerData = await response.json();
+      if (employerData.tux_number) {
+        employerData.tux_number = useFormateTaxNumber(employerData.tux_number);
+      }
       console.log(response, employerData);
       return employerData;
     } catch (error) {

@@ -115,6 +115,12 @@ class EmployerUrls extends UrlBuilder {
   get chat() {
     return this.createPath('chat');
   }
+  get editVacancy() {
+    return this.createPath('account/vacancy/edit');
+  }
+  get vacancy() {
+    return this.createPath('account/vacancy');
+  }
 }
 
 const applicantUrls = new ApplicantUrls(applicantId);
@@ -140,6 +146,8 @@ export const {
   createVacancy: linkHrefCreateVacancy,
   account: linkHrefEmployerAccount,
   chat: linkHrefEmployerChat,
+  editVacancy: linkHrefEditVacancy, //! для ссылки на ваканчию
+  vacancy: linkHrefAccountVacancy, //! для ссылки на редактировать вакансию
 } = employerUrls;
 
 export const {
