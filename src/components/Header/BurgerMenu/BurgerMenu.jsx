@@ -8,14 +8,29 @@ import { useDispatch} from 'react-redux';
 import { setPage } from '@/store/pageSliceAccount';
 import { toggleAuthorization } from '@/store/authorizationSlice';
 import { toggleIsBurgerMenuOpen } from '@/store/headerSlice';
+import {
+   linkHrefApplicantAboutEmployer,
+   linkHrefApplicantAboutEmployersVacancies,
+   linkHrefApplicantAccount,
+   linkHrefApplicantChat,
+   linkHrefApplicantFav,
+   linkHrefCreateResume,
+   linkHrefCreateVacancy,
+   linkHrefEmployerAccount,
+   linkHrefEmployerChat,
+   linkHrefResumes,
+   linkHrefResumesFilter,
+   linkHrefVacancies,
+   linkHrefVacanciesFilter,
+ } from '@/Links';
 
-const BurgerMenu = (setIsBurgerMenuOpen) => {
+const BurgerMenu = () => {
    const pathname = usePathname();
    const dispatch = useDispatch();
 
    const isEmployerAuthorizate = pathname.includes('employer');
    const employerMenuItems = [
-      "Новая вакансия",
+      "О компании",
       "Вакансии компании",
       "Уведомления",
       "Безопасность",
@@ -37,7 +52,10 @@ const BurgerMenu = (setIsBurgerMenuOpen) => {
   const hendleNavigate = (item) => {
    // Для перехода на нужную страницу назначаем шаг или отменяем авторизацию
       let step = 0;
-      if(item === "Выйти") dispatch(toggleAuthorization());
+      if(item === "Выйти") {
+         dispatch(toggleAuthorization());
+
+      }
       if(isEmployerAuthorizate) {
          if(item === "Вакансии компании") step = 1;
          if(item === 'Уведомления') step = 2;
@@ -62,10 +80,11 @@ const BurgerMenu = (setIsBurgerMenuOpen) => {
          const intervalItem = currentMenuItems.length - 2;
          // По условию назначаем путь для ссылки (работодатель/соискатель)
          let createURL = (item) => {
-            if(item === "Новая вакансия") return "/employer/createVacancy";
+            if(item === "Выйти") return "/";
+            if(item === "Новая вакансия") return linkHrefCreateVacancy;
             else {
-               if(isEmployerAuthorizate) return "/employer/account/";
-               else return "/applicant/account/";
+               if(isEmployerAuthorizate) return linkHrefEmployerAccount;
+               else return linkHrefApplicantAccount;
             }
          }
          const linkPath = createURL(item);
