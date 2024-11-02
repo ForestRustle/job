@@ -1,46 +1,43 @@
-import React, { useEffect, useState } from 'react';
-import usePreventScroll from '../../../hooks/usePreventScroll';
-import FormPassword from '@/components/UI/Form/FormPassword/FormPassword';
-import FormRadio from '@/components/UI/Form/FormRadio/FormRadio';
-import { useDispatch, useSelector } from 'react-redux';
-import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
-import { hideModalSign, showModalLog } from '@/store/modalSlice';
-import FormInput from '@/components/UI/Form/FormInput/FormInput';
-import {
-  regexEmail,
-  regexText,
-  regexNameSurname,
-  regexLetterNumberSymbol,
-  regexTaxNum,
-} from '@/regex';
+import { linkHrefCreateResume, linkHrefCreateVacancy } from "@/Links";
+import ErrorMessage from "@/components/UI/ErrorMessage/ErrorMessage";
+import FormInput from "@/components/UI/Form/FormInput/FormInput";
+import FormOtp from "@/components/UI/Form/FormOtp/FormOtp";
+import FormPassword from "@/components/UI/Form/FormPassword/FormPassword";
+import FormRadio from "@/components/UI/Form/FormRadio/FormRadio";
 import {
   errorChoice,
   errorEmailFormat,
   errorMaxSymbols,
   errorMinSymbols,
-  errorTaxNumberFormat,
   errorSymbol,
-} from '@/error';
-import styles from './ModalSignUp.module.scss';
+  errorTaxNumberFormat,
+} from "@/error";
+import {
+  regexEmail,
+  regexLetterNumberSymbol,
+  regexNameSurname,
+  regexTaxNum,
+  regexText,
+} from "@/regex";
+import {
+  postApplicantData,
+  postAutorizationData,
+  postEmployerData,
+  postResendEmailData,
+  postVerifyData,
+  updateRegistrationData,
+} from "@/store/API/autorizationAndRegistrationSlice";
 import {
   disableAutorization,
   switchToAutorization,
-  toggleAuthorization,
-} from '@/store/authorizationSlice';
-import {
-  updateRegistrationData,
-  updateAuthorizationData,
-  postApplicantData,
-  postEmployerData,
-  postVerifyData,
-  postResendEmailData,
-  postAutorizationData,
-} from '@/store/API/autorizationAndRegistrationSlice';
-import Link from 'next/link';
-import FormOtp from '@/components/UI/Form/FormOtp/FormOtp';
-import { linkHrefCreateResume, linkHrefCreateVacancy } from '@/Links';
-import store from '@/store/store';
-import { switchToApplicant, switchToEmployer } from '@/store/modeSlice';
+} from "@/store/authorizationSlice";
+import { hideModalSign, showModalLog } from "@/store/modalSlice";
+import { switchToApplicant, switchToEmployer } from "@/store/modeSlice";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import usePreventScroll from "../../../hooks/usePreventScroll";
+import styles from "./ModalSignUp.module.scss";
 
 // const verifyOtpForTest = '1111';
 
@@ -74,7 +71,7 @@ const ModalSignUp = ({ open }) => {
 
   // счетчик времени для шага 2
   const [disabled, setDisabled] = useState(false);
-  const [sendMoreTime, setSendMoreTime] = useState('Отправить снова');
+  const [sendMoreTime, setSendMoreTime] = useState("Отправить снова");
   const [seconds, setSeconds] = useState(0);
   const [isActive, setIsActive] = useState(false);
 
@@ -86,7 +83,7 @@ const ModalSignUp = ({ open }) => {
       }, 1000);
     } else if (seconds === 0 && isActive) {
       setIsActive(false);
-      setSendMoreTime('Отправить снова');
+      setSendMoreTime("Отправить снова");
       setDisabled(false);
     }
 
@@ -100,7 +97,7 @@ const ModalSignUp = ({ open }) => {
       setSendMoreTime(
         `Отправить снова через ${minutes
           .toString()
-          .padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`
+          .padStart(2, "0")}:${remainingSeconds.toString().padStart(2, "0")}`
       );
     }
   }, [seconds]);
@@ -132,7 +129,7 @@ const ModalSignUp = ({ open }) => {
     if (formData.otp && formData.otp.length === 4) {
       dispatch(
         updateRegistrationData({
-          nameKey: 'verify',
+          nameKey: "verify",
           data: formData,
         })
       );
@@ -193,7 +190,7 @@ const ModalSignUp = ({ open }) => {
     // }
   }, [storeData.verify.otp]);
   useEffect(() => {
-    if (storeData.verified === 'Код верный') {
+    if (storeData.verified === "Код верный") {
       setShowedPage((prev) => ({
         ...prev,
         step2: false,
@@ -211,15 +208,15 @@ const ModalSignUp = ({ open }) => {
   }, [storeData.verified]);
 
   // данные для первого окна
-  const modes = ['Я ищу работу', 'Я ищу сотрудников'];
+  const modes = ["Я ищу работу", "Я ищу сотрудников"];
 
   //изменение радиокнопки
   const handleRadioChange = (response) => {
     const value = response.target.value;
     setShowedPage((prev) => ({
       ...prev,
-      applicant: value === 'Я ищу работу',
-      employer: value === 'Я ищу сотрудников',
+      applicant: value === "Я ищу работу",
+      employer: value === "Я ищу сотрудников",
     }));
 
     setFormData((prevFormData) => ({
@@ -251,7 +248,7 @@ const ModalSignUp = ({ open }) => {
     if (showedPage.mode) {
       if (formData.mode === null) {
         newErrors.push({
-          id: 'mode',
+          id: "mode",
           text: errorChoice,
         });
       }
@@ -259,127 +256,127 @@ const ModalSignUp = ({ open }) => {
     if (showedPage.step1) {
       if (passwordErrors.length > 0) {
         newErrors.push({
-          id: 'password',
+          id: "password",
           text: passwordErrors,
         });
       }
       if (formData.email === null) {
         newErrors.push({
-          id: 'email',
-          text: '',
+          id: "email",
+          text: "",
         });
-      } else if (formData.email !== null && formData.email.trim() === '') {
+      } else if (formData.email !== null && formData.email.trim() === "") {
         newErrors.push({
-          id: 'email',
-          text: '',
+          id: "email",
+          text: "",
         });
-      } else if (formData.email.includes('--')) {
+      } else if (formData.email.includes("--")) {
         newErrors.push({
-          id: 'email',
-          text: errorSymbol + ': подряд два дефиса',
+          id: "email",
+          text: errorSymbol + ": подряд два дефиса",
         });
       } else if (
-        formData.email.includes('——') ||
-        formData.email.includes('––')
+        formData.email.includes("——") ||
+        formData.email.includes("––")
       ) {
         newErrors.push({
-          id: 'email',
-          text: errorSymbol + ': подряд два тире',
+          id: "email",
+          text: errorSymbol + ": подряд два тире",
         });
-      } else if (formData.email.includes('..')) {
+      } else if (formData.email.includes("..")) {
         newErrors.push({
-          id: 'email',
-          text: errorSymbol + ': подряд две точки',
+          id: "email",
+          text: errorSymbol + ": подряд две точки",
         });
-      } else if (formData.email.includes('__')) {
+      } else if (formData.email.includes("__")) {
         newErrors.push({
-          id: 'email',
-          text: errorSymbol + ': подряд два __',
+          id: "email",
+          text: errorSymbol + ": подряд два __",
         });
       } else if (!regexEmail.test(formData.email)) {
         newErrors.push({
-          id: 'email',
+          id: "email",
           text: errorEmailFormat,
         });
       } else if (formData.email.length < 6) {
         newErrors.push({
-          id: 'email',
+          id: "email",
           text: errorMinSymbols(6),
         });
       } else if (formData.email.length > 254) {
         newErrors.push({
-          id: 'email',
+          id: "email",
           text: errorMaxSymbols(254),
         });
       }
       if (showedPage.applicant) {
         if (formData.first_name === null) {
           newErrors.push({
-            id: 'first_name',
-            text: '',
+            id: "first_name",
+            text: "",
           });
         } else if (
           formData.first_name !== null &&
-          formData.first_name.trim() === ''
+          formData.first_name.trim() === ""
         ) {
           newErrors.push({
-            id: 'first_name',
-            text: '',
+            id: "first_name",
+            text: "",
           });
         } else if (
           !regexNameSurname.test(formData.first_name) ||
           !regexText.test(formData.first_name)
         ) {
           newErrors.push({
-            id: 'first_name',
+            id: "first_name",
             text: errorSymbol,
             // text: 'Некорректное значение в поле',
           });
         } else if (
-          formData.first_name.startsWith('-') ||
-          formData.first_name.endsWith('-')
+          formData.first_name.startsWith("-") ||
+          formData.first_name.endsWith("-")
         ) {
           newErrors.push({
-            id: 'first_name',
-            text: errorSymbol + ': дефис вначале или конце строки',
+            id: "first_name",
+            text: errorSymbol + ": дефис вначале или конце строки",
           });
         } else if (formData.first_name.length > 30) {
           newErrors.push({
-            id: 'first_name',
+            id: "first_name",
             text: errorMaxSymbols(30),
           });
         }
         // проверка поле Фамилия
         if (formData.last_name === null) {
           newErrors.push({
-            id: 'last_name',
-            text: '',
+            id: "last_name",
+            text: "",
           });
-        } else if (formData.last_name.trim() === '') {
+        } else if (formData.last_name.trim() === "") {
           newErrors.push({
-            id: 'last_name',
-            text: '',
+            id: "last_name",
+            text: "",
           });
         } else if (
-          formData.last_name.startsWith('-') ||
-          formData.last_name.endsWith('-')
+          formData.last_name.startsWith("-") ||
+          formData.last_name.endsWith("-")
         ) {
           newErrors.push({
-            id: 'last_name',
-            text: errorSymbol + ': дефис в начале или конце',
+            id: "last_name",
+            text: errorSymbol + ": дефис в начале или конце",
           });
         } else if (
           !regexNameSurname.test(formData.last_name) ||
           !regexText.test(formData.last_name)
         ) {
           newErrors.push({
-            id: 'last_name',
+            id: "last_name",
 
             text: errorSymbol,
           });
         } else if (formData.last_name.length > 30) {
           newErrors.push({
-            id: 'last_name',
+            id: "last_name",
             text: errorMaxSymbols(30),
           });
         }
@@ -387,41 +384,41 @@ const ModalSignUp = ({ open }) => {
       if (showedPage.employer) {
         if (formData.company_name === null) {
           newErrors.push({
-            id: 'company_name',
-            text: '',
+            id: "company_name",
+            text: "",
           });
         } else if (
-          formData.company_name.startsWith('-') ||
-          formData.company_name.endsWith('-')
+          formData.company_name.startsWith("-") ||
+          formData.company_name.endsWith("-")
         ) {
           newErrors.push({
-            id: 'company_name',
-            text: errorSymbol + ': дефис вначале или конце строки',
+            id: "company_name",
+            text: errorSymbol + ": дефис вначале или конце строки",
           });
         } else if (!regexLetterNumberSymbol.test(formData.company_name)) {
           newErrors.push({
-            id: 'company_name',
+            id: "company_name",
             text: errorSymbol,
           });
         } else if (formData.company_name.length > 100) {
           newErrors.push({
-            id: 'company_name',
+            id: "company_name",
             text: errorMaxSymbols(100),
           });
         }
         if (formData.tux_number === null) {
           newErrors.push({
-            id: 'tux_number',
-            text: '',
+            id: "tux_number",
+            text: "",
           });
         } else if (!regexTaxNum.test(formData.tux_number)) {
           newErrors.push({
-            id: 'tux_number',
+            id: "tux_number",
             text: errorTaxNumberFormat,
           });
         } else if (formData.tux_number.length < 12) {
           newErrors.push({
-            id: 'tux_number',
+            id: "tux_number",
             text: errorMinSymbols(10),
           });
         }
@@ -436,7 +433,7 @@ const ModalSignUp = ({ open }) => {
   const getErrorClass = (fieldId) => {
     return errors.some((error) => error.id === fieldId)
       ? styles.errorInput
-      : '';
+      : "";
   };
 
   if (!open) return null;
@@ -475,16 +472,16 @@ const ModalSignUp = ({ open }) => {
                       forModalSign={true}
                       label={item}
                       idRadio={`mode-${index}`}
-                      nameRadio={'mode'}
+                      nameRadio={"mode"}
                       selectedValue={formData.mode}
                       value={item}
                       onChange={(e) => handleRadioChange(e)}
                     />
                   ))}
-                  {errors.find((error) => error.id === 'mode') && (
+                  {errors.find((error) => error.id === "mode") && (
                     <ErrorMessage
                       biggerText={true}
-                      text={errors.find((error) => error.id === 'mode').text}
+                      text={errors.find((error) => error.id === "mode").text}
                     />
                   )}
                 </div>
@@ -500,7 +497,7 @@ const ModalSignUp = ({ open }) => {
                       }));
                       dispatch(
                         updateRegistrationData({
-                          nameKey: 'mode',
+                          nameKey: "mode",
                           data: formData,
                         })
                       );
@@ -546,13 +543,13 @@ const ModalSignUp = ({ open }) => {
                     showedPage.applicant
                       ? dispatch(
                           updateRegistrationData({
-                            nameKey: 'applicant',
+                            nameKey: "applicant",
                             data: formData,
                           })
                         )
                       : dispatch(
                           updateRegistrationData({
-                            nameKey: 'employer',
+                            nameKey: "employer",
                             data: formData,
                           })
                         );
@@ -581,13 +578,13 @@ const ModalSignUp = ({ open }) => {
                       forModalSign={true}
                       value={formData.first_name}
                       onChange={handleInputChange}
-                      className={getErrorClass('first_name')}
+                      className={getErrorClass("first_name")}
                     />
-                    {errors.find((error) => error.id === 'first_name') && (
+                    {errors.find((error) => error.id === "first_name") && (
                       <ErrorMessage
                         biggerText={true}
                         text={
-                          errors.find((error) => error.id === 'first_name').text
+                          errors.find((error) => error.id === "first_name").text
                         }
                       />
                     )}
@@ -603,13 +600,13 @@ const ModalSignUp = ({ open }) => {
                       value={formData.last_name}
                       onChange={handleInputChange}
                       forModalSign={true}
-                      className={getErrorClass('last_name')}
+                      className={getErrorClass("last_name")}
                     />
-                    {errors.find((error) => error.id === 'last_name') && (
+                    {errors.find((error) => error.id === "last_name") && (
                       <ErrorMessage
                         biggerText={true}
                         text={
-                          errors.find((error) => error.id === 'last_name').text
+                          errors.find((error) => error.id === "last_name").text
                         }
                       />
                     )}
@@ -625,13 +622,13 @@ const ModalSignUp = ({ open }) => {
                       value={formData.company_name}
                       onChange={handleInputChange}
                       forModalSign={true}
-                      className={getErrorClass('company_name')}
+                      className={getErrorClass("company_name")}
                     />
-                    {errors.find((error) => error.id === 'company_name') && (
+                    {errors.find((error) => error.id === "company_name") && (
                       <ErrorMessage
                         biggerText={true}
                         text={
-                          errors.find((error) => error.id === 'company_name')
+                          errors.find((error) => error.id === "company_name")
                             .text
                         }
                       />
@@ -647,13 +644,13 @@ const ModalSignUp = ({ open }) => {
                       value={formData.tux_number}
                       onChange={handleInputChange}
                       forModalSign={true}
-                      className={getErrorClass('tux_number')}
+                      className={getErrorClass("tux_number")}
                     />
-                    {errors.find((error) => error.id === 'tux_number') && (
+                    {errors.find((error) => error.id === "tux_number") && (
                       <ErrorMessage
                         biggerText={true}
                         text={
-                          errors.find((error) => error.id === 'tux_number').text
+                          errors.find((error) => error.id === "tux_number").text
                         }
                       />
                     )}
@@ -669,20 +666,20 @@ const ModalSignUp = ({ open }) => {
                     value={formData.email}
                     onChange={handleInputChange}
                     forModalSign={true}
-                    className={getErrorClass('email')}
+                    className={getErrorClass("email")}
                   />
-                  {errors.find((error) => error.id === 'email') && (
+                  {errors.find((error) => error.id === "email") && (
                     <ErrorMessage
                       biggerText={true}
-                      text={errors.find((error) => error.id === 'email').text}
+                      text={errors.find((error) => error.id === "email").text}
                     />
                   )}
                 </div>
                 <FormPassword
                   forModalSign={true}
-                  label={'Пароль'}
+                  label={"Пароль"}
                   value={formData.password}
-                  inputName={'password'}
+                  inputName={"password"}
                   onError={(errors) => setPasswordErrors(errors)}
                   onChange={handleInputChange}
                   biggerErrorText={true}
@@ -690,17 +687,17 @@ const ModalSignUp = ({ open }) => {
                 <div className={styles.btn_wrap}>
                   <div className={styles.agree_block}>
                     Нажимая Зарегистрироваться, Вы соглашаетесь
-                    <br /> c{' '}
+                    <br /> c{" "}
                     <a
                       href="#"
                       className={`${styles.link} ${styles.underline} ${styles.smalltext}`}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      {' '}
+                      {" "}
                       Условиями
-                    </a>{' '}
-                    и{' '}
+                    </a>{" "}
+                    и{" "}
                     <a
                       href="#"
                       className={`${styles.link} ${styles.underline} ${styles.smalltext}`}
@@ -723,13 +720,13 @@ const ModalSignUp = ({ open }) => {
                         showedPage.applicant
                           ? dispatch(
                               updateRegistrationData({
-                                nameKey: 'applicant',
+                                nameKey: "applicant",
                                 data: formData,
                               })
                             )
                           : dispatch(
                               updateRegistrationData({
-                                nameKey: 'employer',
+                                nameKey: "employer",
                                 data: formData,
                               })
                             );
@@ -738,7 +735,7 @@ const ModalSignUp = ({ open }) => {
                           : dispatch(postEmployerData(formData));
                         dispatch(
                           updateRegistrationData({
-                            nameKey: 'verify',
+                            nameKey: "verify",
                             data: {
                               email: formData.email,
                               otp: null,
@@ -777,7 +774,7 @@ const ModalSignUp = ({ open }) => {
                 >
                   Войти
                 </button>
-              </div>{' '}
+              </div>{" "}
             </div>
           </>
         )}
@@ -836,7 +833,7 @@ const ModalSignUp = ({ open }) => {
                     <FormOtp
                       value={formData.otp}
                       onChange={handleInputChange}
-                      inputName={'otp'}
+                      inputName={"otp"}
                       biggerErrorText={true}
                     />
                     {errorOtp && (
