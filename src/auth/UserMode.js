@@ -1,47 +1,47 @@
-import { useCookie } from "@/hooks/useCookie";
-import { useUserId } from "@/hooks/useUserId";
+import { useUserId } from '@/hooks/useUserId';
+import { useDispatch, useSelector } from 'react-redux';
+import { useRef, useEffect } from 'react';
 import {
   getApplicantData,
   getEmployerData,
-} from "@/store/API/accountUserSlice";
-import { switchToAutorization } from "@/store/authorizationSlice";
-import { switchToApplicant, switchToEmployer } from "@/store/modeSlice";
-import Cookies from "js-cookie";
-import { useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
+} from '@/store/API/accountUserSlice';
+import { switchToApplicant, switchToEmployer } from '@/store/modeSlice';
+import { switchToAutorization } from '@/store/authorizationSlice';
+import Cookies from 'js-cookie';
+import { useCookie } from '@/hooks/useCookie';
 
 const UserMode = () => {
   const userData = useSelector((state) => {
     return state.accountUser;
   });
   const dispatch = useDispatch();
-  const ACCESS_TOKEN = useCookie("access_token");
-  const REFRESH_TOKEN = useCookie("refresh_token");
-  const user_id = useUserId("access_token");
+  const ACCESS_TOKEN = useCookie('access_token');
+  const REFRESH_TOKEN = useCookie('refresh_token');
+  const user_id = useUserId('access_token');
 
   useEffect(() => {
-    if (userData?.applicant?.user?.email) {
-      Cookies.set("user_mode", "applicant", {
+    if (userData.applicant.user.email) {
+      Cookies.set('user_mode', 'applicant', {
         expires: 7,
         secure: true,
-        sameSite: "strict",
+        sameSite: 'strict',
       });
       dispatch(switchToApplicant());
       dispatch(switchToAutorization());
     }
-    if (userData?.applicant?.user?.email) {
-      Cookies.set("user_mode", "employer", {
+    if (userData.employer.user.email) {
+      Cookies.set('user_mode', 'employer', {
         expires: 7,
         secure: true,
-        sameSite: "strict",
+        sameSite: 'strict',
       });
       dispatch(switchToEmployer());
       dispatch(switchToAutorization());
     }
-  }, [userData?.applicant?.user?.email, userData?.employer?.user?.email]);
+  }, [userData.applicant.user.email, userData.employer.user.email]);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (typeof window === 'undefined') return;
     if (!ACCESS_TOKEN || !REFRESH_TOKEN) {
       return;
     }
@@ -53,3 +53,4 @@ const UserMode = () => {
 };
 
 export default UserMode;
+// импортирован в провайдер redux

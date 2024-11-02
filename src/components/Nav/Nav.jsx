@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
-import { useSelector } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
+import { setPage } from '@/store/pageSliceAccount';
 import styles from './Nav.module.scss';
 import {
   linkHrefEmployerAccount,
@@ -17,6 +18,7 @@ const Nav = ({
   isVacancy,
 }) => {
   const mode = useSelector(({ mode }) => mode);
+  const dispatch = useDispatch();
   return (
     <nav className={styles.nav}>
       <Link
@@ -81,10 +83,12 @@ const Nav = ({
           </span>
           <Link
             className={`${styles.nav__item} ${styles.main} ${styles.noline}`}
-            // нужно вставить ссылку на страницу с выбранной вакансией и нужно придумать как ее передать
             href={linkHrefEmployerAccount}
-            //! передать статус степа
-            // onClick={}
+            onClick={(e) => {
+              e.preventDefault();
+              dispatch(setPage(1));
+              window.location.href = linkHrefEmployerAccount;
+            }}
           >
             Вакансии компании
           </Link>
@@ -107,10 +111,12 @@ const Nav = ({
           </span>
           <Link
             className={`${styles.nav__item} ${styles.main} ${styles.noline}`}
-            // нужно вставить ссылку на страницу с выбранной вакансией и нужно придумать как ее передать
             href={linkHrefEmployerAccount}
-            //! передать статус степа
-            // onClick={}
+            onClick={(e) => {
+              e.preventDefault();
+              dispatch(setPage(1));
+              window.location.href = linkHrefEmployerAccount;
+            }}
           >
             Вакансии компании
           </Link>
