@@ -36,6 +36,7 @@ export const postEmployerData = createAsyncThunk(
   'autorizationAndRegistration/postEmployerData',
   async (employerData, thunkAPI) => {
     try {
+      const unformattedTaxNumber = useUnformateTaxNumber(data.tux_number);
       const response = await fetch(`${path}/registration/employer/`, {
         method: 'POST',
         headers: {
@@ -44,7 +45,7 @@ export const postEmployerData = createAsyncThunk(
         // body: JSON.stringify(employerData),
         body: JSON.stringify({
           company_name: employerData.company_name,
-          tux_number: useUnformateTaxNumber(employerData.tux_number),
+          tux_number: unformattedTaxNumber,
           email: employerData.email,
           password: employerData.password,
         }),

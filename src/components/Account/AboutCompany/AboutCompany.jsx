@@ -20,7 +20,6 @@ import {
   errorMaxSymbols,
   errorMinSymbols,
   errorSymbol,
-  errortux_numberFormat,
   errorPhoneFormat,
   errorUrlFormat,
   errorEmailFormat,
@@ -31,7 +30,7 @@ import {
   patchEmployerData,
   updateAccountUser,
 } from '@/store/API/accountUserSlice';
-import { useFormateTaxNumber } from '@/hooks/useFormateTaxNumber';
+
 import FormText from '@/components/UI/Form/FormText/FormText';
 
 const AboutCompany = () => {
@@ -130,7 +129,6 @@ const AboutCompany = () => {
   };
 
   const handleLogoChange = (imageData) => {
-    setLogo(imageData);
     setFormData((prevData) => {
       return {
         ...prevData,
