@@ -7,3 +7,4 @@ const useUnformateTaxNumber = (number) => {
 
   return cleanedNumber;
 };
+export { useUnformateTaxNumber };

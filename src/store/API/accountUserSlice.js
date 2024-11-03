@@ -2,6 +2,8 @@ import { useCookie } from '@/hooks/useCookie';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { path } from './path';
 import { useFormateTaxNumber } from '@/hooks/useFormateTaxNumber';
+import { useUnformateTaxNumber } from '@/hooks/useUnformateTaxNumber';
+import { useFormatePhone } from '@/hooks/useFormatePhone';
 
 const ACCESS_TOKEN = useCookie('access_token');
 
@@ -56,6 +58,9 @@ export const getEmployerData = createAsyncThunk(
       if (employerData.tux_number) {
         employerData.tux_number = useFormateTaxNumber(employerData.tux_number);
       }
+      if (employerData.user.phone) {
+        employerData.user.phone = useFormatePhone(employerData.user.phone);
+      }
       console.log(response, employerData);
       return employerData;
     } catch (error) {
@@ -99,6 +104,7 @@ export const patchEmployerData = createAsyncThunk(
   'accountUser/patchEmployerData',
   async ({ user_id, data }, thunkAPI) => {
     try {
+      const unformattedTaxNumber = useUnformateTaxNumber(data.tux_number);
       const response = await fetch(`${path}/employer/${user_id}/`, {
         method: 'PATCH',
         headers: {
@@ -108,7 +114,7 @@ export const patchEmployerData = createAsyncThunk(
         // body: JSON.stringify(data),
         body: JSON.stringify({
           company_name: data.company_name,
-          tux_number: useUnformateTaxNumber(data.tux_number),
+          tux_number: unformattedTaxNumber,
           logo: data.logo,
           legal_address: data.legal_address,
           url: data.url,
@@ -130,6 +136,9 @@ export const patchEmployerData = createAsyncThunk(
       const employerData = await response.json();
       if (employerData.tux_number) {
         employerData.tux_number = useFormateTaxNumber(employerData.tux_number);
+      }
+      if (employerData.user.phone) {
+        employerData.user.phone = useFormatePhone(employerData.user.phone);
       }
       console.log(response, employerData);
       return employerData;
