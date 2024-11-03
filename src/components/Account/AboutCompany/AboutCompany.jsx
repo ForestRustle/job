@@ -28,6 +28,7 @@ import {
 import {
   getEmployerData,
   patchEmployerData,
+  patchEmployerLogo,
   updateAccountUser,
 } from '@/store/API/accountUserSlice';
 
@@ -221,6 +222,14 @@ const AboutCompany = () => {
           data: formData,
         })
       );
+      if (typeof formData.logo === 'object') {
+        dispatch(
+          patchEmployerLogo({
+            user_id: useUserId('access_token'),
+            data: formData.logo,
+          })
+        );
+      }
       dispatch(
         updateAccountUser({
           user: 'employer',
@@ -231,7 +240,7 @@ const AboutCompany = () => {
   };
 
   useEffect(() => {
-    console.log(formData);
+    console.log(formData, typeof formData.logo);
   }, [formData]);
 
   return (
@@ -311,7 +320,6 @@ const AboutCompany = () => {
                       legal_address: '',
                     }));
                   }}
-                  showLabel={false}
                   selectedInfo={formData.legal_address}
                   className={
                     showErrors && errors.legal_address ? styles.errorBorder : ''
