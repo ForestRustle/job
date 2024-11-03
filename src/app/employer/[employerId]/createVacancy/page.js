@@ -38,32 +38,32 @@ const CreateVacancyPage = () => {
   const [isCompanyInfoOpen, setCompanyInfoOpen] = useState(false);
   const [isFillInfoOpen, setFillInfoOpen] = useState(false);
 
-  // useEffect(() => {
-  //   const {
-  //     company_name,
-  //     tux_number,
-  //     logo,
-  //     legal_address,
-  //     url,
-  //     description,
-  //     user: { email, phone },
-  //   } = accountUserData;
-  //   const hasEmptyValues = [
-  //     company_name,
-  //     tux_number,
-  //     logo,
-  //     legal_address,
-  //     url,
-  //     description,
-  //     email,
-  //     phone,
-  //   ].some((value) => !value);
-  //   if (!hasEmptyValues) {
-  //     setCompanyInfoOpen(false);
-  //   } else {
-  //     setCompanyInfoOpen(true);
-  //   }
-  // }, [accountUserData]);
+  useEffect(() => {
+    const {
+      company_name,
+      tux_number,
+      logo,
+      legal_address,
+      url,
+      description,
+      user: { email, phone },
+    } = accountUserData;
+    const hasEmptyValues = [
+      company_name,
+      tux_number,
+      logo,
+      legal_address,
+      url,
+      description,
+      email,
+      phone,
+    ].some((value) => !value);
+    if (!hasEmptyValues) {
+      setCompanyInfoOpen(false);
+    } else {
+      setCompanyInfoOpen(true);
+    }
+  }, [accountUserData]);
 
   const handleCompanyInfoClose = () => {
     setCompanyInfoOpen(false);
