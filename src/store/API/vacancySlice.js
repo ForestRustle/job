@@ -9,7 +9,7 @@ const ACCESS_TOKEN = useCookie('access_token');
 
 //! get
 export const getVacanciesListForApplicant = createAsyncThunk(
-  'accountUser/getVacancyListForApplicant',
+  'vacancy/getVacancyListForApplicant',
   async (_, thunkAPI) => {
     try {
       const response = await fetch(`${path}/vacancies/applicant/`, {
@@ -37,7 +37,7 @@ export const getVacanciesListForApplicant = createAsyncThunk(
 );
 
 export const getVacancyForApplicant = createAsyncThunk(
-  'accountUser/getVacancyForApplicant',
+  'vacancy/getVacancyForApplicant',
   async (vacancy_id, thunkAPI) => {
     try {
       const response = await fetch(
@@ -68,7 +68,7 @@ export const getVacancyForApplicant = createAsyncThunk(
 );
 
 export const getVacanciesListForEmployer = createAsyncThunk(
-  'accountUser/getVacanciesListForEmployer',
+  'vacancy/getVacanciesListForEmployer',
   async (_, thunkAPI) => {
     try {
       const response = await fetch(`${path}/vacancies/employer/`, {
@@ -94,16 +94,45 @@ export const getVacanciesListForEmployer = createAsyncThunk(
     }
   }
 );
+export const getVacancyForEmployer = createAsyncThunk(
+  'vacancy/getVacancyForEmployer',
+  async (id_vacancy, thunkAPI) => {
+    try {
+      const response = await fetch(
+        `${path}/vacancies/employer/${id_vacancy}/`,
+        {
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${ACCESS_TOKEN}`,
+          },
+        }
+      );
+      console.log('Response status:', response.status);
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.log('Error response:', errorText);
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const vacancyForEmployer = await response.json();
+      console.log(response, vacancyForEmployer);
+      return vacancyForEmployer;
+    } catch (error) {
+      console.error('Get data error:', error);
+      return thunkAPI.rejectWithValue({ message: error.message });
+    }
+  }
+);
 //! post
 export const postVacancy = createAsyncThunk(
-  'accountUser/postVacancy',
+  'vacancy/postVacancy',
   async ({ data }, thunkAPI) => {
     try {
       const response = await fetch(`${path}/vacancies/employer/`, {
-        method: 'PATCH',
+        method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-
           Authorization: `Bearer ${ACCESS_TOKEN}`,
         },
         body: JSON.stringify(data),
@@ -116,9 +145,41 @@ export const postVacancy = createAsyncThunk(
         throw new Error(`HTTP error! status: ${response.status}`);
       }
 
-      const vacancytData = await response.json();
-      console.log(response, vacancytData);
-      return vacancytData;
+      const vacancyData = await response.json();
+      console.log(response, vacancyData);
+      return vacancyData;
+    } catch (error) {
+      console.error('Get data error:', error);
+      return thunkAPI.rejectWithValue({ message: error.message });
+    }
+  }
+);
+export const postVacancyToApplicantFavorite = createAsyncThunk(
+  'vacancy/postVacancyToApplicantFavorite',
+  async ({ data, vacancy_id }, thunkAPI) => {
+    try {
+      const response = await fetch(
+        `${path}/vacancies/${vacancy_id}/favorite/`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${ACCESS_TOKEN}`,
+          },
+          body: JSON.stringify(data),
+        }
+      );
+      console.log('Response status:', response.status);
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.log('Error response:', errorText);
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const favVacancy = await response.json();
+      console.log(response, favVacancy);
+      return favVacancy;
     } catch (error) {
       console.error('Get data error:', error);
       return thunkAPI.rejectWithValue({ message: error.message });
@@ -126,15 +187,14 @@ export const postVacancy = createAsyncThunk(
   }
 );
 //! patch
-export const patchApplicantData = createAsyncThunk(
-  'accountUser/patchApplicantData',
-  async ({ user_id, data }, thunkAPI) => {
+export const patchVacancy = createAsyncThunk(
+  'vacancy/patchVacancy',
+  async ({ id_vacancy, data }, thunkAPI) => {
     try {
-      const response = await fetch(`${path}/applicant/${user_id}/`, {
+      const response = await fetch(`${path}/vacancies/${id_vacancy}/`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
-
           Authorization: `Bearer ${ACCESS_TOKEN}`,
         },
         body: JSON.stringify(data),
@@ -147,74 +207,27 @@ export const patchApplicantData = createAsyncThunk(
         throw new Error(`HTTP error! status: ${response.status}`);
       }
 
-      const applicantData = await response.json();
-      console.log(response, applicantData);
-      return applicantData;
+      const vacancyData = await response.json();
+      console.log(response, vacancyData);
+      return vacancyData;
     } catch (error) {
       console.error('Get data error:', error);
       return thunkAPI.rejectWithValue({ message: error.message });
     }
   }
 );
-
-export const patchEmployerData = createAsyncThunk(
-  'accountUser/patchEmployerData',
-  async ({ user_id, data }, thunkAPI) => {
+//! put
+export const putVacancy = createAsyncThunk(
+  'vacancy/putVacancy',
+  async ({ id_vacancy, data }, thunkAPI) => {
     try {
-      const unformattedTaxNumber = useUnformateTaxNumber(data.tux_number);
-      const response = await fetch(`${path}/employer/${user_id}/`, {
-        method: 'PATCH',
+      const response = await fetch(`${path}/vacancies/${id_vacancy}/`, {
+        method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${ACCESS_TOKEN}`,
         },
-        body: JSON.stringify({
-          company_name: data.company_name,
-          tux_number: unformattedTaxNumber,
-          legal_address: data.legal_address,
-          url: data.url,
-          description: data.description,
-          user: {
-            email: data.user.email,
-            phone: data.user.phone,
-          },
-        }),
-      });
-      console.log('Response status:', response.status);
-      if (!response.ok) {
-        const errorText = await response.text();
-        console.log('Error response:', errorText);
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
-      const employerData = await response.json();
-      if (employerData.tux_number) {
-        employerData.tux_number = useFormateTaxNumber(employerData.tux_number);
-      }
-      if (employerData.user.phone) {
-        employerData.user.phone = useFormatePhone(employerData.user.phone);
-      }
-      console.log(response, employerData);
-      return employerData;
-    } catch (error) {
-      console.error('Get data error:', error);
-      return thunkAPI.rejectWithValue({ message: error.message });
-    }
-  }
-);
-export const patchEmployerLogo = createAsyncThunk(
-  'accountUser/patchEmployerLogo',
-  async ({ user_id, data }, thunkAPI) => {
-    try {
-      const formData = new FormData();
-      formData.append('logo', data);
-      const response = await fetch(`${path}/employer/${user_id}/`, {
-        method: 'PATCH',
-        headers: {
-          // 'Content-Type': 'application/json',
-          // 'Content-Type': 'multipart/form-data',
-          Authorization: `Bearer ${ACCESS_TOKEN}`,
-        },
-        body: formData,
+        body: JSON.stringify(data),
       });
       console.log('Response status:', response.status);
 
@@ -224,33 +237,27 @@ export const patchEmployerLogo = createAsyncThunk(
         throw new Error(`HTTP error! status: ${response.status}`);
       }
 
-      const employerData = await response.json();
-      if (employerData.tux_number) {
-        employerData.tux_number = useFormateTaxNumber(employerData.tux_number);
-      }
-      if (employerData.user.phone) {
-        employerData.user.phone = useFormatePhone(employerData.user.phone);
-      }
-      console.log(response, employerData);
-      return employerData;
+      const vacancyData = await response.json();
+      console.log(response, vacancyData);
+      return vacancyData;
     } catch (error) {
       console.error('Get data error:', error);
       return thunkAPI.rejectWithValue({ message: error.message });
     }
   }
 );
+
 //! delete
-export const deleteApplicantData = createAsyncThunk(
-  'accountUser/deleteApplicantData',
-  async ({ user_id, data }, thunkAPI) => {
+export const deleteAllVacancies = createAsyncThunk(
+  'vacancy/deleteAllVacancies',
+  async (_, thunkAPI) => {
     try {
-      const response = await fetch(`${path}/applicant/${user_id}/delete/`, {
+      const response = await fetch(`${path}/vacancies/employer/delete_all/`, {
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${ACCESS_TOKEN}`,
         },
-        body: JSON.stringify(data),
       });
       console.log('Response status:', response.status);
 
@@ -260,7 +267,7 @@ export const deleteApplicantData = createAsyncThunk(
         throw new Error(`HTTP error! status: ${response.status}`);
       }
 
-      console.log('User was deleted');
+      console.log('Vacancies was deleted');
       return;
     } catch (error) {
       console.error('Get data error:', error);
@@ -268,19 +275,20 @@ export const deleteApplicantData = createAsyncThunk(
     }
   }
 );
-
-export const deleteEmployerData = createAsyncThunk(
-  'accountUser/deleteEmployerData',
-  async (user_id, thunkAPI) => {
+export const deleteVacancy = createAsyncThunk(
+  'vacancy/deleteVacancy',
+  async (id_vacancy, thunkAPI) => {
     try {
-      const response = await fetch(`${path}/employer/${user_id}/delete/`, {
-        method: 'DELETE',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${ACCESS_TOKEN}`,
-        },
-        body: JSON.stringify(data),
-      });
+      const response = await fetch(
+        `${path}/vacancies/employer/${id_vacancy}/`,
+        {
+          method: 'DELETE',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${ACCESS_TOKEN}`,
+          },
+        }
+      );
       console.log('Response status:', response.status);
 
       if (!response.ok) {
@@ -289,7 +297,37 @@ export const deleteEmployerData = createAsyncThunk(
         throw new Error(`HTTP error! status: ${response.status}`);
       }
 
-      console.log('User was deleted');
+      console.log('Vacancy was deleted');
+      return;
+    } catch (error) {
+      console.error('Get data error:', error);
+      return thunkAPI.rejectWithValue({ message: error.message });
+    }
+  }
+);
+export const deleteVacancyFromApplicantFavorite = createAsyncThunk(
+  'vacancy/deleteVacancyFromApplicantFavorite',
+  async (id_vacancy, thunkAPI) => {
+    try {
+      const response = await fetch(
+        `${path}/vacancies/${id_vacancy}/favorite/`,
+        {
+          method: 'DELETE',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${ACCESS_TOKEN}`,
+          },
+        }
+      );
+      console.log('Response status:', response.status);
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.log('Error response:', errorText);
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      console.log('Vacancy was deleted from fav');
       return;
     } catch (error) {
       console.error('Get data error:', error);
@@ -340,94 +378,148 @@ const vacancySlice = createSlice({
       }
     },
     updateVacancy: (state, action) => {
-      const { data } = action.payload;
-      if (state.vacancy !== undefined) {
-        state.vacancy = data;
+      const { key, data } = action.payload;
+      if (state[`${key}`] !== undefined) {
+        state[`${key}`] = data;
       }
     },
   },
-  // extraReducers: (builder) => {
-  //   //!get
-  //   builder.addCase(getApplicantData.pending, (state, action) => {
-  //     state.isLoading = true;
-  //   });
-  //   builder.addCase(getApplicantData.fulfilled, (state, action) => {
-  //     state.isLoading = false;
-  //     state.applicant = action.payload;
-  //   });
-  //   builder.addCase(getApplicantData.rejected, (state, action) => {
-  //     state.isLoading = false;
-  //     console.log('Fail to get user data');
-  //   });
-  //   builder.addCase(getEmployerData.pending, (state, action) => {
-  //     state.isLoading = true;
-  //   });
-  //   builder.addCase(getEmployerData.fulfilled, (state, action) => {
-  //     state.isLoading = false;
-  //     state.employer = action.payload;
-  //   });
-  //   builder.addCase(getEmployerData.rejected, (state, action) => {
-  //     state.isLoading = false;
-  //     console.log('Fail to get user data');
-  //   });
-  //   //!patch
-  //   builder.addCase(patchApplicantData.pending, (state, action) => {
-  //     state.isLoading = true;
-  //   });
-  //   builder.addCase(patchApplicantData.fulfilled, (state, action) => {
-  //     state.isLoading = false;
-  //     state.applicant = action.payload;
-  //   });
-  //   builder.addCase(patchApplicantData.rejected, (state, action) => {
-  //     state.isLoading = false;
-  //     console.log('Fail to get user data');
-  //   });
-  //   builder.addCase(patchEmployerData.pending, (state, action) => {
-  //     state.isLoading = true;
-  //   });
-  //   builder.addCase(patchEmployerData.fulfilled, (state, action) => {
-  //     state.isLoading = false;
-  //     state.employer = action.payload;
-  //   });
-  //   builder.addCase(patchEmployerData.rejected, (state, action) => {
-  //     state.isLoading = false;
-  //     console.log('Fail to get user data');
-  //   });
-  //   builder.addCase(patchEmployerLogo.pending, (state, action) => {
-  //     state.isLoading = true;
-  //   });
-  //   builder.addCase(patchEmployerLogo.fulfilled, (state, action) => {
-  //     state.isLoading = false;
-  //     state.employer = action.payload;
-  //   });
-  //   builder.addCase(patchEmployerLogo.rejected, (state, action) => {
-  //     state.isLoading = false;
-  //     console.log('Fail to get user data');
-  //   });
-  //   //!Delete
-  //   builder.addCase(deleteApplicantData.pending, (state, action) => {
-  //     state.isLoading = true;
-  //   });
-  //   builder.addCase(deleteApplicantData.fulfilled, (state, action) => {
-  //     state.isLoading = false;
-  //     state.applicant = action.payload;
-  //   });
-  //   builder.addCase(deleteApplicantData.rejected, (state, action) => {
-  //     state.isLoading = false;
-  //     console.log('Fail to get user data');
-  //   });
-  //   builder.addCase(deleteEmployerData.pending, (state, action) => {
-  //     state.isLoading = true;
-  //   });
-  //   builder.addCase(deleteEmployerData.fulfilled, (state, action) => {
-  //     state.isLoading = false;
-  //     state.employer = action.payload;
-  //   });
-  //   builder.addCase(deleteEmployerData.rejected, (state, action) => {
-  //     state.isLoading = false;
-  //     console.log('Fail to get user data');
-  //   });
-  // },
+  extraReducers: (builder) => {
+    //!get
+    builder.addCase(getVacanciesListForApplicant.pending, (state, action) => {
+      state.isLoading = true;
+    });
+    builder.addCase(getVacanciesListForApplicant.fulfilled, (state, action) => {
+      state.isLoading = false;
+      state.vacanciesList = action.payload;
+    });
+    builder.addCase(getVacanciesListForApplicant.rejected, (state, action) => {
+      state.isLoading = false;
+      console.log('Fail to get user data');
+    });
+    builder.addCase(getVacancyForApplicant.pending, (state, action) => {
+      state.isLoading = true;
+    });
+    builder.addCase(getVacancyForApplicant.fulfilled, (state, action) => {
+      state.isLoading = false;
+      state.vacancy = action.payload;
+    });
+    builder.addCase(getVacancyForApplicant.rejected, (state, action) => {
+      state.isLoading = false;
+      console.log('Fail to get user data');
+    });
+    builder.addCase(getVacanciesListForEmployer.pending, (state, action) => {
+      state.isLoading = true;
+    });
+    builder.addCase(getVacanciesListForEmployer.fulfilled, (state, action) => {
+      state.isLoading = false;
+      state.vacanciesList = action.payload;
+    });
+    builder.addCase(getVacanciesListForEmployer.rejected, (state, action) => {
+      state.isLoading = false;
+      console.log('Fail to get user data');
+    });
+    builder.addCase(getVacancyForEmployer.pending, (state, action) => {
+      state.isLoading = true;
+    });
+    builder.addCase(getVacancyForEmployer.fulfilled, (state, action) => {
+      state.isLoading = false;
+      state.vacancy = action.payload;
+    });
+    builder.addCase(getVacancyForEmployer.rejected, (state, action) => {
+      state.isLoading = false;
+      console.log('Fail to get user data');
+    });
+    //! post
+    builder.addCase(postVacancy.fulfilled, (state, action) => {
+      console.log('Post postVacancy registration data');
+    });
+    builder.addCase(postVacancy.rejected, (state, action) => {
+      console.log('Fetch error to postVacancy', action.payload);
+    });
+    builder.addCase(
+      postVacancyToApplicantFavorite.fulfilled,
+      (state, action) => {
+        console.log('Post postVacancyToApplicantFavorite registration data');
+      }
+    );
+    builder.addCase(
+      postVacancyToApplicantFavorite.rejected,
+      (state, action) => {
+        console.log(
+          'Fetch error to postVacancyToApplicantFavorite',
+          action.payload
+        );
+      }
+    );
+    //!patch
+    builder.addCase(patchVacancy.pending, (state, action) => {
+      state.isLoading = true;
+    });
+    builder.addCase(patchVacancy.fulfilled, (state, action) => {
+      state.isLoading = false;
+      state.vacancy = action.payload;
+    });
+    builder.addCase(patchVacancy.rejected, (state, action) => {
+      state.isLoading = false;
+      console.log('Fail to get user data');
+    });
+    //! put
+    builder.addCase(putVacancy.pending, (state, action) => {
+      state.isLoading = true;
+    });
+    builder.addCase(putVacancy.fulfilled, (state, action) => {
+      state.isLoading = false;
+      state.vacancy = action.payload;
+    });
+    builder.addCase(putVacancy.rejected, (state, action) => {
+      state.isLoading = false;
+      console.log('Fail to putVacancy');
+    });
+    //!Delete
+    builder.addCase(deleteAllVacancies.pending, (state, action) => {
+      state.isLoading = true;
+    });
+    builder.addCase(deleteAllVacancies.fulfilled, (state, action) => {
+      state.isLoading = false;
+      state.vacanciesList = action.payload;
+    });
+    builder.addCase(deleteAllVacancies.rejected, (state, action) => {
+      state.isLoading = false;
+      console.log('Fail to get user data');
+    });
+    builder.addCase(deleteVacancy.pending, (state, action) => {
+      state.isLoading = true;
+    });
+    builder.addCase(deleteVacancy.fulfilled, (state, action) => {
+      state.isLoading = false;
+      state.vacancy = action.payload;
+    });
+    builder.addCase(deleteVacancy.rejected, (state, action) => {
+      state.isLoading = false;
+      console.log('Fail to get user data');
+    });
+    builder.addCase(
+      deleteVacancyFromApplicantFavorite.pending,
+      (state, action) => {
+        state.isLoading = true;
+      }
+    );
+    builder.addCase(
+      deleteVacancyFromApplicantFavorite.fulfilled,
+      (state, action) => {
+        state.isLoading = false;
+        state.vacancy = action.payload;
+      }
+    );
+    builder.addCase(
+      deleteVacancyFromApplicantFavorite.rejected,
+      (state, action) => {
+        state.isLoading = false;
+        console.log('Fail to get user data');
+      }
+    );
+  },
 });
 
 export const { updateVacancy, updateVacancyKey } = vacancySlice.actions;
