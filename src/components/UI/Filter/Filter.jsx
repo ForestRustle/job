@@ -52,12 +52,21 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
     if (from.length === 0 && to.length === 0 && noExperience.length === 0) {
       return ``;
     }
-    if (to.length > 0 && from.length === 0) {
+    // до ...
+    if (to.length > 0 && from.length === 0 && Number(to) === 1) {
+      return `До ${to} года`;
+    }
+    if (to.length > 0 && from.length === 0 && Number(to) > 1) {
       return `До ${to} лет`;
     }
-    if (to.length === 0 && from.length > 0) {
+    // от ....
+    if (to.length === 0 && from.length > 0 && Number(from) === 1) {
+      return `От ${from} года`;
+    }
+    if (to.length === 0 && from.length > 0 && Number(from) > 1) {
       return `От ${from} лет`;
     }
+    // от ... до ...
     if (to.length > 0 && from.length > 0) {
       return `От ${from} до ${to} лет`;
     }
