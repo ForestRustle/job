@@ -359,7 +359,7 @@ const initialState = {
     remote_is_available: false,
     no_experience: false,
     created_at: null,
-    is_moderated: true,
+    is_moderated: false,
     is_favorited: false,
     employer: { company_name: null, logo: null },
   },
@@ -368,7 +368,7 @@ const initialState = {
 };
 
 const vacanciesSlice = createSlice({
-  name: 'vacancy',
+  name: 'vacancies',
   initialState,
   reducers: {
     updateVacancyKey: (state, action) => {

@@ -58,7 +58,7 @@ export const store = configureStore({
     registration: registrationSlice,
     autorizationAndRegistration: autorizationAndRegistrationSlice,
     accountUser: accountUserSlice,
-    vacancy: vacanciesSlice,
+    vacancies: vacanciesSlice,
   },
 
   devTools: true,

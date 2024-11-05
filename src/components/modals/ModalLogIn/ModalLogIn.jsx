@@ -49,6 +49,7 @@ const ModalLogIn = ({ open }) => {
     if (ACCESS_TOKEN) {
       dispatch(switchToAutorization());
       dispatch(hideModalLog());
+
       setSubmit(false);
     }
   }, [ACCESS_TOKEN, submit]);
@@ -120,6 +121,12 @@ const ModalLogIn = ({ open }) => {
       newErrors.push({
         id: 'password',
         text: passwordErrors,
+      });
+    }
+    if (formData.password === null) {
+      newErrors.push({
+        id: 'password',
+        text: '',
       });
     }
 
@@ -206,6 +213,7 @@ const ModalLogIn = ({ open }) => {
                 inputName={'password'}
                 onError={(errors) => setPasswordErrors(errors)}
                 onChange={handleInputChange}
+                className={getErrorClass('password')}
                 biggerErrorText={true}
               />
               <button

@@ -263,6 +263,12 @@ const ModalSignUp = ({ open }) => {
           text: passwordErrors,
         });
       }
+      if (formData.password === null) {
+        newErrors.push({
+          id: 'password',
+          text: '',
+        });
+      }
       if (formData.email === null) {
         newErrors.push({
           id: 'email',
@@ -685,6 +691,7 @@ const ModalSignUp = ({ open }) => {
                   inputName={'password'}
                   onError={(errors) => setPasswordErrors(errors)}
                   onChange={handleInputChange}
+                  className={getErrorClass('password')}
                   biggerErrorText={true}
                 />
                 <div className={styles.btn_wrap}>

@@ -11,6 +11,7 @@ import { errorMaxSymbols, errorMinSymbols, errorSymbol } from '@/error';
 const Vacancy = () => {
   const dispatch = useDispatch();
   const vacancyData = useSelector((state) => state.vacancyData.page1);
+
   const [errors, setErrors] = useState([]);
   // Локальное состояние для полей ввода
   const [formData, setFormData] = useState({
