@@ -13,6 +13,7 @@ import { errorMaxSymbols, errorMinSymbols, errorSymbol } from '@/error';
 
 const Experience = () => {
   const dispatch = useDispatch();
+
   const storeData = useSelector((state) => state.resumeData.page3);
   const [formData, setFormData] = useState({
     noExperience: storeData.noExperience || '',

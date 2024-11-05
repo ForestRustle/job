@@ -11,7 +11,7 @@ export const postApplicantData = createAsyncThunk(
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(applicantData),
+        body: JSON.stringify({applicantData}),
       });
 
       console.log('Response status:', response.status);
