@@ -44,13 +44,7 @@ const ModalLogIn = ({ open }) => {
   //   dispatch(switchToAutorization());
   //   dispatch(hideModalLog());
   // }
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (validateForm()) {
-      dispatch(postAutorizationData(formData));
-    }
-    setSubmit(true);
-  };
+
   useEffect(() => {
     if (ACCESS_TOKEN) {
       dispatch(switchToAutorization());
@@ -155,6 +149,16 @@ const ModalLogIn = ({ open }) => {
     );
   }
 
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (validateForm()) {
+      dispatch(postAutorizationData(formData));
+      dispatch(switchToAutorization());
+      dispatch(hideModalLog());
+    }
+    setSubmit(true);
+  };
+
   return (
     <div className={styles.modal_overlay}>
       <div className={styles.modal_info}>
@@ -182,7 +186,6 @@ const ModalLogIn = ({ open }) => {
                 label="Email"
                 type="email"
                 inputName="email"
-                placeholder="example@gmail.com"
                 value={formData.email}
                 onChange={handleInputChange}
                 forModalSign={true}

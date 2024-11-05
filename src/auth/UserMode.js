@@ -14,6 +14,9 @@ const UserMode = () => {
   const userData = useSelector((state) => {
     return state.accountUser;
   });
+  const authorization = useSelector((state) => {
+    return state.authorization;
+  });
   const dispatch = useDispatch();
   const ACCESS_TOKEN = useCookie('access_token');
   const REFRESH_TOKEN = useCookie('refresh_token');
@@ -47,7 +50,7 @@ const UserMode = () => {
     }
     dispatch(getApplicantData(user_id));
     dispatch(getEmployerData(user_id));
-  }, [ACCESS_TOKEN, REFRESH_TOKEN]);
+  }, [authorization, ACCESS_TOKEN, REFRESH_TOKEN]);
 
   return null;
 };

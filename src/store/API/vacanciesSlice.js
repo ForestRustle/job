@@ -367,7 +367,7 @@ const initialState = {
   isLoading: false,
 };
 
-const vacancySlice = createSlice({
+const vacanciesSlice = createSlice({
   name: 'vacancy',
   initialState,
   reducers: {
@@ -522,6 +522,6 @@ const vacancySlice = createSlice({
   },
 });
 
-export const { updateVacancy, updateVacancyKey } = vacancySlice.actions;
+export const { updateVacancy, updateVacancyKey } = vacanciesSlice.actions;
 
-export default vacancySlice.reducer;
+export default vacanciesSlice.reducer;
