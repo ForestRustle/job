@@ -21,11 +21,16 @@ import {
   errorDifference,
   errorSymbol,
 } from '@/error';
-import { updateVacancyKey } from '@/store/API/vacanciesSlice';
+import {
+  getVacancyForEmployer,
+  updateVacancyKey,
+} from '@/store/API/vacanciesSlice';
 
-const GeneralInfo = () => {
+const GeneralInfo = ({ id_vacancy }) => {
   const dispatch = useDispatch();
-
+  // useEffect(() => {
+  //   dispatch(getVacancyForEmployer(id_vacancy));
+  // }, [dispatch]);
   const [showNotification, setShowNotification] = useState(false);
   const lastDeletedAddress = useSelector(
     (state) => state.addresses.lastDeletedAddress
@@ -121,7 +126,6 @@ const GeneralInfo = () => {
         ...prev,
         [name]: updatedValues,
       };
-
     });
   };
 
@@ -408,9 +412,8 @@ const GeneralInfo = () => {
 
     const isValid = validateForm();
 
-
     if (isValid) {
-         dispatch(updateVacancyKey({ key: 'position', data: formData.position }));
+      dispatch(updateVacancyKey({ key: 'position', data: formData.position }));
       dispatch(
         updateVacancyKey({ key: 'work_schedule', data: formData.work_schedule })
       );
