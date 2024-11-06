@@ -131,7 +131,7 @@ export const postApplicantResume = createAsyncThunk(
           // applicantResume
           schedule: applicantResume.page1.schedule,                  //стр 1!
           work_format: applicantResume.page1.format,                 //стр 1!
-          about_self: applicantResume.page6.personalInfo[0],         //стр 6!     // меняем массив на строку!
+          about_self: applicantResume.page6.personalInfo,            //стр 6!     
           job_title: applicantResume.page1.profession,               //стр 1!
           salary: Number(applicantResume.page1.salary),              //стр 1!     //меняем String на Number!
           sex: applicantResume.page2.sex,                            //стр 2!
