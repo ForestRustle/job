@@ -11,7 +11,6 @@ function FormCheckbox({
   selectedValues,
 }) {
   const isChecked = (item) => {
-    if(item === "showOnlyYear" || item === "remoteWork") return selectedValues && selectedValues.includes(true);
     return selectedValues && selectedValues.includes(item);
   };
   return (

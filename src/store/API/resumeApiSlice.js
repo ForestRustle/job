@@ -126,6 +126,7 @@ export const postApplicantResume = createAsyncThunk(
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          Authorization: `Bearer ${ACCESS_TOKEN}`,
         },
         body: JSON.stringify({
           ResumeCreate: {
@@ -150,6 +151,7 @@ export const postApplicantResume = createAsyncThunk(
               applicantResume.page3.noExperience === "Без опыта" //стр 3!
                 ? true
                 : false,
+            photo: '',
           },
         }),
       });
@@ -173,6 +175,25 @@ export const postApplicantResume = createAsyncThunk(
 );
 
 const initialState = {
+   postApplicantResume: {
+      ResumeCreate: {
+         id: null,
+         schedule: [],
+         work_format: [],
+         about_self: '',
+         job_title: '', 
+         salary: null, 
+         sex: '', 
+         city: '', 
+         remote_is_available: false,
+         birth_date: '',
+         only_year: false,
+         no_experience: false,
+         date_of_creation: '',
+         applicant: '',
+         photo: '',
+       },
+   },
   education: {
     education_level: null,
     institute_name: "",

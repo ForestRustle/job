@@ -10,9 +10,9 @@ export const resumeDataSlice = createSlice({
       surnameApplicant: '',
       sex: '',
       birthDate: '',
-      showOnlyYear: false,  //Поменять на Boolean!
+      showOnlyYear: '',  //Поменять на Boolean!
       city: '',
-      remoteWork: false, //Поменять на Boolean!
+      remoteWork: '', //Поменять на Boolean!
       email: '',
       phone: '',
     },
