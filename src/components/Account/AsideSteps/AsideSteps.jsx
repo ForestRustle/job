@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { setPage } from '@/store/pageSliceAccount';
 import { useRouter } from 'next/navigation';
+import { toggleAuthorization } from '@/store/authorizationSlice';
 import styles from './AsideSteps.module.scss';
 import ModalDeleteAccount from '@/components/modals/ModalDeleteAccount/ModalDeleteAccount';
 import ModalDeleteComplete from '@/components/modals/ModalDeleteAccount/ModalDeleteComplete';
@@ -58,17 +59,25 @@ const AsideSteps = () => {
   };
 
   const handleSkip = () => {
-    setGoodbyeModalOpen(true); 
+    setGoodbyeModalOpen(true);
   };
 
   const handleLogout = () => {
+    // Remove token from localStorage
     localStorage.removeItem('token');
+    
+    // Dispatch logout action to clear Redux state
     dispatch({ type: 'LOGOUT' });
+    
+    // Toggle authorization state
+    dispatch(toggleAuthorization());
+    
+    // Redirect to home page
     router.push('/');
   };
 
   const goToSupport = () => {
-    dispatch(setPage(mode ? 3 : 4)); 
+    dispatch(setPage(mode ? 3 : 4));
   };
 
   return (
@@ -93,24 +102,21 @@ const AsideSteps = () => {
         Удалить аккаунт
       </button>
 
-      {/* Первое модальное окно - ввод пароля и подтверждение */}
       <ModalDeleteAccount
         open={isDeleteModalOpen}
         handleClose={() => setDeleteModalOpen(false)}
         handleNext={handleDeleteModalSuccess}
         mode={mode}
-        goToSupport={goToSupport} 
-        />
+        goToSupport={goToSupport}
+      />
 
-      {/* Второе модальное окно - указание причины */}
       <ModalDeleteComplete
         open={isCompleteModalOpen}
         handleClose={handleCompleteModalClose}
         handleNext={handleFinalStep}
-        handleSkip={handleSkip} 
+        handleSkip={handleSkip}
       />
 
-      {/* Третье модальное окно - прощание */}
       <ModalGoodbye
         open={isGoodbyeModalOpen}
         handleClose={() => setGoodbyeModalOpen(false)}
