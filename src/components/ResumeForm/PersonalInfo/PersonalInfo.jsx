@@ -78,10 +78,12 @@ const PersonalInfo = ({ about }) => {
 
     // Обработчик нажатия на кнопку "Далее"
     const handleNext = () => {
+        console.log(formData);
         const isValid = validateForm();
         if (isValid) {
+            
             dispatch(updatePage6(formData));
-            dispatch(postApplicantResume(formData));
+            dispatch(postApplicantResume(allData));
         }
         return isValid;
     };

@@ -25,7 +25,7 @@ export const resumeDataSlice = createSlice({
     },
     page5: {},
     page6: {
-      personalInfo: [],
+      personalInfo: '',
     },
   },
   reducers: {
