@@ -4,8 +4,7 @@ import FormLanguages from '@/components/UI/Form/FormLanguages/FormLanguages';
 import FormRadio from '@/components/UI/Form/FormRadio/FormRadio';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { updateVacancyKey } from '@/store/API/vacanciesSlice';
-
+import { postVacancy, updateVacancyKey } from '@/store/API/vacanciesSlice';
 
 const Additional = ({ id_vacancy }) => {
   const dispatch = useDispatch();
@@ -31,9 +30,6 @@ const Additional = ({ id_vacancy }) => {
   const levels = ['Среднее', 'Среднее специальное', 'Высшее', 'Не требуется'];
 
   const languages = useSelector((state) => state.language.languages);
-  useEffect(() => {
-    formData.language = languages;
-  }, [languages]);
 
   const handleRadioChange = (response) => {
     const updatedValue = Number(response.target.value);
@@ -55,8 +51,31 @@ const Additional = ({ id_vacancy }) => {
     return true;
   };
 
-  const hendlePublic = () => {
+  const handlePublic = () => {
+
+    const postData = {
+      language: formData.language,
+      position: vacancyData.position,
+      description: vacancyData.description,
+      qualification_requirements: vacancyData.qualification_requirements,
+      responsibilities: vacancyData.responsibilities,
+      work_schedule: vacancyData.work_schedule,
+      work_format: vacancyData.work_format,
+      address: vacancyData.address,
+      city: vacancyData.city,
+      conditions: vacancyData.conditions,
+      education_level: formData.education_level, //integer
+      experience_from: vacancyData.experience_from, //integer
+      experience_to: vacancyData.experience_to, //integer
+      is_active: vacancyData.is_active,
+      is_archieved: vacancyData.is_archieved,
+      salary_from: vacancyData.salary_from, //integer
+      salary_to: vacancyData.salary_to, //integer
+      remote_is_available: vacancyData.remote_is_available,
+      no_experience: vacancyData.no_experience,
+    };
     if (isRadioSelected) {
+
       setErrRadio(false);
       dispatch(
         updateVacancyKey({
@@ -65,6 +84,7 @@ const Additional = ({ id_vacancy }) => {
         })
       );
       dispatch(updateVacancyKey({ key: 'language', data: formData.language }));
+      dispatch(postVacancy(postData));
       return true;
     } else {
       setErrRadio(true);
@@ -103,7 +123,7 @@ const Additional = ({ id_vacancy }) => {
       </div>
       <div className={styles.rightBlock__buttons}>
         <FormButton
-          onClickNext={() => hendlePublic()}
+          onClickNext={() => handlePublic()}
           onClickBack={handleBack}
         />
       </div>

@@ -1,9 +1,6 @@
 import { useCookie } from '@/hooks/useCookie';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { path } from './path';
-import { useFormateTaxNumber } from '@/hooks/useFormateTaxNumber';
-import { useUnformateTaxNumber } from '@/hooks/useUnformateTaxNumber';
-import { useFormatePhone } from '@/hooks/useFormatePhone';
 
 const ACCESS_TOKEN = useCookie('access_token');
 
@@ -127,7 +124,7 @@ export const getVacancyForEmployer = createAsyncThunk(
 //! post
 export const postVacancy = createAsyncThunk(
   'vacancy/postVacancy',
-  async ({ data }, thunkAPI) => {
+  async (data, thunkAPI) => {
     try {
       const response = await fetch(`${path}/vacancies/employer/`, {
         method: 'POST',
