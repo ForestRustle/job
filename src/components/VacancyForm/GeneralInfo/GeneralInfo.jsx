@@ -27,6 +27,19 @@ import {
 } from '@/store/API/vacanciesSlice';
 
 const GeneralInfo = ({ id_vacancy }) => {
+  const workFormat = [
+    'Полная занятость',
+    'Частичная занятость',
+    'Стажировка',
+    'Проектная работа',
+  ];
+  const workSchedule = [
+    'Полный день',
+    'Гибкий график',
+    'Удалённая работа',
+    'Сменный график',
+    'Вахта',
+  ];
   const dispatch = useDispatch();
   // useEffect(() => {
   //   dispatch(getVacancyForEmployer(id_vacancy));
@@ -102,9 +115,11 @@ const GeneralInfo = ({ id_vacancy }) => {
       const currentValues = Array.isArray(prevFormData[name])
         ? prevFormData[name]
         : [];
-      const updatedValues = currentValues.includes(value)
-        ? currentValues.filter((item) => item !== value)
-        : [...currentValues, value];
+      const updatedValues = currentValues.includes(Number(value))
+        ? currentValues.filter((item) => item !== Number(value))
+        : [...currentValues, Number(value)];
+      const sortedValues = updatedValues.sort((a, b) => a - b);
+
       if (name === 'remote_is_available' || name === 'no_experience') {
         return {
           ...prevFormData,
@@ -113,7 +128,7 @@ const GeneralInfo = ({ id_vacancy }) => {
       } else {
         return {
           ...prevFormData,
-          [name]: updatedValues,
+          [name]: sortedValues,
         };
       }
     });
@@ -657,13 +672,7 @@ const GeneralInfo = ({ id_vacancy }) => {
         <div className={styles.checkbox}>
           <FormCheckbox
             label="График работы"
-            array={[
-              'Полный день',
-              'Гибкий график',
-              'Удалённая работа',
-              'Сменный график',
-              'Вахта',
-            ]}
+            array={workSchedule}
             nameCheckbox="work_schedule"
             id="work_schedule"
             selectedValues={formData.work_schedule}
@@ -672,12 +681,7 @@ const GeneralInfo = ({ id_vacancy }) => {
           />
           <FormCheckbox
             label="Формат работы"
-            array={[
-              'Полная занятость',
-              'Частичная занятость',
-              'Стажировка',
-              'Проектная работа',
-            ]}
+            array={workFormat}
             nameCheckbox="work_format"
             id="work_format"
             selectedValues={formData.work_format}

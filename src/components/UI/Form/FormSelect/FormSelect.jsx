@@ -13,23 +13,28 @@ function FormSelect({
   className,
   bottom,
   value,
+  isNumber,
 }) {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const selectWrapperRef = useRef(null);
-  const[selectClass, setSelectClass] = useState(`${styles.select}`);
+  const [selectClass, setSelectClass] = useState(`${styles.select}`);
 
   useEffect(() => {
     const newSelectClass = pathname.includes('createVacancy')
-    ? `${styles.select__wrapper_vacancy}`
-    : `${styles.select__wrapper}`
-  
-    setSelectClass(newSelectClass);
-  }, [pathname])
+      ? `${styles.select__wrapper_vacancy}`
+      : `${styles.select__wrapper}`;
 
-  const handleChange = (selectedItem) => {
+    setSelectClass(newSelectClass);
+  }, [pathname]);
+
+  const handleChange = (selectedItem, index) => {
     setIsOpen(false);
-    onChange(selectedItem);
+    if (isNumber) {
+      onChange(index + 1);
+    } else {
+      onChange(selectedItem);
+    }
   };
 
   useEffect(() => {
@@ -55,6 +60,13 @@ function FormSelect({
     }
   };
 
+  // Determine the displayed value
+  const displayedValue = isNumber
+    ? value > 0
+      ? array[value - 1]
+      : label
+    : value || label;
+
   return (
     <div
       ref={selectWrapperRef}
@@ -72,14 +84,14 @@ function FormSelect({
         disabled={disabled || disabledTime}
         id={id}
       >
-        {value ? value : <div className={styles.placeholder}>{label}</div>}
+        {displayedValue}
       </div>
       {isOpen ? (
         <div
           className={
             bottom
               ? `${styles.menu__wrap} ${styles.bottom}`
-              : `${styles.menu__wrap} `
+              : `${styles.menu__wrap}`
           }
         >
           <div className={styles.menu}>
@@ -88,7 +100,7 @@ function FormSelect({
                 key={index}
                 id={index}
                 className={styles.option}
-                onClick={() => handleChange(item)}
+                onClick={() => handleChange(item, index)}
               >
                 {item}
               </div>
@@ -107,36 +119,5 @@ function FormSelect({
     </div>
   );
 }
-export default FormSelect;
 
-// return (
-//   <div
-//     ref={selectWrapperRef}
-//     className={styles.select__wrapper}
-//     onClick={handleSelectClick}
-//   >
-//     <select
-//       className={`${styles.select} ${className}`}
-//       disabled={disabled || disabledTime}
-//       value={valueName}
-//       onChange={handleChange}
-//       id={id}
-//     >
-//       <option value="" disabled hidden className={styles.placeholder}>
-//         {label}
-//       </option>
-//       {array.map((item, index) => (
-//         <option key={index} value={item} className={styles.option}>
-//           {item}
-//         </option>
-//       ))}
-//     </select>
-//     <div
-//       className={
-//         isOpen
-//           ? `${styles.select__arrow} ${styles.open}`
-//           : `${styles.select__arrow}`
-//       }
-//     ></div>
-//   </div>
-// );
+export default FormSelect;

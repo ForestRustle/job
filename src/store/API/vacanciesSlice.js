@@ -339,7 +339,7 @@ export const deleteVacancyFromApplicantFavorite = createAsyncThunk(
 const initialState = {
   vacancy: {
     id: null,
-    language: [{ language: null, language_level: null }],
+    language: [{ language: '', language_level: '' }],
     position: null,
     description: null,
     qualification_requirements: null,
@@ -382,6 +382,19 @@ const vacanciesSlice = createSlice({
       if (state[`${key}`] !== undefined) {
         state[`${key}`] = data;
       }
+    },
+    addLanguage(state) {
+      state.vacancy.language.push({ language: '', language_level: '' });
+    },
+    deleteLanguage(state, action) {
+      state.vacancy.language.splice(action.payload, 1);
+    },
+    updateLanguage(state, action) {
+      state.vacancy.language[action.payload.index][action.payload.key] =
+        action.payload.value;
+    },
+    setLanguage(state, action) {
+      state.vacancy.language = action.payload;
     },
   },
   extraReducers: (builder) => {
@@ -522,6 +535,13 @@ const vacanciesSlice = createSlice({
   },
 });
 
-export const { updateVacancy, updateVacancyKey } = vacanciesSlice.actions;
+export const {
+  updateVacancy,
+  updateVacancyKey,
+  addLanguage,
+  setLanguage,
+  updateLanguage,
+  deleteLanguage,
+} = vacanciesSlice.actions;
 
 export default vacanciesSlice.reducer;
