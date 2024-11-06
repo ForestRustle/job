@@ -12,6 +12,10 @@ import { errorMaxSymbols, errorSymbol } from '@/error';
 
 const Profession = () => {
   const dispatch = useDispatch();
+  
+  const allData = useSelector((state) => state.resumeData);
+  console.log(allData);
+
   const storeData = useSelector((state) => state.resumeData.page1);
   const [formData, setFormData] = useState({
     profession: storeData.profession || '',

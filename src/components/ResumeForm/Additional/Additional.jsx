@@ -31,6 +31,10 @@ import {
 
 const Additional = () => {
   const dispatch = useDispatch();
+  
+  const allData = useSelector((state) => state.resumeData);
+  console.log(allData);
+
   const formData = useSelector((state) => state.formData);
   const birthDate = useSelector((state) => state.resumeData.page2.birthDate);
   const [errors, setErrors] = useState({});

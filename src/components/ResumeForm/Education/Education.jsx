@@ -20,8 +20,8 @@ const Education = () => {
   const dispatch = useDispatch();
   const birthDate = useSelector((state) => state.resumeData.page2.birthDate);
 
-  // const exp = useSelector((state) => state.resumeData.page3.workPeriods);
-  // console.log(exp);
+  const allData = useSelector((state) => state.resumeData);
+  console.log(allData);
 
   const { institutes, multiply } = useSelector(
     ({ educationPlace }) => educationPlace

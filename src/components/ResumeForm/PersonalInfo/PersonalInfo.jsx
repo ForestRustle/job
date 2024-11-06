@@ -6,9 +6,14 @@ import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 import styles from './PersonalInfo.module.scss';
 import { regexLetterNumberSymbol } from '@/regex';
 import { errorMaxSymbols, errorMinSymbols, errorSymbol } from '@/error';
+import { postApplicantResume } from '@/store/API/resumeApiSlice';
 
 const PersonalInfo = ({ about }) => {
     const dispatch = useDispatch();
+    
+  const allData = useSelector((state) => state.resumeData);
+  console.log(allData);
+
     const storeData = useSelector((state) => state.resumeData.page6);
     
     // Состояние для данных формы
@@ -76,6 +81,7 @@ const PersonalInfo = ({ about }) => {
         const isValid = validateForm();
         if (isValid) {
             dispatch(updatePage6(formData));
+            dispatch(postApplicantResume(formData));
         }
         return isValid;
     };
