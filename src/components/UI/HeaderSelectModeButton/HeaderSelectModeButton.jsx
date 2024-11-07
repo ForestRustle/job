@@ -4,45 +4,37 @@ import { useState, useEffect, useRef } from 'react';
 import { useCookie } from '@/hooks/useCookie';
 import { useDispatch } from 'react-redux';
 import { switchToApplicant, switchToEmployer } from '@/store/modeSlice';
+import { useRouter } from 'next/navigation';
+import Cookies from 'js-cookie';
+import { disableAutorization } from '@/store/authorizationSlice';
 
-function HeaderSelectModeButton({
-  id,
-  label,
-  array,
-  valueName,
-  disabled,
-  disabledTime,
-  onChange,
-  className,
-  bottom,
-  value,
-  isNumber,
-}) {
+function HeaderSelectModeButton({ className }) {
+  const router = useRouter();
   const dispatch = useDispatch();
   const pathname = usePathname();
-  const [mode, setMode] = useState(null);
+  const [mode, setMode] = useState('Соискатель');
   const [isOpen, setIsOpen] = useState(false);
   const selectWrapperRef = useRef(null);
   const modeCurrent = useCookie('user_mode');
   const modes = [
     {
-      value: 'employer',
-      label: 'Работодатель',
-    },
-    {
       value: 'applicant',
       label: 'Соискатель',
     },
+    {
+      value: 'employer',
+      label: 'Работодатель',
+    },
   ];
   useEffect(() => {
-    const shouldSetModeToSecond =
-      modeCurrent === modes[0].value ||
-      pathname.includes('resumes') ||
-      pathname.includes('employer');
     const shouldSetModeToFirst =
-      modeCurrent === modes[1].value ||
+      modeCurrent === modes[0].value ||
       pathname.includes('vacancies') ||
       pathname.includes('applicant');
+    const shouldSetModeToSecond =
+      modeCurrent === modes[1].value ||
+      pathname.includes('resumes') ||
+      pathname.includes('employer');
 
     if (shouldSetModeToFirst) {
       setMode(modes[0].label);
@@ -54,11 +46,21 @@ function HeaderSelectModeButton({
   const handleChange = (selectedItem, index) => {
     setIsOpen(false);
     setMode(selectedItem);
-    if (selectedMode === modes[0].label) {
-      // dispatch(switchToEmployer);
+    if (selectedItem === modes[0].label) {
+      dispatch(disableAutorization);
+      dispatch(switchToApplicant);
+      router.push('/vacancies');
+      Cookies.remove('access_token');
+      Cookies.remove('refresh_token');
+      Cookies.remove('user_mode');
     }
-    if (selectedMode === modes[1].label) {
-      // dispatch(switchToApplicant);
+    if (selectedItem === modes[1].label) {
+      dispatch(disableAutorization);
+      dispatch(switchToEmployer);
+      router.push('/resumes');
+      Cookies.remove('access_token');
+      Cookies.remove('refresh_token');
+      Cookies.remove('user_mode');
     }
   };
 
@@ -82,14 +84,15 @@ function HeaderSelectModeButton({
   return (
     <div
       ref={selectWrapperRef}
-      className={`${styles.select_wrap}`}
+      className={
+        isOpen
+          ? `${styles.select__wrapper} ${className} ${styles.active}`
+          : `${styles.select__wrapper} ${className}`
+      }
     >
       <div
-        className={
-          isOpen
-            ? `${styles.select} ${className} ${styles.active}`
-            : `${styles.select} ${className}`
-        }
+        onClick={() => setIsOpen(!isOpen)}
+        className={`${styles.select} ${className}`}
       >
         {mode}
       </div>
@@ -100,7 +103,9 @@ function HeaderSelectModeButton({
               <div
                 key={index}
                 id={index}
-                className={styles.option}
+                className={`${styles.option}
+               ${item.label === mode && styles.optionActive}
+                `}
                 onClick={() => handleChange(item.label, index)}
               >
                 {item.label}
