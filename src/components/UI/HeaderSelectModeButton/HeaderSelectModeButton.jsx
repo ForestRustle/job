@@ -116,6 +116,7 @@ function HeaderSelectModeButton({ className }) {
       ) : null}
 
       <div
+        onClick={() => setIsOpen(!isOpen)}
         className={
           isOpen
             ? `${styles.select__arrow} ${styles.open}`
