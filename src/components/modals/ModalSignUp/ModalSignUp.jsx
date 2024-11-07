@@ -1,46 +1,43 @@
-import React, { useEffect, useState } from 'react';
-import usePreventScroll from '../../../hooks/usePreventScroll';
+import { linkHrefCreateResume, linkHrefCreateVacancy } from '@/Links';
+import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
+import FormInput from '@/components/UI/Form/FormInput/FormInput';
+import FormOtp from '@/components/UI/Form/FormOtp/FormOtp';
 import FormPassword from '@/components/UI/Form/FormPassword/FormPassword';
 import FormRadio from '@/components/UI/Form/FormRadio/FormRadio';
-import { useDispatch, useSelector } from 'react-redux';
-import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
-import { hideModalSign, showModalLog } from '@/store/modalSlice';
-import FormInput from '@/components/UI/Form/FormInput/FormInput';
-import {
-  regexEmail,
-  regexText,
-  regexNameSurname,
-  regexLetterNumberSymbol,
-  regexTaxNum,
-} from '@/regex';
 import {
   errorChoice,
   errorEmailFormat,
   errorMaxSymbols,
   errorMinSymbols,
-  errorTaxNumberFormat,
   errorSymbol,
+  errorTaxNumberFormat,
 } from '@/error';
-import styles from './ModalSignUp.module.scss';
+import {
+  regexEmail,
+  regexLetterNumberSymbol,
+  regexNameSurname,
+  regexTaxNum,
+  regexText,
+} from '@/regex';
+import {
+  postApplicantData,
+  postAutorizationData,
+  postEmployerData,
+  postResendEmailData,
+  postVerifyData,
+  updateRegistrationData,
+} from '@/store/API/autorizationAndRegistrationSlice';
 import {
   disableAutorization,
   switchToAutorization,
-  toggleAuthorization,
 } from '@/store/authorizationSlice';
-import {
-  updateRegistrationData,
-  updateAuthorizationData,
-  postApplicantData,
-  postEmployerData,
-  postVerifyData,
-  postResendEmailData,
-  postAutorizationData,
-} from '@/store/API/autorizationAndRegistrationSlice';
-import Link from 'next/link';
-import FormOtp from '@/components/UI/Form/FormOtp/FormOtp';
-import { linkHrefCreateResume, linkHrefCreateVacancy } from '@/Links';
-import store from '@/store/store';
+import { hideModalSign, showModalLog } from '@/store/modalSlice';
 import { switchToApplicant, switchToEmployer } from '@/store/modeSlice';
+import Link from 'next/link';
+import { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import usePreventScroll from '../../../hooks/usePreventScroll';
+import styles from './ModalSignUp.module.scss';
 
 // const verifyOtpForTest = '1111';
 
@@ -129,6 +126,7 @@ const ModalSignUp = ({ open }) => {
 
   // отслеживает ввод 4-хзначного верификационного кода
   useEffect(() => {
+    console.log(formData);
     if (formData.otp && formData.otp.length === 4) {
       dispatch(
         updateRegistrationData({
@@ -232,8 +230,10 @@ const ModalSignUp = ({ open }) => {
 
   // изменение полей
   const handleInputChange = (e) => {
-    const { name, value } = e.target;
-
+    let { name, value } = e.target;
+    // if (name === 'tux_number') {
+    //   value = value.replace('(', '').replace(')', '').split(' ').join('');
+    // }
     const updatedErrors = errors.filter((error) => error.id !== name);
     setErrors(updatedErrors);
 
@@ -261,6 +261,12 @@ const ModalSignUp = ({ open }) => {
         newErrors.push({
           id: 'password',
           text: passwordErrors,
+        });
+      }
+      if (formData.password === null) {
+        newErrors.push({
+          id: 'password',
+          text: '',
         });
       }
       if (formData.email === null) {
@@ -444,9 +450,10 @@ const ModalSignUp = ({ open }) => {
   return (
     <div className={styles.modal_overlay}>
       <div
-        className={`${styles.modal_info}${
-          showedPage.step1 && styles.modalData
-        }${showedPage.step2 && styles.modalVerify}`}
+        className={`${styles.modal_info}
+        // ${showedPage.step1 && styles.modalData}
+        // ${showedPage.step2 && styles.modalVerify}
+        `}
       >
         {showedPage.mode && (
           <>
@@ -665,7 +672,6 @@ const ModalSignUp = ({ open }) => {
                     label="Email"
                     type="email"
                     inputName="email"
-                    placeholder="example@gmail.com"
                     value={formData.email}
                     onChange={handleInputChange}
                     forModalSign={true}
@@ -685,6 +691,7 @@ const ModalSignUp = ({ open }) => {
                   inputName={'password'}
                   onError={(errors) => setPasswordErrors(errors)}
                   onChange={handleInputChange}
+                  className={getErrorClass('password')}
                   biggerErrorText={true}
                 />
                 <div className={styles.btn_wrap}>

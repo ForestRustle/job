@@ -29,12 +29,41 @@ import Nav from '@/components/Nav/Nav';
 import ProgressBarV from '@/components/VacancyForm/ProgressBar/ProgressBarV';
 import VacancyForm from '@/components/VacancyForm/VacancyForm';
 import { useEffect, useState } from 'react';
+import { useSelector } from 'react-redux';
 
 import styles from './page.module.scss';
 
 const CreateVacancyPage = () => {
-  const [isCompanyInfoOpen, setCompanyInfoOpen] = useState(true);
+  const accountUserData = useSelector((state) => state.accountUser.employer);
+  const [isCompanyInfoOpen, setCompanyInfoOpen] = useState(false);
   const [isFillInfoOpen, setFillInfoOpen] = useState(false);
+
+  useEffect(() => {
+    const {
+      company_name,
+      tux_number,
+      logo,
+      legal_address,
+      url,
+      description,
+      user: { email, phone },
+    } = accountUserData;
+    const hasEmptyValues = [
+      company_name,
+      tux_number,
+      logo,
+      legal_address,
+      url,
+      description,
+      email,
+      phone,
+    ].some((value) => !value);
+    if (!hasEmptyValues) {
+      setCompanyInfoOpen(false);
+    } else {
+      setCompanyInfoOpen(true);
+    }
+  }, [accountUserData]);
 
   const handleCompanyInfoClose = () => {
     setCompanyInfoOpen(false);
@@ -64,11 +93,13 @@ const CreateVacancyPage = () => {
       </div>
 
       {/* Модальные окна */}
-      <ModalCompanyInfo
-        open={isCompanyInfoOpen}
-        handleClose={() => setCompanyInfoOpen(false)}
-        handleNext={handleCompanyInfoClose}
-      />
+      {isCompanyInfoOpen && (
+        <ModalCompanyInfo
+          open={isCompanyInfoOpen}
+          handleClose={() => setCompanyInfoOpen(false)}
+          handleNext={handleCompanyInfoClose}
+        />
+      )}
       <ModalFillCompanyInfo
         open={isFillInfoOpen}
         handleClose={() => setFillInfoOpen(false)}

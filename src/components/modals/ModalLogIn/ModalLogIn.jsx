@@ -5,6 +5,7 @@ import FormPassword from '@/components/UI/Form/FormPassword/FormPassword';
 import { useDispatch, useSelector } from 'react-redux';
 import { hideModalLog, showModalSign } from '@/store/modalSlice';
 import FormInput from '@/components/UI/Form/FormInput/FormInput';
+import PasswordRecovery from '@/components/PasswordRestore/PasswordRecovery';
 import { regexEmail } from '@/regex';
 import {
   errorEmailFormat,
@@ -24,6 +25,7 @@ import { useCookie } from '@/hooks/useCookie';
 
 const ModalLogIn = ({ open }) => {
   usePreventScroll(open);
+  const [showPasswordRecovery, setShowPasswordRecovery] = useState(false);
 
   const ACCESS_TOKEN = useCookie('access_token');
 
@@ -42,17 +44,12 @@ const ModalLogIn = ({ open }) => {
   //   dispatch(switchToAutorization());
   //   dispatch(hideModalLog());
   // }
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (validateForm()) {
-      dispatch(postAutorizationData(formData));
-    }
-    setSubmit(true);
-  };
+
   useEffect(() => {
     if (ACCESS_TOKEN) {
       dispatch(switchToAutorization());
       dispatch(hideModalLog());
+
       setSubmit(false);
     }
   }, [ACCESS_TOKEN, submit]);
@@ -126,6 +123,12 @@ const ModalLogIn = ({ open }) => {
         text: passwordErrors,
       });
     }
+    if (formData.password === null) {
+      newErrors.push({
+        id: 'password',
+        text: '',
+      });
+    }
 
     setErrors(newErrors);
     return newErrors.length === 0;
@@ -137,7 +140,31 @@ const ModalLogIn = ({ open }) => {
       : '';
   };
 
+  // Обработчик закрытия восстановления пароля
+  const handlePasswordRecoveryClose = () => {
+    setShowPasswordRecovery(false);
+  };
+
   if (!open) return null;
+
+  // Если открыто окно восстановления пароля, показываем его вместо формы входа
+  if (showPasswordRecovery) {
+    return (
+      <div className={styles.modal_overlay}>
+        <PasswordRecovery isOpen={true} onClose={handlePasswordRecoveryClose} />
+      </div>
+    );
+  }
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (validateForm()) {
+      dispatch(postAutorizationData(formData));
+      dispatch(switchToAutorization());
+      dispatch(hideModalLog());
+    }
+    setSubmit(true);
+  };
 
   return (
     <div className={styles.modal_overlay}>
@@ -166,7 +193,6 @@ const ModalLogIn = ({ open }) => {
                 label="Email"
                 type="email"
                 inputName="email"
-                placeholder="example@gmail.com"
                 value={formData.email}
                 onChange={handleInputChange}
                 forModalSign={true}
@@ -179,18 +205,29 @@ const ModalLogIn = ({ open }) => {
                 />
               )}
             </div>
+            <div className={styles.inputWrapper}>
+              <FormPassword
+                forModalSign={true}
+                label={'Пароль'}
+                value={formData.password}
+                inputName={'password'}
+                onError={(errors) => setPasswordErrors(errors)}
+                onChange={handleInputChange}
+                className={getErrorClass('password')}
+                biggerErrorText={true}
+              />
+              <button
+                className={`${styles.link} `}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setShowPasswordRecovery(true);
+                }}
+              >
+                Забыли пароль?
+              </button>
+            </div>
 
-            <FormPassword
-              forModalSign={true}
-              label={'Пароль'}
-              value={formData.password}
-              inputName={'password'}
-              onError={(errors) => setPasswordErrors(errors)}
-              onChange={handleInputChange}
-              biggerErrorText={true}
-            />
-
-            <button className={styles.btn} onClick={handleSubmit}>
+            <button type="submit" className={styles.btn} onClick={handleSubmit}>
               Войти
             </button>
           </form>

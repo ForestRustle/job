@@ -1,8 +1,9 @@
 'use client';
-import styles from './FormPassword.module.scss';
-import { useState, useEffect } from 'react';
-import Tooltip from '@/components/UI/Tooltip/Tooltip';
+import SuccessMessage from '@/components/UI/SuccessMessage/SuccessMessage';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
+import Tooltip from '@/components/UI/Tooltip/Tooltip';
+import { useState } from 'react';
+import styles from './FormPassword.module.scss';
 
 function FormPassword({
   value,
@@ -20,6 +21,7 @@ function FormPassword({
   const [errors, setErrors] = useState([]);
   const [showPassword, setShowPassword] = useState(false);
   const [hiddenInput, setHiddenInput] = useState('');
+  const [successMessages, setSuccessMessages] = useState([]); // Добавляем состояние для успешных сообщений
 
   const togglePasswordVisibility = () => {
     setShowPassword(!showPassword);
@@ -39,7 +41,7 @@ function FormPassword({
     }
 
     setInputValue(newValue);
-    validatePassword(newValue);
+    validatePassword(newValue); // Вызываем валидацию при изменении значения
 
     if (typeof onChange === 'function') {
       onChange({
@@ -53,21 +55,29 @@ function FormPassword({
 
   const validatePassword = (password) => {
     const validationErrors = [];
-    if (password.length < 8) {
+    const success = []; // Добавляем массив для успешных условий
+    //! Условтия все нужны!! нельзя удалять!
+    if (password.length >= 8) {
+      success.push('Минимум 8 символов');
+    } else {
       validationErrors.push('Пароль должен содержать минимум 8 символов');
     }
     if (!/^[A-Za-z\d!@#$%^&*]+$/.test(password)) {
       validationErrors.push('Допустима только латиница');
     }
-    if (!(/\d/.test(password) || /[!@#$%^&*]/.test(password))) {
+    if (/\s/.test(password)) {
+      validationErrors.push('Пароль не может содержать пробелы');
+    }
+    if (/\d/.test(password) || /[!@#$%^&*]/.test(password)) {
+      success.push('Содержит цифру или символ');
+    } else {
       validationErrors.push(
         'Пароль должен содержать хотя бы одну цифру или специальный символ'
       );
     }
-    if (/\s/.test(password)) {
-      validationErrors.push('Пароль не может содержать пробелы');
-    }
+
     setErrors(validationErrors);
+    setSuccessMessages(success);
     onError(validationErrors);
     return validationErrors.length === 0;
   };
@@ -86,9 +96,7 @@ function FormPassword({
             id={id}
             minLength={8}
             maxLength={50}
-            // type={'text'}
             type={showPassword ? 'text' : 'password'}
-            // value={showPassword ? inputValue : hiddenInput}
             value={inputValue}
             onChange={(e) => {
               handleInputChange(e);
@@ -97,7 +105,7 @@ function FormPassword({
             placeholder={placeholder}
             className={`${styles.input} ${
               errors.length > 0 ? styles.errorBorder : ''
-            } ${className}`}
+            } ${className} ${forModalSign && styles.inputModal}`}
           />
 
           {inputValue.length > 0 && (
@@ -136,6 +144,12 @@ function FormPassword({
                 biggerText={biggerErrorText}
               />
             ))}
+          </div>
+        )}
+        {successMessages.length > 0 && errors.length === 0 && (
+          <div className={styles.success_wrap}>
+            <SuccessMessage messages={successMessages} />{' '}
+            {/* Отображаем успешные сообщения, если все условия выполнены */}
           </div>
         )}
       </div>

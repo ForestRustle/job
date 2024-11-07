@@ -1,6 +1,9 @@
 import { useCookie } from '@/hooks/useCookie';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { path } from './path';
+import { useFormateTaxNumber } from '@/hooks/useFormateTaxNumber';
+import { useUnformateTaxNumber } from '@/hooks/useUnformateTaxNumber';
+import { useFormatePhone } from '@/hooks/useFormatePhone';
 
 const ACCESS_TOKEN = useCookie('access_token');
 
@@ -52,6 +55,12 @@ export const getEmployerData = createAsyncThunk(
       }
 
       const employerData = await response.json();
+      if (employerData.tux_number) {
+        employerData.tux_number = useFormateTaxNumber(employerData.tux_number);
+      }
+      if (employerData.user.phone) {
+        employerData.user.phone = useFormatePhone(employerData.user.phone);
+      }
       console.log(response, employerData);
       return employerData;
     } catch (error) {
@@ -69,6 +78,7 @@ export const patchApplicantData = createAsyncThunk(
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
+
           Authorization: `Bearer ${ACCESS_TOKEN}`,
         },
         body: JSON.stringify(data),
@@ -95,13 +105,60 @@ export const patchEmployerData = createAsyncThunk(
   'accountUser/patchEmployerData',
   async ({ user_id, data }, thunkAPI) => {
     try {
+      const unformattedTaxNumber = useUnformateTaxNumber(data.tux_number);
       const response = await fetch(`${path}/employer/${user_id}/`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${ACCESS_TOKEN}`,
         },
-        body: JSON.stringify(data),
+        body: JSON.stringify({
+          company_name: data.company_name,
+          tux_number: unformattedTaxNumber,
+          legal_address: data.legal_address,
+          url: data.url,
+          description: data.description,
+          user: {
+            email: data.user.email,
+            phone: data.user.phone,
+          },
+        }),
+      });
+      console.log('Response status:', response.status);
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.log('Error response:', errorText);
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      const employerData = await response.json();
+      if (employerData.tux_number) {
+        employerData.tux_number = useFormateTaxNumber(employerData.tux_number);
+      }
+      if (employerData.user.phone) {
+        employerData.user.phone = useFormatePhone(employerData.user.phone);
+      }
+      console.log(response, employerData);
+      return employerData;
+    } catch (error) {
+      console.error('Get data error:', error);
+      return thunkAPI.rejectWithValue({ message: error.message });
+    }
+  }
+);
+export const patchEmployerLogo = createAsyncThunk(
+  'accountUser/patchEmployerLogo',
+  async ({ user_id, data }, thunkAPI) => {
+    try {
+      const formData = new FormData();
+      formData.append('logo', data);
+      const response = await fetch(`${path}/employer/${user_id}/`, {
+        method: 'PATCH',
+        headers: {
+          // 'Content-Type': 'application/json',
+          // 'Content-Type': 'multipart/form-data',
+          Authorization: `Bearer ${ACCESS_TOKEN}`,
+        },
+        body: formData,
       });
       console.log('Response status:', response.status);
 
@@ -112,6 +169,12 @@ export const patchEmployerData = createAsyncThunk(
       }
 
       const employerData = await response.json();
+      if (employerData.tux_number) {
+        employerData.tux_number = useFormateTaxNumber(employerData.tux_number);
+      }
+      if (employerData.user.phone) {
+        employerData.user.phone = useFormatePhone(employerData.user.phone);
+      }
       console.log(response, employerData);
       return employerData;
     } catch (error) {
@@ -258,6 +321,17 @@ const accountUserSlice = createSlice({
       state.employer = action.payload;
     });
     builder.addCase(patchEmployerData.rejected, (state, action) => {
+      state.isLoading = false;
+      console.log('Fail to get user data');
+    });
+    builder.addCase(patchEmployerLogo.pending, (state, action) => {
+      state.isLoading = true;
+    });
+    builder.addCase(patchEmployerLogo.fulfilled, (state, action) => {
+      state.isLoading = false;
+      state.employer = action.payload;
+    });
+    builder.addCase(patchEmployerLogo.rejected, (state, action) => {
       state.isLoading = false;
       console.log('Fail to get user data');
     });

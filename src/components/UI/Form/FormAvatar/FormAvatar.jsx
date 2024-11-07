@@ -14,13 +14,14 @@ const FormAvatar = ({
   const [imageError, setImageError] = useState(false);
   const handleImageUpload = (e) => {
     const file = e.target.files[0];
+
     const reader = new FileReader();
 
     reader.onload = function (event) {
       const result = event.target.result;
       document.getElementById('uploadedImage').setAttribute('src', result);
       setImageUrl(result);
-      onImageChange(result);
+      onImageChange(file);
     };
 
     reader.readAsDataURL(file);
@@ -38,66 +39,6 @@ const FormAvatar = ({
   return (
     <>
       {employerAvatar ? (
-        // <div className={styles.box}>
-        //   <div className={styles.wrap_img}>
-        //     <div
-        //       className={
-        //         imageUrl
-        //           ? `${styles.boxImage} ${styles.upload} ${styles.circle}`
-        //           : `${styles.boxImage} ${styles.circle}`
-        //       }
-        //       onClick={() => document.getElementById('fileInput').click()}
-        //     >
-        //       <input
-        //         className={styles.inputFile}
-        //         type="file"
-        //         id="fileInput"
-        //         name={nameFile}
-        //         accept={accept}
-        //         maxsize={6 * 1024 * 1024}
-        //         onChange={(e) => {
-        //           const file = e.target.files[0];
-        //           if (file.size > 6 * 1024 * 1024) {
-        //             alert('Файл должен быть не более 6МБ');
-        //             return;
-        //           }
-        //           handleImageUpload(e);
-        //         }}
-        //       />
-        //       {imageUrl ? (
-        //         <img
-        //           id="uploadedImage"
-        //           className={styles.image}
-        //           alt="Uploaded"
-        //           src={imageUrl}
-        //         />
-        //       ) : (
-        //         <img
-        //           id="uploadedImage"
-        //           className={styles.imageHidden}
-        //           alt="Uploaded"
-        //           src={imageUrl}
-        //         />
-        //       )}
-        //     </div>
-        //     {imageUrl && (
-        //       <div
-        //         className={`${styles.boxImageReact} ${styles.circle}`}
-        //         onClick={() => document.getElementById('fileInput').click()}
-        //       ></div>
-        //     )}
-        //   </div>
-
-        //   <button
-        //     onClick={(e) => {
-        //       e.preventDefault();
-        //       document.getElementById('fileInput').click();
-        //     }}
-        //     className={styles.deleteButton}
-        //   >
-        //     Добавить фото
-        //   </button>
-        // </div>
         <div className={styles.box}>
           <div className={styles.wrap_img}>
             <div

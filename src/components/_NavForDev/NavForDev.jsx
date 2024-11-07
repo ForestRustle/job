@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import styles from './Nav.module.scss';
 import {
+  linkHrefAccountVacancy,
   linkHrefApplicantAboutEmployer,
   linkHrefApplicantAboutEmployersVacancies,
   linkHrefApplicantAccount,
@@ -8,6 +9,7 @@ import {
   linkHrefApplicantFav,
   linkHrefCreateResume,
   linkHrefCreateVacancy,
+  linkHrefEditVacancy,
   linkHrefEmployerAccount,
   linkHrefEmployerChat,
   linkHrefResumes,
@@ -69,6 +71,13 @@ const NavForDev = () => {
 
         <li>
           <Link href={linkHrefResumesFilter}>Фильтр резюме</Link>
+        </li>
+        <li>
+          <Link href={linkHrefAccountVacancy}>Вакансия в аккаунте</Link>
+        </li>
+
+        <li>
+          <Link href={linkHrefEditVacancy}>Редактирование вакансии</Link>
         </li>
       </ol>
     </nav>
