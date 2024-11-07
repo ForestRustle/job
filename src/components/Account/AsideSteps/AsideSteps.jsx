@@ -1,7 +1,7 @@
-'use client';
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { setPage } from '@/store/pageSliceAccount';
+import { toggleAuthorization, disableAutorization } from '@/store/authorizationSlice';
 import { useRouter } from 'next/navigation';
 import styles from './AsideSteps.module.scss';
 import ModalDeleteAccount from '@/components/modals/ModalDeleteAccount/ModalDeleteAccount';
@@ -12,28 +12,29 @@ const AsideSteps = () => {
   const dispatch = useDispatch();
   const currentPage = useSelector((state) => state.pageSave);
   const mode = useSelector((state) => state.mode);
+  const isAuthorized = useSelector((state) => state.authorization); // Получаем как булево значение
   const router = useRouter();
+
+  console.log("Authorization status:", isAuthorized); // Проверка авторизации в консоли
 
   const [isDeleteModalOpen, setDeleteModalOpen] = useState(false);
   const [isCompleteModalOpen, setCompleteModalOpen] = useState(false);
   const [isGoodbyeModalOpen, setGoodbyeModalOpen] = useState(false);
 
-  const applicantSteps = [
-    { title: 'О себе', subtitle: 'Личная информация, контакты', pageIndex: 0 },
-    { title: 'Уведомления', subtitle: 'Настройки email', pageIndex: 1 },
-    { title: 'Безопасность', subtitle: 'Смена пароля', pageIndex: 2 },
-    { title: 'Поддержка', subtitle: 'Вопрос или предложение', pageIndex: 3 },
-  ];
-
-  const employerSteps = [
-    { title: 'О компании', subtitle: 'Информация о компании', pageIndex: 0 },
-    { title: 'Вакансии компании', subtitle: 'Активные, архивные, на модерации', pageIndex: 1 },
-    { title: 'Уведомления', subtitle: 'Настройки email', pageIndex: 2 },
-    { title: 'Безопасность', subtitle: 'Смена пароля', pageIndex: 3 },
-    { title: 'Поддержка', subtitle: 'Вопрос или предложение', pageIndex: 4 },
-  ];
-
-  const steps = mode ? applicantSteps : employerSteps;
+  const steps = mode
+    ? [
+        { title: 'О себе', subtitle: 'Личная информация, контакты', pageIndex: 0 },
+        { title: 'Уведомления', subtitle: 'Настройки email', pageIndex: 1 },
+        { title: 'Безопасность', subtitle: 'Смена пароля', pageIndex: 2 },
+        { title: 'Поддержка', subtitle: 'Вопрос или предложение', pageIndex: 3 },
+      ]
+    : [
+        { title: 'О компании', subtitle: 'Информация о компании', pageIndex: 0 },
+        { title: 'Вакансии компании', subtitle: 'Активные, архивные, на модерации', pageIndex: 1 },
+        { title: 'Уведомления', subtitle: 'Настройки email', pageIndex: 2 },
+        { title: 'Безопасность', subtitle: 'Смена пароля', pageIndex: 3 },
+        { title: 'Поддержка', subtitle: 'Вопрос или предложение', pageIndex: 4 },
+      ];
 
   const handleStepClick = (index) => {
     dispatch(setPage(index));
@@ -58,17 +59,17 @@ const AsideSteps = () => {
   };
 
   const handleSkip = () => {
-    setGoodbyeModalOpen(true); 
+    setGoodbyeModalOpen(true);
   };
 
   const handleLogout = () => {
     localStorage.removeItem('token');
-    dispatch({ type: 'LOGOUT' });
+    dispatch(disableAutorization()); // Используем disableAutorization для выхода
     router.push('/');
   };
 
   const goToSupport = () => {
-    dispatch(setPage(mode ? 3 : 4)); 
+    dispatch(setPage(mode ? 3 : 4));
   };
 
   return (
@@ -86,31 +87,32 @@ const AsideSteps = () => {
         ))}
       </div>
 
-      <button className={styles.goOut} onClick={handleLogout}>
-        Выйти
-      </button>
-      <button className={styles.deleteAccount} onClick={handleDeleteAccountClick}>
-        Удалить аккаунт
-      </button>
+      {isAuthorized && ( // Проверяем булево значение напрямую
+        <>
+          <button className={styles.goOut} onClick={handleLogout}>
+            Выйти
+          </button>
+          <button className={styles.deleteAccount} onClick={handleDeleteAccountClick}>
+            Удалить аккаунт
+          </button>
+        </>
+      )}
 
-      {/* Первое модальное окно - ввод пароля и подтверждение */}
       <ModalDeleteAccount
         open={isDeleteModalOpen}
         handleClose={() => setDeleteModalOpen(false)}
         handleNext={handleDeleteModalSuccess}
         mode={mode}
-        goToSupport={goToSupport} 
-        />
+        goToSupport={goToSupport}
+      />
 
-      {/* Второе модальное окно - указание причины */}
       <ModalDeleteComplete
         open={isCompleteModalOpen}
         handleClose={handleCompleteModalClose}
         handleNext={handleFinalStep}
-        handleSkip={handleSkip} 
+        handleSkip={handleSkip}
       />
 
-      {/* Третье модальное окно - прощание */}
       <ModalGoodbye
         open={isGoodbyeModalOpen}
         handleClose={() => setGoodbyeModalOpen(false)}
@@ -120,5 +122,3 @@ const AsideSteps = () => {
 };
 
 export default AsideSteps;
-
-
