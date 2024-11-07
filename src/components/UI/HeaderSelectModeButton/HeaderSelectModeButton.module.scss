@@ -35,13 +35,14 @@
     // position: absolute;
     // right: 23px;
     // top: 39%;
-    width: 6.5px;
+    width: 7px;
     height: 6.5px;
     border: solid $colorArrow;
     border-width: 0 1px 1px 0;
     transform: rotate(135deg) scaleY(-1);
     pointer-events: none;
     transition: transform 0.3s ease;
+    cursor: pointer;
   }
   .open {
     transform: translateY(75%) rotate(225deg);

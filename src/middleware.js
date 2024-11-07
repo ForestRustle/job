@@ -5,20 +5,26 @@ export function middleware(request) {
   const token = request.cookies.get('access_token');
   const mode = request.cookies.get('user_mode');
 
+  const url = request.nextUrl.clone();
+
   // Проверка на авторизацию
   if (!token && pathname.includes('employer')) {
-    return NextResponse.redirect('/vacancies');
+    url.pathname = '/vacancies';
+    return NextResponse.redirect(url);
   }
   if (!token && pathname.includes('applicant')) {
-    return NextResponse.redirect('/resumes');
+    url.pathname = '/resumes';
+    return NextResponse.redirect(url);
   }
 
   //  условия для авторизованных пользователей
   if (token && mode === 'applicant' && pathname.includes('employer')) {
-    return NextResponse.redirect('/vacancies');
+    url.pathname = '/vacancies';
+    return NextResponse.redirect(url);
   }
   if (token && mode === 'employer' && pathname.includes('applicant')) {
-    return NextResponse.redirect('/resumes');
+    url.pathname = '/resumes';
+    return NextResponse.redirect(url);
   }
 
   return NextResponse.next();
