@@ -49,6 +49,11 @@ const ModalSignUp = ({ open }) => {
     ({ autorizationAndRegistration }) =>
       autorizationAndRegistration.registrationData
   );
+  const responseErrors = useSelector(
+    ({ autorizationAndRegistration }) =>
+      autorizationAndRegistration.responseErrors
+  );
+
   // ошибки пароля
   const [passwordErrors, setPasswordErrors] = useState([]);
   //ошибки форм
@@ -137,6 +142,112 @@ const ModalSignUp = ({ open }) => {
     }
   }, [formData]);
 
+  //! функция перехода между окнами
+  const onClickNext = (e) => {
+    e.preventDefault();
+    if (showedPage.mode) {
+      if (validateForm()) {
+        setShowedPage((prev) => ({
+          ...prev,
+          mode: false,
+          step1: true,
+        }));
+        dispatch(
+          updateRegistrationData({
+            nameKey: 'mode',
+            data: formData,
+          })
+        );
+        if (showedPage.applicant) {
+          setFormData({
+            email: storeData.applicant.email || null,
+            first_name: storeData.applicant.first_name || null,
+            last_name: storeData.applicant.last_name || null,
+            password: storeData.applicant.password || null,
+          });
+        }
+        if (showedPage.employer) {
+          setFormData({
+            email: storeData.employer.email || null,
+            company_name: storeData.employer.company_name || null,
+            tux_number: storeData.employer.tux_number || null,
+            password: storeData.employer.password || null,
+          });
+        }
+      }
+    }
+    if (showedPage.step1) {
+      if (validateForm()) {
+        showedPage.applicant
+          ? dispatch(
+              updateRegistrationData({
+                nameKey: 'applicant',
+                data: formData,
+              })
+            )
+          : dispatch(
+              updateRegistrationData({
+                nameKey: 'employer',
+                data: formData,
+              })
+            );
+        const postDataPromise = showedPage.applicant
+          ? dispatch(postApplicantData(formData))
+          : dispatch(postEmployerData(formData));
+        postDataPromise
+          .then((response) => {
+            if (!response.error) {
+              setShowedPage((prev) => ({
+                ...prev,
+                step1: false,
+                step2: true,
+              }));
+              startTimer();
+            }
+          })
+          .catch((error) => {
+            const errorMessage = error.message || 'An error occurred';
+            setErrors((prev) => [
+              ...prev,
+              {
+                id: 'email',
+                text: errorMessage,
+              },
+            ]);
+          });
+      }
+    }
+  };
+
+  //! ошибки сервера
+  useEffect(() => {
+    if (responseErrors.length > 0) {
+      const newErrors = responseErrors
+        .map((element) => {
+          const keys = Object.keys(element);
+          if (keys.length > 0) {
+            if (element[keys[0]].includes('Unexpected')) {
+              return 'Ошибка сервера. Проверьте вводимые данные';
+            } else {
+              return element[keys[0]];
+            }
+          }
+          return null;
+        })
+        .filter((error) => error !== null);
+
+      setErrors((prev) => [
+        ...prev,
+        {
+          id: 'email',
+          text: newErrors,
+        },
+      ]);
+
+      console.log(errors, responseErrors);
+    }
+  }, [responseErrors]);
+
   //!для проверки кода и авторизации
   useEffect(() => {
     setErrorOtp(false);
@@ -173,23 +284,8 @@ const ModalSignUp = ({ open }) => {
         }
       }
     }
-
-    // if (storeData.verify.otp === verifyOtpForTest) {
-    //   setShowedPage((prev) => ({
-    //     ...prev,
-    //     step2: false,
-    //     verified: true,
-    //   }));
-    //   setErrorOtp(false);
-    //   dispatch(switchToAutorization());
-    //   showedPage.applicant
-    //     ? dispatch(switchToApplicant())
-    //     : dispatch(switchToEmployer());
-    // } else {
-    //   setErrorOtp(true);
-    //   dispatch(disableAutorization());
-    // }
   }, [storeData.verify.otp]);
+
   useEffect(() => {
     if (storeData.verified === 'Код верный') {
       setShowedPage((prev) => ({
@@ -497,38 +593,7 @@ const ModalSignUp = ({ open }) => {
                 </div>
                 <button
                   className={`${styles.btn} ${styles.top}`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    if (validateForm()) {
-                      setShowedPage((prev) => ({
-                        ...prev,
-                        mode: false,
-                        step1: true,
-                      }));
-                      dispatch(
-                        updateRegistrationData({
-                          nameKey: 'mode',
-                          data: formData,
-                        })
-                      );
-                      if (showedPage.applicant) {
-                        setFormData({
-                          email: storeData.applicant.email || null,
-                          first_name: storeData.applicant.first_name || null,
-                          last_name: storeData.applicant.last_name || null,
-                          password: storeData.applicant.password || null,
-                        });
-                      }
-                      if (showedPage.employer) {
-                        setFormData({
-                          email: storeData.employer.email || null,
-                          company_name: storeData.employer.company_name || null,
-                          tux_number: storeData.employer.tux_number || null,
-                          password: storeData.employer.password || null,
-                        });
-                      }
-                    }
-                  }}
+                  onClick={onClickNext}
                 >
                   Продолжить
                 </button>
@@ -719,46 +784,47 @@ const ModalSignUp = ({ open }) => {
                   </div>
                   <button
                     className={`${styles.btn} ${styles.top}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      if (validateForm()) {
-                        setShowedPage((prev) => ({
-                          ...prev,
-                          step1: false,
-                          step2: true,
-                        }));
-                        showedPage.applicant
-                          ? dispatch(
-                              updateRegistrationData({
-                                nameKey: 'applicant',
-                                data: formData,
-                              })
-                            )
-                          : dispatch(
-                              updateRegistrationData({
-                                nameKey: 'employer',
-                                data: formData,
-                              })
-                            );
-                        showedPage.applicant
-                          ? dispatch(postApplicantData(formData))
-                          : dispatch(postEmployerData(formData));
-                        dispatch(
-                          updateRegistrationData({
-                            nameKey: 'verify',
-                            data: {
-                              email: formData.email,
-                              otp: null,
-                            },
-                          })
-                        );
-                        setFormData({
-                          email: storeData.verify.email || null,
-                          otp: null,
-                        });
-                        startTimer();
-                      }
-                    }}
+                    // onClick={(e) => {
+                    //   e.preventDefault();
+                    //   if (validateForm()) {
+                    //     setShowedPage((prev) => ({
+                    //       ...prev,
+                    //       step1: false,
+                    //       step2: true,
+                    //     }));
+                    //     showedPage.applicant
+                    //       ? dispatch(
+                    //           updateRegistrationData({
+                    //             nameKey: 'applicant',
+                    //             data: formData,
+                    //           })
+                    //         )
+                    //       : dispatch(
+                    //           updateRegistrationData({
+                    //             nameKey: 'employer',
+                    //             data: formData,
+                    //           })
+                    //         );
+                    //     showedPage.applicant
+                    //       ? dispatch(postApplicantData(formData))
+                    //       : dispatch(postEmployerData(formData));
+                    //     dispatch(
+                    //       updateRegistrationData({
+                    //         nameKey: 'verify',
+                    //         data: {
+                    //           email: formData.email,
+                    //           otp: null,
+                    //         },
+                    //       })
+                    //     );
+                    //     setFormData({
+                    //       email: storeData.verify.email || null,
+                    //       otp: null,
+                    //     });
+                    //     startTimer();
+                    //   }
+                    // }}
+                    onClick={onClickNext}
                   >
                     Зарегистрироваться
                   </button>
