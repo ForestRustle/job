@@ -29,8 +29,6 @@ const Additional = ({ id_vacancy }) => {
   const [errRadio, setErrRadio] = useState(false);
   const levels = ['Среднее', 'Среднее специальное', 'Высшее', 'Не требуется'];
 
-  const languages = useSelector((state) => state.language.languages);
-
   const handleRadioChange = (response) => {
     const updatedValue = Number(response.target.value);
     setFormData((prevFormData) => ({
@@ -52,7 +50,6 @@ const Additional = ({ id_vacancy }) => {
   };
 
   const handlePublic = () => {
-
     const postData = {
       language: formData.language,
       position: vacancyData.position,
@@ -75,7 +72,6 @@ const Additional = ({ id_vacancy }) => {
       no_experience: vacancyData.no_experience,
     };
     if (isRadioSelected) {
-
       setErrRadio(false);
       dispatch(
         updateVacancyKey({
