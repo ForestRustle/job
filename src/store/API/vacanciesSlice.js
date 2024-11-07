@@ -19,8 +19,9 @@ export const getVacanciesListForApplicant = createAsyncThunk(
 
       if (!response.ok) {
         const errorText = await response.text();
-        console.log('Error response:', errorText);
-        throw new Error(`HTTP error! status: ${response.status}`);
+        const errorObject = JSON.parse(errorText);
+        console.log('Error response:', errorObject);
+        return thunkAPI.rejectWithValue(errorObject);
       }
 
       const vacancyListForApplicant = await response.json();
@@ -50,8 +51,9 @@ export const getVacancyForApplicant = createAsyncThunk(
 
       if (!response.ok) {
         const errorText = await response.text();
-        console.log('Error response:', errorText);
-        throw new Error(`HTTP error! status: ${response.status}`);
+        const errorObject = JSON.parse(errorText);
+        console.log('Error response:', errorObject);
+        return thunkAPI.rejectWithValue(errorObject);
       }
 
       const vacancyForApplicant = await response.json();
@@ -78,8 +80,9 @@ export const getVacanciesListForEmployer = createAsyncThunk(
 
       if (!response.ok) {
         const errorText = await response.text();
-        console.log('Error response:', errorText);
-        throw new Error(`HTTP error! status: ${response.status}`);
+        const errorObject = JSON.parse(errorText);
+        console.log('Error response:', errorObject);
+        return thunkAPI.rejectWithValue(errorObject);
       }
 
       const vacancyListForEmployer = await response.json();
@@ -108,8 +111,9 @@ export const getVacancyForEmployer = createAsyncThunk(
 
       if (!response.ok) {
         const errorText = await response.text();
-        console.log('Error response:', errorText);
-        throw new Error(`HTTP error! status: ${response.status}`);
+        const errorObject = JSON.parse(errorText);
+        console.log('Error response:', errorObject);
+        return thunkAPI.rejectWithValue(errorObject);
       }
 
       const vacancyForEmployer = await response.json();
@@ -138,8 +142,9 @@ export const postVacancy = createAsyncThunk(
 
       if (!response.ok) {
         const errorText = await response.text();
-        console.log('Error response:', errorText);
-        throw new Error(`HTTP error! status: ${response.status}`);
+        const errorObject = JSON.parse(errorText);
+        console.log('Error response:', errorObject);
+        return thunkAPI.rejectWithValue(errorObject);
       }
 
       const vacancyData = await response.json();
@@ -170,8 +175,9 @@ export const postVacancyToApplicantFavorite = createAsyncThunk(
 
       if (!response.ok) {
         const errorText = await response.text();
-        console.log('Error response:', errorText);
-        throw new Error(`HTTP error! status: ${response.status}`);
+        const errorObject = JSON.parse(errorText);
+        console.log('Error response:', errorObject);
+        return thunkAPI.rejectWithValue(errorObject);
       }
 
       const favVacancy = await response.json();
@@ -200,8 +206,9 @@ export const patchVacancy = createAsyncThunk(
 
       if (!response.ok) {
         const errorText = await response.text();
-        console.log('Error response:', errorText);
-        throw new Error(`HTTP error! status: ${response.status}`);
+        const errorObject = JSON.parse(errorText);
+        console.log('Error response:', errorObject);
+        return thunkAPI.rejectWithValue(errorObject);
       }
 
       const vacancyData = await response.json();
@@ -230,8 +237,9 @@ export const putVacancy = createAsyncThunk(
 
       if (!response.ok) {
         const errorText = await response.text();
-        console.log('Error response:', errorText);
-        throw new Error(`HTTP error! status: ${response.status}`);
+        const errorObject = JSON.parse(errorText);
+        console.log('Error response:', errorObject);
+        return thunkAPI.rejectWithValue(errorObject);
       }
 
       const vacancyData = await response.json();
@@ -260,8 +268,9 @@ export const deleteAllVacancies = createAsyncThunk(
 
       if (!response.ok) {
         const errorText = await response.text();
-        console.log('Error response:', errorText);
-        throw new Error(`HTTP error! status: ${response.status}`);
+        const errorObject = JSON.parse(errorText);
+        console.log('Error response:', errorObject);
+        return thunkAPI.rejectWithValue(errorObject);
       }
 
       console.log('Vacancies was deleted');
@@ -290,8 +299,9 @@ export const deleteVacancy = createAsyncThunk(
 
       if (!response.ok) {
         const errorText = await response.text();
-        console.log('Error response:', errorText);
-        throw new Error(`HTTP error! status: ${response.status}`);
+        const errorObject = JSON.parse(errorText);
+        console.log('Error response:', errorObject);
+        return thunkAPI.rejectWithValue(errorObject);
       }
 
       console.log('Vacancy was deleted');
@@ -320,8 +330,9 @@ export const deleteVacancyFromApplicantFavorite = createAsyncThunk(
 
       if (!response.ok) {
         const errorText = await response.text();
-        console.log('Error response:', errorText);
-        throw new Error(`HTTP error! status: ${response.status}`);
+        const errorObject = JSON.parse(errorText);
+        console.log('Error response:', errorObject);
+        return thunkAPI.rejectWithValue(errorObject);
       }
 
       console.log('Vacancy was deleted from fav');
@@ -361,6 +372,7 @@ const initialState = {
     employer: { company_name: null, logo: null },
   },
   vacanciesList: [],
+  responseErrors: [],
   isLoading: false,
 };
 
@@ -400,10 +412,13 @@ const vacanciesSlice = createSlice({
       state.isLoading = true;
     });
     builder.addCase(getVacanciesListForApplicant.fulfilled, (state, action) => {
+      state.responseErrors = [];
       state.isLoading = false;
       state.vacanciesList = action.payload;
     });
     builder.addCase(getVacanciesListForApplicant.rejected, (state, action) => {
+      state.responseErrors = [];
+      state.responseErrors.push(action.payload);
       state.isLoading = false;
       console.log('Fail to get user data');
     });
@@ -411,10 +426,13 @@ const vacanciesSlice = createSlice({
       state.isLoading = true;
     });
     builder.addCase(getVacancyForApplicant.fulfilled, (state, action) => {
+      state.responseErrors = [];
       state.isLoading = false;
       state.vacancy = action.payload;
     });
     builder.addCase(getVacancyForApplicant.rejected, (state, action) => {
+      state.responseErrors = [];
+      state.responseErrors.push(action.payload);
       state.isLoading = false;
       console.log('Fail to get user data');
     });
@@ -422,10 +440,13 @@ const vacanciesSlice = createSlice({
       state.isLoading = true;
     });
     builder.addCase(getVacanciesListForEmployer.fulfilled, (state, action) => {
+      state.responseErrors = [];
       state.isLoading = false;
       state.vacanciesList = action.payload;
     });
     builder.addCase(getVacanciesListForEmployer.rejected, (state, action) => {
+      state.responseErrors = [];
+      state.responseErrors.push(action.payload);
       state.isLoading = false;
       console.log('Fail to get user data');
     });
@@ -433,18 +454,24 @@ const vacanciesSlice = createSlice({
       state.isLoading = true;
     });
     builder.addCase(getVacancyForEmployer.fulfilled, (state, action) => {
+      state.responseErrors = [];
       state.isLoading = false;
       state.vacancy = action.payload;
     });
     builder.addCase(getVacancyForEmployer.rejected, (state, action) => {
+      state.responseErrors = [];
+      state.responseErrors.push(action.payload);
       state.isLoading = false;
       console.log('Fail to get user data');
     });
     //! post
     builder.addCase(postVacancy.fulfilled, (state, action) => {
+      state.responseErrors = [];
       console.log('Post postVacancy registration data');
     });
     builder.addCase(postVacancy.rejected, (state, action) => {
+      state.responseErrors = [];
+      state.responseErrors.push(action.payload);
       console.log('Fetch error to postVacancy', action.payload);
     });
     builder.addCase(
@@ -467,10 +494,13 @@ const vacanciesSlice = createSlice({
       state.isLoading = true;
     });
     builder.addCase(patchVacancy.fulfilled, (state, action) => {
+      state.responseErrors = [];
       state.isLoading = false;
       state.vacancy = action.payload;
     });
     builder.addCase(patchVacancy.rejected, (state, action) => {
+      state.responseErrors = [];
+      state.responseErrors.push(action.payload);
       state.isLoading = false;
       console.log('Fail to get user data');
     });
@@ -479,10 +509,13 @@ const vacanciesSlice = createSlice({
       state.isLoading = true;
     });
     builder.addCase(putVacancy.fulfilled, (state, action) => {
+      state.responseErrors = [];
       state.isLoading = false;
       state.vacancy = action.payload;
     });
     builder.addCase(putVacancy.rejected, (state, action) => {
+      state.responseErrors = [];
+      state.responseErrors.push(action.payload);
       state.isLoading = false;
       console.log('Fail to putVacancy');
     });
@@ -491,10 +524,13 @@ const vacanciesSlice = createSlice({
       state.isLoading = true;
     });
     builder.addCase(deleteAllVacancies.fulfilled, (state, action) => {
+      state.responseErrors = [];
       state.isLoading = false;
       state.vacanciesList = action.payload;
     });
     builder.addCase(deleteAllVacancies.rejected, (state, action) => {
+      state.responseErrors = [];
+      state.responseErrors.push(action.payload);
       state.isLoading = false;
       console.log('Fail to get user data');
     });
@@ -502,10 +538,13 @@ const vacanciesSlice = createSlice({
       state.isLoading = true;
     });
     builder.addCase(deleteVacancy.fulfilled, (state, action) => {
+      state.responseErrors = [];
       state.isLoading = false;
       state.vacancy = action.payload;
     });
     builder.addCase(deleteVacancy.rejected, (state, action) => {
+      state.responseErrors = [];
+      state.responseErrors.push(action.payload);
       state.isLoading = false;
       console.log('Fail to get user data');
     });
