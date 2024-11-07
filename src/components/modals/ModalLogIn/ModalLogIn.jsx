@@ -21,11 +21,14 @@ import {
 import { postAutorizationData } from '@/store/API/autorizationAndRegistrationSlice';
 import { useCookie } from '@/hooks/useCookie';
 
-// const testPasswordToautorization = 'testPass1234';
-
 const ModalLogIn = ({ open }) => {
   usePreventScroll(open);
   const [showPasswordRecovery, setShowPasswordRecovery] = useState(false);
+
+  const responseErrors = useSelector(
+    ({ autorizationAndRegistration }) =>
+      autorizationAndRegistration.responseErrors
+  );
 
   const ACCESS_TOKEN = useCookie('access_token');
 
@@ -53,6 +56,34 @@ const ModalLogIn = ({ open }) => {
       setSubmit(false);
     }
   }, [ACCESS_TOKEN, submit]);
+  //! ошибки сервера
+  useEffect(() => {
+    if (responseErrors.length > 0) {
+      const newErrors = responseErrors
+        .map((element) => {
+          const keys = Object.keys(element);
+          if (keys.length > 0) {
+            if (element[keys[0]].includes('Unexpected')) {
+              return 'Ошибка сервера. Проверьте вводимые данные';
+            } else {
+              return element[keys[0]];
+            }
+          }
+          return null;
+        })
+        .filter((error) => error !== null);
+
+      setErrors((prev) => [
+        ...prev,
+        {
+          id: 'email',
+          text: newErrors,
+        },
+      ]);
+
+      console.log(errors, responseErrors);
+    }
+  }, [responseErrors]);
   //ошибки
   const [errors, setErrors] = useState([]);
   const [passwordErrors, setPasswordErrors] = useState([]);
@@ -159,9 +190,24 @@ const ModalLogIn = ({ open }) => {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (validateForm()) {
-      dispatch(postAutorizationData(formData));
-      dispatch(switchToAutorization());
-      dispatch(hideModalLog());
+      const postDataPromise = dispatch(postAutorizationData(formData));
+      postDataPromise
+        .then((response) => {
+          if (!response.error) {
+            dispatch(switchToAutorization());
+            dispatch(hideModalLog());
+          }
+        })
+        .catch((error) => {
+          const errorMessage = error.message || 'An error occurred';
+          setErrors((prev) => [
+            ...prev,
+            {
+              id: 'email',
+              text: errorMessage,
+            },
+          ]);
+        });
     }
     setSubmit(true);
   };
