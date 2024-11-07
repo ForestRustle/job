@@ -10,6 +10,13 @@
   max-width: 204px;
   height: 46px;
   padding: 11px 24px 11px 24px;
+  border: 0.5px solid transparent;
+  &:hover {
+    cursor: pointer;
+    outline: none;
+    border-radius: 10px;
+    border: 0.5px solid $colorInputBorderActive;
+  }
   .select {
     width: 100%;
     display: flex;
@@ -24,6 +31,7 @@
     text-align: left;
     appearance: none;
     cursor: pointer;
+
     &:focus {
       outline: none;
       border: 0.5px solid $colorInputBorderActive;
@@ -54,37 +62,41 @@
   width: 100%;
   max-width: 204px;
   min-width: 183px;
+  max-height: 46px;
   top: 54px;
   left: 0px;
-  padding: 16px 8px;
+  // padding: 1.5px 8px;
+  padding: 0;
   background-color: $colorBackgroundForm;
   border: none;
   border-radius: 10px;
   box-shadow: -1px 1px 20px 0px $borderBlurActive;
   z-index: 1000;
   .menu {
-    max-height: 196px;
+    height: 46px;
     display: flex;
     @include flex(column, flex-start, flex-start);
     gap: 8px;
     overflow-y: auto;
     overflow-x: hidden;
     padding-right: 0px;
+    border-radius: 10px;
   }
   .option {
-    padding: 11px 16px 11px 16px;
+    height: 100%;
+    padding: 0px 24px;
     width: 100%;
+    display: flex;
+    align-items: center;
     background-color: $colorBackgroundForm;
-    @include font(20px, $colorText, 500);
-    line-height: 24px;
+    @include font(16px, $colorText, 400);
+    line-height: 19.2px;
     text-align: left;
     &:hover {
-      border-radius: 14px;
       background-color: $colorCheckboxHover;
       cursor: pointer;
     }
     &:active {
-      border-radius: 14px;
       background-color: $colorCheckboxActive;
       cursor: pointer;
     }
@@ -96,9 +108,7 @@
     }
   }
   .optionActive {
-    border-radius: 14px;
-    background-color: $colorCheckboxActive;
-    cursor: pointer;
+    display: none;
   }
 }
 .active {

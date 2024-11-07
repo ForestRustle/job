@@ -84,6 +84,7 @@ function HeaderSelectModeButton({ className }) {
   return (
     <div
       ref={selectWrapperRef}
+      onClick={() => setIsOpen(!isOpen)}
       className={
         isOpen
           ? `${styles.select__wrapper} ${className} ${styles.active}`
