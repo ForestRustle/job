@@ -41,7 +41,8 @@ const FilterRegion = ({ onSelect, currentRegion }) => {
       return item.name;
     });
   const uniqueFilteredRegions = [...new Set(filteredRegions)];
-  const regionsForMap = citiesFiltered;
+  // const regionsForMap = citiesFiltered;
+  const regionsForMap = citiesFiltered.sort((a, b) => a.localeCompare(b));
   // uniqueFilteredRegions.length > 0 ? uniqueFilteredRegions : citiesFiltered;
 
   // useEffect(() => {

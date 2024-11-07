@@ -105,7 +105,7 @@ function FormPassword({
             placeholder={placeholder}
             className={`${styles.input} ${
               errors.length > 0 ? styles.errorBorder : ''
-            } ${className}`}
+            } ${className} ${forModalSign && styles.inputModal}`}
           />
 
           {inputValue.length > 0 && (

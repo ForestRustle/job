@@ -44,17 +44,12 @@ const ModalLogIn = ({ open }) => {
   //   dispatch(switchToAutorization());
   //   dispatch(hideModalLog());
   // }
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (validateForm()) {
-      dispatch(postAutorizationData(formData));
-    }
-    setSubmit(true);
-  };
+
   useEffect(() => {
     if (ACCESS_TOKEN) {
       dispatch(switchToAutorization());
       dispatch(hideModalLog());
+
       setSubmit(false);
     }
   }, [ACCESS_TOKEN, submit]);
@@ -128,6 +123,12 @@ const ModalLogIn = ({ open }) => {
         text: passwordErrors,
       });
     }
+    if (formData.password === null) {
+      newErrors.push({
+        id: 'password',
+        text: '',
+      });
+    }
 
     setErrors(newErrors);
     return newErrors.length === 0;
@@ -154,6 +155,16 @@ const ModalLogIn = ({ open }) => {
       </div>
     );
   }
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (validateForm()) {
+      dispatch(postAutorizationData(formData));
+      dispatch(switchToAutorization());
+      dispatch(hideModalLog());
+    }
+    setSubmit(true);
+  };
 
   return (
     <div className={styles.modal_overlay}>
@@ -182,7 +193,6 @@ const ModalLogIn = ({ open }) => {
                 label="Email"
                 type="email"
                 inputName="email"
-                placeholder="example@gmail.com"
                 value={formData.email}
                 onChange={handleInputChange}
                 forModalSign={true}
@@ -203,6 +213,7 @@ const ModalLogIn = ({ open }) => {
                 inputName={'password'}
                 onError={(errors) => setPasswordErrors(errors)}
                 onChange={handleInputChange}
+                className={getErrorClass('password')}
                 biggerErrorText={true}
               />
               <button

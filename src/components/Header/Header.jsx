@@ -16,6 +16,7 @@ import styles from './Header.module.scss';
 import { showModalLog } from '@/store/modalSlice';
 import ModalLogIn from '../modals/ModalLogIn/ModalLogIn';
 import ModalSignUp from '../modals/ModalSignUp/ModalSignUp';
+import HeaderSelectModeButton from '@/components/UI/HeaderSelectModeButton/HeaderSelectModeButton';
 import { linkHrefResumes, linkHrefVacancies } from '@/Links';
 
 const Header = () => {
@@ -81,7 +82,7 @@ const Header = () => {
             />
           </div>
         </Link>
-        {mode ? (
+        {/* {mode ? (
           <Link
             className={styles.link}
             href={linkHrefResumes}
@@ -97,7 +98,8 @@ const Header = () => {
           >
             Соискателям
           </Link>
-        )}
+        )} */}
+        <HeaderSelectModeButton />
       </div>
       {filter ? <Filter /> : null}
       <div className={styles.header__btns}>
