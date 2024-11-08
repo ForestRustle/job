@@ -6,9 +6,14 @@ import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 import styles from './PersonalInfo.module.scss';
 import { regexLetterNumberSymbol } from '@/regex';
 import { errorMaxSymbols, errorMinSymbols, errorSymbol } from '@/error';
+import { postApplicantResume } from '@/store/API/resumeApiSlice';
 
 const PersonalInfo = ({ about }) => {
     const dispatch = useDispatch();
+    
+  const allData = useSelector((state) => state.resumeData);
+  console.log(allData);
+
     const storeData = useSelector((state) => state.resumeData.page6);
 
 
@@ -70,6 +75,7 @@ const PersonalInfo = ({ about }) => {
 
 
     const handleNext = () => {
+        
         if (errors.length === 0) {
             dispatch(updatePage6(formData));
             return true;

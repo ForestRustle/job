@@ -30,6 +30,10 @@ import {
 
 const MainInfo = () => {
   const dispatch = useDispatch();
+  
+  const allData = useSelector((state) => state.resumeData);
+  console.log(allData);
+
   const [errorDate, setErrorDate] = useState({ day: '', month: '', year: '' });
   // достаем дату из стора для календаря
   const storeDate = useSelector((state) => {
