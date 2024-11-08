@@ -5,8 +5,8 @@ import { path } from './path';
 const ACCESS_TOKEN = useCookie('access_token');
 
 //! get
-export const getResumeById = createAsyncThunk(
-  'resume/getResumeById',
+export const getResumeDetailById = createAsyncThunk(
+  'resume/getResumeDetailById',
   async ({ id_resume }, thunkAPI) => {
     try {
       const response = await fetch(`${path}/resume/detail/${id_resume}/`, {
@@ -264,8 +264,8 @@ export const postResumeTraining = createAsyncThunk(
 );
 
 //! patch
-export const patchResumeById = createAsyncThunk(
-  'resume/patchResumeById',
+export const patchResumeDetailById = createAsyncThunk(
+  'resume/patchResumeDetailById',
   async ({ id_resume, data }, thunkAPI) => {
     try {
       const response = await fetch(`${path}/resume/detail/${id_resume}/`, {
@@ -476,11 +476,191 @@ export const patchResumeTrainiing = createAsyncThunk(
 );
 
 //! put
+export const putResumeDetailById = createAsyncThunk(
+  'resume/putResumeDetailById',
+  async ({ id_resume, data }, thunkAPI) => {
+    try {
+      const response = await fetch(`${path}/resume/detail/${id_resume}/`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${ACCESS_TOKEN}`,
+        },
+        body: JSON.stringify(data),
+      });
+      console.log('Response status:', response.status);
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        const errorObject = JSON.parse(errorText);
+        console.log('Error response:', errorObject);
+        return thunkAPI.rejectWithValue(errorObject);
+      }
+
+      const responseJson = await response.json();
+      console.log(response, responseJson);
+      return responseJson;
+    } catch (error) {
+      console.error('Get data error:', error);
+      return thunkAPI.rejectWithValue({ message: error.message });
+    }
+  }
+);
+export const putResumeEducation = createAsyncThunk(
+  'resume/putResumeEducation',
+  async ({ id_resume, data }, thunkAPI) => {
+    try {
+      const response = await fetch(`${path}/resume/education/${id_resume}/`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${ACCESS_TOKEN}`,
+        },
+        body: JSON.stringify(data),
+      });
+      console.log('Response status:', response.status);
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        const errorObject = JSON.parse(errorText);
+        console.log('Error response:', errorObject);
+        return thunkAPI.rejectWithValue(errorObject);
+      }
+
+      const responseJson = await response.json();
+      console.log(response, responseJson);
+      return responseJson;
+    } catch (error) {
+      console.error('Get data error:', error);
+      return thunkAPI.rejectWithValue({ message: error.message });
+    }
+  }
+);
+export const putResumeExperience = createAsyncThunk(
+  'resume/putResumeExperience',
+  async ({ id_resume, data }, thunkAPI) => {
+    try {
+      const response = await fetch(`${path}/resume/experience/${id_resume}/`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${ACCESS_TOKEN}`,
+        },
+        body: JSON.stringify(data),
+      });
+      console.log('Response status:', response.status);
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        const errorObject = JSON.parse(errorText);
+        console.log('Error response:', errorObject);
+        return thunkAPI.rejectWithValue(errorObject);
+      }
+
+      const responseJson = await response.json();
+      console.log(response, responseJson);
+      return responseJson;
+    } catch (error) {
+      console.error('Get data error:', error);
+      return thunkAPI.rejectWithValue({ message: error.message });
+    }
+  }
+);
+export const putResumeLanguage = createAsyncThunk(
+  'resume/putResumeLanguage',
+  async ({ id_resume, data }, thunkAPI) => {
+    try {
+      const response = await fetch(`${path}/resume/language/${id_resume}/`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${ACCESS_TOKEN}`,
+        },
+        body: JSON.stringify(data),
+      });
+      console.log('Response status:', response.status);
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        const errorObject = JSON.parse(errorText);
+        console.log('Error response:', errorObject);
+        return thunkAPI.rejectWithValue(errorObject);
+      }
+
+      const responseJson = await response.json();
+      console.log(response, responseJson);
+      return responseJson;
+    } catch (error) {
+      console.error('Get data error:', error);
+      return thunkAPI.rejectWithValue({ message: error.message });
+    }
+  }
+);
+export const putResumePortfolio = createAsyncThunk(
+  'resume/putResumePortfolio',
+  async ({ id_resume, data }, thunkAPI) => {
+    try {
+      const response = await fetch(`${path}/resume/portfolio/${id_resume}/`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${ACCESS_TOKEN}`,
+        },
+        body: JSON.stringify(data),
+      });
+      console.log('Response status:', response.status);
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        const errorObject = JSON.parse(errorText);
+        console.log('Error response:', errorObject);
+        return thunkAPI.rejectWithValue(errorObject);
+      }
+
+      const responseJson = await response.json();
+      console.log(response, responseJson);
+      return responseJson;
+    } catch (error) {
+      console.error('Get data error:', error);
+      return thunkAPI.rejectWithValue({ message: error.message });
+    }
+  }
+);
 export const putResume = createAsyncThunk(
   'resume/putResume',
   async ({ id_resume, data }, thunkAPI) => {
     try {
-      const response = await fetch(`${path}/vacancies/${id_resume}/`, {
+      const response = await fetch(`${path}/resume/resume/${id_resume}/`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${ACCESS_TOKEN}`,
+        },
+        body: JSON.stringify(data),
+      });
+      console.log('Response status:', response.status);
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        const errorObject = JSON.parse(errorText);
+        console.log('Error response:', errorObject);
+        return thunkAPI.rejectWithValue(errorObject);
+      }
+
+      const responseJson = await response.json();
+      console.log(response, responseJson);
+      return responseJson;
+    } catch (error) {
+      console.error('Get data error:', error);
+      return thunkAPI.rejectWithValue({ message: error.message });
+    }
+  }
+);
+export const putResumeTrainiing = createAsyncThunk(
+  'resume/putResumeTrainiing',
+  async ({ id_resume, data }, thunkAPI) => {
+    try {
+      const response = await fetch(`${path}/resume/training/${id_resume}/`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -508,17 +688,21 @@ export const putResume = createAsyncThunk(
 );
 
 //! delete
-export const deleteAllVacancies = createAsyncThunk(
-  'resume/deleteAllVacancies',
-  async (_, thunkAPI) => {
+
+export const deleteResumeEducation = createAsyncThunk(
+  'resume/deleteResumeEducation',
+  async (id_education, thunkAPI) => {
     try {
-      const response = await fetch(`${path}/vacancies/employer/delete_all/`, {
-        method: 'DELETE',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${ACCESS_TOKEN}`,
-        },
-      });
+      const response = await fetch(
+        `${path}/resume/education/delete/${id_education}/`,
+        {
+          method: 'DELETE',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${ACCESS_TOKEN}`,
+          },
+        }
+      );
       console.log('Response status:', response.status);
 
       if (!response.ok) {
@@ -528,7 +712,7 @@ export const deleteAllVacancies = createAsyncThunk(
         return thunkAPI.rejectWithValue(errorObject);
       }
 
-      console.log('Vacancies was deleted');
+      console.log('deleteResumeEducation was deleted');
       return;
     } catch (error) {
       console.error('Get data error:', error);
@@ -536,17 +720,20 @@ export const deleteAllVacancies = createAsyncThunk(
     }
   }
 );
-export const deleteVacancy = createAsyncThunk(
-  'resume/deleteVacancy',
-  async (id_resume, thunkAPI) => {
+export const deleteResumeExperience = createAsyncThunk(
+  'resume/deleteResumeExperience',
+  async (id_experience, thunkAPI) => {
     try {
-      const response = await fetch(`${path}/vacancies/employer/${id_resume}/`, {
-        method: 'DELETE',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${ACCESS_TOKEN}`,
-        },
-      });
+      const response = await fetch(
+        `${path}/resume/experience/delete/${id_experience}/`,
+        {
+          method: 'DELETE',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${ACCESS_TOKEN}`,
+          },
+        }
+      );
       console.log('Response status:', response.status);
 
       if (!response.ok) {
@@ -556,7 +743,7 @@ export const deleteVacancy = createAsyncThunk(
         return thunkAPI.rejectWithValue(errorObject);
       }
 
-      console.log('Vacancy was deleted');
+      console.log('deleteResumeExperience was deleted');
       return;
     } catch (error) {
       console.error('Get data error:', error);
@@ -564,17 +751,20 @@ export const deleteVacancy = createAsyncThunk(
     }
   }
 );
-export const deleteVacancyFromApplicantFavorite = createAsyncThunk(
-  'resume/deleteVacancyFromApplicantFavorite',
-  async (id_resume, thunkAPI) => {
+export const deleteResumeLanguage = createAsyncThunk(
+  'resume/deleteResumeLanguage',
+  async (id_language, thunkAPI) => {
     try {
-      const response = await fetch(`${path}/vacancies/${id_resume}/favorite/`, {
-        method: 'DELETE',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${ACCESS_TOKEN}`,
-        },
-      });
+      const response = await fetch(
+        `${path}/resume/language/delete/${id_language}/`,
+        {
+          method: 'DELETE',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${ACCESS_TOKEN}`,
+          },
+        }
+      );
       console.log('Response status:', response.status);
 
       if (!response.ok) {
@@ -584,7 +774,69 @@ export const deleteVacancyFromApplicantFavorite = createAsyncThunk(
         return thunkAPI.rejectWithValue(errorObject);
       }
 
-      console.log('Vacancy was deleted from fav');
+      console.log('deleteResumeLanguage was deleted');
+      return;
+    } catch (error) {
+      console.error('Get data error:', error);
+      return thunkAPI.rejectWithValue({ message: error.message });
+    }
+  }
+);
+export const deleteResumePortfolio = createAsyncThunk(
+  'resume/deleteResumePortfolio',
+  async (id_portfolio, thunkAPI) => {
+    try {
+      const response = await fetch(
+        `${path}/resume/portfolio/delete/${id_portfolio}/`,
+        {
+          method: 'DELETE',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${ACCESS_TOKEN}`,
+          },
+        }
+      );
+      console.log('Response status:', response.status);
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        const errorObject = JSON.parse(errorText);
+        console.log('Error response:', errorObject);
+        return thunkAPI.rejectWithValue(errorObject);
+      }
+
+      console.log('deleteResumePortfolio was deleted');
+      return;
+    } catch (error) {
+      console.error('Get data error:', error);
+      return thunkAPI.rejectWithValue({ message: error.message });
+    }
+  }
+);
+export const deleteResumeTraining = createAsyncThunk(
+  'resume/deleteResumeTraining',
+  async (id_training, thunkAPI) => {
+    try {
+      const response = await fetch(
+        `${path}/resume/training/delete/${id_training}/`,
+        {
+          method: 'DELETE',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${ACCESS_TOKEN}`,
+          },
+        }
+      );
+      console.log('Response status:', response.status);
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        const errorObject = JSON.parse(errorText);
+        console.log('Error response:', errorObject);
+        return thunkAPI.rejectWithValue(errorObject);
+      }
+
+      console.log('deleteResumeTraining was deleted');
       return;
     } catch (error) {
       console.error('Get data error:', error);
@@ -706,110 +958,272 @@ const resumeSlice = createSlice({
   },
   extraReducers: (builder) => {
     //!get
-    builder.addCase(getVacanciesListForApplicant.pending, (state, action) => {
+    //getResumeDetailById
+    builder.addCase(getResumeDetailById.pending, (state, action) => {
       state.isLoading = true;
     });
-    builder.addCase(getVacanciesListForApplicant.fulfilled, (state, action) => {
+    builder.addCase(getResumeDetailById.fulfilled, (state, action) => {
       state.responseErrors = [];
       state.isLoading = false;
-      state.vacanciesList = action.payload;
+      state.resume = action.payload;
     });
-    builder.addCase(getVacanciesListForApplicant.rejected, (state, action) => {
+    builder.addCase(getResumeDetailById.rejected, (state, action) => {
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
       console.log('Fail to get user data');
     });
-    builder.addCase(getVacancyForApplicant.pending, (state, action) => {
+    //getResumeList
+    builder.addCase(getResumeList.pending, (state, action) => {
       state.isLoading = true;
     });
-    builder.addCase(getVacancyForApplicant.fulfilled, (state, action) => {
+    builder.addCase(getResumeList.fulfilled, (state, action) => {
       state.responseErrors = [];
       state.isLoading = false;
-      state.vacancy = action.payload;
+      state.resumeList = action.payload;
     });
-    builder.addCase(getVacancyForApplicant.rejected, (state, action) => {
-      state.responseErrors = [];
-      state.responseErrors.push(action.payload);
-      state.isLoading = false;
-      console.log('Fail to get user data');
-    });
-    builder.addCase(getVacanciesListForEmployer.pending, (state, action) => {
-      state.isLoading = true;
-    });
-    builder.addCase(getVacanciesListForEmployer.fulfilled, (state, action) => {
-      state.responseErrors = [];
-      state.isLoading = false;
-      state.vacanciesList = action.payload;
-    });
-    builder.addCase(getVacanciesListForEmployer.rejected, (state, action) => {
-      state.responseErrors = [];
-      state.responseErrors.push(action.payload);
-      state.isLoading = false;
-      console.log('Fail to get user data');
-    });
-    builder.addCase(getVacancyForEmployer.pending, (state, action) => {
-      state.isLoading = true;
-    });
-    builder.addCase(getVacancyForEmployer.fulfilled, (state, action) => {
-      state.responseErrors = [];
-      state.isLoading = false;
-      state.vacancy = action.payload;
-    });
-    builder.addCase(getVacancyForEmployer.rejected, (state, action) => {
+    builder.addCase(getResumeList.rejected, (state, action) => {
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
       console.log('Fail to get user data');
     });
     //! post
-    builder.addCase(postVacancy.fulfilled, (state, action) => {
+    //postResumeEducation
+    builder.addCase(postResumeEducation.fulfilled, (state, action) => {
       state.responseErrors = [];
-      console.log('Post postVacancy registration data');
+      console.log('Post postResumeEducation data');
     });
-    builder.addCase(postVacancy.rejected, (state, action) => {
+    builder.addCase(postResumeEducation.rejected, (state, action) => {
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
-      console.log('Fetch error to postVacancy', action.payload);
+      console.log('Fetch error to postResumeEducation', action.payload);
     });
-    builder.addCase(
-      postVacancyToApplicantFavorite.fulfilled,
-      (state, action) => {
-        console.log('Post postVacancyToApplicantFavorite registration data');
-      }
-    );
-    builder.addCase(
-      postVacancyToApplicantFavorite.rejected,
-      (state, action) => {
-        console.log(
-          'Fetch error to postVacancyToApplicantFavorite',
-          action.payload
-        );
-      }
-    );
+    //postResumeExperience
+    builder.addCase(postResumeExperience.fulfilled, (state, action) => {
+      console.log('Post postResumeExperience data');
+    });
+    builder.addCase(postResumeExperience.rejected, (state, action) => {
+      console.log('Fetch error to postResumeExperience', action.payload);
+    });
+    //postResumeLanguage
+    builder.addCase(postResumeLanguage.fulfilled, (state, action) => {
+      console.log('Post postResumeLanguage data');
+    });
+    builder.addCase(postResumeLanguage.rejected, (state, action) => {
+      console.log('Fetch error to postResumeLanguage', action.payload);
+    });
+    //postResumePortfolio
+    builder.addCase(postResumePortfolio.fulfilled, (state, action) => {
+      console.log('Post postResumePortfolio data');
+    });
+    builder.addCase(postResumePortfolio.rejected, (state, action) => {
+      console.log('Fetch error to postResumePortfolio', action.payload);
+    });
+    //postResume
+    builder.addCase(postResume.fulfilled, (state, action) => {
+      console.log('Post postResume data');
+    });
+    builder.addCase(postResume.rejected, (state, action) => {
+      console.log('Fetch error to postResume', action.payload);
+    });
+    //postResumeTraining
+    builder.addCase(postResumeTraining.fulfilled, (state, action) => {
+      console.log('Post postResumeTraining data');
+    });
+    builder.addCase(postResumeTraining.rejected, (state, action) => {
+      console.log('Fetch error to postResumeTraining', action.payload);
+    });
     //!patch
+    //patchResumeDetailById
+    builder.addCase(patchResumeDetailById.pending, (state, action) => {
+      state.isLoading = true;
+    });
+    builder.addCase(patchResumeDetailById.fulfilled, (state, action) => {
+      state.responseErrors = [];
+      state.isLoading = false;
+      state.resume = action.payload;
+    });
+    builder.addCase(patchResumeDetailById.rejected, (state, action) => {
+      state.responseErrors = [];
+      state.responseErrors.push(action.payload);
+      state.isLoading = false;
+      console.log('Fail to patchResumeDetailById');
+    });
+    //patchResumeEducation
+    builder.addCase(patchResumeEducation.pending, (state, action) => {
+      state.isLoading = true;
+    });
+    builder.addCase(patchResumeEducation.fulfilled, (state, action) => {
+      state.responseErrors = [];
+      state.isLoading = false;
+      // state.resume.education = action.payload;
+    });
+    builder.addCase(patchResumeEducation.rejected, (state, action) => {
+      state.responseErrors = [];
+      state.responseErrors.push(action.payload);
+      state.isLoading = false;
+      console.log('Fail to patchResumeEducation');
+    });
+    //patchResumeExperience
+    builder.addCase(patchResumeExperience.pending, (state, action) => {
+      state.isLoading = true;
+    });
+    builder.addCase(patchResumeExperience.fulfilled, (state, action) => {
+      state.responseErrors = [];
+      state.isLoading = false;
+      // state.resume.experience = action.payload;
+    });
+    builder.addCase(patchResumeExperience.rejected, (state, action) => {
+      state.responseErrors = [];
+      state.responseErrors.push(action.payload);
+      state.isLoading = false;
+      console.log('Fail to patchResumeExperience');
+    });
+    //patchResumeLanguage
+    builder.addCase(patchResumeLanguage.pending, (state, action) => {
+      state.isLoading = true;
+    });
+    builder.addCase(patchResumeLanguage.fulfilled, (state, action) => {
+      state.responseErrors = [];
+      state.isLoading = false;
+      // state.resume.language = action.payload;
+    });
+    builder.addCase(patchResumeLanguage.rejected, (state, action) => {
+      state.responseErrors = [];
+      state.responseErrors.push(action.payload);
+      state.isLoading = false;
+      console.log('Fail to patchResumeLanguage');
+    });
+    //patchResumePortfolio
+    builder.addCase(patchResumePortfolio.pending, (state, action) => {
+      state.isLoading = true;
+    });
+    builder.addCase(patchResumePortfolio.fulfilled, (state, action) => {
+      state.responseErrors = [];
+      state.isLoading = false;
+      // state.resume.portfolio = action.payload;
+    });
+    builder.addCase(patchResumePortfolio.rejected, (state, action) => {
+      state.responseErrors = [];
+      state.responseErrors.push(action.payload);
+      state.isLoading = false;
+      console.log('Fail to patchResumePortfolio');
+    });
+    //patchResume
     builder.addCase(patchResume.pending, (state, action) => {
       state.isLoading = true;
     });
     builder.addCase(patchResume.fulfilled, (state, action) => {
       state.responseErrors = [];
       state.isLoading = false;
-      state.vacancy = action.payload;
+      state.resume = action.payload;
     });
     builder.addCase(patchResume.rejected, (state, action) => {
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      console.log('Fail to get user data');
+      console.log('Fail to patchResume');
     });
-    //! put
+    //patchResumeTrainiing
+    builder.addCase(patchResumeTrainiing.pending, (state, action) => {
+      state.isLoading = true;
+    });
+    builder.addCase(patchResumeTrainiing.fulfilled, (state, action) => {
+      state.responseErrors = [];
+      state.isLoading = false;
+      state.resume.training = action.payload;
+    });
+    builder.addCase(patchResumeTrainiing.rejected, (state, action) => {
+      state.responseErrors = [];
+      state.responseErrors.push(action.payload);
+      state.isLoading = false;
+      console.log('Fail to patchResumeTrainiing');
+    });
+    //!put
+    //putResumeDetailById
+    builder.addCase(putResumeDetailById.pending, (state, action) => {
+      state.isLoading = true;
+    });
+    builder.addCase(putResumeDetailById.fulfilled, (state, action) => {
+      state.responseErrors = [];
+      state.isLoading = false;
+      state.resume = action.payload;
+    });
+    builder.addCase(putResumeDetailById.rejected, (state, action) => {
+      state.responseErrors = [];
+      state.responseErrors.push(action.payload);
+      state.isLoading = false;
+      console.log('Fail to putResumeDetailById');
+    });
+    //putResumeEducation
+    builder.addCase(putResumeEducation.pending, (state, action) => {
+      state.isLoading = true;
+    });
+    builder.addCase(putResumeEducation.fulfilled, (state, action) => {
+      state.responseErrors = [];
+      state.isLoading = false;
+      // state.resume.education = action.payload;
+    });
+    builder.addCase(putResumeEducation.rejected, (state, action) => {
+      state.responseErrors = [];
+      state.responseErrors.push(action.payload);
+      state.isLoading = false;
+      console.log('Fail to putResumeEducation');
+    });
+    //putResumeExperience
+    builder.addCase(putResumeExperience.pending, (state, action) => {
+      state.isLoading = true;
+    });
+    builder.addCase(putResumeExperience.fulfilled, (state, action) => {
+      state.responseErrors = [];
+      state.isLoading = false;
+      // state.resume.experience = action.payload;
+    });
+    builder.addCase(putResumeExperience.rejected, (state, action) => {
+      state.responseErrors = [];
+      state.responseErrors.push(action.payload);
+      state.isLoading = false;
+      console.log('Fail to putResumeExperience');
+    });
+    //putResumeLanguage
+    builder.addCase(putResumeLanguage.pending, (state, action) => {
+      state.isLoading = true;
+    });
+    builder.addCase(putResumeLanguage.fulfilled, (state, action) => {
+      state.responseErrors = [];
+      state.isLoading = false;
+      // state.resume.language = action.payload;
+    });
+    builder.addCase(putResumeLanguage.rejected, (state, action) => {
+      state.responseErrors = [];
+      state.responseErrors.push(action.payload);
+      state.isLoading = false;
+      console.log('Fail to putResumeLanguage');
+    });
+    //putResumePortfolio
+    builder.addCase(putResumePortfolio.pending, (state, action) => {
+      state.isLoading = true;
+    });
+    builder.addCase(putResumePortfolio.fulfilled, (state, action) => {
+      state.responseErrors = [];
+      state.isLoading = false;
+      // state.resume.portfolio = action.payload;
+    });
+    builder.addCase(putResumePortfolio.rejected, (state, action) => {
+      state.responseErrors = [];
+      state.responseErrors.push(action.payload);
+      state.isLoading = false;
+      console.log('Fail to putResumePortfolio');
+    });
+    //putResume
     builder.addCase(putResume.pending, (state, action) => {
       state.isLoading = true;
     });
     builder.addCase(putResume.fulfilled, (state, action) => {
       state.responseErrors = [];
       state.isLoading = false;
-      state.vacancy = action.payload;
+      state.resume = action.payload;
     });
     builder.addCase(putResume.rejected, (state, action) => {
       state.responseErrors = [];
@@ -817,55 +1231,97 @@ const resumeSlice = createSlice({
       state.isLoading = false;
       console.log('Fail to putResume');
     });
+    //putResumeTrainiing
+    builder.addCase(putResumeTrainiing.pending, (state, action) => {
+      state.isLoading = true;
+    });
+    builder.addCase(putResumeTrainiing.fulfilled, (state, action) => {
+      state.responseErrors = [];
+      state.isLoading = false;
+      state.resume.training = action.payload;
+    });
+    builder.addCase(putResumeTrainiing.rejected, (state, action) => {
+      state.responseErrors = [];
+      state.responseErrors.push(action.payload);
+      state.isLoading = false;
+      console.log('Fail to putResumeTrainiing');
+    });
     //!Delete
-    builder.addCase(deleteAllVacancies.pending, (state, action) => {
+    //deleteResumeEducation
+    builder.addCase(deleteResumeEducation.pending, (state, action) => {
       state.isLoading = true;
     });
-    builder.addCase(deleteAllVacancies.fulfilled, (state, action) => {
+    builder.addCase(deleteResumeEducation.fulfilled, (state, action) => {
       state.responseErrors = [];
       state.isLoading = false;
-      state.vacanciesList = action.payload;
+      // state.resume.education = action.payload;
     });
-    builder.addCase(deleteAllVacancies.rejected, (state, action) => {
+    builder.addCase(deleteResumeEducation.rejected, (state, action) => {
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
       console.log('Fail to get user data');
     });
-    builder.addCase(deleteVacancy.pending, (state, action) => {
+    //deleteResumeExperience
+    builder.addCase(deleteResumeExperience.pending, (state, action) => {
       state.isLoading = true;
     });
-    builder.addCase(deleteVacancy.fulfilled, (state, action) => {
+    builder.addCase(deleteResumeExperience.fulfilled, (state, action) => {
       state.responseErrors = [];
       state.isLoading = false;
-      state.vacancy = action.payload;
+      // state.resume.experience = action.payload;
     });
-    builder.addCase(deleteVacancy.rejected, (state, action) => {
+    builder.addCase(deleteResumeExperience.rejected, (state, action) => {
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
       console.log('Fail to get user data');
     });
-    builder.addCase(
-      deleteVacancyFromApplicantFavorite.pending,
-      (state, action) => {
-        state.isLoading = true;
-      }
-    );
-    builder.addCase(
-      deleteVacancyFromApplicantFavorite.fulfilled,
-      (state, action) => {
-        state.isLoading = false;
-        state.vacancy = action.payload;
-      }
-    );
-    builder.addCase(
-      deleteVacancyFromApplicantFavorite.rejected,
-      (state, action) => {
-        state.isLoading = false;
-        console.log('Fail to get user data');
-      }
-    );
+    //deleteResumeLanguage
+    builder.addCase(deleteResumeLanguage.pending, (state, action) => {
+      state.isLoading = true;
+    });
+    builder.addCase(deleteResumeLanguage.fulfilled, (state, action) => {
+      state.responseErrors = [];
+      state.isLoading = false;
+      // state.resume.language = action.payload;
+    });
+    builder.addCase(deleteResumeLanguage.rejected, (state, action) => {
+      state.responseErrors = [];
+      state.responseErrors.push(action.payload);
+      state.isLoading = false;
+      console.log('Fail to get user data');
+    });
+    //deleteResumePortfolio
+    builder.addCase(deleteResumePortfolio.pending, (state, action) => {
+      state.isLoading = true;
+    });
+    builder.addCase(deleteResumePortfolio.fulfilled, (state, action) => {
+      state.responseErrors = [];
+      state.isLoading = false;
+      // state.resume.portfolio = action.payload;
+    });
+    builder.addCase(deleteResumePortfolio.rejected, (state, action) => {
+      state.responseErrors = [];
+      state.responseErrors.push(action.payload);
+      state.isLoading = false;
+      console.log('Fail to get user data');
+    });
+    //deleteResumeTraining
+    builder.addCase(deleteResumeTraining.pending, (state, action) => {
+      state.isLoading = true;
+    });
+    builder.addCase(deleteResumeTraining.fulfilled, (state, action) => {
+      state.responseErrors = [];
+      state.isLoading = false;
+      // state.resume.training = action.payload;
+    });
+    builder.addCase(deleteResumeTraining.rejected, (state, action) => {
+      state.responseErrors = [];
+      state.responseErrors.push(action.payload);
+      state.isLoading = false;
+      console.log('Fail to get user data');
+    });
   },
 });
 
