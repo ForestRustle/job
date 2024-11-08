@@ -1,4 +1,6 @@
 "use client";
+import { linkHrefAccountVacancy } from "@/Links";
+import Link from "next/link";
 import usePreventScroll from "../../../hooks/usePreventScroll";
 import styles from "./FirstEmployerModal.module.scss";
 
@@ -34,9 +36,9 @@ const FirstEmployerModal = ({
                 onChange={() => setSelectedVacancy(vacancy.id)}
               />
               {vacancy.title}, {vacancy.salary}, {vacancy.location}
-              <button onClick={() => onDetailsClick(vacancy.id)}>
+              <Link href={`${linkHrefAccountVacancy}?vacancyId=${vacancy.id}`}>
                 Подробнее
-              </button>
+              </Link>
             </li>
           ))}
         </ul>
