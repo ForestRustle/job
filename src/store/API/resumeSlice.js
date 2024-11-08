@@ -4,6 +4,87 @@ import { path } from './path';
 
 const ACCESS_TOKEN = useCookie('access_token');
 
+const initialState = {
+  resume: {
+    id: null, //integer
+    first_name: null,
+    last_name: null,
+    email: null,
+    phone: null,
+    experience: [
+      {
+        id: null, //integer
+        responsibility: null,
+        achievements: null,
+        start_month: null, //integer
+        start_year: null, //integer
+        end_month: null, //integer
+        end_year: null, //integer
+        to_date: false, //boolean
+        company_name: null,
+        profession: null,
+        resume: null, //integer
+      },
+    ],
+    education: [
+      {
+        id: null, //integer
+        education_level: null, //integer
+        institute_name: null,
+        faculty: null,
+        profession: null,
+        education_end_year: null, //integer
+        resume: null,
+      },
+    ],
+    language: [
+      {
+        id: null, //integer
+        language: null, //integer
+        language_level: null, //integer
+        resume: null, //integer
+        vacancy: null, //integer
+      },
+    ],
+    training: [
+      {
+        id: null, //integer
+        institute_name: null,
+        faculty: null,
+        profession: null,
+        training_end_year: null, //integer
+        certificate: null,
+        resume: null, //integer
+      },
+    ],
+    portfolio: [
+      {
+        id: null, //integer
+        portfolio_description: null,
+        portfolio_link: null,
+        portfolio_file: null,
+        resume: null, //integer
+      },
+    ],
+    job_title: null,
+    salary: null, //integer
+    schedule: null,
+    work_format: null,
+    sex: null, //MALE FEMALE
+    city: null,
+    remote_is_available: false, //boolean
+    birth_date: false, //boolean
+    only_year: null, //integer
+    photo: null,
+    no_experience: false, //boolean
+    about_self: null,
+    date_of_creation: null,
+  },
+  resumeList: [],
+  responseErrors: [],
+  isLoading: false,
+};
+
 //! get
 export const getResumeDetailById = createAsyncThunk(
   'resume/getResumeDetailById',
@@ -845,87 +926,6 @@ export const deleteResumeTraining = createAsyncThunk(
   }
 );
 
-const initialState = {
-  resume: {
-    id: null, //integer
-    first_name: null,
-    last_name: null,
-    email: null,
-    phone: null,
-    experience: [
-      {
-        id: null, //integer
-        responsibility: null,
-        achievements: null,
-        start_month: null, //integer
-        start_year: null, //integer
-        end_month: null, //integer
-        end_year: null, //integer
-        to_date: false, //boolean
-        company_name: null,
-        profession: null,
-        resume: null, //integer
-      },
-    ],
-    education: [
-      {
-        id: null, //integer
-        education_level: null, //integer
-        institute_name: null,
-        faculty: null,
-        profession: null,
-        education_end_year: null, //integer
-        resume: null,
-      },
-    ],
-    language: [
-      {
-        id: null, //integer
-        language: null, //integer
-        language_level: null, //integer
-        resume: null, //integer
-        vacancy: null, //integer
-      },
-    ],
-    training: [
-      {
-        id: null, //integer
-        institute_name: null,
-        faculty: null,
-        profession: null,
-        training_end_year: null, //integer
-        certificate: null,
-        resume: null, //integer
-      },
-    ],
-    portfolio: [
-      {
-        id: null, //integer
-        portfolio_description: null,
-        portfolio_link: null,
-        portfolio_file: null,
-        resume: null, //integer
-      },
-    ],
-    job_title: null,
-    salary: null, //integer
-    schedule: null,
-    work_format: null,
-    sex: null, //MALE FEMALE
-    city: null,
-    remote_is_available: false, //boolean
-    birth_date: false, //boolean
-    only_year: null, //integer
-    photo: null,
-    no_experience: false, //boolean
-    about_self: null,
-    date_of_creation: null,
-  },
-  resumeList: [],
-  responseErrors: [],
-  isLoading: false,
-};
-
 const resumeSlice = createSlice({
   name: 'resume',
   initialState,
@@ -1326,8 +1326,8 @@ const resumeSlice = createSlice({
 });
 
 export const {
-  updateVacancy,
-  updateVacancyKey,
+  updateResume,
+  updateResumeKey,
   addLanguage,
   setLanguage,
   updateLanguage,

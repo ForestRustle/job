@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import FormButton from '@/components/UI/Form/FormButton/FormButton';
 import FormInput from '@/components/UI/Form/FormInput/FormInput';
 import FormCheckbox from '@/components/UI/Form/FormCheckbox/FormCheckbox';
@@ -9,19 +9,23 @@ import styles from './Profession.module.scss';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 import { regexLetterNumberSymbol, regexText, regexSalary } from '@/regex';
 import { errorMaxSymbols, errorSymbol } from '@/error';
+import { getApplicantData } from '@/store/API/accountUserSlice';
+import { getResumeDetailById } from '@/store/API/resumeSlice';
+import { useUserId } from '@/hooks/useUserId';
 
-const Profession = () => {
+const Profession = ({ resume_id }) => {
   const dispatch = useDispatch();
-  
-  const allData = useSelector((state) => state.resumeData);
-  console.log(allData);
+  useEffect(() => {
+    dispatch(getApplicantData(useUserId('access_token')));
+    resume_id && dispatch(getResumeDetailById(resume_id));
+  }, [dispatch]);
 
   const storeData = useSelector((state) => state.resumeData.page1);
   const [formData, setFormData] = useState({
-    profession: storeData.profession || '',
-    salary: storeData.salary || '',
+    job_title: storeData.job_title || null,
+    salary: storeData.salary || null,
     schedule: storeData.schedule || [],
-    format: storeData.format || [],
+    work_format: storeData.work_format || [],
   });
   const [errors, setErrors] = useState([]);
 
@@ -32,7 +36,7 @@ const Profession = () => {
     setErrors(updatedErrors);
 
     let updatedValue = value;
-    if (name === 'profession') {
+    if (name === 'job_title') {
       updatedValue = value.replace(/\s{2,}/g, ' ').replace(/^\s+|\s+$/g, '');
       if (updatedValue.length > 0) {
         updatedValue = updatedValue[0].toUpperCase() + updatedValue.slice(1);
@@ -48,7 +52,7 @@ const Profession = () => {
   };
 
   const handleCheckboxChange = (name, response) => {
-    const value = response.target.value;
+    const value = Number(response.target.value);
     setFormData((prevFormData) => {
       const currentValues = Array.isArray(prevFormData[name])
         ? prevFormData[name]
@@ -56,10 +60,10 @@ const Profession = () => {
       const updatedValues = currentValues.includes(value)
         ? currentValues.filter((item) => item !== value)
         : [...currentValues, value];
-
+      const sortedValues = updatedValues.sort((a, b) => a - b);
       return {
         ...prevFormData,
-        [name]: updatedValues,
+        [name]: sortedValues,
       };
     });
   };
@@ -68,45 +72,49 @@ const Profession = () => {
     let newErrors = [];
 
     // Профессия
-    if (formData.profession.trim() === '') {
+    if (formData.job_title === null) {
       newErrors.push({
-        id: 'profession',
+        id: 'job_title',
+        text: '',
+      });
+    } else if (formData.job_title.trim() === '') {
+      newErrors.push({
+        id: 'job_title',
         text: '',
       });
     } else if (
-      !regexLetterNumberSymbol.test(formData.profession) ||
-      !regexText.test(formData.profession)
+      !regexLetterNumberSymbol.test(formData.job_title) ||
+      !regexText.test(formData.job_title)
     ) {
       newErrors.push({
-        id: 'profession',
+        id: 'job_title',
         text: errorSymbol,
-        // text: 'Некорректное значение в поле',
       });
     }
-    if (formData.profession.length > 100) {
+    if (formData.job_title.length > 100) {
       newErrors.push({
-        id: 'profession',
+        id: 'job_title',
         text: errorMaxSymbols(100),
-        // text: 'Введите не более 100 символов',
       });
     }
     // зарплата
-    if (formData.salary.trim() !== '') {
-      if (!regexSalary.test(formData.salary)) {
-        newErrors.push({
-          id: 'salary',
-          text: errorSymbol,
-          // text: 'Некорректное значение в поле',
-        });
-      }
-      if (
-        parseInt(formData.salary) > 2147483647 ||
-        formData.salary.length > 10
-      ) {
-        newErrors.push({
-          id: 'salary',
-          text: errorMaxSymbols(10),
-        });
+    if (formData.salary !== null) {
+      if (formData.salary.trim() !== '') {
+        if (!regexSalary.test(formData.salary)) {
+          newErrors.push({
+            id: 'salary',
+            text: errorSymbol,
+          });
+        }
+        if (
+          parseInt(formData.salary) > 2147483647 ||
+          formData.salary.length > 10
+        ) {
+          newErrors.push({
+            id: 'salary',
+            text: errorMaxSymbols(10),
+          });
+        }
       }
     }
 
@@ -132,23 +140,27 @@ const Profession = () => {
       : '';
   };
 
+  useEffect(() => {
+    console.log(formData);
+  }, [formData]);
+
   return (
     <div className={styles.form__page1}>
       <div className={styles.input}>
         <div className={styles.inputWrapper}>
           <FormInput
-            id="profession"
+            id="job_title"
             label="Профессия"
             pattern={regexLetterNumberSymbol}
             type="text"
-            inputName="profession"
-            value={formData.profession}
+            inputName="job_title"
+            value={formData.job_title}
             onChange={handleInputChange}
-            className={getErrorClass('profession')}
+            className={getErrorClass('job_title')}
           />
-          {errors.find((error) => error.id === 'profession') && (
+          {errors.find((error) => error.id === 'job_title') && (
             <ErrorMessage
-              text={errors.find((error) => error.id === 'profession').text}
+              text={errors.find((error) => error.id === 'job_title').text}
             />
           )}
         </div>
@@ -194,11 +206,11 @@ const Profession = () => {
               'Стажировка',
               'Проектная работа',
             ]}
-            nameCheckbox="format"
-            id="format"
-            selectedValues={formData.format}
-            onChange={(value) => handleCheckboxChange('format', value)}
-            className={getErrorClass('format')}
+            nameCheckbox="work_format"
+            id="work_format"
+            selectedValues={formData.work_format}
+            onChange={(value) => handleCheckboxChange('work_format', value)}
+            className={getErrorClass('work_format')}
           />
         </div>
       </div>
