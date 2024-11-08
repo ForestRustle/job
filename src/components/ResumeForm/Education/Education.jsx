@@ -19,6 +19,10 @@ import { errorEmpty, errorMaxSymbols, errorSymbol } from '@/error';
 const Education = () => {
   const dispatch = useDispatch();
   const birthDate = useSelector((state) => state.resumeData.page2.birthDate);
+
+  const allData = useSelector((state) => state.resumeData);
+  console.log(allData);
+
   const { institutes, multiply } = useSelector(
     ({ educationPlace }) => educationPlace
   );

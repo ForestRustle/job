@@ -26,6 +26,10 @@ import resumeDataSlice from './resumeDataSlice';
 import vacancyDataReducer from './vacancyDataSlice';
 import workPlaceSlice from './workPlaceSlice';
 import accountUserSlice from './API/accountUserSlice';
+import resumeApiSlice from './API/resumeApiSlice'
+import vacanciesSlice from './API/vacanciesSlice';
+import languageSlice from './languageSlice';
+
 
 export const store = configureStore({
   reducer: {
@@ -57,6 +61,10 @@ export const store = configureStore({
     registration: registrationSlice,
     autorizationAndRegistration: autorizationAndRegistrationSlice,
     accountUser: accountUserSlice,
+
+    resumeApi: resumeApiSlice,
+    vacancies: vacanciesSlice,
+    language: languageSlice,
   },
 
   devTools: true,

@@ -52,12 +52,21 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
     if (from.length === 0 && to.length === 0 && noExperience.length === 0) {
       return ``;
     }
-    if (to.length > 0 && from.length === 0) {
+    // до ...
+    if (to.length > 0 && from.length === 0 && Number(to) === 1) {
+      return `До ${to} года`;
+    }
+    if (to.length > 0 && from.length === 0 && Number(to) > 1) {
       return `До ${to} лет`;
     }
-    if (to.length === 0 && from.length > 0) {
+    // от ....
+    if (to.length === 0 && from.length > 0 && Number(from) === 1) {
+      return `От ${from} года`;
+    }
+    if (to.length === 0 && from.length > 0 && Number(from) > 1) {
       return `От ${from} лет`;
     }
+    // от ... до ...
     if (to.length > 0 && from.length > 0) {
       return `От ${from} до ${to} лет`;
     }
@@ -109,16 +118,41 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
     } else {
       setFilterDataForResume((prev) => ({ ...prev, [nameField]: value }));
     }
-    setActiveWindow((prev) => {
-      const newState = { ...prev };
-      if (nameField === 'region') newState.second = value.length > 0;
-      if (nameField === 'profession') newState.first = value.length > 0;
-      if (nameField === 'experience' || nameField === 'schedule')
-        newState.third = true;
-      return newState;
+    setActiveWindow({
+      first: nameField === 'profession' && value.length > 0,
+      second: nameField === 'region' && value.length > 0,
+      third: nameField === 'experience' || nameField === 'schedule',
     });
   };
 
+  const onFocusFirst = () => {
+    setActiveForm(true);
+    setActiveInput((prev) => ({ ...prev, first: true }));
+    setActiveWindow({
+      first: true,
+      second: false,
+      third: false,
+    });
+  };
+
+  const onFocusSecond = () => {
+    setActiveForm(true);
+    setActiveInput((prev) => ({ ...prev, second: true }));
+    setActiveWindow({
+      first: false,
+      second: true,
+      third: false,
+    });
+  };
+  const onFocusThird = () => {
+    setActiveForm(true);
+    setActiveInput((prev) => ({ ...prev, third: true }));
+    setActiveWindow({
+      first: false,
+      second: false,
+      third: true,
+    });
+  };
   const handleProfessionSelect = (profession) => {
     if (forVacancy) {
       setFilterDataForVacancy((prev) => ({ ...prev, profession: profession }));
@@ -187,10 +221,7 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
                   setActiveForm(false);
                   setActiveInput((prev) => ({ ...prev, first: false }));
                 }}
-                onFocus={() => {
-                  setActiveForm(true);
-                  setActiveInput((prev) => ({ ...prev, first: true }));
-                }}
+                onFocus={onFocusFirst}
               />
             </div>
             <div className={styles.line}></div>
@@ -220,11 +251,7 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
                   setActiveForm(false);
                   setActiveInput((prev) => ({ ...prev, second: false }));
                 }}
-                onFocus={() => {
-                  setActiveForm(true);
-                  setActiveInput((prev) => ({ ...prev, second: true }));
-                  setActiveWindow((prev) => ({ ...prev, second: true }));
-                }}
+                onFocus={onFocusSecond}
               />
             </div>
             <div className={styles.line}></div>
@@ -259,11 +286,8 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
                   setActiveForm(false);
                   setActiveInput((prev) => ({ ...prev, third: false }));
                 }}
-                onFocus={() => {
-                  setActiveForm(true);
-                  setActiveInput((prev) => ({ ...prev, third: true }));
-                  setActiveWindow((prev) => ({ ...prev, third: true }));
-                }}
+                onFocus={onFocusThird}
+                readOnly={true}
               />
             </div>
           </form>
@@ -296,10 +320,7 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
                   setActiveForm(false);
                   setActiveInput((prev) => ({ ...prev, first: false }));
                 }}
-                onFocus={() => {
-                  setActiveForm(true);
-                  setActiveInput((prev) => ({ ...prev, first: true }));
-                }}
+                onFocus={onFocusFirst}
               />
             </div>
             <div className={styles.line}></div>
@@ -321,11 +342,7 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
                   setActiveForm(false);
                   setActiveInput((prev) => ({ ...prev, second: false }));
                 }}
-                onFocus={() => {
-                  setActiveForm(true);
-                  setActiveInput((prev) => ({ ...prev, second: true }));
-                  setActiveWindow((prev) => ({ ...prev, second: true }));
-                }}
+                onFocus={onFocusSecond}
               />
             </div>
             <div className={styles.line}></div>
@@ -353,11 +370,8 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
                   setActiveForm(false);
                   setActiveInput((prev) => ({ ...prev, third: false }));
                 }}
-                onFocus={() => {
-                  setActiveForm(true);
-                  setActiveInput((prev) => ({ ...prev, third: true }));
-                  setActiveWindow((prev) => ({ ...prev, third: true }));
-                }}
+                onFocus={onFocusThird}
+                readOnly={true}
               />
             </div>
           </form>

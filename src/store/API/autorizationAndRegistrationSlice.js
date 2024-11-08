@@ -1,4 +1,5 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
+import { useUnformateTaxNumber } from '@/hooks/useUnformateTaxNumber';
 import { path } from './path';
 
 export const postApplicantData = createAsyncThunk(
@@ -11,15 +12,16 @@ export const postApplicantData = createAsyncThunk(
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(applicantData),
+        body: JSON.stringify({applicantData}),
       });
 
       console.log('Response status:', response.status);
 
       if (!response.ok) {
         const errorText = await response.text();
-        console.log('Error response:', errorText);
-        throw new Error(`HTTP error! status: ${response.status}`);
+        const errorObject = JSON.parse(errorText);
+        console.log('Error response:', errorObject);
+        return thunkAPI.rejectWithValue(errorObject);
       }
 
       const responseApplicantData = await response.json();
@@ -34,9 +36,10 @@ export const postApplicantData = createAsyncThunk(
 
 export const postEmployerData = createAsyncThunk(
   'autorizationAndRegistration/postEmployerData',
-  async (employerData, thunkAPI) => {
+  async (data, thunkAPI) => {
     try {
       const unformattedTaxNumber = useUnformateTaxNumber(data.tux_number);
+      console.log(data, unformattedTaxNumber);
       const response = await fetch(`${path}/registration/employer/`, {
         method: 'POST',
         headers: {
@@ -44,10 +47,10 @@ export const postEmployerData = createAsyncThunk(
         },
         // body: JSON.stringify(employerData),
         body: JSON.stringify({
-          company_name: employerData.company_name,
+          company_name: data.company_name,
           tux_number: unformattedTaxNumber,
-          email: employerData.email,
-          password: employerData.password,
+          email: data.email,
+          password: data.password,
         }),
       });
 
@@ -55,8 +58,9 @@ export const postEmployerData = createAsyncThunk(
 
       if (!response.ok) {
         const errorText = await response.text();
-        console.log('Error response:', errorText);
-        throw new Error(`HTTP error! status: ${response.status}`);
+        const errorObject = JSON.parse(errorText);
+        console.log('Error response:', errorObject);
+        return thunkAPI.rejectWithValue(errorObject);
       }
 
       const responseEmplyerData = await response.json();
@@ -84,8 +88,9 @@ export const postVerifyData = createAsyncThunk(
 
       if (!response.ok) {
         const errorText = await response.text();
-        console.log('Error response:', errorText);
-        throw new Error(`HTTP error! status: ${response.status}`);
+        const errorObject = JSON.parse(errorText);
+        console.log('Error response:', errorObject);
+        return thunkAPI.rejectWithValue(errorObject);
       }
 
       const responseVerifyData = await response.json();
@@ -113,9 +118,11 @@ export const postResendEmailData = createAsyncThunk(
 
       if (!response.ok) {
         const errorText = await response.text();
-        console.log('Error response:', errorText);
-        throw new Error(`HTTP error! status: ${response.status}`);
+        const errorObject = JSON.parse(errorText);
+        console.log('Error response:', errorObject);
+        return thunkAPI.rejectWithValue(errorObject);
       }
+
       const responseData = await response.json();
       console.log(response, responseData);
       return responseData;
@@ -143,8 +150,9 @@ export const postAutorizationData = createAsyncThunk(
 
       if (!response.ok) {
         const errorText = await response.text();
-        console.log('Error response:', errorText);
-        throw new Error(`HTTP error! status: ${response.status}`);
+        const errorObject = JSON.parse(errorText);
+        console.log('Error response:', errorObject);
+        return thunkAPI.rejectWithValue(errorObject);
       }
 
       const responseAutorizationData = await response.json();
@@ -174,8 +182,9 @@ export const postAutorizationRefreshData = createAsyncThunk(
 
       if (!response.ok) {
         const errorText = await response.text();
-        console.log('Error response:', errorText);
-        throw new Error(`HTTP error! status: ${response.status}`);
+        const errorObject = JSON.parse(errorText);
+        console.log('Error response:', errorObject);
+        return thunkAPI.rejectWithValue(errorObject);
       }
 
       const responseAutorizationData = await response.json();
@@ -220,6 +229,7 @@ const autorizationAndRegistrationSlice = createSlice({
       password: null,
     },
     keys: {},
+    responseErrors: [],
     isLoading: false,
   },
   reducers: {
@@ -239,9 +249,12 @@ const autorizationAndRegistrationSlice = createSlice({
   extraReducers: (builder) => {
     //! post applicant
     builder.addCase(postApplicantData.fulfilled, (state, action) => {
+      state.responseErrors = [];
       console.log('Post applicant registration data');
     });
     builder.addCase(postApplicantData.rejected, (state, action) => {
+      state.responseErrors = [];
+      state.responseErrors.push(action.payload);
       console.log(
         'Fetch error to post applicant registration data',
         action.payload
@@ -249,9 +262,12 @@ const autorizationAndRegistrationSlice = createSlice({
     });
     //! post employer
     builder.addCase(postEmployerData.fulfilled, (state, action) => {
+      state.responseErrors = [];
       console.log('Post employer registration data');
     });
     builder.addCase(postEmployerData.rejected, (state, action) => {
+      state.responseErrors = [];
+      state.responseErrors.push(action.payload);
       console.log(
         'Fetch error to post employer registration data',
         action.payload
@@ -262,12 +278,15 @@ const autorizationAndRegistrationSlice = createSlice({
     //   state.isLoading = true;
     // });
     builder.addCase(postVerifyData.fulfilled, (state, action) => {
+      state.responseErrors = [];
       // state.isLoading = false;
       // state.registrationData.employer = action.payload;
       console.log('Post verify');
       state.registrationData.verified = action.payload.message;
     });
     builder.addCase(postVerifyData.rejected, (state, action) => {
+      state.responseErrors = [];
+      state.responseErrors.push(action.payload);
       // state.isLoading = false;
       console.log(
         'Fetch error to post verify registration data',
@@ -276,24 +295,33 @@ const autorizationAndRegistrationSlice = createSlice({
     });
     //! post resend code
     builder.addCase(postResendEmailData.fulfilled, (state, action) => {
+      state.responseErrors = [];
       console.log('Post postResendEmailData');
     });
     builder.addCase(postResendEmailData.rejected, (state, action) => {
+      state.responseErrors = [];
+      state.responseErrors.push(action.payload);
       console.log('Fetch error to post postResendEmailData', action.payload);
     });
     //! post authorization
     builder.addCase(postAutorizationData.fulfilled, (state, action) => {
+      state.responseErrors = [];
       console.log('Post autorization');
     });
     builder.addCase(postAutorizationData.rejected, (state, action) => {
+      state.responseErrors = [];
+      state.responseErrors.push(action.payload);
       console.log('Fetch error to post autorization data', action.payload);
       state.autorizationData.verified = false;
     });
     //! post authorization refresh
     builder.addCase(postAutorizationRefreshData.fulfilled, (state, action) => {
+      state.responseErrors = [];
       console.log('Post autorization');
     });
     builder.addCase(postAutorizationRefreshData.rejected, (state, action) => {
+      state.responseErrors = [];
+      state.responseErrors.push(action.payload);
       console.log('Fetch error to post autorization data', action.payload);
     });
   },

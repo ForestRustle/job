@@ -289,6 +289,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                   label="Налоговый номер компании"
                   inputName="tux_number"
                   value={formData.tux_number}
+                  disabled={true}
                   onChange={handleChange}
                   className={`${styles.formInput} ${
                     showErrors && errors.tux_number ? styles.errorBorder : ''
