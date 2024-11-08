@@ -10,7 +10,7 @@ import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 import { regexLetterNumberSymbol, regexText, regexSalary } from '@/regex';
 import { errorMaxSymbols, errorSymbol } from '@/error';
 import { getApplicantData } from '@/store/API/accountUserSlice';
-import { getResumeDetailById } from '@/store/API/resumeSlice';
+import { getResumeDetailById, updateResumeKey } from '@/store/API/resumeSlice';
 import { useUserId } from '@/hooks/useUserId';
 
 const Profession = ({ resume_id }) => {
@@ -20,12 +20,13 @@ const Profession = ({ resume_id }) => {
     resume_id && dispatch(getResumeDetailById(resume_id));
   }, [dispatch]);
 
-  const storeData = useSelector((state) => state.resumeData.page1);
+  const resumeStoreData = useSelector((state) => state.resume.resume);
+
   const [formData, setFormData] = useState({
-    job_title: storeData.job_title || null,
-    salary: storeData.salary || null,
-    schedule: storeData.schedule || [],
-    work_format: storeData.work_format || [],
+    job_title: resumeStoreData.job_title || null,
+    salary: resumeStoreData.salary || null,
+    schedule: resumeStoreData.schedule || [],
+    work_format: resumeStoreData.work_format || [],
   });
   const [errors, setErrors] = useState([]);
 
@@ -129,7 +130,12 @@ const Profession = ({ resume_id }) => {
     }
     const isValid = validateForm();
     if (isValid) {
-      dispatch(updatePage1(formData));
+      dispatch(updateResumeKey({ key: 'job_title', data: formData.job_title }));
+      dispatch(updateResumeKey({ key: 'salary', data: formData.salary }));
+      dispatch(updateResumeKey({ key: 'schedule', data: formData.schedule }));
+      dispatch(
+        updateResumeKey({ key: 'work_format', data: formData.work_format })
+      );
     }
     return isValid;
   };
