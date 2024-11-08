@@ -44,20 +44,29 @@ const MainInfo = () => {
 
   // состояние для отображения данных на странице и записи
   const [formData, setFormData] = useState({
-    photo: resumeStoreData.photo || '',
-    first_name: accountUserData.first_name || '',
-    last_name: accountUserData.last_name || '',
-    sex: resumeStoreData.sex || '',
-    birth_date: resumeStoreData.birth_date || '',
-    only_year: resumeStoreData.only_year || '',
-    city: resumeStoreData.city || '',
-    remote_is_available: resumeStoreData.remote_is_available || '',
-    email: accountUserData.email || '',
-    phone: accountUserData.phone || '',
+    photo: resumeStoreData.photo || null,
+    first_name: accountUserData.first_name || null,
+    last_name: accountUserData.last_name || null,
+    sex: resumeStoreData.sex || null,
+    birth_date: resumeStoreData.birth_date || null,
+    only_year: resumeStoreData.only_year || null,
+    city: resumeStoreData.city || null,
+    remote_is_available: resumeStoreData.remote_is_available || null,
+    email: accountUserData.user.email || null,
+    phone: accountUserData.user.phone || null,
   });
 
   // состояние для ошибок
   const [errors, setErrors] = useState([]);
+
+  const [checkboxValue, setCheckboxValue] = useState({
+    remote_is_available:
+      resumeStoreData.remote_is_available === true ? ['Можно удалённо'] : [],
+    only_year:
+      resumeStoreData.only_year === true
+        ? ['Показывать только год рождения']
+        : [],
+  });
 
   // забираем файл аватара
   const handleAvatarChange = (imageData) => {
@@ -108,6 +117,7 @@ const MainInfo = () => {
   // Забираем состояние FormCheckbox и записываем в состояние FormData
   const handleCheckboxChange = (name, response) => {
     const value = response.target.value;
+    const checkBox = response.target.checked;
     setFormData((prevFormData) => {
       const currentValues = Array.isArray(prevFormData[name])
         ? prevFormData[name]
@@ -118,6 +128,16 @@ const MainInfo = () => {
 
       return {
         ...prevFormData,
+        [name]: checkBox,
+      };
+    });
+    setCheckboxValue((prev) => {
+      const currentValues = Array.isArray(prev[name]) ? prev[name] : [];
+      const updatedValues = currentValues.includes(value)
+        ? currentValues.filter((item) => item !== value)
+        : [...currentValues, value];
+      return {
+        ...prev,
         [name]: updatedValues,
       };
     });
@@ -545,11 +565,11 @@ const MainInfo = () => {
               label="Пол"
               labelFirst="Женский"
               labelSecond="Мужской"
-              valueFirst="female"
+              valueFirst="FEMALE"
               valueSecond="male"
               nameRadio="sex"
               idFirst="female"
-              idSecond="male"
+              idSecond="MALE"
               // добавить и изменить для реакции на изменения FormRadioButton (между этими комментариями)
               selectedValue={formData.sex}
               onChange={(value) => handleRadioChange('sex', value)}
@@ -581,7 +601,7 @@ const MainInfo = () => {
               nameCheckbox="only_year"
               id="only_year"
               // добавить и изменить для реакции на изменения FormCheckbox (между этими комментариями)
-              selectedValues={formData.only_year}
+              selectedValues={checkboxValue.only_year}
               onChange={(value) => handleCheckboxChange('only_year', value)}
               className={getErrorClass('only_year')}
               // добавить и изменить для реакции на изменения FormCheckbox (между этими комментариями)
@@ -608,7 +628,7 @@ const MainInfo = () => {
               array={['Можно удалённо']}
               nameCheckbox="remote_is_available"
               id="remote_is_available"
-              selectedValues={formData.remote_is_available}
+              selectedValues={checkboxValue.remote_is_available}
               onChange={(value) =>
                 handleCheckboxChange('remote_is_available', value)
               }

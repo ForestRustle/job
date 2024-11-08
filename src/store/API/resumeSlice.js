@@ -73,8 +73,8 @@ const initialState = {
     sex: null, //MALE FEMALE
     city: null,
     remote_is_available: false, //boolean
-    birth_date: false, //boolean
-    only_year: null, //integer
+    birth_date: null, //integer
+    only_year: false, //boolean
     photo: null,
     no_experience: false, //boolean
     about_self: null,
