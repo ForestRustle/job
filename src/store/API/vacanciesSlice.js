@@ -4,36 +4,36 @@ import { path } from './path';
 
 const ACCESS_TOKEN = useCookie('access_token');
 //!ниже правильная функция С учетом параметров
-// export const getVacanciesListForApplicant = createAsyncThunk(
-//   'vacancy/getVacancyListForApplicant',
-//   async (params, thunkAPI) => {
-//     try {
-//       const query = new URLSearchParams(params).toString();
-//       const response = await fetch(`${path}/vacancies/applicant/?${query}`, {
-//         headers: {
-//           'Content-Type': 'application/json',
-//           // Authorization: `Bearer ${ACCESS_TOKEN}`,
-//         },
-//       });
+export const getVacanciesListForApplicant = createAsyncThunk(
+  'vacancy/getVacancyListForApplicant',
+  async (params, thunkAPI) => {
+    try {
+      const query = new URLSearchParams(params).toString();
+      const response = await fetch(`${path}/vacancies/applicant/?${query}`, {
+        headers: {
+          'Content-Type': 'application/json',
+          // Authorization: `Bearer ${ACCESS_TOKEN}`,
+        },
+      });
 
-//       console.log('Response status:', response.status);
+      console.log('Response status:', response.status);
 
-//       if (!response.ok) {
-//         const errorText = await response.text();
-//         const errorObject = JSON.parse(errorText);
-//         console.log('Error response:', errorObject);
-//         return thunkAPI.rejectWithValue(errorObject);
-//       }
+      if (!response.ok) {
+        const errorText = await response.text();
+        const errorObject = JSON.parse(errorText);
+        console.log('Error response:', errorObject);
+        return thunkAPI.rejectWithValue(errorObject);
+      }
 
-//       const vacancyListForApplicant = await response.json();
-//       console.log(response, vacancyListForApplicant);
-//       return vacancyListForApplicant;
-//     } catch (error) {
-//       console.error('Get data error:', error);
-//       return thunkAPI.rejectWithValue({ message: error.message });
-//     }
-//   }
-// );
+      const vacancyListForApplicant = await response.json();
+      console.log(response, vacancyListForApplicant);
+      return vacancyListForApplicant;
+    } catch (error) {
+      console.error('Get data error:', error);
+      return thunkAPI.rejectWithValue({ message: error.message });
+    }
+  }
+);
 //! get
 //!ниже неправильная функция БЕЗ учетом параметров
 // export const getVacanciesListForApplicant = createAsyncThunk(
