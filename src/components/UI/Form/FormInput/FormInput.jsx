@@ -201,7 +201,9 @@ function FormInput({
         <div className={styles.container}>
           <input
             {...inputProps}
-            className={`${inputProps.className} ${styles.inputCustom} `}
+            className={`${inputProps.className} ${styles.inputCustom}  ${
+              forModalSign && styles.inputModal
+            }`}
           />
           <span className={styles.customPlaceholder}>{limit}</span>
           {isClean && (
@@ -216,7 +218,12 @@ function FormInput({
         </div>
       ) : (
         <div className={styles.container}>
-          <input {...inputProps} />
+          <input
+            {...inputProps}
+            className={`${inputProps.className}  ${
+              forModalSign && styles.inputModal
+            }`}
+          />
           {isClean && (
             <button onClick={clean} className={styles.clean}>
               <img src="/images/form/clean-input.svg" alt="clean" />

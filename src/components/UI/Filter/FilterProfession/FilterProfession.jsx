@@ -9,24 +9,28 @@ const FilterProfession = ({ currentProfession, onSelect }) => {
   );
 
   return (
-    <div className={styles.wrap}>
-      <div className={styles.menu}>
-        {filteredProfessions.map((item, index) => (
-          <div
-            key={index}
-            className={`${styles.option} ${
-              currentProfession === item && styles.option_active
-            }`}
-            onClick={(e) => {
-              e.preventDefault();
-              onSelect(item);
-            }}
-          >
-            {item}
+    <>
+      {currentProfession.length > 3 && (
+        <div className={styles.wrap}>
+          <div className={styles.menu}>
+            {filteredProfessions.map((item, index) => (
+              <div
+                key={index}
+                className={`${styles.option} ${
+                  currentProfession === item ? styles.option_active : ''
+                }`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onSelect(item);
+                }}
+              >
+                {item}
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
-    </div>
+        </div>
+      )}
+    </>
   );
 };
 

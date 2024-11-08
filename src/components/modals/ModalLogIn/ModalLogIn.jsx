@@ -21,11 +21,14 @@ import {
 import { postAutorizationData } from '@/store/API/autorizationAndRegistrationSlice';
 import { useCookie } from '@/hooks/useCookie';
 
-// const testPasswordToautorization = 'testPass1234';
-
 const ModalLogIn = ({ open }) => {
   usePreventScroll(open);
   const [showPasswordRecovery, setShowPasswordRecovery] = useState(false);
+
+  const responseErrors = useSelector(
+    ({ autorizationAndRegistration }) =>
+      autorizationAndRegistration.responseErrors
+  );
 
   const ACCESS_TOKEN = useCookie('access_token');
 
@@ -44,20 +47,43 @@ const ModalLogIn = ({ open }) => {
   //   dispatch(switchToAutorization());
   //   dispatch(hideModalLog());
   // }
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (validateForm()) {
-      dispatch(postAutorizationData(formData));
-    }
-    setSubmit(true);
-  };
+
   useEffect(() => {
     if (ACCESS_TOKEN) {
       dispatch(switchToAutorization());
       dispatch(hideModalLog());
+
       setSubmit(false);
     }
   }, [ACCESS_TOKEN, submit]);
+  //! ошибки сервера
+  useEffect(() => {
+    if (responseErrors.length > 0) {
+      const newErrors = responseErrors
+        .map((element) => {
+          const keys = Object.keys(element);
+          if (keys.length > 0) {
+            if (element[keys[0]].includes('Unexpected')) {
+              return 'Ошибка сервера. Проверьте вводимые данные';
+            } else {
+              return element[keys[0]];
+            }
+          }
+          return null;
+        })
+        .filter((error) => error !== null);
+
+      setErrors((prev) => [
+        ...prev,
+        {
+          id: 'email',
+          text: newErrors,
+        },
+      ]);
+
+      console.log(errors, responseErrors);
+    }
+  }, [responseErrors]);
   //ошибки
   const [errors, setErrors] = useState([]);
   const [passwordErrors, setPasswordErrors] = useState([]);
@@ -128,6 +154,12 @@ const ModalLogIn = ({ open }) => {
         text: passwordErrors,
       });
     }
+    if (formData.password === null) {
+      newErrors.push({
+        id: 'password',
+        text: '',
+      });
+    }
 
     setErrors(newErrors);
     return newErrors.length === 0;
@@ -154,6 +186,31 @@ const ModalLogIn = ({ open }) => {
       </div>
     );
   }
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (validateForm()) {
+      const postDataPromise = dispatch(postAutorizationData(formData));
+      postDataPromise
+        .then((response) => {
+          if (!response.error) {
+            dispatch(switchToAutorization());
+            dispatch(hideModalLog());
+          }
+        })
+        .catch((error) => {
+          const errorMessage = error.message || 'An error occurred';
+          setErrors((prev) => [
+            ...prev,
+            {
+              id: 'email',
+              text: errorMessage,
+            },
+          ]);
+        });
+    }
+    setSubmit(true);
+  };
 
   return (
     <div className={styles.modal_overlay}>
@@ -182,7 +239,6 @@ const ModalLogIn = ({ open }) => {
                 label="Email"
                 type="email"
                 inputName="email"
-                placeholder="example@gmail.com"
                 value={formData.email}
                 onChange={handleInputChange}
                 forModalSign={true}
@@ -203,6 +259,7 @@ const ModalLogIn = ({ open }) => {
                 inputName={'password'}
                 onError={(errors) => setPasswordErrors(errors)}
                 onChange={handleInputChange}
+                className={getErrorClass('password')}
                 biggerErrorText={true}
               />
               <button

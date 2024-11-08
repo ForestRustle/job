@@ -2,17 +2,24 @@
 
 import React, { useState } from 'react';
 import usePreventScroll from '../../../hooks/usePreventScroll';
-import FormCheckbox from '../../UI/Form/FormCheckbox/FormCheckbox'; 
+import FormCheckbox from '../../UI/Form/FormCheckbox/FormCheckbox';
+import { useUserId } from '../../../hooks/useUserId';
+import { useSelector } from 'react-redux'; // Подключаем useSelector
 import styles from './ModalDeleteAccount.module.scss';
 
-const ModalDeleteAccount = ({ open, handleClose, handleNext, mode, goToSupport }) => {
+const ModalDeleteAccount = ({ open, handleClose, handleNext, goToSupport }) => {
   usePreventScroll(open);
 
   const [currentPassword, setCurrentPassword] = useState('');
   const [isConfirmed, setIsConfirmed] = useState(false);
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [error, setError] = useState('');
-  const correctPassword = 'testPassword123';
+
+  const userId = useUserId('access_token');
+  const accessToken = localStorage.getItem('access_token') || document.cookie.match(/access_token=([^;]+)/)?.[1];
+
+  // Получаем значение mode из Redux хранилища
+  const mode = useSelector(state => state.mode); // Измените 'mode' на правильный путь в хранилище
 
   const handleModalClose = () => {
     setShowNewPassword(false);
@@ -36,11 +43,63 @@ const ModalDeleteAccount = ({ open, handleClose, handleNext, mode, goToSupport }
 
   const isDeleteButtonEnabled = currentPassword !== '' && isConfirmed;
 
+  const deleteAccount = async () => {
+    if (!userId) {
+      setError('Ошибка: Идентификатор пользователя не установлен.');
+      return;
+    }
+
+    if (!accessToken) {
+      setError('Ошибка: Токен авторизации отсутствует.');
+      return;
+    }
+
+    // Определяем тип пользователя по значению mode
+    const userType = mode === true ? 'applicant' : 'employer';
+    console.log('Determined userType:', userType);  // Выводим итоговое значение типа пользователя
+
+    const baseUrl = 'https://api.test.job.akatosphere.ru';
+    const deleteUrl = `${baseUrl}/${userType}/${userId}/delete/`;
+
+    const requestBody = {
+      password: currentPassword,
+      is_confirm: isConfirmed,
+    };
+
+    try {
+      const response = await fetch(deleteUrl, {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${accessToken}`,
+        },
+        body: JSON.stringify(requestBody),
+      });
+
+      if (response.status === 204) {
+        setError('');
+        handleModalClose();
+        handleNext();
+      } else {
+        let errorMessage = 'Ошибка при удалении аккаунта. Проверьте данные.';
+        const responseText = await response.text();
+        try {
+          const errorData = JSON.parse(responseText);
+          errorMessage = errorData.detail || errorData.message || errorMessage;
+        } catch (e) {
+          errorMessage = responseText || errorMessage;
+        }
+        setError(errorMessage);
+      }
+    } catch (error) {
+      console.error('Network error:', error);
+      setError(`Ошибка сети: ${error.message}`);
+    }
+  };
+
   const handleDeleteAccount = () => {
-    if (currentPassword === correctPassword) {
-      setError('');
-      handleModalClose();
-      handleNext();
+    if (currentPassword) {
+      deleteAccount();
     } else {
       setError('Неверный пароль');
     }
@@ -49,7 +108,7 @@ const ModalDeleteAccount = ({ open, handleClose, handleNext, mode, goToSupport }
   const handleSupportClick = (e) => {
     e.preventDefault();
     handleModalClose();
-    goToSupport(); 
+    goToSupport();
   };
 
   if (!open) return null;

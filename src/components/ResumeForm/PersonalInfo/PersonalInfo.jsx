@@ -15,80 +15,74 @@ const PersonalInfo = ({ about }) => {
   console.log(allData);
 
     const storeData = useSelector((state) => state.resumeData.page6);
-    
-    // Состояние для данных формы
+
+
     const [formData, setFormData] = useState({
         personalInfo: storeData.personalInfo || '',
     });
-    // Состояние для ошибок
+
     const [errors, setErrors] = useState([]);
 
-    // Обработчик изменения ввода
+
     const handleInputChange = useCallback((e) => {
         const name = e.target.name;
         let value = e.target.value;
 
-        // Удаляем предыдущие ошибки для этого поля
-        const updatedErrors = errors.filter((error) => error.id !== name);
-        setErrors(updatedErrors);
 
-        // Условие для капитализации первого символа
         if (value.length > 0) {
             value = value[0].toUpperCase() + value.slice(1);
         }
 
-        // Обновляем состояние формы с введенным значением
+
         setFormData((prevFormData) => ({
             ...prevFormData,
             [name]: value,
         }));
-    }, [errors]);
 
-    // Валидация формы
-    const validateForm = () => {
+
         const newErrors = [];
 
-        if (!regexLetterNumberSymbol.test(formData.personalInfo)) {
+
+        if (!regexLetterNumberSymbol.test(value)) {
             newErrors.push({
                 id: 'about',
                 text: errorSymbol,
             });
         }
-        if (formData.personalInfo.length > 0 && formData.personalInfo.length < 50) {
+
+        if (value.length > 0 && value.length < 50) {
             newErrors.push({
                 id: 'about',
                 text: errorMinSymbols(50),
             });
         }
-        if (formData.personalInfo.length > 1000) {
+
+        if (value.length > 1000) {
             newErrors.push({
                 id: 'about',
                 text: errorMaxSymbols(1000),
             });
         }
 
-        setErrors(newErrors);
-        return newErrors.length === 0;
-    };
 
-    // Получение класса для ошибок
+        setErrors(newErrors);
+    }, []);
+
+
     const getErrorClass = (fieldId) => {
         return errors.some((error) => error.id === fieldId) ? styles.errorInput : '';
     };
 
-    // Обработчик нажатия на кнопку "Далее"
+
     const handleNext = () => {
-        console.log(formData);
-        const isValid = validateForm();
-        if (isValid) {
-            
+        
+        if (errors.length === 0) {
             dispatch(updatePage6(formData));
-            dispatch(postApplicantResume(allData));
+            return true;
         }
-        return isValid;
+        return false;
     };
 
-    // Обработчик нажатия на кнопку "Назад"
     const handleBack = (e) => {
         if (e && e.preventDefault) {
             e.preventDefault();
@@ -96,11 +90,6 @@ const PersonalInfo = ({ about }) => {
         dispatch(updatePage6(formData));
         return true;
     };
-
-    // Отслеживание изменений в форме для отладки
-    useEffect(() => {
-        console.log(formData);
-    }, [formData]);
 
     return (
         <div className={styles.aboutSection}>
@@ -113,7 +102,7 @@ const PersonalInfo = ({ about }) => {
                     onFocus={(e) => e.target.classList.add(styles.focused)}
                     onBlur={(e) => e.target.classList.remove(styles.focused)}
                     id="about"
-                    minLength={50} // Используйте minLength вместо min для textarea
+                    minLength={50} 
                     value={formData.personalInfo}
                     onChange={handleInputChange}
                 />
@@ -130,5 +119,3 @@ const PersonalInfo = ({ about }) => {
 };
 
 export default PersonalInfo;
-
-
