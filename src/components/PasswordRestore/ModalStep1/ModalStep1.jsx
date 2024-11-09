@@ -29,22 +29,37 @@ const ModalStep1 = ({ isOpen, onClose, onNext }) => {
         id: "email",
         text: "Введите email",
       });
-    } else if (email.includes("--")) {
+    } else if (/([@._-])\1/.test(email)) {
+      // Проверка на повторяющиеся символы
       newErrors.push({
         id: "email",
-        text: errorSymbol + ": подряд два дефиса",
+        text:
+          errorSymbol +
+          ": недопустимо повторение символов '@', '.', '_' или '-' подряд",
       });
-    } else if (email.includes("——") || email.includes("––")) {
-      newErrors.push({
-        id: "email",
-        text: errorSymbol + ": подряд два тире",
-      });
-    } else if (email.includes("__")) {
-      newErrors.push({
-        id: "email",
-        text: errorSymbol + ": подряд два нижних подчёркивания",
-      });
-    } else if (!regexEmail.test(email)) {
+    }
+    // else if (email.includes("--")) {
+    //   newErrors.push({
+    //     id: "email",
+    //     text: errorSymbol + ": подряд два дефиса",
+    //   });
+    // } else if (email.includes("——") || email.includes("––")) {
+    //   newErrors.push({
+    //     id: "email",
+    //     text: errorSymbol + ": подряд два тире",
+    //   });
+    // } else if (email.includes("__")) {
+    //   newErrors.push({
+    //     id: "email",
+    //     text: errorSymbol + ": подряд два нижних подчёркивания",
+    //   });
+    // } else if (email.includes("..")) {
+    //   newErrors.push({
+    //     id: "email",
+    //     text: errorSymbol + ": подряд две точки",
+    //   });
+    // }
+    else if (!regexEmail.test(email)) {
       newErrors.push({
         id: "email",
         text: errorEmailFormat,
@@ -77,9 +92,14 @@ const ModalStep1 = ({ isOpen, onClose, onNext }) => {
   if (!isOpen) return null;
 
   const emailError = errors.find((error) => error.id === "email");
-
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      handleSubmit();
+    }
+  };
   return (
-    <div className={styles.modal_overlay}>
+    <div className={styles.modal_overlay} onKeyDown={handleKeyDown}>
       <div className={styles.modal_info}>
         <div className={styles.modal_header}>
           <button className={styles.modal_backimgwrap} onClick={onClose}>
@@ -104,6 +124,7 @@ const ModalStep1 = ({ isOpen, onClose, onNext }) => {
                 placeholder="example@gmail.com"
                 value={email}
                 onChange={handleInputChange}
+                onKeyDown={handleKeyDown}
                 forModalSign={true}
                 className={emailError ? styles.errorInput : ""}
               />
