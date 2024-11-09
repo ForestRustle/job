@@ -355,3 +355,11 @@ background-color: #0a0a0a;
   background-image: url('/images/form/state-error.svg'); /* Путь к вашей иконке */
   background-size: cover; /* Иконка будет адаптироваться под размер блока */
 }
+
+
+.input::placeholder {
+  color: rgba(19, 19, 21, 1); // Change the color to black
+  opacity: 1; // Ensures the placeholder is fully opaque
+font-size: 9.5px;
+text-align: left;
+}

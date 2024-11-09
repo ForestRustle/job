@@ -109,7 +109,7 @@ const Security = () => {
             onChange={handleCurrentPasswordChange}
             onFocus={() => setCurrentPasswordFocused(true)}
             onBlur={() => setCurrentPasswordFocused(false)}
-            placeholder="********"
+            placeholder="●●●●●●●●"
             className={styles.input}
             readOnly={!isChangingPassword}
             disabled={!isChangingPassword}
@@ -151,7 +151,6 @@ const Security = () => {
                   onChange={handleNewPasswordChange}
                   onFocus={() => setNewPasswordFocused(true)}
                   onBlur={() => setNewPasswordFocused(false)}
-                  placeholder="Введите новый пароль"
                   className={`${styles.input} ${errors.length > 0 ? styles.errorBorder : ''}`}
                 />
                 {newPasswordFocused && (
