@@ -69,7 +69,11 @@ const CalendarWithSelect = () => {
 
   const handleDateChange = (date) => {
     setSelectedDate(date);
-    const dateString = date.toISOString();
+    const dateString = new Date(
+      Date.UTC(date.getFullYear(), date.getMonth(), date.getDate())
+    )
+      .toISOString()
+      .split('T')[0];
     dispatch(setDate(dateString));
     dispatch(
       setDateStringDoc(
@@ -81,7 +85,11 @@ const CalendarWithSelect = () => {
   const handleDateClick = (date) => {
     setSelectedDate(date);
     let day = date.getDate();
-    const dateString = date.toISOString();
+    const dateString = new Date(
+      Date.UTC(date.getFullYear(), date.getMonth(), date.getDate())
+    )
+      .toISOString()
+      .split('T')[0];
     dispatch(setDate(dateString));
     day.length > 1 ? (day = String(day)) : (day = String(day).padStart(2, '0'));
     dispatch(setDay(day));

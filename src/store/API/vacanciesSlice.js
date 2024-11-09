@@ -3,7 +3,6 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { path } from './path';
 
 const ACCESS_TOKEN = useCookie('access_token');
-//!ниже правильная функция С учетом параметров
 
 //! get
 //!ниже неправильная функция БЕЗ учетом параметров
@@ -35,6 +34,7 @@ const ACCESS_TOKEN = useCookie('access_token');
 //     }
 //   }
 // );
+//!ниже правильная функция С учетом параметров
 export const getVacanciesListForApplicant = createAsyncThunk(
   'vacancy/getVacancyListForApplicant',
   async (params, thunkAPI) => {

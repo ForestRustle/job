@@ -13,16 +13,17 @@ import { getApplicantData } from '@/store/API/accountUserSlice';
 import { getResumeDetailById, updateResumeKey } from '@/store/API/resumeSlice';
 import { useUserId } from '@/hooks/useUserId';
 
-const Profession = ({ resume_id }) => {
+const Profession = ({ resume_id = 27 }) => {
   const dispatch = useDispatch();
   useEffect(() => {
     dispatch(getApplicantData(useUserId('access_token')));
-    resume_id && dispatch(getResumeDetailById(resume_id));
+    dispatch(getResumeDetailById(resume_id));
   }, [dispatch]);
 
   const resumeStoreData = useSelector((state) => state.resume.resume);
 
   const [formData, setFormData] = useState({
+    id: resumeStoreData.id || null,
     job_title: resumeStoreData.job_title || null,
     salary: resumeStoreData.salary || null,
     schedule: resumeStoreData.schedule || [],
@@ -53,7 +54,7 @@ const Profession = ({ resume_id }) => {
   };
 
   const handleCheckboxChange = (name, response) => {
-    const value = Number(response.target.value);
+    const value = response.target.value;
     setFormData((prevFormData) => {
       const currentValues = Array.isArray(prevFormData[name])
         ? prevFormData[name]
@@ -100,7 +101,7 @@ const Profession = ({ resume_id }) => {
     }
     // зарплата
     if (formData.salary !== null) {
-      if (formData.salary.trim() !== '') {
+      if (formData.salary !== '') {
         if (!regexSalary.test(formData.salary)) {
           newErrors.push({
             id: 'salary',

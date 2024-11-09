@@ -85,10 +85,45 @@ const initialState = {
   isLoading: false,
 };
 
+//! PHOTO
+export const patchResumePhoto = createAsyncThunk(
+  'resume/patchResumePhoto',
+  async ({ id_resume, data }, thunkAPI) => {
+    try {
+      const formData = new FormData();
+      formData.append('photo', data);
+      const response = await fetch(`${path}/resume/resume/${id_resume}/`, {
+        method: 'PATCH',
+        headers: {
+          // 'Content-Type': 'application/json',
+          // 'Content-Type': 'multipart/form-data',
+          Authorization: `Bearer ${ACCESS_TOKEN}`,
+        },
+        body: formData,
+      });
+      console.log('Response status:', response.status);
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        const errorObject = JSON.parse(errorText);
+        console.log('Error response:', errorObject);
+        return thunkAPI.rejectWithValue(errorObject);
+      }
+
+      const responseJson = await response.json();
+      console.log(response, responseJson);
+      return responseJson;
+    } catch (error) {
+      console.error('Get data error:', error);
+      return thunkAPI.rejectWithValue({ message: error.message });
+    }
+  }
+);
+
 //! get
 export const getResumeDetailById = createAsyncThunk(
   'resume/getResumeDetailById',
-  async ({ id_resume }, thunkAPI) => {
+  async (id_resume, thunkAPI) => {
     try {
       const response = await fetch(`${path}/resume/detail/${id_resume}/`, {
         headers: {
@@ -117,7 +152,7 @@ export const getResumeDetailById = createAsyncThunk(
 
 export const getResumeList = createAsyncThunk(
   'resume/getResumeList',
-  async ({ data }, thunkAPI) => {
+  async (data, thunkAPI) => {
     try {
       const queryParams = new URLSearchParams({
         salary: data.salary,
@@ -191,7 +226,7 @@ export const postResumeEducation = createAsyncThunk(
 
 export const postResumeExperience = createAsyncThunk(
   'resume/postResumeExperience',
-  async ({ data }, thunkAPI) => {
+  async (data, thunkAPI) => {
     try {
       const response = await fetch(`${path}/resume/experience/`, {
         method: 'POST',
@@ -253,7 +288,7 @@ export const postResumeLanguage = createAsyncThunk(
 
 export const postResumePortfolio = createAsyncThunk(
   'resume/postResumePortfolio',
-  async ({ data }, thunkAPI) => {
+  async (data, thunkAPI) => {
     try {
       const response = await fetch(`${path}/resume/portfolio/`, {
         method: 'POST',
@@ -284,9 +319,9 @@ export const postResumePortfolio = createAsyncThunk(
 
 export const postResume = createAsyncThunk(
   'resume/postResume',
-  async ({ data }, thunkAPI) => {
+  async ({ data, photo }, thunkAPI) => {
     try {
-      const response = await fetch(`${path}/resume/resume/`, {
+      const jsonResponse = await fetch(`${path}/resume/resume/`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -294,20 +329,47 @@ export const postResume = createAsyncThunk(
         },
         body: JSON.stringify(data),
       });
-      console.log('Response status:', response.status);
 
-      if (!response.ok) {
-        const errorText = await response.text();
+      if (!jsonResponse.ok) {
+        const errorText = await jsonResponse.text();
         const errorObject = JSON.parse(errorText);
         console.log('Error response:', errorObject);
         return thunkAPI.rejectWithValue(errorObject);
       }
 
-      const responseJson = await response.json();
-      console.log(response, responseJson);
-      return responseJson;
+      const resumeData = await jsonResponse.json();
+      console.log('Resume created:', resumeData);
+
+      if (photo) {
+        const photoFormData = new FormData();
+        photoFormData.append('photo', photo); // Исправлено с formData на photo
+
+        const photoResponse = await fetch(
+          `${path}/resume/resume/${resumeData.id}/`,
+          {
+            method: 'PATCH',
+            headers: {
+              Authorization: `Bearer ${ACCESS_TOKEN}`,
+            },
+            body: photoFormData,
+          }
+        );
+
+        if (!photoResponse.ok) {
+          const errorText = await photoResponse.text();
+          const errorObject = JSON.parse(errorText);
+          console.log('Photo upload error:', errorObject);
+          return thunkAPI.rejectWithValue(errorObject);
+        }
+
+        const finalResponse = await photoResponse.json();
+        console.log('Photo uploaded:', finalResponse);
+        return finalResponse;
+      }
+
+      return resumeData;
     } catch (error) {
-      console.error('Get data error:', error);
+      console.error('Error:', error);
       return thunkAPI.rejectWithValue({ message: error.message });
     }
   }
@@ -315,7 +377,7 @@ export const postResume = createAsyncThunk(
 
 export const postResumeTraining = createAsyncThunk(
   'resume/postResumeTraining',
-  async ({ data }, thunkAPI) => {
+  async (data, thunkAPI) => {
     try {
       const response = await fetch(`${path}/resume/resume/`, {
         method: 'POST',
@@ -957,6 +1019,22 @@ const resumeSlice = createSlice({
     },
   },
   extraReducers: (builder) => {
+    //! PHOTO
+    //patchResumePhoto
+    builder.addCase(patchResumePhoto.pending, (state, action) => {
+      state.isLoading = true;
+    });
+    builder.addCase(patchResumePhoto.fulfilled, (state, action) => {
+      state.responseErrors = [];
+      state.isLoading = false;
+      state.resume = action.payload;
+    });
+    builder.addCase(patchResumePhoto.rejected, (state, action) => {
+      state.responseErrors = [];
+      state.responseErrors.push(action.payload);
+      state.isLoading = false;
+      console.log('Fail to patchResumePhoto');
+    });
     //!get
     //getResumeDetailById
     builder.addCase(getResumeDetailById.pending, (state, action) => {
