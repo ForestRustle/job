@@ -15,11 +15,16 @@ const ModalStep3 = ({ isOpen, onBack, onSave }) => {
       onSave(password);
     }
   };
-
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      handleSave();
+    }
+  };
   if (!isOpen) return null;
 
   return (
-    <div className={styles.modal_overlay}>
+    <div className={styles.modal_overlay} onKeyDown={handleKeyDown}>
       <div className={styles.modal_info}>
         <div className={styles.modal_header}>
           <button
