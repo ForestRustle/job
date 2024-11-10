@@ -54,6 +54,13 @@ const MainInfo = () => {
   const resumeStoreData = useSelector((state) => state.resume.resume);
   const accountUserData = useSelector((state) => state.accountUser.applicant);
 
+  // if (resumeStoreData.birth_date !== null) {
+  //   const [year, month, day] = resumeStoreData.birth_date.split('-');
+  //   dispatch(setDay(day));
+  //   dispatch(setMonth(month));
+  //   dispatch(setYear(year));
+  // }
+
   // состояние для отображения данных на странице и записи
   const [formData, setFormData] = useState({
     // id: resumeStoreData.id || null,

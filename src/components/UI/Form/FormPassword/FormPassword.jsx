@@ -131,6 +131,8 @@ function FormPassword({
                 tooltipStyle={styles.customTooltip}
                 textStyle={styles.customTextTooltip}
                 imgStyle={styles.customImgTooltip}
+                forRightArrowTooltip={true}
+                biggerText={true}
               />
             </div>
           )}
