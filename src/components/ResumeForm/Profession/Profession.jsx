@@ -12,6 +12,7 @@ import { errorMaxSymbols, errorSymbol } from '@/error';
 import { getApplicantData } from '@/store/API/accountUserSlice';
 import { getResumeDetailById, updateResumeKey } from '@/store/API/resumeSlice';
 import { useUserId } from '@/hooks/useUserId';
+import { setDay, setMonth, setYear } from '@/store/calendarSlice';
 
 const Profession = ({ resume_id = 27 }) => {
   const dispatch = useDispatch();
@@ -19,7 +20,14 @@ const Profession = ({ resume_id = 27 }) => {
     dispatch(getApplicantData(useUserId('access_token')));
     dispatch(getResumeDetailById(resume_id));
   }, [dispatch]);
-
+  useEffect(() => {
+    if (resumeStoreData.birth_date !== null) {
+      const [year, month, day] = resumeStoreData.birth_date.split('-');
+      dispatch(setDay(day));
+      dispatch(setMonth(month));
+      dispatch(setYear(year));
+    }
+  }, []);
   const resumeStoreData = useSelector((state) => state.resume.resume);
 
   const [formData, setFormData] = useState({

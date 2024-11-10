@@ -143,7 +143,7 @@ function FormDate({ label, className, onChange, errorDate }) {
         );
         if (newDate.toString() !== 'Invalid Date') {
           const formattedDate = newDate.toISOString().split('T')[0];
-          console.log(formattedDate);
+          dispatch(setDate(formattedDate));
           dispatch(
             setDateStringDoc(
               `${localDate.day}.${localDate.month}.${localDate.year}`
