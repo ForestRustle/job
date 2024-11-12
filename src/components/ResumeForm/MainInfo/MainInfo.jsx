@@ -51,6 +51,7 @@ const MainInfo = () => {
   });
 
   // стор для записывания полученных со страницы данных
+  // const resumeStoreData = useSelector((state) => state.resume);
   const resumeStoreData = useSelector((state) => state.resume.resume);
   const accountUserData = useSelector((state) => state.accountUser.applicant);
 
@@ -69,7 +70,6 @@ const MainInfo = () => {
     email: accountUserData.user.email || null,
     phone: accountUserData.user.phone || null,
   });
-
   // состояние для ошибок
   const [errors, setErrors] = useState([]);
 
@@ -136,9 +136,6 @@ const MainInfo = () => {
       const currentValues = Array.isArray(prevFormData[name])
         ? prevFormData[name]
         : [];
-      const updatedValues = currentValues.includes(value)
-        ? currentValues.filter((item) => item !== value)
-        : [...currentValues, value];
 
       return {
         ...prevFormData,
@@ -510,14 +507,13 @@ const MainInfo = () => {
       salary: resumeStoreData.salary,
       schedule: resumeStoreData.schedule,
       work_format: resumeStoreData.work_format,
-      photo: formData.photo,
+
       sex: formData.sex,
       birth_date: formData.birth_date,
       only_year: formData.only_year,
       city: formData.city,
       remote_is_available: formData.remote_is_available,
     };
-    console.log(fetchResumeData);
     const isValid = validateForm();
     if (isValid) {
       dispatch(

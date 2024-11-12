@@ -16,6 +16,7 @@ function FormPassword({
   className,
   forModalSign,
   biggerErrorText,
+  forEnter,
 }) {
   const [inputValue, setInputValue] = useState(value || '');
   const [errors, setErrors] = useState([]);
@@ -120,20 +121,22 @@ function FormPassword({
                 className={styles.icon}
                 onClick={togglePasswordVisibility}
               />
-              <Tooltip
-                text={
-                  <ul>
-                    <li>Минимум 8 символов</li>
-                    <li>Содержит цифру или символ</li>
-                  </ul>
-                }
-                size="large"
-                tooltipStyle={styles.customTooltip}
-                textStyle={styles.customTextTooltip}
-                imgStyle={styles.customImgTooltip}
-                forRightArrowTooltip={true}
-                biggerText={true}
-              />
+              {!forEnter && (
+                <Tooltip
+                  text={
+                    <ul>
+                      <li>Минимум 8 символов</li>
+                      <li>Содержит цифру или символ</li>
+                    </ul>
+                  }
+                  size="large"
+                  tooltipStyle={styles.customTooltip}
+                  textStyle={styles.customTextTooltip}
+                  imgStyle={styles.customImgTooltip}
+                  forRightArrowTooltip={true}
+                  biggerText={true}
+                />
+              )}
             </div>
           )}
         </div>
