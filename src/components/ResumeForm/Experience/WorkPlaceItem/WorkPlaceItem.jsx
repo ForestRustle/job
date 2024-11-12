@@ -29,19 +29,19 @@ const WorkPlaceItem = ({
     const currentTime = 'по настоящее время';
 
     setFormData((prevFormData) => {
-      const updatedWorkPeriods = [...prevFormData.workPeriods];
-      if (!updatedWorkPeriods[count - 1]) {
-        updatedWorkPeriods[count - 1] = {};
+      const updatedexperience = [...prevFormData.experience];
+      if (!updatedexperience[count]) {
+        updatedexperience[count] = {};
       }
-      updatedWorkPeriods[count - 1] = {
-        ...updatedWorkPeriods[count - 1],
+      updatedexperience[count] = {
+        ...updatedexperience[count],
         presenttime: isChecked ? currentTime : '',
-        endMonth: isChecked ? '' : updatedWorkPeriods[count - 1].endMonth,
-        endYear: isChecked ? '' : updatedWorkPeriods[count - 1].endYear,
+        endMonth: isChecked ? '' : updatedexperience[count].endMonth,
+        endYear: isChecked ? '' : updatedexperience[count].endYear,
       };
       return {
         ...prevFormData,
-        workPeriods: updatedWorkPeriods,
+        experience: updatedexperience,
       };
     });
   };
@@ -53,17 +53,17 @@ const WorkPlaceItem = ({
     // setErrors(updatedErrors);
 
     setFormData((prevFormData) => {
-      const updatedWorkPeriods = [...prevFormData.workPeriods];
-      if (!updatedWorkPeriods[count - 1]) {
-        updatedWorkPeriods[count - 1] = {};
+      const updatedexperience = [...prevFormData.experience];
+      if (!updatedexperience[count]) {
+        updatedexperience[count] = {};
       }
-      updatedWorkPeriods[count - 1] = {
-        ...updatedWorkPeriods[count - 1],
+      updatedexperience[count] = {
+        ...updatedexperience[count],
         ...periodData,
       };
       return {
         ...prevFormData,
-        workPeriods: updatedWorkPeriods,
+        experience: updatedexperience,
       };
     });
   };
@@ -72,17 +72,17 @@ const WorkPlaceItem = ({
     const { name, value } = e.target;
     let updatedValue = value.replace(/\s+$/g, '');
     setFormData((prevFormData) => {
-      const updatedWorkPeriods = [...prevFormData.workPeriods];
-      if (!updatedWorkPeriods[count - 1]) {
-        updatedWorkPeriods[count - 1] = {};
+      const updatedexperience = [...prevFormData.experience];
+      if (!updatedexperience[count]) {
+        updatedexperience[count] = {};
       }
-      updatedWorkPeriods[count - 1] = {
-        ...updatedWorkPeriods[count - 1],
+      updatedexperience[count] = {
+        ...updatedexperience[count],
         [name]: updatedValue,
       };
       return {
         ...prevFormData,
-        workPeriods: updatedWorkPeriods,
+        experience: updatedexperience,
       };
     });
   };
@@ -112,23 +112,23 @@ const WorkPlaceItem = ({
     }
 
     setFormData((prevFormData) => {
-      const updatedWorkPeriods = [...prevFormData.workPeriods];
-      if (!updatedWorkPeriods[count - 1]) {
-        updatedWorkPeriods[count - 1] = {};
+      const updatedexperience = [...prevFormData.experience];
+      if (!updatedexperience[count]) {
+        updatedexperience[count] = {};
       }
-      updatedWorkPeriods[count - 1] = {
-        ...updatedWorkPeriods[count - 1],
+      updatedexperience[count] = {
+        ...updatedexperience[count],
         [name]: updatedValue,
       };
       return {
         ...prevFormData,
-        workPeriods: updatedWorkPeriods,
+        experience: updatedexperience,
       };
     });
   };
 
   const getErrorClass = (fieldId) => {
-    return errors.some((error) => error.id === `${fieldId}_${count - 1}`)
+    return errors.some((error) => error.id === `${fieldId}_${count}`)
       ? styles.errorInput
       : '';
   };
@@ -177,16 +177,15 @@ const WorkPlaceItem = ({
             disabled={disabled}
             disabledTime={disabledTime}
             onChange={handlePeriodChange}
-            value={formData.workPeriods[count - 1]}
+            value={formData.experience[count]}
             periodErrors={periodErrors}
             setPeriodErrors={setPeriodErrors}
             // className={getErrorClass(`timePeriod`)}
           />
-          {errors.find((error) => error.id === `timePeriod_${count - 1}`) && (
+          {errors.find((error) => error.id === `timePeriod_${count}`) && (
             <ErrorMessage
               text={
-                errors.find((error) => error.id === `timePeriod_${count - 1}`)
-                  .text
+                errors.find((error) => error.id === `timePeriod_${count}`).text
               }
             />
           )}
@@ -202,90 +201,84 @@ const WorkPlaceItem = ({
       </div>
       <div className={styles.inputWrapper}>
         <FormInput
-          id={`company_name_${count - 1}`}
+          id={`company_name_${count}`}
           label="Название компании"
           type="text"
           inputName="company_name"
           disabled={disabled}
-          value={formData.workPeriods[count - 1]?.company_name || ''}
+          value={formData.experience[count]?.company_name || ''}
           onChange={handleInputChange}
           className={getErrorClass(`company_name`)}
         />
-        {errors.find((error) => error.id === `company_name_${count - 1}`) && (
+        {errors.find((error) => error.id === `company_name_${count}`) && (
           <ErrorMessage
             text={
-              errors.find((error) => error.id === `company_name_${count - 1}`)
-                .text
+              errors.find((error) => error.id === `company_name_${count}`).text
             }
           />
         )}
       </div>
       <div className={styles.inputWrapper}>
         <FormInput
-          id={`profession_${count - 1}`}
+          id={`profession_${count}`}
           label="Профессия"
           type="text"
           inputName="profession"
           disabled={disabled}
-          value={formData.workPeriods[count - 1]?.profession || ''}
+          value={formData.experience[count]?.profession || ''}
           onChange={handleInputChange}
           className={getErrorClass(`profession`)}
         />
-        {errors.find((error) => error.id === `profession_${count - 1}`) && (
+        {errors.find((error) => error.id === `profession_${count}`) && (
           <ErrorMessage
             text={
-              errors.find((error) => error.id === `profession_${count - 1}`)
-                .text
+              errors.find((error) => error.id === `profession_${count}`).text
             }
           />
         )}
       </div>
       <div className={styles.inputWrapper}>
         <FormText
-          id={`responsibilities_${count - 1}`}
+          id={`responsibilities_${count}`}
           label="Обязанности"
           inputName="responsibilities"
           rows={7}
           min={50}
           placeholder="Введите не менее 50 символов"
           disabled={disabled}
-          value={formData.workPeriods[count - 1]?.responsibilities || ''}
+          value={formData.experience[count]?.responsibilities || ''}
           onChange={handleInputChange}
           className={getErrorClass('responsibilities')}
           onBlur={handleBlur}
         />
-        {errors.find(
-          (error) => error.id === `responsibilities_${count - 1}`
-        ) && (
+        {errors.find((error) => error.id === `responsibilities_${count}`) && (
           <ErrorMessage
             noimg={true}
             text={
-              errors.find(
-                (error) => error.id === `responsibilities_${count - 1}`
-              ).text
+              errors.find((error) => error.id === `responsibilities_${count}`)
+                .text
             }
           />
         )}
       </div>
       <div className={styles.inputWrapper}>
         <FormText
-          id={`achievements_${count - 1}`}
+          id={`achievements_${count}`}
           label="Достижения"
           inputName="achievements"
           rows={7}
           min={50}
           disabled={disabled}
-          value={formData.workPeriods[count - 1]?.achievements || ''}
+          value={formData.experience[count]?.achievements || ''}
           onChange={handleInputChange}
           className={getErrorClass('achievements')}
           onBlur={handleBlur}
         />
-        {errors.find((error) => error.id === `achievements_${count - 1}`) && (
+        {errors.find((error) => error.id === `achievements_${count}`) && (
           <ErrorMessage
             noimg={true}
             text={
-              errors.find((error) => error.id === `achievements_${count - 1}`)
-                .text
+              errors.find((error) => error.id === `achievements_${count}`).text
             }
           />
         )}

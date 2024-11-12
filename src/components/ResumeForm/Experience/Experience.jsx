@@ -14,46 +14,53 @@ import { errorMaxSymbols, errorMinSymbols, errorSymbol } from '@/error';
 const Experience = () => {
   const dispatch = useDispatch();
 
-  const allData = useSelector((state) => state.resumeData);
-  console.log(allData);
+  const resumeStoreData = useSelector((state) => state.resume.resume);
+  // const resumeStoreData = useSelector((state) => state.resumeData.page3);
 
-  const storeData = useSelector((state) => state.resumeData.page3);
   const [formData, setFormData] = useState({
-    noExperience: storeData.noExperience || '',
-    workPeriods: storeData.workPeriods || [],
+    no_experience: resumeStoreData.no_experience || '',
+    experience: resumeStoreData.experience || [],
   });
   const workPlace = useSelector(({ workPlace }) => workPlace);
   const [disabled, setDisabled] = useState(false);
   const [errors, setErrors] = useState([]);
   const [periodErrors, setPeriodErrors] = useState({
-    startMonth: false,
+    start_month: false,
     startYear: false,
-    endMonth: false,
-    endYear: false,
+    end_month: false,
+    end_year: false,
   });
   useEffect(() => {
-    storeData.noExperience === '' ? setDisabled(false) : setDisabled(true);
+    resumeStoreData.no_experience ? setDisabled(true) : setDisabled(false);
   }, []);
-
+  const [checkboxValue, setCheckboxValue] = useState({
+    no_experience: resumeStoreData.no_experience === true ? ['Без опыта'] : [],
+  });
   const handleDisabled = (e) => {
-    setDisabled(!disabled);
-    const value = e.target.checked ? 'Без опыта' : '';
+    setDisabled(e.target.checked);
+    const value = e.target.checked ? ['Без опыта'] : [''];
     if (value === '') {
       validateForm();
     } else {
       setErrors([]);
       setPeriodErrors({
-        startMonth: false,
+        start_month: false,
         startYear: false,
-        endMonth: false,
-        endYear: false,
+        end_month: false,
+        end_year: false,
       });
     }
     setFormData((prevFormData) => ({
       ...prevFormData,
-      noExperience: value,
-      workPeriods: value ? [] : prevFormData.workPeriods,
+      no_experience: e.target.checked,
+      experience: value ? [] : prevFormData.experience,
     }));
+    setCheckboxValue((prev) => {
+      return {
+        ...prev,
+        no_experience: value,
+      };
+    });
   };
 
   const handleAddWorkPlace = (e) => {
@@ -63,12 +70,12 @@ const Experience = () => {
 
   const validateForm = () => {
     const newErrors = [];
-    if (formData.noExperience === 'Без опыта') {
+    if (formData.no_experience === 'Без опыта') {
       return true;
     }
     // const regex = /^[A-Za-zА-Яа-яЁё0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?]*$/;
 
-    if (!formData.noExperience && formData.workPeriods.length === 0) {
+    if (!formData.no_experience && formData.experience.length === 0) {
       return alert(
         'Добавьте хотя бы одно место работы или выберите "Без опыта"'
       );
@@ -79,14 +86,14 @@ const Experience = () => {
     }
 
     // Валидация каждого WorkPlaceItem
-    formData.workPeriods.forEach((workPeriod, index) => {
+    formData.experience.forEach((workPeriod, index) => {
       // company
-      if (workPeriod.startMonth === '') {
+      if (workPeriod.start_month === '') {
         newErrors.push({
           id: `timePeriod_${index}`,
           text: '',
         });
-        setPeriodErrors((prev) => ({ ...prev, startMonth: true }));
+        setPeriodErrors((prev) => ({ ...prev, start_month: true }));
       }
       if (workPeriod.startYear === '') {
         newErrors.push({
@@ -95,19 +102,19 @@ const Experience = () => {
         });
         setPeriodErrors((prev) => ({ ...prev, startYear: true }));
       }
-      if (workPeriod.endMonth === '' && !workPeriod.presenttime) {
+      if (workPeriod.end_month === '' && !workPeriod.to_date) {
         newErrors.push({
           id: `timePeriod_${index}`,
           text: '',
         });
-        setPeriodErrors((prev) => ({ ...prev, endMonth: true }));
+        setPeriodErrors((prev) => ({ ...prev, end_month: true }));
       }
-      if (workPeriod.endYear === '' && !workPeriod.presenttime) {
+      if (workPeriod.end_year === '' && !workPeriod.to_date) {
         newErrors.push({
           id: `timePeriod_${index}`,
           text: '',
         });
-        setPeriodErrors((prev) => ({ ...prev, endYear: true }));
+        setPeriodErrors((prev) => ({ ...prev, end_year: true }));
       }
       if (!workPeriod.company_name) {
         newErrors.push({
@@ -167,33 +174,30 @@ const Experience = () => {
           text: errorMaxSymbols(100),
         });
       }
-      if (
-        !workPeriod.responsibilities ||
-        workPeriod.responsibilities.length < 50
-      ) {
+      if (!workPeriod.responsibility || workPeriod.responsibility.length < 50) {
         newErrors.push({
-          id: `responsibilities_${index}`,
+          id: `responsibility_${index}`,
           text: errorMinSymbols(50),
           // text: 'Введите не менее 50 символов',
         });
       }
       if (
-        workPeriod.responsibilities &&
-        workPeriod.responsibilities.length > 1000
+        workPeriod.responsibility &&
+        workPeriod.responsibility.length > 1000
       ) {
         newErrors.push({
-          id: `responsibilities_${index}`,
+          id: `responsibility_${index}`,
           text: errorMaxSymbols(1000),
           // text: 'Введите не более 1000 символов',
         });
       }
       if (
-        workPeriod.responsibilities &&
-        (!regexLetterNumberSymbol.test(workPeriod.responsibilities) ||
-          !regexText.test(workPeriod.responsibilities))
+        workPeriod.responsibility &&
+        (!regexLetterNumberSymbol.test(workPeriod.responsibility) ||
+          !regexText.test(workPeriod.responsibility))
       ) {
         newErrors.push({
-          id: `responsibilities_${index}`,
+          id: `responsibility_${index}`,
           text: errorSymbol,
           // text: 'Некорректное значение в поле',
         });
@@ -230,11 +234,12 @@ const Experience = () => {
   };
 
   const handleNext = () => {
-    const isValid = validateForm();
-    if (isValid) {
-      dispatch(updatePage3(formData));
-    }
-    return isValid;
+    // const isValid = validateForm();
+    // if (isValid) {
+    //   dispatch(updatePage3(formData));
+    // }
+    // return isValid;
+    return false;
   };
 
   const handleBack = (e) => {
@@ -247,7 +252,7 @@ const Experience = () => {
   };
 
   useEffect(() => {
-    console.log(formData);
+    console.log(formData, disabled);
   }, [formData]);
 
   return (
@@ -259,7 +264,7 @@ const Experience = () => {
             nameCheckbox="experience"
             id="experience"
             onChange={handleDisabled}
-            selectedValues={formData.noExperience}
+            selectedValues={checkboxValue.no_experience}
           />
           {errors.find((error) => error.id === 'experience') && (
             <ErrorMessage
