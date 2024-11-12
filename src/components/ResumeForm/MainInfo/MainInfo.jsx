@@ -336,12 +336,12 @@ const MainInfo = () => {
       });
     }
     //phone
-    if (formData.phone.trim() === '') {
+    if (formData.phone === null) {
       newErrors.push({
         id: 'phone',
         text: '',
       });
-    } else if (formData.phone === null) {
+    } else if (formData.phone.trim() === '') {
       newErrors.push({
         id: 'phone',
         text: '',

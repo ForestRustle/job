@@ -27,6 +27,7 @@ const Header = () => {
 
   const [filter, setFilter] = useState(false);
   const [button, setButton] = useState(false);
+  const [enterButton, setEnterButton] = useState(false);
   const [headerClass, setHeaderClass] = useState(`${styles.header}`);
   const pathname = usePathname();
 
@@ -64,6 +65,10 @@ const Header = () => {
       ? setButton(false)
       : setButton(true);
   }, [pathname]);
+
+  useEffect(() => {
+    authorization ? setEnterButton(true) : setEnterButton(false);
+  }, [authorization]);
 
   const hendleToggleBurgerMenu = () => {
     console.log("It's a Burger Menu");
@@ -106,7 +111,7 @@ const Header = () => {
         {button && (
           <HeaderButton selectedMode={mode} authorized={authorization} />
         )}
-        {authorization ? (
+        {enterButton ? (
           <Icons selectedMode={mode} />
         ) : (
           <button
