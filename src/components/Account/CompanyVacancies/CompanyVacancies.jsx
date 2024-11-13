@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import styles from './CompanyVacancies.module.scss';
-import { vacanciesData } from './MockData';
+// import { vacanciesData } from './MockData';
 import Link from 'next/link';
 import VacancyCard from '@/components/UI/VacancyCard/VacancyCard';
 import {
@@ -15,31 +15,53 @@ import {
   setModeStep,
 } from '@/store/CompanyVacanciesSlice';
 import ModalDelVacancy from '@/components/modals/ModalDelVacancy/ModalDelVacancy';
-import Tooltip from '@/components/UI/Tooltip/Tooltip';
+// import Tooltip from '@/components/UI/Tooltip/Tooltip';
 import { linkHrefCreateVacancy } from '@/Links';
+import { getVacanciesList, getVacanciesListForEmployer } from '@/store/API/vacanciesSlice';
 
 const CompanyVacancies = () => {
   const dispatch = useDispatch();
+  
+  const vacanciesList = useSelector(state => state.vacancies.vacanciesList); 
+
   const [isOpen, setIsOpen] = useState(false);
+  // Стэйт для отображения скелетонов(не исп)
+  const [isload, setIsLoad] = useState(true);
   // Получаем из store modeStep - название активной вкладки
-  const modeStep = useSelector((state) => state.vacancies.modeStep);
+  const modeStep = useSelector((state) => state.companyVacancies.modeStep);
   // console.log(modeStep);
-  //Получаем массив всех вакансий
-  const data = vacanciesData;
+
   useEffect(() => {
+    //Получаем массив вакансий из бэка и сохраняем в store
+    dispatch(getVacanciesListForEmployer([]));
+    dispatch(setAllVacancies(vacanciesList));
     //Фильтруем массив вакансий и сохраняем в store получившиеся массивы
-    dispatch(setAllVacancies(data));
-    let activeVacancies = data.filter((item) => item.is_active === true);
+    let activeVacancies = vacanciesList.filter((item) => item.is_active === true);
     dispatch(setActiveVacancies(activeVacancies));
-    let archivedVacancies = data.filter((item) => item.is_archived === true);
+    let archivedVacancies = vacanciesList.filter((item) => item.is_archived === true);
     dispatch(setArchivedVacancies(archivedVacancies));
-    let moderatedVacancies = data.filter((item) => item.is_moderated === true);
+    let moderatedVacancies = vacanciesList.filter((item) => item.is_moderated === true);
     dispatch(setModeratedVacancies(moderatedVacancies));
   }, []);
+
+  //Получаем массив всех вакансий из моковых данных
+  // const data = vacanciesData;
+  // useEffect(() => {
+  //   //Фильтруем массив вакансий и сохраняем в store получившиеся массивы
+  //   dispatch(setAllVacancies(data));
+  //   let activeVacancies = data.filter((item) => item.is_active === true);
+  //   dispatch(setActiveVacancies(activeVacancies));
+  //   let archivedVacancies = data.filter((item) => item.is_archived === true);
+  //   dispatch(setArchivedVacancies(archivedVacancies));
+  //   let moderatedVacancies = data.filter((item) => item.is_moderated === true);
+  //   dispatch(setModeratedVacancies(moderatedVacancies));
+  // }, []);
+  
   //Получаем из store нужный массив вакансий
   const currentVacancies = useSelector(
-    (state) => state.vacancies.currentVacancies
+    (state) => state.companyVacancies.currentVacancies
   );
+  console.log(currentVacancies);
 
   const buttonsList = ['Все вакансии', 'Активные', 'Архивные', 'На модерации'];
   useEffect(() => {
@@ -97,7 +119,8 @@ const CompanyVacancies = () => {
         ''
       )}
       <div className={styles.container__content}>
-        {currentVacancies.length === 0 || !currentVacancies ? (
+        {/* currentVacancies.length === 0 || */}
+        { !currentVacancies ? (
           <p className={styles.container__content__message}>Нет вакансий</p>
         ) : (
           <>
