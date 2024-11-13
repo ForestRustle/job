@@ -1059,13 +1059,11 @@ const resumeSlice = createSlice({
       });
     },
     deleteEducation(state, action) {
-      state.resume.education = state.training.filter(
-        (course) => course.id !== action.payload
-      );
+      state.resume.education.splice(action.payload, 1);
     },
     updateEducation(state, action) {
-      state.resume.education[action.payload.index][action.payload.key] =
-        action.payload.value;
+      const { index, key, value } = action.payload;
+      state.resume.education[index][key] = value;
     },
     addCourse(state) {
       state.resume.training.push({
