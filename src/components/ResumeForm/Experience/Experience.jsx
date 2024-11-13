@@ -10,7 +10,13 @@ import { updatePage3 } from '@/store/resumeDataSlice';
 import styles from './Experience.module.scss';
 import { regexLetterNumberSymbol, regexText } from '@/regex';
 import { errorMaxSymbols, errorMinSymbols, errorSymbol } from '@/error';
-import { addExperience } from '@/store/API/resumeSlice';
+import {
+  addExperience,
+  deleteExperience,
+  deleteResumeExperience,
+  patchResumeExperience,
+  postResumeExperience,
+} from '@/store/API/resumeSlice';
 
 const Experience = () => {
   const dispatch = useDispatch();
@@ -56,6 +62,13 @@ const Experience = () => {
   useEffect(() => {
     resumeStoreData.no_experience ? setDisabled(true) : setDisabled(false);
   }, []);
+
+  useEffect(() => {
+    setFormData((prevFormData) => ({
+      ...prevFormData,
+      experience: resumeStoreData.experience,
+    }));
+  }, [resumeStoreData.experience.length]);
 
   const [checkboxValue, setCheckboxValue] = useState({
     no_experience: resumeStoreData.no_experience === true ? ['Без опыта'] : [],
@@ -106,43 +119,30 @@ const Experience = () => {
 
   const handleAddWorkPlace = (e) => {
     e.preventDefault();
-    dispatch(addWorkPlace());
-    dispatch(
-      addExperience({
-        id: null,
-        responsibility: null,
-        achievements: null,
-        start_month: null,
-        start_year: null,
-        end_month: null,
-        end_year: null,
-        to_date: false,
-        company_name: null,
-        profession: null,
-        resume: formData.id,
-      })
-    );
+    dispatch(addExperience());
+  };
+  const handleDeleteWorkPlace = (count, id) => {
+    // dispatch(deleteWorkPlace(count));
+    dispatch(deleteExperience(count));
+    if (id !== null && id !== '') {
+      dispatch(deleteResumeExperience(id));
+    }
   };
 
   const validateForm = () => {
     const newErrors = [];
-    if (formData.no_experience === 'Без опыта') {
+    if (formData.no_experience === true) {
       return true;
     }
-    // const regex = /^[A-Za-zА-Яа-яЁё0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?]*$/;
 
     if (!formData.no_experience && formData.experience.length === 0) {
       return alert(
         'Добавьте хотя бы одно место работы или выберите "Без опыта"'
       );
-      // newErrors.push({
-      //   id: 'experience',
-      //   text: 'Добавьте хотя бы одно место работы или выберите "Без опыта"',
-      // });
     }
 
     // Валидация каждого WorkPlaceItem
-    formData.experience.forEach((workPeriod, index) => {
+    resumeStoreData.experience.forEach((workPeriod, index) => {
       // company
       if (workPeriod.start_month === '') {
         newErrors.push({
@@ -151,7 +151,7 @@ const Experience = () => {
         });
         setPeriodErrors((prev) => ({ ...prev, start_month: true }));
       }
-      if (workPeriod.startYear === '') {
+      if (workPeriod.start_year === '') {
         newErrors.push({
           id: `timePeriod_${index}`,
           text: '',
@@ -290,25 +290,45 @@ const Experience = () => {
   };
 
   const handleNext = () => {
-    return true; // const isValid = validateForm();
-    // if (isValid) {
-    //   dispatch(updatePage3(formData));
-    // }
-    // return isValid;
+    // return true;
+    const isValid = validateForm();
+    if (isValid) {
+      resumeStoreData.experience.forEach((item, index) => {
+        let fetchData = {
+          responsibility: item.responsibility,
+          achievements: item.achievements,
+          start_month: item.start_month,
+          start_year: item.start_year,
+          end_month: item.end_month,
+          end_year: item.end_year,
+          to_date: item.to_date,
+          company_name: item.company_name,
+          profession: item.profession,
+          resume: resumeStoreData.id,
+        };
+        if (item.id !== null) {
+          dispatch(
+            patchResumeExperience({ id_resume: item.id, data: fetchData })
+          );
+        } else {
+          dispatch(postResumeExperience(fetchData));
+        }
+      });
+    }
+    return isValid;
   };
 
   const handleBack = (e) => {
     if (e && e.preventDefault) {
       e.preventDefault();
     }
-    dispatch(updatePage3(formData));
 
     return true;
   };
 
   useEffect(() => {
-    console.log(formData, disabled);
-  }, [formData]);
+    console.log(formData, errors);
+  }, [formData, errors]);
 
   return (
     <div className={styles.form__page3}>
@@ -348,23 +368,24 @@ const Experience = () => {
             count={index}
             disabled={disabled}
             multiply={formData.experience.length > 1}
-            formData={formData}
-            setFormData={setFormData}
+            // formData={formData}
+            // setFormData={setFormData}
             errors={errors}
             setErrors={setErrors}
             periodErrors={periodErrors}
             setPeriodErrors={setPeriodErrors}
-            id={item.id}
-            responsibility={item.responsibility}
-            achievements={item.achievements}
-            start_month={item.start_month}
-            start_year={item.start_year}
-            end_month={item.end_month}
-            end_year={item.end_year}
-            to_date={item.to_date}
-            company_name={item.company_name}
-            profession={item.profession}
-            resume={formData.id}
+            // id={item.id}
+            // responsibility={item.responsibility}
+            // achievements={item.achievements}
+            // start_month={item.start_month}
+            // start_year={item.start_year}
+            // end_month={item.end_month}
+            // end_year={item.end_year}
+            // to_date={item.to_date}
+            // company_name={item.company_name}
+            // profession={item.profession}
+            // resume={formData.id}
+            handleDelete={handleDeleteWorkPlace}
           />
         ))}
         <button

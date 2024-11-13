@@ -14,7 +14,7 @@ import {
   updateLanguage,
   updateCourse,
   updatePortfolio,
-} from '@/store/formDataSlice';
+} from '@/store/API/resumeSlice';
 import { updatePage5 } from '@/store/resumeDataSlice';
 import styles from './Additional.module.scss';
 import { regexUrl, regexText, regexLetterNumberSymbol } from '@/regex';
@@ -31,12 +31,42 @@ import {
 
 const Additional = () => {
   const dispatch = useDispatch();
-  
-  const allData = useSelector((state) => state.resumeData);
-  console.log(allData);
+  const formData = useSelector((state) => state.resume.resume);
+  // const formData = useSelector((state) => state.formData);
 
-  const formData = useSelector((state) => state.formData);
-  const birthDate = useSelector((state) => state.resumeData.page2.birthDate);
+  const birthDate = useSelector((state) => state.resume.resume.birthDate);
+  // const [formData, setFormData] = useState({
+  //   id: resumeStoreData.id || null,
+  //   language: resumeStoreData.language || [
+  //     {
+  //       id: null, //integer
+  //       language: null, //integer
+  //       language_level: null, //integer
+  //       resume: null, //integer
+  //       vacancy: null, //integer
+  //     },
+  //   ],
+  //   training: resumeStoreData.training || [
+  //     {
+  //       id: null, //integer
+  //       institute_name: null,
+  //       faculty: null,
+  //       profession: null,
+  //       training_end_year: null, //integer
+  //       certificate: null,
+  //       resume: null, //integer
+  //     },
+  //   ],
+  //   portfolio: resumeStoreData.portfolio || [
+  //     {
+  //       id: null, //integer
+  //       portfolio_description: null,
+  //       portfolio_link: null,
+  //       portfolio_file: null,
+  //       resume: null, //integer
+  //     },
+  //   ],
+  // });
   const [errors, setErrors] = useState({});
   const validTypes = [
     'application/pdf',
@@ -54,7 +84,7 @@ const Additional = () => {
     let isValid = true;
 
     // Валидация языков
-    formData.languages.forEach((language, index) => {
+    formData.language.forEach((language, index) => {
       if (language.level && !language.language) {
         newErrors[`language-${index}`] = 'Пожалуйста, выберите язык';
         isValid = false;
@@ -66,7 +96,7 @@ const Additional = () => {
     });
 
     // Валидация курсов
-    formData.courses.forEach((course, index) => {
+    formData.training.forEach((course, index) => {
       const { institute, faculty, speciality, year } = course;
 
       // Проверяем, если хотя бы одно поле заполнено
@@ -129,7 +159,7 @@ const Additional = () => {
     });
 
     // Валидация ссылки портфолио
-    formData.portfolios.forEach((portfolio, index) => {
+    formData.portfolio.forEach((portfolio, index) => {
       if (portfolio.url && !regexUrl.test(portfolio.url)) {
         newErrors[`portfolio-link-${index}`] = errorUrlFormat;
         isValid = false;
@@ -156,7 +186,7 @@ const Additional = () => {
     return isValid && Object.keys(newErrors).length === 0;
   };
 
-  const languages = [
+  const language = [
     'Русский',
     'Английский',
     'Китайский',
@@ -193,19 +223,19 @@ const Additional = () => {
   };
 
   const handleDeleteLanguage = (index) => {
-    if (formData.languages.length > 1) {
+    if (formData.language.length > 1) {
       dispatch(deleteLanguage(index));
     }
   };
 
   const handleDeleteCourse = (index, courseId) => {
-    if (formData.courses.length > 1) {
+    if (formData.training.length > 1) {
       dispatch(deleteCourse(courseId));
     }
   };
 
   const handleDeletePortfolio = (index, portfolioId) => {
-    if (formData.portfolios.length > 1) {
+    if (formData.portfolio.length > 1) {
       dispatch(deletePortfolio(portfolioId));
     }
   };
@@ -301,17 +331,17 @@ const Additional = () => {
 
   return (
     <div className={styles.form__page4}>
-      {formData.languages.map((language, index) => (
+      {formData.language.map((language, index) => (
         <div
           key={index}
           className={`${styles.box} ${
-            formData.languages.length > 1 ? styles.showDelete : ''
+            formData.language.length > 1 ? styles.showDelete : ''
           }`}
         >
           <div className={styles.label__wrap}>
             <label>Владение языками</label>
             <div className={styles.period__line}></div>
-            {formData.languages.length > 1 && (
+            {formData.language.length > 1 && (
               <button
                 className={styles.period__btnwrap}
                 onClick={(e) => {
@@ -329,7 +359,7 @@ const Additional = () => {
           </div>
           <div className={styles.languageContainer}>
             <FormSelect
-              array={languages}
+              array={language}
               label="Язык"
               className={`${styles.date} ${
                 errors[`language-${index}`] && styles.errorInput
@@ -397,17 +427,17 @@ const Additional = () => {
         Добавить язык
       </button>
 
-      {formData.courses.map((course, index) => (
+      {formData.training.map((course, index) => (
         <div
           key={index}
           className={`${styles.box} ${
-            formData.courses.length > 1 ? styles.showDelete : ''
+            formData.training.length > 1 ? styles.showDelete : ''
           }`}
         >
           <div className={styles.label__wrap}>
             <label>Повышение квалификации и курсы</label>
             <div className={styles.period__line}></div>
-            {formData.courses.length > 1 && (
+            {formData.training.length > 1 && (
               <button
                 className={styles.period__btnwrap}
                 onClick={(e) => {
@@ -589,17 +619,17 @@ const Additional = () => {
         Добавить курс
       </button>
 
-      {formData.portfolios.map((portfolio, index) => (
+      {formData.portfolio.map((portfolio, index) => (
         <div
           key={index}
           className={`${styles.box} ${
-            formData.portfolios.length > 1 ? styles.showDelete : ''
+            formData.portfolio.length > 1 ? styles.showDelete : ''
           }`}
         >
           <div className={styles.label__wrap}>
             <label>Портфолио</label>
             <div className={styles.period__line}></div>
-            {formData.portfolios.length > 1 && (
+            {formData.portfolio.length > 1 && (
               <button
                 className={styles.period__btnwrap}
                 onClick={(e) => {

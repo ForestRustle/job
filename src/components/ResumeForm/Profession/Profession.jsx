@@ -10,7 +10,15 @@ import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 import { regexLetterNumberSymbol, regexText, regexSalary } from '@/regex';
 import { errorMaxSymbols, errorSymbol } from '@/error';
 import { getApplicantData } from '@/store/API/accountUserSlice';
-import { getResumeDetailById, updateResumeKey } from '@/store/API/resumeSlice';
+import {
+  addCourse,
+  addEducation,
+  addExperience,
+  addLanguage,
+  addPortfolio,
+  getResumeDetailById,
+  updateResumeKey,
+} from '@/store/API/resumeSlice';
 import { useUserId } from '@/hooks/useUserId';
 import { setDay, setMonth, setYear } from '@/store/calendarSlice';
 
@@ -20,6 +28,7 @@ const Profession = ({ resume_id = 27 }) => {
     dispatch(getApplicantData(useUserId('access_token')));
     dispatch(getResumeDetailById(resume_id));
   }, [dispatch]);
+  const resumeStoreData = useSelector((state) => state.resume.resume);
   useEffect(() => {
     if (resumeStoreData.birth_date !== null) {
       const [year, month, day] = resumeStoreData.birth_date.split('-');
@@ -28,7 +37,23 @@ const Profession = ({ resume_id = 27 }) => {
       dispatch(setYear(year));
     }
   }, []);
-  const resumeStoreData = useSelector((state) => state.resume.resume);
+  useEffect(() => {
+    if (resumeStoreData.experience.length === 0) {
+      dispatch(addExperience());
+    }
+    if (resumeStoreData.language.length === 0) {
+      dispatch(addLanguage());
+    }
+    if (resumeStoreData.training.length === 0) {
+      dispatch(addCourse());
+    }
+    if (resumeStoreData.portfolio.length === 0) {
+      dispatch(addPortfolio());
+    }
+    if (resumeStoreData.education.length === 0) {
+      dispatch(addEducation());
+    }
+  }, [resumeStoreData]);
 
   const [formData, setFormData] = useState({
     id: resumeStoreData.id || null,

@@ -8,33 +8,35 @@ import { deleteWorkPlace } from '@/store/workPlaceSlice';
 import Period from '@/components/UI/Period/Period';
 import styles from './WorkPlace.module.scss';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
-import { updateExperience } from '@/store/API/resumeSlice';
+import { deleteExperience, updateExperience } from '@/store/API/resumeSlice';
 
 const WorkPlaceItem = ({
   multiply,
   count,
   disabled,
-  formData,
-  setFormData,
+  // formData,
+  // setFormData,
   errors,
   setErrors,
   periodErrors,
   setPeriodErrors,
-  id,
-  responsibility,
-  achievements,
-  start_month,
-  start_year,
-  end_month,
-  end_year,
-  to_date,
-  company_name,
-  profession,
-  resume,
+  handleDelete,
+  // id,
+  // responsibility,
+  // achievements,
+  // start_month,
+  // start_year,
+  // end_month,
+  // end_year,
+  // to_date,
+  // company_name,
+  // profession,
+  // resume,
 }) => {
   const dispatch = useDispatch();
   const [disabledTime, setDisabledTime] = useState(false);
   const resumeStoreData = useSelector((state) => state.resume.resume);
+  const experienceItem = resumeStoreData.experience[count] || {};
   const [expirienceData, setExpirienceData] = useState({
     // id: id,
     // responsibility: responsibility,
@@ -46,16 +48,16 @@ const WorkPlaceItem = ({
     // to_date: to_date,
     // company_name: company_name,
     // profession: profession,
-    id: resumeStoreData.experience[count].id,
-    responsibility: resumeStoreData.experience[count].responsibility,
-    achievements: resumeStoreData.experience[count].achievements,
-    start_month: resumeStoreData.experience[count].start_month,
-    start_year: resumeStoreData.experience[count].start_year,
-    end_month: resumeStoreData.experience[count].end_month,
-    end_year: resumeStoreData.experience[count].end_year,
-    to_date: resumeStoreData.experience[count].to_date,
-    company_name: resumeStoreData.experience[count].company_name,
-    profession: resumeStoreData.experience[count].profession,
+    id: experienceItem.id,
+    responsibility: experienceItem.responsibility,
+    achievements: experienceItem.achievements,
+    start_month: experienceItem.start_month,
+    start_year: experienceItem.start_year,
+    end_month: experienceItem.end_month,
+    end_year: experienceItem.end_year,
+    to_date: experienceItem.to_date,
+    company_name: experienceItem.company_name,
+    profession: experienceItem.profession,
     resume: resumeStoreData.id,
   });
   const [checkboxValue, setCheckboxValue] = useState({
@@ -274,8 +276,9 @@ const WorkPlaceItem = ({
               <div className={styles.period__line}></div>
               <button
                 className={styles.period__btnwrap}
-                onClick={() => {
-                  dispatch(deleteWorkPlace(count));
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleDelete(count, expirienceData.id);
                 }}
               >
                 <img
@@ -301,7 +304,12 @@ const WorkPlaceItem = ({
             disabledTime={disabledTime}
             onChange={handlePeriodChange}
             // value={formData.experience[count]}
-            value={formData.experience}
+            value={{
+              start_month: expirienceData.start_month,
+              start_year: expirienceData.start_year,
+              end_month: expirienceData.end_month,
+              end_year: expirienceData.end_year,
+            }}
             periodErrors={periodErrors}
             setPeriodErrors={setPeriodErrors}
             // className={getErrorClass(`timePeriod`)}

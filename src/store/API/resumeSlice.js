@@ -1017,29 +1017,93 @@ const resumeSlice = createSlice({
       state.resume.language = action.payload;
     },
     addExperience(state, action) {
-      state.resume.experience.push(action.payload);
+      state.resume.experience.push({
+        id: null,
+        responsibility: null,
+        achievements: null,
+        start_month: null,
+        start_year: null,
+        end_month: null,
+        end_year: null,
+        to_date: false,
+        company_name: null,
+        profession: null,
+        resume: null,
+      });
     },
     deleteExperience(state, action) {
       state.resume.experience.splice(action.payload, 1);
     },
     updateExperience(state, action) {
       const { index, key, value } = action.payload;
-
-      // Ensure experience array exists
       if (!Array.isArray(state.resume.experience)) {
         state.resume.experience = [];
       }
-
-      // Ensure the target experience object exists
       if (!state.resume.experience[index]) {
         state.resume.experience[index] = {};
       }
-
-      // Update the value
       state.resume.experience[index][key] = value;
     },
     setExperience(state, action) {
       state.resume.experience = action.payload;
+    },
+    addEducation(state) {
+      state.resume.education.push({
+        id: null, //integer
+        education_level: null, //integer
+        institute_name: null,
+        faculty: null,
+        profession: null,
+        education_end_year: null, //integer
+        resume: null,
+      });
+    },
+    deleteEducation(state, action) {
+      state.resume.education = state.training.filter(
+        (course) => course.id !== action.payload
+      );
+    },
+    updateEducation(state, action) {
+      state.resume.education[action.payload.index][action.payload.key] =
+        action.payload.value;
+    },
+    addCourse(state) {
+      state.resume.training.push({
+        id: null, //integer
+        institute_name: null,
+        faculty: null,
+        profession: null,
+        training_end_year: null, //integer
+        certificate: null,
+        resume: null, //integer
+      });
+    },
+    deleteCourse(state, action) {
+      state.resume.training = state.training.filter(
+        (course) => course.id !== action.payload
+      );
+    },
+    updateCourse(state, action) {
+      state.resume.training[action.payload.index][action.payload.key] =
+        action.payload.value;
+    },
+    addPortfolio(state) {
+      state.resume.portfolio.push({
+        id: null, //integer
+        portfolio_description: null,
+        portfolio_link: null,
+        portfolio_file: null,
+        resume: null, //integer
+      });
+    },
+    deletePortfolio(state, action) {
+      state.resume.portfolio = state.portfolio.filter(
+        (portfolio) => portfolio.id !== action.payload
+      );
+    },
+    updatePortfolio(state, action) {
+      state.resume.portfolio[action.payload.index][action.payload.key] =
+        action.payload.value;
     },
   },
   extraReducers: (builder) => {
@@ -1438,6 +1502,15 @@ export const {
   setExperience,
   updateExperience,
   deleteExperience,
+  addCourse,
+  updateCourse,
+  deleteCourse,
+  addPortfolio,
+  updatePortfolio,
+  deletePortfolio,
+  addEducation,
+  updateEducation,
+  deleteEducation,
 } = resumeSlice.actions;
 
 export default resumeSlice.reducer;
