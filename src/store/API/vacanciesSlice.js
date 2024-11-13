@@ -25,6 +25,7 @@ export const getVacanciesList = createAsyncThunk(
 
       const vacancyListForApplicant = await response.json();
       console.log(response, vacancyListForApplicant);
+      seIsLoading(false);
       return vacancyListForApplicant;
     } catch (error) {
       console.error('Get data error:', error);
@@ -432,7 +433,7 @@ const initialState = {
   },
   vacanciesList: [],
   responseErrors: [],
-  isLoading: false,
+  isLoading: true,
 };
 
 const vacanciesSlice = createSlice({
@@ -463,6 +464,9 @@ const vacanciesSlice = createSlice({
     },
     setLanguage(state, action) {
       state.vacancy.language = action.payload;
+    },
+    seIsLoading(state, action) {
+      state.vacancy.isLoading = action.payload;
     },
   },
   extraReducers: (builder) => {
@@ -637,6 +641,7 @@ export const {
   setLanguage,
   updateLanguage,
   deleteLanguage,
+  seIsLoading,
 } = vacanciesSlice.actions;
 
 export default vacanciesSlice.reducer;
