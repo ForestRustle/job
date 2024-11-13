@@ -151,7 +151,7 @@ function FormPassword({
             ))}
           </div>
         )}
-        {successMessages.length > 0 && errors.length === 0 && (
+        {!forEnter && successMessages.length > 0 && errors.length === 0 && (
           <div className={styles.success_wrap}>
             <SuccessMessage messages={successMessages} />{' '}
             {/* Отображаем успешные сообщения, если все условия выполнены */}
