@@ -13,7 +13,8 @@ const VacancieDescription = () => {
    // const dataItem = currentCardId? vacanciesData.filter(el => el.id === currentCardId) : [];   //для поиска через id
    // const data = props.data;
    
-   const dataItem = currentCardId ? vacanciesData[currentCardId] : vacanciesData[0];
+   const list = useSelector(state => state.vacancies.vacanciesList);
+   const dataItem = currentCardId ? list[currentCardId] : list[0];
    const data = dataItem;
    const exp = '1-3 года';
    
@@ -23,8 +24,8 @@ const VacancieDescription = () => {
             <div className={styles.title}>
                <h3 className={styles.title__position}>{data.position}</h3>
                <div className={styles.title__logo}>
-                  <img className={styles.title__logo__img} src={`${data.avatarUrl}`} alt='logo'/>
-                  <p className={styles.title__logo__company}>{data.employer}</p>
+                  <img className={styles.title__logo__img} src={`${data.employer.logo}`} alt='logo'/>
+                  <p className={styles.title__logo__company}>{data.employer.company_name}</p>
                   <img className={styles.title__logo__chevron} src='/images/card/chevron.svg' alt='logo'/>
                </div>
             </div>

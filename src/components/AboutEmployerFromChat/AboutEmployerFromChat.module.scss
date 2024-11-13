@@ -82,9 +82,10 @@
 
 .link {
   color: #007bff;
-  text-decoration: none;
-
-  &:hover {
-    text-decoration: underline;
-  }
+  text-decoration: underline;
+}
+.paragraph {
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.4;
 }
