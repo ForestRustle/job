@@ -10,6 +10,7 @@ import { updatePage3 } from '@/store/resumeDataSlice';
 import styles from './Experience.module.scss';
 import { regexLetterNumberSymbol, regexText } from '@/regex';
 import { errorMaxSymbols, errorMinSymbols, errorSymbol } from '@/error';
+import { addExperience } from '@/store/API/resumeSlice';
 
 const Experience = () => {
   const dispatch = useDispatch();
@@ -18,10 +19,31 @@ const Experience = () => {
   // const resumeStoreData = useSelector((state) => state.resumeData.page3);
 
   const [formData, setFormData] = useState({
-    no_experience: resumeStoreData.no_experience || '',
-    experience: resumeStoreData.experience || [],
+    no_experience: resumeStoreData.no_experience || false,
+    experience: resumeStoreData.experience || [
+      {
+        id: null,
+        responsibility: null,
+        achievements: null,
+        start_month: null,
+        start_year: null,
+        end_month: null,
+        end_year: null,
+        to_date: false,
+        company_name: null,
+        profession: null,
+        resume: null,
+      },
+    ],
   });
-  const workPlace = useSelector(({ workPlace }) => workPlace);
+  // bp-pf 'njuj yt hf,jnftn ьфз
+  // useEffect(() => {
+  //   setFormData((prevFormData) => ({
+  //     ...prevFormData,
+  //     experience: resumeStoreData.experience,
+  //   }));
+  // }, [resumeStoreData]);
+  // const workPlace = useSelector(({ workPlace }) => workPlace);
   const [disabled, setDisabled] = useState(false);
   const [errors, setErrors] = useState([]);
   const [periodErrors, setPeriodErrors] = useState({
@@ -30,12 +52,15 @@ const Experience = () => {
     end_month: false,
     end_year: false,
   });
+
   useEffect(() => {
     resumeStoreData.no_experience ? setDisabled(true) : setDisabled(false);
   }, []);
+
   const [checkboxValue, setCheckboxValue] = useState({
     no_experience: resumeStoreData.no_experience === true ? ['Без опыта'] : [],
   });
+
   const handleDisabled = (e) => {
     setDisabled(e.target.checked);
     const value = e.target.checked ? ['Без опыта'] : [''];
@@ -53,7 +78,23 @@ const Experience = () => {
     setFormData((prevFormData) => ({
       ...prevFormData,
       no_experience: e.target.checked,
-      experience: value ? [] : prevFormData.experience,
+      experience: value
+        ? [
+            {
+              id: null,
+              responsibility: null,
+              achievements: null,
+              start_month: null,
+              start_year: null,
+              end_month: null,
+              end_year: null,
+              to_date: false,
+              company_name: null,
+              profession: null,
+              resume: null,
+            },
+          ]
+        : prevFormData.experience,
     }));
     setCheckboxValue((prev) => {
       return {
@@ -66,6 +107,21 @@ const Experience = () => {
   const handleAddWorkPlace = (e) => {
     e.preventDefault();
     dispatch(addWorkPlace());
+    dispatch(
+      addExperience({
+        id: null,
+        responsibility: null,
+        achievements: null,
+        start_month: null,
+        start_year: null,
+        end_month: null,
+        end_year: null,
+        to_date: false,
+        company_name: null,
+        profession: null,
+        resume: formData.id,
+      })
+    );
   };
 
   const validateForm = () => {
@@ -234,12 +290,11 @@ const Experience = () => {
   };
 
   const handleNext = () => {
-    // const isValid = validateForm();
+    return true; // const isValid = validateForm();
     // if (isValid) {
     //   dispatch(updatePage3(formData));
     // }
     // return isValid;
-    return false;
   };
 
   const handleBack = (e) => {
@@ -273,10 +328,10 @@ const Experience = () => {
           )}
         </div>
 
-        {workPlace.workCounts.map((count) => (
+        {/* {workPlace.workCounts.map((item, index) => (
           <WorkPlaceItem
-            key={count}
-            count={count}
+            key={index}
+            count={index}
             disabled={disabled}
             multiply={workPlace.multiply}
             formData={formData}
@@ -285,6 +340,31 @@ const Experience = () => {
             setErrors={setErrors}
             periodErrors={periodErrors}
             setPeriodErrors={setPeriodErrors}
+          />
+        ))} */}
+        {formData.experience.map((item, index) => (
+          <WorkPlaceItem
+            key={index}
+            count={index}
+            disabled={disabled}
+            multiply={formData.experience.length > 1}
+            formData={formData}
+            setFormData={setFormData}
+            errors={errors}
+            setErrors={setErrors}
+            periodErrors={periodErrors}
+            setPeriodErrors={setPeriodErrors}
+            id={item.id}
+            responsibility={item.responsibility}
+            achievements={item.achievements}
+            start_month={item.start_month}
+            start_year={item.start_year}
+            end_month={item.end_month}
+            end_year={item.end_year}
+            to_date={item.to_date}
+            company_name={item.company_name}
+            profession={item.profession}
+            resume={formData.id}
           />
         ))}
         <button

@@ -37,15 +37,15 @@ function Period({
   ];
 
   const [selectedStartMonth, setSelectedStartMonth] = useState(
-    value?.startMonth || ''
+    value?.start_month || ''
   );
   const [selectedStartYear, setSelectedStartYear] = useState(
-    value?.startYear || ''
+    value?.start_year || ''
   );
   const [selectedEndMonth, setSelectedEndMonth] = useState(
-    value?.endMonth || ''
+    value?.end_month || ''
   );
-  const [selectedEndYear, setSelectedEndYear] = useState(value?.endYear || '');
+  const [selectedEndYear, setSelectedEndYear] = useState(value?.end_year || '');
 
   useEffect(() => {
     validateAndUpdatePeriod();

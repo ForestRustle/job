@@ -4,87 +4,6 @@ import { path } from './path';
 
 const ACCESS_TOKEN = useCookie('access_token');
 
-const initialState = {
-  resume: {
-    id: null, //integer
-    first_name: null,
-    last_name: null,
-    email: null,
-    phone: null,
-    experience: [
-      {
-        id: null, //integer
-        responsibility: null,
-        achievements: null,
-        start_month: null, //integer
-        start_year: null, //integer
-        end_month: null, //integer
-        end_year: null, //integer
-        to_date: false, //boolean
-        company_name: null,
-        profession: null,
-        resume: null, //integer
-      },
-    ],
-    education: [
-      {
-        id: null, //integer
-        education_level: null, //integer
-        institute_name: null,
-        faculty: null,
-        profession: null,
-        education_end_year: null, //integer
-        resume: null,
-      },
-    ],
-    language: [
-      {
-        id: null, //integer
-        language: null, //integer
-        language_level: null, //integer
-        resume: null, //integer
-        vacancy: null, //integer
-      },
-    ],
-    training: [
-      {
-        id: null, //integer
-        institute_name: null,
-        faculty: null,
-        profession: null,
-        training_end_year: null, //integer
-        certificate: null,
-        resume: null, //integer
-      },
-    ],
-    portfolio: [
-      {
-        id: null, //integer
-        portfolio_description: null,
-        portfolio_link: null,
-        portfolio_file: null,
-        resume: null, //integer
-      },
-    ],
-    job_title: null,
-    salary: null, //integer
-    schedule: null,
-    work_format: null,
-    sex: null, //MALE FEMALE
-    city: null,
-    remote_is_available: false, //boolean
-    birth_date: null, //integer
-    only_year: false, //boolean
-    photo: null,
-    no_experience: false, //boolean
-    about_self: null,
-    date_of_creation: null,
-  },
-  resumeList: [],
-  responseErrors: [],
-  isLoading: false,
-};
-
 //! PHOTO
 export const patchResumePhoto = createAsyncThunk(
   'resume/patchResumePhoto',
@@ -560,6 +479,7 @@ export const patchResumePortfolio = createAsyncThunk(
 export const patchResume = createAsyncThunk(
   'resume/patchResume',
   async ({ id_resume, data }, thunkAPI) => {
+    console.log(data, id_resume);
     try {
       const response = await fetch(`${path}/resume/resume/${id_resume}/`, {
         method: 'PATCH',
@@ -990,7 +910,86 @@ export const deleteResumeTraining = createAsyncThunk(
 
 const resumeSlice = createSlice({
   name: 'resume',
-  initialState,
+  initialState: {
+    resume: {
+      id: null, //integer
+      first_name: null,
+      last_name: null,
+      email: null,
+      phone: null,
+      experience: [
+        {
+          id: null, //integer
+          responsibility: null,
+          achievements: null,
+          start_month: null, //integer
+          start_year: null, //integer
+          end_month: null, //integer
+          end_year: null, //integer
+          to_date: false, //boolean
+          company_name: null,
+          profession: null,
+          resume: null, //integer
+        },
+      ],
+      education: [
+        {
+          id: null, //integer
+          education_level: null, //integer
+          institute_name: null,
+          faculty: null,
+          profession: null,
+          education_end_year: null, //integer
+          resume: null,
+        },
+      ],
+      language: [
+        {
+          id: null, //integer
+          language: null, //integer
+          language_level: null, //integer
+          resume: null, //integer
+          vacancy: null, //integer
+        },
+      ],
+      training: [
+        {
+          id: null, //integer
+          institute_name: null,
+          faculty: null,
+          profession: null,
+          training_end_year: null, //integer
+          certificate: null,
+          resume: null, //integer
+        },
+      ],
+      portfolio: [
+        {
+          id: null, //integer
+          portfolio_description: null,
+          portfolio_link: null,
+          portfolio_file: null,
+          resume: null, //integer
+        },
+      ],
+      job_title: null,
+      salary: null, //integer
+      schedule: null,
+      work_format: null,
+      sex: null, //MALE FEMALE
+      city: null,
+      remote_is_available: false, //boolean
+      birth_date: null, //integer
+      only_year: false, //boolean
+      photo: null,
+      no_experience: false, //boolean
+      about_self: null,
+      date_of_creation: null,
+    },
+    resumeList: [],
+    responseErrors: [],
+    isLoading: false,
+  },
   reducers: {
     updateResumeKey: (state, action) => {
       const { key, data } = action.payload;
@@ -1005,17 +1004,42 @@ const resumeSlice = createSlice({
       }
     },
     addLanguage(state) {
-      state.vacancy.language.push({ language: '', language_level: '' });
+      state.resume.language.push({ language: '', language_level: '' });
     },
     deleteLanguage(state, action) {
-      state.vacancy.language.splice(action.payload, 1);
+      state.resume.language.splice(action.payload, 1);
     },
     updateLanguage(state, action) {
-      state.vacancy.language[action.payload.index][action.payload.key] =
+      state.resume.language[action.payload.index][action.payload.key] =
         action.payload.value;
     },
     setLanguage(state, action) {
-      state.vacancy.language = action.payload;
+      state.resume.language = action.payload;
+    },
+    addExperience(state, action) {
+      state.resume.experience.push(action.payload);
+    },
+    deleteExperience(state, action) {
+      state.resume.experience.splice(action.payload, 1);
+    },
+    updateExperience(state, action) {
+      const { index, key, value } = action.payload;
+
+      // Ensure experience array exists
+      if (!Array.isArray(state.resume.experience)) {
+        state.resume.experience = [];
+      }
+
+      // Ensure the target experience object exists
+      if (!state.resume.experience[index]) {
+        state.resume.experience[index] = {};
+      }
+
+      // Update the value
+      state.resume.experience[index][key] = value;
+    },
+    setExperience(state, action) {
+      state.resume.experience = action.payload;
     },
   },
   extraReducers: (builder) => {
@@ -1195,7 +1219,7 @@ const resumeSlice = createSlice({
     builder.addCase(patchResume.fulfilled, (state, action) => {
       state.responseErrors = [];
       state.isLoading = false;
-      state.resume = action.payload;
+      // state.resume = action.payload;
     });
     builder.addCase(patchResume.rejected, (state, action) => {
       state.responseErrors = [];
@@ -1410,6 +1434,10 @@ export const {
   setLanguage,
   updateLanguage,
   deleteLanguage,
+  addExperience,
+  setExperience,
+  updateExperience,
+  deleteExperience,
 } = resumeSlice.actions;
 
 export default resumeSlice.reducer;

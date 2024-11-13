@@ -203,7 +203,7 @@ const Education = () => {
 
     const isValid = validateForm();
     // const isValid = true;
-
+    return true;
     if (isValid) {
       dispatch(updatePage4(formData));
     }
