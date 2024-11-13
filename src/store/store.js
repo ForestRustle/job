@@ -52,7 +52,7 @@ export const store = configureStore({
     // page: pageReducer,
     header: headerSlice,
     pageSave: pageReducer,
-    vacancies: CompanyVacanciesSlice,
+    companyVacancies: CompanyVacanciesSlice,
     citiesAndRegions: cityAndRegionSlice,
 
     favPage: favPageSlice,
