@@ -22,7 +22,6 @@ import {
   patchResumePortfolio,
   postResumePortfolio,
 } from '@/store/API/resumeSlice';
-import { updatePage5 } from '@/store/resumeDataSlice';
 import styles from './Additional.module.scss';
 import { regexUrl, regexText, regexLetterNumberSymbol } from '@/regex';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
@@ -42,38 +41,7 @@ const Additional = () => {
   // const resumeStoreData = useSelector((state) => state.resumeStoreData);
 
   const birthDate = useSelector((state) => state.resume.resume.birthDate);
-  // const [resumeStoreData, setresumeStoreData] = useState({
-  //   id: resumeStoreData.id || null,
-  //   language: resumeStoreData.language || [
-  //     {
-  //       id: null, //integer
-  //       language: null, //integer
-  //       language_level: null, //integer
-  //       resume: null, //integer
-  //       vacancy: null, //integer
-  //     },
-  //   ],
-  //   training: resumeStoreData.training || [
-  //     {
-  //       id: null, //integer
-  //       institute_name_name: null,
-  //       faculty: null,
-  //       profession: null,
-  //       training_end_year: null, //integer
-  //       certificate: null,
-  //       resume: null, //integer
-  //     },
-  //   ],
-  //   portfolio: resumeStoreData.portfolio || [
-  //     {
-  //       id: null, //integer
-  //       portfolio_description: null,
-  //       portfolio_link: null,
-  //       portfolio_file: null,
-  //       resume: null, //integer
-  //     },
-  //   ],
-  // });
+
   const [errors, setErrors] = useState({});
   const validTypes = [
     'application/pdf',

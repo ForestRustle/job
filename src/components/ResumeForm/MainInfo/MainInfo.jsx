@@ -6,7 +6,6 @@ import FormRadioButton from '@/components/UI/Form/FormRadioButton/FormRadioButto
 import FormDate from '@/components/UI/Form/FormDate/FormDate';
 import FormAvatar from '@/components/UI/Form/FormAvatar/FormAvatar';
 import { useDispatch, useSelector } from 'react-redux';
-import { updatePage2 } from '@/store/resumeDataSlice';
 import { useState, useEffect } from 'react';
 import styles from './MainInfo.module.scss';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
@@ -38,7 +37,6 @@ import {
   patchResumePhoto,
 } from '@/store/API/resumeSlice';
 import { useUserId } from '@/hooks/useUserId';
-import { setDay, setMonth, setYear } from '@/store/calendarSlice';
 
 const MainInfo = () => {
   const dispatch = useDispatch();
@@ -57,8 +55,8 @@ const MainInfo = () => {
 
   // состояние для отображения данных на странице и записи
   const [formData, setFormData] = useState({
-    // id: resumeStoreData.id || null,
-    id: 27,
+    id: resumeStoreData.id || null,
+
     photo: resumeStoreData.photo || null,
     first_name: accountUserData.first_name || null,
     last_name: accountUserData.last_name || null,

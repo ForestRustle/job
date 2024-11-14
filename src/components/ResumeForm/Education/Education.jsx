@@ -5,11 +5,6 @@ import FormRadio from '@/components/UI/Form/FormRadio/FormRadio';
 import Tooltip from '@/components/UI/Tooltip/Tooltip';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { updatePage4 } from '@/store/resumeDataSlice';
-import {
-  addEducationPlace,
-  deleteEducationPlace,
-} from '@/store/educationPlaceSlice';
 import FormSelect from '@/components/UI/Form/FormSelect/FormSelect';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 import styles from './Education.module.scss';
@@ -33,6 +28,7 @@ const Education = () => {
   const [errorClass, setErrorClass] = useState('');
   // const resumeStoreData = useSelector((state) => state.resumeData.page4);
   const [formData, setFormData] = useState({
+    id: resumeStoreData.id || null,
     education: resumeStoreData.education || [
       {
         id: null, //integer

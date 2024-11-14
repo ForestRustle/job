@@ -4,7 +4,6 @@ import FormButton from '@/components/UI/Form/FormButton/FormButton';
 import FormInput from '@/components/UI/Form/FormInput/FormInput';
 import FormCheckbox from '@/components/UI/Form/FormCheckbox/FormCheckbox';
 import { useDispatch, useSelector } from 'react-redux';
-import { updatePage1 } from '@/store/resumeDataSlice';
 import styles from './Profession.module.scss';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 import { regexLetterNumberSymbol, regexText, regexSalary } from '@/regex';

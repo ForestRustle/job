@@ -5,8 +5,6 @@ import WorkPlaceItem from './WorkPlaceItem/WorkPlaceItem';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { addWorkPlace } from '@/store/workPlaceSlice';
-import { updatePage3 } from '@/store/resumeDataSlice';
 import styles from './Experience.module.scss';
 import { regexLetterNumberSymbol, regexText } from '@/regex';
 import { errorMaxSymbols, errorMinSymbols, errorSymbol } from '@/error';
@@ -25,6 +23,7 @@ const Experience = () => {
   // const resumeStoreData = useSelector((state) => state.resumeData.page3);
 
   const [formData, setFormData] = useState({
+    id: resumeStoreData.id || null,
     no_experience: resumeStoreData.no_experience || false,
     experience: resumeStoreData.experience || [
       {
