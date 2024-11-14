@@ -6,6 +6,7 @@ import styles from './page.module.scss';
 import { getApplicantData } from '@/store/API/accountUserSlice';
 import { getResumeDetailById } from '@/store/API/resumeSlice';
 import { useUserId } from '@/hooks/useUserId';
+import { useDispatch, useSelector } from 'react-redux';
 
 export default function CreateResume({ resume_id = 27 }) {
   const dispatch = useDispatch();
