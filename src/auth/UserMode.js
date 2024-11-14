@@ -21,6 +21,7 @@ const UserMode = () => {
   const dispatch = useDispatch();
   const ACCESS_TOKEN = useCookie('access_token');
   const REFRESH_TOKEN = useCookie('refresh_token');
+  const csrftoken = useCookie('csrftoken');
   const user_id = useUserId('access_token');
 
   useEffect(() => {
@@ -79,7 +80,7 @@ const UserMode = () => {
       dispatch(switchToEmployer());
       dispatch(switchToAutorization());
     }
-  }, [authorization, ACCESS_TOKEN, REFRESH_TOKEN]);
+  }, [authorization, ACCESS_TOKEN, REFRESH_TOKEN, csrftoken]);
 
   return null;
 };

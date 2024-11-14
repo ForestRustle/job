@@ -18,12 +18,14 @@ import ModalLogIn from '../modals/ModalLogIn/ModalLogIn';
 import ModalSignUp from '../modals/ModalSignUp/ModalSignUp';
 import HeaderSelectModeButton from '@/components/UI/HeaderSelectModeButton/HeaderSelectModeButton';
 import { linkHrefResumes, linkHrefVacancies } from '@/Links';
+import { useCookie } from '@/hooks/useCookie';
 
 const Header = () => {
   const dispatch = useDispatch();
   const mode = useSelector(({ mode }) => mode);
   const modal = useSelector(({ modal }) => modal);
   const authorization = useSelector(({ authorization }) => authorization);
+  const ACCESS_TOKEN = useCookie('access_token');
 
   const [filter, setFilter] = useState(false);
   const [button, setButton] = useState(false);
@@ -67,8 +69,8 @@ const Header = () => {
   }, [pathname]);
 
   useEffect(() => {
-    authorization ? setEnterButton(true) : setEnterButton(false);
-  }, [authorization]);
+    ACCESS_TOKEN ? setEnterButton(true) : setEnterButton(false);
+  }, [ACCESS_TOKEN]);
 
   const hendleToggleBurgerMenu = () => {
     console.log("It's a Burger Menu");
