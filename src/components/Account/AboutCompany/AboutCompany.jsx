@@ -365,6 +365,7 @@ const AboutCompany = () => {
                 placeholder="example@gmail.com"
                 id="email"
                 label="Email"
+                disabled={true}
                 inputName="email"
               />
               {showErrors && errors.email && (

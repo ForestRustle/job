@@ -368,6 +368,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                   id="email"
                   label="Email"
                   inputName="email"
+                  disabled={true}
                 />
                 {showErrors && errors.email && (
                   <ErrorMessage

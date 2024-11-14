@@ -736,6 +736,7 @@ const MainInfo = () => {
               value={formData.email}
               onChange={handleInputChange}
               className={getErrorClass('email')}
+              disabled={true}
             />
             {errors.find((error) => error.id === 'email') && (
               <ErrorMessage

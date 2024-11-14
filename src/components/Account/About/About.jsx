@@ -260,6 +260,7 @@ const About = () => {
               placeholder="example@gmail.com"
               id="email"
               label="Email"
+              disabled={true}
               inputName="email"
             />
             {errors.email && (
