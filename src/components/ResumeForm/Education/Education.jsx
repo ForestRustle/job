@@ -180,7 +180,6 @@ const Education = () => {
     }
 
     formData.education.forEach((education, index) => {
-      // Check education level
       if (!education.education_level) {
         newErrors.push({
           id: `education_level-${index}`,
@@ -189,9 +188,7 @@ const Education = () => {
         setErrorStyle(styles.errorColor);
       }
 
-      // Only validate other fields if education level is not "Без образования" (value 4)
       if (education.education_level && education.education_level !== '4') {
-        // Validate institute name
         if (!education.institute_name) {
           newErrors.push({
             id: `institute_name-${index}`,
@@ -212,7 +209,6 @@ const Education = () => {
           });
         }
 
-        // Validate faculty
         if (!education.faculty) {
           newErrors.push({
             id: `faculty-${index}`,
@@ -233,7 +229,6 @@ const Education = () => {
           });
         }
 
-        // Validate profession
         if (!education.profession) {
           newErrors.push({
             id: `profession-${index}`,
@@ -254,7 +249,6 @@ const Education = () => {
           });
         }
 
-        // Validate education end year
         if (!education.education_end_year) {
           newErrors.push({
             id: `education_end_year-${index}`,

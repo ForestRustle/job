@@ -140,7 +140,7 @@ function FormPassword({
             </div>
           )}
         </div>
-        {errors.length > 0 && (
+        {errors.length > 0 && inputValue.length > 0 && (
           <div className={styles.errors_wrap}>
             {errors.map((item, index) => (
               <ErrorMessage
