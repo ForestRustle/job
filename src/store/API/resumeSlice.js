@@ -1444,6 +1444,12 @@ const resumeSlice = createSlice({
     //postResume
     builder.addCase(postResume.fulfilled, (state, action) => {
       console.log('Post postResume data');
+      if (action.payload) {
+        state.resume = {
+          ...state.resume,
+          id: action.payload.id,
+        };
+      }
     });
     builder.addCase(postResume.rejected, (state, action) => {
       console.log('Fetch error to postResume', action.payload);
@@ -1553,7 +1559,6 @@ const resumeSlice = createSlice({
     builder.addCase(patchResumeTraining.fulfilled, (state, action) => {
       state.responseErrors = [];
       state.isLoading = false;
-      state.resume.training = action.payload;
     });
     builder.addCase(patchResumeTraining.rejected, (state, action) => {
       state.responseErrors = [];
@@ -1644,7 +1649,6 @@ const resumeSlice = createSlice({
     builder.addCase(putResume.fulfilled, (state, action) => {
       state.responseErrors = [];
       state.isLoading = false;
-      state.resume = action.payload;
     });
     builder.addCase(putResume.rejected, (state, action) => {
       state.responseErrors = [];
@@ -1659,7 +1663,6 @@ const resumeSlice = createSlice({
     builder.addCase(putResumeTrainiing.fulfilled, (state, action) => {
       state.responseErrors = [];
       state.isLoading = false;
-      state.resume.training = action.payload;
     });
     builder.addCase(putResumeTrainiing.rejected, (state, action) => {
       state.responseErrors = [];
