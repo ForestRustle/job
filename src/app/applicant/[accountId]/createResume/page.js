@@ -7,6 +7,7 @@ import { getApplicantData } from '@/store/API/accountUserSlice';
 import { getResumeDetailById } from '@/store/API/resumeSlice';
 import { useUserId } from '@/hooks/useUserId';
 import { useDispatch, useSelector } from 'react-redux';
+import { useEffect } from 'react';
 
 export default function CreateResume({ resume_id = 27 }) {
   const dispatch = useDispatch();

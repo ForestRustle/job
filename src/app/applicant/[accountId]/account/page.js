@@ -6,6 +6,7 @@ import Nav from '@/components/Nav/Nav';
 import AsideSteps from '@/components/Account/AsideSteps/AsideSteps';
 import { getApplicantData } from '@/store/API/accountUserSlice';
 import { getResumeDetailById } from '@/store/API/resumeSlice';
+import { useEffect } from 'react';
 import { useUserId } from '@/hooks/useUserId';
 
 export default function ApplicantAccount({ resume_id = 27 }) {
