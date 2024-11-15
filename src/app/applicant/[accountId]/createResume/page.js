@@ -9,12 +9,18 @@ import { useUserId } from '@/hooks/useUserId';
 import { useDispatch, useSelector } from 'react-redux';
 import { useEffect } from 'react';
 
-export default function CreateResume({ resume_id = 27 }) {
+export default function CreateResume() {
   const dispatch = useDispatch();
+  const userData = useSelector((state) => {
+    return state.accountUser.applicant;
+  });
   useEffect(() => {
+    if (userData.user.email === 'milana.mir74@internet.ru') {
+      const id_resume = 28;
+      dispatch(getResumeDetailById(id_resume));
+    }
     dispatch(getApplicantData(useUserId('access_token')));
-    dispatch(getResumeDetailById(resume_id));
-  }, [dispatch]);
+  }, [userData.user.email]);
   return (
     <main className={styles.main}>
       <nav className={styles.nav}>

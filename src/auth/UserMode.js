@@ -23,17 +23,14 @@ const UserMode = () => {
   const [user_id, setUserId] = useState(useUserId('access_token'));
 
   useEffect(() => {
-    console.log(keys);
     if (keys) {
       if (useCookie('access_token')) {
-        console.log(useCookie('access_token'));
         setUserId(useUserId('access_token'));
       }
     }
   }, [keys]);
 
   useEffect(() => {
-    console.log(user_id);
     if (userData.applicant.user.email) {
       Cookies.set('user_mode', 'applicant', {
         expires: 7,
@@ -61,7 +58,6 @@ const UserMode = () => {
   }, [userData.employer.legal_address]);
 
   useEffect(() => {
-    console.log(user_id);
     if (typeof window === 'undefined') return;
     if (!user_id) {
       return;

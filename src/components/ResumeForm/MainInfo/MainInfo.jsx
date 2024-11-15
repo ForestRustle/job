@@ -541,7 +541,7 @@ const MainInfo = () => {
           patchResumePhoto({ id_resume: formData.id, data: formData.photo })
         );
       } else {
-        dispatch(postResume(fetchResumeData, formData.photo));
+        dispatch(postResume({ data: fetchResumeData, photo: formData.photo }));
       }
 
       dispatch(

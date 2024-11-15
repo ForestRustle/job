@@ -21,11 +21,19 @@ import {
 import { useUserId } from '@/hooks/useUserId';
 import { setDay, setMonth, setYear } from '@/store/calendarSlice';
 
-const Profession = ({ resume_id = 27 }) => {
+const Profession = () => {
+  const userData = useSelector((state) => {
+    return state.accountUser.applicant;
+  });
   const dispatch = useDispatch();
+
   useEffect(() => {
+    console.log(userData.user.email);
+    if (userData.user.email === 'milana.mir74@internet.ru') {
+      const id_resume = 28;
+      dispatch(getResumeDetailById(id_resume));
+    }
     dispatch(getApplicantData(useUserId('access_token')));
-    dispatch(getResumeDetailById(resume_id));
   }, [dispatch]);
   const resumeStoreData = useSelector((state) => state.resume.resume);
   useEffect(() => {
