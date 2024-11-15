@@ -64,10 +64,10 @@ const Footer = () => {
         {/* Copyright and Privacy Policy */}
         <span className={styles.copyright}>&copy; company 2024</span>
         <div className={styles.privacyPolicyWrapper}>
-          <Link href="/privacy" className={styles.privacyPolicy}>
-            Политика конфиденциальности
-          </Link>
-        </div>
+  <Link href="/privacy" className={styles.privacyPolicy} target="_blank" rel="noopener noreferrer">
+    Политика конфиденциальности
+  </Link>
+</div>
       </div>
     </footer>
   );
