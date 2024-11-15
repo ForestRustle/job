@@ -3,11 +3,10 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { path } from './path';
 
 const ACCESS_TOKEN = useCookie('access_token');
-
-//! get
-export const getVacanciesListForApplicant = createAsyncThunk(
+//!ниже правильная функция С учетом параметров
+export const getVacanciesList = createAsyncThunk(
   'vacancy/getVacancyListForApplicant',
-  async (_, thunkAPI) => {
+  async (params, thunkAPI) => {
     try {
       const response = await fetch(`${path}/vacancies/applicant/`, {
         headers: {
@@ -15,6 +14,67 @@ export const getVacanciesListForApplicant = createAsyncThunk(
           // Authorization: `Bearer ${ACCESS_TOKEN}`,
         },
       });
+      console.log('Response status:', response.status);
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        const errorObject = JSON.parse(errorText);
+        console.log('Error response:', errorObject);
+        return thunkAPI.rejectWithValue(errorObject);
+      }
+
+      const vacancyListForApplicant = await response.json();
+      console.log(response, vacancyListForApplicant);
+      seIsLoading(false);
+      return vacancyListForApplicant;
+    } catch (error) {
+      console.error('Get data error:', error);
+      return thunkAPI.rejectWithValue({ message: error.message });
+    }
+  }
+);
+//! get
+//!ниже неправильная функция БЕЗ учетом параметров
+// export const getVacanciesListForApplicant = createAsyncThunk(
+//   'vacancy/getVacancyListForApplicant',
+//   async (_, thunkAPI) => {
+//     try {
+//       const response = await fetch(`${path}/vacancies/applicant/`, {
+//         headers: {
+//           'Content-Type': 'application/json',
+//           // Authorization: `Bearer ${ACCESS_TOKEN}`,
+//         },
+//       });
+//       console.log('Response status:', response.status);
+
+//       if (!response.ok) {
+//         const errorText = await response.text();
+//         const errorObject = JSON.parse(errorText);
+//         console.log('Error response:', errorObject);
+//         return thunkAPI.rejectWithValue(errorObject);
+//       }
+
+//       const vacancyListForApplicant = await response.json();
+//       console.log(response, vacancyListForApplicant);
+//       return vacancyListForApplicant;
+//     } catch (error) {
+//       console.error('Get data error:', error);
+//       return thunkAPI.rejectWithValue({ message: error.message });
+//     }
+//   }
+// );
+export const getVacanciesListForApplicant = createAsyncThunk(
+  'vacancy/getVacancyListForApplicant',
+  async (params, thunkAPI) => {
+    try {
+      const query = new URLSearchParams(params).toString();
+      const response = await fetch(`${path}/vacancies/applicant/?${query}`, {
+        headers: {
+          'Content-Type': 'application/json',
+          // Authorization: `Bearer ${ACCESS_TOKEN}`,
+        },
+      });
+
       console.log('Response status:', response.status);
 
       if (!response.ok) {
@@ -373,7 +433,7 @@ const initialState = {
   },
   vacanciesList: [],
   responseErrors: [],
-  isLoading: false,
+  isLoading: true,
 };
 
 const vacanciesSlice = createSlice({
@@ -404,6 +464,9 @@ const vacanciesSlice = createSlice({
     },
     setLanguage(state, action) {
       state.vacancy.language = action.payload;
+    },
+    seIsLoading(state, action) {
+      state.vacancy.isLoading = action.payload;
     },
   },
   extraReducers: (builder) => {
@@ -578,6 +641,7 @@ export const {
   setLanguage,
   updateLanguage,
   deleteLanguage,
+  seIsLoading,
 } = vacanciesSlice.actions;
 
 export default vacanciesSlice.reducer;

@@ -1,4 +1,6 @@
 // "use client";
+// import { linkHrefAccountVacancy } from "@/Links";
+// import Link from "next/link";
 // import usePreventScroll from "../../../hooks/usePreventScroll";
 // import styles from "./FirstEmployerModal.module.scss";
 
@@ -34,9 +36,9 @@
 //                 onChange={() => setSelectedVacancy(vacancy.id)}
 //               />
 //               {vacancy.title}, {vacancy.salary}, {vacancy.location}
-//               <button onClick={() => onDetailsClick(vacancy.id)}>
+//               <Link href={`${linkHrefAccountVacancy}?vacancyId=${vacancy.id}`}>
 //                 Подробнее
-//               </button>
+//               </Link>
 //             </li>
 //           ))}
 //         </ul>
@@ -58,33 +60,45 @@
 // };
 
 // export default FirstEmployerModal;
-'use client';
-// import { useGetVacanciesQuery } from "@/store/backend/apiSlice"; // Импортируем нужный хук из RTK Query
-import usePreventScroll from '../../../hooks/usePreventScroll';
-import styles from './FirstEmployerModal.module.scss';
+import { linkHrefAccountVacancy } from "@/Links";
+import { getVacanciesListForEmployer } from "@/store/API/vacanciesSlice";
+import Link from "next/link";
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import usePreventScroll from "../../../hooks/usePreventScroll";
+import styles from "./FirstEmployerModal.module.scss";
 
 const FirstEmployerModal = ({
   onClose,
   onNext,
   selectedVacancy,
   setSelectedVacancy,
-  onDetailsClick,
 }) => {
-  // Блокируем скролл при открытии модального окна
+  const dispatch = useDispatch();
+  const { vacanciesList, isLoading } = useSelector((state) => state.vacancies);
+
   usePreventScroll(true);
 
-  // Получаем вакансии с помощью хука из RTK Query
-  const { data: vacancies = [], error, isLoading } = useGetVacanciesQuery();
+  useEffect(() => {
+    dispatch(getVacanciesListForEmployer());
+  }, [dispatch]);
 
-  if (isLoading) return <p>Загрузка вакансий...</p>;
-  if (error) return <p>Ошибка при загрузке данных: {error.message}</p>;
+  // if (isLoading) {
+  //   return (
+  //     <div className={styles.modal_overlay}>
+  //       <div className={styles.modal}>
+  //         <h2>Loading vacancies...</h2>
+  //       </div>
+  //     </div>
+  //   );
+  // }
 
   return (
     <div className={styles.modal_overlay}>
       <div className={styles.modal}>
         <h2>Выберите вакансию</h2>
         <ul>
-          {vacancies.map((vacancy) => (
+          {vacanciesList.map((vacancy) => (
             <li key={vacancy.id}>
               <input
                 type="radio"
@@ -93,13 +107,17 @@ const FirstEmployerModal = ({
                 checked={selectedVacancy === vacancy.id}
                 onChange={() => setSelectedVacancy(vacancy.id)}
               />
-              {vacancy.title}, {vacancy.salary}, {vacancy.location}
-              <button onClick={() => onDetailsClick(vacancy.id)}>
+              {vacancy.position},{vacancy.city || "Город не указан"},
+              {vacancy.salary_from && vacancy.salary_to
+                ? `${vacancy.salary_from} - ${vacancy.salary_to} ₽`
+                : "Зарплата не указана"}
+              <Link href={`${linkHrefAccountVacancy}?vacancyId=${vacancy.id}`}>
                 Подробнее
-              </button>
+              </Link>
             </li>
           ))}
         </ul>
+
         <div className={styles.modal_buttons}>
           <button onClick={onClose} className={styles.button}>
             Отмена

@@ -6,6 +6,10 @@ import { applicantChats, employerChats } from '../DataChats'
 import { useEffect, useState } from 'react';
 import { setAllChats, setCurrentChat, setCurrentChatsList, setInputValue } from '@/store/chatsSlice';
 import ChatSkeleton from '@/components/UI/ChatSkeleton/ChatSkeleton';
+import { getVacanciesList } from '@/store/API/vacanciesSlice';
+import { useUserId } from '@/hooks/useUserId';
+import { getApplicantData } from '@/store/API/accountUserSlice';
+import { getResumeList } from '@/store/API/resumeSlice';
 
 const SearchAndMenu = () => {
   // Создаём стэйт загрузки для отображения/скрытия скелетонов
@@ -14,7 +18,16 @@ const SearchAndMenu = () => {
   const n = 5;
   const mode = useSelector(({ mode }) => mode); 
   const dispatch = useDispatch();
-  
+
+  // Получаем какие-то вакансии с бэка
+  // dispatch(getVacanciesList([]));
+  // const vacanciesList = useSelector(state => state.vacancies.vacanciesList); 
+  // console.log(vacanciesList);
+
+  // // Получаем какие-то резюме с бэка
+  // const resumeList = dispatch(getResumeList([]));
+  // console.log(resumeList);
+
   const chatsData = mode === true ? applicantChats : employerChats; //employerChats : applicantChats;
 
   useEffect(() => {
