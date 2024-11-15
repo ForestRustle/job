@@ -48,7 +48,7 @@ const VacancyCard = (props) => {
           <p className={styles.data__title}>{item.no_experience? 'Можно без опыта': `${item.experience_from} - ${item.experience_to} ${years()}`}</p>
         </div>
       </div>
-      <p className={`${styles.card__salary} ${!isActive ? styles.card__archive : ''}`}>{item.salary_from}</p>
+      <p className={`${styles.card__salary} ${!isActive ? styles.card__archive : ''}`}>{item.salary_from}  ₽</p>
       <div className={styles.card__options}>
         <p className={isActive ? styles.card__options__days : `${styles.card__options__days} ${styles.card__options__archive}`}>{publicationStatus()}</p>
         

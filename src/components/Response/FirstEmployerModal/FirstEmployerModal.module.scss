@@ -47,8 +47,8 @@
       input[type="radio"] {
         margin-right: 10px;
       }
-
-      button {
+      a {
+        text-decoration: none;
         all: unset;
         margin-left: auto;
         color: $colorTextChangeInfo;

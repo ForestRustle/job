@@ -10,8 +10,8 @@ function FormCheckbox({
   selectedValues,
 }) {
   const isChecked = (item, index) => {
-    const value = array.length > 1 ? index + 1 : item;
-    return selectedValues && selectedValues.includes(value);
+    const value = array.length > 1 ? (index + 1).toString() : item;
+    return selectedValues && selectedValues.map(String).includes(value);
   };
 
   return (

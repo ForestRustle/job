@@ -1,0 +1,41 @@
+.privacyContainer {
+    max-width: 1200px;
+    margin: 0 auto;
+    max-height: 2781px;
+    padding: 32px 103px 60px 103px;
+    gap: 20px;
+    border-radius: 10px;
+}
+
+.content {
+    background: #ffffff;
+    padding: 0px 32px 32px 32px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.title {
+    font-size: 30px;
+    font-weight: 500;
+    line-height: 36px;
+    letter-spacing: 0.02em;
+    text-align: left;
+    text-decoration-skip-ink: none;
+    color: rgba(19, 19, 21, 1);
+    padding: 32px 0 20px 0;
+}
+
+.section {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 25.2px;
+    text-align: left;
+    text-decoration-skip-ink: none;
+    padding: 88px 32px 32px 32px;
+    color: rgba(19, 19, 21, 1);
+}
+
+.paragraph {
+    padding: 0 0 8px 0;
+    
+}

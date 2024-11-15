@@ -261,6 +261,7 @@ const ModalLogIn = ({ open }) => {
                 onChange={handleInputChange}
                 className={getErrorClass('password')}
                 biggerErrorText={true}
+                forEnter={true}
               />
               <button
                 className={`${styles.link} `}

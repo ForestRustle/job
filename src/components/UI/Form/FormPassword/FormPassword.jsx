@@ -16,6 +16,7 @@ function FormPassword({
   className,
   forModalSign,
   biggerErrorText,
+  forEnter,
 }) {
   const [inputValue, setInputValue] = useState(value || '');
   const [errors, setErrors] = useState([]);
@@ -120,22 +121,26 @@ function FormPassword({
                 className={styles.icon}
                 onClick={togglePasswordVisibility}
               />
-              <Tooltip
-                text={
-                  <ul>
-                    <li>Минимум 8 символов</li>
-                    <li>Содержит цифру или символ</li>
-                  </ul>
-                }
-                size="large"
-                tooltipStyle={styles.customTooltip}
-                textStyle={styles.customTextTooltip}
-                imgStyle={styles.customImgTooltip}
-              />
+              {!forEnter && (
+                <Tooltip
+                  text={
+                    <ul>
+                      <li>Минимум 8 символов</li>
+                      <li>Содержит цифру или символ</li>
+                    </ul>
+                  }
+                  size="large"
+                  tooltipStyle={styles.customTooltip}
+                  textStyle={styles.customTextTooltip}
+                  imgStyle={styles.customImgTooltip}
+                  forRightArrowTooltip={true}
+                  biggerText={true}
+                />
+              )}
             </div>
           )}
         </div>
-        {errors.length > 0 && (
+        {errors.length > 0 && inputValue.length > 0 && (
           <div className={styles.errors_wrap}>
             {errors.map((item, index) => (
               <ErrorMessage
@@ -146,7 +151,7 @@ function FormPassword({
             ))}
           </div>
         )}
-        {successMessages.length > 0 && errors.length === 0 && (
+        {!forEnter && successMessages.length > 0 && errors.length === 0 && (
           <div className={styles.success_wrap}>
             <SuccessMessage messages={successMessages} />{' '}
             {/* Отображаем успешные сообщения, если все условия выполнены */}

@@ -7,6 +7,7 @@ import { switchToApplicant, switchToEmployer } from '@/store/modeSlice';
 import { useRouter } from 'next/navigation';
 import Cookies from 'js-cookie';
 import { disableAutorization } from '@/store/authorizationSlice';
+import { switchToFalseKeys } from '@/store/API/autorizationAndRegistrationSlice';
 
 function HeaderSelectModeButton({ className }) {
   const router = useRouter();
@@ -53,6 +54,7 @@ function HeaderSelectModeButton({ className }) {
       Cookies.remove('access_token');
       Cookies.remove('refresh_token');
       Cookies.remove('user_mode');
+      dispatch(switchToFalseKeys());
     }
     if (selectedItem === modes[1].label) {
       dispatch(disableAutorization);
@@ -61,6 +63,7 @@ function HeaderSelectModeButton({ className }) {
       Cookies.remove('access_token');
       Cookies.remove('refresh_token');
       Cookies.remove('user_mode');
+      dispatch(switchToFalseKeys());
     }
   };
 
@@ -84,6 +87,7 @@ function HeaderSelectModeButton({ className }) {
   return (
     <div
       ref={selectWrapperRef}
+      onClick={() => setIsOpen(!isOpen)}
       className={
         isOpen
           ? `${styles.select__wrapper} ${className} ${styles.active}`

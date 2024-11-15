@@ -6,7 +6,6 @@ import FormRadioButton from '@/components/UI/Form/FormRadioButton/FormRadioButto
 import FormDate from '@/components/UI/Form/FormDate/FormDate';
 import FormAvatar from '@/components/UI/Form/FormAvatar/FormAvatar';
 import { useDispatch, useSelector } from 'react-redux';
-import { updatePage2 } from '@/store/resumeDataSlice';
 import { useState, useEffect } from 'react';
 import styles from './MainInfo.module.scss';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
@@ -27,9 +26,21 @@ import {
   errorSymbol,
   errorUserAge,
 } from '@/error';
+import {
+  updateAccountUser,
+  patchApplicantData,
+} from '@/store/API/accountUserSlice';
+import {
+  updateResumeKey,
+  postResume,
+  patchResume,
+  patchResumePhoto,
+} from '@/store/API/resumeSlice';
+import { useUserId } from '@/hooks/useUserId';
 
 const MainInfo = () => {
   const dispatch = useDispatch();
+
   const [errorDate, setErrorDate] = useState({ day: '', month: '', year: '' });
   // достаем дату из стора для календаря
   const storeDate = useSelector((state) => {
@@ -38,30 +49,42 @@ const MainInfo = () => {
   });
 
   // стор для записывания полученных со страницы данных
-  const storeData = useSelector((state) => state.resumeData.page2);
+  // const resumeStoreData = useSelector((state) => state.resume);
+  const resumeStoreData = useSelector((state) => state.resume.resume);
+  const accountUserData = useSelector((state) => state.accountUser.applicant);
 
   // состояние для отображения данных на странице и записи
   const [formData, setFormData] = useState({
-    avatarFile: storeData.avatarFile || '',
-    nameApplicant: storeData.nameApplicant || '',
-    surnameApplicant: storeData.surnameApplicant || '',
-    sex: storeData.sex || '',
-    birthDate: storeData.birthDate || '',
-    showOnlyYear: storeData.showOnlyYear || '',
-    city: storeData.city || '',
-    remoteWork: storeData.remoteWork || '',
-    email: storeData.email || '',
-    phone: storeData.phone || '',
-  });
+    id: resumeStoreData.id || null,
 
+    photo: resumeStoreData.photo || null,
+    first_name: accountUserData.first_name || null,
+    last_name: accountUserData.last_name || null,
+    sex: resumeStoreData.sex || null,
+    birth_date: resumeStoreData.birth_date || null,
+    only_year: resumeStoreData.only_year || false,
+    city: resumeStoreData.city || null,
+    remote_is_available: resumeStoreData.remote_is_available || false,
+    email: accountUserData.user.email || null,
+    phone: accountUserData.user.phone || null,
+  });
   // состояние для ошибок
   const [errors, setErrors] = useState([]);
+
+  const [checkboxValue, setCheckboxValue] = useState({
+    remote_is_available:
+      resumeStoreData.remote_is_available === true ? ['Можно удалённо'] : [],
+    only_year:
+      resumeStoreData.only_year === true
+        ? ['Показывать только год рождения']
+        : [],
+  });
 
   // забираем файл аватара
   const handleAvatarChange = (imageData) => {
     setFormData((prevFormData) => ({
       ...prevFormData,
-      avatarFile: imageData,
+      photo: imageData,
     }));
   };
 
@@ -74,7 +97,7 @@ const MainInfo = () => {
 
     let updatedValue = value;
     // чистим пробелы, дефисы и делаем заглавные буквы
-    if (name === 'nameApplicant' || name === 'surnameApplicant') {
+    if (name === 'first_name' || name === 'last_name') {
       updatedValue = value.replace(/\s{2,}/g, ' ').replace(/^\s+|\s+$/g, '');
       if (updatedValue.length > 0) {
         updatedValue = updatedValue
@@ -106,16 +129,24 @@ const MainInfo = () => {
   // Забираем состояние FormCheckbox и записываем в состояние FormData
   const handleCheckboxChange = (name, response) => {
     const value = response.target.value;
+    const checkBox = response.target.checked;
     setFormData((prevFormData) => {
       const currentValues = Array.isArray(prevFormData[name])
         ? prevFormData[name]
         : [];
-      const updatedValues = currentValues.includes(value)
-        ? currentValues.filter((item) => item !== value)
-        : [...currentValues, value];
 
       return {
         ...prevFormData,
+        [name]: checkBox,
+      };
+    });
+    setCheckboxValue((prev) => {
+      const currentValues = Array.isArray(prev[name]) ? prev[name] : [];
+      const updatedValues = currentValues.includes(value)
+        ? currentValues.filter((item) => item !== value)
+        : [...currentValues, value];
+      return {
+        ...prev,
         [name]: updatedValues,
       };
     });
@@ -130,14 +161,14 @@ const MainInfo = () => {
     setErrorDate({ day: '', month: '', year: '' });
     setFormData((prevFormData) => ({
       ...prevFormData,
-      birthDate: storeDate.date,
+      birth_date: storeDate.date,
     }));
   };
   useEffect(() => {
     if (storeDate && storeDate.date) {
       setFormData((prevFormData) => ({
         ...prevFormData,
-        birthDate: storeDate.date,
+        birth_date: storeDate.date,
       }));
       const updatedErrors = errors.filter(
         (error) => error.id !== 'date' && error.id !== 'errorDate'
@@ -163,76 +194,80 @@ const MainInfo = () => {
     // ошибки:
     let newErrors = [];
     // проверка поле Имя
-    if (formData.nameApplicant.trim() === '') {
+    if (formData.first_name === null) {
       newErrors.push({
-        id: 'nameApplicant',
+        id: 'first_name',
+        text: '',
+      });
+    } else if (formData.first_name.trim() === '') {
+      newErrors.push({
+        id: 'first_name',
         text: '',
       });
     } else if (
-      !regexNameSurname.test(formData.nameApplicant) ||
-      !regexText.test(formData.nameApplicant)
+      !regexNameSurname.test(formData.first_name) ||
+      !regexText.test(formData.first_name)
     ) {
       newErrors.push({
-        id: 'nameApplicant',
+        id: 'first_name',
         text: errorSymbol,
-        // text: 'Некорректное значение в поле',
       });
-    }
-    if (
-      formData.nameApplicant.startsWith('-') ||
-      formData.nameApplicant.endsWith('-')
+    } else if (
+      formData.first_name.startsWith('-') ||
+      formData.first_name.endsWith('-')
     ) {
-      console.log('-');
       newErrors.push({
-        id: 'nameApplicant',
+        id: 'first_name',
         text: errorSymbol + ': дефис вначале или конце строки',
-        // text: 'Удалите дефисы в начале и конце строки',
       });
-    }
-    if (formData.nameApplicant.length > 30) {
+    } else if (formData.first_name.length > 30) {
       newErrors.push({
-        id: 'nameApplicant',
+        id: 'first_name',
         text: errorMaxSymbols(30),
-        // text: 'Введите не более 30 символов',
       });
     }
     // проверка поле Фамилия
-    if (formData.surnameApplicant.trim() === '') {
+    if (formData.last_name === null) {
       newErrors.push({
-        id: 'surnameApplicant',
+        id: 'last_name',
         text: '',
       });
-    }
-    if (
-      formData.surnameApplicant.startsWith('-') ||
-      formData.surnameApplicant.endsWith('-')
-    ) {
+    } else if (formData.last_name.trim() === '') {
       newErrors.push({
-        id: 'surnameApplicant',
-        text: errorSymbol + ': дефис в начале или конце',
-        // text: 'Удалите дефисы в начале и конце строки',
+        id: 'last_name',
+        text: '',
       });
-    }
-    if (
-      !regexNameSurname.test(formData.surnameApplicant) ||
-      !regexText.test(formData.surnameApplicant)
+    } else if (
+      formData.last_name.startsWith('-') ||
+      formData.last_name.endsWith('-')
     ) {
       newErrors.push({
-        id: 'surnameApplicant',
-        // text: 'Некорректное значение в поле',
+        id: 'last_name',
+        text: errorSymbol + ': дефис в начале или конце',
+      });
+    } else if (
+      !regexNameSurname.test(formData.last_name) ||
+      !regexText.test(formData.last_name)
+    ) {
+      newErrors.push({
+        id: 'last_name',
+
         text: errorSymbol,
       });
-    }
-
-    if (formData.surnameApplicant.length > 30) {
+    } else if (formData.last_name.length > 30) {
       newErrors.push({
-        id: 'surnameApplicant',
+        id: 'last_name',
         text: errorMaxSymbols(30),
         // text: 'Введите не более 30 символов',
       });
     }
     // город
-    if (formData.city.trim() === '') {
+    if (formData.city === null) {
+      newErrors.push({
+        id: 'city',
+        text: '',
+      });
+    } else if (formData.city.trim() === '') {
       newErrors.push({
         id: 'city',
         text: '',
@@ -244,18 +279,20 @@ const MainInfo = () => {
       newErrors.push({
         id: 'city',
         text: errorSymbol,
-        // text: 'Некорректное значение в поле',
       });
-    }
-    if (formData.city.length > 50) {
+    } else if (formData.city.length > 50) {
       newErrors.push({
         id: 'city',
         text: errorMaxSymbols(50),
-        // text: 'Введите не более 50 символов',
       });
     }
     //email
-    if (formData.email.trim() === '') {
+    if (formData.email === null) {
+      newErrors.push({
+        id: 'email',
+        text: '',
+      });
+    } else if (formData.email.trim() === '') {
       newErrors.push({
         id: 'email',
         text: '',
@@ -264,13 +301,11 @@ const MainInfo = () => {
       newErrors.push({
         id: 'email',
         text: errorSymbol + ': подряд два дефиса',
-        // text: 'Некорректное значение в поле: подряд два дефиса',
       });
     } else if (formData.email.includes('——') || formData.email.includes('––')) {
       newErrors.push({
         id: 'email',
         text: errorSymbol + ': подряд два тире',
-        // text: 'Некорректное значение в поле: подряд два тире',
       });
     } else if (formData.email.includes('..')) {
       newErrors.push({
@@ -281,59 +316,53 @@ const MainInfo = () => {
       newErrors.push({
         id: 'email',
         text: errorSymbol + ': подряд два __',
-        // text: 'Некорректное значение в поле: подряд два нижних подчеркивания',
       });
     } else if (!regexEmail.test(formData.email)) {
       newErrors.push({
         id: 'email',
         text: errorEmailFormat,
-        // text: 'Некорректное значение в поле',
       });
-    }
-    if (formData.email.length < 6) {
+    } else if (formData.email.length < 6) {
       newErrors.push({
         id: 'email',
         text: errorMinSymbols(6),
-        // text: 'Введите не менее 6 и не более 254 символов',
       });
-    }
-    if (formData.email.length > 254) {
+    } else if (formData.email.length > 254) {
       newErrors.push({
         id: 'email',
         text: errorMaxSymbols(254),
-        // text: 'Введите не менее 6 и не более 254 символов',
       });
     }
     //phone
-    if (formData.phone.trim() === '') {
+    if (formData.phone === null) {
       newErrors.push({
         id: 'phone',
         text: '',
       });
-    }
-    if (formData.phone.length < 18) {
+    } else if (formData.phone.trim() === '') {
+      newErrors.push({
+        id: 'phone',
+        text: '',
+      });
+    } else if (formData.phone.length < 18) {
       newErrors.push({
         id: 'phone',
         text: errorMinSymbols(11),
-        // text: 'Заполните поле полностью',
       });
     } else if (formData.phone.length > 18) {
       newErrors.push({
         id: 'phone',
         text: errorMaxSymbols(11),
-        // text: 'Заполните поле полностью',
       });
-    }
-    if (!regexPhone.test(formData.phone)) {
+    } else if (!regexPhone.test(formData.phone)) {
       newErrors.push({
         id: 'phone',
         text: errorPhoneFormat,
-        // text: 'Некорректное значение в поле',
       });
     }
 
     //дата
-    if (formData.birthDate === null || formData.birthDate === '') {
+    if (formData.birth_date === null || formData.birth_date === '') {
       setErrorDate((prevDate) => ({
         ...prevDate,
         day: 'errorDay',
@@ -432,18 +461,18 @@ const MainInfo = () => {
           text: errorEmpty,
         });
       } else {
-        const birthDate = storeDate.date;
+        const birth_date = storeDate.date;
         // Используем обновленное значение немедленно
         const updatedFormData = {
           ...formData,
-          birthDate: birthDate,
+          birth_date: birth_date,
         };
-        console.log(updatedFormData.birthDate);
+
         setFormData(updatedFormData);
         // Продолжаем валидацию с updatedFormData, если нужно
       }
     } //пол
-    if (formData.sex.trim() === '') {
+    if (formData.sex === null) {
       newErrors.push({
         id: 'sex',
         text: errorChoice,
@@ -466,25 +495,108 @@ const MainInfo = () => {
     if (e && e.preventDefault) {
       e.preventDefault();
     }
+    const accountData = {
+      first_name: formData.first_name,
+      last_name: formData.last_name,
+      user: { email: formData.email, phone: formData.phone },
+    };
+    const fetchResumeData = {
+      job_title: resumeStoreData.job_title,
+      salary: resumeStoreData.salary,
+      schedule: resumeStoreData.schedule,
+      work_format: resumeStoreData.work_format,
+      photo: formData.photo,
+      sex: formData.sex,
+      birth_date: formData.birth_date,
+      only_year: formData.only_year,
+      city: formData.city,
+      remote_is_available: formData.remote_is_available,
+    };
     const isValid = validateForm();
     if (isValid) {
-      dispatch(updatePage2(formData));
+      dispatch(
+        updateResumeKey({ key: 'first_name', data: formData.first_name })
+      );
+      dispatch(updateResumeKey({ key: 'last_name', data: formData.last_name }));
+      dispatch(updateResumeKey({ key: 'phone', data: formData.phone }));
+      dispatch(updateResumeKey({ key: 'email', data: formData.email }));
+      dispatch(updateResumeKey({ key: 'photo', data: formData.photo }));
+      dispatch(updateResumeKey({ key: 'sex', data: formData.sex }));
+      dispatch(
+        updateResumeKey({ key: 'birth_date', data: formData.birth_date })
+      );
+      dispatch(updateResumeKey({ key: 'only_year', data: formData.only_year }));
+      dispatch(updateResumeKey({ key: 'city', data: formData.city }));
+      dispatch(
+        updateResumeKey({
+          key: 'remote_is_available',
+          data: formData.remote_is_available,
+        })
+      );
+      if (formData.id !== null) {
+        dispatch(
+          patchResume({
+            id_resume: formData.id,
+            data: fetchResumeData,
+            photo: formData.photo,
+          })
+        );
+      } else {
+        dispatch(postResume({ data: fetchResumeData, photo: formData.photo }));
+      }
+
+      dispatch(
+        updateAccountUser({
+          user: 'applicant',
+          data: accountData,
+        })
+      );
+      dispatch(
+        patchApplicantData({
+          user_id: useUserId('access_token'),
+          data: accountData,
+        })
+      );
     }
     return isValid;
+    // return false;
   };
 
   const handleBack = (e) => {
     if (e && e.preventDefault) {
       e.preventDefault();
     }
-    dispatch(updatePage2(formData));
-
+    const accountData = {
+      first_name: formData.first_name,
+      last_name: formData.last_name,
+      user: { email: formData.email, phone: formData.phone },
+    };
+    dispatch(updateResumeKey({ key: 'first_name', data: formData.first_name }));
+    dispatch(updateResumeKey({ key: 'last_name', data: formData.last_name }));
+    dispatch(updateResumeKey({ key: 'phone', data: formData.phone }));
+    dispatch(updateResumeKey({ key: 'email', data: formData.email }));
+    dispatch(updateResumeKey({ key: 'photo', data: formData.photo }));
+    dispatch(updateResumeKey({ key: 'sex', data: formData.sex }));
+    dispatch(updateResumeKey({ key: 'birth_date', data: formData.birth_date }));
+    dispatch(updateResumeKey({ key: 'only_year', data: formData.only_year }));
+    dispatch(updateResumeKey({ key: 'city', data: formData.city }));
+    dispatch(
+      updateResumeKey({
+        key: 'remote_is_available',
+        data: formData.remote_is_available,
+      })
+    );
+    dispatch(
+      updateAccountUser({
+        user: 'applicant',
+        data: accountData,
+      })
+    );
     return true;
   };
 
   useEffect(() => {
     console.log(formData);
-    console.log(errors);
   }, [formData]);
 
   return (
@@ -492,11 +604,11 @@ const MainInfo = () => {
       <div className={styles.box}>
         <div className={styles.imgwrap}>
           <FormAvatar
-            id="applicantPhoto"
-            nameFile="applicantPhoto"
+            id="ResumePhoto"
+            nameFile="ResumePhoto"
             accept=".jpg, .jpeg, .png, .bmp"
             onImageChange={handleAvatarChange}
-            storeImage={formData.avatarFile}
+            storeImage={formData.photo}
           />
         </div>
         <div className={styles.formbox}>
@@ -504,39 +616,37 @@ const MainInfo = () => {
           <div className={styles.inputWrapper}>
             {/* обертка для добавления ошибки после элемента */}
             <FormInput
-              id="nameApplicant"
+              id="first_name"
               label="Имя"
               type="text"
-              inputName="nameApplicant"
+              inputName="first_name"
               // добавить и изменить для реакции на изменения FormInput (между этими комментариями)
-              value={formData.nameApplicant}
+              value={formData.first_name}
               onChange={handleInputChange}
-              className={getErrorClass('nameApplicant')}
+              className={getErrorClass('first_name')}
               // добавить и изменить для реакции на изменения FormInput (между этими комментариями)
             />
             {/* обертка для добавления ошибки после элемента */}
-            {errors.find((error) => error.id === 'nameApplicant') && (
+            {errors.find((error) => error.id === 'first_name') && (
               <ErrorMessage
-                text={errors.find((error) => error.id === 'nameApplicant').text}
+                text={errors.find((error) => error.id === 'first_name').text}
               />
             )}
           </div>
           {/* обертка для добавления ошибки после элемента */}
           <div className={styles.inputWrapper}>
             <FormInput
-              id="surnameApplicant"
+              id="last_name"
               label="Фамилия"
               type="text"
-              inputName="surnameApplicant"
-              value={formData.surnameApplicant}
+              inputName="last_name"
+              value={formData.last_name}
               onChange={handleInputChange}
-              className={getErrorClass('surnameApplicant')}
+              className={getErrorClass('last_name')}
             />
-            {errors.find((error) => error.id === 'surnameApplicant') && (
+            {errors.find((error) => error.id === 'last_name') && (
               <ErrorMessage
-                text={
-                  errors.find((error) => error.id === 'surnameApplicant').text
-                }
+                text={errors.find((error) => error.id === 'last_name').text}
               />
             )}
           </div>
@@ -545,11 +655,11 @@ const MainInfo = () => {
               label="Пол"
               labelFirst="Женский"
               labelSecond="Мужской"
-              valueFirst="female"
+              valueFirst="FEMALE"
               valueSecond="male"
               nameRadio="sex"
               idFirst="female"
-              idSecond="male"
+              idSecond="MALE"
               // добавить и изменить для реакции на изменения FormRadioButton (между этими комментариями)
               selectedValue={formData.sex}
               onChange={(value) => handleRadioChange('sex', value)}
@@ -566,7 +676,7 @@ const MainInfo = () => {
               <FormDate
                 label="Дата рождения"
                 // className={getErrorClass('date')}
-                selectedValue={formData.birthDate}
+                selectedValue={formData.birth_date}
                 errorDate={errorDate}
                 onChange={handleDateChange}
               />
@@ -578,12 +688,12 @@ const MainInfo = () => {
             </div>
             <FormCheckbox
               array={['Показывать только год рождения']}
-              nameCheckbox="showOnlyYear"
-              id="showOnlyYear"
+              nameCheckbox="only_year"
+              id="only_year"
               // добавить и изменить для реакции на изменения FormCheckbox (между этими комментариями)
-              selectedValues={formData.showOnlyYear}
-              onChange={(value) => handleCheckboxChange('showOnlyYear', value)}
-              className={getErrorClass('showOnlyYear')}
+              selectedValues={checkboxValue.only_year}
+              onChange={(value) => handleCheckboxChange('only_year', value)}
+              className={getErrorClass('only_year')}
               // добавить и изменить для реакции на изменения FormCheckbox (между этими комментариями)
             />
           </div>
@@ -606,11 +716,13 @@ const MainInfo = () => {
             </div>
             <FormCheckbox
               array={['Можно удалённо']}
-              nameCheckbox="remoteWork"
-              id="remoteWork"
-              selectedValues={formData.remoteWork}
-              onChange={(value) => handleCheckboxChange('remoteWork', value)}
-              className={getErrorClass('remoteWork')}
+              nameCheckbox="remote_is_available"
+              id="remote_is_available"
+              selectedValues={checkboxValue.remote_is_available}
+              onChange={(value) =>
+                handleCheckboxChange('remote_is_available', value)
+              }
+              className={getErrorClass('remote_is_available')}
             />
           </div>
           <div className={styles.inputWrapper}>
@@ -623,6 +735,7 @@ const MainInfo = () => {
               value={formData.email}
               onChange={handleInputChange}
               className={getErrorClass('email')}
+              disabled={true}
             />
             {errors.find((error) => error.id === 'email') && (
               <ErrorMessage

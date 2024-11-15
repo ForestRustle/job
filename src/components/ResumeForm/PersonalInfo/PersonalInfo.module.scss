@@ -32,7 +32,8 @@
   }
 
   &:focus {
-    outline: none; // Убираем стандартный outline при фокусе
+    outline: none;
+    border-color: #4a77e5; // Убираем стандартный outline при фокусе
   }
 
   &.focused {

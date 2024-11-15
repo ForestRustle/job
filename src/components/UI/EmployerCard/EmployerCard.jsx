@@ -21,8 +21,8 @@ const EmployerCard = (props) => {
       <div className={`${styles.card} ${currentCardId===index ? styles.card_active : ''}`} onClick={() => hendleClick(index)}>
          <div className={styles.card__header}>
             <div className={styles.card__header__logo}>
-               <img className={styles.card__header__logo__img} src={`${data.avatarUrl}`}  alt="avatar"/>
-               <p className={styles.card__header__logo__title}>{data.employer}</p>
+               <img className={styles.card__header__logo__img} src={`${data.employer.logo}`}  alt="avatar"/>
+               <p className={styles.card__header__logo__title}>{data.employer.company_name}</p>
             </div>
             <img className={styles.card__header__fav} src="/images/card/hearts-fill.png" />
          </div>

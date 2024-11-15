@@ -14,8 +14,14 @@ import {
   updateLanguage,
   updateCourse,
   updatePortfolio,
-} from '@/store/formDataSlice';
-import { updatePage5 } from '@/store/resumeDataSlice';
+  deleteResumeLanguage,
+  patchResumeLanguage,
+  postResumeLanguage,
+  patchResumeTraining,
+  postResumeTraining,
+  patchResumePortfolio,
+  postResumePortfolio,
+} from '@/store/API/resumeSlice';
 import styles from './Additional.module.scss';
 import { regexUrl, regexText, regexLetterNumberSymbol } from '@/regex';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
@@ -31,8 +37,11 @@ import {
 
 const Additional = () => {
   const dispatch = useDispatch();
-  const formData = useSelector((state) => state.formData);
-  const birthDate = useSelector((state) => state.resumeData.page2.birthDate);
+  const resumeStoreData = useSelector((state) => state.resume.resume);
+  // const resumeStoreData = useSelector((state) => state.resumeStoreData);
+
+  const birthDate = useSelector((state) => state.resume.resume.birthDate);
+
   const [errors, setErrors] = useState({});
   const validTypes = [
     'application/pdf',
@@ -44,47 +53,44 @@ const Additional = () => {
   ];
   const birthYear = new Date(birthDate).getFullYear();
 
-  // Validate form
   const validateForm = () => {
     let newErrors = {};
     let isValid = true;
 
     // Валидация языков
-    formData.languages.forEach((language, index) => {
-      if (language.level && !language.language) {
+    resumeStoreData.language.forEach((language, index) => {
+      if (language.language_level && !language.language) {
         newErrors[`language-${index}`] = 'Пожалуйста, выберите язык';
         isValid = false;
       }
-      if (language.language && !language.level) {
-        newErrors[`level-${index}`] = 'Пожалуйста, выберите уровень языка';
+      if (language.language && !language.language_level) {
+        newErrors[`language_level-${index}`] =
+          'Пожалуйста, выберите уровень языка';
         isValid = false;
       }
     });
 
     // Валидация курсов
-    formData.courses.forEach((course, index) => {
-      const { institute, faculty, speciality, year } = course;
+    resumeStoreData.training.forEach((course, index) => {
+      const { institute_name, faculty, profession, training_end_year } = course;
 
       // Проверяем, если хотя бы одно поле заполнено
-      if (institute || faculty || speciality || year) {
-        if (!institute) {
-          newErrors[`institute-${index}`] =
-            // 'Пожалуйста, укажите учебное заведение';
-            errorEmpty;
+      if (institute_name || faculty || profession || training_end_year) {
+        if (!institute_name) {
+          newErrors[`institute_name-${index}`] = errorEmpty;
           isValid = false;
         } else {
-          if (!regexLetterNumberSymbol.test(institute)) {
-            newErrors[`institute-${index}`] = errorSymbol;
+          if (!regexLetterNumberSymbol.test(institute_name)) {
+            newErrors[`institute_name-${index}`] = errorSymbol;
             isValid = false;
           }
-          if (institute.length > 100) {
-            newErrors[`institute-${index}`] = errorMaxSymbols(100);
+          if (institute_name.length > 100) {
+            newErrors[`institute_name-${index}`] = errorMaxSymbols(100);
             isValid = false;
           }
         }
         if (!faculty) {
           newErrors[`faculty-${index}`] = errorEmpty;
-          // 'Пожалуйста, укажите факультет';
           isValid = false;
         } else {
           if (!regexLetterNumberSymbol.test(faculty)) {
@@ -96,27 +102,26 @@ const Additional = () => {
             isValid = false;
           }
         }
-        if (!speciality) {
-          newErrors[`speciality-${index}`] = errorEmpty;
+        if (!profession) {
+          newErrors[`profession-${index}`] = errorEmpty;
           isValid = false;
         } else {
-          if (!regexLetterNumberSymbol.test(speciality)) {
-            newErrors[`speciality-${index}`] = errorSymbol;
+          if (!regexLetterNumberSymbol.test(profession)) {
+            newErrors[`profession-${index}`] = errorSymbol;
             isValid = false;
           }
-          if (speciality.length > 50) {
-            newErrors[`speciality-${index}`] = errorMaxSymbols(50);
+          if (profession.length > 50) {
+            newErrors[`profession-${index}`] = errorMaxSymbols(50);
             isValid = false;
           }
         }
-        if (!year) {
-          newErrors[`year-${index}`] = errorEmpty;
-          // 'Пожалуйста, укажите год окончания';
+        if (!training_end_year) {
+          newErrors[`training_end_year-${index}`] = errorEmpty;
           isValid = false;
         } else {
           const birthYear = new Date(birthDate).getFullYear();
-          if (year < birthYear) {
-            newErrors[`year-${index}`] =
+          if (training_end_year < birthYear) {
+            newErrors[`training_end_year-${index}`] =
               'Год окончания не может быть раньше года рождения';
             isValid = false;
           }
@@ -125,30 +130,36 @@ const Additional = () => {
     });
 
     // Валидация ссылки портфолио
-    formData.portfolios.forEach((portfolio, index) => {
-      if (portfolio.url && !regexUrl.test(portfolio.url)) {
+    resumeStoreData.portfolio.forEach((portfolio, index) => {
+      if (
+        portfolio.portfolio_link &&
+        !regexUrl.test(portfolio.portfolio_link)
+      ) {
         newErrors[`portfolio-link-${index}`] = errorUrlFormat;
         isValid = false;
       }
-      if (!regexLetterNumberSymbol.test(portfolio.description)) {
+      if (!regexLetterNumberSymbol.test(portfolio.portfolio_description)) {
         newErrors[`portfolio-description-${index}`] = errorSymbol;
         isValid = false;
       }
       if (
-        portfolio.description.length > 0 &&
-        portfolio.description.length < 50
+        portfolio.portfolio_description &&
+        portfolio.portfolio_description.length > 0 &&
+        portfolio.portfolio_description.length < 50
       ) {
         newErrors[`portfolio-description-${index}`] = errorMinSymbols(50);
         isValid = false;
       }
-      if (portfolio.description.length > 1000) {
+      if (
+        portfolio.portfolio_description &&
+        portfolio.portfolio_description.length > 1000
+      ) {
         newErrors[`portfolio-description-${index}`] = errorMaxSymbols(1000);
         isValid = false;
       }
     });
 
     setErrors(newErrors);
-
     return isValid && Object.keys(newErrors).length === 0;
   };
 
@@ -188,21 +199,30 @@ const Additional = () => {
     dispatch(addPortfolio());
   };
 
-  const handleDeleteLanguage = (index) => {
-    if (formData.languages.length > 1) {
+  const handleDeleteLanguage = (index, id) => {
+    if (resumeStoreData.language.length > 1) {
       dispatch(deleteLanguage(index));
+      if (id) {
+        dispatch(deleteResumeLanguage(id));
+      }
     }
   };
 
-  const handleDeleteCourse = (index, courseId) => {
-    if (formData.courses.length > 1) {
-      dispatch(deleteCourse(courseId));
+  const handleDeleteCourse = (index, id) => {
+    if (resumeStoreData.training.length > 1) {
+      dispatch(deleteCourse(index));
+      if (id) {
+        dispatch(deleteResumeLanguage(id));
+      }
     }
   };
 
-  const handleDeletePortfolio = (index, portfolioId) => {
-    if (formData.portfolios.length > 1) {
-      dispatch(deletePortfolio(portfolioId));
+  const handleDeletePortfolio = (index, id) => {
+    if (resumeStoreData.portfolio.length > 1) {
+      dispatch(deletePortfolio(index));
+      if (id) {
+        dispatch(deleteResumeLanguage(id));
+      }
     }
   };
 
@@ -232,7 +252,9 @@ const Additional = () => {
       if (type === 'certificate') {
         dispatch(updateCourse({ index, key: 'certificate', value: file }));
       } else if (type === 'portfolio') {
-        dispatch(updatePortfolio({ index, key: 'file', value: file }));
+        dispatch(
+          updatePortfolio({ index, key: 'portfolio_file', value: file })
+        );
       }
     }
   };
@@ -246,7 +268,7 @@ const Additional = () => {
     if (type === 'certificate') {
       dispatch(updateCourse({ index, key: 'certificate', value: null }));
     } else if (type === 'portfolio') {
-      dispatch(updatePortfolio({ index, key: 'file', value: null }));
+      dispatch(updatePortfolio({ index, key: 'portfolio_file', value: null }));
     }
   };
 
@@ -267,7 +289,69 @@ const Additional = () => {
     const isValid = validateForm();
 
     if (isValid) {
-      dispatch(updatePage5(formData));
+      resumeStoreData.language.forEach((item, index) => {
+        let fetchData = {
+          language: item.language,
+          language_level: item.language_level,
+          resume: resumeStoreData.id,
+        };
+        if (item.id !== null) {
+          dispatch(
+            patchResumeLanguage({ id_resume: item.id, data: fetchData })
+          );
+        } else {
+          dispatch(postResumeLanguage(fetchData));
+        }
+      });
+      resumeStoreData.training.forEach((item, index) => {
+        let fetchData = {
+          institute_name: item.institute_name,
+          faculty: item.faculty,
+          profession: item.profession,
+          training_end_year: item.training_end_year,
+          // certificate: item.certificate,
+          resume: resumeStoreData.id,
+        };
+        if (item.id !== null) {
+          dispatch(
+            patchResumeTraining({
+              id_resume: item.id,
+              data: fetchData,
+              file: item.certificate,
+            })
+          );
+          // dispatch(
+          //   patchResumeFile({
+          //     id_resume: item.id,
+          //     data: item.certificate,
+          //   })
+          // );
+        } else {
+          dispatch(
+            postResumeTraining({ data: fetchData, file: item.certificate })
+          );
+        }
+      });
+      resumeStoreData.portfolio.forEach((item, index) => {
+        let fetchData = {
+          portfolio_description: item.portfolio_description,
+          portfolio_link: item.portfolio_link,
+          resume: resumeStoreData.id,
+        };
+        if (item.id !== null) {
+          dispatch(
+            patchResumePortfolio({
+              id_resume: item.id,
+              data: fetchData,
+              file: item.portfolio_file,
+            })
+          );
+        } else {
+          dispatch(
+            postResumePortfolio({ data: fetchData, file: item.portfolio_file })
+          );
+        }
+      });
     }
     return isValid;
   };
@@ -276,43 +360,31 @@ const Additional = () => {
     if (e && e.preventDefault) {
       e.preventDefault();
     }
-    dispatch(updatePage5(formData));
-
     return true;
-  };
-  // onClickBack={handleBack}
-
-  const handleYearChange = (selectedValue, index) => {
-    const birthYear = new Date(birthDate).getFullYear();
-    if (selectedValue < birthYear) {
-      alert('Год окончания не может быть раньше года рождения');
-      return;
-    }
-    dispatch(updateCourse({ index, key: 'year', value: selectedValue }));
   };
 
   useEffect(() => {
-    console.log(formData);
-  }, [formData]);
+    console.log(resumeStoreData, errors);
+  }, [resumeStoreData, errors]);
 
   return (
     <div className={styles.form__page4}>
-      {formData.languages.map((language, index) => (
+      {resumeStoreData.language.map((language, index) => (
         <div
           key={index}
           className={`${styles.box} ${
-            formData.languages.length > 1 ? styles.showDelete : ''
+            resumeStoreData.language.length > 1 ? styles.showDelete : ''
           }`}
         >
           <div className={styles.label__wrap}>
             <label>Владение языками</label>
             <div className={styles.period__line}></div>
-            {formData.languages.length > 1 && (
+            {resumeStoreData.language.length > 1 && (
               <button
                 className={styles.period__btnwrap}
                 onClick={(e) => {
                   e.preventDefault();
-                  handleDeleteLanguage(index);
+                  handleDeleteLanguage(index, language.id);
                 }}
               >
                 <img
@@ -333,6 +405,7 @@ const Additional = () => {
               id={`language-${index}`}
               name={`language-${index}`}
               value={language.language}
+              isNumber={true}
               onChange={(selectedValue) => {
                 dispatch(
                   updateLanguage({
@@ -349,38 +422,31 @@ const Additional = () => {
                 });
               }}
             />
-            {/* {errors[`language-${index}`] && (
-              <p className={styles.errorInput}>{errors[`language-${index}`]}</p>
-              <ErrorMessage text={errors[`language-${index}`]} />
-            )} */}
             <FormSelect
               array={languageLevels}
               label="Уровень"
               className={`${styles.date} ${
-                errors[`level-${index}`] && styles.errorInput
+                errors[`language_level-${index}`] && styles.errorInput
               }`}
-              id={`level-${index}`}
-              name={`level-${index}`}
-              value={language.level}
+              id={`language_level-${index}`}
+              name={`language_level-${index}`}
+              isNumber={true}
+              value={language.language_level}
               onChange={(selectedValue) => {
                 dispatch(
                   updateLanguage({
                     index,
-                    key: 'level',
+                    key: 'language_level',
                     value: selectedValue,
                   })
                 );
                 setErrors((prevErrors) => {
                   const newErrors = { ...prevErrors };
-                  delete newErrors[`level-${index}`];
+                  delete newErrors[`language_level-${index}`];
                   return newErrors;
                 });
               }}
             />
-            {/* {errors[`level-${index}`] && (
-              <p className={styles.errorInput}>{errors[`level-${index}`]}</p>
-              <ErrorMessage text={errors[`level-${index}`]} />
-            )} */}
           </div>
         </div>
       ))}
@@ -393,17 +459,17 @@ const Additional = () => {
         Добавить язык
       </button>
 
-      {formData.courses.map((course, index) => (
+      {resumeStoreData.training.map((course, index) => (
         <div
           key={index}
           className={`${styles.box} ${
-            formData.courses.length > 1 ? styles.showDelete : ''
+            resumeStoreData.training.length > 1 ? styles.showDelete : ''
           }`}
         >
           <div className={styles.label__wrap}>
             <label>Повышение квалификации и курсы</label>
             <div className={styles.period__line}></div>
-            {formData.courses.length > 1 && (
+            {resumeStoreData.training.length > 1 && (
               <button
                 className={styles.period__btnwrap}
                 onClick={(e) => {
@@ -421,23 +487,24 @@ const Additional = () => {
           </div>
           <div className={styles.inputWrapper}>
             <FormInput
-              id={`institute-${index}`}
+              id={`institute_name-${index}`}
               label="Учебное заведение"
               type="text"
-              inputName={`institute-${index}`}
-              value={course.institute}
+              inputName={`institute_name-${index}`}
+              value={course.institute_name}
               maxLength={100}
               isCleanedInput={true}
-              onChange={(e) => handleChange(e, index, 'institute')}
-              className={errors[`institute-${index}`] ? styles.errorInput : ''}
+              onChange={(e) => handleChange(e, index, 'institute_name')}
+              className={
+                errors[`institute_name-${index}`] ? styles.errorInput : ''
+              }
             />
-            {errors[`institute-${index}`] && (
-              // <p className={styles.errorInput}>{errors[`institute-${index}`]}</p>
+            {errors[`institute_name-${index}`] && (
               <ErrorMessage
                 text={
-                  errors[`institute-${index}`] === errorEmpty
+                  errors[`institute_name-${index}`] === errorEmpty
                     ? ''
-                    : errors[`institute-${index}`]
+                    : errors[`institute_name-${index}`]
                 }
               />
             )}
@@ -462,29 +529,27 @@ const Additional = () => {
                     : errors[`faculty-${index}`]
                 }
               />
-              // <p className={styles.errorInput}>{errors[`faculty-${index}`]}</p>
             )}
           </div>
           <FormInput
-            id={`speciality-${index}`}
+            id={`profession-${index}`}
             label="Специальность"
             maxLength={50}
             type="text"
-            inputName={`speciality-${index}`}
-            value={course.speciality}
+            inputName={`profession-${index}`}
+            value={course.profession}
             isCleanedInput={true}
-            onChange={(e) => handleChange(e, index, 'speciality')}
-            className={errors[`speciality-${index}`] ? styles.errorInput : ''}
+            onChange={(e) => handleChange(e, index, 'profession')}
+            className={errors[`profession-${index}`] ? styles.errorInput : ''}
           />
-          {errors[`speciality-${index}`] && (
+          {errors[`profession-${index}`] && (
             <ErrorMessage
               text={
-                errors[`speciality-${index}`] === errorEmpty
+                errors[`profession-${index}`] === errorEmpty
                   ? ''
-                  : errors[`speciality-${index}`]
+                  : errors[`profession-${index}`]
               }
             />
-            // <p className={styles.errorInput}>{errors[`speciality-${index}`]}</p>
           )}
           <div className={`${styles.year} ${styles.inputWrapper}`}>
             <label htmlFor="year" className={styles.year__label}>
@@ -494,9 +559,9 @@ const Additional = () => {
               <FormSelect
                 array={years}
                 className={`${styles.year__item} ${
-                  errors[`year-${index}`] && styles.errorInput
+                  errors[`training_end_year-${index}`] && styles.errorInput
                 }`}
-                value={course.year}
+                value={course.training_end_year}
                 onChange={(selectedValue) => {
                   if (selectedValue < birthYear) {
                     return alert(
@@ -504,38 +569,41 @@ const Additional = () => {
                     );
                   }
                   dispatch(
-                    updateCourse({ index, key: 'year', value: selectedValue })
+                    updateCourse({
+                      index,
+                      key: 'training_end_year',
+                      value: selectedValue,
+                    })
                   );
                   setErrors((prevErrors) => {
                     const newErrors = { ...prevErrors };
-                    delete newErrors[`year-${index}`];
+                    delete newErrors[`training_end_year-${index}`];
                     return newErrors;
                   });
                 }}
               />
               <Tooltip text="Если еще учитесь, укажите примерный год окончания" />
-              {errors[`year-${index}`] && (
-                // <p className={styles.error}>{errors[`year-${index}`]}</p>
+              {errors[`training_end_year-${index}`] && (
                 <ErrorMessage
                   text={
-                    errors[`year-${index}`] === errorEmpty
+                    errors[`training_end_year-${index}`] === errorEmpty
                       ? ''
-                      : errors[`year-${index}`]
+                      : errors[`training_end_year-${index}`]
                   }
                 />
               )}
             </div>
             <button
-              onClick={(e) =>
-                handleClickFileInput(e, `certificate-upload-${index}`)
-              }
+              onClick={(e) => handleClickFileInput(e, `certificate-${index}`)}
               className={styles.attachmentButton}
               type="button"
             >
               <img src="/images/form/clip.svg" alt="Attachment" />
               {course.certificate ? (
                 <span className={styles.fileInfo}>
-                  {course.certificate.name}
+                  {/* {course.certificate.name} */}
+                  {'Сертификат'}
+
                   <button
                     type="button"
                     className={styles.removeFileButton}
@@ -556,7 +624,7 @@ const Additional = () => {
               )}
             </button>
             <input
-              id={`certificate-upload-${index}`}
+              id={`certificate-${index}`}
               type="file"
               accept=".pdf, .doc, .docx, .jpg, .jpeg, .png"
               style={{ display: 'none' }}
@@ -585,17 +653,17 @@ const Additional = () => {
         Добавить курс
       </button>
 
-      {formData.portfolios.map((portfolio, index) => (
+      {resumeStoreData.portfolio.map((portfolio, index) => (
         <div
           key={index}
           className={`${styles.box} ${
-            formData.portfolios.length > 1 ? styles.showDelete : ''
+            resumeStoreData.portfolio.length > 1 ? styles.showDelete : ''
           }`}
         >
           <div className={styles.label__wrap}>
             <label>Портфолио</label>
             <div className={styles.period__line}></div>
-            {formData.portfolios.length > 1 && (
+            {resumeStoreData.portfolio.length > 1 && (
               <button
                 className={styles.period__btnwrap}
                 onClick={(e) => {
@@ -618,12 +686,12 @@ const Additional = () => {
               type="url"
               placeholder="Введите адрес"
               inputName={`portfolio-link-${index}`}
-              value={portfolio.url || ''}
+              value={portfolio.portfolio_link}
               onChange={(e) => {
                 dispatch(
                   updatePortfolio({
                     index,
-                    key: 'url',
+                    key: 'portfolio_link',
                     value: e.target.value,
                   })
                 );
@@ -638,9 +706,6 @@ const Additional = () => {
               }
             />
             {errors[`portfolio-link-${index}`] && (
-              // <p className={styles.errorInput}>
-              //   {errors[`portfolio-link-${index}`]}
-              // </p>
               <ErrorMessage text={errors[`portfolio-link-${index}`]} />
             )}
           </div>
@@ -652,9 +717,10 @@ const Additional = () => {
             type="button"
           >
             <img src="/images/form/clip.svg" alt="Attachment" />
-            {portfolio.file ? (
+            {portfolio.portfolio_file ? (
               <span className={styles.fileInfo}>
-                {portfolio.file.name}
+                {/* {portfolio.portfolio_file.name} */}
+                {'Портфолио'}
                 <button
                   type="button"
                   className={styles.removeFileButton}
@@ -697,8 +763,8 @@ const Additional = () => {
               id={`portfolio-description-${index}`}
               label="Описание"
               type="text"
-              inputName={`portfolio-description-${index}`}
-              value={portfolio.description}
+              name={`portfolio-description-${index}`}
+              value={portfolio.portfolio_description}
               onChange={(e) => {
                 let description = e.target.value;
                 description = description.replace(/\s{2,}/g, ' ');
@@ -712,7 +778,7 @@ const Additional = () => {
                 dispatch(
                   updatePortfolio({
                     index,
-                    key: 'description',
+                    key: 'portfolio_description',
                     // value: e.target.value,
                     value: description,
                   })

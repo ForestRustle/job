@@ -1,6 +1,6 @@
 import { useUserId } from '@/hooks/useUserId';
 import { useDispatch, useSelector } from 'react-redux';
-import { useRef, useEffect } from 'react';
+import { useRef, useEffect, useState } from 'react';
 import {
   getApplicantData,
   getEmployerData,
@@ -15,13 +15,20 @@ const UserMode = () => {
   const userData = useSelector((state) => {
     return state.accountUser;
   });
-  const authorization = useSelector((state) => {
-    return state.authorization;
+  const keys = useSelector((state) => {
+    return state.autorizationAndRegistration.keys;
   });
   const dispatch = useDispatch();
-  const ACCESS_TOKEN = useCookie('access_token');
-  const REFRESH_TOKEN = useCookie('refresh_token');
-  const user_id = useUserId('access_token');
+
+  const [user_id, setUserId] = useState(useUserId('access_token'));
+
+  useEffect(() => {
+    if (keys) {
+      if (useCookie('access_token')) {
+        setUserId(useUserId('access_token'));
+      }
+    }
+  }, [keys]);
 
   useEffect(() => {
     if (userData.applicant.user.email) {
@@ -42,11 +49,7 @@ const UserMode = () => {
       dispatch(switchToEmployer());
       dispatch(switchToAutorization());
     }
-  }, [
-    userData.applicant.user.email,
-    userData.employer.user.email,
-    authorization,
-  ]);
+  }, [userData.applicant.user.email, userData.employer.user.email, user_id]);
 
   useEffect(() => {
     if (userData.employer.legal_address) {
@@ -56,7 +59,7 @@ const UserMode = () => {
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    if (!ACCESS_TOKEN || !REFRESH_TOKEN) {
+    if (!user_id) {
       return;
     }
     dispatch(getApplicantData(user_id));
@@ -79,7 +82,7 @@ const UserMode = () => {
       dispatch(switchToEmployer());
       dispatch(switchToAutorization());
     }
-  }, [authorization, ACCESS_TOKEN, REFRESH_TOKEN]);
+  }, [user_id]);
 
   return null;
 };
