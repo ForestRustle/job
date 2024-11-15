@@ -6,7 +6,6 @@ import FormRadioButton from '@/components/UI/Form/FormRadioButton/FormRadioButto
 import FormDate from '@/components/UI/Form/FormDate/FormDate';
 import FormAvatar from '@/components/UI/Form/FormAvatar/FormAvatar';
 import { useDispatch, useSelector } from 'react-redux';
-import { updatePage2 } from '@/store/resumeDataSlice';
 import { useState, useEffect } from 'react';
 import styles from './MainInfo.module.scss';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
@@ -27,6 +26,17 @@ import {
   errorSymbol,
   errorUserAge,
 } from '@/error';
+import {
+  updateAccountUser,
+  patchApplicantData,
+} from '@/store/API/accountUserSlice';
+import {
+  updateResumeKey,
+  postResume,
+  patchResume,
+  patchResumePhoto,
+} from '@/store/API/resumeSlice';
+import { useUserId } from '@/hooks/useUserId';
 
 const MainInfo = () => {
   const dispatch = useDispatch();
@@ -39,23 +49,25 @@ const MainInfo = () => {
   });
 
   // стор для записывания полученных со страницы данных
+  // const resumeStoreData = useSelector((state) => state.resume);
   const resumeStoreData = useSelector((state) => state.resume.resume);
   const accountUserData = useSelector((state) => state.accountUser.applicant);
 
   // состояние для отображения данных на странице и записи
   const [formData, setFormData] = useState({
+    id: resumeStoreData.id || null,
+
     photo: resumeStoreData.photo || null,
     first_name: accountUserData.first_name || null,
     last_name: accountUserData.last_name || null,
     sex: resumeStoreData.sex || null,
     birth_date: resumeStoreData.birth_date || null,
-    only_year: resumeStoreData.only_year || null,
+    only_year: resumeStoreData.only_year || false,
     city: resumeStoreData.city || null,
-    remote_is_available: resumeStoreData.remote_is_available || null,
+    remote_is_available: resumeStoreData.remote_is_available || false,
     email: accountUserData.user.email || null,
     phone: accountUserData.user.phone || null,
   });
-
   // состояние для ошибок
   const [errors, setErrors] = useState([]);
 
@@ -122,9 +134,6 @@ const MainInfo = () => {
       const currentValues = Array.isArray(prevFormData[name])
         ? prevFormData[name]
         : [];
-      const updatedValues = currentValues.includes(value)
-        ? currentValues.filter((item) => item !== value)
-        : [...currentValues, value];
 
       return {
         ...prevFormData,
@@ -185,7 +194,12 @@ const MainInfo = () => {
     // ошибки:
     let newErrors = [];
     // проверка поле Имя
-    if (formData.first_name.trim() === '') {
+    if (formData.first_name === null) {
+      newErrors.push({
+        id: 'first_name',
+        text: '',
+      });
+    } else if (formData.first_name.trim() === '') {
       newErrors.push({
         id: 'first_name',
         text: '',
@@ -197,56 +211,50 @@ const MainInfo = () => {
       newErrors.push({
         id: 'first_name',
         text: errorSymbol,
-        // text: 'Некорректное значение в поле',
       });
-    }
-    if (
+    } else if (
       formData.first_name.startsWith('-') ||
       formData.first_name.endsWith('-')
     ) {
-      console.log('-');
       newErrors.push({
         id: 'first_name',
         text: errorSymbol + ': дефис вначале или конце строки',
-        // text: 'Удалите дефисы в начале и конце строки',
       });
-    }
-    if (formData.first_name.length > 30) {
+    } else if (formData.first_name.length > 30) {
       newErrors.push({
         id: 'first_name',
         text: errorMaxSymbols(30),
-        // text: 'Введите не более 30 символов',
       });
     }
     // проверка поле Фамилия
-    if (formData.last_name.trim() === '') {
+    if (formData.last_name === null) {
       newErrors.push({
         id: 'last_name',
         text: '',
       });
-    }
-    if (
+    } else if (formData.last_name.trim() === '') {
+      newErrors.push({
+        id: 'last_name',
+        text: '',
+      });
+    } else if (
       formData.last_name.startsWith('-') ||
       formData.last_name.endsWith('-')
     ) {
       newErrors.push({
         id: 'last_name',
         text: errorSymbol + ': дефис в начале или конце',
-        // text: 'Удалите дефисы в начале и конце строки',
       });
-    }
-    if (
+    } else if (
       !regexNameSurname.test(formData.last_name) ||
       !regexText.test(formData.last_name)
     ) {
       newErrors.push({
         id: 'last_name',
-        // text: 'Некорректное значение в поле',
+
         text: errorSymbol,
       });
-    }
-
-    if (formData.last_name.length > 30) {
+    } else if (formData.last_name.length > 30) {
       newErrors.push({
         id: 'last_name',
         text: errorMaxSymbols(30),
@@ -254,7 +262,12 @@ const MainInfo = () => {
       });
     }
     // город
-    if (formData.city.trim() === '') {
+    if (formData.city === null) {
+      newErrors.push({
+        id: 'city',
+        text: '',
+      });
+    } else if (formData.city.trim() === '') {
       newErrors.push({
         id: 'city',
         text: '',
@@ -266,18 +279,20 @@ const MainInfo = () => {
       newErrors.push({
         id: 'city',
         text: errorSymbol,
-        // text: 'Некорректное значение в поле',
       });
-    }
-    if (formData.city.length > 50) {
+    } else if (formData.city.length > 50) {
       newErrors.push({
         id: 'city',
         text: errorMaxSymbols(50),
-        // text: 'Введите не более 50 символов',
       });
     }
     //email
-    if (formData.email.trim() === '') {
+    if (formData.email === null) {
+      newErrors.push({
+        id: 'email',
+        text: '',
+      });
+    } else if (formData.email.trim() === '') {
       newErrors.push({
         id: 'email',
         text: '',
@@ -286,13 +301,11 @@ const MainInfo = () => {
       newErrors.push({
         id: 'email',
         text: errorSymbol + ': подряд два дефиса',
-        // text: 'Некорректное значение в поле: подряд два дефиса',
       });
     } else if (formData.email.includes('——') || formData.email.includes('––')) {
       newErrors.push({
         id: 'email',
         text: errorSymbol + ': подряд два тире',
-        // text: 'Некорректное значение в поле: подряд два тире',
       });
     } else if (formData.email.includes('..')) {
       newErrors.push({
@@ -303,54 +316,48 @@ const MainInfo = () => {
       newErrors.push({
         id: 'email',
         text: errorSymbol + ': подряд два __',
-        // text: 'Некорректное значение в поле: подряд два нижних подчеркивания',
       });
     } else if (!regexEmail.test(formData.email)) {
       newErrors.push({
         id: 'email',
         text: errorEmailFormat,
-        // text: 'Некорректное значение в поле',
       });
-    }
-    if (formData.email.length < 6) {
+    } else if (formData.email.length < 6) {
       newErrors.push({
         id: 'email',
         text: errorMinSymbols(6),
-        // text: 'Введите не менее 6 и не более 254 символов',
       });
-    }
-    if (formData.email.length > 254) {
+    } else if (formData.email.length > 254) {
       newErrors.push({
         id: 'email',
         text: errorMaxSymbols(254),
-        // text: 'Введите не менее 6 и не более 254 символов',
       });
     }
     //phone
-    if (formData.phone.trim() === '') {
+    if (formData.phone === null) {
       newErrors.push({
         id: 'phone',
         text: '',
       });
-    }
-    if (formData.phone.length < 18) {
+    } else if (formData.phone.trim() === '') {
+      newErrors.push({
+        id: 'phone',
+        text: '',
+      });
+    } else if (formData.phone.length < 18) {
       newErrors.push({
         id: 'phone',
         text: errorMinSymbols(11),
-        // text: 'Заполните поле полностью',
       });
     } else if (formData.phone.length > 18) {
       newErrors.push({
         id: 'phone',
         text: errorMaxSymbols(11),
-        // text: 'Заполните поле полностью',
       });
-    }
-    if (!regexPhone.test(formData.phone)) {
+    } else if (!regexPhone.test(formData.phone)) {
       newErrors.push({
         id: 'phone',
         text: errorPhoneFormat,
-        // text: 'Некорректное значение в поле',
       });
     }
 
@@ -460,12 +467,12 @@ const MainInfo = () => {
           ...formData,
           birth_date: birth_date,
         };
-        console.log(updatedFormData.birth_date);
+
         setFormData(updatedFormData);
         // Продолжаем валидацию с updatedFormData, если нужно
       }
     } //пол
-    if (formData.sex.trim() === '') {
+    if (formData.sex === null) {
       newErrors.push({
         id: 'sex',
         text: errorChoice,
@@ -488,25 +495,108 @@ const MainInfo = () => {
     if (e && e.preventDefault) {
       e.preventDefault();
     }
+    const accountData = {
+      first_name: formData.first_name,
+      last_name: formData.last_name,
+      user: { email: formData.email, phone: formData.phone },
+    };
+    const fetchResumeData = {
+      job_title: resumeStoreData.job_title,
+      salary: resumeStoreData.salary,
+      schedule: resumeStoreData.schedule,
+      work_format: resumeStoreData.work_format,
+      photo: formData.photo,
+      sex: formData.sex,
+      birth_date: formData.birth_date,
+      only_year: formData.only_year,
+      city: formData.city,
+      remote_is_available: formData.remote_is_available,
+    };
     const isValid = validateForm();
     if (isValid) {
-      dispatch(updatePage2(formData));
+      dispatch(
+        updateResumeKey({ key: 'first_name', data: formData.first_name })
+      );
+      dispatch(updateResumeKey({ key: 'last_name', data: formData.last_name }));
+      dispatch(updateResumeKey({ key: 'phone', data: formData.phone }));
+      dispatch(updateResumeKey({ key: 'email', data: formData.email }));
+      dispatch(updateResumeKey({ key: 'photo', data: formData.photo }));
+      dispatch(updateResumeKey({ key: 'sex', data: formData.sex }));
+      dispatch(
+        updateResumeKey({ key: 'birth_date', data: formData.birth_date })
+      );
+      dispatch(updateResumeKey({ key: 'only_year', data: formData.only_year }));
+      dispatch(updateResumeKey({ key: 'city', data: formData.city }));
+      dispatch(
+        updateResumeKey({
+          key: 'remote_is_available',
+          data: formData.remote_is_available,
+        })
+      );
+      if (formData.id !== null) {
+        dispatch(
+          patchResume({
+            id_resume: formData.id,
+            data: fetchResumeData,
+            photo: formData.photo,
+          })
+        );
+      } else {
+        dispatch(postResume({ data: fetchResumeData, photo: formData.photo }));
+      }
+
+      dispatch(
+        updateAccountUser({
+          user: 'applicant',
+          data: accountData,
+        })
+      );
+      dispatch(
+        patchApplicantData({
+          user_id: useUserId('access_token'),
+          data: accountData,
+        })
+      );
     }
     return isValid;
+    // return false;
   };
 
   const handleBack = (e) => {
     if (e && e.preventDefault) {
       e.preventDefault();
     }
-    dispatch(updatePage2(formData));
-
+    const accountData = {
+      first_name: formData.first_name,
+      last_name: formData.last_name,
+      user: { email: formData.email, phone: formData.phone },
+    };
+    dispatch(updateResumeKey({ key: 'first_name', data: formData.first_name }));
+    dispatch(updateResumeKey({ key: 'last_name', data: formData.last_name }));
+    dispatch(updateResumeKey({ key: 'phone', data: formData.phone }));
+    dispatch(updateResumeKey({ key: 'email', data: formData.email }));
+    dispatch(updateResumeKey({ key: 'photo', data: formData.photo }));
+    dispatch(updateResumeKey({ key: 'sex', data: formData.sex }));
+    dispatch(updateResumeKey({ key: 'birth_date', data: formData.birth_date }));
+    dispatch(updateResumeKey({ key: 'only_year', data: formData.only_year }));
+    dispatch(updateResumeKey({ key: 'city', data: formData.city }));
+    dispatch(
+      updateResumeKey({
+        key: 'remote_is_available',
+        data: formData.remote_is_available,
+      })
+    );
+    dispatch(
+      updateAccountUser({
+        user: 'applicant',
+        data: accountData,
+      })
+    );
     return true;
   };
 
   useEffect(() => {
     console.log(formData);
-    console.log(errors);
   }, [formData]);
 
   return (
@@ -514,8 +604,8 @@ const MainInfo = () => {
       <div className={styles.box}>
         <div className={styles.imgwrap}>
           <FormAvatar
-            id="applicantPhoto"
-            nameFile="applicantPhoto"
+            id="ResumePhoto"
+            nameFile="ResumePhoto"
             accept=".jpg, .jpeg, .png, .bmp"
             onImageChange={handleAvatarChange}
             storeImage={formData.photo}
@@ -645,6 +735,7 @@ const MainInfo = () => {
               value={formData.email}
               onChange={handleInputChange}
               className={getErrorClass('email')}
+              disabled={true}
             />
             {errors.find((error) => error.id === 'email') && (
               <ErrorMessage

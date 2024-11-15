@@ -255,19 +255,6 @@ const ModalSignUp = ({ open }) => {
       if (storeData.verify.otp.length === 4) {
         dispatch(postVerifyData(formData));
         if (storeData.verified) {
-          showedPage.applicant
-            ? dispatch(
-                postAutorizationData({
-                  email: storeData.applicant.email,
-                  password: storeData.applicant.password,
-                })
-              )
-            : dispatch(
-                postAutorizationData({
-                  email: storeData.employer.email,
-                  password: storeData.employer.password,
-                })
-              );
           setShowedPage((prev) => ({
             ...prev,
             step2: false,
@@ -288,6 +275,19 @@ const ModalSignUp = ({ open }) => {
 
   useEffect(() => {
     if (storeData.verified === 'Код верный') {
+      showedPage.applicant
+        ? dispatch(
+            postAutorizationData({
+              email: storeData.applicant.email,
+              password: storeData.applicant.password,
+            })
+          )
+        : dispatch(
+            postAutorizationData({
+              email: storeData.employer.email,
+              password: storeData.employer.password,
+            })
+          );
       setShowedPage((prev) => ({
         ...prev,
         step2: false,

@@ -220,16 +220,17 @@ const AboutCompany = () => {
         patchEmployerData({
           user_id: useUserId('access_token'),
           data: formData,
+          photo: formData.logo,
         })
       );
-      if (typeof formData.logo === 'object') {
-        dispatch(
-          patchEmployerLogo({
-            user_id: useUserId('access_token'),
-            data: formData.logo,
-          })
-        );
-      }
+      // if (typeof formData.logo === 'object' && formData.logo !== null) {
+      //   dispatch(
+      //     patchEmployerLogo({
+      //       user_id: useUserId('access_token'),
+      //       data: formData.logo,
+      //     })
+      //   );
+      // }
       dispatch(
         updateAccountUser({
           user: 'employer',
@@ -365,6 +366,7 @@ const AboutCompany = () => {
                 placeholder="example@gmail.com"
                 id="email"
                 label="Email"
+                disabled={true}
                 inputName="email"
               />
               {showErrors && errors.email && (

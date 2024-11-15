@@ -139,12 +139,11 @@ function FormDate({ label, className, onChange, errorDate }) {
         // } else {
         setErrorStyle('');
         const newDate = new Date(
-          localDate.year,
-          parseInt(localDate.month) - 1,
-          localDate.day
+          Date.UTC(localDate.year, parseInt(localDate.month) - 1, localDate.day)
         );
         if (newDate.toString() !== 'Invalid Date') {
-          dispatch(setDate(newDate.toISOString()));
+          const formattedDate = newDate.toISOString().split('T')[0];
+          dispatch(setDate(formattedDate));
           dispatch(
             setDateStringDoc(
               `${localDate.day}.${localDate.month}.${localDate.year}`

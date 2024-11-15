@@ -5,33 +5,50 @@ import FormRadio from '@/components/UI/Form/FormRadio/FormRadio';
 import Tooltip from '@/components/UI/Tooltip/Tooltip';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { updatePage4 } from '@/store/resumeDataSlice';
-import {
-  addEducationPlace,
-  deleteEducationPlace,
-} from '@/store/educationPlaceSlice';
 import FormSelect from '@/components/UI/Form/FormSelect/FormSelect';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 import styles from './Education.module.scss';
 import { regexLetterNumberSymbol, regexText } from '@/regex';
 import { errorEmpty, errorMaxSymbols, errorSymbol } from '@/error';
+import {
+  addEducation,
+  deleteEducation,
+  deleteResumeEducation,
+  patchResumeEducation,
+  postResumeEducation,
+  updateEducation,
+} from '@/store/API/resumeSlice';
 
 const Education = () => {
   const dispatch = useDispatch();
-  const birthDate = useSelector((state) => state.resumeData.page2.birthDate);
+  const birthDate = useSelector((state) => state.resume.resume.birth_date);
+  const resumeStoreData = useSelector((state) => state.resume.resume);
 
-  const allData = useSelector((state) => state.resumeData);
-  console.log(allData);
-
-  const { institutes, multiply } = useSelector(
-    ({ educationPlace }) => educationPlace
-  );
   const [errorStyle, setErrorStyle] = useState('');
   const [errorClass, setErrorClass] = useState('');
-  const storeData = useSelector((state) => state.resumeData.page4);
+  // const resumeStoreData = useSelector((state) => state.resumeData.page4);
   const [formData, setFormData] = useState({
-    educations: storeData.educations || institutes.map(() => ({})),
+    id: resumeStoreData.id || null,
+    education: resumeStoreData.education || [
+      {
+        id: null, //integer
+        education_level: null, //integer
+        institute_name: null,
+        faculty: null,
+        profession: null,
+        education_end_year: null, //integer
+        resume: null,
+      },
+    ],
   });
+
+  useEffect(() => {
+    setFormData((prevFormData) => ({
+      ...prevFormData,
+      education: resumeStoreData.education,
+    }));
+  }, [resumeStoreData.education.length]);
+
   const [errors, setErrors] = useState([]);
   const [disabled, setDisabled] = useState(false);
 
@@ -50,61 +67,72 @@ const Education = () => {
     years.push(i);
   }
   useEffect(() => {
-    storeData.educations.length > 0 &&
-    storeData.educations[0]['education-1'] === 'Без образования'
+    resumeStoreData.education.length > 0 &&
+    resumeStoreData.education[0].education_level === '4'
       ? setDisabled(true)
       : setDisabled(false);
-  }, []);
+  }, [resumeStoreData.education]);
 
   const handleAddEducationPlace = (e) => {
     e.preventDefault();
-    dispatch(addEducationPlace());
-    setFormData((prevFormData) => ({
-      ...prevFormData,
-      educations: [...prevFormData.educations, {}],
-    }));
+    dispatch(addEducation());
+  };
+
+  const handleRadioChange = (response, index) => {
+    const value = response.target.value;
+    setErrorClass('');
+    setErrorStyle('');
+    setErrors([]);
+    const updatedDisabled = value === 1;
+    setFormData((prevFormData) => {
+      const neweducation = [...prevFormData.education];
+      neweducation[index] = { ...neweducation[index], education_level: value };
+      return { ...prevFormData, education: neweducation };
+    });
+    dispatch(
+      updateEducation({
+        index,
+        key: 'education_level',
+        value: value,
+      })
+    );
+
+    setDisabled(updatedDisabled);
   };
 
   const handleInputChange = (e, index) => {
     const { name, value } = e.target;
-    setErrors((prevErrors) =>
-      prevErrors.filter((error) => error.id !== `${name}-${index + 1}`)
-    );
+    const updatedErrors = errors.filter((error) => !error.id.startsWith(name));
+    setErrors(updatedErrors);
+    console.log(value, index, name);
     let updatedValue = value.replace(/\s{2,}/g, ' ').trim();
     if (
-      ['faculty', 'speciality', 'institute'].includes(name) &&
+      ['faculty', 'profession', 'institute_name'].includes(name) &&
       updatedValue.length > 0
     ) {
       updatedValue = updatedValue[0].toUpperCase() + updatedValue.slice(1);
     }
 
     setFormData((prevFormData) => {
-      const newEducations = [...prevFormData.educations];
-      newEducations[index] = { ...newEducations[index], [name]: updatedValue };
-      return { ...prevFormData, educations: newEducations };
+      const neweducation = [...prevFormData.education];
+      neweducation[index] = { ...neweducation[index], [name]: updatedValue };
+      return { ...prevFormData, education: neweducation };
     });
-  };
-
-  const handleRadioChange = (name, response, index) => {
-    const value = response.target.value;
-    setErrorClass('');
-    setErrorStyle('');
-    setErrors([]);
-    const updatedDisabled = value === 'Без образования';
-
-    setFormData((prevFormData) => {
-      const newEducations = [...prevFormData.educations];
-      newEducations[index] = { ...newEducations[index], [name]: value };
-      return { ...prevFormData, educations: newEducations };
-    });
-
-    setDisabled(updatedDisabled);
+    dispatch(
+      updateEducation({
+        index,
+        key: [name],
+        value: updatedValue,
+      })
+    );
   };
 
   const handleYearChange = (value, index) => {
-    setErrors((prevErrors) =>
-      prevErrors.filter((error) => error.id !== `year-${index + 1}`)
+    console.log(value);
+    const updatedErrors = errors.filter(
+      (error) => !error.id.startsWith('education_end_year')
     );
+    setErrors(updatedErrors);
     const birthYearObj = new Date(birthDate).getFullYear();
     if (birthYearObj > value) {
       return alert(
@@ -112,13 +140,20 @@ const Education = () => {
       );
     } else {
       setFormData((prevFormData) => {
-        const newEducations = [...prevFormData.educations];
-        newEducations[index] = {
-          ...newEducations[index],
-          year: value,
+        const neweducation = [...prevFormData.education];
+        neweducation[index] = {
+          ...neweducation[index],
+          education_end_year: value,
         };
-        return { ...prevFormData, educations: newEducations };
+        return { ...prevFormData, education: neweducation };
       });
+      dispatch(
+        updateEducation({
+          index,
+          key: 'education_end_year',
+          value: value,
+        })
+      );
     }
   };
 
@@ -129,66 +164,105 @@ const Education = () => {
   };
 
   const validateForm = () => {
-    // const regex = /^[A-Za-zА-Яа-яЁё0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?]*$/;
     let newErrors = [];
-    if (formData.educations.length < 1) {
+
+    if (formData.education.length < 1) {
       setErrorClass(styles.errorInput);
       setErrorStyle(styles.errorColor);
       newErrors.push({
-        id: `education`,
+        id: 'education',
         text: errorEmpty,
       });
-    } else {
-      setErrorStyle('');
-      setErrorClass('');
     }
-    formData.educations.forEach((education, index) => {
-      const count = index + 1;
-      if (!education[`education-${count}`]) {
+
+    formData.education.forEach((education, index) => {
+      if (!education.education_level) {
         newErrors.push({
-          id: `education-${count}`,
+          id: `education_level-${index}`,
           text: errorEmpty,
         });
         setErrorStyle(styles.errorColor);
-      } else {
-        setErrorStyle('');
       }
-      education[`education-${count}`] !== 'Без образования' &&
-        ['institute', 'faculty', 'speciality'].forEach((field) => {
-          if (!education[field]) {
-            newErrors.push({
-              id: `${field}-${count}`,
-              text: ``,
-            });
-          } else if (
-            !regexLetterNumberSymbol.test(education[field]) ||
-            !regexText.test(education[field])
+
+      if (education.education_level && education.education_level !== '4') {
+        if (!education.institute_name) {
+          newErrors.push({
+            id: `institute_name-${index}`,
+            text: errorEmpty,
+          });
+        } else if (
+          !regexLetterNumberSymbol.test(education.institute_name) ||
+          !regexText.test(education.institute_name)
+        ) {
+          newErrors.push({
+            id: `institute_name-${index}`,
+            text: errorSymbol,
+          });
+        } else if (education.institute_name.length > 100) {
+          newErrors.push({
+            id: `institute_name-${index}`,
+            text: errorMaxSymbols(100),
+          });
+        }
+
+        if (!education.faculty) {
+          newErrors.push({
+            id: `faculty-${index}`,
+            text: errorEmpty,
+          });
+        } else if (
+          !regexLetterNumberSymbol.test(education.faculty) ||
+          !regexText.test(education.faculty)
+        ) {
+          newErrors.push({
+            id: `faculty-${index}`,
+            text: errorSymbol,
+          });
+        } else if (education.faculty.length > 50) {
+          newErrors.push({
+            id: `faculty-${index}`,
+            text: errorMaxSymbols(50),
+          });
+        }
+
+        if (!education.profession) {
+          newErrors.push({
+            id: `profession-${index}`,
+            text: errorEmpty,
+          });
+        } else if (
+          !regexLetterNumberSymbol.test(education.profession) ||
+          !regexText.test(education.profession)
+        ) {
+          newErrors.push({
+            id: `profession-${index}`,
+            text: errorSymbol,
+          });
+        } else if (education.profession.length > 50) {
+          newErrors.push({
+            id: `profession-${index}`,
+            text: errorMaxSymbols(50),
+          });
+        }
+
+        if (!education.education_end_year) {
+          newErrors.push({
+            id: `education_end_year-${index}`,
+            text: errorEmpty,
+          });
+        } else {
+          const currentYear = new Date().getFullYear();
+          const birthYear = new Date(birthDate).getFullYear();
+          if (
+            education.education_end_year < birthYear ||
+            education.education_end_year > currentYear + 10
           ) {
             newErrors.push({
-              id: `${field}-${count}`,
-              text: errorSymbol,
-              // text: 'Некорректное значение поля',
-            });
-          } else if (field === 'institute' && education[field].length > 100) {
-            newErrors.push({
-              id: `${field}-${count}`,
-              text: errorMaxSymbols(100),
-              // text: 'Введите не более 100 символов',
-            });
-          } else if (education[field].length > 50) {
-            newErrors.push({
-              id: `${field}-${count}`,
-              text: errorMaxSymbols(50),
-              // text: 'Введите не более 50 символов',
+              id: `education_end_year-${index}`,
+              text: errorEmpty,
             });
           }
-        });
-
-      if (
-        education[`education-${count}`] !== 'Без образования' &&
-        !education.year
-      ) {
-        newErrors.push({ id: `year-${count}`, text: errorEmpty });
+        }
       }
     });
 
@@ -202,10 +276,25 @@ const Education = () => {
     }
 
     const isValid = validateForm();
-    // const isValid = true;
-
+    // return true;
     if (isValid) {
-      dispatch(updatePage4(formData));
+      resumeStoreData.education.forEach((item, index) => {
+        let fetchData = {
+          education_level: item.education_level,
+          institute_name: item.institute_name,
+          faculty: item.faculty,
+          profession: item.profession,
+          education_end_year: item.education_end_year,
+          resume: resumeStoreData.id,
+        };
+        if (item.id !== null) {
+          dispatch(
+            patchResumeEducation({ id_resume: item.id, data: fetchData })
+          );
+        } else {
+          dispatch(postResumeEducation(fetchData));
+        }
+      });
     }
     return isValid;
   };
@@ -214,8 +303,6 @@ const Education = () => {
     if (e && e.preventDefault) {
       e.preventDefault();
     }
-    dispatch(updatePage4(formData));
-
     return true;
   };
 
@@ -226,13 +313,12 @@ const Education = () => {
   return (
     <div className={styles.form__page4}>
       <div className={styles.box}>
-        {institutes.map((count, index) => {
-          const education = formData.educations[index] || {};
+        {resumeStoreData.education.map((item, index) => {
           return (
-            <div className={styles.place} key={count} id={count}>
+            <div className={styles.place} key={index} id={index}>
               <div className={styles.radio}>
                 <div className={styles.radio__education}>
-                  {institutes.length !== 1 ? (
+                  {resumeStoreData.education.length > 1 ? (
                     <div className={styles.label__wrap}>
                       <label className={`${styles.label__title} ${errorStyle}`}>
                         Уровень образования
@@ -242,17 +328,15 @@ const Education = () => {
                         className={styles.label__btnwrap}
                         onClick={(e) => {
                           e.preventDefault();
-                          if (institutes.length > 1) {
-                            dispatch(deleteEducationPlace(count));
-                            setFormData((prevFormData) => ({
-                              ...prevFormData,
-                              educations: prevFormData.educations.filter(
-                                (_, i) => i !== index
-                              ),
-                            }));
+                          if (resumeStoreData.education.length > 1) {
+                            dispatch(deleteEducation(index));
+                            dispatch(
+                              deleteResumeEducation(
+                                resumeStoreData.education[index].id
+                              )
+                            );
                           }
                         }}
-                        disabled={institutes.length <= 1}
                       >
                         <img
                           className={styles.label__deletebtn}
@@ -269,67 +353,99 @@ const Education = () => {
                   <div className={styles.inputWrapper}>
                     {levels.map((level, levelIndex) => (
                       <FormRadio
-                        key={`${count}-${levelIndex}`}
+                        key={`education_level-${levelIndex}`}
                         label={level}
-                        idRadio={`education-${count}-${levelIndex}`}
-                        nameRadio={`education-${count}`}
-                        value={level}
-                        selectedValue={education[`education-${count}`] || ''}
-                        onChange={(value) =>
-                          handleRadioChange(`education-${count}`, value, index)
-                        }
+                        idRadio={`education_level-${index}-${levelIndex}`} // Unique ID for each radio
+                        nameRadio={`education_level-${index}`}
+                        value={levelIndex + 1}
+                        selectedValue={item.education_level} // Use the item state
+                        onChange={(value) => handleRadioChange(value, index)}
                       />
                     ))}
-                    {/* {errors.find(
-                      (error) => error.id === `education-${count}`
-                    ) && (
-                      <ErrorMessage
-                        text={
-                          errors.find(
-                            (error) => error.id === `education-${count}`
-                          ).text
-                        }
-                      />
-                    )} */}
                   </div>
                 </div>
               </div>
-              {['institute', 'faculty', 'speciality'].map((field) => (
-                <div className={styles.inputWrapper} key={field}>
-                  <FormInput
-                    id={`${field}-${count}`}
-                    label={
-                      field === 'institute'
-                        ? 'Учебное заведение'
-                        : field === 'faculty'
-                        ? 'Факультет'
-                        : 'Специальность'
-                    }
-                    type="text"
-                    inputName={field}
-                    isCleanedInput={true}
-                    disabled={disabled}
-                    value={education[field] || ''}
-                    onChange={(e) => handleInputChange(e, index)}
-                    className={
-                      errorClass
-                        ? `${errorClass}`
-                        : getErrorClass(`${field}-${count}`)
+              <div className={styles.inputWrapper}>
+                <FormInput
+                  id={`institute_name-${index}`}
+                  label={'Учебное заведение'}
+                  type="text"
+                  inputName={'institute_name'}
+                  isCleanedInput={true}
+                  disabled={disabled}
+                  value={item.institute_name}
+                  onChange={(e) => handleInputChange(e, index)}
+                  className={
+                    errorClass
+                      ? `${errorClass}`
+                      : getErrorClass(`institute_name-${index}`)
+                  }
+                />
+                {errors.find(
+                  (error) => error.id === `institute_name-${index}`
+                ) && (
+                  <ErrorMessage
+                    text={
+                      errors.find(
+                        (error) => error.id === `institute_name-${index}`
+                      ).text
                     }
                   />
-                  {errors.find((error) => error.id === `${field}-${count}`) && (
-                    <ErrorMessage
-                      text={
-                        errors.find((error) => error.id === `${field}-${count}`)
-                          .text
-                      }
-                    />
-                  )}
-                </div>
-              ))}
+                )}
+              </div>
+              <div className={styles.inputWrapper}>
+                <FormInput
+                  id={`faculty-${index}`}
+                  label={'Факультет'}
+                  type="text"
+                  inputName="faculty"
+                  isCleanedInput={true}
+                  disabled={disabled}
+                  value={item.faculty}
+                  onChange={(e) => handleInputChange(e, index)}
+                  className={
+                    errorClass
+                      ? `${errorClass}`
+                      : getErrorClass(`faculty-${index}`)
+                  }
+                />
+                {errors.find((error) => error.id === `faculty-${index}`) && (
+                  <ErrorMessage
+                    text={
+                      errors.find((error) => error.id === `faculty-${index}`)
+                        .text
+                    }
+                  />
+                )}
+              </div>
+              <div className={styles.inputWrapper}>
+                <FormInput
+                  id={`profession-${index}`}
+                  label={'Специальность'}
+                  type="text"
+                  inputName="profession"
+                  isCleanedInput={true}
+                  disabled={disabled}
+                  value={item.profession}
+                  onChange={(e) => handleInputChange(e, index)}
+                  className={
+                    errorClass
+                      ? `${errorClass}`
+                      : getErrorClass(`profession-${index}`)
+                  }
+                />
+                {errors.find((error) => error.id === `profession-${index}`) && (
+                  <ErrorMessage
+                    text={
+                      errors.find((error) => error.id === `profession-${index}`)
+                        .text
+                    }
+                  />
+                )}
+              </div>
               <div className={styles.year}>
                 <label
-                  htmlFor={`year-${count}`}
+                  htmlFor={`education_end_year-${index}`}
                   className={`${styles.year__label} ${
                     disabled && styles.year_disabled
                   }`}
@@ -339,16 +455,16 @@ const Education = () => {
                 <div className={styles.year__box}>
                   <FormSelect
                     array={years}
-                    id={`year-${count}`}
+                    id={`education_end_year-${index}`}
                     bottom={true}
                     className={
                       errorClass
                         ? `${errorClass}`
-                        : getErrorClass(`year-${count}`)
+                        : getErrorClass(`education_end_year-${index}`)
                     }
                     onChange={(value) => handleYearChange(value, index)}
                     disabled={disabled}
-                    value={education.year}
+                    value={item.education_end_year}
                     label=""
                   />
                   <Tooltip text="Если еще учитесь, укажите примерный год окончания" />

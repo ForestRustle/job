@@ -4,25 +4,65 @@ import FormButton from '@/components/UI/Form/FormButton/FormButton';
 import FormInput from '@/components/UI/Form/FormInput/FormInput';
 import FormCheckbox from '@/components/UI/Form/FormCheckbox/FormCheckbox';
 import { useDispatch, useSelector } from 'react-redux';
-import { updatePage1 } from '@/store/resumeDataSlice';
 import styles from './Profession.module.scss';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 import { regexLetterNumberSymbol, regexText, regexSalary } from '@/regex';
 import { errorMaxSymbols, errorSymbol } from '@/error';
 import { getApplicantData } from '@/store/API/accountUserSlice';
-import { getResumeDetailById, updateResumeKey } from '@/store/API/resumeSlice';
+import {
+  addCourse,
+  addEducation,
+  addExperience,
+  addLanguage,
+  addPortfolio,
+  getResumeDetailById,
+  updateResumeKey,
+} from '@/store/API/resumeSlice';
 import { useUserId } from '@/hooks/useUserId';
+import { setDay, setMonth, setYear } from '@/store/calendarSlice';
 
-const Profession = ({ resume_id }) => {
+const Profession = () => {
+  const userData = useSelector((state) => {
+    return state.accountUser.applicant;
+  });
   const dispatch = useDispatch();
-  useEffect(() => {
-    dispatch(getApplicantData(useUserId('access_token')));
-    resume_id && dispatch(getResumeDetailById(resume_id));
-  }, [dispatch]);
 
+  useEffect(() => {
+    if (userData.user.email === 'milana.mir74@internet.ru') {
+      const id_resume = 28;
+      dispatch(getResumeDetailById(id_resume));
+    }
+    dispatch(getApplicantData(useUserId('access_token')));
+  }, [dispatch]);
   const resumeStoreData = useSelector((state) => state.resume.resume);
+  useEffect(() => {
+    if (resumeStoreData.birth_date !== null) {
+      const [year, month, day] = resumeStoreData.birth_date.split('-');
+      dispatch(setDay(day));
+      dispatch(setMonth(month));
+      dispatch(setYear(year));
+    }
+  }, []);
+  useEffect(() => {
+    if (resumeStoreData.experience.length === 0) {
+      dispatch(addExperience());
+    }
+    if (resumeStoreData.language.length === 0) {
+      dispatch(addLanguage());
+    }
+    if (resumeStoreData.training.length === 0) {
+      dispatch(addCourse());
+    }
+    if (resumeStoreData.portfolio.length === 0) {
+      dispatch(addPortfolio());
+    }
+    if (resumeStoreData.education.length === 0) {
+      dispatch(addEducation());
+    }
+  }, [resumeStoreData]);
 
   const [formData, setFormData] = useState({
+    id: resumeStoreData.id || null,
     job_title: resumeStoreData.job_title || null,
     salary: resumeStoreData.salary || null,
     schedule: resumeStoreData.schedule || [],
@@ -53,7 +93,7 @@ const Profession = ({ resume_id }) => {
   };
 
   const handleCheckboxChange = (name, response) => {
-    const value = Number(response.target.value);
+    const value = response.target.value;
     setFormData((prevFormData) => {
       const currentValues = Array.isArray(prevFormData[name])
         ? prevFormData[name]
@@ -73,7 +113,7 @@ const Profession = ({ resume_id }) => {
     let newErrors = [];
 
     // Профессия
-    if (formData.job_title === null) {
+    if (!formData.job_title) {
       newErrors.push({
         id: 'job_title',
         text: '',
@@ -91,8 +131,7 @@ const Profession = ({ resume_id }) => {
         id: 'job_title',
         text: errorSymbol,
       });
-    }
-    if (formData.job_title.length > 100) {
+    } else if (formData.job_title.length > 100) {
       newErrors.push({
         id: 'job_title',
         text: errorMaxSymbols(100),
@@ -100,7 +139,7 @@ const Profession = ({ resume_id }) => {
     }
     // зарплата
     if (formData.salary !== null) {
-      if (formData.salary.trim() !== '') {
+      if (formData.salary !== '') {
         if (!regexSalary.test(formData.salary)) {
           newErrors.push({
             id: 'salary',
@@ -147,8 +186,8 @@ const Profession = ({ resume_id }) => {
   };
 
   useEffect(() => {
-    console.log(formData);
-  }, [formData]);
+    console.log(formData, errors);
+  }, [formData, errors]);
 
   return (
     <div className={styles.form__page1}>
