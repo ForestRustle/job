@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { setPage } from '@/store/pageSliceAccount';
 import { toggleAuthorization, disableAutorization } from '@/store/authorizationSlice';
 import { useRouter } from 'next/navigation';
+import Cookies from 'js-cookie';
 import styles from './AsideSteps.module.scss';
 import ModalDeleteAccount from '@/components/modals/ModalDeleteAccount/ModalDeleteAccount';
 import ModalDeleteComplete from '@/components/modals/ModalDeleteAccount/ModalDeleteComplete';
@@ -64,7 +65,10 @@ const AsideSteps = () => {
 
   const handleLogout = () => {
     localStorage.removeItem('token');
-    dispatch(disableAutorization()); // Используем disableAutorization для выхода
+    Cookies.remove('access_token');
+    Cookies.remove('refresh_token');
+    Cookies.remove('user_mode');
+    dispatch(disableAutorization());
     router.push('/');
   };
 
