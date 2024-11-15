@@ -109,7 +109,7 @@ const Security = () => {
             onChange={handleCurrentPasswordChange}
             onFocus={() => setCurrentPasswordFocused(true)}
             onBlur={() => setCurrentPasswordFocused(false)}
-            placeholder="●●●●●●●●"
+            placeholder={isChangingPassword ? '' : '●●●●●●●●'}
             className={styles.input}
             readOnly={!isChangingPassword}
             disabled={!isChangingPassword}
@@ -117,7 +117,7 @@ const Security = () => {
           {currentPasswordFocused && (
             <>
               <img
-                src="/images/form/visibility_off.svg"
+                src={showCurrentPassword ? '/images/form/visibility_on.svg' : '/images/form/visibility_off.svg'}
                 alt="toggle visibility"
                 className={styles.icon}
                 onMouseDown={(e) => e.preventDefault()}
@@ -156,7 +156,7 @@ const Security = () => {
                 {newPasswordFocused && (
                   <>
                     <img
-                      src="/images/form/visibility_off.svg"
+                      src={showNewPassword ? '/images/form/visibility_on.svg' : '/images/form/visibility_off.svg'}
                       alt="toggle visibility"
                       className={styles.icon}
                       onMouseDown={(e) => e.preventDefault()}

@@ -307,17 +307,17 @@ background-color: #0a0a0a;
 
 
 .customTooltip ul {
-  padding-left: 8px;    // Отступ от левого края для списка
+  padding-left: 8px; 
 }
 
 
 .buttonContainer {
-  display: flex; // Используем flexbox
-  align-items: center; // Выравнивание по вертикали
+  display: flex;
+  align-items: center; 
 }
 
 .changePasswordButton {
-  margin-left: 10px; // Отступ для кнопки правее поля пароля
+  margin-left: 10px; 
   background-color: transparent;
   border: none;
   color: #007bff;
@@ -336,7 +336,7 @@ background-color: #0a0a0a;
 
 
 .errorText ul {
-  list-style: none; /* Убираем стандартные маркеры списка */
+  list-style: none; 
   padding: 0;
 }
 
@@ -346,20 +346,20 @@ background-color: #0a0a0a;
 }
 
 .errorText ul li::before {
-  content: ''; /* Псевдоэлемент для отображения иконки */
+  content: ''; 
   position: absolute;
   left: -20px;
   top: 4px;
   width: 10px;
   height: 10px;
-  background-image: url('/images/form/state-error.svg'); /* Путь к вашей иконке */
-  background-size: cover; /* Иконка будет адаптироваться под размер блока */
+  background-image: url('/images/form/state-error.svg'); 
+  background-size: cover; 
 }
 
 
 .input::placeholder {
-  color: rgba(19, 19, 21, 1); // Change the color to black
-  opacity: 1; // Ensures the placeholder is fully opaque
+  color: rgba(19, 19, 21, 1);
+  opacity: 1; 
 font-size: 9.5px;
 text-align: left;
 }
