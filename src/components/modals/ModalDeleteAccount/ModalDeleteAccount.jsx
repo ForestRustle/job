@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import usePreventScroll from '../../../hooks/usePreventScroll';
 import FormCheckbox from '../../UI/Form/FormCheckbox/FormCheckbox';
 import { useUserId } from '../../../hooks/useUserId';
-import { useSelector } from 'react-redux'; // Подключаем useSelector
+import { useSelector } from 'react-redux';
 import styles from './ModalDeleteAccount.module.scss';
 
 const ModalDeleteAccount = ({ open, handleClose, handleNext, goToSupport }) => {
@@ -18,8 +18,7 @@ const ModalDeleteAccount = ({ open, handleClose, handleNext, goToSupport }) => {
   const userId = useUserId('access_token');
   const accessToken = localStorage.getItem('access_token') || document.cookie.match(/access_token=([^;]+)/)?.[1];
 
-  // Получаем значение mode из Redux хранилища
-  const mode = useSelector(state => state.mode); // Измените 'mode' на правильный путь в хранилище
+  const mode = useSelector(state => state.mode);
 
   const handleModalClose = () => {
     setShowNewPassword(false);
@@ -54,9 +53,8 @@ const ModalDeleteAccount = ({ open, handleClose, handleNext, goToSupport }) => {
       return;
     }
 
-    // Определяем тип пользователя по значению mode
     const userType = mode === true ? 'applicant' : 'employer';
-    console.log('Determined userType:', userType);  // Выводим итоговое значение типа пользователя
+    console.log('Determined userType:', userType);
 
     const baseUrl = 'https://api.test.job.akatosphere.ru';
     const deleteUrl = `${baseUrl}/${userType}/${userId}/delete/`;
@@ -134,7 +132,7 @@ const ModalDeleteAccount = ({ open, handleClose, handleNext, goToSupport }) => {
                 autoComplete="new-password"
               />
               <img
-                src="/images/form/visibility_off.svg"
+                src={showNewPassword ? '/images/form/visibility_on.svg' : '/images/form/visibility_off.svg'}
                 alt="toggle visibility"
                 className={styles.icon}
                 onClick={toggleNewPasswordVisibility}
