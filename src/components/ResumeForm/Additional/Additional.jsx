@@ -309,6 +309,7 @@ const Additional = () => {
           faculty: item.faculty,
           profession: item.profession,
           training_end_year: item.training_end_year,
+          // certificate: item.certificate,
           resume: resumeStoreData.id,
         };
         if (item.id !== null) {
@@ -342,12 +343,12 @@ const Additional = () => {
             patchResumePortfolio({
               id_resume: item.id,
               data: fetchData,
-              file: item.portfolio_link,
+              file: item.portfolio_file,
             })
           );
         } else {
           dispatch(
-            postResumePortfolio({ data: fetchData, file: item.portfolio_link })
+            postResumePortfolio({ data: fetchData, file: item.portfolio_file })
           );
         }
       });

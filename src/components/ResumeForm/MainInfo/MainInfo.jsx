@@ -505,7 +505,7 @@ const MainInfo = () => {
       salary: resumeStoreData.salary,
       schedule: resumeStoreData.schedule,
       work_format: resumeStoreData.work_format,
-
+      photo: formData.photo,
       sex: formData.sex,
       birth_date: formData.birth_date,
       only_year: formData.only_year,
@@ -535,10 +535,11 @@ const MainInfo = () => {
       );
       if (formData.id !== null) {
         dispatch(
-          patchResume({ id_resume: formData.id, data: fetchResumeData })
-        );
-        dispatch(
-          patchResumePhoto({ id_resume: formData.id, data: formData.photo })
+          patchResume({
+            id_resume: formData.id,
+            data: fetchResumeData,
+            photo: formData.photo,
+          })
         );
       } else {
         dispatch(postResume({ data: fetchResumeData, photo: formData.photo }));

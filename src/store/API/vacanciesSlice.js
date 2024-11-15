@@ -2,7 +2,6 @@ import { useCookie } from '@/hooks/useCookie';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { path } from './path';
 
-const ACCESS_TOKEN = useCookie('access_token');
 //!ниже правильная функция С учетом параметров
 export const getVacanciesList = createAsyncThunk(
   'vacancy/getVacancyListForApplicant',
@@ -11,7 +10,7 @@ export const getVacanciesList = createAsyncThunk(
       const response = await fetch(`${path}/vacancies/applicant/`, {
         headers: {
           'Content-Type': 'application/json',
-          // Authorization: `Bearer ${ACCESS_TOKEN}`,
+          // Authorization: `Bearer ${useCookie('access_token')}`,
         },
       });
       console.log('Response status:', response.status);
@@ -42,7 +41,7 @@ export const getVacanciesList = createAsyncThunk(
 //       const response = await fetch(`${path}/vacancies/applicant/`, {
 //         headers: {
 //           'Content-Type': 'application/json',
-//           // Authorization: `Bearer ${ACCESS_TOKEN}`,
+//           // Authorization: `Bearer ${useCookie('access_token')}`,
 //         },
 //       });
 //       console.log('Response status:', response.status);
@@ -72,7 +71,7 @@ export const getVacanciesListForApplicant = createAsyncThunk(
       const response = await fetch(`${path}/vacancies/applicant/?${query}`, {
         headers: {
           'Content-Type': 'application/json',
-          // Authorization: `Bearer ${ACCESS_TOKEN}`,
+          // Authorization: `Bearer ${useCookie('access_token')}`,
         },
       });
 
@@ -104,7 +103,7 @@ export const getVacancyForApplicant = createAsyncThunk(
         {
           headers: {
             'Content-Type': 'application/json',
-            // Authorization: `Bearer ${ACCESS_TOKEN}`,
+            // Authorization: `Bearer ${useCookie('access_token')}`,
           },
         }
       );
@@ -134,7 +133,7 @@ export const getVacanciesListForEmployer = createAsyncThunk(
       const response = await fetch(`${path}/vacancies/employer/`, {
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${ACCESS_TOKEN}`,
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
       });
       console.log('Response status:', response.status);
@@ -164,7 +163,7 @@ export const getVacancyForEmployer = createAsyncThunk(
         {
           headers: {
             'Content-Type': 'application/json',
-            Authorization: `Bearer ${ACCESS_TOKEN}`,
+            Authorization: `Bearer ${useCookie('access_token')}`,
           },
         }
       );
@@ -195,7 +194,7 @@ export const postVacancy = createAsyncThunk(
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${ACCESS_TOKEN}`,
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
         body: JSON.stringify(data),
       });
@@ -227,7 +226,7 @@ export const postVacancyToApplicantFavorite = createAsyncThunk(
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            Authorization: `Bearer ${ACCESS_TOKEN}`,
+            Authorization: `Bearer ${useCookie('access_token')}`,
           },
           body: JSON.stringify(data),
         }
@@ -259,7 +258,7 @@ export const patchVacancy = createAsyncThunk(
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${ACCESS_TOKEN}`,
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
         body: JSON.stringify(data),
       });
@@ -290,7 +289,7 @@ export const putVacancy = createAsyncThunk(
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${ACCESS_TOKEN}`,
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
         body: JSON.stringify(data),
       });
@@ -322,7 +321,7 @@ export const deleteAllVacancies = createAsyncThunk(
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${ACCESS_TOKEN}`,
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
       });
       console.log('Response status:', response.status);
@@ -352,7 +351,7 @@ export const deleteVacancy = createAsyncThunk(
           method: 'DELETE',
           headers: {
             'Content-Type': 'application/json',
-            Authorization: `Bearer ${ACCESS_TOKEN}`,
+            Authorization: `Bearer ${useCookie('access_token')}`,
           },
         }
       );
@@ -383,7 +382,7 @@ export const deleteVacancyFromApplicantFavorite = createAsyncThunk(
           method: 'DELETE',
           headers: {
             'Content-Type': 'application/json',
-            Authorization: `Bearer ${ACCESS_TOKEN}`,
+            Authorization: `Bearer ${useCookie('access_token')}`,
           },
         }
       );

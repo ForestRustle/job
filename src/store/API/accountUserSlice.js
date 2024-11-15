@@ -6,8 +6,6 @@ import { useUnformateTaxNumber } from '@/hooks/useUnformateTaxNumber';
 import { useFormatePhone } from '@/hooks/useFormatePhone';
 import Cookies from 'js-cookie';
 
-const ACCESS_TOKEN = useCookie('access_token');
-
 //! get
 export const getApplicantData = createAsyncThunk(
   'accountUser/getApplicantData',
@@ -94,7 +92,7 @@ export const patchApplicantData = createAsyncThunk(
         headers: {
           'Content-Type': 'application/json',
 
-          Authorization: `Bearer ${ACCESS_TOKEN}`,
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
         body: JSON.stringify(data),
       });
@@ -116,46 +114,88 @@ export const patchApplicantData = createAsyncThunk(
     }
   }
 );
-
 export const patchEmployerData = createAsyncThunk(
   'accountUser/patchEmployerData',
-  async ({ user_id, data }, thunkAPI) => {
+  async ({ user_id, data, logo }, thunkAPI) => {
     try {
       const unformattedTaxNumber = useUnformateTaxNumber(data.tux_number);
-      const response = await fetch(`${path}/employer/${user_id}/`, {
+      const sendData =
+        data.logo === null
+          ? {
+              company_name: data.company_name,
+              tux_number: unformattedTaxNumber,
+              legal_address: data.legal_address,
+              logo: data.logo,
+              url: data.url,
+              description: data.description,
+              user: {
+                email: data.user.email,
+                phone: data.user.phone,
+              },
+            }
+          : {
+              company_name: data.company_name,
+              tux_number: unformattedTaxNumber,
+              legal_address: data.legal_address,
+              url: data.url,
+              description: data.description,
+              user: {
+                email: data.user.email,
+                phone: data.user.phone,
+              },
+            };
+
+      // First request with JSON data
+      const jsonResponse = await fetch(`${path}/employer/${user_id}/`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${ACCESS_TOKEN}`,
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
-        body: JSON.stringify({
-          company_name: data.company_name,
-          tux_number: unformattedTaxNumber,
-          legal_address: data.legal_address,
-          url: data.url,
-          description: data.description,
-          user: {
-            email: data.user.email,
-            phone: data.user.phone,
-          },
-        }),
+        body: JSON.stringify(sendData),
       });
-      console.log('Response status:', response.status);
 
-      if (!response.ok) {
-        const errorText = await response.text();
+      if (!jsonResponse.ok) {
+        const errorText = await jsonResponse.text();
         const errorObject = JSON.parse(errorText);
         console.log('Error response:', errorObject);
         return thunkAPI.rejectWithValue(errorObject);
       }
-      const employerData = await response.json();
+
+      let employerData = await jsonResponse.json();
+      console.log('Data updated:', employerData);
+
+      // Second request with logo if provided
+      if (logo) {
+        const logoFormData = new FormData();
+        logoFormData.append('logo', logo);
+
+        const logoResponse = await fetch(`${path}/employer/${user_id}/`, {
+          method: 'PATCH',
+          headers: {
+            Authorization: `Bearer ${useCookie('access_token')}`,
+          },
+          body: logoFormData,
+        });
+
+        if (!logoResponse.ok) {
+          const errorText = await logoResponse.text();
+          const errorObject = JSON.parse(errorText);
+          console.log('Logo upload error:', errorObject);
+          return thunkAPI.rejectWithValue(errorObject);
+        }
+
+        employerData = await logoResponse.json();
+        console.log('Logo uploaded:', employerData);
+      }
+
       if (employerData.tux_number) {
         employerData.tux_number = useFormateTaxNumber(employerData.tux_number);
       }
       if (employerData.user.phone) {
         employerData.user.phone = useFormatePhone(employerData.user.phone);
       }
-      console.log(response, employerData);
+
       return employerData;
     } catch (error) {
       console.error('Get data error:', error);
@@ -163,6 +203,67 @@ export const patchEmployerData = createAsyncThunk(
     }
   }
 );
+// export const patchEmployerData = createAsyncThunk(
+//   'accountUser/patchEmployerData',
+//   async ({ user_id, data }, thunkAPI) => {
+//     try {
+//       const unformattedTaxNumber = useUnformateTaxNumber(data.tux_number);
+//       const sendData =
+//         data.logo === null
+//           ? {
+//               company_name: data.company_name,
+//               tux_number: unformattedTaxNumber,
+//               legal_address: data.legal_address,
+//               logo: data.logo,
+//               url: data.url,
+//               description: data.description,
+//               user: {
+//                 email: data.user.email,
+//                 phone: data.user.phone,
+//               },
+//             }
+//           : {
+//               company_name: data.company_name,
+//               tux_number: unformattedTaxNumber,
+//               legal_address: data.legal_address,
+//               url: data.url,
+//               description: data.description,
+//               user: {
+//                 email: data.user.email,
+//                 phone: data.user.phone,
+//               },
+//             };
+//       const response = await fetch(`${path}/employer/${user_id}/`, {
+//         method: 'PATCH',
+//         headers: {
+//           'Content-Type': 'application/json',
+//           Authorization: `Bearer ${useCookie('access_token')}`,
+//         },
+//         body: JSON.stringify(sendData),
+//       });
+//       console.log('Response status:', response.status);
+
+//       if (!response.ok) {
+//         const errorText = await response.text();
+//         const errorObject = JSON.parse(errorText);
+//         console.log('Error response:', errorObject);
+//         return thunkAPI.rejectWithValue(errorObject);
+//       }
+//       const employerData = await response.json();
+//       if (employerData.tux_number) {
+//         employerData.tux_number = useFormateTaxNumber(employerData.tux_number);
+//       }
+//       if (employerData.user.phone) {
+//         employerData.user.phone = useFormatePhone(employerData.user.phone);
+//       }
+//       console.log(response, employerData);
+//       return employerData;
+//     } catch (error) {
+//       console.error('Get data error:', error);
+//       return thunkAPI.rejectWithValue({ message: error.message });
+//     }
+//   }
+// );
 export const patchEmployerLogo = createAsyncThunk(
   'accountUser/patchEmployerLogo',
   async ({ user_id, data }, thunkAPI) => {
@@ -174,7 +275,7 @@ export const patchEmployerLogo = createAsyncThunk(
         headers: {
           // 'Content-Type': 'application/json',
           // 'Content-Type': 'multipart/form-data',
-          Authorization: `Bearer ${ACCESS_TOKEN}`,
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
         body: formData,
       });
@@ -211,7 +312,7 @@ export const deleteApplicantData = createAsyncThunk(
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${ACCESS_TOKEN}`,
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
         body: JSON.stringify(data),
       });
@@ -241,7 +342,7 @@ export const deleteEmployerData = createAsyncThunk(
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${ACCESS_TOKEN}`,
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
         body: JSON.stringify(data),
       });

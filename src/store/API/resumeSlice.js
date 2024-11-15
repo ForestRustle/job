@@ -2,8 +2,6 @@ import { useCookie } from '@/hooks/useCookie';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { path } from './path';
 
-const ACCESS_TOKEN = useCookie('access_token');
-
 //! PHOTO
 export const patchResumePhoto = createAsyncThunk(
   'resume/patchResumePhoto',
@@ -16,7 +14,7 @@ export const patchResumePhoto = createAsyncThunk(
         headers: {
           // 'Content-Type': 'application/json',
           // 'Content-Type': 'multipart/form-data',
-          Authorization: `Bearer ${ACCESS_TOKEN}`,
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
         body: formData,
       });
@@ -47,7 +45,7 @@ export const getResumeDetailById = createAsyncThunk(
       const response = await fetch(`${path}/resume/detail/${id_resume}/`, {
         headers: {
           'Content-Type': 'application/json',
-          // Authorization: `Bearer ${ACCESS_TOKEN}`,
+          // Authorization: `Bearer ${useCookie('access_token')}`,
         },
       });
       console.log('Response status:', response.status);
@@ -89,7 +87,7 @@ export const getResumeList = createAsyncThunk(
       const response = await fetch(`${path}/resume/list/?${queryParams}`, {
         headers: {
           'Content-Type': 'application/json',
-          // Authorization: `Bearer ${ACCESS_TOKEN}`,
+          // Authorization: `Bearer ${useCookie('access_token')}`,
         },
       });
       console.log('Response status:', response.status);
@@ -120,7 +118,7 @@ export const postResumeEducation = createAsyncThunk(
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${ACCESS_TOKEN}`,
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
         body: JSON.stringify(data),
       });
@@ -151,7 +149,7 @@ export const postResumeExperience = createAsyncThunk(
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${ACCESS_TOKEN}`,
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
         body: JSON.stringify(data),
       });
@@ -182,7 +180,7 @@ export const postResumeLanguage = createAsyncThunk(
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${ACCESS_TOKEN}`,
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
         body: JSON.stringify(data),
       });
@@ -213,7 +211,7 @@ export const postResumeLanguage = createAsyncThunk(
 //         method: 'POST',
 //         headers: {
 //           'Content-Type': 'application/json',
-//           Authorization: `Bearer ${ACCESS_TOKEN}`,
+//           Authorization: `Bearer ${useCookie('access_token')}`,
 //         },
 //         body: JSON.stringify(data),
 //       });
@@ -244,7 +242,7 @@ export const postResumePortfolio = createAsyncThunk(
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${ACCESS_TOKEN}`,
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
         body: JSON.stringify(data),
       });
@@ -271,7 +269,7 @@ export const postResumePortfolio = createAsyncThunk(
           {
             method: 'PATCH',
             headers: {
-              Authorization: `Bearer ${ACCESS_TOKEN}`,
+              Authorization: `Bearer ${useCookie('access_token')}`,
             },
             body: fileFormData,
           }
@@ -302,14 +300,39 @@ export const postResumePortfolio = createAsyncThunk(
 export const postResume = createAsyncThunk(
   'resume/postResume',
   async ({ data, photo }, thunkAPI) => {
+    const sendData =
+      data.photo === null
+        ? {
+            job_title: data.job_title,
+            salary: data.salary,
+            schedule: data.schedule,
+            work_format: data.work_format,
+            photo: data.photo,
+            sex: data.sex,
+            birth_date: data.birth_date,
+            only_year: data.only_year,
+            city: data.city,
+            remote_is_available: data.remote_is_available,
+          }
+        : {
+            job_title: data.job_title,
+            salary: data.salary,
+            schedule: data.schedule,
+            work_format: data.work_format,
+            sex: data.sex,
+            birth_date: data.birth_date,
+            only_year: data.only_year,
+            city: data.city,
+            remote_is_available: data.remote_is_available,
+          };
     try {
       const jsonResponse = await fetch(`${path}/resume/resume/`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${ACCESS_TOKEN}`,
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
-        body: JSON.stringify(data),
+        body: JSON.stringify(sendData),
       });
 
       if (!jsonResponse.ok) {
@@ -331,7 +354,7 @@ export const postResume = createAsyncThunk(
           {
             method: 'PATCH',
             headers: {
-              Authorization: `Bearer ${ACCESS_TOKEN}`,
+              Authorization: `Bearer ${useCookie('access_token')}`,
             },
             body: photoFormData,
           }
@@ -365,7 +388,7 @@ export const postResumeTraining = createAsyncThunk(
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${ACCESS_TOKEN}`,
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
         body: JSON.stringify(data),
       });
@@ -392,7 +415,7 @@ export const postResumeTraining = createAsyncThunk(
           {
             method: 'PATCH',
             headers: {
-              Authorization: `Bearer ${ACCESS_TOKEN}`,
+              Authorization: `Bearer ${useCookie('access_token')}`,
             },
             body: fileFormData,
           }
@@ -428,7 +451,7 @@ export const postResumeTraining = createAsyncThunk(
 //         method: 'POST',
 //         headers: {
 //           'Content-Type': 'application/json',
-//           Authorization: `Bearer ${ACCESS_TOKEN}`,
+//           Authorization: `Bearer ${useCookie('access_token')}`,
 //         },
 //         body: JSON.stringify(data),
 //       });
@@ -460,7 +483,7 @@ export const patchResumeDetailById = createAsyncThunk(
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${ACCESS_TOKEN}`,
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
         body: JSON.stringify(data),
       });
@@ -490,7 +513,7 @@ export const patchResumeEducation = createAsyncThunk(
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${ACCESS_TOKEN}`,
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
         body: JSON.stringify(data),
       });
@@ -520,7 +543,7 @@ export const patchResumeExperience = createAsyncThunk(
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${ACCESS_TOKEN}`,
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
         body: JSON.stringify(data),
       });
@@ -550,7 +573,7 @@ export const patchResumeLanguage = createAsyncThunk(
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${ACCESS_TOKEN}`,
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
         body: JSON.stringify(data),
       });
@@ -580,7 +603,7 @@ export const patchResumeLanguage = createAsyncThunk(
 //         method: 'PATCH',
 //         headers: {
 //           'Content-Type': 'application/json',
-//           Authorization: `Bearer ${ACCESS_TOKEN}`,
+//           Authorization: `Bearer ${useCookie('access_token')}`,
 //         },
 //         body: JSON.stringify(data),
 //       });
@@ -605,15 +628,28 @@ export const patchResumeLanguage = createAsyncThunk(
 export const patchResumePortfolio = createAsyncThunk(
   'resume/patchResumePortfolio',
   async ({ id_resume, data, file }, thunkAPI) => {
+    const sendData =
+      data.portfolio_file === null
+        ? {
+            portfolio_description: data.portfolio_description,
+            portfolio_link: data.portfolio_link,
+            portfolio_file: data.portfolio_file,
+            resume: data.id,
+          }
+        : {
+            portfolio_description: data.portfolio_description,
+            portfolio_link: data.portfolio_link,
+            resume: data.id,
+          };
     try {
       // Первый запрос для обновления данных
       const response = await fetch(`${path}/resume/portfolio/${id_resume}/`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${ACCESS_TOKEN}`,
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
-        body: JSON.stringify(data),
+        body: JSON.stringify(sendData),
       });
 
       console.log('Response status for data:', response.status);
@@ -638,7 +674,7 @@ export const patchResumePortfolio = createAsyncThunk(
           {
             method: 'PATCH',
             headers: {
-              Authorization: `Bearer ${ACCESS_TOKEN}`,
+              Authorization: `Bearer ${useCookie('access_token')}`,
             },
             body: fileFormData,
           }
@@ -667,28 +703,80 @@ export const patchResumePortfolio = createAsyncThunk(
 );
 export const patchResume = createAsyncThunk(
   'resume/patchResume',
-  async ({ id_resume, data }, thunkAPI) => {
-    console.log(data, id_resume);
+  async ({ id_resume, data, photo }, thunkAPI) => {
+    const sendData =
+      data.photo === null
+        ? {
+            job_title: data.job_title,
+            salary: data.salary,
+            schedule: data.schedule,
+            work_format: data.work_format,
+            photo: data.photo,
+            sex: data.sex,
+            birth_date: data.birth_date,
+            only_year: data.only_year,
+            city: data.city,
+            remote_is_available: data.remote_is_available,
+          }
+        : {
+            job_title: data.job_title,
+            salary: data.salary,
+            schedule: data.schedule,
+            work_format: data.work_format,
+            sex: data.sex,
+            birth_date: data.birth_date,
+            only_year: data.only_year,
+            city: data.city,
+            remote_is_available: data.remote_is_available,
+          };
     try {
-      const response = await fetch(`${path}/resume/resume/${id_resume}/`, {
+      // First request with JSON data
+      const jsonResponse = await fetch(`${path}/resume/resume/${id_resume}/`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${ACCESS_TOKEN}`,
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
-        body: JSON.stringify(data),
+        body: JSON.stringify(sendData),
       });
-      console.log('Response status:', response.status);
 
-      if (!response.ok) {
-        const errorText = await response.text();
+      if (!jsonResponse.ok) {
+        const errorText = await jsonResponse.text();
         const errorObject = JSON.parse(errorText);
         console.log('Error response:', errorObject);
         return thunkAPI.rejectWithValue(errorObject);
       }
 
-      const responseJson = await response.json();
-      console.log(response, responseJson);
+      let responseJson = await jsonResponse.json();
+      console.log('Resume updated:', responseJson);
+
+      // Second request with photo if provided
+      if (photo) {
+        const photoFormData = new FormData();
+        photoFormData.append('photo', photo);
+
+        const photoResponse = await fetch(
+          `${path}/resume/resume/${id_resume}/`,
+          {
+            method: 'PATCH',
+            headers: {
+              Authorization: `Bearer ${useCookie('access_token')}`,
+            },
+            body: photoFormData,
+          }
+        );
+
+        if (!photoResponse.ok) {
+          const errorText = await photoResponse.text();
+          const errorObject = JSON.parse(errorText);
+          console.log('Photo upload error:', errorObject);
+          return thunkAPI.rejectWithValue(errorObject);
+        }
+
+        responseJson = await photoResponse.json();
+        console.log('Photo uploaded:', responseJson);
+      }
+
       return responseJson;
     } catch (error) {
       console.error('Get data error:', error);
@@ -696,6 +784,37 @@ export const patchResume = createAsyncThunk(
     }
   }
 );
+// export const patchResume = createAsyncThunk(
+//   'resume/patchResume',
+//   async ({ id_resume, data }, thunkAPI) => {
+//     console.log(data, id_resume);
+//     try {
+//       const response = await fetch(`${path}/resume/resume/${id_resume}/`, {
+//         method: 'PATCH',
+//         headers: {
+//           'Content-Type': 'application/json',
+//           Authorization: `Bearer ${useCookie('access_token')}`,
+//         },
+//         body: JSON.stringify(data),
+//       });
+//       console.log('Response status:', response.status);
+
+//       if (!response.ok) {
+//         const errorText = await response.text();
+//         const errorObject = JSON.parse(errorText);
+//         console.log('Error response:', errorObject);
+//         return thunkAPI.rejectWithValue(errorObject);
+//       }
+
+//       const responseJson = await response.json();
+//       console.log(response, responseJson);
+//       return responseJson;
+//     } catch (error) {
+//       console.error('Get data error:', error);
+//       return thunkAPI.rejectWithValue({ message: error.message });
+//     }
+//   }
+// );
 // export const patchResumeTraining = createAsyncThunk(
 //   'resume/patchResumeTraining',
 //   async ({ id_resume, data, file }, thunkAPI) => {
@@ -704,7 +823,7 @@ export const patchResume = createAsyncThunk(
 //         method: 'PATCH',
 //         headers: {
 //           'Content-Type': 'application/json',
-//           Authorization: `Bearer ${ACCESS_TOKEN}`,
+//           Authorization: `Bearer ${useCookie('access_token')}`,
 //         },
 //         body: JSON.stringify(data),
 //       });
@@ -729,13 +848,30 @@ export const patchResume = createAsyncThunk(
 export const patchResumeTraining = createAsyncThunk(
   'resume/patchResumeTraining',
   async ({ id_resume, data, file }, thunkAPI) => {
+    const sendData =
+      file === null
+        ? {
+            institute_name: data.institute_name,
+            faculty: data.faculty,
+            profession: data.profession,
+            training_end_year: data.training_end_year,
+            certificate: file,
+            resume: data.id,
+          }
+        : {
+            institute_name: data.institute_name,
+            faculty: data.faculty,
+            profession: data.profession,
+            training_end_year: data.training_end_year,
+            resume: data.id,
+          };
     try {
       // Первый запрос для обновления данных
       const response = await fetch(`${path}/resume/training/${id_resume}/`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${ACCESS_TOKEN}`,
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
         body: JSON.stringify(data),
       });
@@ -762,7 +898,7 @@ export const patchResumeTraining = createAsyncThunk(
           {
             method: 'PATCH',
             headers: {
-              Authorization: `Bearer ${ACCESS_TOKEN}`,
+              Authorization: `Bearer ${useCookie('access_token')}`,
             },
             body: fileFormData,
           }
@@ -799,7 +935,7 @@ export const putResumeDetailById = createAsyncThunk(
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${ACCESS_TOKEN}`,
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
         body: JSON.stringify(data),
       });
@@ -829,7 +965,7 @@ export const putResumeEducation = createAsyncThunk(
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${ACCESS_TOKEN}`,
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
         body: JSON.stringify(data),
       });
@@ -859,7 +995,7 @@ export const putResumeExperience = createAsyncThunk(
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${ACCESS_TOKEN}`,
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
         body: JSON.stringify(data),
       });
@@ -889,7 +1025,7 @@ export const putResumeLanguage = createAsyncThunk(
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${ACCESS_TOKEN}`,
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
         body: JSON.stringify(data),
       });
@@ -919,7 +1055,7 @@ export const putResumePortfolio = createAsyncThunk(
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${ACCESS_TOKEN}`,
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
         body: JSON.stringify(data),
       });
@@ -949,7 +1085,7 @@ export const putResume = createAsyncThunk(
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${ACCESS_TOKEN}`,
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
         body: JSON.stringify(data),
       });
@@ -979,7 +1115,7 @@ export const putResumeTrainiing = createAsyncThunk(
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${ACCESS_TOKEN}`,
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
         body: JSON.stringify(data),
       });
@@ -1014,7 +1150,7 @@ export const deleteResumeEducation = createAsyncThunk(
           method: 'DELETE',
           headers: {
             'Content-Type': 'application/json',
-            Authorization: `Bearer ${ACCESS_TOKEN}`,
+            Authorization: `Bearer ${useCookie('access_token')}`,
           },
         }
       );
@@ -1045,7 +1181,7 @@ export const deleteResumeExperience = createAsyncThunk(
           method: 'DELETE',
           headers: {
             'Content-Type': 'application/json',
-            Authorization: `Bearer ${ACCESS_TOKEN}`,
+            Authorization: `Bearer ${useCookie('access_token')}`,
           },
         }
       );
@@ -1076,7 +1212,7 @@ export const deleteResumeLanguage = createAsyncThunk(
           method: 'DELETE',
           headers: {
             'Content-Type': 'application/json',
-            Authorization: `Bearer ${ACCESS_TOKEN}`,
+            Authorization: `Bearer ${useCookie('access_token')}`,
           },
         }
       );
@@ -1107,7 +1243,7 @@ export const deleteResumePortfolio = createAsyncThunk(
           method: 'DELETE',
           headers: {
             'Content-Type': 'application/json',
-            Authorization: `Bearer ${ACCESS_TOKEN}`,
+            Authorization: `Bearer ${useCookie('access_token')}`,
           },
         }
       );
@@ -1138,7 +1274,7 @@ export const deleteResumeTraining = createAsyncThunk(
           method: 'DELETE',
           headers: {
             'Content-Type': 'application/json',
-            Authorization: `Bearer ${ACCESS_TOKEN}`,
+            Authorization: `Bearer ${useCookie('access_token')}`,
           },
         }
       );

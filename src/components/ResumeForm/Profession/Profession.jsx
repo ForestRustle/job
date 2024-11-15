@@ -28,7 +28,6 @@ const Profession = () => {
   const dispatch = useDispatch();
 
   useEffect(() => {
-    console.log(userData.user.email);
     if (userData.user.email === 'milana.mir74@internet.ru') {
       const id_resume = 28;
       dispatch(getResumeDetailById(id_resume));
@@ -114,7 +113,7 @@ const Profession = () => {
     let newErrors = [];
 
     // Профессия
-    if (formData.job_title === null) {
+    if (!formData.job_title) {
       newErrors.push({
         id: 'job_title',
         text: '',
@@ -132,8 +131,7 @@ const Profession = () => {
         id: 'job_title',
         text: errorSymbol,
       });
-    }
-    if (formData.job_title.length > 100) {
+    } else if (formData.job_title.length > 100) {
       newErrors.push({
         id: 'job_title',
         text: errorMaxSymbols(100),
@@ -188,8 +186,8 @@ const Profession = () => {
   };
 
   useEffect(() => {
-    console.log(formData);
-  }, [formData]);
+    console.log(formData, errors);
+  }, [formData, errors]);
 
   return (
     <div className={styles.form__page1}>
