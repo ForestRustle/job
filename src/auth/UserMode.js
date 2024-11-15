@@ -1,6 +1,6 @@
 import { useUserId } from '@/hooks/useUserId';
 import { useDispatch, useSelector } from 'react-redux';
-import { useRef, useEffect } from 'react';
+import { useRef, useEffect, useState } from 'react';
 import {
   getApplicantData,
   getEmployerData,
@@ -15,16 +15,25 @@ const UserMode = () => {
   const userData = useSelector((state) => {
     return state.accountUser;
   });
-  const authorization = useSelector((state) => {
-    return state.authorization;
+  const keys = useSelector((state) => {
+    return state.autorizationAndRegistration.keys;
   });
   const dispatch = useDispatch();
-  const ACCESS_TOKEN = useCookie('access_token');
-  const REFRESH_TOKEN = useCookie('refresh_token');
-  const csrftoken = useCookie('csrftoken');
-  const user_id = useUserId('access_token');
+
+  const [user_id, setUserId] = useState(useUserId('access_token'));
 
   useEffect(() => {
+    console.log(keys);
+    if (keys) {
+      if (useCookie('access_token')) {
+        console.log(useCookie('access_token'));
+        setUserId(useUserId('access_token'));
+      }
+    }
+  }, [keys]);
+
+  useEffect(() => {
+    console.log(user_id);
     if (userData.applicant.user.email) {
       Cookies.set('user_mode', 'applicant', {
         expires: 7,
@@ -43,11 +52,7 @@ const UserMode = () => {
       dispatch(switchToEmployer());
       dispatch(switchToAutorization());
     }
-  }, [
-    userData.applicant.user.email,
-    userData.employer.user.email,
-    authorization,
-  ]);
+  }, [userData.applicant.user.email, userData.employer.user.email, user_id]);
 
   useEffect(() => {
     if (userData.employer.legal_address) {
@@ -56,8 +61,9 @@ const UserMode = () => {
   }, [userData.employer.legal_address]);
 
   useEffect(() => {
+    console.log(user_id);
     if (typeof window === 'undefined') return;
-    if (!ACCESS_TOKEN || !REFRESH_TOKEN) {
+    if (!user_id) {
       return;
     }
     dispatch(getApplicantData(user_id));
@@ -80,7 +86,7 @@ const UserMode = () => {
       dispatch(switchToEmployer());
       dispatch(switchToAutorization());
     }
-  }, [authorization, ACCESS_TOKEN, REFRESH_TOKEN, csrftoken]);
+  }, [user_id]);
 
   return null;
 };

@@ -228,7 +228,7 @@ const autorizationAndRegistrationSlice = createSlice({
       email: null,
       password: null,
     },
-    keys: {},
+    keys: false,
     responseErrors: [],
     isLoading: false,
   },
@@ -244,6 +244,9 @@ const autorizationAndRegistrationSlice = createSlice({
       if (state[`${nameKey}`] !== undefined) {
         state[`${nameKey}`] = data;
       }
+    },
+    switchToFalseKeys: (state, action) => {
+      state.keys = false;
     },
   },
   extraReducers: (builder) => {
@@ -306,10 +309,12 @@ const autorizationAndRegistrationSlice = createSlice({
     //! post authorization
     builder.addCase(postAutorizationData.fulfilled, (state, action) => {
       state.responseErrors = [];
+      state.keys = true;
       console.log('Post autorization');
     });
     builder.addCase(postAutorizationData.rejected, (state, action) => {
       state.responseErrors = [];
+
       state.responseErrors.push(action.payload);
       console.log('Fetch error to post autorization data', action.payload);
       state.autorizationData.verified = false;
@@ -317,6 +322,7 @@ const autorizationAndRegistrationSlice = createSlice({
     //! post authorization refresh
     builder.addCase(postAutorizationRefreshData.fulfilled, (state, action) => {
       state.responseErrors = [];
+      state.keys = true;
       console.log('Post autorization');
     });
     builder.addCase(postAutorizationRefreshData.rejected, (state, action) => {
@@ -327,7 +333,10 @@ const autorizationAndRegistrationSlice = createSlice({
   },
 });
 
-export const { updateAuthorizationData, updateRegistrationData } =
-  autorizationAndRegistrationSlice.actions;
+export const {
+  updateAuthorizationData,
+  updateRegistrationData,
+  switchToFalseKeys,
+} = autorizationAndRegistrationSlice.actions;
 
 export default autorizationAndRegistrationSlice.reducer;

@@ -4,6 +4,7 @@ import { path } from './path';
 import { useFormateTaxNumber } from '@/hooks/useFormateTaxNumber';
 import { useUnformateTaxNumber } from '@/hooks/useUnformateTaxNumber';
 import { useFormatePhone } from '@/hooks/useFormatePhone';
+import Cookies from 'js-cookie';
 
 const ACCESS_TOKEN = useCookie('access_token');
 
@@ -15,7 +16,7 @@ export const getApplicantData = createAsyncThunk(
       const response = await fetch(`${path}/applicant/${user_id}/`, {
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${ACCESS_TOKEN}`,
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
       });
       console.log('Response status:', response.status);
@@ -28,6 +29,12 @@ export const getApplicantData = createAsyncThunk(
       }
 
       const applicantData = await response.json();
+      Cookies.remove('user_mode');
+      Cookies.set('user_mode', 'applicant', {
+        expires: 7,
+        secure: true,
+        sameSite: 'strict',
+      });
       console.log(response, applicantData);
       return applicantData;
     } catch (error) {
@@ -44,7 +51,7 @@ export const getEmployerData = createAsyncThunk(
       const response = await fetch(`${path}/employer/${user_id}/`, {
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${ACCESS_TOKEN}`,
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
       });
       console.log('Response status:', response.status);
@@ -64,6 +71,12 @@ export const getEmployerData = createAsyncThunk(
         employerData.user.phone = useFormatePhone(employerData.user.phone);
       }
       console.log(response, employerData);
+      Cookies.remove('user_mode');
+      Cookies.set('user_mode', 'employer', {
+        expires: 7,
+        secure: true,
+        sameSite: 'strict',
+      });
       return employerData;
     } catch (error) {
       console.error('Get data error:', error);
