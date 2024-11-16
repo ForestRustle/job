@@ -5,7 +5,7 @@ const Agreement = () => {
   return (
     <div className={styles.privacyContainer}>
       <div className={styles.content}>
-        <h1 className={styles.title}>Cookie нужно заменить текст</h1>
+        <h1 className={styles.title}>Agreement нужно заменить текст</h1>
 
         <section className={styles.policySection}>
           <p className={styles.paragraph}>
