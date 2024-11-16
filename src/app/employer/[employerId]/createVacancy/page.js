@@ -51,7 +51,6 @@ const CreateVacancyPage = () => {
     const hasEmptyValues = [
       company_name,
       tux_number,
-      logo,
       legal_address,
       url,
       description,
