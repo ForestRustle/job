@@ -220,7 +220,7 @@ const AboutCompany = () => {
         patchEmployerData({
           user_id: useUserId('access_token'),
           data: formData,
-          photo: formData.logo,
+          logo: formData.logo,
         })
       );
       // if (typeof formData.logo === 'object' && formData.logo !== null) {

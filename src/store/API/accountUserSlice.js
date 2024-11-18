@@ -120,12 +120,12 @@ export const patchEmployerData = createAsyncThunk(
     try {
       const unformattedTaxNumber = useUnformateTaxNumber(data.tux_number);
       const sendData =
-        data.logo === null
+        logo === null
           ? {
               company_name: data.company_name,
               tux_number: unformattedTaxNumber,
               legal_address: data.legal_address,
-              logo: data.logo,
+              logo: logo,
               url: data.url,
               description: data.description,
               user: {
@@ -144,7 +144,7 @@ export const patchEmployerData = createAsyncThunk(
                 phone: data.user.phone,
               },
             };
-
+      console.log(sendData);
       // First request with JSON data
       const jsonResponse = await fetch(`${path}/employer/${user_id}/`, {
         method: 'PATCH',
