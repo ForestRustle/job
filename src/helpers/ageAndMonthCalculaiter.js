@@ -52,3 +52,19 @@ export const calcExp = (expYears, expMonths) => {
     return [expYears, expMonths];
   } else return [expYears, expMonths];
 };
+
+// Функция конвертации месяца в опыте из числа в строку
+export const monthConvert = (num) => {
+  if(num === 1) return "январь";
+  if(num === 2) return "февраль";
+  if(num === 3) return "март";
+  if(num === 4) return "апрель";
+  if(num === 5) return "май";
+  if(num === 6) return "июнь";
+  if(num === 7) return "июль";
+  if(num === 8) return "август";
+  if(num === 9) return "сентябрь";
+  if(num === 10) return "октябрь";
+  if(num === 11) return "ноябрь";
+  if(num === 12) return "декабрь";
+};

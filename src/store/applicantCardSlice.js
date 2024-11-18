@@ -2,7 +2,7 @@ import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
   allResumes: [],
-  currentResume: [],
+  currentResume: {},
   isLoading: true,
 };
 

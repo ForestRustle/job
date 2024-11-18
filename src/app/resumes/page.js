@@ -7,7 +7,7 @@ import ApplicantCard from "@/components/UI/ApplicantCard/ApplicantCard";
 import ResumeDescription from "@/components/UI/Descriptions/ResumeDescriptions/ResumeDescription";
 import { useDispatch, useSelector } from "react-redux";
 import { getResumeDetailById, getResumeList } from "@/store/API/resumeSlice";
-import { setIsLoading } from "@/store/applicantCardSlice";
+import { setCurrentResume, setIsLoading } from "@/store/applicantCardSlice";
 
 export default function SearchResume() {
   const dispatch = useDispatch();
@@ -17,11 +17,16 @@ export default function SearchResume() {
   const id = 28;
   // Получаем данные с бэка
   async function getData(id) {
-    await dispatch(getResumeDetailById(id)).finally(() =>
-      dispatch(setIsLoading(false))
-    );
+    await dispatch(getResumeDetailById(id))
+      .then((res) => {
+        console.log(res);
+        dispatch(setCurrentResume(res.payload));
+      })
+      .finally(() => dispatch(setIsLoading(false)));
   }
-  useEffect(() => {getData(id)}, []);
+  useEffect(() => {
+    getData(id);
+  }, []);
   // getData(id);
   const data = useSelector((state) => state.resume.resume);
 
@@ -34,10 +39,10 @@ export default function SearchResume() {
       <div className={styles.new}>Новые резюме</div>
       <div className={styles.container}>
         <aside className={styles.aside}>
-          <ApplicantCard item={data} />
+          {isLoading ? "" : <ApplicantCard />}
         </aside>
         <div className={styles.content}>
-          <ResumeDescription item={data} />
+          {isLoading ? "" : <ResumeDescription item={data} />}
         </div>
       </div>
     </main>

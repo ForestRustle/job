@@ -4,6 +4,7 @@ import { getResumeDetailById } from '@/store/API/resumeSlice';
 import styles from './ApplicantCard.module.scss';
 import { useDispatch, useSelector } from 'react-redux';
 import { calcExp, getAge, getExpPeriod, getMonthString, getYearString } from '@/helpers/ageAndMonthCalculaiter';
+import { format, schedule } from '@/helpers/formatAndScheduleCalculater';
 
 const ApplicantCard = (props) => {
    const dispatch = useDispatch();
@@ -13,7 +14,8 @@ const ApplicantCard = (props) => {
    // Получаем данные с бэка
    // dispatch(getResumeDetailById(id));
    // const data = useSelector((state) => state.resume.resume);
-   const data = props.item;
+   const data = useSelector((state) => state.resumeCard.currentResume);
+   // const data = props.item;
    console.log(data);
    //Высчитываем возраст соискателя на сегодняшний день
    const userAge = Number(getAge(data.birth_date));
