@@ -20,6 +20,7 @@ import {
 } from '@/store/authorizationSlice';
 import { postAutorizationData } from '@/store/API/autorizationAndRegistrationSlice';
 import { useCookie } from '@/hooks/useCookie';
+import ErrorBackendMessage from '@/components/UI/ErrorBackendMessage/ErrorBackendMessage';
 
 const ModalLogIn = ({ open }) => {
   usePreventScroll(open);
@@ -59,25 +60,25 @@ const ModalLogIn = ({ open }) => {
   //! ошибки сервера
   useEffect(() => {
     if (responseErrors.length > 0) {
-      const newErrors = responseErrors
-        .map((element) => {
-          const keys = Object.keys(element);
-          if (keys.length > 0) {
-            if (element[keys[0]].includes('Unexpected')) {
-              return 'Ошибка сервера. Проверьте вводимые данные';
-            } else {
-              return element[keys[0]];
-            }
-          }
-          return null;
-        })
-        .filter((error) => error !== null);
+      // const newErrors = responseErrors
+      //   .map((element) => {
+      //     const keys = Object.keys(element);
+      //     if (keys.length > 0) {
+      //       if (element[keys[0]].includes('Unexpected')) {
+      //         return 'Ошибка сервера. Проверьте вводимые данные';
+      //       } else {
+      //         return element[keys[0]];
+      //       }
+      //     }
+      //     return null;
+      //   })
+      //   .filter((error) => error !== null);
 
       setErrors((prev) => [
         ...prev,
         {
-          id: 'email',
-          text: newErrors,
+          id: 'detail',
+          text: 'Неверный логин или пароль',
         },
       ]);
 
@@ -91,7 +92,9 @@ const ModalLogIn = ({ open }) => {
   const handleInputChange = (e) => {
     const { name, value } = e.target;
 
-    const updatedErrors = errors.filter((error) => error.id !== name);
+    const updatedErrors = errors.filter(
+      (error) => error.id !== name && error.id !== 'detail'
+    );
     setErrors(updatedErrors);
 
     setFormData((prevFormData) => ({
@@ -233,6 +236,11 @@ const ModalLogIn = ({ open }) => {
         </div>
         <div className={styles.modal_wrap}>
           <form className={styles.modal_content} onSubmit={handleSubmit}>
+            {errors.find((error) => error.id === 'detail') && (
+              <ErrorBackendMessage
+                text={errors.find((error) => error.id === 'detail').text}
+              />
+            )}
             <div className={styles.inputWrapper}>
               <FormInput
                 id="email"

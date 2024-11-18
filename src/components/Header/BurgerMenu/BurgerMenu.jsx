@@ -28,7 +28,8 @@ const BurgerMenu = () => {
   const pathname = usePathname();
   const dispatch = useDispatch();
 
-  const isEmployerAuthorizate = pathname.includes('employer');
+  const isEmployerAuthorizate =
+    pathname.includes('employer') || pathname.includes('resumes');
   const employerMenuItems = [
     'О компании',
     'Вакансии компании',
