@@ -9,11 +9,13 @@ import ResponseModalForEmployer from '@/components/Response/ResponseModalForEmpl
 const ResumeDescription = () => {
    const [showResponseModalAccount, setShowResponseModalAccount] = useState(false);
 
+   // Получаем данные с бэка (сейчас исп моковые)
+   // const data = resumeData[0];
+   const data = useSelector((state) => state.resume.resume);
+
    const getAge = (birthDate) => Math.floor((new Date() - new Date(birthDate).getTime()) / 3.15576e+10);
    const getExpPeriod = (start, end) => Math.floor(end - start);
-   // Получаем данные с бэка (сейчас исп моковые)
-   const data = resumeData[0];
-   // const exp = '1-3 года';
+
    //Высчитываем возраст соискателя на сегодняшний день
    const userAge = Number(getAge(data.birth_date));
    // Назначаем функции для склонения слов год и месяц в отображении опыта работы
