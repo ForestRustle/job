@@ -5,67 +5,20 @@ import { useSelector, useDispatch } from 'react-redux';
 import styles from './ResumeDescription.module.scss';
 import { resumeData } from '@/components/Account/CompanyVacancies/MockData';
 import ResponseModalForEmployer from '@/components/Response/ResponseModalForEmployer/ResponseModalForEmployer';
+import { calcExp, getAge, getExpPeriod, getMonthString, getYearString } from '@/helpers/ageAndMonthCalculaiter';
 
-const ResumeDescription = () => {
+const ResumeDescription = (props) => {
    const [showResponseModalAccount, setShowResponseModalAccount] = useState(false);
 
-   // Получаем данные с бэка (сейчас исп моковые)
-   // const data = resumeData[0];
-   const data = useSelector((state) => state.resume.resume);
-
-   const getAge = (birthDate) => Math.floor((new Date() - new Date(birthDate).getTime()) / 3.15576e+10);
-   const getExpPeriod = (start, end) => Math.floor(end - start);
+   const data = props.item;
 
    //Высчитываем возраст соискателя на сегодняшний день
    const userAge = Number(getAge(data.birth_date));
-   // Назначаем функции для склонения слов год и месяц в отображении опыта работы
-   const getYearString = (x) => {
-      const count = x 
-      let result = "";
-
-      if(count >= 10 && count <= 20) {
-         result = "лет";
-         return result
-      }else {
-         const count = x % 10;
-         result = "";
-         if(count === 1) result = "год";
-         else {
-            if(count > 1 && count <= 4) result = "года";
-            else result = "лет";
-         }
-      return result
-   };
-      }
-      
-   const getMonthString = (x) => {
-      const count = x % 10;
-      let result = "";
-      if(count === 1) result = "месяц";
-      else {
-         if(count > 1 && count <= 4) result = "месяца";
-         else result = "месяцев";
-      }
-      return result
-   };
 
    // Получаем года и месяцы опыта с округлением в меньшую сторону(в том числе отрицательные значения)
-   let expYears = Number(getExpPeriod(data.experience.start_year, data.experience.end_year));
-   let expMonths = Number(getExpPeriod(data.experience.start_mont, data.experience.end_month));
-   // Высчитываем опыт
-   const calcExp = (expYears, expMonths) => {
-      if(expMonths <= 0) {
-         expYears --;
-         expMonths = 12 + expMonths;
-         if(expMonths === 12) {
-            expYears ++;
-            expMonths = 0;
-            return [expYears, expMonths]
-         }
-         return [expYears, expMonths];
-      }
-      else return [expYears, expMonths];
-   }
+   let expYears = Number(getExpPeriod(data.experience[0].start_year, data.experience[0].end_year));
+   let expMonths = Number(getExpPeriod(data.experience[0].start_month, data.experience[0].end_month));
+
    //Создаём валидные строки для отображения возраста и опыта
    let currentExpYear = calcExp(expYears, expMonths)[0] + " " + getYearString(calcExp(expYears, expMonths)[0]);
    let currentExpMonth = calcExp(expYears, expMonths)[1] + " " + getMonthString(expMonths);

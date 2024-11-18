@@ -1,8 +1,13 @@
+
+
+// Функция для рассчёта возраста по дате рождения
 export const getAge = (birthDate) =>
   Math.floor((new Date() - new Date(birthDate).getTime()) / 3.15576e10);
 
+// Функции для рассчёта опыта по данным с бэка
 export const getExpPeriod = (start, end) => Math.floor(end - start);
 
+// Функция для склонения слова "год" в отображении опыта работы
 export const getYearString = (x) => {
   const count = x;
   let result = "";
@@ -22,6 +27,7 @@ export const getYearString = (x) => {
   }
 };
 
+// Функция для склонения слова "месяц" в отображении опыта работы
 export const getMonthString = (x) => {
   const count = x % 10;
   let result = "";
@@ -33,6 +39,7 @@ export const getMonthString = (x) => {
   return result;
 };
 
+// Функция для рассчёта опыта (года и месяцы)
 export const calcExp = (expYears, expMonths) => {
   if (expMonths <= 0) {
     expYears--;
