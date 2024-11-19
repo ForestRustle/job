@@ -29,7 +29,7 @@ const ResumeDescription = () => {
 
   // const data = useSelector((state) => state.resume.resume);
   const data = useSelector((state) => state.resumeCard.currentResume);
-  const exp = data.experience;
+  // Для отображения начальных данных опыта на карточке используем первый из указанных в массиве объектов с опытом(или высчитать все и сложить?!)
   const experience = data.experience[0];
 
   //Высчитываем возраст соискателя на сегодняшний день
@@ -89,6 +89,12 @@ const ResumeDescription = () => {
                 Опыт работы: {expString}
               </p>
             </div>
+            <button className={styles.card__info__btn} onClick={() => setShowResponseModalAccount(true)}>Пригласить</button>
+            {showResponseModalAccount && (
+               <ResponseModalForEmployer
+                  onClose={() => setShowResponseModalAccount(false)}
+               />
+            )}
           </div>
         </div>
       </div>
