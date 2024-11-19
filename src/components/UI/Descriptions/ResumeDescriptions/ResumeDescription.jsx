@@ -17,7 +17,11 @@ import {
   format,
   schedule,
 } from "@/helpers/formatAndScheduleCalculater";
-import Link from "next/link";
+import {
+  educationLevel,
+  languageLevel,
+  languageName,
+} from "@/helpers/educationAndLanguageCalculater";
 
 const ResumeDescription = () => {
   const [showResponseModalAccount, setShowResponseModalAccount] =
@@ -182,7 +186,6 @@ const ResumeDescription = () => {
             <span className={styles.smallBox__header__period}></span>
           </div>
           {data.training.map((item) => {
-            //faculty  certificate institute_name  profession  training_end_year
             return (
               <div className={styles.smallBox__content} key={item.id}>
                 <div className={styles.smallBox__content__str}>
@@ -201,7 +204,7 @@ const ResumeDescription = () => {
                     <a
                       className={styles.smallBox__content__exp__link}
                       href="#"
-                     //  href={item.certificate}
+                      //  href={item.certificate}
                     >
                       Посмотреть сертификат
                     </a>
@@ -213,55 +216,95 @@ const ResumeDescription = () => {
         </div>
         <div className={styles.smallBox}>
           <div className={styles.smallBox__header}>
-            <h2 className={styles.smallBox__header__title}>Опыт работы</h2>
+            <h2 className={styles.smallBox__header__title}>Образование</h2>
             <span className={styles.smallBox__header__period}></span>
           </div>
-          {data.experience.map((item) => {
+          {data.education.map((item) => {
             return (
               <div className={styles.smallBox__content} key={item.id}>
                 <div className={styles.smallBox__content__str}>
                   <p className={styles.smallBox__content__str__title}>
-                    {expPeriodToString(item, monthConvert)}
+                    {item.education_end_year}
                   </p>
                   <div className={styles.smallBox__content__exp}>
                     <div className={styles.smallBox__content__exp__header}>
                       <p className={styles.smallBox__content__exp__title}>
-                        {item.company_name}
+                        {item.institute_name}
                       </p>
                       <p className={styles.smallBox__content__exp__txt}>
+                        {educationLevel(item.education_level)}
+                      </p>
+                    </div>
+                    <div className={styles.smallBox__content__exp__main}>
+                      <p className={styles.smallBox__content__exp__main__title}>
+                        Факультет
+                      </p>
+                      <p className={styles.smallBox__content__exp__main__txt}>
+                        {item.faculty}
+                      </p>
+                    </div>
+                    <div className={styles.smallBox__content__exp__main}>
+                      <p className={styles.smallBox__content__exp__main__title}>
+                        Специальность
+                      </p>
+                      <p className={styles.smallBox__content__exp__main__txt}>
                         {item.profession}
                       </p>
                     </div>
-                    {item.responsibility !== "" ? (
-                      <div className={styles.smallBox__content__exp__main}>
-                        <p
-                          className={styles.smallBox__content__exp__main__title}
-                        >
-                          Обязанности
-                        </p>
-                        <p className={styles.smallBox__content__exp__main__txt}>
-                          {item.responsibility}
-                        </p>
-                      </div>
-                    ) : (
-                      ""
-                    )}
-                    {item.achievements !== "" ? (
-                      <div className={styles.smallBox__content__exp__main}>
-                        <p
-                          className={styles.smallBox__content__exp__main__title}
-                        >
-                          Достижения
-                        </p>
-                        <p className={styles.smallBox__content__}>
-                          {item.achievements}
-                        </p>
-                      </div>
-                    ) : (
-                      ""
-                    )}
                   </div>
                 </div>
+              </div>
+            );
+          })}
+        </div>
+        <div className={styles.smallBox}>
+          <div className={styles.smallBox__header}>
+            <h2 className={styles.smallBox__header__title}>Владение языками</h2>
+            <span className={styles.smallBox__header__period}></span>
+          </div>
+          {data.language.map((item) => {
+            return (
+              <div className={styles.smallBox__content} key={item.id}>
+                <div className={styles.smallBox__content__str}>
+                  <div className={styles.smallBox__content__exp}>
+                    <div className={styles.smallBox__content__exp__header}>
+                      <p className={styles.smallBox__content__exp__title}>
+                        {languageName(item.language)}
+                      </p>
+                      <p className={styles.smallBox__content__exp__txt}>
+                        {languageLevel(item.language_level)}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className={styles.smallBox}>
+          <div className={styles.smallBox__header}>
+            <h2 className={styles.smallBox__header__title}>Портфолио</h2>
+            <span className={styles.smallBox__header__period}></span>
+          </div>
+          {data.portfolio.map((item) => {
+            //portfolio :
+            // id: 15
+            // portfolio_description: "Образование: медицинское образование в области лечебного дела, специализация в эндокринологии и гинекологии. Опыт работы: диагностика и лечение гормональных нарушений, ведение пациентов с репродуктивными проблемами. подтвержденные квалификации в эндокринологии и гинекологии, участие в профессиональных конференциях."
+            // portfolio_file: "http://api.test.job.akatosphere.ru/media/%D0%9F%D0%BE%D1%80%D1%82%D1%84%D0%BE%D0%BB%D0%B8%D0%BE_1_ln8bY1U.pdf"
+            // portfolio_link: "https://github.com"
+            // resume: 28
+            return (
+              <div className={styles.smallBox__container} key={item.id}>
+                <p className={styles.smallBox__container__txt}>{item.portfolio_description}</p>
+                <a
+                  className={styles.smallBox__link}
+                  href="#"
+                  //  href={item.portfolio_link}
+                  //  href={item.portfolio_file}
+                >
+                  Ссылка на портфолио
+                </a>
               </div>
             );
           })}

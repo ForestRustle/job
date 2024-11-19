@@ -23,6 +23,7 @@ export const schedule = (arr) => {
    return newSchedule;
  };
 
+ // Функция для отображения временного периода опыта строкой
 export const expPeriodToString = (item, monthConvert) => {
   const monthStart =  monthConvert(item.start_month);
   const yearStart = item.start_year;
