@@ -8,6 +8,8 @@ import ResumeDescription from "@/components/UI/Descriptions/ResumeDescriptions/R
 import { useDispatch, useSelector } from "react-redux";
 import { getResumeDetailById, getResumeList } from "@/store/API/resumeSlice";
 import { setCurrentResume, setIsLoading } from "@/store/applicantCardSlice";
+import ResumeCardSkeleton from "@/components/UI/CardSkeletons/resumeCardSkeletons";
+import ResumeDescriptionSkeleton from "@/components/UI/CardSkeletons/resumeDescriptionSkeletons";
 
 export default function SearchResume() {
   const dispatch = useDispatch();
@@ -35,15 +37,13 @@ export default function SearchResume() {
       <div className={styles.filter}>
         <Filter isBig={true} forResume={true} />
       </div>
-      
-      
-      {/* <div className={styles.new}>Новые резюме</div> */}
+      <div className={styles.new}>Новые резюме</div>
       <div className={styles.container}>
         <aside className={styles.aside}>
-          {isLoading ? "" : <ApplicantCard />}
+          {isLoading ? <ResumeCardSkeleton /> : <ApplicantCard />}
         </aside>
         <div className={styles.content}>
-          {isLoading ? "" : <ResumeDescription item={data} />}
+          {isLoading ?  <ResumeDescriptionSkeleton /> : <ResumeDescription />}
         </div>
       </div>
     </main>
