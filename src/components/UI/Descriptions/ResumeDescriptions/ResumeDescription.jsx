@@ -202,7 +202,7 @@ const ResumeDescription = () => {
                       </p>
                     </div>
                     <a
-                      className={styles.smallBox__content__exp__link}
+                      className={styles.smallBox__link}
                       href="#"
                       //  href={item.certificate}
                     >
@@ -281,22 +281,17 @@ const ResumeDescription = () => {
             );
           })}
         </div>
-
         <div className={styles.smallBox}>
           <div className={styles.smallBox__header}>
             <h2 className={styles.smallBox__header__title}>Портфолио</h2>
             <span className={styles.smallBox__header__period}></span>
           </div>
           {data.portfolio.map((item) => {
-            //portfolio :
-            // id: 15
-            // portfolio_description: "Образование: медицинское образование в области лечебного дела, специализация в эндокринологии и гинекологии. Опыт работы: диагностика и лечение гормональных нарушений, ведение пациентов с репродуктивными проблемами. подтвержденные квалификации в эндокринологии и гинекологии, участие в профессиональных конференциях."
-            // portfolio_file: "http://api.test.job.akatosphere.ru/media/%D0%9F%D0%BE%D1%80%D1%82%D1%84%D0%BE%D0%BB%D0%B8%D0%BE_1_ln8bY1U.pdf"
-            // portfolio_link: "https://github.com"
-            // resume: 28
             return (
               <div className={styles.smallBox__container} key={item.id}>
-                <p className={styles.smallBox__container__txt}>{item.portfolio_description}</p>
+                <p className={styles.smallBox__container__txt}>
+                  {item.portfolio_description}
+                </p>
                 <a
                   className={styles.smallBox__link}
                   href="#"
@@ -308,6 +303,16 @@ const ResumeDescription = () => {
               </div>
             );
           })}
+        </div>
+
+        <div className={styles.smallBox}>
+          <div className={styles.smallBox__header}>
+            <h2 className={styles.smallBox__header__title}>О себе</h2>
+            <span className={styles.smallBox__header__period}></span>
+          </div>
+          <div className={styles.smallBox__container}>
+            <p className={styles.smallBox__container__txt}>{data.about_self}</p>
+          </div>
         </div>
       </div>
 
