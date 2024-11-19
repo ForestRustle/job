@@ -90,20 +90,8 @@ const ResumeDescription = () => {
               </p>
             </div>
           </div>
-          <button
-            className={styles.card__info__btn}
-            onClick={() => setShowResponseModalAccount(true)}
-          >
-            Пригласить
-          </button>
-          {showResponseModalAccount && (
-            <ResponseModalForEmployer
-              onClose={() => setShowResponseModalAccount(false)}
-            />
-          )}
         </div>
       </div>
-
       <div className={styles.card__description}>
         <div className={styles.smallBox}>
           <div className={styles.smallBox__header}>
@@ -304,7 +292,6 @@ const ResumeDescription = () => {
             );
           })}
         </div>
-
         <div className={styles.smallBox}>
           <div className={styles.smallBox__header}>
             <h2 className={styles.smallBox__header__title}>О себе</h2>
@@ -315,7 +302,6 @@ const ResumeDescription = () => {
           </div>
         </div>
       </div>
-
       {/* <button onClick={() => setShowResponseModalAccount(true)}>
                SearchResume
             </button>

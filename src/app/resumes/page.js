@@ -35,8 +35,9 @@ export default function SearchResume() {
       <div className={styles.filter}>
         <Filter isBig={true} forResume={true} />
       </div>
-
-      <div className={styles.new}>Новые резюме</div>
+      
+      
+      {/* <div className={styles.new}>Новые резюме</div> */}
       <div className={styles.container}>
         <aside className={styles.aside}>
           {isLoading ? "" : <ApplicantCard />}
