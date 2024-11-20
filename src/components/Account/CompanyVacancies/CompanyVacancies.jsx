@@ -4,7 +4,6 @@ import React, { useEffect, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import styles from "./CompanyVacancies.module.scss";
 import Link from "next/link";
-import VacancyCard from "@/components/UI/VacancyCard/VacancyCard";
 import {
   setActiveVacancies,
   setAllVacancies,
@@ -21,6 +20,7 @@ import {
   getVacanciesListForEmployer,
 } from "@/store/API/vacanciesSlice";
 import VacansyCompanyCardSkeleton from "@/components/UI/VacancyCard/Skelertons/VacancyCompanyCardSkeletons";
+import VacancyCard from "@/components/UI/VacancyCard/VacancyCard";
 
 const CompanyVacancies = () => {
   const dispatch = useDispatch();

@@ -2,11 +2,9 @@
 import EmployerCard from '@/components/UI/EmployerCard/EmployerCard';
 import styles from './page.module.scss';
 import Nav from '@/components/Nav/Nav';
-import { vacanciesData } from '@/components/Account/CompanyVacancies/MockData';
 import VacancieDescription from '@/components/UI/Descriptions/VacancieDescription/VacancieDescription';
 import { useDispatch, useSelector } from 'react-redux';
 import { useEffect, useState } from 'react';
-import ResumeDescription from '@/components/UI/Descriptions/ResumeDescriptions/ResumeDescription';
 import { getVacanciesList } from '@/store/API/vacanciesSlice';
 
 export default function Favorites() {
