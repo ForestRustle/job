@@ -123,18 +123,6 @@
                display: flex;
                @include  flex(column, flex-start, flex-start);
                gap: 16px;
-               // .smallBox__content__center__firstItem {
-               //    width: 202px;
-               //    height: 16px;
-               //    border-radius: 100px;
-               //    background: $colorSceletonItem;
-               // }
-               // .smallBox__content__center__secondItem {
-               //    width: 151px;
-               //    height: 16px;
-               //    border-radius: 100px;
-               //    background: $colorSceletonItem;
-               // }
                .smallBox__content__center__longItem {
                   width: 597px;
                   height: 16px;

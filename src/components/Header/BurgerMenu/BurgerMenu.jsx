@@ -4,9 +4,9 @@ import React from 'react';
 import styles from './BurgerMenu.module.scss';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { setPage } from '@/store/pageSliceAccount';
-import { toggleAuthorization } from '@/store/authorizationSlice';
+import { disableAutorization, toggleAuthorization } from '@/store/authorizationSlice';
 import { toggleIsBurgerMenuOpen } from '@/store/headerSlice';
 import {
   linkHrefApplicantAboutEmployer,
@@ -23,11 +23,12 @@ import {
   linkHrefVacancies,
   linkHrefVacanciesFilter,
 } from '@/Links';
+import Cookies from 'js-cookie';
 
 const BurgerMenu = () => {
   const pathname = usePathname();
   const dispatch = useDispatch();
-
+  
   const isEmployerAuthorizate =
     pathname.includes('employer') || pathname.includes('resumes');
   const employerMenuItems = [
@@ -56,7 +57,11 @@ const BurgerMenu = () => {
     // Для перехода на нужную страницу назначаем шаг или отменяем авторизацию
     let step = 0;
     if (item === 'Выйти') {
-      dispatch(toggleAuthorization());
+      localStorage.removeItem('token');
+      Cookies.remove('access_token');
+      Cookies.remove('refresh_token');
+      Cookies.remove('user_mode');
+      dispatch(disableAutorization());
     }
     if (isEmployerAuthorizate) {
       if (item === 'Вакансии компании') step = 1;
@@ -77,7 +82,7 @@ const BurgerMenu = () => {
   return (
     <ul className={styles.container}>
       {currentMenuItems.map((item, index) => {
-        // Находим индекс элимента массива без значения для отрисовки разделительной черты
+        // Находим индекс элемента массива без значения для отрисовки разделительной черты
         const intervalItem = currentMenuItems.length - 2;
         // По условию назначаем путь для ссылки (работодатель/соискатель)
         let createURL = (item) => {
