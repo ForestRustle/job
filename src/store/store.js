@@ -30,6 +30,7 @@ import resumeApiSlice from './API/resumeApiSlice';
 import vacanciesSlice from './API/vacanciesSlice';
 import languageSlice from './languageSlice';
 import resumeSlice from './API/resumeSlice';
+import applicantCardSlice from './applicantCardSlice';
 
 export const store = configureStore({
   reducer: {
@@ -66,6 +67,8 @@ export const store = configureStore({
     vacancies: vacanciesSlice,
     language: languageSlice,
     resume: resumeSlice,
+
+    resumeCard: applicantCardSlice,
   },
 
   devTools: true,
