@@ -5,12 +5,12 @@ import { path } from './path';
 //!ниже правильная функция С учетом параметров
 export const getVacanciesList = createAsyncThunk(
   'vacancy/getVacancyListForApplicant',
-  async (params, thunkAPI) => {
+  async ( thunkAPI) => {
     try {
       const response = await fetch(`${path}/vacancies/applicant/`, {
         headers: {
           'Content-Type': 'application/json',
-          // Authorization: `Bearer ${useCookie('access_token')}`,
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
       });
       console.log('Response status:', response.status);
