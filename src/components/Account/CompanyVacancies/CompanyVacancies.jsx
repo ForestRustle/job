@@ -20,7 +20,7 @@ import {
   getVacanciesListForEmployer,
 } from "@/store/API/vacanciesSlice";
 import VacansyCompanyCardSkeleton from "@/components/UI/VacancyCard/Skelertons/VacancyCompanyCardSkeletons";
-import VacancyCard from "@/components/UI/VacancyCard/VacancyCard";
+import VacancyCard from "@/components/UI/VacancyCard/VacancyCard.js";
 
 const CompanyVacancies = () => {
   const dispatch = useDispatch();
