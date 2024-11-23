@@ -1,40 +1,42 @@
-'use client';
-import { configureStore } from '@reduxjs/toolkit';
+"use client";
+import { configureStore } from "@reduxjs/toolkit";
 
-import autorizationAndRegistrationSlice from './API/autorizationAndRegistrationSlice';
-import CompanyVacanciesSlice from './CompanyVacanciesSlice';
-import aboutSlice from './aboutSlice';
-import accountApplicantDataSlice from './accountApplicantDataSlice';
-import accountEmployerDataSlice from './accountEmployerDataSlice';
-import addressSlice from './addressSlice';
-import authorizationSlice from './authorizationSlice';
-import calendarSlice from './calendarSlice';
-import UserChatsSlice from './chatsSlice';
-import cityAndRegionSlice from './cityAndRegionSlice';
-import educationPlaceSlice from './educationPlaceSlice';
-import favPageSlice from './favPageSlice';
-import formDataSlice from './formDataSlice';
-import formSlice from './formSlice';
-import headerSlice from './headerSlice';
-import modalSlice from './modalSlice';
-import modeSlice from './modeSlice';
-import pageSlice from './pageSlice';
-import pageReducer from './pageSliceAccount';
-import progressSlice from './progressSlice';
-import registrationSlice from './registrationSlice';
-import resumeDataSlice from './resumeDataSlice';
-import vacancyDataReducer from './vacancyDataSlice';
-import workPlaceSlice from './workPlaceSlice';
-import accountUserSlice from './API/accountUserSlice';
-import resumeApiSlice from './API/resumeApiSlice';
-import vacanciesSlice from './API/vacanciesSlice';
-import languageSlice from './languageSlice';
-import resumeSlice from './API/resumeSlice';
+import accountUserSlice from "./API/accountUserSlice";
+import autorizationAndRegistrationSlice from "./API/autorizationAndRegistrationSlice";
+import restorePasswordReducer from "./API/restorePasswordSlice";
+import resumeApiSlice from "./API/resumeApiSlice";
+import resumeSlice from "./API/resumeSlice";
+import vacanciesSlice from "./API/vacanciesSlice";
+import CompanyVacanciesSlice from "./CompanyVacanciesSlice";
+import aboutSlice from "./aboutSlice";
+import accountApplicantDataSlice from "./accountApplicantDataSlice";
+import accountEmployerDataSlice from "./accountEmployerDataSlice";
+import addressSlice from "./addressSlice";
+import authorizationSlice from "./authorizationSlice";
+import calendarSlice from "./calendarSlice";
+import UserChatsSlice from "./chatsSlice";
+import cityAndRegionSlice from "./cityAndRegionSlice";
+import educationPlaceSlice from "./educationPlaceSlice";
+import favPageSlice from "./favPageSlice";
+import formDataSlice from "./formDataSlice";
+import formSlice from "./formSlice";
+import headerSlice from "./headerSlice";
+import languageSlice from "./languageSlice";
+import modalSlice from "./modalSlice";
+import modeSlice from "./modeSlice";
+import pageSlice from "./pageSlice";
+import pageReducer from "./pageSliceAccount";
+import progressSlice from "./progressSlice";
+import registrationSlice from "./registrationSlice";
+import resumeDataSlice from "./resumeDataSlice";
+import vacancyDataReducer from "./vacancyDataSlice";
+import workPlaceSlice from "./workPlaceSlice";
 
 export const store = configureStore({
   reducer: {
     mode: modeSlice,
     authorization: authorizationSlice,
+    restorePassword: restorePasswordReducer,
     page: pageSlice,
     progress: progressSlice,
     modal: modalSlice,

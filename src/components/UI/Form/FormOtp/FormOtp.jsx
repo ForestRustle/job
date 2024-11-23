@@ -1,21 +1,21 @@
-'use client';
-import styles from './FormOtp.module.scss';
-import { useState, useEffect } from 'react';
-import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
-import { regexSalary } from '@/regex';
+"use client";
+import ErrorMessage from "@/components/UI/ErrorMessage/ErrorMessage";
+import { regexSalary } from "@/regex";
+import { useState } from "react";
+import styles from "./FormOtp.module.scss";
 
 function FormOtp({ value, inputName, onChange, className }) {
-  const [inputValue, setInputValue] = useState(value || '');
+  const [inputValue, setInputValue] = useState(value || "");
   const [errors, setErrors] = useState([]);
 
   const handleInputChange = (e) => {
     let newValue = e.target.value.trim();
     const trimmedValue = newValue.trim();
-    if (trimmedValue === '') {
+    if (trimmedValue === "") {
       newValue = newValue.trim();
     }
     if (!regexSalary.test(newValue)) {
-      newValue = '';
+      newValue = "";
     }
     if (newValue.length > 4) {
       newValue = newValue.slice(0, 4);
@@ -23,7 +23,7 @@ function FormOtp({ value, inputName, onChange, className }) {
 
     setInputValue(newValue);
 
-    if (typeof onChange === 'function') {
+    if (typeof onChange === "function") {
       onChange({
         target: {
           name: inputName,
