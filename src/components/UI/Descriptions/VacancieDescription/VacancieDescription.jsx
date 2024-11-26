@@ -1,29 +1,46 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import styles from "./VacancieDescription.module.scss";
-import { vacanciesData } from "@/components/Account/CompanyVacancies/MockData";
 import ResponseModalForAccount from "@/components/Response/ResponseModalForAccount/ResponseModalForAccount";
 import { format, schedule } from "@/helpers/formatAndScheduleCalculater";
+import { getYearString } from "@/helpers/ageAndMonthCalculaiter";
+import { getVacancyForApplicant, setIsLoading } from "@/store/API/vacanciesSlice";
+import { setCurrentId } from "@/store/favPageSlice";
 
 const VacancieDescription = () => {
+  const dispatch = useDispatch();
   const [showResponseModalAccount, setShowResponseModalAccount] =
     useState(false);
-  const currentCardId = useSelector((state) => state.favPage.currentId);
-  // const currentCardId = useSelector(state => state.favPage.currentId);
-  // const dataItem = currentCardId? vacanciesData.filter(el => el.id === currentCardId) : [];   //для поиска через id
-  // const data = props.data;
+  const currentCardIndex = useSelector((state) => state.favPage.currentIndex);
   const list = useSelector((state) => state.vacancies.vacanciesList);
-  const dataItem = currentCardId ? list[currentCardId] : list[0];
 
-  const data = dataItem;
-  console.log(data);
-  const exp = "1-3 года";
-  const dataSchedule = data.work_schedule;
-  const dataFormat = data.work_format;
+  // const data = currentCardIndex ? list[currentCardIndex] : list[0];
+  const data = list[currentCardIndex];
+  console.log(data);  
+  // no_experience qualification_requirements  responsibilities  is_favorited conditions  created_at description education_level
+  // language.language  language.language_level
 
-  console.log(schedule(data.work_schedule), format(data.work_format));
+  // const id = data.id;
+  // console.log(id);
+  // const currentCardId = useSelector((state) => state.favPage.currentId);
+  // console.log(currentCardId);
+
+  // useEffect(() => {
+    // dispatch(setCurrentId(id));
+    // dispatch(getVacancyForApplicant(id));
+    // dispatch(setIsLoading(false));
+  // }, []);
+
+  // useEffect(() => {
+  //   dispatch(getVacancyForApplicant(currentCardId));
+  // }, [currentCardId])
+  // dispatch(getVacancyForApplicant(currentCardId));
+  // const currentVacancy = useSelector((state) => state.vacancies.vacancy);
+  // console.log(currentVacancy);
+  
+  const exp = `${data.experience_from}-${data.experience_to} ${getYearString(data.experience_to)}`;
 
   return (
     <div className={styles.card}>
@@ -31,12 +48,13 @@ const VacancieDescription = () => {
         <div className={styles.card__info__head}>
           <div className={styles.title}>
             <h3 className={styles.title__position}>{data.position}</h3>
-            <div className={styles.title__logo}>
+            <a className={styles.title__logo} href="#">
               <img
                 className={styles.title__logo__img}
                 src={`${data.employer.logo}`}
                 alt="logo"
               />
+
               <p className={styles.title__logo__company}>
                 {data.employer.company_name}
               </p>
@@ -45,7 +63,7 @@ const VacancieDescription = () => {
                 src="/images/card/chevron.svg"
                 alt="logo"
               />
-            </div>
+            </a>
           </div>
           <div className={styles.extra}>
             <div className={styles.extra__box}>
@@ -80,7 +98,8 @@ const VacancieDescription = () => {
           </button>
           <img
             className={styles.card__info__bottom__like}
-            src="/images/card/hearts-fill.png"
+            src="/images/card/heart.svg"
+            // src={isFav? "/images/card/hearts-fill.png" : "/images/card/heart.svg"}
             alt="like"
           />
           {showResponseModalAccount && (

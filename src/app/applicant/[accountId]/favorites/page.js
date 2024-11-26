@@ -36,7 +36,7 @@ export default function Favorites() {
       <div className={styles.container}>
         <aside className={styles.container__aside}>
           {isLoading ? (
-            [...Array(n)].map((item, index) => (
+            [...Array(n)].map((index) => (
               <VacansyCardSkeleton key={index} />
             ))
           ) : (
