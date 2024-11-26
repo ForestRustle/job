@@ -5,7 +5,7 @@ import { path } from './path';
 //!ниже правильная функция С учетом параметров
 export const getVacanciesList = createAsyncThunk(
   'vacancy/getVacancyListForApplicant',
-  async ( thunkAPI) => {
+  async (params, thunkAPI) => {
     try {
       const response = await fetch(`${path}/vacancies/applicant/`, {
         headers: {

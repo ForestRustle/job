@@ -2,10 +2,10 @@
 export const format = (arr) => {
    const newFormat = [];
    for (let i = 0; i < arr.length; i++) {
-     if (Number(arr[i]) === "1") newFormat.push("Полная занятость");
-     if (Number(arr[i]) === "2") newFormat.push("Частичная занятость");
-     if (Number(arr[i]) === "3") newFormat.push("Стажировка");
-     if (Number(arr[i]) === "4") newFormat.push("Проектная работа");
+     if (Number(arr[i]) === 1) newFormat.push("Полная занятость");
+     if (Number(arr[i]) === 2) newFormat.push("Частичная занятость");
+     if (Number(arr[i]) === 3) newFormat.push("Стажировка");
+     if (Number(arr[i]) === 4) newFormat.push("Проектная работа");
    }
    return newFormat;
 };
@@ -14,11 +14,11 @@ export const format = (arr) => {
 export const schedule = (arr) => {
    const newSchedule = [];
    for (let i = 0; i < arr.length; i++) {
-     if (Number(arr[i]) === "1") newSchedule.push("Полный день");
-     if (Number(arr[i]) === "2") newSchedule.push("Гибкий график");
-     if (Number(arr[i]) === "3") newSchedule.push("Удалённая работа");
-     if (Number(arr[i]) === "4") newSchedule.push("Сменный график");
-     if (Number(arr[i]) === "5") newSchedule.push("Вахта");
+     if (Number(arr[i]) === 1) newSchedule.push("Полный день");
+     if (Number(arr[i]) === 2) newSchedule.push("Гибкий график");
+     if (Number(arr[i]) === 3) newSchedule.push("Удалённая работа");
+     if (Number(arr[i]) === 4) newSchedule.push("Сменный график");
+     if (Number(arr[i]) === 5) newSchedule.push("Вахта");
    }
    return newSchedule;
  };

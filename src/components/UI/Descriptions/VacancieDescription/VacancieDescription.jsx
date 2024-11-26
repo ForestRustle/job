@@ -23,27 +23,6 @@ const VacancieDescription = () => {
   const dataSchedule = data.work_schedule;
   const dataFormat = data.work_format;
 
-  // const format = (num) => {
-  //   const newFormat = [];
-  //   for (let i = 0; i < num.length; i++) {
-  //     if (num[i] === "1") newFormat.push("Полная занятость");
-  //     if (num[i] === "2") newFormat.push("Частичная занятость");
-  //     if (num[i] === "3") newFormat.push("Стажировка");
-  //     if (num[i] === "4") newFormat.push("Проектная работа");
-  //   }
-  //   return newFormat;
-  // };
-  // const shedule = (num) => {
-  //   const newShedule = [];
-  //   for (let i = 0; i < num.length; i++) {
-  //     if (num[i] === "1") newShedule.push("Полный день");
-  //     if (num[i] === "2") newShedule.push("Гибкий график");
-  //     if (num[i] === "3") newShedule.push("Удалённая работа");
-  //     if (num[i] === "4") newShedule.push("Сменный график");
-  //     if (num[i] === "5") newShedule.push("Вахта");
-  //   }
-  //   return newShedule;
-  // };
   console.log(schedule(data.work_schedule), format(data.work_format));
 
   return (
