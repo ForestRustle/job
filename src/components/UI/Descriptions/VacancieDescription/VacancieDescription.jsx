@@ -18,7 +18,10 @@ const VacancieDescription = () => {
 
   // const data = currentCardIndex ? list[currentCardIndex] : list[0];
   const data = list[currentCardIndex];
-  console.log(data);  
+  // console.log(data);  
+
+  // const dataDescript = dispatch(getVacancyForApplicant(list[currentCardIndex].id));
+  // console.log(dataDescript);
   // no_experience qualification_requirements  responsibilities  is_favorited conditions  created_at description education_level
   // language.language  language.language_level
 
@@ -37,8 +40,8 @@ const VacancieDescription = () => {
   //   dispatch(getVacancyForApplicant(currentCardId));
   // }, [currentCardId])
   // dispatch(getVacancyForApplicant(currentCardId));
-  // const currentVacancy = useSelector((state) => state.vacancies.vacancy);
-  // console.log(currentVacancy);
+  const currentVacancy = useSelector((state) => state.vacancies.vacancy);
+  console.log(currentVacancy);
   
   const exp = `${data.experience_from}-${data.experience_to} ${getYearString(data.experience_to)}`;
 

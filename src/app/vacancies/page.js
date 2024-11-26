@@ -5,12 +5,12 @@ import { useEffect, useState } from "react";
 import styles from "./page.module.scss";
 import EmployerCard from "@/components/UI/EmployerCard/EmployerCard";
 // import { vacanciesData } from "@/components/Account/CompanyVacancies/MockData";
-import { getVacanciesList, setIsLoading } from "@/store/API/vacanciesSlice";
+import { getVacanciesList, getVacancyForApplicant, setIsLoading } from "@/store/API/vacanciesSlice";
 import { useDispatch, useSelector } from "react-redux";
 import VacansyCardSkeleton from "@/components/UI/CardSkeletons/vacancyCardSkeletons";
 import VacancyDescriptionSkeleton from "@/components/UI/CardSkeletons/vacancyDescriptionSkeletons";
 import VacancieDescription from "@/components/UI/Descriptions/VacancieDescription/VacancieDescription";
-import { setCurrentId } from "@/store/favPageSlice";
+import { setAllCards, setCurrentId } from "@/store/favPageSlice";
 
 export default function SearchVacancy() {
   const dispatch = useDispatch();
@@ -22,6 +22,7 @@ export default function SearchVacancy() {
 
   useEffect(() => {
     dispatch(getVacanciesList());
+    // dispatch(setAllCards(vacanciesList));
     // dispatch(setIsLoading(false));
   }, []);
 

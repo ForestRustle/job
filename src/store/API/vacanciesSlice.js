@@ -24,7 +24,7 @@ export const getVacanciesList = createAsyncThunk(
 
       const vacancyListForApplicant = await response.json();
       console.log(response, vacancyListForApplicant);
-      setIsLoading(false);
+      // setIsLoading(false);
       return vacancyListForApplicant;
     } catch (error) {
       console.error('Get data error:', error);

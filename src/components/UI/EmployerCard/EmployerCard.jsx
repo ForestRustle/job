@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import styles from './EmployerCard.module.scss';
 import { setCurrentId, setCurrentIndex } from '@/store/favPageSlice';
+import { postVacancyToApplicantFavorite } from '@/store/API/vacanciesSlice';
 
 const EmployerCard = (props) => {
    const dispatch = useDispatch();
@@ -17,6 +18,10 @@ const EmployerCard = (props) => {
       dispatch(setCurrentIndex(index));
       dispatch(setCurrentId(id));
    };
+
+   const hendleLike = (id) => {
+      dispatch(postVacancyToApplicantFavorite(id));
+   }
 
     return(
       <div className={`${styles.card} ${currentCardIndex===index ? styles.card_active : ''}`} onClick={() => hendleClick(index, data.id)}>

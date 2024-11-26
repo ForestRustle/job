@@ -10,7 +10,8 @@
   box-shadow: 2px 2px 6px 0px $colorShadowCardsSkeleton;
   background-color: $colorBackgroundForm;
   display: flex;
-  @include  flex(column, space-between, flex-start);
+  @include  flex(column, flex-start, flex-start);
+  gap: 28px;
   .card__subtitle {
    width: 450px;
    height: 36px;
