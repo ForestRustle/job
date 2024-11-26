@@ -17,8 +17,8 @@ export default function Favorites() {
   const isLoading = useSelector((state) => state.vacancies.isLoading);
   const n = 3;
   useEffect(() => {
-    dispatch(getVacanciesList());
-    // dispatch(getVacanciesListForApplicant());
+    // dispatch(getVacanciesList());
+    dispatch(getVacanciesListForApplicant({is_favorited: true}));
   }, []);
 
   const vacanciesList = useSelector((state) => state.vacancies.vacanciesList);

@@ -4,32 +4,32 @@ import Filter from "@/components/UI/Filter/Filter";
 import { useEffect, useState } from "react";
 import styles from "./page.module.scss";
 import EmployerCard from "@/components/UI/EmployerCard/EmployerCard";
-// import { vacanciesData } from "@/components/Account/CompanyVacancies/MockData";
-import { getVacanciesList, getVacancyForApplicant, setIsLoading } from "@/store/API/vacanciesSlice";
+import { getVacanciesListForApplicant, setIsLoading } from "@/store/API/vacanciesSlice";
 import { useDispatch, useSelector } from "react-redux";
 import VacansyCardSkeleton from "@/components/UI/CardSkeletons/vacancyCardSkeletons";
 import VacancyDescriptionSkeleton from "@/components/UI/CardSkeletons/vacancyDescriptionSkeletons";
 import VacancieDescription from "@/components/UI/Descriptions/VacancieDescription/VacancieDescription";
-import { setAllCards, setCurrentId } from "@/store/favPageSlice";
 
 export default function SearchVacancy() {
   const dispatch = useDispatch();
   const [showResponseModal, setShowResponseModal] = useState(false);
-  // const [isLoading, setIsLoading] = useState(true);
-
+  const isRender = useSelector((state) => state.favPage.isRender);
   const isLoading = useSelector((state) => state.vacancies.isLoading);
   const n = 5;
 
   useEffect(() => {
-    dispatch(getVacanciesList());
-    // dispatch(setAllCards(vacanciesList));
-    // dispatch(setIsLoading(false));
+    dispatch(getVacanciesListForApplicant());
   }, []);
 
   const vacanciesList = useSelector((state) => state.vacancies.vacanciesList);
   console.log(vacanciesList);
 
   const data = vacanciesList;
+    
+  useEffect(() => {
+    console.log(vacanciesList);
+ }, [isRender]);
+
   return (
     <main className={styles.main}>
       <div className={styles.filter}>

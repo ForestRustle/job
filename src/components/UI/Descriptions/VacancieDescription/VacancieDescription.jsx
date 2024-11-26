@@ -6,8 +6,8 @@ import styles from "./VacancieDescription.module.scss";
 import ResponseModalForAccount from "@/components/Response/ResponseModalForAccount/ResponseModalForAccount";
 import { format, schedule } from "@/helpers/formatAndScheduleCalculater";
 import { getYearString } from "@/helpers/ageAndMonthCalculaiter";
-import { getVacancyForApplicant, setIsLoading } from "@/store/API/vacanciesSlice";
-import { setCurrentId } from "@/store/favPageSlice";
+import { deleteVacancyFromApplicantFavorite, getVacancyForApplicant, postVacancyToApplicantFavorite, setIsLoading } from "@/store/API/vacanciesSlice";
+import { setCurrentId, setIsRender } from "@/store/favPageSlice";
 
 const VacancieDescription = () => {
   const dispatch = useDispatch();
@@ -15,9 +15,14 @@ const VacancieDescription = () => {
     useState(false);
   const currentCardIndex = useSelector((state) => state.favPage.currentIndex);
   const list = useSelector((state) => state.vacancies.vacanciesList);
+  const isRender = useSelector((state) => state.favPage.isRender);
 
   // const data = currentCardIndex ? list[currentCardIndex] : list[0];
   const data = list[currentCardIndex];
+  
+  useEffect(() => {
+    console.log("dispatch!");
+  }, [isRender]);
   // console.log(data);  
 
   // const dataDescript = dispatch(getVacancyForApplicant(list[currentCardIndex].id));
@@ -44,6 +49,17 @@ const VacancieDescription = () => {
   console.log(currentVacancy);
   
   const exp = `${data.experience_from}-${data.experience_to} ${getYearString(data.experience_to)}`;
+
+  const hendleLike = (id, e) => {
+    // e.stopPropagation();
+     if (data.is_favorited === true) {
+       dispatch(deleteVacancyFromApplicantFavorite(id));
+       setIsRender();
+     } else {
+       dispatch(postVacancyToApplicantFavorite(id));
+       dispatch(setIsRender());
+     }
+   };
 
   return (
     <div className={styles.card}>
@@ -99,12 +115,14 @@ const VacancieDescription = () => {
           >
             Откликнуться
           </button>
+          <button className={styles.card__info__bottom__like} onClick={(e) => hendleLike(data.id, e,)}>
           <img
             className={styles.card__info__bottom__like}
-            src="/images/card/heart.svg"
-            // src={isFav? "/images/card/hearts-fill.png" : "/images/card/heart.svg"}
+            // src="/images/card/heart.svg"
+            src={data.is_favorited ? "/images/card/hearts-fill.png" : "/images/card/heart.svg"}
             alt="like"
           />
+          </button>
           {showResponseModalAccount && (
             <ResponseModalForAccount
               onClose={() => setShowResponseModalAccount(false)}

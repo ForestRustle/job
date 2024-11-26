@@ -64,7 +64,7 @@ const ResumeDescription = () => {
     if (data.schedule.length <= 0) return "любой график";
     else return schedule(data.schedule).join(", ");
   };
-
+  console.log(data.photo);
   return (
     <div className={styles.card}>
       <div className={styles.card__info}>

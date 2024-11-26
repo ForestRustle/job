@@ -4,6 +4,7 @@ const initialState = {
   allCards: [],
   currentId: null,
   currentIndex: 0,
+  isRender: false,
 };
 
 const favPageSlice = createSlice({
@@ -19,9 +20,12 @@ const favPageSlice = createSlice({
     setCurrentIndex: (state, action) => {
       state.currentIndex = action.payload;
     },
+    setIsRender: (state) => {
+      state.isRender = !state.isRender;
+    },
   },
 });
 
-export const { setCurrentId, setAllCards, setCurrentIndex} = favPageSlice.actions;
+export const { setCurrentId, setAllCards, setCurrentIndex, setIsRender} = favPageSlice.actions;
 
 export default favPageSlice.reducer;

@@ -110,11 +110,12 @@
             cursor: pointer;
          }
          .card__info__bottom__like {
+            all: unset;
             width: 46px;
             height: 46px;
             padding: 11px;
             border-radius: 10px;
-
+            cursor: pointer;
          }
       }
    }
