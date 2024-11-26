@@ -13,7 +13,6 @@ const VacancieDescription = () => {
   // const currentCardId = useSelector(state => state.favPage.currentId);
   // const dataItem = currentCardId? vacanciesData.filter(el => el.id === currentCardId) : [];   //для поиска через id
   // const data = props.data;
-
   const list = useSelector((state) => state.vacancies.vacanciesList);
   const dataItem = currentCardId ? list[currentCardId] : list[0];
 
@@ -26,25 +25,25 @@ const VacancieDescription = () => {
   const format = (num) => {
     const newFormat = [];
     for (let i = 0; i < num.length; i++) {
-      if (num[i] === 1) newFormat.push("Полная занятость");
-      if (num[i] === 2) newFormat.push("Частичная занятость");
-      if (num[i] === 3) newFormat.push("Стажировка");
-      if (num[i] === 4) newFormat.push("Проектная работа");
+      if (num[i] === "1") newFormat.push("Полная занятость");
+      if (num[i] === "2") newFormat.push("Частичная занятость");
+      if (num[i] === "3") newFormat.push("Стажировка");
+      if (num[i] === "4") newFormat.push("Проектная работа");
     }
     return newFormat;
   };
   const shedule = (num) => {
     const newShedule = [];
     for (let i = 0; i < num.length; i++) {
-      if (num[i] === 1) newShedule.push("Полный день");
-      if (num[i] === 2) newShedule.push("Гибкий график");
-      if (num[i] === 3) newShedule.push("Удалённая работа");
-      if (num[i] === 4) newShedule.push("Сменный график");
-      if (num[i] === 5) newShedule.push("Вахта");
+      if (num[i] === "1") newShedule.push("Полный день");
+      if (num[i] === "2") newShedule.push("Гибкий график");
+      if (num[i] === "3") newShedule.push("Удалённая работа");
+      if (num[i] === "4") newShedule.push("Сменный график");
+      if (num[i] === "5") newShedule.push("Вахта");
     }
     return newShedule;
   };
-  console.log(shedule(dataSchedule), format(dataFormat));
+  console.log(shedule(data.work_schedule), format(data.work_format));
 
   return (
     <div className={styles.card}>
@@ -132,15 +131,15 @@ const VacancieDescription = () => {
             <div className={styles.smallBox__content__str}>
               <p className={styles.smallBox__content__str__title}>график</p>
               <p className={styles.smallBox__content__str__data}>
-                {data.work_schedule}
-                {/* {shedule(dataSchedule)} */}
+                {/* {data.work_schedule} */}
+                {shedule(data.work_schedule)}
               </p>
             </div>
             <div className={styles.smallBox__content__str}>
               <p className={styles.smallBox__content__str__title}>формат</p>
               <p className={styles.smallBox__content__str__data}>
-                {/* {format(dataFormat)} */}
-                {data.work_format}
+                {format(data.work_format)}
+                {/* {data.work_format} */}
               </p>
             </div>
           </div>
