@@ -5,6 +5,7 @@ import { useSelector, useDispatch } from "react-redux";
 import styles from "./VacancieDescription.module.scss";
 import { vacanciesData } from "@/components/Account/CompanyVacancies/MockData";
 import ResponseModalForAccount from "@/components/Response/ResponseModalForAccount/ResponseModalForAccount";
+import { format, schedule } from "@/helpers/formatAndScheduleCalculater";
 
 const VacancieDescription = () => {
   const [showResponseModalAccount, setShowResponseModalAccount] =
@@ -22,28 +23,28 @@ const VacancieDescription = () => {
   const dataSchedule = data.work_schedule;
   const dataFormat = data.work_format;
 
-  const format = (num) => {
-    const newFormat = [];
-    for (let i = 0; i < num.length; i++) {
-      if (num[i] === "1") newFormat.push("Полная занятость");
-      if (num[i] === "2") newFormat.push("Частичная занятость");
-      if (num[i] === "3") newFormat.push("Стажировка");
-      if (num[i] === "4") newFormat.push("Проектная работа");
-    }
-    return newFormat;
-  };
-  const shedule = (num) => {
-    const newShedule = [];
-    for (let i = 0; i < num.length; i++) {
-      if (num[i] === "1") newShedule.push("Полный день");
-      if (num[i] === "2") newShedule.push("Гибкий график");
-      if (num[i] === "3") newShedule.push("Удалённая работа");
-      if (num[i] === "4") newShedule.push("Сменный график");
-      if (num[i] === "5") newShedule.push("Вахта");
-    }
-    return newShedule;
-  };
-  console.log(shedule(data.work_schedule), format(data.work_format));
+  // const format = (num) => {
+  //   const newFormat = [];
+  //   for (let i = 0; i < num.length; i++) {
+  //     if (num[i] === "1") newFormat.push("Полная занятость");
+  //     if (num[i] === "2") newFormat.push("Частичная занятость");
+  //     if (num[i] === "3") newFormat.push("Стажировка");
+  //     if (num[i] === "4") newFormat.push("Проектная работа");
+  //   }
+  //   return newFormat;
+  // };
+  // const shedule = (num) => {
+  //   const newShedule = [];
+  //   for (let i = 0; i < num.length; i++) {
+  //     if (num[i] === "1") newShedule.push("Полный день");
+  //     if (num[i] === "2") newShedule.push("Гибкий график");
+  //     if (num[i] === "3") newShedule.push("Удалённая работа");
+  //     if (num[i] === "4") newShedule.push("Сменный график");
+  //     if (num[i] === "5") newShedule.push("Вахта");
+  //   }
+  //   return newShedule;
+  // };
+  console.log(schedule(data.work_schedule), format(data.work_format));
 
   return (
     <div className={styles.card}>
@@ -132,7 +133,7 @@ const VacancieDescription = () => {
               <p className={styles.smallBox__content__str__title}>график</p>
               <p className={styles.smallBox__content__str__data}>
                 {/* {data.work_schedule} */}
-                {shedule(data.work_schedule)}
+                {schedule(data.work_schedule)}
               </p>
             </div>
             <div className={styles.smallBox__content__str}>
