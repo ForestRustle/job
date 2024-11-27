@@ -9,6 +9,7 @@ import { updatePageApplicant } from "@/store/accountApplicantDataSlice";
 import { updatePageEmployer } from "@/store/accountEmployerDataSlice";
 import { errorFileFormat, errorFileSize } from "@/error";
 import Notification from "@/components/UI/Notification/Notification";
+import ErrorSupport from "@/components/UI/ErrorSupport/ErrorSupport";
 
 const Support = () => {
   const page = useSelector((state) => state.page);
@@ -36,30 +37,29 @@ const Support = () => {
   };
 
   const handleAddFile = (e) => {
+    setShowAlertError(false);
     const file = e.target.files[0];
     const fileChosen = document.getElementById("file-chosen");
     setAddedFile(null);
 
     const validTypes = [
-      'application/pdf',
-      'application/msword',
-      'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-      'image/jpeg',
-      'image/jpg',
-      'image/png',
+      "application/pdf",
+      "application/msword",
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "image/jpeg",
+      "image/jpg",
+      "image/png",
     ];
 
     fileChosen.textContent = "Прикрепить файл";
     if (file.size > 10 * 1024 * 1024) {
       setIsFileAdd(false);
-      // alert(errorFileSize(10));
       setShowAlertError(true);
       return;
     }
     if (!validTypes.includes(file.type)) {
       console.log(Boolean(validTypes.includes(file.type)));
       setIsFileAdd(false);
-      // alert(errorFileFormat);
       setShowAlertError(true);
       return;
     } else {
@@ -136,6 +136,11 @@ const Support = () => {
             text="Сообщение отправлено"
             onClose={() => setShowNotification(false)}
           />
+        </div>
+      )}
+      {showAlertError && (
+        <div className={styles.error} onClick={() => setShowAlertError(false)}>
+          <ErrorSupport />
         </div>
       )}
       <div className={styles.content}>

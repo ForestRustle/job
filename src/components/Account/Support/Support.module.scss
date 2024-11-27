@@ -14,6 +14,12 @@
   top: 128px;
   right: 13vw;
 }
+.error {
+  z-index: 20;
+  position: absolute;
+  top: 123px;
+  right: 0vw;
+}
 .content {
   width: 752px;
   height: fit-content;
