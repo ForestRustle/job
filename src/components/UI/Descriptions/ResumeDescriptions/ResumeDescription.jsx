@@ -64,13 +64,15 @@ const ResumeDescription = () => {
     if (data.schedule.length <= 0) return "любой график";
     else return schedule(data.schedule).join(", ");
   };
-  console.log(data.photo);
+  // console.log(data.photo);
   return (
     <div className={styles.card}>
       <div className={styles.card__info}>
         <img
           className={styles.card__info__img}
-          src={`${data.photo}`}
+          // src={data.length > 0? `${data.photo}` : "/images/card/avatar_def/avatar_def_woman"}
+          // src={`${data.photo}`}
+          src="/images/card/avatars_def/ava_def_woman.svg"
           alt="avatar"
         />
         <div className={styles.card__info__data}>
