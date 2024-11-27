@@ -3,7 +3,7 @@ import { configureStore } from "@reduxjs/toolkit";
 
 import accountUserSlice from "./API/accountUserSlice";
 import autorizationAndRegistrationSlice from "./API/autorizationAndRegistrationSlice";
-import restorePasswordReducer from "./API/restorePasswordSlice";
+import restorePasswordSlice from "./API/restorePasswordSlice";
 import resumeApiSlice from "./API/resumeApiSlice";
 import resumeSlice from "./API/resumeSlice";
 import vacanciesSlice from "./API/vacanciesSlice";
@@ -12,6 +12,7 @@ import aboutSlice from "./aboutSlice";
 import accountApplicantDataSlice from "./accountApplicantDataSlice";
 import accountEmployerDataSlice from "./accountEmployerDataSlice";
 import addressSlice from "./addressSlice";
+import applicantCardSlice from "./applicantCardSlice";
 import authorizationSlice from "./authorizationSlice";
 import calendarSlice from "./calendarSlice";
 import UserChatsSlice from "./chatsSlice";
@@ -31,12 +32,11 @@ import registrationSlice from "./registrationSlice";
 import resumeDataSlice from "./resumeDataSlice";
 import vacancyDataReducer from "./vacancyDataSlice";
 import workPlaceSlice from "./workPlaceSlice";
-
 export const store = configureStore({
   reducer: {
     mode: modeSlice,
     authorization: authorizationSlice,
-    restorePassword: restorePasswordReducer,
+    restorePassword: restorePasswordSlice,
     page: pageSlice,
     progress: progressSlice,
     modal: modalSlice,
@@ -68,6 +68,8 @@ export const store = configureStore({
     vacancies: vacanciesSlice,
     language: languageSlice,
     resume: resumeSlice,
+
+    resumeCard: applicantCardSlice,
   },
 
   devTools: true,
