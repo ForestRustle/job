@@ -1,18 +1,18 @@
-'use client';
-import { usePathname } from 'next/navigation';
-import { useState, useEffect } from 'react';
-import Link from 'next/link';
-import styles from './Icons.module.scss';
-import BurgerMenu from '../Header/BurgerMenu/BurgerMenu';
-import { toggleIsBurgerMenuOpen } from '@/store/headerSlice';
-import { useDispatch, useSelector } from 'react-redux';
+"use client";
 import {
-  linkHrefApplicantFav,
   linkHrefApplicantChat,
+  linkHrefApplicantFav,
   linkHrefEmployerChat,
-} from '@/Links';
+} from "@/Links";
+import { toggleIsBurgerMenuOpen } from "@/store/headerSlice";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import BurgerMenu from "../Header/BurgerMenu/BurgerMenu";
+import styles from "./Icons.module.scss";
 
-const Icons = ({ selectedMode }) => {
+const Icons = ({ selectedMode, isMobile = false }) => {
   const dispatch = useDispatch();
   const isBurgerMenuOpen = useSelector(
     (state) => state.header.isBurgerMenuOpen
@@ -27,9 +27,9 @@ const Icons = ({ selectedMode }) => {
   const pathname = usePathname();
   useEffect(() => {
     setActiveIcon({
-      fav: pathname.includes('favorites'),
-      chat: pathname.includes('chat'),
-      account: pathname.includes('account'),
+      fav: pathname.includes("favorites"),
+      chat: pathname.includes("chat"),
+      account: pathname.includes("account"),
     });
   }, [pathname]);
 
@@ -40,34 +40,62 @@ const Icons = ({ selectedMode }) => {
   return (
     <div className={styles.iconbox}>
       {selectedMode ? (
-        <Link href={linkHrefApplicantFav}>
-          <button
-            className={
-              activeIcon.fav
-                ? `${styles.btnicon} ${styles.fav} ${styles.active}`
-                : `${styles.btnicon} ${styles.fav}`
-            }
-          >
-            <img
-              className={styles.btn__item}
-              src={
+        <Link href={linkHrefApplicantFav} className={styles.link}>
+          <div className={styles.iconWithText}>
+            <button
+              className={
                 activeIcon.fav
-                  ? '/images/header/fav_active.svg'
-                  : '/images/header/fav.svg'
+                  ? `${styles.btnicon} ${styles.fav} ${styles.active}`
+                  : `${styles.btnicon} ${styles.fav}`
               }
-              alt="Favorites"
-            />
-          </button>
+            >
+              <img
+                className={styles.btn__item}
+                src={
+                  activeIcon.fav
+                    ? "/images/header/fav_active.svg"
+                    : "/images/header/fav.svg"
+                }
+                alt="Favorites"
+              />
+            </button>
+            {isMobile && <span className={styles.text}>Избранное</span>}
+          </div>
         </Link>
       ) : null}
       <Link
         href={
           selectedMode ? ` ${linkHrefApplicantChat}` : `${linkHrefEmployerChat}`
         }
+        className={styles.link}
       >
+        <div className={styles.iconWithText}>
+          <button
+            className={
+              activeIcon.chat
+                ? `${styles.btnicon} ${styles.active}`
+                : `${styles.btnicon}`
+            }
+          >
+            <img
+              className={styles.btn__item}
+              src={
+                activeIcon.chat
+                  ? "/images/header/chat_active.svg"
+                  : "/images/header/chat.svg"
+              }
+              alt="Chat"
+            />
+          </button>
+          {isMobile && <span className={styles.text}>Чат</span>}
+        </div>
+      </Link>
+      {/* <Link href={selectedMode ? '/applicant/account' : '/employer/account'} className={styles.link}> */}
+
+      <div className={styles.iconWithText}>
         <button
           className={
-            activeIcon.chat
+            activeIcon.account
               ? `${styles.btnicon} ${styles.active}`
               : `${styles.btnicon}`
           }
@@ -75,35 +103,19 @@ const Icons = ({ selectedMode }) => {
           <img
             className={styles.btn__item}
             src={
-              activeIcon.chat
-                ? '/images/header/chat_active.svg'
-                : '/images/header/chat.svg'
+              activeIcon.account
+                ? "/images/header/account_active.svg"
+                : "/images/header/account.svg"
             }
-            alt="Chat"
+            alt="Account"
+            onClick={hendleToggleBurgerMenu}
           />
         </button>
-      </Link>
-      {/* <Link href={selectedMode ? '/applicant/account' : '/employer/account'}> */}
-      <button
-        className={
-          activeIcon.account
-            ? `${styles.btnicon} ${styles.active}`
-            : `${styles.btnicon}`
-        }
-      >
-        <img
-          className={styles.btn__item}
-          src={
-            activeIcon.account
-              ? '/images/header/account_active.svg'
-              : '/images/header/account.svg'
-          }
-          alt="Account"
-          onClick={hendleToggleBurgerMenu}
-        />
-      </button>
-      {isBurgerMenuOpen ? <BurgerMenu /> : ''}
+        {isMobile && <span className={styles.text}>Личный кабинет</span>}
+      </div>
+      {isBurgerMenuOpen ? <BurgerMenu /> : ""}
     </div>
+    // </Link>
   );
 };
 
