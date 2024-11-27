@@ -1,8 +1,8 @@
-'use client';
-import Image from 'next/image';
-import Link from 'next/link';
-import { useSelector } from 'react-redux';
-import styles from './Footer.module.scss';
+"use client";
+import Image from "next/image";
+import Link from "next/link";
+import { useSelector } from "react-redux";
+import styles from "./Footer.module.scss";
 
 const Footer = () => {
   const mode = useSelector(({ mode }) => mode);
@@ -53,9 +53,7 @@ const Footer = () => {
 
       <div className={styles.footerBottom}>
         {/* Dynamic year */}
-        <span className={styles.copyright}>
-          &copy; company {currentYear}
-        </span>
+        <span className={styles.copyright}>&copy; company {currentYear}</span>
 
         {/* Legal links */}
         <div className={styles.legalLinks}>
