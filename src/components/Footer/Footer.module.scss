@@ -1,5 +1,5 @@
-@import '@/variables';
-@import '@/template';
+@import "@/variables";
+@import "@/template";
 
 // стиль footer
 $colorFooter: #5c75ce;
@@ -8,7 +8,7 @@ $colorFooter: #5c75ce;
   display: flex;
   flex-direction: column;
   align-items: center;
-  background-color: $colorFooter; 
+  background-color: $colorFooter;
   padding: 40px 100px 20px 100px;
   color: white;
   font-family: $font;
@@ -17,7 +17,6 @@ $colorFooter: #5c75ce;
   line-height: 24px;
   text-align: left;
   gap: 10px;
-
 
   .footerContent {
     display: flex;
@@ -75,7 +74,6 @@ $colorFooter: #5c75ce;
   }
 }
 
-
 .footerContent {
   display: flex;
   justify-content: space-between;
@@ -105,24 +103,20 @@ $colorFooter: #5c75ce;
   margin-top: 15px;
   align-self: baseline;
   font-family: $font;
-font-size: 18px;
-font-weight: 400;
-line-height: 21.6px;
-text-align: left;
-margin-right: 5vw;
-
-
-.footer__logowrap {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 21.6px;
   text-align: left;
-}
+  margin-right: 5vw;
 
+  .footer__logowrap {
+    text-align: left;
+  }
 
   &:hover {
     text-decoration: underline;
   }
 }
-
-
 
 .footerBottom {
   display: flex;
@@ -154,7 +148,7 @@ margin-right: 5vw;
 //   font-weight: 400;
 //   line-height: 21.6px;
 //   text-align: left;
-  
+
 // }
 
 // .userAgreement {
@@ -164,7 +158,6 @@ margin-right: 5vw;
 //   padding: 0;
 //   font-family: $font;
 //   font-size: 18px;
-  
 
 //   &::after {
 //     content: '';
@@ -193,7 +186,7 @@ margin-right: 5vw;
 //   font-weight: 400;
 //   line-height: 21.6px;
 //   text-align: left;
-  
+
 // }
 
 // .useOfCookies {
@@ -203,7 +196,6 @@ margin-right: 5vw;
 //   padding: 0;
 //   font-family: $font;
 //   font-size: 18px;
-  
 
 //   &::after {
 //     content: '';
@@ -232,7 +224,7 @@ margin-right: 5vw;
 //   font-weight: 400;
 //   line-height: 21.6px;
 //   text-align: left;
-  
+
 // }
 
 // .privacyPolicy {
@@ -242,7 +234,6 @@ margin-right: 5vw;
 //   padding: 0;
 //   font-family: $font;
 //   font-size: 18px;
-  
 
 //   &::after {
 //     content: '';
@@ -260,19 +251,16 @@ margin-right: 5vw;
 //   }
 // }
 
-
-
-
-
-
-
 .footerContent {
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
 }
 
-.logoColumn, .linksColumn, .secondaryLinksColumn, .contactColumn {
+.logoColumn,
+.linksColumn,
+.secondaryLinksColumn,
+.contactColumn {
   margin-bottom: 15px;
 }
 
@@ -334,11 +322,136 @@ margin-right: 5vw;
   gap: 10px;
 }
 
+@media (max-width: 360px) {
+  .footer {
+    padding: 40px 20px;
 
+    .footerContent {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
 
+      // Логотип
+      .logoColumn {
+        flex: none;
+        width: 100%;
+        margin: 0;
+        order: 1;
+        margin-bottom: 12px;
 
+        .footer__logowrap {
+          text-align: center;
+        }
+      }
 
+      // Работодателям
+      .secondaryLinksColumn {
+        flex: none;
+        width: 100%;
+        margin: 0;
+        align-items: center;
+        text-align: center;
+        order: 2;
+        gap: 12px;
 
+        a {
+          margin-right: 0;
+          align-self: center;
+          font-size: 14px;
+          line-height: 120%;
 
+          // Скрываем "Обратная связь"
+          &:nth-child(2) {
+            display: none;
+          }
+        }
+      }
 
+      // Личный кабинет и чаты
+      .linksColumn {
+        flex: none;
+        width: 100%;
+        margin: 0;
+        align-items: center;
+        text-align: center;
+        order: 3;
 
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        a {
+          margin-right: 0;
+          align-self: center;
+          font-size: 14px;
+          line-height: 120%;
+        }
+      }
+
+      // Обратная связь (показываем после чатов)
+      .contactColumn {
+        flex: none;
+        width: 100%;
+        margin: 0;
+        align-items: center;
+        text-align: center;
+        order: 4;
+        gap: 12px;
+
+        // Перемещаем "Обратная связь" сюда
+        &::before {
+          content: "Обратная связь";
+          display: block;
+          color: white;
+          font-size: 14px;
+          line-height: 120%;
+          margin-bottom: 12px;
+          cursor: pointer;
+          text-decoration: none;
+        }
+
+        a {
+          margin-right: 0;
+          align-self: center;
+          font-size: 14px;
+          line-height: 12px;
+        }
+      }
+    }
+
+    .footerBottom {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin: 28px 0;
+      text-align: center;
+
+      .copyright {
+        margin: 0;
+        order: 2;
+        font-size: 14px;
+        text-align: center;
+      }
+
+      .legalLinks {
+        order: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-left: 0;
+        width: 100%;
+        text-align: center;
+
+        a {
+          font-size: 14px;
+          line-height: 120%;
+          white-space: normal;
+          text-align: center;
+        }
+      }
+    }
+  }
+}
