@@ -8,6 +8,7 @@ import {
   deleteVacancyFromApplicantFavorite,
   postVacancyToApplicantFavorite,
 } from "@/store/API/vacanciesSlice";
+import { getMonthString } from "@/helpers/ageAndMonthCalculaiter";
 
 const EmployerCard = (props) => {
   const dispatch = useDispatch();
@@ -15,7 +16,6 @@ const EmployerCard = (props) => {
   const isRender = useSelector((state) => state.favPage.isRender);
 
   const data = props.item;
-  const exp = "1-3 года";
   const index = props.index;
 
   useEffect(() => {
@@ -50,8 +50,9 @@ const EmployerCard = (props) => {
         <div className={styles.card__header__logo}>
           <img
             className={styles.card__header__logo__img}
-            src={`${data.employer.logo}`}
-            alt="avatar"
+            // src={data? `${data.employer.logo}` : "/images/card/avatars_def/logo_def_company1.svg"}
+            src="/images/card/avatars_def/logo_def_company1.svg"
+            alt="logo"
           />
           <p className={styles.card__header__logo__title}>
             {data.employer.company_name}
@@ -92,7 +93,7 @@ const EmployerCard = (props) => {
             alt="experience"
           />
           <p className={styles.card__data__title}>
-            {data.no_experience ? "нет опыта" : exp}
+            {data.no_experience ? "нет опыта" : `${data.experience_from}-${data.experience_to} ${getMonthString(data.experience_to)}`}
           </p>
         </div>
       </div>

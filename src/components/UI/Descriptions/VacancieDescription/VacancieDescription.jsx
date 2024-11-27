@@ -5,8 +5,13 @@ import { useSelector, useDispatch } from "react-redux";
 import styles from "./VacancieDescription.module.scss";
 import ResponseModalForAccount from "@/components/Response/ResponseModalForAccount/ResponseModalForAccount";
 import { format, schedule } from "@/helpers/formatAndScheduleCalculater";
-import { getYearString } from "@/helpers/ageAndMonthCalculaiter";
-import { deleteVacancyFromApplicantFavorite, getVacancyForApplicant, postVacancyToApplicantFavorite, setIsLoading } from "@/store/API/vacanciesSlice";
+import { getMonthString, getYearString } from "@/helpers/ageAndMonthCalculaiter";
+import {
+  deleteVacancyFromApplicantFavorite,
+  getVacancyForApplicant,
+  postVacancyToApplicantFavorite,
+  setIsLoading,
+} from "@/store/API/vacanciesSlice";
 import { setCurrentId, setIsRender } from "@/store/favPageSlice";
 
 const VacancieDescription = () => {
@@ -18,12 +23,12 @@ const VacancieDescription = () => {
   const isRender = useSelector((state) => state.favPage.isRender);
 
   // const data = currentCardIndex ? list[currentCardIndex] : list[0];
-  const data = list[currentCardIndex];
-  
+  const data = list.length > 0 ? list[currentCardIndex] : {};
+
   useEffect(() => {
     console.log("dispatch!");
   }, [isRender]);
-  // console.log(data);  
+  console.log(data);
 
   // const dataDescript = dispatch(getVacancyForApplicant(list[currentCardIndex].id));
   // console.log(dataDescript);
@@ -36,9 +41,9 @@ const VacancieDescription = () => {
   // console.log(currentCardId);
 
   // useEffect(() => {
-    // dispatch(setCurrentId(id));
-    // dispatch(getVacancyForApplicant(id));
-    // dispatch(setIsLoading(false));
+  // dispatch(setCurrentId(id));
+  // dispatch(getVacancyForApplicant(id));
+  // dispatch(setIsLoading(false));
   // }, []);
 
   // useEffect(() => {
@@ -47,19 +52,19 @@ const VacancieDescription = () => {
   // dispatch(getVacancyForApplicant(currentCardId));
   const currentVacancy = useSelector((state) => state.vacancies.vacancy);
   console.log(currentVacancy);
-  
-  const exp = `${data.experience_from}-${data.experience_to} ${getYearString(data.experience_to)}`;
+
+  const exp = data.length > 0 ? `${data.experience_from}-${data.experience_to} ${getYearString(data.experience_to)}`: '';
 
   const hendleLike = (id, e) => {
     // e.stopPropagation();
-     if (data.is_favorited === true) {
-       dispatch(deleteVacancyFromApplicantFavorite(id));
-       setIsRender();
-     } else {
-       dispatch(postVacancyToApplicantFavorite(id));
-       dispatch(setIsRender());
-     }
-   };
+    if (data.is_favorited === true) {
+      dispatch(deleteVacancyFromApplicantFavorite(id));
+      setIsRender();
+    } else {
+      dispatch(postVacancyToApplicantFavorite(id));
+      dispatch(setIsRender());
+    }
+  };
 
   return (
     <div className={styles.card}>
@@ -70,7 +75,9 @@ const VacancieDescription = () => {
             <a className={styles.title__logo} href="#">
               <img
                 className={styles.title__logo__img}
-                src={`${data.employer.logo}`}
+                // src={data? `${data.employer.logo}` : "/images/card/avatars_def/logo_def_company1.svg"}
+                src="/images/card/avatars_def/logo_def_company1.svg"
+                // src={`${data.employer.logo}`}
                 alt="logo"
               />
 
@@ -80,7 +87,7 @@ const VacancieDescription = () => {
               <img
                 className={styles.title__logo__chevron}
                 src="/images/card/chevron.svg"
-                alt="logo"
+                alt="arrow"
               />
             </a>
           </div>
@@ -102,7 +109,7 @@ const VacancieDescription = () => {
                 alt="experience"
               />
               <p className={styles.extra__box__title}>
-                Опыт работы: {data.no_experience ? "нет опыта" : exp}
+                Опыт работы: {data.no_experience ? "нет опыта" : `${data.experience_from}-${data.experience_to} ${getMonthString(data.experience_to)}`}
               </p>
             </div>
             <p className={styles.extra__box}>Опубликовано вчера в 19:00</p>
@@ -115,13 +122,19 @@ const VacancieDescription = () => {
           >
             Откликнуться
           </button>
-          <button className={styles.card__info__bottom__like} onClick={(e) => hendleLike(data.id, e,)}>
-          <img
+          <button
             className={styles.card__info__bottom__like}
-            // src="/images/card/heart.svg"
-            src={data.is_favorited ? "/images/card/hearts-fill.png" : "/images/card/heart.svg"}
-            alt="like"
-          />
+            onClick={(e) => hendleLike(data.id, e)}
+          >
+            <img
+              className={styles.card__info__bottom__like}
+              src={
+                data.is_favorited
+                  ? "/images/card/hearts-fill.png"
+                  : "/images/card/heart.svg"
+              }
+              alt="like"
+            />
           </button>
           {showResponseModalAccount && (
             <ResponseModalForAccount

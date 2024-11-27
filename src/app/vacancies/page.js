@@ -24,7 +24,7 @@ export default function SearchVacancy() {
   const vacanciesList = useSelector((state) => state.vacancies.vacanciesList);
   console.log(vacanciesList);
 
-  const data = vacanciesList;
+  const data = vacanciesList.length > 0? vacanciesList : [];
     
   useEffect(() => {
     console.log(vacanciesList);
@@ -42,18 +42,19 @@ export default function SearchVacancy() {
           {isLoading ? (
             [...Array(n)].map((index) => <VacansyCardSkeleton key={index} />)
           ) : (
-            <>
-              {data.map((item, index) => {
-                return <EmployerCard key={item.id} index={index} item={item} />;
-              })}
+            <>{data.length > 0? data.map((item, index) => {
+              return <EmployerCard key={item.id} index={index} item={item} />;
+            }) : ''}
+              
             </>
           )}
         </aside>
         <div className={styles.content}>
         {isLoading ? (
             <VacancyDescriptionSkeleton />
-          ) : (
-            <VacancieDescription  setIsLoading={setIsLoading}/>
+          ) : (<>
+            {data.length > 0? <VacancieDescription  setIsLoading={setIsLoading}/> : ''}
+            </>
           )}
         </div>
         {/* <button onClick={() => setShowResponseModal(true)}>

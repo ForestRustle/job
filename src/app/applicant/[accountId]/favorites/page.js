@@ -26,7 +26,7 @@ export default function Favorites() {
 
   const currentCardId = useSelector((state) => state.favPage.currentId);
   // const dataItem = currentCardId? vacanciesData.filter(el => el.index === currentCardId) : []; //для поиска через id и передать в компонент!
-  const data = vacanciesList;
+  const data = vacanciesList? vacanciesList : [];
 
   return (
     <main className={styles.main}>
@@ -41,7 +41,7 @@ export default function Favorites() {
             ))
           ) : (
             <>
-              {vacanciesList ? (
+              {vacanciesList.length > 0 ? (
                 <>
                   {vacanciesList.map((item, index) => {
                     return (
@@ -64,7 +64,7 @@ export default function Favorites() {
             <VacancyDescriptionSkeleton />
           ) : (
             <>
-              {data ? (
+              {data.length > 0 ? (
                 <VacancieDescription />
               ) : (
                 <div className={styles.container__content__Box}>
