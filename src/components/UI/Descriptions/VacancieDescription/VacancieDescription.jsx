@@ -1,50 +1,70 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import styles from "./VacancieDescription.module.scss";
-import { vacanciesData } from "@/components/Account/CompanyVacancies/MockData";
 import ResponseModalForAccount from "@/components/Response/ResponseModalForAccount/ResponseModalForAccount";
+import { format, schedule } from "@/helpers/formatAndScheduleCalculater";
+import { getMonthString, getYearString } from "@/helpers/ageAndMonthCalculaiter";
+import {
+  deleteVacancyFromApplicantFavorite,
+  getVacancyForApplicant,
+  postVacancyToApplicantFavorite,
+  setIsLoading,
+} from "@/store/API/vacanciesSlice";
+import { setCurrentId, setIsRender } from "@/store/favPageSlice";
 
 const VacancieDescription = () => {
+  const dispatch = useDispatch();
   const [showResponseModalAccount, setShowResponseModalAccount] =
     useState(false);
-  const currentCardId = useSelector((state) => state.favPage.currentId);
-  // const currentCardId = useSelector(state => state.favPage.currentId);
-  // const dataItem = currentCardId? vacanciesData.filter(el => el.id === currentCardId) : [];   //для поиска через id
-  // const data = props.data;
-
+  const currentCardIndex = useSelector((state) => state.favPage.currentIndex);
   const list = useSelector((state) => state.vacancies.vacanciesList);
-  const dataItem = currentCardId ? list[currentCardId] : list[0];
+  const isRender = useSelector((state) => state.favPage.isRender);
 
-  const data = dataItem;
+  // const data = currentCardIndex ? list[currentCardIndex] : list[0];
+  const data = list.length > 0 ? list[currentCardIndex] : {};
+
+  useEffect(() => {
+    console.log("dispatch!");
+  }, [isRender]);
   console.log(data);
-  const exp = "1-3 года";
-  const dataSchedule = data.work_schedule;
-  const dataFormat = data.work_format;
 
-  const format = (num) => {
-    const newFormat = [];
-    for (let i = 0; i < num.length; i++) {
-      if (num[i] === 1) newFormat.push("Полная занятость");
-      if (num[i] === 2) newFormat.push("Частичная занятость");
-      if (num[i] === 3) newFormat.push("Стажировка");
-      if (num[i] === 4) newFormat.push("Проектная работа");
+  // const dataDescript = dispatch(getVacancyForApplicant(list[currentCardIndex].id));
+  // console.log(dataDescript);
+  // no_experience qualification_requirements  responsibilities  is_favorited conditions  created_at description education_level
+  // language.language  language.language_level
+
+  // const id = data.id;
+  // console.log(id);
+  // const currentCardId = useSelector((state) => state.favPage.currentId);
+  // console.log(currentCardId);
+
+  // useEffect(() => {
+  // dispatch(setCurrentId(id));
+  // dispatch(getVacancyForApplicant(id));
+  // dispatch(setIsLoading(false));
+  // }, []);
+
+  // useEffect(() => {
+  //   dispatch(getVacancyForApplicant(currentCardId));
+  // }, [currentCardId])
+  // dispatch(getVacancyForApplicant(currentCardId));
+  const currentVacancy = useSelector((state) => state.vacancies.vacancy);
+  console.log(currentVacancy);
+
+  const exp = data.length > 0 ? `${data.experience_from}-${data.experience_to} ${getYearString(data.experience_to)}`: '';
+
+  const hendleLike = (id, e) => {
+    // e.stopPropagation();
+    if (data.is_favorited === true) {
+      dispatch(deleteVacancyFromApplicantFavorite(id));
+      setIsRender();
+    } else {
+      dispatch(postVacancyToApplicantFavorite(id));
+      dispatch(setIsRender());
     }
-    return newFormat;
   };
-  const shedule = (num) => {
-    const newShedule = [];
-    for (let i = 0; i < num.length; i++) {
-      if (num[i] === 1) newShedule.push("Полный день");
-      if (num[i] === 2) newShedule.push("Гибкий график");
-      if (num[i] === 3) newShedule.push("Удалённая работа");
-      if (num[i] === 4) newShedule.push("Сменный график");
-      if (num[i] === 5) newShedule.push("Вахта");
-    }
-    return newShedule;
-  };
-  console.log(shedule(dataSchedule), format(dataFormat));
 
   return (
     <div className={styles.card}>
@@ -52,21 +72,24 @@ const VacancieDescription = () => {
         <div className={styles.card__info__head}>
           <div className={styles.title}>
             <h3 className={styles.title__position}>{data.position}</h3>
-            <div className={styles.title__logo}>
+            <a className={styles.title__logo} href="#">
               <img
                 className={styles.title__logo__img}
-                src={`${data.employer.logo}`}
+                // src={data? `${data.employer.logo}` : "/images/card/avatars_def/logo_def_company1.svg"}
+                src="/images/card/avatars_def/logo_def_company1.svg"
+                // src={`${data.employer.logo}`}
                 alt="logo"
               />
+
               <p className={styles.title__logo__company}>
                 {data.employer.company_name}
               </p>
               <img
                 className={styles.title__logo__chevron}
                 src="/images/card/chevron.svg"
-                alt="logo"
+                alt="arrow"
               />
-            </div>
+            </a>
           </div>
           <div className={styles.extra}>
             <div className={styles.extra__box}>
@@ -86,7 +109,7 @@ const VacancieDescription = () => {
                 alt="experience"
               />
               <p className={styles.extra__box__title}>
-                Опыт работы: {data.no_experience ? "нет опыта" : exp}
+                Опыт работы: {data.no_experience ? "нет опыта" : `${data.experience_from}-${data.experience_to} ${getMonthString(data.experience_to)}`}
               </p>
             </div>
             <p className={styles.extra__box}>Опубликовано вчера в 19:00</p>
@@ -99,11 +122,20 @@ const VacancieDescription = () => {
           >
             Откликнуться
           </button>
-          <img
+          <button
             className={styles.card__info__bottom__like}
-            src="/images/card/hearts-fill.png"
-            alt="like"
-          />
+            onClick={(e) => hendleLike(data.id, e)}
+          >
+            <img
+              className={styles.card__info__bottom__like}
+              src={
+                data.is_favorited
+                  ? "/images/card/hearts-fill.png"
+                  : "/images/card/heart.svg"
+              }
+              alt="like"
+            />
+          </button>
           {showResponseModalAccount && (
             <ResponseModalForAccount
               onClose={() => setShowResponseModalAccount(false)}
@@ -132,15 +164,15 @@ const VacancieDescription = () => {
             <div className={styles.smallBox__content__str}>
               <p className={styles.smallBox__content__str__title}>график</p>
               <p className={styles.smallBox__content__str__data}>
-                {data.work_schedule}
-                {/* {shedule(dataSchedule)} */}
+                {/* {data.work_schedule} */}
+                {schedule(data.work_schedule)}
               </p>
             </div>
             <div className={styles.smallBox__content__str}>
               <p className={styles.smallBox__content__str__title}>формат</p>
               <p className={styles.smallBox__content__str__data}>
-                {/* {format(dataFormat)} */}
-                {data.work_format}
+                {format(data.work_format)}
+                {/* {data.work_format} */}
               </p>
             </div>
           </div>
