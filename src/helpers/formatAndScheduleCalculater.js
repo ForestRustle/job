@@ -15,7 +15,7 @@ export const schedule = (arr) => {
    const newSchedule = [];
    for (let i = 0; i < arr.length; i++) {
      if (Number(arr[i]) === 1) newSchedule.push("Полный день");
-     if (Number(arr[i])=== 2) newSchedule.push("Гибкий график");
+     if (Number(arr[i]) === 2) newSchedule.push("Гибкий график");
      if (Number(arr[i]) === 3) newSchedule.push("Удалённая работа");
      if (Number(arr[i]) === 4) newSchedule.push("Сменный график");
      if (Number(arr[i]) === 5) newSchedule.push("Вахта");

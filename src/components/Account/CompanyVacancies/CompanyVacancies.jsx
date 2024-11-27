@@ -142,7 +142,7 @@ const CompanyVacancies = () => {
       )}
       <div className={styles.container__content}>
         {/* currentVacancies.length === 0 || */}
-        {!currentVacancies ? (
+        {!currentVacancies || currentVacancies.length === 0 ? (
           <p className={styles.container__content__message}>Нет вакансий</p>
         ) : (
           <>

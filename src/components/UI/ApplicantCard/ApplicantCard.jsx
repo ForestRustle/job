@@ -34,7 +34,11 @@ const ApplicantCard = (props) => {
       <div className={styles.card}>
          <div className={styles.card__header}>
             <div className={styles.card__header__logo}>
-               <img className={styles.card__header__logo__img} src={`${data.photo}`} alt="avatar"/>
+               <img className={styles.card__header__logo__img} 
+               // src={data.length > 0? `${data.photo}` : "/images/card/avatar_def/avatar_def_woman"}
+               // src={`${data.photo}`}
+               src="/images/card/avatars_def/ava_def_woman.svg" 
+               alt="avatar"/>
                <p className={styles.card__header__logo__title}>{data.first_name}  {data.last_name}</p>
             </div>
             <p className={styles.card__header__age}>{ageString}</p>
