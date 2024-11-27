@@ -45,12 +45,14 @@
    .container__content{
       width: 816px;
       min-height: 19px;
+      height: fit-content;
       display: grid;
       grid-template-columns: 1fr 1fr;
       justify-content: center;
       gap: 32px;
       .container__content__message {
          width: 816px;
+         height: fit-content;
          @include font(16px, $colorTextUnactive, 400);
          line-height: 19.2px;
          text-align: center;
