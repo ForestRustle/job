@@ -266,7 +266,7 @@ const ModalSignUp = ({ open }) => {
             ? dispatch(switchToApplicant())
             : dispatch(switchToEmployer());
         } else {
-          if (storeData.verified !== '') {
+          if (storeData.responseErrors && storeData.responseErrors.length > 0) {
             setErrorOtp(true);
             dispatch(disableAutorization());
           }
@@ -301,7 +301,7 @@ const ModalSignUp = ({ open }) => {
         ? dispatch(switchToApplicant())
         : dispatch(switchToEmployer());
     } else {
-      if (storeData.verified !== '') {
+      if (storeData.responseErrors && storeData.responseErrors.length > 0) {
         setErrorOtp(true);
         dispatch(disableAutorization());
       }
