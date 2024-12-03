@@ -7,6 +7,7 @@ import FilterSchedule from './FilterSchedule/FilterSchedule';
 import FilterExperience from './FilterExperience/FilterExperience';
 import { regexCity, regexLetterNumberSymbol } from '@/regex';
 import Link from 'next/link';
+import { schedule } from '@/helpers/formatAndScheduleCalculater';
 
 const Filter = ({ forResume, forVacancy, isBig }) => {
   const filterRef = useRef(null);
@@ -272,9 +273,19 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
                 type="text"
                 className={styles.filter__input}
                 placeholder="Выберите"
+                // value={
+                //   forVacancy
+                //     ? filterDataForVacancy.schedule
+                //     : // : filterDataForResume.experience
+                //       showExperience(
+                //         filterDataForResume.experience.experienceMin,
+                //         filterDataForResume.experience.experienceMax,
+                //         filterDataForResume.experience.noExperience
+                //       )
+                // }
                 value={
                   forVacancy
-                    ? filterDataForVacancy.schedule
+                    ? schedule(filterDataForVacancy.schedule)
                     : // : filterDataForResume.experience
                       showExperience(
                         filterDataForResume.experience.experienceMin,
@@ -356,9 +367,19 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
                 type="text"
                 className={styles.filter__input}
                 placeholder="Выберите"
+                // value={
+                //   forVacancy
+                //     ? filterDataForVacancy.schedule
+                //     : // : filterDataForResume.experience
+                //       showExperience(
+                //         filterDataForResume.experience.experienceMin,
+                //         filterDataForResume.experience.experienceMax,
+                //         filterDataForResume.experience.noExperience
+                //       )
+                // }
                 value={
                   forVacancy
-                    ? filterDataForVacancy.schedule
+                    ? schedule(filterDataForVacancy.schedule)
                     : // : filterDataForResume.experience
                       showExperience(
                         filterDataForResume.experience.experienceMin,
