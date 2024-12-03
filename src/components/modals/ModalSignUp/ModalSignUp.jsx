@@ -286,7 +286,6 @@ const ModalSignUp = ({ open }) => {
     setErrorOtp(false);
     if (storeData.verify.otp !== null) {
       if (storeData.verify.otp.length === 4) {
-        console.log(responseErrors, 1);
         if (
           responseErrors &&
           responseErrors.length > 0 &&
