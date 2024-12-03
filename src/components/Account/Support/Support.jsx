@@ -139,7 +139,7 @@ const Support = () => {
         </div>
       )}
       {showAlertError && (
-        <div className={styles.error} onClick={() => setShowAlertError(false)}>
+        <div className={styles.errorBox} onClick={() => setShowAlertError(false)}>
           <ErrorSupport />
         </div>
       )}
