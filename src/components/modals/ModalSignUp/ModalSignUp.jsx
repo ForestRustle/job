@@ -266,8 +266,10 @@ const ModalSignUp = ({ open }) => {
             ? dispatch(switchToApplicant())
             : dispatch(switchToEmployer());
         } else {
-          setErrorOtp(true);
-          dispatch(disableAutorization());
+          if (storeData.verified !== '') {
+            setErrorOtp(true);
+            dispatch(disableAutorization());
+          }
         }
       }
     }
@@ -299,8 +301,10 @@ const ModalSignUp = ({ open }) => {
         ? dispatch(switchToApplicant())
         : dispatch(switchToEmployer());
     } else {
-      setErrorOtp(true);
-      dispatch(disableAutorization());
+      if (storeData.verified !== '') {
+        setErrorOtp(true);
+        dispatch(disableAutorization());
+      }
     }
   }, [storeData.verified]);
 
