@@ -135,6 +135,7 @@ export const calcDaysLeft = (date) => {
   let currentDate = Date.parse(new Date());
   let days = (currentDate - Date.parse(date)) / 86400000; //86400000 - ms в дне
   let result = 30 - Math.round(days);
-
-  return `${getWordToString(result)} ${result} ${getDayString(result)}`;
+  // Эта логика не обязательна, так как вакансия должна автоматически уходить в архив по истечении 30 дней с момента публикации
+  if(result <=0) return "Вакансия в архиве";
+  else return `${getWordToString(result)} ${result} ${getDayString(result)}`;
 };
