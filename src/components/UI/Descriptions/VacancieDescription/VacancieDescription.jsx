@@ -21,10 +21,11 @@ const VacancieDescription = () => {
   const currentCardIndex = useSelector((state) => state.favPage.currentIndex);
   const list = useSelector((state) => state.vacancies.vacanciesList);
   const isRender = useSelector((state) => state.favPage.isRender);
+  const isLoading = useSelector((state) => state.vacancies.isLoading);
 
   // const data = currentCardIndex ? list[currentCardIndex] : list[0];
-  const data = list.length > 0 ? list[currentCardIndex] : {};
-
+  // const data = list.length > 0 ? list[currentCardIndex] : {};
+ 
   // useEffect(() => {
   //   console.log("dispatch!");
   // }, [isRender]);
@@ -51,10 +52,14 @@ const VacancieDescription = () => {
   // }, [currentCardId])
   // dispatch(getVacancyForApplicant(currentCardId));
   const currentCardId = useSelector((state) => state.favPage.currentId);
-  dispatch(getVacancyForApplicant(currentCardId));
+  // dispatch(getVacancyForApplicant(currentCardId));
 
   const currentVacancy = useSelector((state) => state.vacancies.vacancy);
   console.log(currentVacancy);
+
+  // const data = currentVacancy.length > 0 ? currentVacancy : [];
+
+  const data = currentVacancy;
 
   const exp = data.length > 0 ? `${data.experience_from}-${data.experience_to} ${getYearString(data.experience_to)}`: '';
 
@@ -149,14 +154,14 @@ const VacancieDescription = () => {
 
       <div className={styles.card__description}>
         <p className={styles.card__description__info}>
-          {/* {data.description} */}
-          Мы ИТ-компания Экосистемы Сбера и работаем под брендом СберАналитика.
+          {data.description}
+          {/* Мы ИТ-компания Экосистемы Сбера и работаем под брендом СберАналитика.
           СберАналитика – это аналитическая платформа, продукты которой помогают
           нашим клиентам открывать и развивать бизнес, изучать конкурентов,
           управлять рисками и оценивать аудиторию. На данный момент у нас
           открыта вакансия аналитик данных в команду, которая занимается
           страховыми и корпоративными продуктами. Продукт - витрины данных по
-          продуктам управления благосостоянием
+          продуктам управления благосостоянием */}
         </p>
         <div className={styles.smallBox}>
           <div className={styles.smallBox__header}>
@@ -187,14 +192,15 @@ const VacancieDescription = () => {
           </div>
           <div className={styles.smallBox__content}>
             <p className={styles.smallBox__content__str}>
-              {/* {data.qualification_requirements} */}— Аналитический склад
-              ума;
+              {data.qualification_requirements}
+              {/* — Аналитический склад
+              ума; */}
             </p>
-            <p className={styles.smallBox__content__str}>
+            {/* <p className={styles.smallBox__content__str}>
               {" "}
               — Основной стек: SQL, Hadoop/Spark/Hive, Confluence, JIRA, Другие
-              СУБД
-            </p>
+              СУБД 
+            </p>*/}
           </div>
         </div>
         <div className={styles.bigBox}>
@@ -203,13 +209,14 @@ const VacancieDescription = () => {
             <span className={styles.bigBox__header__period}></span>
           </div>
           <div className={styles.bigBox__content}>
-            {/* {data.responsibilities} */}— Работа с входящими
+            {data.responsibilities}
+            {/* — Работа с входящими
             бизнес-требованиями;<br></br>— Поиск и профилирование источников
             данных;<br></br>— Разработка прототипа витрины данных;<br></br>—
             Оформление требований для разработки;
             <br></br>— Тестирование разработанного функционала;<br></br>—
             Формирование требований к качеству данных;<br></br>— Выполнение
-            функций 3ЛС по инцидентам<br></br>
+            функций 3ЛС по инцидентам<br></br> */}
           </div>
         </div>
         <div className={styles.bigBox}>
@@ -218,11 +225,12 @@ const VacancieDescription = () => {
             <span className={styles.bigBox__header__period}></span>
           </div>
           <div className={styles.bigBox__content}>
-            {/* {data.conditions} */}— Оформление в штат по ТК РФ;<br></br>—
+            {data.conditions}
+            {/* — Оформление в штат по ТК РФ;<br></br>—
             Годовой бонус по результатам работы;<br></br>— Офис Поклонная ул.,
             3, корпус А, БЦ «Poklonka Place»;<br></br>— Скидки от участников и
             партнеров Экосистемы;
-            <br></br>— Интересные, сложные, амбициозные задачи<br></br>
+            <br></br>— Интересные, сложные, амбициозные задачи<br></br> */}
           </div>
         </div>
       </div>
