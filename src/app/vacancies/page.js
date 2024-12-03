@@ -32,9 +32,9 @@ export default function SearchVacancy() {
 
   const data = vacanciesList.length > 0? vacanciesList : [];
     
-//   useEffect(() => {
-//     console.log(vacanciesList);
-//  }, [isRender]);
+  useEffect(() => {
+    console.log(vacanciesList);
+ }, [isRender]);
 
   return (
     <main className={styles.main}>
@@ -59,7 +59,7 @@ export default function SearchVacancy() {
         {isLoading ? (
             <VacancyDescriptionSkeleton />
           ) : (<>
-            {data.length > 0? <VacancieDescription  setIsLoading={setIsLoading}/> : ''}
+            {data.length > 0? <VacancieDescription /> : ''}
             </>
           )}
         </div>
