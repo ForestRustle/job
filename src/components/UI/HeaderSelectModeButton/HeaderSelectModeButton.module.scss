@@ -1,5 +1,5 @@
-@import '@/template';
-@import '@/variables';
+@import "@/template";
+@import "@/variables";
 
 .select__wrapper {
   position: relative;
@@ -39,7 +39,7 @@
   }
 
   .select__arrow {
-    content: '';
+    content: "";
     // position: absolute;
     // right: 23px;
     // top: 39%;
@@ -114,4 +114,6 @@
 .active {
   border-radius: 10px;
   border: 0.5px solid $colorInputBorderActive;
+}
+@media screen and (max-width: 360px) {
 }

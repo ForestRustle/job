@@ -4,7 +4,7 @@
 .card {
    width: 710px;
    height: fit-content;
-    min-height: 1365px;
+   min-height: 1365px;
    padding: 32px;
    display: flex;
    flex-direction: column;
@@ -74,7 +74,7 @@
             all: unset;
             width: 224px;
             height: 46px;
-            // padding: 12px 24px;
+            padding: 12px 24px;
             border-radius: 10px;
             background: $colorButtonDark;
             @include font(20px, $colorTextLight, 400);
@@ -86,11 +86,12 @@
    }
    .card__description {
       width: 646px;
-      height: 1,868px;
+      height: 1868px;
       // height: fit-content;
       display: flex;
       flex-direction: column;
       gap: 28px;
+      // overflow: scroll;
       .card__description__info {
          width: 646px;
          height: 216px;
@@ -124,6 +125,18 @@
                border: 1px solid $colorItemBorder;
             }
          }
+         .smallBox__container {
+            width: 646px;
+            height: fit-content;
+            display: flex;
+            @include flex(column, center, flex-start);
+            gap: 24px;
+            .smallBox__container__txt {
+               @include font(18px, $colorText, 400);
+               line-height: 25.2px;
+               text-align: left;
+            }
+         }
          .smallBox__content {
             width: 646px;
             height: fit-content;
@@ -132,7 +145,7 @@
             gap: 8px;
             .smallBox__content__str {
                width:646px;
-               height: 25px;
+               height: fit-content;
                display: flex;
                gap: 12px; 
                .smallBox__content__str__title {
@@ -142,27 +155,30 @@
                   line-height: 22.4px;
                   text-align: left;
                }
-               .exp {
+               .smallBox__content__exp {
                   width: 490px;
                   // height: 304px;
                   height: fit-content;
                   display: flex;
                   flex-direction: column;
                   gap: 20px;
-                  .exp__header {
+                  .smallBox__content__exp__header {
                      width: 490px;
                      height: 57px;
                      display: flex;
                      flex-direction: column;
                      gap: 8px;
-                     .exp__title {
+                     .smallBox__content__exp__title {
                         width: 490px;
                         height: 24px;
                         @include font(20px, $colorText, 500);
                         line-height: 24px;
                         text-align: left;
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
                      }
-                     .exp__txt {
+                     .smallBox__content__exp__txt {
                         width: 490px;
                         height: 25px;
                         @include font(18px, $colorTextUnactive, 400);
@@ -170,22 +186,23 @@
                         text-align: left;
                      }
                   }
-                  .exp__main {
+                  .smallBox__content__exp__main {
                      width: 490px;
                      // height: 227px;
                      height: fit-content;
                      display: flex;
                      flex-direction: column;
                      gap: 16px;
-                     .exp__main__title {
+                     .smallBox__content__exp__main__title {
                         width: 490px;
                         height: 27px;
                         @include font(18px, $colorText, 600);
                         line-height: 27px;
                         text-align: left;
                      }
-                     .exp__main__txt {
-                        width: 490px;
+                     .smallBox__content__exp__main__txt {
+                        // width: 490px;
+                        width: 100%;
                         height: fit-content;
                         @include font(18px, $colorText, 400);
                         line-height: 25.2px;
@@ -199,11 +216,20 @@
                   @include font(18px, $colorText, 400);
                   line-height: 25.2px;
                   text-align: left;
-
                }
             }
          }
-         
+         .smallBox__link {
+            all: unset;
+            width: 181px;
+            height: 19px;
+            @include font(16px, $colorTextChangeInfo, 400);
+            line-height: 19.2px;
+            text-align: center;
+            // text-underline-position: from-font;
+            // text-decoration-skip-ink: none;
+            text-decoration: none;
+         }
       }
    }
 }
