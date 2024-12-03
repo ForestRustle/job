@@ -32,9 +32,9 @@ export default function SearchVacancy() {
 
   const data = vacanciesList.length > 0? vacanciesList : [];
     
-  useEffect(() => {
-    console.log(vacanciesList);
- }, [isRender]);
+//   useEffect(() => {
+//     console.log(vacanciesList);
+//  }, [isRender]);
 
   return (
     <main className={styles.main}>

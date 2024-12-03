@@ -5,7 +5,11 @@ import { useSelector, useDispatch } from "react-redux";
 import styles from "./VacancieDescription.module.scss";
 import ResponseModalForAccount from "@/components/Response/ResponseModalForAccount/ResponseModalForAccount";
 import { format, schedule } from "@/helpers/formatAndScheduleCalculater";
-import { getMonthString, getYearString } from "@/helpers/ageAndMonthCalculaiter";
+import {
+  dayOfPublication,
+  getMonthString,
+  getYearString,
+} from "@/helpers/ageAndMonthCalculaiter";
 import {
   deleteVacancyFromApplicantFavorite,
   getVacancyForApplicant,
@@ -25,7 +29,7 @@ const VacancieDescription = () => {
 
   // const data = currentCardIndex ? list[currentCardIndex] : list[0];
   // const data = list.length > 0 ? list[currentCardIndex] : {};
- 
+
   // useEffect(() => {
   //   console.log("dispatch!");
   // }, [isRender]);
@@ -61,7 +65,7 @@ const VacancieDescription = () => {
 
   const data = currentVacancy;
 
-  const exp = data.length > 0 ? `${data.experience_from}-${data.experience_to} ${getYearString(data.experience_to)}`: '';
+  // const exp = data.length > 0 ? `${data.experience_from}-${data.experience_to} ${getYearString(data.experience_to)}`: '';
 
   const hendleLike = (id, e) => {
     // e.stopPropagation();
@@ -117,10 +121,17 @@ const VacancieDescription = () => {
                 alt="experience"
               />
               <p className={styles.extra__box__title}>
-                Опыт работы: {data.no_experience ? "нет опыта" : `${data.experience_from}-${data.experience_to} ${getMonthString(data.experience_to)}`}
+                Опыт работы:{" "}
+                {data.no_experience
+                  ? "нет опыта"
+                  : `${data.experience_from}-${
+                      data.experience_to
+                    } ${getMonthString(data.experience_to)}`}
               </p>
             </div>
-            <p className={styles.extra__box}>Опубликовано вчера в 19:00</p>
+            <p className={styles.extra__box}>
+              {dayOfPublication(data.created_at)}
+            </p>
           </div>
         </div>
         <div className={styles.card__info__bottom}>

@@ -37,6 +37,45 @@ export const getMonthString = (x) => {
   return result;
 };
 
+// Функция для склонения слова "день" в отображении опыта работы
+export const getDayString = (x) => {
+  const count = x;
+  let result = "";
+
+  if (count >= 10 && count <= 20) {
+    result = "дней";
+    return result;
+  } else {
+    const count = x % 10;
+    result = "";
+    if (count === 1) result = "день";
+    else {
+      if (count > 1 && count <= 4) result = "дня";
+      else result = "дней";
+    }
+    return result;
+  }
+};
+
+// Функция для склонения слова "час" в отображении опыта работы
+export const getHoursString = (x) => {
+  const count = x;
+  let result = "";
+
+  if (count >= 10 && count <= 20) {
+    result = "часов";
+    return result;
+  } else {
+    const count = x % 10;
+    result = "";
+    if (count === 1) result = "час";
+    else {
+      if (count > 1 && count <= 4) result = "часа";
+      else result = "часов";
+    }
+    return result;
+  }
+};
 // Функция для рассчёта опыта (года и месяцы)
 export const calcExp = (expYears, expMonths) => {
   if (expMonths <= 0) {
@@ -65,4 +104,18 @@ export const monthConvert = (num) => {
   if(num === 10) return "октябрь";
   if(num === 11) return "ноябрь";
   if(num === 12) return "декабрь";
+};
+
+// Функция для рассчёта даты публикации вакансии/резюме
+export const dayOfPublication = (date) => {
+let currentDate = Date.parse(new Date());
+let hours = (currentDate - Date.parse(date))/3600000;       //86400000 - ms в часе
+let days = (currentDate - Date.parse(date))/86400000;       //86400000 - ms в дне
+let result = Math.round(days);
+if(result<1) {
+  result = Math.round(hours);
+  return `Опубликовано ${result} ${getHoursString(result)} назад` 
+}
+else return `Опубликовано ${result} ${getDayString(result)} назад`  
+
 };

@@ -15,9 +15,8 @@ import VacancyDescriptionSkeleton from "@/components/UI/CardSkeletons/vacancyDes
 export default function Favorites() {
   const dispatch = useDispatch();
   const isLoading = useSelector((state) => state.vacancies.isLoading);
-  const n = 3;
+  const n = 5;
   useEffect(() => {
-    // dispatch(getVacanciesList());
     dispatch(getVacanciesListForApplicant({ is_favorited: true }));
   }, []);
 
@@ -26,7 +25,7 @@ export default function Favorites() {
 
   const currentCardId = useSelector((state) => state.favPage.currentId);
   // const dataItem = currentCardId? vacanciesData.filter(el => el.index === currentCardId) : []; //для поиска через id и передать в компонент!
-  const data = vacanciesList ? vacanciesList : [];
+  const data = vacanciesList;
 
   return (
     <main className={styles.main}>
