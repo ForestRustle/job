@@ -18,9 +18,9 @@ const EmployerCard = (props) => {
   const data = props.item;
   const index = props.index;
 
-  useEffect(() => {
-    console.log("dispatch!");
-  }, [isRender]);
+  // useEffect(() => {
+  //   console.log("dispatch!");
+  // }, [isRender]);
 
   const hendleClick = (index, id, e) => {
    e.stopPropagation();

@@ -25,10 +25,10 @@ const VacancieDescription = () => {
   // const data = currentCardIndex ? list[currentCardIndex] : list[0];
   const data = list.length > 0 ? list[currentCardIndex] : {};
 
-  useEffect(() => {
-    console.log("dispatch!");
-  }, [isRender]);
-  console.log(data);
+  // useEffect(() => {
+  //   console.log("dispatch!");
+  // }, [isRender]);
+  // console.log(data);
 
   // const dataDescript = dispatch(getVacancyForApplicant(list[currentCardIndex].id));
   // console.log(dataDescript);
@@ -50,6 +50,9 @@ const VacancieDescription = () => {
   //   dispatch(getVacancyForApplicant(currentCardId));
   // }, [currentCardId])
   // dispatch(getVacancyForApplicant(currentCardId));
+  const currentCardId = useSelector((state) => state.favPage.currentId);
+  dispatch(getVacancyForApplicant(currentCardId));
+
   const currentVacancy = useSelector((state) => state.vacancies.vacancy);
   console.log(currentVacancy);
 
