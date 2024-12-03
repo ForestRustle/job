@@ -76,6 +76,18 @@ export const getHoursString = (x) => {
     return result;
   }
 };
+
+// Функция для склонения слова "день" в отображении опыта работы
+export const getWordToString = (x) => {
+  const count = x % 10;
+  let result = "";
+    if (count === 1 && x !== 11) result = "остался";
+      else result = "осталось";
+ 
+    return result;
+  }
+
+
 // Функция для рассчёта опыта (года и месяцы)
 export const calcExp = (expYears, expMonths) => {
   if (expMonths <= 0) {
@@ -92,30 +104,37 @@ export const calcExp = (expYears, expMonths) => {
 
 // Функция конвертации месяца в опыте из числа в строку
 export const monthConvert = (num) => {
-  if(num === 1) return "январь";
-  if(num === 2) return "февраль";
-  if(num === 3) return "март";
-  if(num === 4) return "апрель";
-  if(num === 5) return "май";
-  if(num === 6) return "июнь";
-  if(num === 7) return "июль";
-  if(num === 8) return "август";
-  if(num === 9) return "сентябрь";
-  if(num === 10) return "октябрь";
-  if(num === 11) return "ноябрь";
-  if(num === 12) return "декабрь";
+  if (num === 1) return "январь";
+  if (num === 2) return "февраль";
+  if (num === 3) return "март";
+  if (num === 4) return "апрель";
+  if (num === 5) return "май";
+  if (num === 6) return "июнь";
+  if (num === 7) return "июль";
+  if (num === 8) return "август";
+  if (num === 9) return "сентябрь";
+  if (num === 10) return "октябрь";
+  if (num === 11) return "ноябрь";
+  if (num === 12) return "декабрь";
 };
 
 // Функция для рассчёта даты публикации вакансии/резюме
 export const dayOfPublication = (date) => {
-let currentDate = Date.parse(new Date());
-let hours = (currentDate - Date.parse(date))/3600000;       //86400000 - ms в часе
-let days = (currentDate - Date.parse(date))/86400000;       //86400000 - ms в дне
-let result = Math.round(days);
-if(result<1) {
-  result = Math.round(hours);
-  return `Опубликовано ${result} ${getHoursString(result)} назад` 
-}
-else return `Опубликовано ${result} ${getDayString(result)} назад`  
+  let currentDate = Date.parse(new Date());
+  let hours = (currentDate - Date.parse(date)) / 3600000; //86400000 - ms в часе
+  let days = (currentDate - Date.parse(date)) / 86400000; //86400000 - ms в дне
+  let result = Math.round(days);
+  if (result < 1) {
+    result = Math.round(hours);
+    return `Опубликовано ${result} ${getHoursString(result)} назад`;
+  } else return `Опубликовано ${result} ${getDayString(result)} назад`;
+};
 
+// Функция для рассчёта оставшегося времени публикации вакансии
+export const calcDaysLeft = (date) => {
+  let currentDate = Date.parse(new Date());
+  let days = (currentDate - Date.parse(date)) / 86400000; //86400000 - ms в дне
+  let result = 30 - Math.round(days);
+
+  return `${getWordToString(result)} ${result} ${getDayString(result)}`;
 };
