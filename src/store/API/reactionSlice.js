@@ -172,7 +172,7 @@ const reactionsSlice = createSlice({
       state.responseErrors = [];
       console.log("Get Reaction By Id");
     });
-    builder.addCase(getChatMessages.rejected, (state, action) => {
+    builder.addCase(reactionsSlice.rejected, (state, action) => {
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       console.log("Fetch error to get Reaction By Id", action.payload);
