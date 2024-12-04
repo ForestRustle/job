@@ -1,48 +1,6 @@
 @import "@/template";
 @import "@/variables";
-.modal_overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.5);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 1000;
-  gap: 40px;
-}
 
-.modal_info {
-  max-width: 604px;
-
-  width: 100%;
-  padding: 60px;
-  display: flex;
-  @include flex(column, center, center);
-  gap: 32px;
-  background-color: $colorBackgroundForm;
-  border-radius: 14px;
-}
-
-.modal_header {
-  width: 100%;
-  max-height: 40px;
-  height: 100%;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.modal_title {
-  @include font(30px, $colorText, 500);
-  line-height: 36px;
-  letter-spacing: 0.02em;
-  text-align: center;
-  white-space: nowrap;
-}
 .secondary_button {
   margin-top: 4px;
   @include font(20px, $colorLinkBtn, 400);
@@ -71,28 +29,4 @@
   gap: 28px;
   width: 100%;
   max-width: 392px;
-}
-.primary_button {
-  margin-top: 16px;
-
-  width: 100%;
-  height: 52px;
-  @include font(20px, $colorTextLight, 400);
-  line-height: 24px;
-  display: flex;
-  @include flex(column, center, center);
-  text-decoration: none;
-  text-align: center;
-  border-radius: 10px;
-  border: none;
-  background-color: $colorButtonDark;
-  &:hover {
-    background-color: $colorButtonDarkHover;
-    transition: background-color 0.3s ease;
-    cursor: pointer;
-  }
-  &:active {
-    background-color: $colorButtonDarkActive;
-    cursor: pointer;
-  }
 }
