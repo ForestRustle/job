@@ -4,6 +4,7 @@ import { path } from "./path";
 
 const ACCESS_TOKEN = useCookie("access_token");
 
+// ! get chat
 export const getChat = createAsyncThunk("chat/getChat", async (thunkAPI) => {
   try {
     const response = await fetch(`${path}/chat/chat/`, {
@@ -30,7 +31,7 @@ export const getChat = createAsyncThunk("chat/getChat", async (thunkAPI) => {
   }
 });
 
-//! post
+//! post message
 export const postChatMessage = createAsyncThunk(
   "resume/postChatMessage",
   async (data, thunkAPI) => {
@@ -67,6 +68,7 @@ export const postChatMessage = createAsyncThunk(
   }
 );
 
+// ! delete message
 export const deleteChatMessage = createAsyncThunk(
   "chat/deleteChatMessage",
   async (chat_id, message_id, thunkAPI) => {
@@ -98,7 +100,7 @@ export const deleteChatMessage = createAsyncThunk(
     }
   }
 );
-//! get
+//! get messages
 export const getChatMessages = createAsyncThunk(
   "chat/getChatMessages",
   async (chat_id, thunkAPI) => {
