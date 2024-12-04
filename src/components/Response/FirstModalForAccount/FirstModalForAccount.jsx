@@ -1,12 +1,26 @@
 import { useState } from "react";
 import usePreventScroll from "../../../hooks/usePreventScroll";
 import styles from "./FirstModalForAccount.module.scss";
+import { useDispatch, useSelector } from "react-redux";
+import { postReaction } from "@/store/API/reactionSlice";
+import { getChat } from "@/store/API/chatsSlice";
 
 const FirstModalForAccount = ({ onSubmit, onClose }) => {
+  const dispatch = useDispatch();
   usePreventScroll(true);
   const [coverLetter, setCoverLetter] = useState("");
+  const chat = useSelector(state => state.chats.chat);
+  console.log(chat);
 
   const handleSubmit = () => {
+    dispatch(postReaction());
+    // dispatch(getChat());
+    // let id = chat[0].id;
+    // let data ={
+    //   chat: id,
+    //   receiver: ,
+    //   text: coverLetter,
+    // }
     onSubmit(coverLetter);
   };
 

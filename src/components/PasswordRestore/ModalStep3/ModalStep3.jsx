@@ -1,5 +1,6 @@
 import FormPassword from "@/components/UI/Form/FormPassword/FormPassword";
 import { useState } from "react";
+import classes from "../PasswordRecovery.module.scss";
 import styles from "./ModalStep3.module.scss";
 
 const ModalStep3 = ({ isOpen, onBack, onSave }) => {
@@ -24,23 +25,23 @@ const ModalStep3 = ({ isOpen, onBack, onSave }) => {
   if (!isOpen) return null;
 
   return (
-    <div className={styles.modal_overlay} onKeyDown={handleKeyDown}>
-      <div className={styles.modal_info}>
-        <div className={styles.modal_header}>
+    <div className={classes.modal_overlay} onKeyDown={handleKeyDown}>
+      <div className={classes.modal_info}>
+        <div className={classes.modal_header}>
           <button
-            className={styles.modal_backimgwrap}
+            className={classes.modal_backimgwrap}
             onClick={(e) => {
               e.preventDefault();
               onBack();
             }}
           >
             <img
-              className={styles.modal_backimg}
+              className={classes.modal_backimg}
               src="/images/modals/back.svg"
               alt="Back"
             />
           </button>
-          <h2 className={styles.modal_title}>Восстановление пароля</h2>
+          <h2 className={classes.modal_title}>Восстановление пароля</h2>
         </div>
         <p className={styles.step_indicator}>Шаг 3 из 3</p>
         <div className={styles.modal_content}>
@@ -63,7 +64,7 @@ const ModalStep3 = ({ isOpen, onBack, onSave }) => {
             )}
           </div>
 
-          <button className={styles.primary_button} onClick={handleSave}>
+          <button className={classes.primary_button} onClick={handleSave}>
             Сохранить пароль
           </button>
         </div>

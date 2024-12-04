@@ -84,10 +84,21 @@
 // };
 
 // export default VacancyDetails;
+import { useState } from "react";
+import ResponseModalForAccount from "../Response/ResponseModalForAccount/ResponseModalForAccount";
 import styles from "./VacancyDetails.module.scss";
 
 const VacancyDetails = ({ vacancy }) => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
   if (!vacancy) return null;
+  const handleOpenModal = () => {
+    setIsModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+  };
 
   const formatExperience = (from, to) => {
     if (from && to) {
@@ -126,7 +137,9 @@ const VacancyDetails = ({ vacancy }) => {
             : "Дата не указана"}
         </p>
         <div className={styles.like_button_container}>
-          <button className={styles.respond_button}>Откликнуться</button>
+          <button className={styles.respond_button} onClick={handleOpenModal}>
+            Откликнуться
+          </button>
           <button className={styles.like_button}>
             <img src="/images/vacancy/heartLike.svg" alt="Like" />
           </button>
@@ -193,6 +206,7 @@ const VacancyDetails = ({ vacancy }) => {
           </ul>
         </>
       )}
+      {isModalOpen && <ResponseModalForAccount onClose={handleCloseModal} />}
     </section>
   );
 };
