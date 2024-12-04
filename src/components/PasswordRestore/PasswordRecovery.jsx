@@ -94,7 +94,7 @@ const PasswordRecovery = ({ isOpen, onClose }) => {
   const [step, setStep] = useState(1);
 
   const handleEmailSubmit = (enteredEmail) => {
-    dispatch(postRestorePasswordInitiate(enteredEmail));
+    dispatch(postRestorePasswordInitiate({ email: enteredEmail }));
     dispatch(
       updateRestorePasswordData({
         nameKey: "email",
@@ -104,22 +104,20 @@ const PasswordRecovery = ({ isOpen, onClose }) => {
   };
 
   const handleCodeVerification = (otp) => {
-    if (restorePasswordData.email && otp) {
+    if (restorePasswordData.user.email && otp) {
       dispatch(
         postRestorePasswordConfirm({
-          email: restorePasswordData.email,
+          email: restorePasswordData.user.email,
           otp,
         })
       );
-    } else {
-      console.error("Email or OTP is missing");
     }
   };
 
   const handlePasswordSave = (newPassword) => {
     dispatch(
       postRestorePasswordComplete({
-        email: restorePasswordData.email,
+        email: restorePasswordData.user.email,
         otp: restorePasswordData.otp,
         new_password: newPassword,
       })
@@ -127,24 +125,17 @@ const PasswordRecovery = ({ isOpen, onClose }) => {
   };
 
   const handleResendCode = () => {
-    dispatch(postRestorePasswordResendCode(restorePasswordData.email));
+    dispatch(postRestorePasswordResendCode(restorePasswordData.user.email));
   };
-  const handleCodeChange = (otp) => {
-    if (otp.length === 4) {
-      dispatch(
-        postRestorePasswordConfirm({
-          email: restorePasswordData.email,
-          otp,
-        })
-      );
-    }
+  const handleCodeChange = (e) => {
+    const newOtp = e.target.value;
+    setOtp(newOtp);
 
-    // Если длина кода 4 символа, сразу отправляем подтверждение
-    if (otp.length === 4) {
+    if (newOtp.length === 4) {
       dispatch(
         postRestorePasswordConfirm({
-          email: restorePasswordData.email,
-          otp,
+          email: restorePasswordData.user.email,
+          otp: newOtp,
         })
       );
     }
@@ -161,8 +152,8 @@ const PasswordRecovery = ({ isOpen, onClose }) => {
       case "completed":
         setStep(4);
         break;
-      case "error":
-        break;
+      default:
+        setStep(1);
     }
   }, [status]);
 
@@ -194,9 +185,10 @@ const PasswordRecovery = ({ isOpen, onClose }) => {
           onBack={() => setStep(1)}
           onCodeChange={handleCodeChange}
           onResend={handleResendCode}
-          email={restorePasswordData.email}
+          email={restorePasswordData.user.email}
           isLoading={isLoading}
           errors={responseErrors}
+          restorePasswordData={restorePasswordData}
         />
       )}
 

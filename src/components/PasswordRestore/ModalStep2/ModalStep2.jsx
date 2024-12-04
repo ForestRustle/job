@@ -136,11 +136,20 @@
 // export default ModalStep2;
 "use client";
 import FormOtp from "@/components/UI/Form/FormOtp/FormOtp";
+import { postRestorePasswordConfirm } from "@/store/API/restorePasswordSlice";
 import { useEffect, useState } from "react";
+import { useDispatch } from "react-redux";
 import classes from "../PasswordRecovery.module.scss";
-import styles from "./ModalStep2.module.scss";
 
-const ModalStep2 = ({ isOpen, onClose, onNext, onBack, email }) => {
+import styles from "./ModalStep2.module.scss";
+const ModalStep2 = ({
+  isOpen,
+  onClose,
+  onNext,
+  onBack,
+  email,
+  restorePasswordData,
+}) => {
   console.log("Полученный email:", email);
   const [disabled, setDisabled] = useState(false);
   const [sendMoreTime, setSendMoreTime] = useState("Отправить снова");
@@ -148,6 +157,7 @@ const ModalStep2 = ({ isOpen, onClose, onNext, onBack, email }) => {
   const [isActive, setIsActive] = useState(false);
   const [otp, setOtp] = useState("");
   const [errorOtp, setErrorOtp] = useState(false);
+  const dispatch = useDispatch();
 
   // Таймер для кнопки "Отправить снова"
   useEffect(() => {
@@ -210,15 +220,25 @@ const ModalStep2 = ({ isOpen, onClose, onNext, onBack, email }) => {
   //     }
   //   }
   // };
-  const handleOtpChange = (newOtp) => {
+  const handleOtpChange = (e) => {
+    const newOtp = e.target.value;
     setOtp(newOtp);
-    setErrorOtp(false);
 
     if (newOtp.length === 4) {
-      onNext(newOtp); // Передаем код в функцию onNext
+      dispatch(
+        postRestorePasswordConfirm({
+          email: restorePasswordData.email,
+          otp: newOtp,
+        })
+      ).then((response) => {
+        if (response.meta.requestStatus === "fulfilled") {
+          onNext();
+        } else {
+          setErrorOtp(true);
+        }
+      });
     }
   };
-
   if (!isOpen) return null;
 
   return (
@@ -245,9 +265,7 @@ const ModalStep2 = ({ isOpen, onClose, onNext, onBack, email }) => {
           <h3 className={styles.otp_form_title}>Подтвердите Ваш Email</h3>
           <div className={styles.otp_form_text}>
             Введите код, отправленный на почту{" "}
-            {user.email && (
-              <div className={styles.otp_form_email}>{user.email}</div>
-            )}
+            <div className={styles.otp_form_email}>{email}</div>
           </div>
 
           <div className={styles.code_input}>
