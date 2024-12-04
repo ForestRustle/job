@@ -1,11 +1,11 @@
 import React from 'react';
-import { useRouter } from 'next/navigation'; // Импортируем useRouter для навигации
-import styles from './ModalGoodbye.module.scss'; // Убедитесь, что путь к стилям правильный
+import { useRouter } from 'next/navigation'; 
+import styles from './ModalGoodbye.module.scss'; 
 
 const ModalGoodbye = ({ open, handleClose }) => {
-  const router = useRouter(); // Инициализируем useRouter
+  const router = useRouter(); 
 
-  if (!open) return null; // Если модальное окно не открыто, ничего не рендерим
+  if (!open) return null; 
 
   const handleGoHome = () => {
     handleClose(); // Закрываем модальное окно
@@ -22,9 +22,9 @@ const ModalGoodbye = ({ open, handleClose }) => {
         <div className={styles.modal_actions}>
           <button
             onClick={handleGoHome} // Обработчик на кнопку
-            className={styles.modal_dialog_button} // Класс для стилизации кнопки
+            className={styles.modal_dialog_button} 
           >
-            Вернуться на главную
+            Перейти на главную
           </button>
         </div>
       </div>
