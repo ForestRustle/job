@@ -8,6 +8,7 @@ import {
 } from "@/error";
 import { regexEmail } from "@/regex";
 import { useState } from "react";
+import classes from "../PasswordRecovery.module.scss";
 import styles from "./ModalStep1.module.scss";
 
 const ModalStep1 = ({ isOpen, onClose, onNext }) => {
@@ -99,17 +100,17 @@ const ModalStep1 = ({ isOpen, onClose, onNext }) => {
     }
   };
   return (
-    <div className={styles.modal_overlay} onKeyDown={handleKeyDown}>
-      <div className={styles.modal_info}>
-        <div className={styles.modal_header}>
-          <button className={styles.modal_backimgwrap} onClick={onClose}>
+    <div className={classes.modal_overlay} onKeyDown={handleKeyDown}>
+      <div className={classes.modal_info}>
+        <div className={classes.modal_header}>
+          <button className={classes.modal_backimgwrap} onClick={onClose}>
             <img
-              className={styles.modal_backimg}
+              className={classes.modal_backimg}
               src="/images/modals/back.svg"
               alt="Назад"
             />
           </button>
-          <h2 className={styles.modal_title}>Восстановление пароля</h2>
+          <h2 className={classes.modal_title}>Восстановление пароля</h2>
         </div>
 
         <div className={styles.modal_wrap}>
@@ -132,7 +133,7 @@ const ModalStep1 = ({ isOpen, onClose, onNext }) => {
                 <ErrorMessage biggerText={true} text={emailError.text} />
               )}
             </div>
-            <button className={styles.btn} onClick={handleSubmit}>
+            <button className={classes.primary_button} onClick={handleSubmit}>
               Продолжить
             </button>
           </div>

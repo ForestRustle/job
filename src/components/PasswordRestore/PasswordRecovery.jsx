@@ -93,7 +93,6 @@ const PasswordRecovery = ({ isOpen, onClose }) => {
 
   const [step, setStep] = useState(1);
 
-  // Обработчик первого шага - отправка email
   const handleEmailSubmit = (enteredEmail) => {
     dispatch(postRestorePasswordInitiate(enteredEmail));
     dispatch(
@@ -104,7 +103,6 @@ const PasswordRecovery = ({ isOpen, onClose }) => {
     );
   };
 
-  // Обработчик второго шага - подтверждение кода
   const handleCodeVerification = (otp) => {
     if (restorePasswordData.email && otp) {
       dispatch(
@@ -118,7 +116,6 @@ const PasswordRecovery = ({ isOpen, onClose }) => {
     }
   };
 
-  // Обработчик третьего шага - сохранение нового пароля
   const handlePasswordSave = (newPassword) => {
     dispatch(
       postRestorePasswordComplete({
@@ -129,7 +126,6 @@ const PasswordRecovery = ({ isOpen, onClose }) => {
     );
   };
 
-  // Обработчик пересылки кода
   const handleResendCode = () => {
     dispatch(postRestorePasswordResendCode(restorePasswordData.email));
   };
@@ -153,7 +149,7 @@ const PasswordRecovery = ({ isOpen, onClose }) => {
       );
     }
   };
-  // Обработка изменений статуса
+
   useEffect(() => {
     switch (status) {
       case "initiated":
@@ -166,7 +162,6 @@ const PasswordRecovery = ({ isOpen, onClose }) => {
         setStep(4);
         break;
       case "error":
-        // Можно добавить обработку ошибок, например, показ уведомления
         break;
     }
   }, [status]);
