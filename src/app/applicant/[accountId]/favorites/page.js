@@ -17,8 +17,8 @@ export default function Favorites() {
   const isLoading = useSelector((state) => state.vacancies.isLoading);
   const n = 3;
   useEffect(() => {
-    dispatch(getVacanciesList());
-    // dispatch(getVacanciesListForApplicant());
+    // dispatch(getVacanciesList());
+    dispatch(getVacanciesListForApplicant({ is_favorited: true }));
   }, []);
 
   const vacanciesList = useSelector((state) => state.vacancies.vacanciesList);
@@ -26,7 +26,7 @@ export default function Favorites() {
 
   const currentCardId = useSelector((state) => state.favPage.currentId);
   // const dataItem = currentCardId? vacanciesData.filter(el => el.index === currentCardId) : []; //для поиска через id и передать в компонент!
-  const data = vacanciesList;
+  const data = vacanciesList ? vacanciesList : [];
 
   return (
     <main className={styles.main}>
@@ -36,12 +36,10 @@ export default function Favorites() {
       <div className={styles.container}>
         <aside className={styles.container__aside}>
           {isLoading ? (
-            [...Array(n)].map((item, index) => (
-              <VacansyCardSkeleton key={index} />
-            ))
+            [...Array(n)].map((index) => <VacansyCardSkeleton key={index} />)
           ) : (
             <>
-              {vacanciesList ? (
+              {vacanciesList.length > 0 ? (
                 <>
                   {vacanciesList.map((item, index) => {
                     return (
@@ -59,23 +57,25 @@ export default function Favorites() {
             </>
           )}
         </aside>
-        <div className={styles.container__content}>
-          {isLoading ? (
-            <VacancyDescriptionSkeleton />
-          ) : (
-            <>
-              {data ? (
-                <VacancieDescription />
-              ) : (
+        {/* <div className={styles.container__content}> */}
+        {isLoading ? (
+          <VacancyDescriptionSkeleton />
+        ) : (
+          <>
+            {data.length > 0 ? (
+              <VacancieDescription />
+            ) : (
+              <div className={styles.container__content}>
                 <div className={styles.container__content__Box}>
                   <p className={styles.container__content__Box__message}>
                     Добавьте вакансию в избранное, чтобы не потерять контакты
                   </p>
                 </div>
-              )}
-            </>
-          )}
-        </div>
+              </div>
+            )}
+          </>
+        )}
+        {/* </div> */}
       </div>
     </main>
   );

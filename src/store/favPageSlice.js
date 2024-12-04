@@ -1,8 +1,10 @@
 import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
-   allCards: [],
-  currentId: 0,
+  allCards: [],
+  currentId: null,
+  currentIndex: 0,
+  isRender: false,
 };
 
 const favPageSlice = createSlice({
@@ -15,9 +17,15 @@ const favPageSlice = createSlice({
     setCurrentId: (state, action) => {
       state.currentId = action.payload;
     },
+    setCurrentIndex: (state, action) => {
+      state.currentIndex = action.payload;
+    },
+    setIsRender: (state) => {
+      state.isRender = !state.isRender;
+    },
   },
 });
 
-export const { setCurrentId, setAllCards } = favPageSlice.actions;
+export const { setCurrentId, setAllCards, setCurrentIndex, setIsRender} = favPageSlice.actions;
 
 export default favPageSlice.reducer;

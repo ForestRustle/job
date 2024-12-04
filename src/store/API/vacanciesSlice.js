@@ -24,7 +24,6 @@ export const getVacanciesList = createAsyncThunk(
 
       const vacancyListForApplicant = await response.json();
       console.log(response, vacancyListForApplicant);
-      seIsLoading(false);
       return vacancyListForApplicant;
     } catch (error) {
       console.error('Get data error:', error);
@@ -71,7 +70,7 @@ export const getVacanciesListForApplicant = createAsyncThunk(
       const response = await fetch(`${path}/vacancies/applicant/?${query}`, {
         headers: {
           'Content-Type': 'application/json',
-          // Authorization: `Bearer ${useCookie('access_token')}`,
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
       });
 
@@ -103,7 +102,7 @@ export const getVacancyForApplicant = createAsyncThunk(
         {
           headers: {
             'Content-Type': 'application/json',
-            // Authorization: `Bearer ${useCookie('access_token')}`,
+            Authorization: `Bearer ${useCookie('access_token')}`,
           },
         }
       );
@@ -118,6 +117,7 @@ export const getVacancyForApplicant = createAsyncThunk(
 
       const vacancyForApplicant = await response.json();
       console.log(response, vacancyForApplicant);
+      setIsLoading(false);
       return vacancyForApplicant;
     } catch (error) {
       console.error('Get data error:', error);
@@ -218,7 +218,7 @@ export const postVacancy = createAsyncThunk(
 );
 export const postVacancyToApplicantFavorite = createAsyncThunk(
   'vacancy/postVacancyToApplicantFavorite',
-  async ({ data, vacancy_id }, thunkAPI) => {
+  async ( vacancy_id, thunkAPI) => {
     try {
       const response = await fetch(
         `${path}/vacancies/${vacancy_id}/favorite/`,
@@ -228,7 +228,7 @@ export const postVacancyToApplicantFavorite = createAsyncThunk(
             'Content-Type': 'application/json',
             Authorization: `Bearer ${useCookie('access_token')}`,
           },
-          body: JSON.stringify(data),
+          // body: JSON.stringify(data),
         }
       );
       console.log('Response status:', response.status);
@@ -465,7 +465,7 @@ const vacanciesSlice = createSlice({
     setLanguage(state, action) {
       state.vacancy.language = action.payload;
     },
-    seIsLoading(state, action) {
+    setIsLoading(state, action) {
       state.vacancy.isLoading = action.payload;
     },
   },
@@ -641,7 +641,7 @@ export const {
   setLanguage,
   updateLanguage,
   deleteLanguage,
-  seIsLoading,
+  setIsLoading,
 } = vacanciesSlice.actions;
 
 export default vacanciesSlice.reducer;

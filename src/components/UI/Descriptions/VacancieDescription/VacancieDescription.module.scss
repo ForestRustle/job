@@ -10,7 +10,7 @@
    flex-direction: column;
    gap: 32px;
    border-radius: 10px;
-   // background: $colorBackgroundForm;
+   background: $colorBackgroundForm;
    
    .card__info {
       width: 646px;
@@ -44,6 +44,7 @@
                text-overflow: ellipsis;
             }
             .title__logo {
+               all: unset;
                width: 221px;
                height: 36px;
                display: flex;
@@ -52,6 +53,7 @@
                .title__logo__img {
                   width: 36px;
                   height: 36px;
+                  border-radius: 30px;
                }
                .title__logo__company {
                   width: 145px;
@@ -109,11 +111,12 @@
             cursor: pointer;
          }
          .card__info__bottom__like {
+            all: unset;
             width: 46px;
             height: 46px;
             padding: 11px;
             border-radius: 10px;
-
+            cursor: pointer;
          }
       }
    }
