@@ -3,14 +3,14 @@ import { path } from "./path";
 
 export const postRestorePasswordInitiate = createAsyncThunk(
   "restorePassword/postRestorePasswordInitiate",
-  async (emailData, thunkAPI) => {
+  async (user, thunkAPI) => {
     try {
       const response = await fetch(`${path}/restore-password/`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ email: emailData }),
+        body: JSON.stringify({ email: user.email }),
       });
 
       console.log("Response status:", response.status);
@@ -34,30 +34,37 @@ export const postRestorePasswordInitiate = createAsyncThunk(
 
 export const postRestorePasswordConfirm = createAsyncThunk(
   "restorePassword/postRestorePasswordConfirm",
-  async (confirmData, thunkAPI) => {
+  async (user, thunkAPI) => {
     try {
+      // Проверка наличия необходимых полей
+      if (!user || !user.email || !user.otp) {
+        return thunkAPI.rejectWithValue({
+          message: "Email and OTP are required",
+        });
+      }
       const response = await fetch(`${path}/restore-password/confirm/`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(confirmData),
+        body: JSON.stringify({
+          email: user.email,
+          otp: user.otp,
+        }),
       });
-
       console.log("Response status:", response.status);
+      console.log("Response headers:", response.headers);
+      console.log("Response body:", await response.text());
 
+      console.log("Ответ на подтверждение:", response);
       if (!response.ok) {
-        const errorText = await response.text();
-        const errorObject = JSON.parse(errorText);
-        console.log("Error response:", errorObject);
-        return thunkAPI.rejectWithValue(errorObject);
+        throw new Error("Network response was not ok " + response.statusText);
       }
-
       const responseData = await response.json();
-      console.log(response, responseData);
+      console.log("Данные подтверждения:", responseData);
       return responseData;
     } catch (error) {
-      console.error("Restore password confirm error:", error);
+      console.error("Ошибка при подтверждении кода:", error);
       return thunkAPI.rejectWithValue({ message: error.message });
     }
   }
@@ -65,14 +72,14 @@ export const postRestorePasswordConfirm = createAsyncThunk(
 
 export const postRestorePasswordComplete = createAsyncThunk(
   "restorePassword/postRestorePasswordComplete",
-  async (completeData, thunkAPI) => {
+  async (user, thunkAPI) => {
     try {
       const response = await fetch(`${path}/restore-password/complete/`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(completeData),
+        body: JSON.stringify(user),
       });
 
       console.log("Response status:", response.status);
@@ -96,14 +103,14 @@ export const postRestorePasswordComplete = createAsyncThunk(
 
 export const postRestorePasswordResendCode = createAsyncThunk(
   "restorePassword/postRestorePasswordResendCode",
-  async (emailData, thunkAPI) => {
+  async (user, thunkAPI) => {
     try {
       const response = await fetch(`${path}/restore-password/resend-code/`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ email: emailData }),
+        body: JSON.stringify({ email: user.email }),
       });
 
       console.log("Response status:", response.status);
@@ -129,7 +136,9 @@ const restorePasswordSlice = createSlice({
   name: "restorePassword",
   initialState: {
     restorePasswordData: {
-      email: null,
+      user: {
+        email: null,
+      },
       otp: null,
       new_password: null,
     },
@@ -140,13 +149,17 @@ const restorePasswordSlice = createSlice({
   reducers: {
     updateRestorePasswordData: (state, action) => {
       const { nameKey, data } = action.payload;
-      if (state.restorePasswordData[`${nameKey}`] !== undefined) {
+      if (nameKey === "email" && state.restorePasswordData.user) {
+        state.restorePasswordData.user.email = data;
+      } else if (state.restorePasswordData[`${nameKey}`] !== undefined) {
         state.restorePasswordData[`${nameKey}`] = data;
       }
     },
     resetRestorePasswordState: (state) => {
       state.restorePasswordData = {
-        email: null,
+        user: {
+          email: null,
+        },
         otp: null,
         new_password: null,
       };
@@ -155,7 +168,6 @@ const restorePasswordSlice = createSlice({
     },
   },
   extraReducers: (builder) => {
-    // Initiate restore password
     builder.addCase(postRestorePasswordInitiate.pending, (state) => {
       state.isLoading = true;
       state.responseErrors = [];
@@ -164,7 +176,10 @@ const restorePasswordSlice = createSlice({
       state.isLoading = false;
       state.responseErrors = [];
       state.status = "initiated";
-      state.restorePasswordData.email = action.payload.email;
+
+      if (action.payload.user && action.payload.user.email) {
+        state.restorePasswordData.user.email = action.payload.user.email;
+      }
     });
     builder.addCase(postRestorePasswordInitiate.rejected, (state, action) => {
       state.isLoading = false;
@@ -180,9 +195,11 @@ const restorePasswordSlice = createSlice({
       state.responseErrors = [];
     });
     builder.addCase(postRestorePasswordConfirm.fulfilled, (state, action) => {
+      console.log("OTP подтвержден, обновляем состояние:", action.payload);
       state.isLoading = false;
       state.responseErrors = [];
       state.status = "confirmed";
+      state.restorePasswordData.otp = action.payload.otp;
     });
     builder.addCase(postRestorePasswordConfirm.rejected, (state, action) => {
       state.isLoading = false;

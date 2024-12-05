@@ -136,16 +136,28 @@
 // export default ModalStep2;
 "use client";
 import FormOtp from "@/components/UI/Form/FormOtp/FormOtp";
+import { postRestorePasswordConfirm } from "@/store/API/restorePasswordSlice";
 import { useEffect, useState } from "react";
-import styles from "./ModalStep2.module.scss";
+import { useDispatch } from "react-redux";
+import classes from "../PasswordRecovery.module.scss";
 
-const ModalStep2 = ({ isOpen, onClose, onNext, onBack, email }) => {
+import styles from "./ModalStep2.module.scss";
+const ModalStep2 = ({
+  isOpen,
+  onClose,
+  onNext,
+  onBack,
+  email,
+  restorePasswordData,
+}) => {
+  console.log("Полученный email:", email);
   const [disabled, setDisabled] = useState(false);
   const [sendMoreTime, setSendMoreTime] = useState("Отправить снова");
   const [seconds, setSeconds] = useState(60);
   const [isActive, setIsActive] = useState(false);
   const [otp, setOtp] = useState("");
   const [errorOtp, setErrorOtp] = useState(false);
+  const dispatch = useDispatch();
 
   // Таймер для кнопки "Отправить снова"
   useEffect(() => {
@@ -195,40 +207,58 @@ const ModalStep2 = ({ isOpen, onClose, onNext, onBack, email }) => {
     }
   };
 
-  const handleOtpChange = (newOtp) => {
+  // const handleOtpChange = (newOtp) => {
+  //   setOtp(newOtp);
+  //   setErrorOtp(false);
+
+  //   if (newOtp.length === 4) {
+  //     if (newOtp === "правильный_код") {
+  //       setErrorOtp(false);
+  //       onNext(); // Переход на следующий шаг
+  //     } else {
+  //       setErrorOtp(true);
+  //     }
+  //   }
+  // };
+  const handleOtpChange = (e) => {
+    const newOtp = e.target.value;
     setOtp(newOtp);
-    setErrorOtp(false);
 
     if (newOtp.length === 4) {
-      if (newOtp === "правильный_код") {
-        setErrorOtp(false);
-        onNext(); // Переход на следующий шаг
-      } else {
-        setErrorOtp(true);
-      }
+      dispatch(
+        postRestorePasswordConfirm({
+          email: restorePasswordData.email,
+          otp: newOtp,
+        })
+      ).then((response) => {
+        if (response.meta.requestStatus === "fulfilled") {
+          onNext();
+        } else {
+          setErrorOtp(true);
+        }
+      });
     }
   };
-
   if (!isOpen) return null;
 
   return (
-    <div className={styles.modal_overlay}>
-      <div className={styles.modal_info}>
-        <div className={styles.modal_header}>
+    <div className={classes.modal_overlay}>
+      <div className={classes.modal_info}>
+        <div className={classes.modal_header}>
           <button
-            className={styles.modal_backimgwrap}
+            className={classes.modal_backimgwrap}
             onClick={(e) => {
               e.preventDefault();
               onBack();
             }}
           >
             <img
-              className={styles.modal_backimg}
+              className={classes.modal_backimg}
               src="/images/modals/back.svg"
               alt="Back"
             />
           </button>
-          <h2 className={styles.modal_title}>Восстановление пароля</h2>
+          <h2 className={classes.modal_title}>Восстановление пароля</h2>
         </div>
         <p className={styles.step_indicator}>Шаг 2 из 3</p>
         <form className={styles.modal_content}>

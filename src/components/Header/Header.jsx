@@ -230,7 +230,9 @@ const Header = () => {
     };
   }, []);
   return (
-    <header className={headerClass}>
+    <header
+      className={`${headerClass} ${isBurgerOpen ? styles.header_menuOpen : ""}`}
+    >
       <div className={styles.header__box}>
         <Link href="/">
           <div
@@ -280,9 +282,11 @@ const Header = () => {
           }`}
           onClick={handleBurgerClick}
         >
-          <span></span>
-          <span></span>
-          <span></span>
+          <div className={styles.span}>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
         </div>
       </div>
 
@@ -294,7 +298,10 @@ const Header = () => {
         }`}
       >
         <div className={styles.mobile_mode_switcher}>
-          <HeaderSelectModeButton />
+          <HeaderSelectModeButton
+            isMobile={isMobile}
+            renderAsText={isBurgerOpen}
+          />
         </div>
         {button && (
           <HeaderButton selectedMode={mode} authorized={authorization} />

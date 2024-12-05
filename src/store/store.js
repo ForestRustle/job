@@ -32,6 +32,9 @@ import registrationSlice from "./registrationSlice";
 import resumeDataSlice from "./resumeDataSlice";
 import vacancyDataReducer from "./vacancyDataSlice";
 import workPlaceSlice from "./workPlaceSlice";
+import chatsAndMessagesSlice from "./API/chatsSlice";
+import reactionsSlice from "./API/reactionSlice"
+
 export const store = configureStore({
   reducer: {
     mode: modeSlice,
@@ -64,10 +67,12 @@ export const store = configureStore({
     autorizationAndRegistration: autorizationAndRegistrationSlice,
     accountUser: accountUserSlice,
 
-    resumeApi: resumeApiSlice,
+    // resumeApi: resumeApiSlice,
     vacancies: vacanciesSlice,
     language: languageSlice,
     resume: resumeSlice,
+    chats: chatsAndMessagesSlice,
+    reactions: reactionsSlice,
 
     resumeCard: applicantCardSlice,
   },
