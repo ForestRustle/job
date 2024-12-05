@@ -36,28 +36,35 @@ export const postRestorePasswordConfirm = createAsyncThunk(
   "restorePassword/postRestorePasswordConfirm",
   async (user, thunkAPI) => {
     try {
+      // Проверка наличия необходимых полей
+      if (!user || !user.email || !user.otp) {
+        return thunkAPI.rejectWithValue({
+          message: "Email and OTP are required",
+        });
+      }
       const response = await fetch(`${path}/restore-password/confirm/`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(user),
+        body: JSON.stringify({
+          email: user.email,
+          otp: user.otp,
+        }),
       });
-
       console.log("Response status:", response.status);
+      console.log("Response headers:", response.headers);
+      console.log("Response body:", await response.text());
 
+      console.log("Ответ на подтверждение:", response);
       if (!response.ok) {
-        const errorText = await response.text();
-        const errorObject = JSON.parse(errorText);
-        console.log("Error response:", errorObject);
-        return thunkAPI.rejectWithValue(errorObject);
+        throw new Error("Network response was not ok " + response.statusText);
       }
-
       const responseData = await response.json();
-      console.log(response, responseData);
+      console.log("Данные подтверждения:", responseData);
       return responseData;
     } catch (error) {
-      console.error("Restore password confirm error:", error);
+      console.error("Ошибка при подтверждении кода:", error);
       return thunkAPI.rejectWithValue({ message: error.message });
     }
   }
@@ -169,8 +176,9 @@ const restorePasswordSlice = createSlice({
       state.isLoading = false;
       state.responseErrors = [];
       state.status = "initiated";
-      if (action.payload.email) {
-        state.restorePasswordData.user.email = action.payload.email;
+
+      if (action.payload.user && action.payload.user.email) {
+        state.restorePasswordData.user.email = action.payload.user.email;
       }
     });
     builder.addCase(postRestorePasswordInitiate.rejected, (state, action) => {
@@ -187,6 +195,7 @@ const restorePasswordSlice = createSlice({
       state.responseErrors = [];
     });
     builder.addCase(postRestorePasswordConfirm.fulfilled, (state, action) => {
+      console.log("OTP подтвержден, обновляем состояние:", action.payload);
       state.isLoading = false;
       state.responseErrors = [];
       state.status = "confirmed";
