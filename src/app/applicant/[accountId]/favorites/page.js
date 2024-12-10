@@ -1,17 +1,17 @@
-"use client";
-import EmployerCard from "@/components/UI/EmployerCard/EmployerCard";
-import styles from "./page.module.scss";
-import Nav from "@/components/Nav/Nav";
-import VacancieDescription from "@/components/UI/Descriptions/VacancieDescription/VacancieDescription";
-import { useDispatch, useSelector } from "react-redux";
-import { useEffect, useState } from "react";
+'use client';
+import EmployerCard from '@/components/UI/EmployerCard/EmployerCard';
+import styles from './page.module.scss';
+import Nav from '@/components/Nav/Nav';
+import VacancieDescription from '@/components/UI/Descriptions/VacancieDescription/VacancieDescription';
+import { useDispatch, useSelector } from 'react-redux';
+import { useEffect, useState } from 'react';
 import {
   getVacanciesList,
   getVacanciesListForApplicant,
   getVacancyForApplicant,
-} from "@/store/API/vacanciesSlice";
-import VacansyCardSkeleton from "@/components/UI/CardSkeletons/vacancyCardSkeletons";
-import VacancyDescriptionSkeleton from "@/components/UI/CardSkeletons/vacancyDescriptionSkeletons";
+} from '@/store/API/vacanciesSlice';
+import VacansyCardSkeleton from '@/components/UI/CardSkeletons/vacancyCardSkeletons';
+import VacancyDescriptionSkeleton from '@/components/UI/CardSkeletons/vacancyDescriptionSkeletons';
 
 export default function Favorites() {
   const dispatch = useDispatch();
@@ -27,9 +27,20 @@ export default function Favorites() {
 
   useEffect(() => {
     dispatch(getVacancyForApplicant(currentCardId));
-  },[currentCardId]);
-  
-  const data =  vacanciesList.length > 0? vacanciesList : [];
+  }, [currentCardId]);
+
+  // !запрос первой карты
+  const list = useSelector((state) => state.vacancies.vacanciesList);
+  useEffect(() => {
+    if (list.length > 0) {
+      const favoriteVacancies = list.filter(
+        (vacancy) => vacancy.is_favorited === true
+      );
+      dispatch(getVacancyForApplicant(favoriteVacancies[0].id));
+    }
+  }, [list]);
+
+  const data = vacanciesList.length > 0 ? vacanciesList : [];
 
   return (
     <main className={styles.main}>

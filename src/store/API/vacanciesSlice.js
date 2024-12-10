@@ -7,10 +7,11 @@ export const getVacanciesList = createAsyncThunk(
   'vacancy/getVacancyListForApplicant',
   async (params, thunkAPI) => {
     try {
-      const response = await fetch(`${path}/vacancies/applicant/`, {
+      const query = new URLSearchParams(params).toString();
+      const response = await fetch(`${path}/vacancies/applicant/?${query}`, {
         headers: {
           'Content-Type': 'application/json',
-          // Authorization: `Bearer ${useCookie('access_token')}`,
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
       });
       console.log('Response status:', response.status);
@@ -218,7 +219,8 @@ export const postVacancy = createAsyncThunk(
 );
 export const postVacancyToApplicantFavorite = createAsyncThunk(
   'vacancy/postVacancyToApplicantFavorite',
-  async ( vacancy_id, thunkAPI) => {
+  async (vacancy_id, thunkAPI) => {
+    console.log(vacancy_id, 'post');
     try {
       const response = await fetch(
         `${path}/vacancies/${vacancy_id}/favorite/`,
@@ -375,7 +377,9 @@ export const deleteVacancy = createAsyncThunk(
 export const deleteVacancyFromApplicantFavorite = createAsyncThunk(
   'vacancy/deleteVacancyFromApplicantFavorite',
   async (id_vacancy, thunkAPI) => {
+    console.log(id_vacancy, 'del');
     try {
+      console.log(id_vacancy, 'del');
       const response = await fetch(
         `${path}/vacancies/${id_vacancy}/favorite/`,
         {
@@ -396,7 +400,7 @@ export const deleteVacancyFromApplicantFavorite = createAsyncThunk(
       }
 
       console.log('Vacancy was deleted from fav');
-      return;
+      return response.meta;
     } catch (error) {
       console.error('Get data error:', error);
       return thunkAPI.rejectWithValue({ message: error.message });
@@ -540,6 +544,19 @@ const vacanciesSlice = createSlice({
     builder.addCase(
       postVacancyToApplicantFavorite.fulfilled,
       (state, action) => {
+        state.vacanciesList.forEach((item, index) => {
+          if (action.meta.arg === item.id) {
+            item.is_favorited = true;
+          }
+        });
+        console.log(
+          action.meta.arg,
+          state.vacancy.id,
+          state.vacancy.is_favorited
+        );
+        if (action.meta.arg === state.vacancy.id) {
+          state.vacancy.is_favorited = true;
+        }
         console.log('Post postVacancyToApplicantFavorite registration data');
       }
     );
@@ -621,7 +638,19 @@ const vacanciesSlice = createSlice({
       deleteVacancyFromApplicantFavorite.fulfilled,
       (state, action) => {
         state.isLoading = false;
-        state.vacancy = action.payload;
+        console.log(
+          action.meta.arg,
+          state.vacancy.id,
+          state.vacancy.is_favorited
+        );
+        if (action.meta.arg === state.vacancy.id) {
+          state.vacancy.is_favorited = false;
+        }
+        state.vacanciesList.forEach((item, index) => {
+          if (action.meta.arg === item.id) {
+            item.is_favorited = false;
+          }
+        });
       }
     );
     builder.addCase(

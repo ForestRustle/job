@@ -189,6 +189,7 @@
   border: 0.5px solid $colorButtonBorder;
   color: $colorText;
   background-color: $colorButtonLight;
+  text-decoration: none;
   &:hover {
     background-color: $colorButtonLightHover;
   }

@@ -1,26 +1,26 @@
-"use client";
+'use client';
 
-import React, { useEffect, useState } from "react";
-import { useSelector, useDispatch } from "react-redux";
-import styles from "./VacancieDescription.module.scss";
-import ResponseModalForAccount from "@/components/Response/ResponseModalForAccount/ResponseModalForAccount";
-import { format, schedule } from "@/helpers/formatAndScheduleCalculater";
+import React, { useEffect, useState } from 'react';
+import { useSelector, useDispatch } from 'react-redux';
+import styles from './VacancieDescription.module.scss';
+import ResponseModalForAccount from '@/components/Response/ResponseModalForAccount/ResponseModalForAccount';
+import { format, schedule } from '@/helpers/formatAndScheduleCalculater';
 import {
   dayOfPublication,
   getYearString,
-} from "@/helpers/ageAndMonthCalculaiter";
+} from '@/helpers/ageAndMonthCalculaiter';
 import {
   deleteVacancyFromApplicantFavorite,
   postVacancyToApplicantFavorite,
-} from "@/store/API/vacanciesSlice";
-import { setIsRender } from "@/store/favPageSlice";
+} from '@/store/API/vacanciesSlice';
+import { setIsRender } from '@/store/favPageSlice';
 
 const VacancieDescription = () => {
   const dispatch = useDispatch();
   const [showResponseModalAccount, setShowResponseModalAccount] =
     useState(false);
   // const currentCardIndex = useSelector((state) => state.favPage.currentIndex);
-  // const list = useSelector((state) => state.vacancies.vacanciesList);
+  const list = useSelector((state) => state.vacancies.vacanciesList);
   const isRender = useSelector((state) => state.favPage.isRender);
   // const isLoading = useSelector((state) => state.vacancies.isLoading);
 
@@ -34,12 +34,12 @@ const VacancieDescription = () => {
   }, [currentCardId, dispatch]);
 
   useEffect(() => {
-    console.log("dispatch!");
+    console.log('dispatch!');
   }, [isRender]);
 
   const data = currentVacancy;
 
-  const hendleLike = (id, e) => {
+  const hendleLike = (id) => {
     // e.stopPropagation();
     if (data.is_favorited === true) {
       dispatch(deleteVacancyFromApplicantFavorite(id));
@@ -93,9 +93,9 @@ const VacancieDescription = () => {
                 alt="experience"
               />
               <p className={styles.extra__box__title}>
-                Опыт работы:{" "}
+                Опыт работы:{' '}
                 {data.no_experience
-                  ? "нет опыта"
+                  ? 'нет опыта'
                   : `${data.experience_from}-${
                       data.experience_to
                     } ${getYearString(data.experience_to)}`}
@@ -116,14 +116,14 @@ const VacancieDescription = () => {
             </button>
             <button
               className={styles.card__info__bottom__btnblock__like}
-              onClick={(e) => hendleLike(data.id, e)}
+              onClick={() => hendleLike(data.id)}
             >
               <img
                 className={styles.card__info__bottom__btnblock__like__img}
                 src={
                   data.is_favorited
-                    ? "/images/card/hearts-fill.png"
-                    : "/images/card/heart.svg"
+                    ? '/images/card/hearts-fill.png'
+                    : '/images/card/heart.svg'
                 }
                 alt="like"
               />
@@ -134,7 +134,7 @@ const VacancieDescription = () => {
               />
             )}
           </div>
-          <p  className={styles.card__info__bottom__period}></p>
+          <p className={styles.card__info__bottom__period}></p>
         </div>
       </div>
 

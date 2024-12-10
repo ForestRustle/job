@@ -87,7 +87,7 @@ export const getResumeList = createAsyncThunk(
       const response = await fetch(`${path}/resume/list/?${queryParams}`, {
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${useCookie('access_token')}`,
+          // Authorization: `Bearer ${useCookie('access_token')}`,
         },
       });
       console.log('Response status:', response.status);
