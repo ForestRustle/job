@@ -107,31 +107,34 @@ const VacancieDescription = () => {
           </div>
         </div>
         <div className={styles.card__info__bottom}>
-          <button
-            className={styles.card__info__bottom__btn}
-            onClick={() => setShowResponseModalAccount(true)}
-          >
-            Откликнуться
-          </button>
-          <button
-            className={styles.card__info__bottom__like}
-            onClick={(e) => hendleLike(data.id, e)}
-          >
-            <img
-              className={styles.card__info__bottom__like}
-              src={
-                data.is_favorited
-                  ? "/images/card/hearts-fill.png"
-                  : "/images/card/heart.svg"
-              }
-              alt="like"
-            />
-          </button>
-          {showResponseModalAccount && (
-            <ResponseModalForAccount
-              onClose={() => setShowResponseModalAccount(false)}
-            />
-          )}
+          <div className={styles.card__info__bottom__btnblock}>
+            <button
+              className={styles.card__info__bottom__btnblock__btn}
+              onClick={() => setShowResponseModalAccount(true)}
+            >
+              Откликнуться
+            </button>
+            <button
+              className={styles.card__info__bottom__btnblock__like}
+              onClick={(e) => hendleLike(data.id, e)}
+            >
+              <img
+                className={styles.card__info__bottom__btnblock__like__img}
+                src={
+                  data.is_favorited
+                    ? "/images/card/hearts-fill.png"
+                    : "/images/card/heart.svg"
+                }
+                alt="like"
+              />
+            </button>
+            {showResponseModalAccount && (
+              <ResponseModalForAccount
+                onClose={() => setShowResponseModalAccount(false)}
+              />
+            )}
+          </div>
+          <p  className={styles.card__info__bottom__period}></p>
         </div>
       </div>
 
