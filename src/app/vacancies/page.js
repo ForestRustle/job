@@ -19,7 +19,10 @@ export default function SearchVacancy() {
   const n = 5;
 
   useEffect(() => {
+    // Этот запрос для авторизованного пользователя
     dispatch(getVacanciesListForApplicant());
+    // Этот запрос для НЕ авторизованного пользователя
+    // dispatch(getVacanciesList());
     dispatch(getVacancyForApplicant(currentCardId));
   }, []);
 
