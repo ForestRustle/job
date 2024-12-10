@@ -28,9 +28,10 @@ const Profession = () => {
   const dispatch = useDispatch();
 
   useEffect(() => {
-    if (userData.user.email === 'milana.mir74@internet.ru') {
-      const id_resume = 28;
-      dispatch(getResumeDetailById(id_resume));
+    if (userData.resume_ids) {
+      userData.resume_ids.forEach((id_resume, index) => {
+        dispatch(getResumeDetailById(id_resume));
+      });
     }
     dispatch(getApplicantData(useUserId('access_token')));
   }, [dispatch]);
