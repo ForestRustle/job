@@ -134,14 +134,14 @@
 // };
 
 // export default ModalStep2;
-"use client";
-import FormOtp from "@/components/UI/Form/FormOtp/FormOtp";
-import { postRestorePasswordConfirm } from "@/store/API/restorePasswordSlice";
-import { useEffect, useState } from "react";
-import { useDispatch } from "react-redux";
-import classes from "../PasswordRecovery.module.scss";
+'use client';
+import FormOtp from '@/components/UI/Form/FormOtp/FormOtp';
+import { postRestorePasswordConfirm } from '@/store/API/restorePasswordSlice';
+import { useEffect, useState } from 'react';
+import { useDispatch } from 'react-redux';
+import classes from '../PasswordRecovery.module.scss';
 
-import styles from "./ModalStep2.module.scss";
+import styles from './ModalStep2.module.scss';
 const ModalStep2 = ({
   isOpen,
   onClose,
@@ -150,12 +150,11 @@ const ModalStep2 = ({
   email,
   restorePasswordData,
 }) => {
-  console.log("Полученный email:", email);
   const [disabled, setDisabled] = useState(false);
-  const [sendMoreTime, setSendMoreTime] = useState("Отправить снова");
+  const [sendMoreTime, setSendMoreTime] = useState('Отправить снова');
   const [seconds, setSeconds] = useState(60);
   const [isActive, setIsActive] = useState(false);
-  const [otp, setOtp] = useState("");
+  const [otp, setOtp] = useState('');
   const [errorOtp, setErrorOtp] = useState(false);
   const dispatch = useDispatch();
 
@@ -175,7 +174,7 @@ const ModalStep2 = ({
       }, 1000);
     } else if (seconds === 0 && isActive) {
       setIsActive(false);
-      setSendMoreTime("Отправить снова");
+      setSendMoreTime('Отправить снова');
       setDisabled(false);
     }
 
@@ -189,7 +188,7 @@ const ModalStep2 = ({
       setSendMoreTime(
         `Отправить снова через ${minutes
           .toString()
-          .padStart(2, "0")}:${remainingSeconds.toString().padStart(2, "0")}`
+          .padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`
       );
     }
   }, [seconds]);
@@ -223,15 +222,18 @@ const ModalStep2 = ({
   const handleOtpChange = (e) => {
     const newOtp = e.target.value;
     setOtp(newOtp);
+    console.log(newOtp);
 
     if (newOtp.length === 4) {
+      console.log(newOtp, email);
+
       dispatch(
         postRestorePasswordConfirm({
-          email: restorePasswordData.email,
-          otp: newOtp,
+          email: email,
+          otp: Number(newOtp),
         })
       ).then((response) => {
-        if (response.meta.requestStatus === "fulfilled") {
+        if (response.meta.requestStatus === 'fulfilled') {
           onNext();
         } else {
           setErrorOtp(true);
@@ -264,7 +266,7 @@ const ModalStep2 = ({
         <form className={styles.modal_content}>
           <h3 className={styles.otp_form_title}>Подтвердите Ваш Email</h3>
           <div className={styles.otp_form_text}>
-            Введите код, отправленный на почту{" "}
+            Введите код, отправленный на почту{' '}
             <div className={styles.otp_form_email}>{email}</div>
           </div>
 
@@ -272,7 +274,7 @@ const ModalStep2 = ({
             <FormOtp
               value={otp}
               onChange={handleOtpChange}
-              inputName={"otp"}
+              inputName={'otp'}
               biggerErrorText={true}
               maxLength={4}
             />

@@ -10,7 +10,7 @@ export const getVacanciesList = createAsyncThunk(
       const response = await fetch(`${path}/vacancies/applicant/`, {
         headers: {
           'Content-Type': 'application/json',
-          // Authorization: `Bearer ${useCookie('access_token')}`,
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
       });
       console.log('Response status:', response.status);
@@ -102,7 +102,6 @@ export const getVacancyForApplicant = createAsyncThunk(
         {
           headers: {
             'Content-Type': 'application/json',
-            Authorization: `Bearer ${useCookie('access_token')}`,
           },
         }
       );
@@ -218,7 +217,7 @@ export const postVacancy = createAsyncThunk(
 );
 export const postVacancyToApplicantFavorite = createAsyncThunk(
   'vacancy/postVacancyToApplicantFavorite',
-  async ( vacancy_id, thunkAPI) => {
+  async (vacancy_id, thunkAPI) => {
     try {
       const response = await fetch(
         `${path}/vacancies/${vacancy_id}/favorite/`,
@@ -396,7 +395,7 @@ export const deleteVacancyFromApplicantFavorite = createAsyncThunk(
       }
 
       console.log('Vacancy was deleted from fav');
-      return;
+      return response.meta;
     } catch (error) {
       console.error('Get data error:', error);
       return thunkAPI.rejectWithValue({ message: error.message });
@@ -540,6 +539,14 @@ const vacanciesSlice = createSlice({
     builder.addCase(
       postVacancyToApplicantFavorite.fulfilled,
       (state, action) => {
+        state.vacanciesList.forEach((item, index) => {
+          if (action.meta.arg === item.id) {
+            item.is_favorited = true;
+          }
+        });
+        if (action.vacancy === state.id) {
+          state.is_favorited = true;
+        }
         console.log('Post postVacancyToApplicantFavorite registration data');
       }
     );
@@ -621,7 +628,14 @@ const vacanciesSlice = createSlice({
       deleteVacancyFromApplicantFavorite.fulfilled,
       (state, action) => {
         state.isLoading = false;
-        state.vacancy = action.payload;
+        if (action.meta.arg === state.id) {
+          state.is_favorited = false;
+        }
+        state.vacanciesList.forEach((item, index) => {
+          if (action.meta.arg === item.id) {
+            item.is_favorited = false;
+          }
+        });
       }
     );
     builder.addCase(

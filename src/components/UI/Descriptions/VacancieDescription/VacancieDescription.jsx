@@ -1,18 +1,21 @@
-"use client";
+'use client';
 
-import React, { useEffect, useState } from "react";
-import { useSelector, useDispatch } from "react-redux";
-import styles from "./VacancieDescription.module.scss";
-import ResponseModalForAccount from "@/components/Response/ResponseModalForAccount/ResponseModalForAccount";
-import { format, schedule } from "@/helpers/formatAndScheduleCalculater";
-import { getMonthString, getYearString } from "@/helpers/ageAndMonthCalculaiter";
+import React, { useEffect, useState } from 'react';
+import { useSelector, useDispatch } from 'react-redux';
+import styles from './VacancieDescription.module.scss';
+import ResponseModalForAccount from '@/components/Response/ResponseModalForAccount/ResponseModalForAccount';
+import { format, schedule } from '@/helpers/formatAndScheduleCalculater';
+import {
+  getMonthString,
+  getYearString,
+} from '@/helpers/ageAndMonthCalculaiter';
 import {
   deleteVacancyFromApplicantFavorite,
   getVacancyForApplicant,
   postVacancyToApplicantFavorite,
   setIsLoading,
-} from "@/store/API/vacanciesSlice";
-import { setCurrentId, setIsRender } from "@/store/favPageSlice";
+} from '@/store/API/vacanciesSlice';
+import { setCurrentId, setIsRender } from '@/store/favPageSlice';
 
 const VacancieDescription = () => {
   const dispatch = useDispatch();
@@ -26,7 +29,7 @@ const VacancieDescription = () => {
   const data = list.length > 0 ? list[currentCardIndex] : {};
 
   useEffect(() => {
-    console.log("dispatch!");
+    console.log('dispatch!');
   }, [isRender]);
   console.log(data);
 
@@ -53,11 +56,17 @@ const VacancieDescription = () => {
   const currentVacancy = useSelector((state) => state.vacancies.vacancy);
   console.log(currentVacancy);
 
-  const exp = data.length > 0 ? `${data.experience_from}-${data.experience_to} ${getYearString(data.experience_to)}`: '';
+  const exp =
+    data.length > 0
+      ? `${data.experience_from}-${data.experience_to} ${getYearString(
+          data.experience_to
+        )}`
+      : '';
 
   const hendleLike = (id, e) => {
     // e.stopPropagation();
     if (data.is_favorited === true) {
+      console.log(1);
       dispatch(deleteVacancyFromApplicantFavorite(id));
       setIsRender();
     } else {
@@ -109,7 +118,12 @@ const VacancieDescription = () => {
                 alt="experience"
               />
               <p className={styles.extra__box__title}>
-                Опыт работы: {data.no_experience ? "нет опыта" : `${data.experience_from}-${data.experience_to} ${getMonthString(data.experience_to)}`}
+                Опыт работы:{' '}
+                {data.no_experience
+                  ? 'нет опыта'
+                  : `${data.experience_from}-${
+                      data.experience_to
+                    } ${getMonthString(data.experience_to)}`}
               </p>
             </div>
             <p className={styles.extra__box}>Опубликовано вчера в 19:00</p>
@@ -130,8 +144,8 @@ const VacancieDescription = () => {
               className={styles.card__info__bottom__like}
               src={
                 data.is_favorited
-                  ? "/images/card/hearts-fill.png"
-                  : "/images/card/heart.svg"
+                  ? '/images/card/hearts-fill.png'
+                  : '/images/card/heart.svg'
               }
               alt="like"
             />
@@ -188,7 +202,7 @@ const VacancieDescription = () => {
               ума;
             </p>
             <p className={styles.smallBox__content__str}>
-              {" "}
+              {' '}
               — Основной стек: SQL, Hadoop/Spark/Hive, Confluence, JIRA, Другие
               СУБД
             </p>
