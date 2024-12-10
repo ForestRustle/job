@@ -40,7 +40,6 @@ export default function SearchVacancy() {
   useEffect(() => {
     if (list.length > 0) {
       dispatch(getVacancyForApplicant(list[0].id));
-      console.log(list[0].id);
     }
   }, [list]);
 

@@ -33,8 +33,10 @@ export default function Favorites() {
   const list = useSelector((state) => state.vacancies.vacanciesList);
   useEffect(() => {
     if (list.length > 0) {
-      dispatch(getVacancyForApplicant(list[0].id));
-      console.log(list[0].id);
+      const favoriteVacancies = list.filter(
+        (vacancy) => vacancy.is_favorited === true
+      );
+      dispatch(getVacancyForApplicant(favoriteVacancies[0].id));
     }
   }, [list]);
 
