@@ -16,7 +16,7 @@ $colorFooter: #5c75ce;
   font-weight: 400;
   line-height: 24px;
   text-align: left;
-  gap: 10px;
+
 
   .footerContent {
     display: flex;
@@ -33,24 +33,31 @@ $colorFooter: #5c75ce;
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 20px;
       color: white;
       text-decoration: none;
-      margin-top: 15px;
       align-self: baseline;
       font-family: $font;
-      font-size: 18px;
+      font-size: 20px;
       font-weight: 400;
       line-height: 21.6px;
       text-align: left;
     }
-  }
+
+    .contactColumn {
+      font-size: 20px;
+      font-weight: 500;
+      line-height: 24px;
+      text-align: left;
+    }
+}
 
   .footerBottom {
     display: flex;
     justify-content: space-between;
     width: 100%;
-    margin-top: 20px;
+    margin-top: 120px;
+    padding: 0;
 
     .copyright {
       flex: 1;
@@ -60,10 +67,10 @@ $colorFooter: #5c75ce;
       flex: 1;
       display: flex;
       justify-content: flex-end;
-      gap: 15px;
+      gap: 40px;
       color: white;
       text-decoration: none;
-      margin-top: 15px;
+      margin-top: 12px;
       align-self: baseline;
       font-family: $font;
       font-size: 18px;
@@ -107,7 +114,6 @@ $colorFooter: #5c75ce;
   font-weight: 400;
   line-height: 21.6px;
   text-align: left;
-  margin-right: 5vw;
 
   .footer__logowrap {
     text-align: left;
@@ -137,119 +143,6 @@ $colorFooter: #5c75ce;
   text-align: left;
 }
 
-// .userAgreementWrapper {
-//   position: absolute;
-//   left: 0;
-//   right: 0;
-//   display: flex;
-//   justify-content: center;
-//   font-family: $font;
-//   font-size: 18px;
-//   font-weight: 400;
-//   line-height: 21.6px;
-//   text-align: left;
-
-// }
-
-// .userAgreement {
-//   color: white;
-//   text-decoration: none;
-//   position: relative;
-//   padding: 0;
-//   font-family: $font;
-//   font-size: 18px;
-
-//   &::after {
-//     content: '';
-//     position: absolute;
-//     left: 0;
-//     bottom: 0;
-//     width: 100%;
-//     height: 1px;
-//     background-color: white;
-//     margin: 0;
-//   }
-
-//   &:hover {
-//     text-decoration: none;
-//   }
-// }
-
-// .useOfCookiesWrapper {
-//   position: absolute;
-//   left: 0;
-//   right: 0;
-//   display: flex;
-//   justify-content: center;
-//   font-family: $font;
-//   font-size: 18px;
-//   font-weight: 400;
-//   line-height: 21.6px;
-//   text-align: left;
-
-// }
-
-// .useOfCookies {
-//   color: white;
-//   text-decoration: none;
-//   position: relative;
-//   padding: 0;
-//   font-family: $font;
-//   font-size: 18px;
-
-//   &::after {
-//     content: '';
-//     position: absolute;
-//     left: 0;
-//     bottom: 0;
-//     width: 100%;
-//     height: 1px;
-//     background-color: white;
-//     margin: 0;
-//   }
-
-//   &:hover {
-//     text-decoration: none;
-//   }
-// }
-
-// .privacyPolicyWrapper {
-//   position: absolute;
-//   left: 0;
-//   right: 0;
-//   display: flex;
-//   justify-content: center;
-//   font-family: $font;
-//   font-size: 18px;
-//   font-weight: 400;
-//   line-height: 21.6px;
-//   text-align: left;
-
-// }
-
-// .privacyPolicy {
-//   color: white;
-//   text-decoration: none;
-//   position: relative;
-//   padding: 0;
-//   font-family: $font;
-//   font-size: 18px;
-
-//   &::after {
-//     content: '';
-//     position: absolute;
-//     left: 0;
-//     bottom: 0;
-//     width: 100%;
-//     height: 1px;
-//     background-color: white;
-//     margin: 0;
-//   }
-
-//   &:hover {
-//     text-decoration: none;
-//   }
-// }
 
 .footerContent {
   display: flex;
@@ -257,21 +150,15 @@ $colorFooter: #5c75ce;
   flex-wrap: wrap;
 }
 
-.logoColumn,
-.linksColumn,
-.secondaryLinksColumn,
-.contactColumn {
-  margin-bottom: 15px;
-}
 
 .footer__logo {
   cursor: pointer;
 }
 
 .footer .legalLinks {
-  display: flex; /* Горизонтальное расположение ссылок */
-  gap: 40px; /* Добавляем отступы между ссылками */
-  white-space: nowrap; /* Запрещаем перенос строк */
+  display: flex; 
+  gap: 40px; 
+  white-space: nowrap; 
   font-size: 18px;
   font-weight: 400;
   line-height: 21.6px;
@@ -282,28 +169,28 @@ $colorFooter: #5c75ce;
   margin-left: 306px;
 }
 
-/* Стиль для всех ссылок внутри футера */
+
 .footer a {
-  color: #fff; /* Белый цвет для всех ссылок */
-  text-decoration: none; /* Убираем подчеркивание у всех ссылок */
-  display: inline; /* Ссылка только по ширине текста */
+  color: #fff; 
+  text-decoration: none; 
+  display: inline; 
   align-self: baseline;
 }
 
 .footer a:hover {
-  text-decoration: underline; /* Подчеркивание при наведении на ссылки */
+  text-decoration: underline; 
 }
 
-/* Только для правовых ссылок */
+
 .footer .legalLinks a {
-  text-decoration: underline; /* Подчеркивание для правовых ссылок */
+  text-decoration: underline; 
 }
 
 .footer .legalLinks a:hover {
-  text-decoration: none; /* Убираем подчеркивание при наведении на правовые ссылки */
+  text-decoration: none;
 }
 
-/* Стили для нижней части футера */
+
 .footerBottom {
   display: flex;
   justify-content: space-between;
@@ -313,13 +200,11 @@ $colorFooter: #5c75ce;
 }
 
 .copyright {
-  margin-right: 10px;
   flex-shrink: 0;
 }
 
 .footer .legalLinks {
-  display: inline-flex; /* Сделаем блок для правовых ссылок строчно-блочным */
-  gap: 10px;
+  display: inline-flex; 
 }
 
 @media (max-width: 360px) {
