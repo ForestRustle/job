@@ -13,8 +13,43 @@ import ResumeDescriptionSkeleton from "@/components/UI/CardSkeletons/resumeDescr
 
 export default function SearchResume() {
   const dispatch = useDispatch();
-
+  let psrsms = {
+    salary: "",
+    schedule: "",
+    work_format: "",
+    education: "",
+    job_title: "",
+    city: "",
+    experience_from: "",
+    experience_to: "",
+    no_experience: "",
+  };
   const isLoading = useSelector((state) => state.resumeCard.isLoading);
+  // const isLoading = useSelector((state) => state.resume.isLoading);
+  const currentCardId = useSelector((state) => state.resumeCard.currentId);
+
+  useEffect(() => {
+    dispatch(getResumeList({}));
+    console.log("getList");
+    // dispatch(getResumeDetailById(currentCardId));
+  }, []);
+  
+//   useEffect(() => {
+//     dispatch(getResumeDetailById(currentCardId));
+//  },[currentCardId]);
+
+  const resumeList = useSelector((state) => state.resume.resumeList);
+  console.log(resumeList);
+  const isRender = useSelector((state) => state.resumeCard.isRender); //resumeCard
+  const n = 5;
+
+
+  //   const data = resumeList.length > 0? resumeList : [];
+
+  //   useEffect(() => {
+  //     console.log(resumeList);
+  //  }, [isRender]);
+
   // берём моковые данные id резюме, для примера, позже будет передаваться через пропс
   const id = 28;
   // Получаем данные с бэка
@@ -43,7 +78,7 @@ export default function SearchResume() {
           {isLoading ? <ResumeCardSkeleton /> : <ApplicantCard />}
         </aside>
         <div className={styles.content}>
-          {isLoading ?  <ResumeDescriptionSkeleton /> : <ResumeDescription />}
+          {isLoading ? <ResumeDescriptionSkeleton /> : <ResumeDescription />}
         </div>
       </div>
     </main>

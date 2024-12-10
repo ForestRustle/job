@@ -11,7 +11,7 @@
    height: 840pxpx;
    padding: 32px;
    display: flex;
-   @include  flex(column, space-between, flex-start);
+   @include  flex(column, flex-start, flex-start);
    gap: 32px;
    border-radius: 10px;
    background-color: $colorBackgroundForm;

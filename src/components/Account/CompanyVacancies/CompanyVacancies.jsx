@@ -13,10 +13,8 @@ import {
   setModeStep,
 } from "@/store/CompanyVacanciesSlice";
 import ModalDelVacancy from "@/components/modals/ModalDelVacancy/ModalDelVacancy";
-// import Tooltip from '@/components/UI/Tooltip/Tooltip';
 import { linkHrefCreateVacancy } from "@/Links";
 import {
-  getVacanciesList,
   getVacanciesListForEmployer,
 } from "@/store/API/vacanciesSlice";
 import VacansyCompanyCardSkeleton from "@/components/UI/VacancyCard/Skelertons/VacancyCompanyCardSkeletons";
@@ -28,11 +26,11 @@ const CompanyVacancies = () => {
   const vacanciesList = useSelector((state) => state.vacancies.vacanciesList);
   const n = 5;
   const [isOpen, setIsOpen] = useState(false);
-  // Стэйт для отображения скелетонов(не исп)
-  const [isload, setIsLoad] = useState(true);
+  // Стэйт для отображения скелетонов
+  const isLoading = useSelector(state => state.vacancies.isLoading);
   // Получаем из store modeStep - название активной вкладки
   const modeStep = useSelector((state) => state.companyVacancies.modeStep);
-  // console.log(modeStep);
+  console.log(modeStep);
 
   // async function getVacansiesCompany(vacanciesList) {
   //   //Получаем массив вакансий из бэка и сохраняем в store
@@ -58,17 +56,14 @@ const CompanyVacancies = () => {
   //   .then(() => setIsLoad(false))
   // }
   useEffect(() => {
-    // getVacansiesCompany(vacanciesList);
     //Получаем массив вакансий из бэка и сохраняем в store
-    dispatch(getVacanciesListForEmployer([])).then(() => setIsLoad(false))
+    dispatch(getVacanciesListForEmployer([]));
     dispatch(setAllVacancies(vacanciesList));
-    console.log(isload);
     //Фильтруем массив вакансий и сохраняем в store получившиеся массивы
     let activeVacancies = vacanciesList.filter(
       (item) => item.is_active === true
     );
     dispatch(setActiveVacancies(activeVacancies));
-    console.log(isload);
     let archivedVacancies = vacanciesList.filter(
       (item) => item.is_archived === true
     );
@@ -141,12 +136,11 @@ const CompanyVacancies = () => {
         ""
       )}
       <div className={styles.container__content}>
-        {/* currentVacancies.length === 0 || */}
         {!currentVacancies || currentVacancies.length === 0 ? (
           <p className={styles.container__content__message}>Нет вакансий</p>
         ) : (
           <>
-           {isload ? [...Array(n)].map((item, index) => <VacansyCompanyCardSkeleton key={index} />) : ( <>
+           {isLoading ? [...Array(n)].map((item, index) => <VacansyCompanyCardSkeleton key={index} />) : ( <>
             <div
               className={
                 modeStep === "Все вакансии" || modeStep === "Активные"

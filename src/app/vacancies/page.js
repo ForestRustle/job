@@ -4,7 +4,7 @@ import Filter from "@/components/UI/Filter/Filter";
 import { useEffect, useState } from "react";
 import styles from "./page.module.scss";
 import EmployerCard from "@/components/UI/EmployerCard/EmployerCard";
-import { getVacanciesListForApplicant, setIsLoading } from "@/store/API/vacanciesSlice";
+import { getVacanciesListForApplicant, getVacancyForApplicant, setIsLoading } from "@/store/API/vacanciesSlice";
 import { useDispatch, useSelector } from "react-redux";
 import VacansyCardSkeleton from "@/components/UI/CardSkeletons/vacancyCardSkeletons";
 import VacancyDescriptionSkeleton from "@/components/UI/CardSkeletons/vacancyDescriptionSkeletons";
@@ -15,12 +15,21 @@ export default function SearchVacancy() {
   const [showResponseModal, setShowResponseModal] = useState(false);
   const isRender = useSelector((state) => state.favPage.isRender);
   const isLoading = useSelector((state) => state.vacancies.isLoading);
+  const currentCardId = useSelector((state) => state.favPage.currentId);
   const n = 5;
 
   useEffect(() => {
+    // Этот запрос для авторизованного пользователя
     dispatch(getVacanciesListForApplicant());
+    // Этот запрос для НЕ авторизованного пользователя
+    // dispatch(getVacanciesList());
+    dispatch(getVacancyForApplicant(currentCardId));
   }, []);
 
+  useEffect(() => {
+    dispatch(getVacancyForApplicant(currentCardId));
+  },[currentCardId])
+  
   const vacanciesList = useSelector((state) => state.vacancies.vacanciesList);
   console.log(vacanciesList);
 
@@ -53,7 +62,7 @@ export default function SearchVacancy() {
         {isLoading ? (
             <VacancyDescriptionSkeleton />
           ) : (<>
-            {data.length > 0? <VacancieDescription  setIsLoading={setIsLoading}/> : ''}
+            {data.length > 0? <VacancieDescription /> : ''}
             </>
           )}
         </div>

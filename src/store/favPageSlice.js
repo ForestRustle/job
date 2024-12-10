@@ -2,7 +2,7 @@ import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
   allCards: [],
-  currentId: null,
+  currentId: 15,
   currentIndex: 0,
   isRender: false,
 };
