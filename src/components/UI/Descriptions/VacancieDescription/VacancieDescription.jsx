@@ -20,7 +20,7 @@ const VacancieDescription = () => {
   const [showResponseModalAccount, setShowResponseModalAccount] =
     useState(false);
   // const currentCardIndex = useSelector((state) => state.favPage.currentIndex);
-  // const list = useSelector((state) => state.vacancies.vacanciesList);
+  const list = useSelector((state) => state.vacancies.vacanciesList);
   const isRender = useSelector((state) => state.favPage.isRender);
   // const isLoading = useSelector((state) => state.vacancies.isLoading);
 
@@ -39,7 +39,7 @@ const VacancieDescription = () => {
 
   const data = currentVacancy;
 
-  const hendleLike = (id, e) => {
+  const hendleLike = (id) => {
     // e.stopPropagation();
     if (data.is_favorited === true) {
       dispatch(deleteVacancyFromApplicantFavorite(id));
@@ -116,7 +116,7 @@ const VacancieDescription = () => {
             </button>
             <button
               className={styles.card__info__bottom__btnblock__like}
-              onClick={(e) => hendleLike(data.id, e)}
+              onClick={() => hendleLike(data.id)}
             >
               <img
                 className={styles.card__info__bottom__btnblock__like__img}

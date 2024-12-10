@@ -102,6 +102,7 @@ export const getVacancyForApplicant = createAsyncThunk(
         {
           headers: {
             'Content-Type': 'application/json',
+            Authorization: `Bearer ${useCookie('access_token')}`,
           },
         }
       );
@@ -218,6 +219,7 @@ export const postVacancy = createAsyncThunk(
 export const postVacancyToApplicantFavorite = createAsyncThunk(
   'vacancy/postVacancyToApplicantFavorite',
   async (vacancy_id, thunkAPI) => {
+    console.log(vacancy_id, 'post');
     try {
       const response = await fetch(
         `${path}/vacancies/${vacancy_id}/favorite/`,
@@ -374,7 +376,9 @@ export const deleteVacancy = createAsyncThunk(
 export const deleteVacancyFromApplicantFavorite = createAsyncThunk(
   'vacancy/deleteVacancyFromApplicantFavorite',
   async (id_vacancy, thunkAPI) => {
+    console.log(id_vacancy, 'del');
     try {
+      console.log(id_vacancy, 'del');
       const response = await fetch(
         `${path}/vacancies/${id_vacancy}/favorite/`,
         {
@@ -544,8 +548,13 @@ const vacanciesSlice = createSlice({
             item.is_favorited = true;
           }
         });
-        if (action.vacancy === state.id) {
-          state.is_favorited = true;
+        console.log(
+          action.meta.arg,
+          state.vacancy.id,
+          state.vacancy.is_favorited
+        );
+        if (action.meta.arg === state.vacancy.id) {
+          state.vacancy.is_favorited = true;
         }
         console.log('Post postVacancyToApplicantFavorite registration data');
       }
@@ -628,8 +637,13 @@ const vacanciesSlice = createSlice({
       deleteVacancyFromApplicantFavorite.fulfilled,
       (state, action) => {
         state.isLoading = false;
-        if (action.meta.arg === state.id) {
-          state.is_favorited = false;
+        console.log(
+          action.meta.arg,
+          state.vacancy.id,
+          state.vacancy.is_favorited
+        );
+        if (action.meta.arg === state.vacancy.id) {
+          state.vacancy.is_favorited = false;
         }
         state.vacanciesList.forEach((item, index) => {
           if (action.meta.arg === item.id) {
