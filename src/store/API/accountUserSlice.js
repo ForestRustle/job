@@ -4,6 +4,7 @@ import { path } from './path';
 import { useFormateTaxNumber } from '@/hooks/useFormateTaxNumber';
 import { useUnformateTaxNumber } from '@/hooks/useUnformateTaxNumber';
 import { useFormatePhone } from '@/hooks/useFormatePhone';
+import { useUnformatePhone } from '@/hooks/useUnformatePhone';
 import Cookies from 'js-cookie';
 
 //! get
@@ -119,6 +120,7 @@ export const patchEmployerData = createAsyncThunk(
   async ({ user_id, data, logo }, thunkAPI) => {
     try {
       const unformattedTaxNumber = useUnformateTaxNumber(data.tux_number);
+      const unformattedPhone = useUnformatePhone(data.user.phone);
       const sendData =
         logo === null
           ? {
@@ -131,6 +133,7 @@ export const patchEmployerData = createAsyncThunk(
               user: {
                 email: data.user.email,
                 phone: data.user.phone,
+                // phone: unformattedPhone,
               },
             }
           : {
@@ -142,6 +145,7 @@ export const patchEmployerData = createAsyncThunk(
               user: {
                 email: data.user.email,
                 phone: data.user.phone,
+                // phone: unformattedPhone,
               },
             };
       console.log(sendData);

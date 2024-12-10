@@ -444,6 +444,36 @@ const vacanciesSlice = createSlice({
   name: 'vacancies',
   initialState,
   reducers: {
+    cleanForm: (state, action) => {
+      if (state.vacancy.id) {
+        state.vacancy = {
+          id: null,
+          language: [{ language: '', language_level: '' }],
+          position: null,
+          description: null,
+          qualification_requirements: null,
+          responsibilities: null,
+          work_schedule: [],
+          work_format: [],
+          address: null,
+          city: null,
+          conditions: null,
+          education_level: null, //integer
+          experience_from: null, //integer
+          experience_to: null, //integer
+          is_active: true,
+          is_archieved: false,
+          salary_from: null, //integer
+          salary_to: null, //integer
+          remote_is_available: false,
+          no_experience: false,
+          created_at: null,
+          is_moderated: false,
+          is_favorited: false,
+          employer: { company_name: null, logo: null },
+        };
+      }
+    },
     updateVacancyKey: (state, action) => {
       const { key, data } = action.payload;
       if (state.vacancy[`${key}`] !== undefined) {
@@ -671,6 +701,7 @@ export const {
   updateLanguage,
   deleteLanguage,
   setIsLoading,
+  cleanForm,
 } = vacanciesSlice.actions;
 
 export default vacanciesSlice.reducer;
