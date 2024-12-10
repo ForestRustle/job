@@ -1,15 +1,16 @@
-"use client";
-import styles from "./ErrorSupport.module.scss";
+'use client';
+import Image from 'next/image';
+import styles from './ErrorSupport.module.scss';
 
 function ErrorSupport() {
-   
   return (
     <div className={styles.box}>
       <img
         className={styles.box__img}
-        src="/images/modals/info-red.png"
+        src="/images/modals/info-red.svg"
         alt="alert"
       />
+
       <div className={styles.box__content}>
         <h3 className={styles.box__content__title}>Файл не загружен</h3>
         <div className={styles.box__content__message}>

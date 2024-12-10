@@ -265,13 +265,38 @@ const ModalSignUp = ({ open }) => {
           showedPage.applicant
             ? dispatch(switchToApplicant())
             : dispatch(switchToEmployer());
-        } else {
+          // } else {
+          //   // setErrorOtp(true);
+          //   // dispatch(disableAutorization());
+          //   console.log(storeData.responseErrors, 1);
+          //   if (
+          //     storeData.responseErrors &&
+          //     storeData.responseErrors.length > 0 &&
+          //     storeData.verify.otp.length > 3
+          //   ) {
+          //     setErrorOtp(true);
+          //     dispatch(disableAutorization());
+          //   }
+        }
+      }
+    }
+  }, [storeData.verify.otp]);
+
+  useEffect(() => {
+    setErrorOtp(false);
+    if (storeData.verify.otp !== null) {
+      if (storeData.verify.otp.length === 4) {
+        if (
+          responseErrors &&
+          responseErrors.length > 0 &&
+          storeData.verify.otp.length > 3
+        ) {
           setErrorOtp(true);
           dispatch(disableAutorization());
         }
       }
     }
-  }, [storeData.verify.otp]);
+  }, [responseErrors]);
 
   useEffect(() => {
     if (storeData.verified === 'Код верный') {
@@ -298,9 +323,18 @@ const ModalSignUp = ({ open }) => {
       showedPage.applicant
         ? dispatch(switchToApplicant())
         : dispatch(switchToEmployer());
-    } else {
-      setErrorOtp(true);
-      dispatch(disableAutorization());
+      // } else {
+
+      //   // setErrorOtp(true);
+      //   // dispatch(disableAutorization());
+      //   if (
+      //     responseErrors &&
+      //     responseErrors.length > 0 &&
+      //     storeData.verify.otp.length > 3
+      //   ) {
+      //     setErrorOtp(true);
+      //     dispatch(disableAutorization());
+      //   }
     }
   }, [storeData.verified]);
 
