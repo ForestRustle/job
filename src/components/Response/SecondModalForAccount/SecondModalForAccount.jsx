@@ -1,9 +1,13 @@
 import Link from "next/link";
 import usePreventScroll from "../../../hooks/usePreventScroll";
 import styles from "./SecondModalForAccount.module.scss";
+import { useDispatch } from "react-redux";
 
 const SecondModalForAccount = ({ onClose }) => {
+  const dispatch = useDispatch();
   usePreventScroll(true);
+
+  
   return (
     <div className={styles.modal_overlay}>
       <div className={styles.modal}>

@@ -164,6 +164,7 @@ const reactionsSlice = createSlice({
     //! get reaction
     builder.addCase(getReactionList.fulfilled, (state, action) => {
       state.responseErrors = [];
+      state.reactionList = action.payload;
       console.log("Get Reaction");
     });
     builder.addCase(getReactionList.rejected, (state, action) => {
@@ -194,6 +195,7 @@ const reactionsSlice = createSlice({
     //! get reaction by id
     builder.addCase(getReactionById.fulfilled, (state, action) => {
       state.responseErrors = [];
+      state.reaction = action.payload;
       console.log("Get Reaction By Id");
     });
     builder.addCase(getReactionById.rejected, (state, action) => {
@@ -204,6 +206,6 @@ const reactionsSlice = createSlice({
   },
 });
 
-export const { updateReaction,  } = reactionsSlice.actions;
+export const { updateReaction, updateReactionList } = reactionsSlice.actions;
 
 export default reactionsSlice.reducer;

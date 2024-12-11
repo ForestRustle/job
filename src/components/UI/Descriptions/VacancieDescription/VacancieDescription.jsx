@@ -24,8 +24,6 @@ const VacancieDescription = () => {
   const isRender = useSelector((state) => state.favPage.isRender);
   const reaction = useSelector(state => state.reaction.reaction);
   const reactionList = useSelector(state => state.reaction.reactionList);
-  console.log(reactionList);
-  // const isLoading = useSelector((state) => state.vacancies.isLoading);
 
   const currentCardId = useSelector((state) => state.favPage.currentId);
 
