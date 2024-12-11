@@ -13,32 +13,39 @@ import {
   deleteVacancyFromApplicantFavorite,
   postVacancyToApplicantFavorite,
 } from '@/store/API/vacanciesSlice';
-import { setIsRender } from '@/store/favPageSlice';
+import { setIdForReaction, setIsRender } from '@/store/favPageSlice';
+import { useFindVacancyIdtoReaction } from '@/hooks/useFindVacancyIdtoReaction';
 
 const VacancieDescription = () => {
   const dispatch = useDispatch();
   const [showResponseModalAccount, setShowResponseModalAccount] =
     useState(false);
+  const userData = useSelector((state) => {
+    return state.accountUser.applicant;
+  });
+  const userResumeId = userData.resume_ids[0];
   // const currentCardIndex = useSelector((state) => state.favPage.currentIndex);
   const list = useSelector((state) => state.vacancies.vacanciesList);
   const isRender = useSelector((state) => state.favPage.isRender);
-  // const isLoading = useSelector((state) => state.vacancies.isLoading);
-
+  const reaction = useSelector(state => state.reaction.reaction);
+  const reactionList = useSelector(state => state.reaction.reactionList);
+  console.log(reactionList);
+  
   const currentCardId = useSelector((state) => state.favPage.currentId);
 
   const currentVacancy = useSelector((state) => state.vacancies.vacancy);
   // console.log(currentVacancy);
 
   useEffect(() => {
-    console.log(currentCardId);
-  }, [currentCardId, dispatch]);
+    console.log(isReaction);
+  }, [currentCardId, dispatch, reactionList]);
 
-  useEffect(() => {
-    console.log('dispatch!');
-  }, [isRender]);
+  // useEffect(() => {
+  //   console.log('dispatch!');
+  // }, [isRender]);
 
   const data = currentVacancy;
-
+  const isReaction = Boolean(reactionList.find(el => el.vacancy === data.id));
   const hendleLike = (id) => {
     // e.stopPropagation();
     if (data.is_favorited === true) {
@@ -50,6 +57,22 @@ const VacancieDescription = () => {
     }
   };
 
+  const hendleReaction = (id) => {
+    setShowResponseModalAccount(true);
+    dispatch(setIdForReaction(id));
+  };
+
+  // const data = {
+  //   resume: integer
+  //   vacancy: integer
+  //   letter:  string,
+  //   reaction_to_resume: integer
+  //   reaction_to_vacancy: integer,
+  //   }
+  // reaction_to_...
+  // 0 - 'Вы откликнулись'
+  // 1 - 'Вам отказали'
+  // 2 - 'Вас пригласили'
   return (
     <div className={styles.card}>
       <div className={styles.card__info}>
@@ -107,12 +130,15 @@ const VacancieDescription = () => {
           </div>
         </div>
         <div className={styles.card__info__bottom}>
+          {isReaction ? <div className={styles.card__info__bottom__reaction}>
+            <img className={styles.card__info__bottom__reaction__icon} src='/images/card/info.svg'/>
+            <p className={styles.card__info__bottom__reaction__txt}>Вы откликнулись</p>
+          </div> : ""}
           <div className={styles.card__info__bottom__btnblock}>
             <button
               className={styles.card__info__bottom__btnblock__btn}
-              onClick={() => setShowResponseModalAccount(true)}
-            >
-              Откликнуться
+              onClick={() => hendleReaction(data.id)}
+            >{isReaction ? "Перейти в чат" : "Откликнуться"}
             </button>
             <button
               className={styles.card__info__bottom__btnblock__like}
@@ -130,7 +156,7 @@ const VacancieDescription = () => {
             </button>
             {showResponseModalAccount && (
               <ResponseModalForAccount
-                onClose={() => setShowResponseModalAccount(false)}
+                onClose={() => setShowResponseModalAccount(false)} id={data.id}
               />
             )}
           </div>
