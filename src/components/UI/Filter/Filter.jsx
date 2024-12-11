@@ -253,41 +253,36 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
   }, [filterDataForResume]);
 
   const handleSubmit = () => {
-    if (filterData.city !== 'Любой город') {
-      forVacancy
-        ? dispatch(
-            getVacanciesListForApplicant({
-              position: filterData.position,
-              city: filterData.city,
-              schedule: filterData.work_schedule,
-            })
-          )
-        : dispatch(
-            getResumeList({
-              job_title: filterData.job_title,
-              city: filterData.city,
-              experience_from: filterData.experience_from,
-              experience_to: filterData.experience_to,
-              no_experience: filterData.no_experience,
-            })
-          );
-    } else {
-      forVacancy
-        ? dispatch(
-            getVacanciesListForApplicant({
-              position: filterData.position,
-              schedule: filterData.work_schedule,
-            })
-          )
-        : dispatch(
-            getResumeList({
-              job_title: filterData.job_title,
-              experience_from: filterData.experience_from,
-              experience_to: filterData.experience_to,
-              no_experience: filterData.no_experience,
-            })
-          );
+    let vacancyParams = {};
+    let resumeParams = {};
+    if (filterData.city && filterData.city !== 'Любой город') {
+      vacancyParams.city = filterData.city;
+      resumeParams.city = filterData.city;
     }
+
+    if (filterData.position) {
+      vacancyParams.position = filterData.position;
+    }
+    if (filterData.work_schedule) {
+      vacancyParams.schedule = filterData.work_schedule;
+    }
+
+    if (filterData.job_title) {
+      resumeParams.job_title = filterData.job_title;
+    }
+    if (filterData.experience_from) {
+      resumeParams.experience_from = filterData.experience_from;
+    }
+    if (filterData.experience_to) {
+      resumeParams.experience_to = filterData.experience_to;
+    }
+    if (filterData.experience_from) {
+      resumeParams.no_experience = filterData.no_experience;
+    }
+
+    forVacancy
+      ? dispatch(getVacanciesListForApplicant(vacancyParams))
+      : dispatch(getResumeList(resumeParams));
   };
 
   return (

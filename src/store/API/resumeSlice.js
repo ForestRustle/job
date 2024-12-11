@@ -74,7 +74,6 @@ export const getResumeList = createAsyncThunk(
   async (params, thunkAPI) => {
     try {
       const queryParams = new URLSearchParams(params).toString();
-      console.log(queryParams);
       const response = await fetch(`${path}/resume/list/?${queryParams}`, {
         headers: {
           'Content-Type': 'application/json',
@@ -1370,7 +1369,12 @@ const resumeSlice = createSlice({
       about_self: null,
       date_of_creation: null,
     },
-    resumeList: [],
+    resumeList: {
+      count: null,
+      next: null,
+      previous: null,
+      results: [],
+    },
     responseErrors: [],
     isLoading: false,
   },
