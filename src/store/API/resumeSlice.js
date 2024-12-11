@@ -71,21 +71,10 @@ export const getResumeDetailById = createAsyncThunk(
 
 export const getResumeList = createAsyncThunk(
   'resume/getResumeList',
-  async (data, thunkAPI) => {
+  async (params, thunkAPI) => {
     try {
-      const queryParams = new URLSearchParams({
-        salary: data.salary,
-        schedule: data.schedule,
-        work_format: data.work_format,
-        education: data.education,
-        job_title: data.job_title,
-        city: data.city,
-        experience_from: data.experience_from,
-        experience_to: data.experience_to,
-        no_experience: data.no_experience,
-        page: data.page,
-        page_size: data.page_size,
-      }).toString();
+      const queryParams = new URLSearchParams(params).toString();
+      console.log(queryParams);
       const response = await fetch(`${path}/resume/list/?${queryParams}`, {
         headers: {
           'Content-Type': 'application/json',

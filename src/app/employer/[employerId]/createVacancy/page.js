@@ -54,7 +54,7 @@ const CreateVacancyPage = () => {
       company_name,
       tux_number,
       legal_address,
-      url,
+
       description,
       email,
       phone,

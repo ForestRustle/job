@@ -68,6 +68,7 @@ export const getVacanciesListForApplicant = createAsyncThunk(
   async (params, thunkAPI) => {
     try {
       const query = new URLSearchParams(params).toString();
+      console.log(params, query);
       const response = await fetch(`${path}/vacancies/applicant/?${query}`, {
         headers: {
           'Content-Type': 'application/json',
