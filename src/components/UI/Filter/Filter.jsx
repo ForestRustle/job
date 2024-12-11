@@ -253,23 +253,41 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
   }, [filterDataForResume]);
 
   const handleSubmit = () => {
-    forVacancy
-      ? dispatch(
-          getVacanciesListForApplicant({
-            position: filterData.position,
-            city: filterData.city,
-            schedule: filterData.work_schedule,
-          })
-        )
-      : dispatch(
-          getResumeList({
-            job_title: filterData.job_title,
-            city: filterData.city,
-            experience_from: filterData.experience_from,
-            experience_to: filterData.experience_to,
-            no_experience: filterData.no_experience,
-          })
-        );
+    if (filterData.city !== 'Любой город') {
+      forVacancy
+        ? dispatch(
+            getVacanciesListForApplicant({
+              position: filterData.position,
+              city: filterData.city,
+              schedule: filterData.work_schedule,
+            })
+          )
+        : dispatch(
+            getResumeList({
+              job_title: filterData.job_title,
+              city: filterData.city,
+              experience_from: filterData.experience_from,
+              experience_to: filterData.experience_to,
+              no_experience: filterData.no_experience,
+            })
+          );
+    } else {
+      forVacancy
+        ? dispatch(
+            getVacanciesListForApplicant({
+              position: filterData.position,
+              schedule: filterData.work_schedule,
+            })
+          )
+        : dispatch(
+            getResumeList({
+              job_title: filterData.job_title,
+              experience_from: filterData.experience_from,
+              experience_to: filterData.experience_to,
+              no_experience: filterData.no_experience,
+            })
+          );
+    }
   };
 
   return (
