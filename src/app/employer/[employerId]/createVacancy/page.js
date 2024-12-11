@@ -29,15 +29,17 @@ import Nav from '@/components/Nav/Nav';
 import ProgressBarV from '@/components/VacancyForm/ProgressBar/ProgressBarV';
 import VacancyForm from '@/components/VacancyForm/VacancyForm';
 import { useEffect, useState } from 'react';
-import { useSelector } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
 
 import styles from './page.module.scss';
+import { cleanForm } from '@/store/API/vacanciesSlice';
 
 const CreateVacancyPage = () => {
+  const dispatch = useDispatch();
   const accountUserData = useSelector((state) => state.accountUser.employer);
   const [isCompanyInfoOpen, setCompanyInfoOpen] = useState(false);
   const [isFillInfoOpen, setFillInfoOpen] = useState(false);
-
+  dispatch(cleanForm());
   useEffect(() => {
     const {
       company_name,
