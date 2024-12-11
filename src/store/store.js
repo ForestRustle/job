@@ -73,7 +73,7 @@ export const store = configureStore({
     language: languageSlice,
     resume: resumeSlice,
     chats: chatsAndMessagesSlice,
-    reactions: reactionsSlice,
+    reaction: reactionsSlice,
 
     resumeCard: applicantCardSlice,
     filter: filterSlice,

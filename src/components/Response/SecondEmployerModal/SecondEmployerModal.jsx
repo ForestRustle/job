@@ -24,7 +24,7 @@ const SecondEmployerModal = ({
         />
         <div className={styles.modal_buttons}>
           <button onClick={onPrev} className={styles.button}>
-            Назад к поиску
+            Отмена
           </button>
           <button onClick={onNext} className={styles.button}>
             Пригласить

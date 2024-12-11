@@ -13,8 +13,11 @@ import { useDispatch, useSelector } from 'react-redux';
 import VacansyCardSkeleton from '@/components/UI/CardSkeletons/vacancyCardSkeletons';
 import VacancyDescriptionSkeleton from '@/components/UI/CardSkeletons/vacancyDescriptionSkeletons';
 import VacancieDescription from '@/components/UI/Descriptions/VacancieDescription/VacancieDescription';
+import { getReactionList } from '@/store/API/reactionSlice';
+import usePreventScroll from '@/hooks/usePreventScroll';
 
 export default function SearchVacancy() {
+  // usePreventScroll(true);
   const dispatch = useDispatch();
   const [showResponseModal, setShowResponseModal] = useState(false);
   const isRender = useSelector((state) => state.favPage.isRender);
@@ -24,6 +27,7 @@ export default function SearchVacancy() {
   const n = 5;
 
   useEffect(() => {
+    dispatch(getReactionList());
     // Этот запрос для авторизованного пользователя
     dispatch(getVacanciesListForApplicant());
     // Этот запрос для НЕ авторизованного пользователя
@@ -44,13 +48,12 @@ export default function SearchVacancy() {
   }, [list]);
 
   const vacanciesList = useSelector((state) => state.vacancies.vacanciesList);
-  console.log(vacanciesList);
 
   const data = vacanciesList.length > 0 ? vacanciesList : [];
 
-  useEffect(() => {
-    console.log(vacanciesList);
-  }, [isRender]);
+  // useEffect(() => {
+  //   console.log(vacanciesList);
+  // }, [isRender]);
 
   return (
     <main className={styles.main}>

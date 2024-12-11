@@ -4,9 +4,9 @@ import { path } from "./path";
 
 const ACCESS_TOKEN = useCookie("access_token");
 
-//! get reaction
-export const getReaction = createAsyncThunk(
-  "reaction/getReaction",
+//! get reactions - возвращает массив всех реакций пользователя
+export const getReactionList = createAsyncThunk(
+  "reaction/getReactionList",
   async (thunkAPI) => {
     try {
       const response = await fetch(`${path}/reaction/`, {
@@ -34,17 +34,30 @@ export const getReaction = createAsyncThunk(
   }
 );
 
-//! post reaction
+//! post reaction отправляет отклик с сообщением!!!
+
+// const data = {
+//   resume: integer
+//   vacancy: integer
+//   letter:  string,
+//   reaction_to_resume: integer
+//   reaction_to_vacancy: integer,
+//   }
+// reaction_to_...
+// 0 - 'Вы откликнулись'
+// 1 - 'Вам отказали'
+// 2 - 'Вас пригласили'
 export const postReaction = createAsyncThunk(
   "reaction/postReaction",
-  async (thunkAPI) => {
+  async (data, thunkAPI) => {
     try {
-      const response = await fetch(`${path}reaction/`, {
+      const response = await fetch(`${path}/reaction/`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${useCookie("access_token")}`,
         },
+        body: JSON.stringify(data),
       });
       console.log("Response status:", response.status);
 
@@ -124,25 +137,37 @@ export const getReactionById = createAsyncThunk(
   }
 );
 
-// Здесь в целом не нужен слайс, так как ни один из эндпоинтов не возвращает данные, 
-// а изменяет только данные на сервере.
 const reactionsSlice = createSlice({
   name: "reaction",
   initialState: {
-    reaction: [],
+    reaction: {
+      id: null,
+      resume: null,
+      vacancy: null,
+      letter: '',
+      reaction_to_resume: null,
+      reaction_to_vacancy: null,
+    },
+    reactionList: [],
+    responseErrors: [],
+    // isLoading: true,
   },
   reducers: {
     updateReaction: (state, action) => {
       state.reaction = action.payload;
     },
+    updateReactionList: (state, action) => {
+      state.reactionList = action.payload;
+    },
   },
   extraReducers: (builder) => {
     //! get reaction
-    builder.addCase(getReaction.fulfilled, (state, action) => {
+    builder.addCase(getReactionList.fulfilled, (state, action) => {
       state.responseErrors = [];
+      state.reactionList = action.payload;
       console.log("Get Reaction");
     });
-    builder.addCase(getReaction.rejected, (state, action) => {
+    builder.addCase(getReactionList.rejected, (state, action) => {
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       console.log("Fetch error to get Reaction", action.payload);
@@ -170,6 +195,7 @@ const reactionsSlice = createSlice({
     //! get reaction by id
     builder.addCase(getReactionById.fulfilled, (state, action) => {
       state.responseErrors = [];
+      state.reaction = action.payload;
       console.log("Get Reaction By Id");
     });
     builder.addCase(getReactionById.rejected, (state, action) => {
@@ -180,6 +206,6 @@ const reactionsSlice = createSlice({
   },
 });
 
-export const { updateReaction } = reactionsSlice.actions;
+export const { updateReaction, updateReactionList } = reactionsSlice.actions;
 
 export default reactionsSlice.reducer;
