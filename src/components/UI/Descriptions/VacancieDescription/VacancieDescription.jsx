@@ -31,7 +31,6 @@ const VacancieDescription = () => {
   const reactionList = useSelector(state => state.reaction.reactionList);
   console.log(reactionList);
   
-  // let result = reactionList.find(x => x.vacancy === data.id));
   const currentCardId = useSelector((state) => state.favPage.currentId);
 
   const currentVacancy = useSelector((state) => state.vacancies.vacancy);
@@ -39,7 +38,7 @@ const VacancieDescription = () => {
 
   useEffect(() => {
     console.log(isReaction);
-  }, [currentCardId, dispatch]);
+  }, [currentCardId, dispatch, reactionList]);
 
   // useEffect(() => {
   //   console.log('dispatch!');
