@@ -376,6 +376,7 @@ const initialState = {
       email: null,
       phone: null,
     },
+    resume_ids: [],
   },
   employer: {
     company_name: null,
@@ -388,6 +389,7 @@ const initialState = {
       email: null,
       phone: null,
     },
+    vacancy_ids: [],
   },
   isLoading: false,
   responseErrors: [],
