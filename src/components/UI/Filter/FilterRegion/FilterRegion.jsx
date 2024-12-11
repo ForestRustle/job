@@ -10,7 +10,7 @@ import { cities } from '@/data/cities';
 
 const FilterRegion = ({ onSelect, currentRegion }) => {
   const [selected, setSeleted] = useState(
-    currentRegion === 'Любой город' ? 'Любой город' : ''
+    currentRegion === 'Любой город' ? ['Любой город'] : []
   );
   const dispatch = useDispatch();
   const citiesAndRegions = useSelector((state) => {

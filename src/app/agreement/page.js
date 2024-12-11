@@ -99,7 +99,7 @@ const Agreement = () => {
           осуществляется в соответствии с{' '}
           <Link
             className={`${styles.paragraph} ${styles.paragraph_link}`}
-            href="../privacy/page.js"
+            href="/privacy"
             target="_blank"
           >
             Политикой
@@ -348,6 +348,8 @@ const Agreement = () => {
         </p>
         <p className={styles.paragraph}>
           5.9.5. Контакты работодателя должны быть указаны в специальных полях;
+        </p>
+        <p className={styles.paragraph}>
           5.9.6. Запрещено размещение вакансий:
         </p>
         <p className={styles.paragraph}>
@@ -428,8 +430,10 @@ const Agreement = () => {
         <p className={styles.paragraph}>
           5.10.5. Контакты соискателя должны быть указаны в специальных полях;
         </p>
-        <p className={styles.paragraph}>5.9.6. Запрещено размещение резюме: </p>
-        <p className={styles.paragraph}>5.9.6.1. Не являющихся таковыми;</p>
+        <p className={styles.paragraph}>
+          5.10.6. Запрещено размещение резюме:{' '}
+        </p>
+        <p className={styles.paragraph}>5.10.6.1. Не являющихся таковыми;</p>
         <p className={styles.paragraph}>
           5.10.6.2. Содержащих заведомо ложную информацию;
         </p>
@@ -449,7 +453,6 @@ const Agreement = () => {
           реферальных ссылок, косметики, БАДов, оздоровительных приборов, книг,
           туристических путевок;
         </p>
-
         <p className={styles.paragraph}>
           5.10.6.6. В заголовке которых употребляются слова "срочно",
           вопросительные или восклицательные знаки, а также другие символы
