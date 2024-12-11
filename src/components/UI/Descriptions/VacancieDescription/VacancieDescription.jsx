@@ -14,24 +14,31 @@ import {
   postVacancyToApplicantFavorite,
 } from '@/store/API/vacanciesSlice';
 import { setIdForReaction, setIsRender } from '@/store/favPageSlice';
+import { useFindVacancyIdtoReaction } from '@/hooks/useFindVacancyIdtoReaction';
 
 const VacancieDescription = () => {
   const dispatch = useDispatch();
   const [showResponseModalAccount, setShowResponseModalAccount] =
     useState(false);
+  const userData = useSelector((state) => {
+    return state.accountUser.applicant;
+  });
+  const userResumeId = userData.resume_ids[0];
   // const currentCardIndex = useSelector((state) => state.favPage.currentIndex);
   const list = useSelector((state) => state.vacancies.vacanciesList);
   const isRender = useSelector((state) => state.favPage.isRender);
   const reaction = useSelector(state => state.reaction.reaction);
   const reactionList = useSelector(state => state.reaction.reactionList);
-
+  console.log(reactionList);
+  
+  // let result = reactionList.find(x => x.vacancy === data.id));
   const currentCardId = useSelector((state) => state.favPage.currentId);
 
   const currentVacancy = useSelector((state) => state.vacancies.vacancy);
   // console.log(currentVacancy);
 
   useEffect(() => {
-    // console.log(currentCardId);
+    console.log(isReaction);
   }, [currentCardId, dispatch]);
 
   // useEffect(() => {
@@ -39,7 +46,7 @@ const VacancieDescription = () => {
   // }, [isRender]);
 
   const data = currentVacancy;
-
+  const isReaction = Boolean(reactionList.find(el => el.vacancy === data.id));
   const hendleLike = (id) => {
     // e.stopPropagation();
     if (data.is_favorited === true) {
@@ -124,12 +131,15 @@ const VacancieDescription = () => {
           </div>
         </div>
         <div className={styles.card__info__bottom}>
+          {isReaction ? <div className={styles.card__info__bottom__reaction}>
+            <img className={styles.card__info__bottom__reaction__icon} src='/images/card/info.svg'/>
+            <p className={styles.card__info__bottom__reaction__txt}>Вы откликнулись</p>
+          </div> : ""}
           <div className={styles.card__info__bottom__btnblock}>
             <button
               className={styles.card__info__bottom__btnblock__btn}
               onClick={() => hendleReaction(data.id)}
-            >
-              Откликнуться
+            >{isReaction ? "Перейти в чат" : "Откликнуться"}
             </button>
             <button
               className={styles.card__info__bottom__btnblock__like}

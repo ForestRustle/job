@@ -14,7 +14,7 @@
 
   .card__info {
     width: 646px;
-    height: 249px;
+    height: fit-content;
     display: flex;
     flex-direction: column;
     gap: 32px;
@@ -94,11 +94,29 @@
     }
     .card__info__bottom {
       width: 646px;
-      height: 70px;
+      height: fit-content;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       gap: 24px;
+      .card__info__bottom__reaction {
+        width: 646px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        .card__info__bottom__reaction__icon {
+          width: 24px;
+          height: 24px;
+        }
+        .card__info__bottom__reaction__txt {
+          width: 130px;
+          height: 19px;
+          @include font(16px, $colorTextMessage, 500);
+          line-height: 19.2px;
+          text-align: left;
+        }
+      }
       .card__info__bottom__btnblock {
         width: 286px;
         height: 46px;

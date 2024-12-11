@@ -14,8 +14,10 @@ import VacansyCardSkeleton from '@/components/UI/CardSkeletons/vacancyCardSkelet
 import VacancyDescriptionSkeleton from '@/components/UI/CardSkeletons/vacancyDescriptionSkeletons';
 import VacancieDescription from '@/components/UI/Descriptions/VacancieDescription/VacancieDescription';
 import { getReactionList } from '@/store/API/reactionSlice';
+import usePreventScroll from '@/hooks/usePreventScroll';
 
 export default function SearchVacancy() {
+  // usePreventScroll(true);
   const dispatch = useDispatch();
   const [showResponseModal, setShowResponseModal] = useState(false);
   const isRender = useSelector((state) => state.favPage.isRender);
