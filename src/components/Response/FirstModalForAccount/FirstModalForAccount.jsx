@@ -4,16 +4,26 @@ import styles from "./FirstModalForAccount.module.scss";
 import { useDispatch, useSelector } from "react-redux";
 import { postReaction } from "@/store/API/reactionSlice";
 import { getChat } from "@/store/API/chatsSlice";
+import { useUserId } from "@/hooks/useUserId";
 
 const FirstModalForAccount = ({ onSubmit, onClose }) => {
   const dispatch = useDispatch();
   usePreventScroll(true);
   const [coverLetter, setCoverLetter] = useState("");
+  // const vacansyId = useSelector(state => state.favPage.idForReaction);
+  // console.log(vacansyId);
   const chat = useSelector(state => state.chats.chat);
-  console.log(chat);
+  // console.log(chat);
 
   const handleSubmit = () => {
-    dispatch(postReaction());
+    const data ={
+  //   resume: resumeId
+  //   vacancy: vacansyId
+  //   letter:  coverLetter,
+  //   reaction_to_resume: 0,
+  //   reaction_to_vacancy: integer,
+    }
+    // dispatch(postReaction());
     // dispatch(getChat());
     // let id = chat[0].id;
     // let data ={

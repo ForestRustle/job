@@ -7,7 +7,7 @@ export const format = (arr) => {
      if (Number(arr[i]) === 3) newFormat.push("Стажировка");
      if (Number(arr[i]) === 4) newFormat.push("Проектная работа");
    }
-   return newFormat;
+   return newFormat.join(", ");
 };
 
 // Функция конвертации графика работы из массива чисел в массив строк
@@ -20,7 +20,7 @@ export const schedule = (arr) => {
      if (Number(arr[i]) === 4) newSchedule.push("Сменный график");
      if (Number(arr[i]) === 5) newSchedule.push("Вахта");
    }
-   return newSchedule;
+   return newSchedule.join(", ");
  };
 
  // Функция для отображения временного периода опыта строкой

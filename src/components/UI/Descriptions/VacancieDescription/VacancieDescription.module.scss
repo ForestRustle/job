@@ -109,7 +109,7 @@
           all: unset;
           width: 224px;
           height: 46px;
-         //  padding: 12px 24px;
+          //  padding: 12px 24px;
           border-radius: 10px;
           background: $colorButtonDark;
           @include font(20px, $colorTextLight, 400);
@@ -124,7 +124,7 @@
           display: flex;
           align-items: center;
           justify-content: center;
-         //  padding: 11px;
+          //  padding: 11px;
           border-radius: 10px;
           background: $colorItemOnHover;
           .card__info__bottom__btnblock__like__img {
@@ -136,9 +136,9 @@
         }
       }
       .card__info__bottom__period {
-         width: 100%;
-         height: 0;
-         border: 1px solid $colorItemBorder;
+        width: 100%;
+        height: 0;
+        border: 1px solid $colorItemBorder;
       }
     }
   }
@@ -158,7 +158,7 @@
     }
     .smallBox {
       width: 646px;
-      height: 107px;
+      height: fit-content;
       display: flex;
       flex-direction: column;
       gap: 20px;
@@ -184,13 +184,13 @@
       }
       .smallBox__content {
         width: 646px;
-        height: 58px;
+        height: fit-content;
         display: flex;
         flex-direction: column;
         gap: 8px;
         .smallBox__content__str {
           width: 646px;
-          height: 25px;
+          height: fit-content;
           display: flex;
           gap: 12px;
           .smallBox__content__str__title {

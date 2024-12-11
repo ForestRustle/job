@@ -4,7 +4,7 @@ import { path } from "./path";
 
 const ACCESS_TOKEN = useCookie("access_token");
 
-//! get reaction
+//! get reactions - возвращает массив всех реакций пользователя
 export const getReaction = createAsyncThunk(
   "reaction/getReaction",
   async (thunkAPI) => {
@@ -34,17 +34,30 @@ export const getReaction = createAsyncThunk(
   }
 );
 
-//! post reaction
+//! post reaction отправляет отклик с сообщением!!!
+
+// const data = {
+//   resume: integer
+//   vacancy: integer
+//   letter:  string,
+//   reaction_to_resume: integer
+//   reaction_to_vacancy: integer,
+//   }
+// reaction_to_...
+// 0 - 'Вы откликнулись'
+// 1 - 'Вам отказали'
+// 2 - 'Вас пригласили'
 export const postReaction = createAsyncThunk(
   "reaction/postReaction",
-  async (thunkAPI) => {
+  async (data, thunkAPI) => {
     try {
       const response = await fetch(`${path}reaction/`, {
-        method: "POST",
+        method: 'POST',
         headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${useCookie("access_token")}`,
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
+        body: JSON.stringify(data),
       });
       console.log("Response status:", response.status);
 
@@ -124,8 +137,7 @@ export const getReactionById = createAsyncThunk(
   }
 );
 
-// Здесь в целом не нужен слайс, так как ни один из эндпоинтов не возвращает данные, 
-// а изменяет только данные на сервере.
+
 const reactionsSlice = createSlice({
   name: "reaction",
   initialState: {

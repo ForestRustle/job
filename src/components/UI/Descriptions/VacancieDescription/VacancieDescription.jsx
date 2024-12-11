@@ -13,7 +13,7 @@ import {
   deleteVacancyFromApplicantFavorite,
   postVacancyToApplicantFavorite,
 } from '@/store/API/vacanciesSlice';
-import { setIsRender } from '@/store/favPageSlice';
+import { setIdForReaction, setIsRender } from '@/store/favPageSlice';
 
 const VacancieDescription = () => {
   const dispatch = useDispatch();
@@ -33,9 +33,9 @@ const VacancieDescription = () => {
     console.log(currentCardId);
   }, [currentCardId, dispatch]);
 
-  useEffect(() => {
-    console.log('dispatch!');
-  }, [isRender]);
+  // useEffect(() => {
+  //   console.log('dispatch!');
+  // }, [isRender]);
 
   const data = currentVacancy;
 
@@ -50,6 +50,30 @@ const VacancieDescription = () => {
     }
   };
 
+  const hendleReaction = (id) => {
+    setShowResponseModalAccount(true);
+    dispatch(setIdForReaction(id))
+  //   // e.stopPropagation();
+  //   if (data.is_favorited === true) {
+  //     dispatch(deleteVacancyFromApplicantFavorite(id));
+  //     setIsRender();
+  //   } else {
+  //     dispatch(postVacancyToApplicantFavorite(id));
+  //     dispatch(setIsRender());
+  //   }
+  };
+
+  // const data = {
+  //   resume: integer
+  //   vacancy: integer
+  //   letter:  string,
+  //   reaction_to_resume: integer
+  //   reaction_to_vacancy: integer,
+  //   }
+  // reaction_to_...
+  // 0 - 'Вы откликнулись'
+  // 1 - 'Вам отказали'
+  // 2 - 'Вас пригласили'
   return (
     <div className={styles.card}>
       <div className={styles.card__info}>
@@ -110,7 +134,7 @@ const VacancieDescription = () => {
           <div className={styles.card__info__bottom__btnblock}>
             <button
               className={styles.card__info__bottom__btnblock__btn}
-              onClick={() => setShowResponseModalAccount(true)}
+              onClick={() => hendleReaction(data.id)}
             >
               Откликнуться
             </button>
@@ -130,7 +154,7 @@ const VacancieDescription = () => {
             </button>
             {showResponseModalAccount && (
               <ResponseModalForAccount
-                onClose={() => setShowResponseModalAccount(false)}
+                onClose={() => setShowResponseModalAccount(false)} id={data.id}
               />
             )}
           </div>

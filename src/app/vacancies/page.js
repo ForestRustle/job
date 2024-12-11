@@ -44,13 +44,12 @@ export default function SearchVacancy() {
   }, [list]);
 
   const vacanciesList = useSelector((state) => state.vacancies.vacanciesList);
-  console.log(vacanciesList);
 
   const data = vacanciesList.length > 0 ? vacanciesList : [];
 
-  useEffect(() => {
-    console.log(vacanciesList);
-  }, [isRender]);
+  // useEffect(() => {
+  //   console.log(vacanciesList);
+  // }, [isRender]);
 
   return (
     <main className={styles.main}>
