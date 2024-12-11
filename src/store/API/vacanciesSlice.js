@@ -3,35 +3,35 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { path } from './path';
 
 //!ниже правильная функция С учетом параметров
-export const getVacanciesList = createAsyncThunk(
-  'vacancy/getVacancyListForApplicant',
-  async (params, thunkAPI) => {
-    try {
-      const query = new URLSearchParams(params).toString();
-      const response = await fetch(`${path}/vacancies/applicant/?${query}`, {
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${useCookie('access_token')}`,
-        },
-      });
-      console.log('Response status:', response.status);
+// export const getVacanciesList = createAsyncThunk(
+//   'vacancy/getVacancyListForApplicant',
+//   async (params, thunkAPI) => {
+//     try {
+//       const query = new URLSearchParams(params).toString();
+//       const response = await fetch(`${path}/vacancies/applicant/?${query}`, {
+//         headers: {
+//           'Content-Type': 'application/json',
+//           Authorization: `Bearer ${useCookie('access_token')}`,
+//         },
+//       });
+//       console.log('Response status:', response.status);
 
-      if (!response.ok) {
-        const errorText = await response.text();
-        const errorObject = JSON.parse(errorText);
-        console.log('Error response:', errorObject);
-        return thunkAPI.rejectWithValue(errorObject);
-      }
+//       if (!response.ok) {
+//         const errorText = await response.text();
+//         const errorObject = JSON.parse(errorText);
+//         console.log('Error response:', errorObject);
+//         return thunkAPI.rejectWithValue(errorObject);
+//       }
 
-      const vacancyListForApplicant = await response.json();
-      console.log(response, vacancyListForApplicant);
-      return vacancyListForApplicant;
-    } catch (error) {
-      console.error('Get data error:', error);
-      return thunkAPI.rejectWithValue({ message: error.message });
-    }
-  }
-);
+//       const vacancyListForApplicant = await response.json();
+//       console.log(response, vacancyListForApplicant);
+//       return vacancyListForApplicant;
+//     } catch (error) {
+//       console.error('Get data error:', error);
+//       return thunkAPI.rejectWithValue({ message: error.message });
+//     }
+//   }
+// );
 //! get
 //!ниже неправильная функция БЕЗ учетом параметров
 // export const getVacanciesListForApplicant = createAsyncThunk(
@@ -71,7 +71,9 @@ export const getVacanciesListForApplicant = createAsyncThunk(
       const response = await fetch(`${path}/vacancies/applicant/?${query}`, {
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${useCookie('access_token')}`,
+          ...(useCookie('access_token')
+            ? { Authorization: `Bearer ${useCookie('access_token')}` }
+            : {}),
         },
       });
 
@@ -103,7 +105,9 @@ export const getVacancyForApplicant = createAsyncThunk(
         {
           headers: {
             'Content-Type': 'application/json',
-            Authorization: `Bearer ${useCookie('access_token')}`,
+            ...(useCookie('access_token')
+              ? { Authorization: `Bearer ${useCookie('access_token')}` }
+              : {}),
           },
         }
       );
@@ -444,6 +448,36 @@ const vacanciesSlice = createSlice({
   name: 'vacancies',
   initialState,
   reducers: {
+    cleanForm: (state, action) => {
+      if (state.vacancy.id) {
+        state.vacancy = {
+          id: null,
+          language: [{ language: '', language_level: '' }],
+          position: null,
+          description: null,
+          qualification_requirements: null,
+          responsibilities: null,
+          work_schedule: [],
+          work_format: [],
+          address: null,
+          city: null,
+          conditions: null,
+          education_level: null, //integer
+          experience_from: null, //integer
+          experience_to: null, //integer
+          is_active: true,
+          is_archieved: false,
+          salary_from: null, //integer
+          salary_to: null, //integer
+          remote_is_available: false,
+          no_experience: false,
+          created_at: null,
+          is_moderated: false,
+          is_favorited: false,
+          employer: { company_name: null, logo: null },
+        };
+      }
+    },
     updateVacancyKey: (state, action) => {
       const { key, data } = action.payload;
       if (state.vacancy[`${key}`] !== undefined) {
@@ -671,6 +705,7 @@ export const {
   updateLanguage,
   deleteLanguage,
   setIsLoading,
+  cleanForm,
 } = vacanciesSlice.actions;
 
 export default vacanciesSlice.reducer;

@@ -45,7 +45,9 @@ export const getResumeDetailById = createAsyncThunk(
       const response = await fetch(`${path}/resume/detail/${id_resume}/`, {
         headers: {
           'Content-Type': 'application/json',
-          // Authorization: `Bearer ${useCookie('access_token')}`,
+          ...(useCookie('access_token')
+            ? { Authorization: `Bearer ${useCookie('access_token')}` }
+            : {}),
         },
       });
       console.log('Response status:', response.status);
@@ -87,7 +89,9 @@ export const getResumeList = createAsyncThunk(
       const response = await fetch(`${path}/resume/list/?${queryParams}`, {
         headers: {
           'Content-Type': 'application/json',
-          // Authorization: `Bearer ${useCookie('access_token')}`,
+          ...(useCookie('access_token')
+            ? { Authorization: `Bearer ${useCookie('access_token')}` }
+            : {}),
         },
       });
       console.log('Response status:', response.status);
@@ -118,7 +122,9 @@ export const postResumeEducation = createAsyncThunk(
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${useCookie('access_token')}`,
+          ...(useCookie('access_token')
+            ? { Authorization: `Bearer ${useCookie('access_token')}` }
+            : {}),
         },
         body: JSON.stringify(data),
       });
