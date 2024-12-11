@@ -5,8 +5,8 @@ import { path } from "./path";
 const ACCESS_TOKEN = useCookie("access_token");
 
 //! get reactions - возвращает массив всех реакций пользователя
-export const getReaction = createAsyncThunk(
-  "reaction/getReaction",
+export const getReactionList = createAsyncThunk(
+  "reaction/getReactionList",
   async (thunkAPI) => {
     try {
       const response = await fetch(`${path}/reaction/`, {
@@ -51,11 +51,11 @@ export const postReaction = createAsyncThunk(
   "reaction/postReaction",
   async (data, thunkAPI) => {
     try {
-      const response = await fetch(`${path}reaction/`, {
-        method: 'POST',
+      const response = await fetch(`${path}/reaction/`, {
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${useCookie('access_token')}`,
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${useCookie("access_token")}`,
         },
         body: JSON.stringify(data),
       });
@@ -137,24 +137,36 @@ export const getReactionById = createAsyncThunk(
   }
 );
 
-
 const reactionsSlice = createSlice({
   name: "reaction",
   initialState: {
-    reaction: [],
+    reaction: {
+      id: null,
+      resume: null,
+      vacancy: null,
+      letter: '',
+      reaction_to_resume: null,
+      reaction_to_vacancy: null,
+    },
+    reactionList: [],
+    responseErrors: [],
+    // isLoading: true,
   },
   reducers: {
     updateReaction: (state, action) => {
       state.reaction = action.payload;
     },
+    updateReactionList: (state, action) => {
+      state.reactionList = action.payload;
+    },
   },
   extraReducers: (builder) => {
     //! get reaction
-    builder.addCase(getReaction.fulfilled, (state, action) => {
+    builder.addCase(getReactionList.fulfilled, (state, action) => {
       state.responseErrors = [];
       console.log("Get Reaction");
     });
-    builder.addCase(getReaction.rejected, (state, action) => {
+    builder.addCase(getReactionList.rejected, (state, action) => {
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       console.log("Fetch error to get Reaction", action.payload);
@@ -192,6 +204,6 @@ const reactionsSlice = createSlice({
   },
 });
 
-export const { updateReaction } = reactionsSlice.actions;
+export const { updateReaction,  } = reactionsSlice.actions;
 
 export default reactionsSlice.reducer;

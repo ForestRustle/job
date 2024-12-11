@@ -22,6 +22,9 @@ const VacancieDescription = () => {
   // const currentCardIndex = useSelector((state) => state.favPage.currentIndex);
   const list = useSelector((state) => state.vacancies.vacanciesList);
   const isRender = useSelector((state) => state.favPage.isRender);
+  const reaction = useSelector(state => state.reaction.reaction);
+  const reactionList = useSelector(state => state.reaction.reactionList);
+  console.log(reactionList);
   // const isLoading = useSelector((state) => state.vacancies.isLoading);
 
   const currentCardId = useSelector((state) => state.favPage.currentId);
@@ -30,7 +33,7 @@ const VacancieDescription = () => {
   // console.log(currentVacancy);
 
   useEffect(() => {
-    console.log(currentCardId);
+    // console.log(currentCardId);
   }, [currentCardId, dispatch]);
 
   // useEffect(() => {
@@ -52,15 +55,7 @@ const VacancieDescription = () => {
 
   const hendleReaction = (id) => {
     setShowResponseModalAccount(true);
-    dispatch(setIdForReaction(id))
-  //   // e.stopPropagation();
-  //   if (data.is_favorited === true) {
-  //     dispatch(deleteVacancyFromApplicantFavorite(id));
-  //     setIsRender();
-  //   } else {
-  //     dispatch(postVacancyToApplicantFavorite(id));
-  //     dispatch(setIsRender());
-  //   }
+    dispatch(setIdForReaction(id));
   };
 
   // const data = {

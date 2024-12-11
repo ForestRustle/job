@@ -13,6 +13,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import VacansyCardSkeleton from '@/components/UI/CardSkeletons/vacancyCardSkeletons';
 import VacancyDescriptionSkeleton from '@/components/UI/CardSkeletons/vacancyDescriptionSkeletons';
 import VacancieDescription from '@/components/UI/Descriptions/VacancieDescription/VacancieDescription';
+import { getReactionList } from '@/store/API/reactionSlice';
 
 export default function SearchVacancy() {
   const dispatch = useDispatch();
@@ -24,6 +25,7 @@ export default function SearchVacancy() {
   const n = 5;
 
   useEffect(() => {
+    dispatch(getReactionList());
     // Этот запрос для авторизованного пользователя
     dispatch(getVacanciesListForApplicant());
     // Этот запрос для НЕ авторизованного пользователя
