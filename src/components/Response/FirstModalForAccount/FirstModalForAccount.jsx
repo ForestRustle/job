@@ -4,16 +4,37 @@ import styles from "./FirstModalForAccount.module.scss";
 import { useDispatch, useSelector } from "react-redux";
 import { postReaction } from "@/store/API/reactionSlice";
 import { getChat } from "@/store/API/chatsSlice";
+import { useUserId } from "@/hooks/useUserId";
+import { setIdForReaction } from "@/store/favPageSlice";
 
 const FirstModalForAccount = ({ onSubmit, onClose }) => {
   const dispatch = useDispatch();
   usePreventScroll(true);
   const [coverLetter, setCoverLetter] = useState("");
+  const vacansyId = useSelector(state => state.favPage.idForReaction);
+  const reaction = useSelector(state => state.reaction.reaction);
+  console.log(reaction);
+  console.log(vacansyId);
+  const userData = useSelector((state) => {
+    return state.accountUser.applicant;
+  });
+  console.log(userData.resume_ids[0]);
   const chat = useSelector(state => state.chats.chat);
-  console.log(chat);
+  // console.log(chat);
 
+  const handleCancel = (onClose) => {
+    onClose();
+    dispatch(setIdForReaction(null));
+  }
   const handleSubmit = () => {
-    dispatch(postReaction());
+    const data ={
+    resume: userData.resume_ids[0],
+    vacancy: vacansyId,
+    letter:  coverLetter,
+    reaction_to_resume: 0,
+    reaction_to_vacancy: 0,
+    }
+    dispatch(postReaction(data));
     // dispatch(getChat());
     // let id = chat[0].id;
     // let data ={
@@ -29,7 +50,7 @@ const FirstModalForAccount = ({ onSubmit, onClose }) => {
       <div className={styles.modal}>
         <h2>Сопроводительное письмо</h2>
         <p>
-          Приложите сопроводительное письмо, чтобы сделать отклик более
+          Приложите сопроводительное письмо, чтобы сделать отклик более
           привлекательным
         </p>
         <textarea
@@ -38,7 +59,7 @@ const FirstModalForAccount = ({ onSubmit, onClose }) => {
           placeholder=""
         />
         <div className={styles.modal_buttons}>
-          <button onClick={onClose}>Вернуться в поиск</button>
+          <button onClick={() => handleCancel()}>Отмена</button>
           <button onClick={handleSubmit}>Откликнуться</button>
         </div>
       </div>

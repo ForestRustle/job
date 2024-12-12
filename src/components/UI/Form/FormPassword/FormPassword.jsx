@@ -1,9 +1,9 @@
-'use client';
-import SuccessMessage from '@/components/UI/SuccessMessage/SuccessMessage';
-import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
-import Tooltip from '@/components/UI/Tooltip/Tooltip';
-import { useState } from 'react';
-import styles from './FormPassword.module.scss';
+"use client";
+import ErrorMessage from "@/components/UI/ErrorMessage/ErrorMessage";
+import SuccessMessage from "@/components/UI/SuccessMessage/SuccessMessage";
+import Tooltip from "@/components/UI/Tooltip/Tooltip";
+import { useState } from "react";
+import styles from "./FormPassword.module.scss";
 
 function FormPassword({
   value,
@@ -17,12 +17,13 @@ function FormPassword({
   forModalSign,
   biggerErrorText,
   forEnter,
+  disabled, // Новый пропс disabled
 }) {
-  const [inputValue, setInputValue] = useState(value || '');
+  const [inputValue, setInputValue] = useState(value || "");
   const [errors, setErrors] = useState([]);
   const [showPassword, setShowPassword] = useState(false);
-  const [hiddenInput, setHiddenInput] = useState('');
-  const [successMessages, setSuccessMessages] = useState([]); // Добавляем состояние для успешных сообщений
+  const [hiddenInput, setHiddenInput] = useState("");
+  const [successMessages, setSuccessMessages] = useState([]);
 
   const togglePasswordVisibility = () => {
     setShowPassword(!showPassword);
@@ -30,21 +31,21 @@ function FormPassword({
 
   const handleHiddenChange = (e) => {
     const value = e.target.value.trim();
-    setHiddenInput('*'.repeat(value.length));
+    setHiddenInput("*".repeat(value.length));
   };
 
   const handleInputChange = (e) => {
     let newValue = e.target.value.trim();
     setHiddenInput(newValue);
     const trimmedValue = newValue.trim();
-    if (trimmedValue === '') {
+    if (trimmedValue === "") {
       newValue = newValue.trim();
     }
 
     setInputValue(newValue);
-    validatePassword(newValue); // Вызываем валидацию при изменении значения
+    validatePassword(newValue);
 
-    if (typeof onChange === 'function') {
+    if (typeof onChange === "function") {
       onChange({
         target: {
           name: inputName,
@@ -56,24 +57,23 @@ function FormPassword({
 
   const validatePassword = (password) => {
     const validationErrors = [];
-    const success = []; // Добавляем массив для успешных условий
-    //! Условтия все нужны!! нельзя удалять!
+    const success = [];
     if (password.length >= 8) {
-      success.push('Минимум 8 символов');
+      success.push("Минимум 8 символов");
     } else {
-      validationErrors.push('Пароль должен содержать минимум 8 символов');
+      validationErrors.push("Пароль должен содержать минимум 8 символов");
     }
     if (!/^[A-Za-z\d!@#$%^&*]+$/.test(password)) {
-      validationErrors.push('Допустима только латиница');
+      validationErrors.push("Допустима только латиница");
     }
     if (/\s/.test(password)) {
-      validationErrors.push('Пароль не может содержать пробелы');
+      validationErrors.push("Пароль не может содержать пробелы");
     }
     if (/\d/.test(password) || /[!@#$%^&*]/.test(password)) {
-      success.push('Содержит цифру или символ');
+      success.push("Содержит цифру или символ");
     } else {
       validationErrors.push(
-        'Пароль должен содержать хотя бы одну цифру или специальный символ'
+        "Пароль должен содержать хотя бы одну цифру или специальный символ"
       );
     }
 
@@ -97,7 +97,7 @@ function FormPassword({
             id={id}
             minLength={8}
             maxLength={50}
-            type={showPassword ? 'text' : 'password'}
+            type={showPassword ? "text" : "password"}
             value={inputValue}
             onChange={(e) => {
               handleInputChange(e);
@@ -105,8 +105,9 @@ function FormPassword({
             }}
             placeholder={placeholder}
             className={`${styles.input} ${
-              errors.length > 0 ? styles.errorBorder : ''
+              errors.length > 0 ? styles.errorBorder : ""
             } ${className} ${forModalSign && styles.inputModal}`}
+            disabled={disabled} // Передаем пропс disabled
           />
 
           {inputValue.length > 0 && (
@@ -114,8 +115,8 @@ function FormPassword({
               <img
                 src={
                   showPassword
-                    ? '/images/form/visibility_on.svg'
-                    : '/images/form/visibility_off.svg'
+                    ? "/images/form/visibility_on.svg"
+                    : "/images/form/visibility_off.svg"
                 }
                 alt="toggle visibility"
                 className={styles.icon}
@@ -153,8 +154,7 @@ function FormPassword({
         )}
         {!forEnter && successMessages.length > 0 && errors.length === 0 && (
           <div className={styles.success_wrap}>
-            <SuccessMessage messages={successMessages} />{' '}
-            {/* Отображаем успешные сообщения, если все условия выполнены */}
+            <SuccessMessage messages={successMessages} />
           </div>
         )}
       </div>

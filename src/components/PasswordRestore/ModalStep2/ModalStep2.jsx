@@ -303,11 +303,12 @@
 // export default ModalStep2;
 "use client";
 import FormOtp from "@/components/UI/Form/FormOtp/FormOtp";
+import { postRestorePasswordConfirm } from "@/store/API/restorePasswordSlice";
 import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 import classes from "../PasswordRecovery.module.scss";
-import styles from "./ModalStep2.module.scss";
 
+import styles from "./ModalStep2.module.scss";
 const ModalStep2 = ({
   isOpen,
   onClose,
@@ -319,7 +320,6 @@ const ModalStep2 = ({
   restorePasswordData,
   onCodeChange,
 }) => {
-  console.log("Полученный email:", email);
   const [disabled, setDisabled] = useState(false);
   const [sendMoreTime, setSendMoreTime] = useState("Отправить снова");
   const [seconds, setSeconds] = useState(60);
@@ -372,8 +372,24 @@ const ModalStep2 = ({
   const handleOtpChange = (e) => {
     const newOtp = e.target.value;
     setOtp(newOtp);
-    setErrorOtp(false);
-    onCodeChange(newOtp); // Передаем введенный код в родительский компонент
+    console.log(newOtp);
+
+    if (newOtp.length === 4) {
+      console.log(newOtp, email);
+
+      dispatch(
+        postRestorePasswordConfirm({
+          email: email,
+          otp: Number(newOtp),
+        })
+      ).then((response) => {
+        if (response.meta.requestStatus === "fulfilled") {
+          onNext();
+        } else {
+          setErrorOtp(true);
+        }
+      });
+    }
   };
 
   if (!isOpen) return null;

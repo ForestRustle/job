@@ -6,9 +6,18 @@ import FilterRegion from './FilterRegion/FilterRegion';
 import FilterSchedule from './FilterSchedule/FilterSchedule';
 import FilterExperience from './FilterExperience/FilterExperience';
 import { regexCity, regexLetterNumberSymbol } from '@/regex';
+import { useSelector, useDispatch } from 'react-redux';
+import { schedule } from '@/helpers/formatAndScheduleCalculater';
+import { updateFilterState } from '@/store/filterSlice';
 import Link from 'next/link';
+import { linkHrefResumesFilter, linkHrefVacanciesFilter } from '@/Links';
+import { getVacanciesListForApplicant } from '@/store/API/vacanciesSlice';
+import { getResumeList } from '@/store/API/resumeSlice';
+import { useCookie } from '@/hooks/useCookie';
 
 const Filter = ({ forResume, forVacancy, isBig }) => {
+  const dispatch = useDispatch();
+  const filterData = useSelector((state) => state.filter.searchPage);
   const filterRef = useRef(null);
   const [activeForm, setActiveForm] = useState(false);
   const [activeInput, setActiveInput] = useState({
@@ -35,21 +44,23 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
       : '',
   };
   const [filterDataForVacancy, setFilterDataForVacancy] = useState({
-    profession: '',
-    region: '',
-    schedule: '',
+    profession: filterData.position || '',
+    region: filterData.city || '',
+    schedule: filterData.work_schedule || [],
   });
   const [filterDataForResume, setFilterDataForResume] = useState({
-    profession: '',
-    region: '',
-    experience: { experienceMin: '', experienceMax: '', noExperience: [] },
+    profession: filterData.job_title || '',
+    region: filterData.city || '',
+    experience: {
+      experience_from: filterData.experience.experience_from || '',
+      experience_to: filterData.experience.experience_to || '',
+      no_experience: filterData.experience.no_experience || false,
+    },
   });
 
-  const showExperience = (from, to, noExperience) => {
-    if (noExperience.length > 0) {
-      return noExperience;
-    }
-    if (from.length === 0 && to.length === 0 && noExperience.length === 0) {
+  const showExperience = (from, to, no_experience) => {
+    no_experience ? 'Без опыта' : '';
+    if (from.length === 0 && to.length === 0 && no_experience.length === 0) {
       return ``;
     }
     // до ...
@@ -69,6 +80,11 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
     // от ... до ...
     if (to.length > 0 && from.length > 0) {
       return `От ${from} до ${to} лет`;
+    }
+    if (no_experience) {
+      return 'Без опыта';
+    } else {
+      return '';
     }
   };
 
@@ -174,6 +190,7 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
       ...prev,
       schedule: schedule,
     }));
+
     // setActiveWindow((prev) => ({ ...prev, third: false }));
   };
   const handleExperienceSelect = (experience) => {
@@ -181,7 +198,91 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
       ...prev,
       experience: experience,
     }));
+
     // setActiveWindow((prev) => ({ ...prev, third: false }));
+  };
+  useEffect(() => {
+    dispatch(
+      updateFilterState({
+        page: 'searchPage',
+        key: 'position',
+        data: filterDataForVacancy.profession,
+      })
+    );
+    dispatch(
+      updateFilterState({
+        page: 'searchPage',
+        key: 'city',
+        data: filterDataForVacancy.region,
+      })
+    );
+    dispatch(
+      updateFilterState({
+        page: 'searchPage',
+        key: 'work_schedule',
+        data: filterDataForVacancy.schedule,
+      })
+    );
+  }, [filterDataForVacancy]);
+  useEffect(() => {
+    dispatch(
+      updateFilterState({
+        page: 'searchPage',
+        key: 'job_title',
+        data: filterDataForResume.profession,
+      })
+    );
+    dispatch(
+      updateFilterState({
+        page: 'searchPage',
+        key: 'city',
+        data: filterDataForResume.region,
+      })
+    );
+    dispatch(
+      updateFilterState({
+        page: 'searchPage',
+        key: 'experience',
+        data: {
+          experience_from: filterDataForResume.experience.experience_from,
+          experience_to: filterDataForResume.experience.experience_to,
+          no_experience: filterDataForResume.experience.no_experience,
+        },
+      })
+    );
+  }, [filterDataForResume]);
+
+  const handleSubmit = () => {
+    let vacancyParams = {};
+    let resumeParams = {};
+    if (filterData.city && filterData.city !== 'Любой город') {
+      vacancyParams.city = filterData.city;
+      resumeParams.city = filterData.city;
+    }
+
+    if (filterData.position) {
+      vacancyParams.position = filterData.position;
+    }
+    if (filterData.work_schedule) {
+      vacancyParams.schedule = filterData.work_schedule;
+    }
+
+    if (filterData.job_title) {
+      resumeParams.job_title = filterData.job_title;
+    }
+    if (filterData.experience_from) {
+      resumeParams.experience_from = filterData.experience_from;
+    }
+    if (filterData.experience_to) {
+      resumeParams.experience_to = filterData.experience_to;
+    }
+    if (filterData.experience_from) {
+      resumeParams.no_experience = filterData.no_experience;
+    }
+
+    forVacancy
+      ? dispatch(getVacanciesListForApplicant(vacancyParams))
+      : dispatch(getResumeList(resumeParams));
   };
 
   return (
@@ -272,14 +373,24 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
                 type="text"
                 className={styles.filter__input}
                 placeholder="Выберите"
+                // value={
+                //   forVacancy
+                //     ? filterDataForVacancy.schedule
+                //     : // : filterDataForResume.experience
+                //       showExperience(
+                //         filterDataForResume.experience.experience_from,
+                //         filterDataForResume.experience.experience_to,
+                //         filterDataForResume.experience.no_experience
+                //       )
+                // }
                 value={
                   forVacancy
-                    ? filterDataForVacancy.schedule
+                    ? schedule(filterDataForVacancy.schedule)
                     : // : filterDataForResume.experience
                       showExperience(
-                        filterDataForResume.experience.experienceMin,
-                        filterDataForResume.experience.experienceMax,
-                        filterDataForResume.experience.noExperience
+                        filterDataForResume.experience.experience_from,
+                        filterDataForResume.experience.experience_to,
+                        filterDataForResume.experience.no_experience
                       )
                 }
                 onBlur={() => {
@@ -291,13 +402,17 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
               />
             </div>
           </form>
-          <button className={`${styles.filter__search}`} type="submit">
+          <Link
+            href={forVacancy ? linkHrefVacanciesFilter : linkHrefResumesFilter}
+            className={`${styles.filter__search}`}
+            onClick={handleSubmit}
+          >
             <img
               className={styles.filter__img}
               src="/images/header/search.svg"
               alt="Search"
             />
-          </button>
+          </Link>
         </div>
       ) : (
         <div className={`${styles.filter}  ${activeForm && styles.active}`}>
@@ -356,14 +471,24 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
                 type="text"
                 className={styles.filter__input}
                 placeholder="Выберите"
+                // value={
+                //   forVacancy
+                //     ? filterDataForVacancy.schedule
+                //     : // : filterDataForResume.experience
+                //       showExperience(
+                //         filterDataForResume.experience.experience_from,
+                //         filterDataForResume.experience.experience_to,
+                //         filterDataForResume.experience.no_experience
+                //       )
+                // }
                 value={
                   forVacancy
-                    ? filterDataForVacancy.schedule
+                    ? schedule(filterDataForVacancy.schedule)
                     : // : filterDataForResume.experience
                       showExperience(
-                        filterDataForResume.experience.experienceMin,
-                        filterDataForResume.experience.experienceMax,
-                        filterDataForResume.experience.noExperience
+                        filterDataForResume.experience.experience_from,
+                        filterDataForResume.experience.experience_to,
+                        filterDataForResume.experience.no_experience
                       )
                 }
                 onBlur={() => {
@@ -375,13 +500,17 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
               />
             </div>
           </form>
-          <button className={styles.filter__search}>
+          <Link
+            href={forVacancy ? linkHrefVacanciesFilter : linkHrefResumesFilter}
+            className={styles.filter__search}
+            onClick={handleSubmit}
+          >
             <img
               className={styles.filter__img}
               src="/images/header/search.svg"
               alt="Search"
             />
-          </button>
+          </Link>
         </div>
       )}
       <div className={`${styles.windows} ${!isBig && styles.windows_min}`}>
