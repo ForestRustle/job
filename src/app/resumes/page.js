@@ -14,26 +14,24 @@ import { getReactionList } from "@/store/API/reactionSlice";
 
 export default function SearchResume() {
   const dispatch = useDispatch();
-  let psrsms = {
-    salary: "",
-    schedule: "",
-    work_format: "",
-    education: "",
-    job_title: "",
-    city: "",
-    experience_from: "",
-    experience_to: "",
-    no_experience: "",
-  };
-  // const isLoading = useSelector((state) => state.resumeCard.isLoading);
+  // let psrsms = {
+  //   salary: "",
+  //   schedule: "",
+  //   work_format: "",
+  //   education: "",
+  //   job_title: "",
+  //   city: "",
+  //   experience_from: "",
+  //   experience_to: "",
+  //   no_experience: "",
+  // };
   const isLoading = useSelector((state) => state.resume.isLoading);
   const currentCardId = useSelector((state) => state.resumeCard.currentId);
 
   useEffect(() => {
     dispatch(getReactionList());
     dispatch(getResumeList({}));
-    // console.log("getList");
-    // dispatch(getResumeDetailById(currentCardId));
+    dispatch(getResumeDetailById(currentCardId));
   }, []);
 
   //   useEffect(() => {
@@ -41,6 +39,7 @@ export default function SearchResume() {
   //  },[currentCardId]);
 
   const resumeList = useSelector((state) => state.resume.resumeList.results);
+  const dataResume = useSelector((state) => state.resume.resume);
   console.log(resumeList);
   const isRender = useSelector((state) => state.resumeCard.isRender); //resumeCard
   const n = 5;
@@ -53,21 +52,9 @@ export default function SearchResume() {
     }
   }, [resumeList]);
 
-  //   const data = resumeList.length > 0? resumeList : [];
-
   //   useEffect(() => {
   //     console.log(resumeList);
   //  }, [isRender]);
-
-  // берём моковые данные id резюме, для примера, позже будет передаваться через пропс
-  // const id = 28;
-  // Получаем данные с бэка
-  //
-  // useEffect(() => {
-  //   getData(id);
-  // }, []);
-
-  // const data = useSelector((state) => state.resume.resume);
 
   return (
     <main className={styles.main}>
@@ -90,7 +77,12 @@ export default function SearchResume() {
           )}
         </aside>
         <div className={styles.content}>
-          {/* {isLoading ? <ResumeDescriptionSkeleton /> : <ResumeDescription />} */}
+          {isLoading ? <ResumeDescriptionSkeleton /> :
+          (<>
+          {dataResume.length > 0 ? <ResumeDescription /> : ""}
+          </>)
+          // 
+          }
         </div>
       </div>
     </main>

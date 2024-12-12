@@ -29,8 +29,10 @@ const ResumeDescription = () => {
   const [showResponseModalAccount, setShowResponseModalAccount] =
     useState(false);
   
-  // const data = useSelector((state) => state.resume.resume);
-  const data = useSelector((state) => state.resumeCard.currentResume);
+  const dataResume = useSelector((state) => state.resume.resume);
+  const data = dataResume? dataResume : [];
+  console.log(data);
+  // const data = useSelector((state) => state.resumeCard.currentResume);
   // Для отображения начальных данных опыта на карточке используем первый из указанных в массиве объектов с опытом(или высчитать все и сложить?!)
   const experience = data.experience[0];
 

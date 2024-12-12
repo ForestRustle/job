@@ -27,15 +27,16 @@ export default function SearchVacancy() {
   const n = 5;
 
   useEffect(() => {
+    // Получаем все реакции пользователя
     dispatch(getReactionList());
-    // Этот запрос для авторизованного пользователя
+    // Получаем все вакансии
     dispatch(getVacanciesListForApplicant());
-    // Этот запрос для НЕ авторизованного пользователя
-    // dispatch(getVacanciesList());
+    // Получаем развёрнутые данные вакансии
     dispatch(getVacancyForApplicant(currentCardId));
   }, []);
 
   useEffect(() => {
+    // Обновляем развёрнутые данные вакансии, при смене id
     dispatch(getVacancyForApplicant(currentCardId));
   }, [currentCardId]);
 
