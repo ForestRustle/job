@@ -109,6 +109,8 @@
   flex-direction: column;
   align-items: center;
   gap: 8px;
+  order: 1;
+  align-self: flex-start;
 }
 
 .formIcon {
@@ -226,5 +228,33 @@
   &:disabled {
     color: $colorTextUnactive;
     pointer-events: none;
+  }
+}
+@media (max-width: 360px) {
+  .modalOverlay {
+    align-items: flex-start;
+  }
+  .modalContent {
+    border-radius: 0;
+    padding: 20px;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+  }
+  .formContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .logoContainer {
+    order: -1;
+    margin-bottom: 24px;
+    width: 100%;
+    justify-content: center;
+  }
+  .formActions {
+    gap: 12px;
   }
 }

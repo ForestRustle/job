@@ -1,38 +1,33 @@
-'use client';
-import Link from 'next/link';
-import { useState, useRef, useEffect } from 'react';
-import { useSelector, useDispatch } from 'react-redux';
-import usePreventScroll from '../../hooks/usePreventScroll';
-import FormAddress from '../UI/Form/FormAddress/FormAddress';
-import FormInput from '../UI/Form/FormInput/FormInput';
-import FormAvatar from '../UI/Form/FormAvatar/FormAvatar';
-import styles from './ModalFillCompanyInfo.module.scss';
-import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
-import { updatePage } from '@/store/vacancyDataSlice';
+"use client";
+import ErrorMessage from "@/components/UI/ErrorMessage/ErrorMessage";
 import {
-  regexEmail,
-  regexTaxNum,
-  regexPhone,
-  regexUrl,
-  regexProfessionEducationWork,
-  regexLetterNumberSymbol,
-} from '@/regex';
-import {
+  errorEmailFormat,
   errorEmpty,
   errorMaxSymbols,
   errorMinSymbols,
+  errorPhoneFormat,
   errorSymbol,
   errorTaxNumberFormat,
-  errorPhoneFormat,
   errorUrlFormat,
-  errorEmailFormat,
-} from '@/error';
+} from "@/error";
+import { useUserId } from "@/hooks/useUserId";
 import {
-  getEmployerData,
-  patchEmployerData,
-  updateAccountUser,
-} from '@/store/API/accountUserSlice';
-import { useUserId } from '@/hooks/useUserId';
+  regexEmail,
+  regexLetterNumberSymbol,
+  regexPhone,
+  regexTaxNum,
+  regexUrl,
+} from "@/regex";
+import { getEmployerData } from "@/store/API/accountUserSlice";
+import { updatePage } from "@/store/vacancyDataSlice";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import usePreventScroll from "../../hooks/usePreventScroll";
+import FormAddress from "../UI/Form/FormAddress/FormAddress";
+import FormAvatar from "../UI/Form/FormAvatar/FormAvatar";
+import FormInput from "../UI/Form/FormInput/FormInput";
+import styles from "./ModalFillCompanyInfo.module.scss";
 
 const ModalFillCompanyInfo = ({ open, handleNext }) => {
   usePreventScroll(open);
@@ -40,7 +35,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
 
   const accountUserData = useSelector((state) => state.accountUser.employer);
   useEffect(() => {
-    dispatch(getEmployerData(useUserId('access_token')));
+    dispatch(getEmployerData(useUserId("access_token")));
   }, [dispatch]);
 
   const [formData, setFormData] = useState({
@@ -57,7 +52,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
   });
 
   useEffect(() => {
-    if (accountUserData || formData.user.email === '') {
+    if (accountUserData || formData.user.email === "") {
       setFormData({
         company_name: accountUserData.company_name,
         tux_number: accountUserData.tux_number,
@@ -75,13 +70,13 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
 
   const [showErrors, setShowErrors] = useState(false);
   const [errors, setErrors] = useState({
-    tux_number: '',
-    email: '',
-    phone: '',
-    company_name: '',
-    legal_address: '',
-    url: '',
-    description: '',
+    tux_number: "",
+    email: "",
+    phone: "",
+    company_name: "",
+    legal_address: "",
+    url: "",
+    description: "",
   });
 
   const fileInputRef = useRef(null);
@@ -92,23 +87,23 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
 
     setErrors((prevErrors) => ({
       ...prevErrors,
-      [name]: '',
+      [name]: "",
     }));
 
-    if (name === 'companyName') {
+    if (name === "companyName") {
       let updatedValue = value
-        .replace(/\s{2,}/g, '  ')
-        .replace(/^\s+|\s+$/g, ' ');
+        .replace(/\s{2,}/g, "  ")
+        .replace(/^\s+|\s+$/g, " ");
       if (updatedValue.length > 0) {
         value = updatedValue[0].toUpperCase() + updatedValue.slice(1);
       }
     }
-    if (name === 'email') {
+    if (name === "email") {
       value = value.trim();
     }
-    if (name === 'description') {
-      value = value.replace(/\s{2,}/g, ' ');
-      if (value.startsWith(' ')) {
+    if (name === "description") {
+      value = value.replace(/\s{2,}/g, " ");
+      if (value.startsWith(" ")) {
         value = value.slice(1);
       }
       if (value.length > 0) {
@@ -134,7 +129,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
     //   setState(value);
     // }
     setFormData((prevData) => {
-      if (name === 'email' || name === 'phone') {
+      if (name === "email" || name === "phone") {
         return {
           ...prevData,
           user: {
@@ -161,8 +156,8 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
   const handleDescriptionChange = (e) => {
     let value = e.target.value;
 
-    value = value.replace(/\s{2,}/g, ' ');
-    if (value.startsWith(' ')) {
+    value = value.replace(/\s{2,}/g, " ");
+    if (value.startsWith(" ")) {
       value = value.slice(1);
     }
     if (value.length > 0) {
@@ -190,39 +185,39 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
         ? errorEmpty
         : !regexLetterNumberSymbol.test(companyName)
         ? errorSymbol
-        : companyName.startsWith('-') || companyName.endsWith('-')
-        ? errorSymbol + ': дефис в начале или конце'
+        : companyName.startsWith("-") || companyName.endsWith("-")
+        ? errorSymbol + ": дефис в начале или конце"
         : companyName.length > 100
         ? errorMaxSymbols(100)
-        : '',
+        : "",
       taxNumber: !taxNumber
         ? errorEmpty
         : !regexTaxNum.test(taxNumber)
         ? errorTaxNumberFormat
         : taxNumber.length < 12
         ? errorMinSymbols(10)
-        : '',
-      companyAddress: !companyAddress ? errorEmpty : '',
-      website: !website ? '' : !regexUrl.test(website) ? errorUrlFormat : '',
+        : "",
+      companyAddress: !companyAddress ? errorEmpty : "",
+      website: !website ? "" : !regexUrl.test(website) ? errorUrlFormat : "",
       email: !email
         ? errorEmpty
-        : email.includes('--')
-        ? errorSymbol + ': подряд два дефиса'
-        : email.includes('——')
-        ? errorSymbol + ': подряд два тире'
-        : email.includes('––')
-        ? errorSymbol + ': подряд два тире'
-        : email.includes('__')
-        ? errorSymbol + ': подряд два __'
-        : email.includes('..')
-        ? errorSymbol + ': подряд две точки'
+        : email.includes("--")
+        ? errorSymbol + ": подряд два дефиса"
+        : email.includes("——")
+        ? errorSymbol + ": подряд два тире"
+        : email.includes("––")
+        ? errorSymbol + ": подряд два тире"
+        : email.includes("__")
+        ? errorSymbol + ": подряд два __"
+        : email.includes("..")
+        ? errorSymbol + ": подряд две точки"
         : !regexEmail.test(email)
         ? errorEmailFormat
         : email.length < 6
         ? errorMinSymbols(6)
         : email.length > 254
         ? errorMaxSymbols(254)
-        : '',
+        : "",
       phone: !phone
         ? errorEmpty
         : phone.length < 18
@@ -231,19 +226,19 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
         ? errorMaxSymbols(11)
         : !regexPhone.test(phone)
         ? errorPhoneFormat
-        : '',
+        : "",
       description: !description
         ? errorEmpty
         : description.length < 50
         ? errorMinSymbols(50)
         : description.length > 1000
         ? errorMaxSymbols(1000)
-        : '',
+        : "",
     };
 
     setErrors(newErrors);
 
-    return Object.values(newErrors).some((error) => error !== '');
+    return Object.values(newErrors).some((error) => error !== "");
   };
 
   const handleFormSubmit = (e) => {
@@ -271,12 +266,21 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
   const handleButtonClick = () => {
     fileInputRef.current.click();
   };
+  const isMobile = window.innerWidth <= 360; // Определение мобильной версии
 
   if (!open) return null;
 
   return (
-    <div className={styles.modalOverlay}>
-      <div className={styles.modalContent}>
+    <div
+      className={`${styles.modalOverlay} ${
+        isMobile ? styles.mobileModalOverlay : ""
+      }`}
+    >
+      <div
+        className={`${styles.modalContent} ${
+          isMobile ? styles.mobileModalContent : ""
+        }`}
+      >
         <form
           onSubmit={handleFormSubmit}
           className={styles.formModal}
@@ -297,10 +301,10 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                 /> */}
                 <FormInput
                   className={`${styles.formInput} ${
-                    showErrors && errors.companyName ? styles.errorBorder : ''
+                    showErrors && errors.companyName ? styles.errorBorder : ""
                   }`}
                   value={companyName}
-                  onChange={handleChange('companyName', setCompanyName)}
+                  onChange={handleChange("companyName", setCompanyName)}
                   id="companyName"
                   label="Название компании"
                   type="text"
@@ -310,7 +314,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                   <ErrorMessage
                     text={
                       errors.companyName === errorEmpty
-                        ? ''
+                        ? ""
                         : errors.companyName
                     }
                   />
@@ -332,17 +336,17 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                 </label>
                 <input
                   className={`${styles.formInput} ${
-                    showErrors && errors.taxNumber ? styles.errorBorder : ''
+                    showErrors && errors.taxNumber ? styles.errorBorder : ""
                   }`}
                   value={taxNumber}
                   onKeyDown={handleKeyDown}
-                  onChange={handleChange('taxNumber', setTaxNumber)}
+                  onChange={handleChange("taxNumber", setTaxNumber)}
                   required
                 />
                 {showErrors && errors.taxNumber && (
                   <ErrorMessage
                     text={
-                      errors.taxNumber === errorEmpty ? '' : errors.taxNumber
+                      errors.taxNumber === errorEmpty ? "" : errors.taxNumber
                     }
                   />
                   // <div className={styles.errorMessage}>
@@ -365,7 +369,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                       setCompanyAddress(value);
                       setErrors((prevErrors) => ({
                         ...prevErrors,
-                        companyAddress: '',
+                        companyAddress: "",
                       }));
                     }}
                     showLabel={false}
@@ -373,7 +377,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                     className={
                       showErrors && errors.companyAddress
                         ? styles.errorBorder
-                        : ''
+                        : ""
                     }
                   />
                 </div>
@@ -382,7 +386,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                   <ErrorMessage
                     text={
                       errors.companyAddress === errorEmpty
-                        ? ''
+                        ? ""
                         : errors.companyAddress
                     }
                   />
@@ -403,10 +407,10 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
               <div className={styles.formGroup}>
                 <FormInput
                   className={`${styles.formInput} ${
-                    showErrors && errors.website ? styles.errorBorder : ''
+                    showErrors && errors.website ? styles.errorBorder : ""
                   }`}
                   value={website}
-                  onChange={handleChange('website', setWebsite)}
+                  onChange={handleChange("website", setWebsite)}
                   id="website"
                   label="Сайт компании"
                   type="url"
@@ -423,7 +427,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                 /> */}
                 {showErrors && errors.website && (
                   <ErrorMessage
-                    text={errors.website === errorEmpty ? '' : errors.website}
+                    text={errors.website === errorEmpty ? "" : errors.website}
                   />
                   // <div className={styles.errorMessage}>
                   //   <img
@@ -438,11 +442,11 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
               <div className={styles.formGroup}>
                 <FormInput
                   className={`${styles.formInput} ${
-                    showErrors && errors.email ? styles.errorBorder : ''
+                    showErrors && errors.email ? styles.errorBorder : ""
                   }`}
                   type="email"
                   value={email}
-                  onChange={handleChange('email', setEmail)}
+                  onChange={handleChange("email", setEmail)}
                   placeholder="example@gmail.com"
                   id="email"
                   label="Email"
@@ -461,7 +465,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                 /> */}
                 {showErrors && errors.email && (
                   <ErrorMessage
-                    text={errors.email === errorEmpty ? '' : errors.email}
+                    text={errors.email === errorEmpty ? "" : errors.email}
                   />
                   // <div className={styles.errorMessage}>
                   //   <img
@@ -493,14 +497,14 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                   inputName="tel"
                   placeholder="+7 (777) 777 77 77"
                   value={phone}
-                  onChange={handleChange('phone', setPhone)}
+                  onChange={handleChange("phone", setPhone)}
                   className={`${styles.formInput} ${
-                    showErrors && errors.phone ? styles.errorBorder : ''
+                    showErrors && errors.phone ? styles.errorBorder : ""
                   }`}
                 />
                 {showErrors && errors.phone && (
                   <ErrorMessage
-                    text={errors.phone === errorEmpty ? '' : errors.phone}
+                    text={errors.phone === errorEmpty ? "" : errors.phone}
                   />
                   // <div className={styles.errorMessage}>
                   //   <img
@@ -516,9 +520,9 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                 <label className={styles.formLabel}>Описание компании</label>
                 <textarea
                   className={`${styles.formInputDescription}  ${
-                    showErrors && errors.description ? styles.errorBorder : ''
+                    showErrors && errors.description ? styles.errorBorder : ""
                   }`}
-                  onChange={handleChange('description', setDescription)}
+                  onChange={handleChange("description", setDescription)}
                   rows={7}
                   value={description}
                 />
@@ -526,7 +530,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                   <ErrorMessage
                     text={
                       errors.description === errorEmpty
-                        ? ''
+                        ? ""
                         : errors.description
                     }
                     noimg={true}
