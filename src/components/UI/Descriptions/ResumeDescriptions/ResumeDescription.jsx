@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import styles from "./ResumeDescription.module.scss";
 import ResponseModalForEmployer from "@/components/Response/ResponseModalForEmployer/ResponseModalForEmployer";
@@ -28,17 +28,21 @@ const ResumeDescription = () => {
   const dispatch = useDispatch();
   const [showResponseModalAccount, setShowResponseModalAccount] =
     useState(false);
-  
-  const dataResume = useSelector((state) => state.resume.resume);
-  const data = dataResume? dataResume : [];
+
+  const data = useSelector((state) => state.resume.resume);
   console.log(data);
+  // const userData = useSelector((state) => {
+  //   return state.accountUser.applicant;
+  // });
+  // const userResumeId = userData.resume_ids[0];
+  const currentCardId = useSelector((state) => state.resumeCard.currentId);
   // const data = useSelector((state) => state.resumeCard.currentResume);
   // Для отображения начальных данных опыта на карточке используем первый из указанных в массиве объектов с опытом(или высчитать все и сложить?!)
   const experience = data.experience[0];
 
   //Высчитываем возраст соискателя на сегодняшний день
   const userAge = Number(getAge(data.birth_date));
-
+  console.log(userAge);
   // Получаем года и месяцы опыта с округлением в меньшую сторону(в том числе отрицательные значения)
   let expYears = Number(
     getExpPeriod(experience.start_year, experience.end_year)
@@ -69,6 +73,11 @@ const ResumeDescription = () => {
     else return schedule(data.schedule);
   };
   
+  
+  useEffect(() => {
+    console.log(currentCardId);
+    // dispatch(getResumeDetailById(currentCardId));
+ },[currentCardId]);
   const hendleReaction = (id) => {
     setShowResponseModalAccount(true);
     dispatch(setIdForReaction(id));

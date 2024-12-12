@@ -27,35 +27,36 @@ export default function SearchResume() {
   // };
   const isLoading = useSelector((state) => state.resume.isLoading);
   const currentCardId = useSelector((state) => state.resumeCard.currentId);
+  const isRender = useSelector((state) => state.resumeCard.isRender); //resumeCard
+  const n = 5;
+  // const dataResume = useSelector((state) => state.resume.resume);
 
   useEffect(() => {
     dispatch(getReactionList());
     dispatch(getResumeList({}));
     dispatch(getResumeDetailById(currentCardId));
   }, []);
+  
+  useEffect(() => {
+    dispatch(getResumeDetailById(currentCardId));
+ },[currentCardId]);
 
-  //   useEffect(() => {
-  //     dispatch(getResumeDetailById(currentCardId));
-  //  },[currentCardId]);
-
-  const resumeList = useSelector((state) => state.resume.resumeList.results);
-  const dataResume = useSelector((state) => state.resume.resume);
-  console.log(resumeList);
-  const isRender = useSelector((state) => state.resumeCard.isRender); //resumeCard
-  const n = 5;
   // !запрос первой карты
+  const resumeList = useSelector((state) => state.resume.resumeList.results);
   useEffect(() => {
     if (resumeList.length > 0) {
       const id = resumeList[0].id;
+      // dispatch(setCurrentId(id));
       dispatch(getResumeDetailById(id));
-      dispatch(setCurrentId(id));
     }
   }, [resumeList]);
+
+  // console.log(dataResume);
 
   //   useEffect(() => {
   //     console.log(resumeList);
   //  }, [isRender]);
-
+   const data = resumeList.length > 0 ? resumeList : [];
   return (
     <main className={styles.main}>
       <div className={styles.filter}>
@@ -68,7 +69,7 @@ export default function SearchResume() {
             [...Array(n)].map((index) => <ResumeCardSkeleton key={index} />)
           ) : (
             <>
-              {resumeList.length > 0
+              {data.length > 0
                 ? resumeList.map((item) => {
                     return <ApplicantCard item={item} key={item.id} />;
                   })
@@ -76,14 +77,14 @@ export default function SearchResume() {
             </>
           )}
         </aside>
-        <div className={styles.content}>
-          {isLoading ? <ResumeDescriptionSkeleton /> :
+        {/* <div className={styles.content}>
+          {isLoading ? <ResumeDescriptionSkeleton /> : 
+          // <ResumeDescription />
           (<>
-          {dataResume.length > 0 ? <ResumeDescription /> : ""}
+          {data.length > 0 ? <ResumeDescription /> : ""}
           </>)
-          // 
           }
-        </div>
+        </div> */}
       </div>
     </main>
   );

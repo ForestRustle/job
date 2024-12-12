@@ -10,7 +10,7 @@ import { setCurrentId } from '@/store/applicantCardSlice';
 const ApplicantCard = (props) => {
    const dispatch = useDispatch();
    const data = props.item;
-   console.log(data);
+   // console.log(data);
    //Высчитываем возраст соискателя на сегодняшний день
    // const userAge = Number(getAge(data.birth_date));
  
@@ -27,7 +27,7 @@ const ApplicantCard = (props) => {
    const expString = data.total_exp ? data.total_exp : "Нет опыта";
    const ageString = `${data.age} ${getYearString(data.age)}`;
    const currentCardId = useSelector(state => state.resumeCard.currentId);
-   console.log(currentCardId);
+   // console.log(currentCardId);
    return (
       <div className={`${styles.card} ${currentCardId === data.id ? styles.card_active : "" }`}
        onClick={() => dispatch(setCurrentId(data.id))}
@@ -35,7 +35,7 @@ const ApplicantCard = (props) => {
          <div className={styles.card__header}>
             <div className={styles.card__header__logo}>
                <img className={styles.card__header__logo__img} 
-               src={data.photo !== null ? `${data.photo}` : "/images/card/avatar_def/avatar_def_woman"}
+               src={data.photo !== null ? `${data.photo}` : "/images/card/avatars_def/ava_def_woman.svg"}
                // src={`${data.photo}`}
                // src="/images/card/avatars_def/ava_def_woman.svg" 
                alt="avatar"/>
