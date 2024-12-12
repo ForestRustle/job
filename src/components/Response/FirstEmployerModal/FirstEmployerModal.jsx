@@ -76,7 +76,7 @@ const FirstEmployerModal = ({
 }) => {
   const dispatch = useDispatch();
   const { vacanciesList, isLoading } = useSelector((state) => state.vacancies);
-
+  const reactionList = useSelector(state => state.reaction.reactionList);
   usePreventScroll(true);
 
   useEffect(() => {

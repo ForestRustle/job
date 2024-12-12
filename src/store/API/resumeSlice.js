@@ -1520,8 +1520,8 @@ const resumeSlice = createSlice({
     });
     builder.addCase(getResumeDetailById.fulfilled, (state, action) => {
       state.responseErrors = [];
-      state.isLoading = false;
       state.resume = action.payload;
+      state.isLoading = false;
     });
     builder.addCase(getResumeDetailById.rejected, (state, action) => {
       state.responseErrors = [];
@@ -1535,8 +1535,8 @@ const resumeSlice = createSlice({
     });
     builder.addCase(getResumeList.fulfilled, (state, action) => {
       state.responseErrors = [];
-      state.isLoading = false;
       state.resumeList = action.payload;
+      state.isLoading = false;
     });
     builder.addCase(getResumeList.rejected, (state, action) => {
       state.responseErrors = [];

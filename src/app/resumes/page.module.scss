@@ -28,6 +28,8 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
+      overflow-x: hidden;
+      overflow-y: scroll;
     }
     .content {
       width: 710px;
