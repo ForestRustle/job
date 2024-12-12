@@ -6,32 +6,92 @@ import ApplicantCard from '@/components/UI/ApplicantCard/ApplicantCard';
 import ResumeDescription from '@/components/UI/Descriptions/ResumeDescriptions/ResumeDescription';
 import { useDispatch, useSelector } from 'react-redux';
 import { getResumeDetailById, getResumeList } from '@/store/API/resumeSlice';
-import { setCurrentResume, setIsLoading } from '@/store/applicantCardSlice';
 import ResumeCardSkeleton from '@/components/UI/CardSkeletons/resumeCardSkeletons';
 import ResumeDescriptionSkeleton from '@/components/UI/CardSkeletons/resumeDescriptionSkeletons';
-
+import { getReactionList } from '@/store/API/reactionSlice';
 export default function FilterResume() {
   const dispatch = useDispatch();
   const isLoading = useSelector((state) => state.resume.isLoading);
-  const resumeList = useSelector((state) => state.resume.resumeList);
+  const n = 5;
   useEffect(() => {
-    if (resumeList.length > 0) {
-      dispatch(getResumeDetailById(resumeList[0].id));
+    dispatch(getReactionList());
+  }, []);
+
+  // !запрос первой карты
+  const resumeList = useSelector((state) => state.resume.resumeList.results);
+  const idResume = useSelector((state) => state.resume.resume.id);
+  useEffect(() => {
+    if (
+      isLoading === false &&
+      resumeList.length > 0 &&
+      resumeList[0].id &&
+      resumeList[0].id !== idResume
+    ) {
+      const id = resumeList[0].id;
+      console.log(id);
+      dispatch(getResumeDetailById(id));
     }
   }, [resumeList]);
+
+  const data = resumeList.length > 0 ? resumeList : [];
   return (
     <main className={styles.main}>
       <div className={styles.sorter}>
         <Sorter forResume={true} />
       </div>
-      <div className={styles.container}>
+      {isLoading ? (
+        <div className={styles.container}>
+          <aside className={styles.aside}>
+            {[...Array(n)].map((index) => (
+              <ResumeCardSkeleton key={index} />
+            ))}
+          </aside>
+          <div className={styles.content}>
+            {/* // <ResumeDescription /> */}
+            <>{data.length > 0 ? <ResumeDescription /> : ''}</>
+          </div>
+        </div>
+      ) : (
+        <div className={styles.container}>
+          <aside className={styles.aside}>
+            <>
+              {data.length > 0
+                ? resumeList.map((item) => {
+                    return <ApplicantCard item={item} key={item.id} />;
+                  })
+                : ''}
+            </>
+          </aside>
+          <div className={styles.content}>
+            {/* // <ResumeDescription /> */}
+            <>{data.length > 0 ? <ResumeDescription /> : ''}</>
+          </div>
+        </div>
+      )}
+      {/* <div className={styles.container}>
+       
         <aside className={styles.aside}>
-          {isLoading ? <ResumeCardSkeleton /> : <ApplicantCard />}
+          {isLoading ? (
+            [...Array(n)].map((index) => <ResumeCardSkeleton key={index} />)
+          ) : (
+            <>
+              {data.length > 0
+                ? resumeList.map((item) => {
+                    return <ApplicantCard item={item} key={item.id} />;
+                  })
+                : ''}
+            </>
+          )}
         </aside>
         <div className={styles.content}>
-          {isLoading ? <ResumeDescriptionSkeleton /> : <ResumeDescription />}
+          {isLoading ? (
+            <ResumeDescriptionSkeleton />
+          ) : (
+            // <ResumeDescription />
+            <>{data.length > 0 ? <ResumeDescription /> : ''}</>
+          )}
         </div>
-      </div>
+      </div> */}
     </main>
   );
 }

@@ -44,13 +44,33 @@ const ResumeDescription = () => {
   const userAge = Number(getAge(data.birth_date));
   console.log(userAge);
   // Получаем года и месяцы опыта с округлением в меньшую сторону(в том числе отрицательные значения)
-  let expYears = Number(
-    getExpPeriod(experience.start_year, experience.end_year)
-  );
-  let expMonths = Number(
-    getExpPeriod(experience.start_month, experience.end_month)
-  );
 
+  //! немного подругому переписала эти переменные, чтобы не было ошибок для резюме как 61
+  // let expYears = Number(
+  //   getExpPeriod(experience.start_year, experience.end_year)
+  // );
+  // let expMonths = Number(
+  //   getExpPeriod(experience.start_month, experience.end_month)
+  // );
+  let expPeriod = {
+    expYears: null,
+    expMonths: null,
+    no: '',
+  };
+  //! считает, если есть данные
+  if (experience) {
+    expPeriod.expYears = Number(
+      getExpPeriod(experience.start_year, experience.end_year)
+    );
+    expPeriod.expMonths = Number(
+      getExpPeriod(experience.start_month, experience.end_month)
+    );
+  } else {
+    expPeriod.no = 'Нет опыта';
+  }
+  //!объявляем переменные
+  const expYears = expPeriod.expYears;
+  const expMonths = expPeriod.expMonths;
   //Создаём валидные строки для отображения возраста и опыта
   let currentExpYear =
     calcExp(expYears, expMonths)[0] +
@@ -58,7 +78,12 @@ const ResumeDescription = () => {
     getYearString(calcExp(expYears, expMonths)[0]);
   let currentExpMonth =
     calcExp(expYears, expMonths)[1] + ' ' + getMonthString(expMonths);
-  const expString = `${currentExpYear} ${currentExpMonth}`;
+
+  //! пишет Нет опыта
+  const expString = (expPeriod.no = 'Нет опыта'
+    ? expPeriod.no
+    : `${currentExpYear} ${currentExpMonth}`);
+
   const ageString = `${userAge} ${getYearString(userAge)}`;
 
   // Проверяем выбран ли формат работы и возврвщаем строку с ответом
