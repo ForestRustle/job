@@ -17,14 +17,9 @@ export default function Home() {
     return state.accountUser.applicant;
   });
   // useEffect(() => {
-  //     mode ? router.push('/vacancies') : router.push('/resumes');
+  //     router.push('/vacancies')
   // }, []);
-  useEffect(() => {
-    if (userData.user.email === 'milana.mir74@internet.ru') {
-      const id_resume = 28;
-      dispatch(getResumeDetailById(id_resume));
-    }
-  }, [userData.user.email]);
+
   return (
     <main className={styles.main}>
       <NavForDev />

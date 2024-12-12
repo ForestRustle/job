@@ -46,8 +46,8 @@ export default function SearchResume() {
   const resumeList = useSelector((state) => state.resume.resumeList.results);
   const idResume = useSelector((state) => state.resume.resume.id);
   useEffect(() => {
-    if (resumeList.length > 0 && !idResume) {
-      const id = resumeList[1].id;
+    if (resumeList.length > 0 && !idResume && resumeList[0].id) {
+      const id = resumeList[0].id;
       // dispatch(setCurrentId(id));
       console.log(id);
       dispatch(getResumeDetailById(id));
