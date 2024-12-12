@@ -22,11 +22,13 @@ import {
   languageLevel,
   languageName,
 } from "@/helpers/educationAndLanguageCalculater";
+import { setIdForReaction } from "@/store/favPageSlice";
 
 const ResumeDescription = () => {
+  const dispatch = useDispatch();
   const [showResponseModalAccount, setShowResponseModalAccount] =
     useState(false);
-
+  
   // const data = useSelector((state) => state.resume.resume);
   const data = useSelector((state) => state.resumeCard.currentResume);
   // Для отображения начальных данных опыта на карточке используем первый из указанных в массиве объектов с опытом(или высчитать все и сложить?!)
@@ -64,7 +66,11 @@ const ResumeDescription = () => {
     if (data.schedule.length <= 0) return "любой график";
     else return schedule(data.schedule);
   };
-  // console.log(data.photo);
+  
+  const hendleReaction = (id) => {
+    setShowResponseModalAccount(true);
+    dispatch(setIdForReaction(id));
+  };
   return (
     <div className={styles.card}>
       <div className={styles.card__info}>
@@ -91,7 +97,7 @@ const ResumeDescription = () => {
                 Опыт работы: {expString}
               </p>
             </div>
-            <button className={styles.card__info__btn} onClick={() => setShowResponseModalAccount(true)}>Пригласить</button>
+            <button className={styles.card__info__btn} onClick={hendleReaction(data.id)}>Пригласить</button>
             {showResponseModalAccount && (
                <ResponseModalForEmployer
                   onClose={() => setShowResponseModalAccount(false)}
