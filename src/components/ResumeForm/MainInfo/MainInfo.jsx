@@ -37,6 +37,7 @@ import {
   patchResumePhoto,
 } from '@/store/API/resumeSlice';
 import { useUserId } from '@/hooks/useUserId';
+import { useFormatePhone } from '@/hooks/useFormatePhone';
 
 const MainInfo = () => {
   const dispatch = useDispatch();
@@ -66,7 +67,7 @@ const MainInfo = () => {
     city: resumeStoreData.city || null,
     remote_is_available: resumeStoreData.remote_is_available || false,
     email: accountUserData.user.email || null,
-    phone: accountUserData.user.phone || null,
+    phone: useFormatePhone(accountUserData.user.phone) || null,
   });
   // состояние для ошибок
   const [errors, setErrors] = useState([]);

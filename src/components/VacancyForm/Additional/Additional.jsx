@@ -4,10 +4,17 @@ import FormLanguages from '@/components/UI/Form/FormLanguages/FormLanguages';
 import FormRadio from '@/components/UI/Form/FormRadio/FormRadio';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { postVacancy, updateVacancyKey } from '@/store/API/vacanciesSlice';
+import {
+  patchVacancy,
+  postVacancy,
+  updateVacancyKey,
+} from '@/store/API/vacanciesSlice';
 
 const Additional = ({ id_vacancy }) => {
   const dispatch = useDispatch();
+  const userData = useSelector((state) => {
+    return state.accountUser.employer;
+  });
   // useEffect(() => {
   //   dispatch(getVacancyForEmployer(id_vacancy));
   // }, [dispatch]);
@@ -80,7 +87,9 @@ const Additional = ({ id_vacancy }) => {
         })
       );
       dispatch(updateVacancyKey({ key: 'language', data: formData.language }));
-      dispatch(postVacancy(postData));
+      vacancyData.id && userData.vacancy_ids.includes(vacancyData.id)
+        ? dispatch(patchVacancy(postData))
+        : dispatch(postVacancy(postData));
       return true;
     } else {
       setErrRadio(true);

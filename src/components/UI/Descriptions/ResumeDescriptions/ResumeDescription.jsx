@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import React, { useState } from "react";
-import { useSelector, useDispatch } from "react-redux";
-import styles from "./ResumeDescription.module.scss";
-import ResponseModalForEmployer from "@/components/Response/ResponseModalForEmployer/ResponseModalForEmployer";
+import React, { useEffect, useState } from 'react';
+import { useSelector, useDispatch } from 'react-redux';
+import styles from './ResumeDescription.module.scss';
+import ResponseModalForEmployer from '@/components/Response/ResponseModalForEmployer/ResponseModalForEmployer';
 import {
   calcExp,
   getAge,
@@ -11,60 +11,101 @@ import {
   getMonthString,
   getYearString,
   monthConvert,
-} from "@/helpers/ageAndMonthCalculaiter";
+} from '@/helpers/ageAndMonthCalculaiter';
 import {
   expPeriodToString,
   format,
   schedule,
-} from "@/helpers/formatAndScheduleCalculater";
+} from '@/helpers/formatAndScheduleCalculater';
 import {
   educationLevel,
   languageLevel,
   languageName,
-} from "@/helpers/educationAndLanguageCalculater";
+} from '@/helpers/educationAndLanguageCalculater';
+import { setIdForReaction } from '@/store/favPageSlice';
 
 const ResumeDescription = () => {
+  const dispatch = useDispatch();
   const [showResponseModalAccount, setShowResponseModalAccount] =
     useState(false);
 
-  // const data = useSelector((state) => state.resume.resume);
-  const data = useSelector((state) => state.resumeCard.currentResume);
+  const data = useSelector((state) => state.resume.resume);
+  console.log(data);
+  // const userData = useSelector((state) => {
+  //   return state.accountUser.applicant;
+  // });
+  // const userResumeId = userData.resume_ids[0];
+  const currentCardId = useSelector((state) => state.resumeCard.currentId);
+  // const data = useSelector((state) => state.resumeCard.currentResume);
   // Для отображения начальных данных опыта на карточке используем первый из указанных в массиве объектов с опытом(или высчитать все и сложить?!)
   const experience = data.experience[0];
 
   //Высчитываем возраст соискателя на сегодняшний день
   const userAge = Number(getAge(data.birth_date));
-
+  console.log(userAge);
   // Получаем года и месяцы опыта с округлением в меньшую сторону(в том числе отрицательные значения)
-  let expYears = Number(
-    getExpPeriod(experience.start_year, experience.end_year)
-  );
-  let expMonths = Number(
-    getExpPeriod(experience.start_month, experience.end_month)
-  );
 
+  //! немного подругому переписала эти переменные, чтобы не было ошибок для резюме как 61
+  // let expYears = Number(
+  //   getExpPeriod(experience.start_year, experience.end_year)
+  // );
+  // let expMonths = Number(
+  //   getExpPeriod(experience.start_month, experience.end_month)
+  // );
+  let expPeriod = {
+    expYears: null,
+    expMonths: null,
+    no: '',
+  };
+  //! считает, если есть данные
+  if (experience) {
+    expPeriod.expYears = Number(
+      getExpPeriod(experience.start_year, experience.end_year)
+    );
+    expPeriod.expMonths = Number(
+      getExpPeriod(experience.start_month, experience.end_month)
+    );
+  } else {
+    expPeriod.no = 'Нет опыта';
+  }
+  //!объявляем переменные
+  const expYears = expPeriod.expYears;
+  const expMonths = expPeriod.expMonths;
   //Создаём валидные строки для отображения возраста и опыта
   let currentExpYear =
     calcExp(expYears, expMonths)[0] +
-    " " +
+    ' ' +
     getYearString(calcExp(expYears, expMonths)[0]);
   let currentExpMonth =
-    calcExp(expYears, expMonths)[1] + " " + getMonthString(expMonths);
-  const expString = `${currentExpYear} ${currentExpMonth}`;
+    calcExp(expYears, expMonths)[1] + ' ' + getMonthString(expMonths);
+
+  //! пишет Нет опыта
+  const expString = (expPeriod.no = 'Нет опыта'
+    ? expPeriod.no
+    : `${currentExpYear} ${currentExpMonth}`);
+
   const ageString = `${userAge} ${getYearString(userAge)}`;
 
   // Проверяем выбран ли формат работы и возврвщаем строку с ответом
   const workFormat = () => {
-    if (data.work_format.length <= 0) return "любой формат";
-    else return format(data.work_format).join(", ");
+    if (data.work_format.length <= 0) return 'любой формат';
+    else return format(data.work_format);
   };
 
   // Проверяем выбран ли график работы и возврвщаем строку с ответом
   const workSchedule = () => {
-    if (data.schedule.length <= 0) return "любой график";
-    else return schedule(data.schedule).join(", ");
+    if (data.schedule.length <= 0) return 'любой график';
+    else return schedule(data.schedule);
   };
-  // console.log(data.photo);
+
+  // useEffect(() => {
+  //   console.log(currentCardId);
+  // dispatch(getResumeDetailById(currentCardId));
+  //  },[currentCardId]);
+  const hendleReaction = (id) => {
+    setShowResponseModalAccount(true);
+    dispatch(setIdForReaction(id));
+  };
   return (
     <div className={styles.card}>
       <div className={styles.card__info}>
@@ -91,11 +132,16 @@ const ResumeDescription = () => {
                 Опыт работы: {expString}
               </p>
             </div>
-            <button className={styles.card__info__btn} onClick={() => setShowResponseModalAccount(true)}>Пригласить</button>
+            <button
+              className={styles.card__info__btn}
+              onClick={() => hendleReaction(data.id)}
+            >
+              Пригласить
+            </button>
             {showResponseModalAccount && (
-               <ResponseModalForEmployer
-                  onClose={() => setShowResponseModalAccount(false)}
-               />
+              <ResponseModalForEmployer
+                onClose={() => setShowResponseModalAccount(false)}
+              />
             )}
           </div>
         </div>
@@ -142,7 +188,7 @@ const ResumeDescription = () => {
                         {item.profession}
                       </p>
                     </div>
-                    {item.responsibility !== "" ? (
+                    {item.responsibility !== '' ? (
                       <div className={styles.smallBox__content__exp__main}>
                         <p
                           className={styles.smallBox__content__exp__main__title}
@@ -154,9 +200,9 @@ const ResumeDescription = () => {
                         </p>
                       </div>
                     ) : (
-                      ""
+                      ''
                     )}
-                    {item.achievements !== "" ? (
+                    {item.achievements !== '' ? (
                       <div className={styles.smallBox__content__exp__main}>
                         <p
                           className={styles.smallBox__content__exp__main__title}
@@ -168,7 +214,7 @@ const ResumeDescription = () => {
                         </p>
                       </div>
                     ) : (
-                      ""
+                      ''
                     )}
                   </div>
                 </div>

@@ -39,7 +39,7 @@
     min-width: 32px;
     height: 32px;
     display: flex;
-    @include flex(row, center, center);
+    @include flex(column, center, center);
     background-color: $colorButtonDark;
     border: none;
     border-radius: 10px;
@@ -53,10 +53,9 @@
     }
     .filter__img {
       max-width: 100%;
-      height: auto;
       max-height: 18.68px;
       display: block;
-      margin: 0 auto;
+      margin: 0px auto;
     }
   }
 }
@@ -128,6 +127,8 @@
   .filter__search {
     height: 48px;
     width: 48px;
+    display: flex;
+    @include flex(column, center, center);
     background-color: $colorButtonDark;
     border: none;
     border-radius: 10px;

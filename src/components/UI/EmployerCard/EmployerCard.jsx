@@ -8,7 +8,7 @@ import {
   deleteVacancyFromApplicantFavorite,
   postVacancyToApplicantFavorite,
 } from "@/store/API/vacanciesSlice";
-import { getMonthString } from "@/helpers/ageAndMonthCalculaiter";
+import { getMonthString, getYearString } from "@/helpers/ageAndMonthCalculaiter";
 
 const EmployerCard = (props) => {
   const dispatch = useDispatch();
@@ -18,9 +18,9 @@ const EmployerCard = (props) => {
   const data = props.item;
   const index = props.index;
 
-  useEffect(() => {
-    console.log("dispatch!");
-  }, [isRender]);
+  // useEffect(() => {
+  //   console.log("dispatch!");
+  // }, [isRender]);
 
   const hendleClick = (index, id, e) => {
    e.stopPropagation();
@@ -32,7 +32,7 @@ const EmployerCard = (props) => {
    e.stopPropagation();
     if (data.is_favorited === true) {
       dispatch(deleteVacancyFromApplicantFavorite(id));
-      setIsRender();
+      dispatch(setIsRender());
     } else {
       dispatch(postVacancyToApplicantFavorite(id));
       dispatch(setIsRender());
@@ -93,13 +93,13 @@ const EmployerCard = (props) => {
             alt="experience"
           />
           <p className={styles.card__data__title}>
-            {data.no_experience ? "нет опыта" : `${data.experience_from}-${data.experience_to} ${getMonthString(data.experience_to)}`}
+            {data.no_experience ? "нет опыта" : `${data.experience_from}-${data.experience_to} ${getYearString(data.experience_to)}`}
           </p>
         </div>
       </div>
       <h2 className={styles.card__salary}>
         {data.salary_to && data.salary_from
-          ? `${data.salary_to} - ${data.salary_from}`
+          ? `${data.salary_to} - ${data.salary_from} ₽`
           : "₽ по договоренности"}
       </h2>
     </div>

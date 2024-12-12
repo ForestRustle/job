@@ -11,7 +11,7 @@ const ThirdEmployerModal = ({ onClose }) => {
         <p>Вы можете проверить статус вашего приглашения в чате.</p>
         <div className={styles.modal_buttons}>
           <button onClick={onClose} className={styles.button}>
-            Назад к поиску
+            Назад к резюме
           </button>
           <Link href="/applicant/chat" passHref>
             <button className={styles.button}>Перейти в чат</button>

@@ -3,6 +3,7 @@
 import React from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import styles from './VacancyCard.module.scss';
+import { calcDaysLeft } from '@/helpers/ageAndMonthCalculaiter';
 
 const VacancyCard = (props) => {
   const dispatch = useDispatch();
@@ -12,9 +13,9 @@ const VacancyCard = (props) => {
   const isModerated = Boolean(item.is_moderated === true);
 
   const publicationStatus = () => {
-    if(item.is_active) return 'осталось 30 дней'
-    if(item.is_archived) return 'вакансия в архиве'
-    if(item.is_moderated) return 'вакансия на модерации'
+    if(item.is_active) return calcDaysLeft(item.created_at);
+    if(item.is_archived) return 'вакансия в архиве';
+    if(item.is_moderated) return 'вакансия на модерации';
   };
 
   const isRemote = () => {
