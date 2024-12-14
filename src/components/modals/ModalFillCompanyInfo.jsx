@@ -246,20 +246,12 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
   const handleButtonClick = () => {
     fileInputRef.current.click();
   };
-  const isMobile = window.innerWidth <= 360;
+
   if (!open) return null;
 
   return (
-    <div
-      className={`${styles.modalOverlay} ${
-        isMobile ? styles.mobileModalOverlay : ""
-      }`}
-    >
-      <div
-        className={`${styles.modalContent} ${
-          isMobile ? styles.mobileModalContent : ""
-        }`}
-      >
+    <div className={styles.modalOverlay}>
+      <div className={styles.modalContent}>
         <form
           onSubmit={handleFormSubmit}
           className={styles.formModal}
