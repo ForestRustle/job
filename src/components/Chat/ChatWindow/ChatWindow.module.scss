@@ -16,3 +16,12 @@
     margin-bottom: 28px;
   }
 }
+@media screen and (max-width: 360px) {
+  .chatContainer {
+    padding: 0;
+    width: 360px;
+    hr {
+      display: none;
+    }
+  }
+}

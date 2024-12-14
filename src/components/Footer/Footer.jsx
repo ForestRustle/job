@@ -53,7 +53,11 @@ const Footer = () => {
 
       <div className={styles.footerBottom}>
         {/* Dynamic year */}
-        <span className={styles.copyright}>&copy; company {currentYear}</span>
+        <span className={styles.copyright}>
+          {" "}
+          <div className={styles.copyrightIcon}> &copy;</div> company{" "}
+          {currentYear}
+        </span>
 
         {/* Legal links */}
         <div className={styles.legalLinks}>

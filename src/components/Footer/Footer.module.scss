@@ -140,7 +140,12 @@ $colorFooter: #5c75ce;
   font-size: 16px;
   font-weight: 400;
   line-height: 21.6px;
-  text-align: left;
+  display: flex;
+  text-align: center;
+  gap: 4px;
+}
+.copyrightIcon {
+  padding-top: 2px;
 }
 
 
@@ -217,7 +222,6 @@ $colorFooter: #5c75ce;
       text-align: center;
       gap: 12px;
 
-      // Логотип
       .logoColumn {
         flex: none;
         width: 100%;
@@ -227,6 +231,10 @@ $colorFooter: #5c75ce;
 
         .footer__logowrap {
           text-align: center;
+        }
+        .footer__logo {
+          width: 56px;
+          height: 24px;
         }
       }
 
@@ -313,10 +321,12 @@ $colorFooter: #5c75ce;
       text-align: center;
 
       .copyright {
+        display: inline-flex;
         margin: 0;
         order: 2;
         font-size: 14px;
-        text-align: center;
+        align-items: center;
+        vertical-align: middle;
       }
 
       .legalLinks {
@@ -329,6 +339,15 @@ $colorFooter: #5c75ce;
         margin-left: 0;
         width: 100%;
         text-align: center;
+        a:nth-child(1) {
+          order: 2;
+        }
+        a:nth-child(2) {
+          order: 1;
+        }
+        a:nth-child(3) {
+          order: 3;
+        }
 
         a {
           font-size: 14px;

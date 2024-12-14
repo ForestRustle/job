@@ -4,6 +4,20 @@ import styles from "./AboutEmployerFromChat.module.scss";
 const AboutEmployerFromChat = () => {
   return (
     <div className={styles.grid}>
+      <div className={styles.titleContainer}>
+        <img src="/images/chats/back.svg" alt="back" />
+        <h1 className={styles.titleCompany}>О компании</h1>
+      </div>
+      <div className={styles.mobileLogo}>
+        <div className={styles.logoContainer}>
+          <img
+            src="/images/chats/company.svg"
+            alt="logo"
+            className={styles.logo}
+          />
+          <p>СберАналитика</p>
+        </div>
+      </div>
       <aside className={styles.sidebar}>
         <div className={styles.sidebarContent}>
           <h2 className={styles.heading}>Адрес</h2>
