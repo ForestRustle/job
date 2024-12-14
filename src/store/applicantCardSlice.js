@@ -4,7 +4,7 @@ const initialState = {
   allResumes: [],
   currentResume: {},
   isLoading: true,
-  currentId: 28,    //null,
+  currentId: null,
   isRender: false,
 };
 
