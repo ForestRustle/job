@@ -257,6 +257,10 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
           className={styles.formModal}
           noValidate
         >
+          <div className={styles.infoContainer}>
+            <img src="/images/chats/back.svg" alt="back" />
+            <h1 className={styles.infoTitle}>Информация о компании</h1>
+          </div>
           <div className={styles.formContainer}>
             <div className={styles.logoContainer}>
               <FormAvatar

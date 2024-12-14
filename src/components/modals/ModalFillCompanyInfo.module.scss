@@ -131,7 +131,9 @@
   display: block;
   width: 100%;
 }
-
+.infoContainer {
+  display: none;
+}
 .addAddressLink {
   position: absolute;
   right: 25px;
@@ -230,7 +232,19 @@
     pointer-events: none;
   }
 }
-@media (max-width: 360px) {
+@media screen and (max-width: 360px) {
+  .infoContainer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 16px 0;
+    .infoTitle {
+      color: $colorText;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 120%;
+    }
+  }
   .modalOverlay {
     align-items: flex-start;
   }
@@ -256,8 +270,8 @@
   }
   .formInput,
   .formInputDescription {
-    max-width: 320px;
-    width: 100%;
+    width: 320px;
+    max-width: 100%;
   }
   .formActions {
     justify-content: center;
