@@ -6,7 +6,7 @@ import Nav from '@/components/Nav/Nav';
 import AsideSteps from '@/components/Account/AsideSteps/AsideSteps';
 import { getApplicantData } from '@/store/API/accountUserSlice';
 import { getResumeDetailById } from '@/store/API/resumeSlice';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useUserId } from '@/hooks/useUserId';
 
 export default function ApplicantAccount() {
@@ -14,20 +14,63 @@ export default function ApplicantAccount() {
   useEffect(() => {
     dispatch(getApplicantData(useUserId('access_token')));
   }, [dispatch]);
+  const [isAsideVisible, setAsideVisible] = useState(true);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth <= 360) {
+        setIsMobile(true);
+      } else {
+        setIsMobile(false);
+        setAsideVisible(true); 
+      }
+    };
+    handleResize(); 
+    window.addEventListener('resize', handleResize);
+    return () => {
+      window.removeEventListener('resize', handleResize);
+    };
+  }, []);
+
+  const goBack = () => {
+    setAsideVisible(true); 
+  };
+
   return (
     <main className={styles.main}>
       <nav className={styles.nav}>
         <Nav page="Аккаунт" />
       </nav>
+
       <div className={styles.container}>
-        <aside>
-          <div className={styles.sidebarContainer}>
-            <AsideSteps />
-          </div>
-        </aside>
-        <div>
-          <Account />
-        </div>
+        {isMobile ? (
+          isAsideVisible ? (
+            <aside>
+              <div className={styles.sidebarContainer}>
+              <AsideSteps
+              onOptionClick={() => setAsideVisible(false)}
+              />
+              </div>
+            </aside>
+          ) : (
+            <div>
+              <Account goBack={goBack}/>
+            </div>
+          )
+        ) : (
+          <>
+            <aside>
+              <div className={styles.sidebarContainer}>
+                <AsideSteps
+                />
+              </div>
+            </aside>
+            <div>
+              <Account  goBack={goBack}/>
+            </div>
+            </>
+        )}
       </div>
     </main>
   );

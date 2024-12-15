@@ -9,8 +9,9 @@ import Security from './Security/Security';
 import Support from './Support/Support';
 import AboutCompany from './AboutCompany/AboutCompany';
 import CompanyVacancies from './CompanyVacancies/CompanyVacancies';
+import BackButton from '../UI/BackButton/BackButton';
 
-const Account = () => {
+const Account = ({ goBack }) => {
   const page = useSelector((state) => state.pageSave); // находится в pageSliceAccount
   const mode = useSelector(({ mode }) => mode);
 
@@ -19,6 +20,8 @@ const Account = () => {
 
   return (
     <form className={styles.form}>
+      {/* <button type="button" className={styles.btn_goback} onClick={goBack}>Назад</button> */}
+      <BackButton onClick={goBack} />
       {page === 0 && <About />}
       {page === 1 && <Notifications />}
       {page === 2 && <Security />}
