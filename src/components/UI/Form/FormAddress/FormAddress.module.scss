@@ -1,5 +1,5 @@
-@import '@/template';
-@import '@/variables';
+@import "@/template";
+@import "@/variables";
 
 .addressBlock {
   display: flex;
@@ -93,7 +93,7 @@
     }
 
     .select__arrow {
-      content: '';
+      content: "";
       position: absolute;
       right: 23px;
       top: 39%;
@@ -200,4 +200,27 @@
 }
 .errorBorder {
   border-color: $colorInputBorderError !important;
+}
+@media (max-width: 360px) {
+  .addressBlock {
+    .address__selectbox {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .button {
+      margin-left: 0;
+    }
+
+    .input__wrap {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+
+      > div:nth-child(1) {
+        max-width: 100%;
+      }
+    }
+  }
 }

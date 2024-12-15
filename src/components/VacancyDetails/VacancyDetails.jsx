@@ -84,9 +84,9 @@
 // };
 
 // export default VacancyDetails;
+import styles from "@/components/VacancyDetails/VacancyDetails.module.scss";
 import { useState } from "react";
 import ResponseModalForAccount from "../Response/ResponseModalForAccount/ResponseModalForAccount";
-import styles from "./VacancyDetails.module.scss";
 
 const VacancyDetails = ({ vacancy }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
