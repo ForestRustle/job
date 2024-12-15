@@ -270,7 +270,7 @@
       width: 100%;
       flex-direction: column;
       background-color: rgb(245, 246, 253);
-      padding: 30px 0px 20px 0px;
+      padding: 0px 0px 20px 0px;
       gap: 16px;
       display: none;
       border-radius: 0px 0px 14px 14px;
@@ -350,35 +350,6 @@
     }
   }
 
-  .filter {
-    position: relative;
-
-    & > div:nth-child(2) {
-      transform: none;
-      position: absolute;
-      top: 100%;
-      left: 0;
-      width: 100%;
-      background: white;
-      padding: 8px 16px;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    }
-  }
-
-  .createVacancy,
-  .chat {
-    & > div:nth-child(2) {
-      transform: none;
-    }
-  }
-
-  .vacancies,
-  .resumes {
-    .header__box,
-    .header__btns {
-      width: auto;
-    }
-  }
   .header.header__logowrap {
     width: 62.23px;
     height: auto;

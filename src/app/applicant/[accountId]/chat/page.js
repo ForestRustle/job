@@ -1,7 +1,7 @@
-import SearchAndMenu from '@/components/Chat/SearchAndMenu/SearchAndMenu';
-import ChatWindow from '@/components/Chat/ChatWindow/ChatWindow';
-import Nav from '@/components/Nav/Nav';
-import styles from './page.module.scss';
+import ChatWindow from "@/components/Chat/ChatWindow/ChatWindow";
+import SearchAndMenu from "@/components/Chat/SearchAndMenu/SearchAndMenu";
+import Nav from "@/components/Nav/Nav";
+import styles from "./page.module.scss";
 
 export default function ApplicantChat() {
   return (

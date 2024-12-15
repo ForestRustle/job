@@ -16,7 +16,7 @@ const Message = ({ message }) => {
           <div className={styles.attachedFiles}>
             <img
               src="/images/chats/attach.svg"
-              alt="Прикрепленный файл"
+              alt="Attached_file"
               className={styles.icon}
             />
             {message.files.map((file, fileIndex) => (
@@ -26,7 +26,9 @@ const Message = ({ message }) => {
             ))}
           </div>
         )}
-        <span className={styles.messageTime}>{message.time}</span>
+        <div className={styles.timeContainer}>
+          <span className={styles.messageTime}>{message.time}</span>
+        </div>
       </div>
     </div>
   );
