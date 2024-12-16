@@ -27,21 +27,23 @@ const FirstModalForAccount = ({ onSubmit, onClose }) => {
     dispatch(setIdForReaction(null));
   }
   const handleSubmit = () => {
-    const data ={
+    // Комплектуем dataReaction для отправки реакции
+    const dataReaction = {
     resume: userData.resume_ids[0],
     vacancy: vacansyId,
     letter:  coverLetter,
-    reaction_to_resume: 0,
+    reaction_to_resume: null,
     reaction_to_vacancy: 0,
     }
-    dispatch(postReaction(data));
-    // dispatch(getChat());
-    // let id = chat[0].id;
-    // let data ={
-    //   chat: id,
+    dispatch(postReaction(dataReaction));
+        // Комплектуем data для создания чата
+    // let dataChat ={
+    //   chat: id, // не обязательный параметр
     //   receiver: ,
     //   text: coverLetter,
     // }
+    // dispatch(getChat());
+    // let id = chat[0].id;
     onSubmit(coverLetter);
   };
 
