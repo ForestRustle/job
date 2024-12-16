@@ -17,10 +17,23 @@
     color: $colorText;
     font-size: 16px;
     font-weight: 500;
+    text-decoration: none;
     line-height: 19.2px;
 }
 
 .span_currentSection {
     font-size: 16px;
-    color: inherit;
+    font-weight: 500;
+    text-decoration: none;
+    text-transform: none;
+    color: $colorText;
+}
+.link_linkToBack {
+    text-decoration: none;
+}
+.span_linkToBack {
+    font-size: 16px;
+    font-weight: 500;
+    color: $colorText;
+    padding: 16px;
 }

@@ -20,6 +20,7 @@ const useResponsiveLayout = () => {
         window.removeEventListener('resize', handleResize);
       };
     }, []);
+
     return { isAsideVisible, setAsideVisible, isMobile };
   };
 

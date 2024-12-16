@@ -165,7 +165,6 @@
     @include _screenMobile {
       @include font(14px, $colorText, 400);
     }
-    
 
     .deletebtn {
       display: flex;
