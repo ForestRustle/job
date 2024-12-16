@@ -125,8 +125,8 @@
 import {
   linkHrefApplicantAccount,
   linkHrefApplicantChat,
-  linkHrefApplicantEmployer,
   linkHrefApplicantFav,
+  linkHrefEmployerAccount,
   linkHrefEmployerChat,
 } from "@/Links";
 import { toggleIsBurgerMenuOpen } from "@/store/headerSlice";
@@ -164,7 +164,7 @@ const Icons = ({ selectedMode, isMobile = false }) => {
   const handleAccountClick = () => {
     if (isMobile) {
       const accountPath = isEmployerPage
-        ? linkHrefApplicantEmployer
+        ? linkHrefEmployerAccount
         : linkHrefApplicantAccount;
 
       window.location.href = accountPath;
