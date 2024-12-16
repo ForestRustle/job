@@ -10,25 +10,23 @@ import { getVacanciesList } from '@/store/API/vacanciesSlice';
 import { useUserId } from '@/hooks/useUserId';
 import { getApplicantData } from '@/store/API/accountUserSlice';
 import { getResumeList } from '@/store/API/resumeSlice';
+import { getChat } from '@/store/API/chatsSlice';
 
 const SearchAndMenu = () => {
+  const dispatch = useDispatch();
+  const mode = useSelector(({ mode }) => mode);
   // Создаём стэйт загрузки для отображения/скрытия скелетонов
   const [isLoad, setIsLoad] = useState(true);
+  const dataChatsFromBack = useSelector(state => state.chats.chat);
+  console.log(dataChatsFromBack);
   // назначаем нужное количество отображаемых скелетонов
   const n = 5;
-  const mode = useSelector(({ mode }) => mode); 
-  const dispatch = useDispatch();
-
-  // Получаем какие-то вакансии с бэка
-  // dispatch(getVacanciesList([]));
-  // const vacanciesList = useSelector(state => state.vacancies.vacanciesList); 
-  // console.log(vacanciesList);
-
-  // // Получаем какие-то резюме с бэка
-  // const resumeList = dispatch(getResumeList([]));
-  // console.log(resumeList);
-
+  
   const chatsData = mode === true ? applicantChats : employerChats; //employerChats : applicantChats;
+
+  useEffect(() => {
+    dispatch(getChat());
+  }, [])
 
   useEffect(() => {
     dispatch(setCurrentChatsList(chatsData));
