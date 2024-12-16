@@ -20,6 +20,7 @@ import {
   updateAccountUser,
 } from '@/store/API/accountUserSlice';
 import { useUserId } from '@/hooks/useUserId';
+import Nav from '@/components/Nav/Nav';
 
 const About = () => {
   const dispatch = useDispatch();
@@ -212,6 +213,7 @@ const About = () => {
         </div>
       )}
       <div onSubmit={handleSubmit} className={`${styles.form}`} role="form">
+      
         <div className={styles.formCard}>
           <div className={styles.formGroup}>
             <FormInput

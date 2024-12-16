@@ -29,7 +29,6 @@
     cursor: pointer;
     @include _screenMobile {
       padding: 16px;
-    
     }
   }
   
@@ -53,7 +52,6 @@
       font-size: 14px;
       line-height: 16.8px;
       margin-bottom: 5px;
-
     }
   }
   
@@ -66,7 +64,6 @@
     @include _screenMobile {
       font-size: 14px;
       line-height: 16.8px;
-  
     }
   }
 
@@ -82,6 +79,9 @@
     font-family: $font;
     cursor: pointer;
     align-self: baseline;
+    @include _screenMobile {
+      font-size: 14px;
+    }
   }
 
   .deleteAccount {
@@ -96,6 +96,9 @@
     margin-left: 24px;
     cursor: pointer;
     align-self: baseline;
+    @include _screenMobile {
+      font-size: 14px;
+    }
   }
 
   .goOut:hover {

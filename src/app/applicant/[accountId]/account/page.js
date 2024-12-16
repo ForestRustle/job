@@ -8,69 +8,60 @@ import { getApplicantData } from '@/store/API/accountUserSlice';
 import { getResumeDetailById } from '@/store/API/resumeSlice';
 import { useEffect, useState } from 'react';
 import { useUserId } from '@/hooks/useUserId';
+import BackButton from '@/components/UI/BackButton/BackButton';
+import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 
 export default function ApplicantAccount() {
   const dispatch = useDispatch();
   useEffect(() => {
     dispatch(getApplicantData(useUserId('access_token')));
   }, [dispatch]);
-  const [isAsideVisible, setAsideVisible] = useState(true);
-  const [isMobile, setIsMobile] = useState(false);
 
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth <= 360) {
-        setIsMobile(true);
-      } else {
-        setIsMobile(false);
-        setAsideVisible(true); 
-      }
-    };
-    handleResize(); 
-    window.addEventListener('resize', handleResize);
-    return () => {
-      window.removeEventListener('resize', handleResize);
-    };
-  }, []);
 
+  const { isAsideVisible, setAsideVisible, isMobile } = useResponsiveLayout();
+  const [currentStepTitle, setCurrentStepTitle] = useState('');
+  
   const goBack = () => {
-    setAsideVisible(true); 
-  };
+    setAsideVisible(true);
+  } 
 
   return (
     <main className={styles.main}>
       <nav className={styles.nav}>
         <Nav page="Аккаунт" />
       </nav>
-
       <div className={styles.container}>
         {isMobile ? (
-          isAsideVisible ? (
-            <aside>
-              <div className={styles.sidebarContainer}>
-              <AsideSteps
-              onOptionClick={() => setAsideVisible(false)}
-              />
-              </div>
-            </aside>
-          ) : (
-            <div>
-              <Account goBack={goBack}/>
-            </div>
-          )
+        !isAsideVisible ? (
+          <div>
+            <BackButton
+              isMobile={isMobile}
+              isAsideVisible={isAsideVisible}
+              onGoBack={goBack}
+              currentSection={currentStepTitle}
+            />
+            <Account />
+          </div>
         ) : (
-          <>
-            <aside>
-              <div className={styles.sidebarContainer}>
-                <AsideSteps
-                />
-              </div>
-            </aside>
-            <div>
-              <Account  goBack={goBack}/>
+          <aside>
+            <div className={styles.sidebarContainer}>
+              <AsideSteps onOptionClick={() => setAsideVisible(false)}
+                setCurrentStepTitle={setCurrentStepTitle} />
             </div>
-            </>
-        )}
+          </aside>
+        )
+      ) : (
+        <>
+          <aside>
+            <div className={styles.sidebarContainer}>
+              <AsideSteps setCurrentStepTitle={setCurrentStepTitle} />
+            </div>
+          </aside>
+          <div>
+            <Account />
+          </div>
+        </>
+      )}
       </div>
     </main>
   );

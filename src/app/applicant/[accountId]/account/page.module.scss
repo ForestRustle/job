@@ -7,14 +7,14 @@
   display: flex;
   @include flex(column, flex-start, flex-start);
   @include _screenMobile {
-    margin: 0 0 60px 0px;
+    margin: 0 0 40px 0px;
   }
+  
   .nav {
     margin: 32px 0;
     display: flex;
     @include flex(row, space-between, center);
     width: 100%;
-
     @include _screenMobile {
       margin: 32px 0 0;
       padding: 0 20px;
@@ -27,8 +27,8 @@
     width: 100%;
 
     @include _screenMobile {
-      grid-template-columns: 1fr; /* Устанавливаем одну колонку */
-      gap: 16px; /* Уменьшаем промежутки для мобильных устройств */
+      grid-template-columns: 1fr;
+      gap: 16px;
     }
   }
 }
