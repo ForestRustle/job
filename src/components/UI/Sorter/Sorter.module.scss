@@ -12,12 +12,8 @@
   }
 
   .leftSection {
-    flex-shrink: 0;
-
-    .count {
-      font-weight: 500;
-      font-size: 16px;
-    }
+    font-weight: 500;
+    font-size: 16px;
   }
 
   .divider {
@@ -30,116 +26,305 @@
   .centerSection {
     flex-grow: 1;
     display: flex;
-    justify-content: flex-start;
     gap: 1rem;
 
     .filterOptions {
       display: flex;
       gap: 1rem;
-      position: relative;
+
+      .filterItem {
+        position: relative;
+
+        button {
+          padding: 0.5rem 1rem;
+          border: 1px solid #e5e7eb;
+          border-radius: 0.375rem;
+          background: none;
+          cursor: pointer;
+          transition: background-color 0.2s ease;
+
+          &.active {
+            border-color: rgba(92, 117, 206, 1);
+          }
+
+          &:hover {
+            background-color: rgba(215, 224, 249, 1);
+          }
+        }
+
+        .dropdown {
+          position: absolute;
+          top: 100%;
+          left: 0;
+          z-index: 10;
+          background: white;
+          border: 1px solid #e5e7eb;
+          border-radius: 0.375rem;
+          padding: 0.5rem;
+          margin-top: 0.5rem;
+          box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+      }
+    }
+
+    .clearFilters {
+      padding: 0.5rem 1rem;
+      background: none;
+      cursor: pointer;
+      color: rgba(0, 64, 227, 1);
+      border: none;
+
+      &:hover {
+        color: rgba(0, 64, 227, 1);
+        text-decoration: underline;
+      }
     }
   }
 
+
+  // Секция справа, сортировка
   .rightSection {
-    flex-shrink: 0;
-  }
-
-  .filterItem {
     position: relative;
 
-    button {
-      padding: 0.5rem 1rem;
-      border: 1px solid #e5e7eb;
-      border-radius: 0.375rem;
-      background: none;
-      cursor: pointer;
-      transition: all 0.2s ease;
-
-      // Add styles for active state
-      &.active {
-        border-color: #2563eb; // Blue border for active state
-      }
-
-      &:hover {
-        background-color: #f3f4f6;
-      }
-    }
-  }
-
-  .dropdown {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    z-index: 10;
-    background: white;
-    border: 1px solid #e5e7eb;
-    border-radius: 0.375rem;
-    padding: 0.5rem;
-    margin-top: 0.5rem;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-  }
-
-  .sortButtonContainer {
-    position: relative;
-
-    .sortButton {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.5rem 1rem;
-      border: 1px solid #e5e7eb;
-      border-radius: 0.375rem;
-      background: none;
-      cursor: pointer;
-
-      &:hover {
-        background-color: #f3f4f6;
-      }
-    }
-
-    .sortMenu {
-      position: absolute;
-      top: 100%;
-      right: 0;
-      z-index: 10;
-      background: white;
-      border: 1px solid #e5e7eb;
-      border-radius: 0.375rem;
-      padding: 0.5rem;
-      margin-top: 0.5rem;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-
-      .sortOption {
-        display: block;
-        width: 100%;
-        text-align: left;
-        padding: 0.5rem;
-        border: none;
+    .sortButtonContainer {
+      .sortButton {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        border: 1px solid #e5e7eb;
+        border-radius: 0.375rem;
         background: none;
         cursor: pointer;
-
+    
         &:hover {
           background-color: #f3f4f6;
         }
       }
+    
+      .sortMenu {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        z-index: 10;
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 0.375rem;
+        padding: 0.5rem;
+        margin-top: 0.5rem;
+        white-space: nowrap;
+    
+        .sortOption {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          width: 100%;
+          text-align: left;
+          padding: 0.5rem;
+          background: none;
+          cursor: pointer;
+          border: 1px solid transparent;
+          position: relative;
+    
+          &:hover {
+            background-color: #f3f4f6;
+          }
+    
+          &::before {
+            content: '';
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 1.5px solid rgba(96, 110, 128, 1);
+            border-radius: 50%;
+            background: none;
+            flex-shrink: 0;
+          }
+    
+          &::after {
+            content: '';
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 8.5%;
+            transform: translate(-50%, -50%);
+            width: 10px;
+            height: 10px;
+            background-color: rgba(92, 117, 206, 1); 
+            border-radius: 50%;
+          }
+
+          &.active {
+            &::after {
+              display: block; 
+            }
+            &::before {
+              border: 1.5px solid rgba(92, 117, 206, 1);
+            }
+          }
+        }
+      }
     }
-  }
-
-  .clearFilters {
-    padding: 0.5rem 1rem;
-    border: 1px solid #e5e7eb;
-    border-radius: 0.375rem;
-    background: none;
-    cursor: pointer;
-    color: #6b7280;
-
-    &:hover {
-      background-color: #f3f4f6;
-    }
-  }
-
-  .sortIcon {
-    width: 20px;
-    height: 20px;
   }
 }
+
+
+
+
+
+
+// Чекбоксы 
+.checkboxFilter {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background-color: rgba(255, 255, 255, 1);
+
+  .checkboxLabel {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+    padding: 12px 32px;
+    border-radius: 8px;
+    transition: background-color 0.3s;
+
+    &:hover {
+      background-color: #f4f7ff; // $colorCheckboxHover
+    }
+
+    input[type='checkbox'] {
+      appearance: none;
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      margin: 0;
+      border: 0.5px solid rgba(96, 110, 128, 1); // $colorCheckboxBorder
+      border-radius: 6px;
+      background-color: rgba(255, 255, 255, 1); //  $colorBackground
+      transition: background-color 0.3s, border-color 0.3s;
+      cursor: pointer;
+
+      &:checked {
+        background-color: rgba(255, 255, 255, 1); // $colorCheckboxActive
+        border-color: #5c75ce; //  $colorCheckboxActive
+        &:after {
+          content: '';
+          position: absolute;
+          width: 7px;
+          height: 12px;
+          top: 1px;
+          left: 6px;
+          border: solid #5c75ce; //  $colorCheckboxCheck
+          border-width: 0 2px 2px 0;
+          transform: rotate(45deg);
+        }
+      }
+    }
+
+    .checkboxText {
+      margin-left: 44px; 
+      color: #131315; // $colorText
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 19.2px;
+      text-align: left;
+      text-decoration-skip-ink: none;
+      margin-right: 32px;
+      white-space: nowrap;
+    }
+  }
+}
+
+
+
+
+
+/* Стили для фильтра зарплаты */
+.salaryFilter {
+  display: flex;
+  flex-direction: column;
+}
+
+.salaryFilter label {
+  margin-bottom: 8px;
+}
+
+.salaryFilter input {
+  padding: 5px;
+  margin: 5px 0 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  width: 100%;
+}
+
+.salaryFilter button {
+  background-color: #4caf50;
+  color: white;
+  padding: 8px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s;
+}
+
+.salaryFilter button:hover {
+  background-color: #45a049;
+}
+
+
+/* Стили для фильтра опыта */
+.experienceFilter {
+  display: flex;
+  flex-direction: column; /* Размещаем элементы по вертикали */
+  gap: 10px; /* Расстояние между полями и кнопкой */
+}
+
+.experienceFilter .inputsContainer {
+  display: flex;
+  flex-direction: row; /* Размещаем поля "от" и "до" на одной строке */
+  gap: 10px; /* Расстояние между полями */
+  align-items: center; /* Выравнивание элементов по вертикали */
+}
+
+.experienceFilter label {
+  display: flex;
+  flex-direction: column; /* Строки для label и input */
+  width: 100%; /* Задаем ширину для элементов */
+}
+
+.experienceFilter .numberInput {
+  padding: 12px; /* Увеличиваем внутренний отступ для увеличения размера */
+  margin: 0;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 16px; /* Увеличиваем размер шрифта */
+  width: 100%; /* Увеличиваем ширину для полей ввода, чтобы они занимали больше места */
+  box-sizing: border-box; /* Учитываем padding в расчете ширины */
+}
+
+/* Стили для плейсхолдера */
+.experienceFilter .numberInput::placeholder {
+  color: #999; /* Цвет плейсхолдера */
+  font-size: 16px; /* Размер шрифта плейсхолдера */
+  opacity: 1; /* Убираем прозрачность, если требуется */
+}
+
+/* Увеличиваем размер кнопки */
+.experienceFilter button {
+  background-color: #4caf50;
+  color: white;
+  padding: 12px 20px; /* Увеличиваем размеры кнопки */
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px; /* Увеличиваем размер шрифта кнопки */
+  transition: background-color 0.3s;
+}
+
+.experienceFilter button:hover {
+  background-color: #45a049;
+}
+

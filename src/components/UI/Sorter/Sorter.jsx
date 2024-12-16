@@ -185,11 +185,10 @@ const Sorter = ({ forResume = false, forVacancy = false, count = 0 }) => {
                     {filter === "Зарплата" && (
                       <div className={styles.salaryFilter}>
                         <label>
-                          От:
                           <input
                             type="number"
                             min="0"
-                            placeholder="Минимальная зарплата в ₽"
+                            placeholder="от, ₽"
                             value={selectedFilters.salaryFrom || ''}
                             onChange={(e) =>
                               setSelectedFilters((prev) => ({
@@ -204,41 +203,58 @@ const Sorter = ({ forResume = false, forVacancy = false, count = 0 }) => {
                         </button>
                       </div>
                     )}
-                    {filter === "Опыт" && (
-                      <div className={styles.experienceFilter}>
-                        <label>
-                          От:
-                          <input
-                            type="number"
-                            placeholder="лет"
-                            value={selectedFilters.experienceFrom || ''}
-                            onChange={(e) =>
-                              setSelectedFilters((prev) => ({
-                                ...prev,
-                                experienceFrom: e.target.value,
-                              }))
-                            }
-                          />
-                        </label>
-                        <label>
-                          До:
-                          <input
-                            type="number"
-                            placeholder="лет"
-                            value={selectedFilters.experienceTo || ''}
-                            onChange={(e) =>
-                              setSelectedFilters((prev) => ({
-                                ...prev,
-                                experienceTo: e.target.value,
-                              }))
-                            }
-                          />
-                        </label>
-                        <button onClick={() => applyFilter("Опыт", { from: selectedFilters.experienceFrom, to: selectedFilters.experienceTo })}>
-                          Применить
-                        </button>
-                      </div>
-                    )}
+              {filter === "Опыт" && (
+                <div className={styles.experienceFilter}>
+                  <div className={styles.inputsContainer}>
+                    <label>
+                      <input
+                        type="number"
+                        placeholder="от"
+                        value={selectedFilters.experienceFrom || ''}
+                        onChange={(e) => {
+                          // Убеждаемся, что значение не отрицательное и двузначное
+                          const value = e.target.value;
+                          if (value >= 0 && value <= 99) {
+                            setSelectedFilters((prev) => ({
+                              ...prev,
+                              experienceFrom: value,
+                            }));
+                          }
+                        }}
+                        className={styles.numberInput}
+                        min="0"
+                        max="99"
+                      />
+                    </label>
+                    <label>
+                      <input
+                        type="number"
+                        placeholder="до, лет"
+                        value={selectedFilters.experienceTo || ''}
+                        onChange={(e) => {
+                          const value = e.target.value;
+                          if (value >= 0 && value <= 99) {
+                            setSelectedFilters((prev) => ({
+                              ...prev,
+                              experienceTo: value,
+                            }));
+                          }
+                        }}
+                        className={styles.numberInput}
+                        min="0"
+                        max="99"
+                      />
+                    </label>
+                  </div>
+                  <button
+                    onClick={() =>
+                      applyFilter("Опыт", { from: selectedFilters.experienceFrom, to: selectedFilters.experienceTo })
+                    }
+                  >
+                    Применить
+                  </button>
+                </div>
+              )}
                     {filter === "Формат" && (
                       <div className={styles.checkboxFilter}>
                         {formatOptions.map((option) => (
