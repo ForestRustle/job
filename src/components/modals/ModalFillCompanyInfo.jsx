@@ -258,7 +258,9 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
           noValidate
         >
           <div className={styles.infoContainer}>
-            <img src="/images/chats/back.svg" alt="back" />
+            <Link href="/" passHref>
+              <img src="/images/chats/back.svg" alt="back" />
+            </Link>
             <h1 className={styles.infoTitle}>Информация о компании</h1>
           </div>
           <div className={styles.formContainer}>

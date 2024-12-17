@@ -32,6 +32,11 @@
   background: $colorItem;
   padding: 12px;
 }
+.cookieBar {
+  height: 97px;
+  display: flex;
+  align-items: center;
+}
 
 .buttonShort,
 .text,
@@ -54,9 +59,7 @@
   background: none;
   padding: 0;
   cursor: pointer;
-  &:hover {
-    text-decoration: underline;
-  }
+  text-decoration: underline;
 }
 .buttonShort {
   height: 35px;
@@ -71,7 +74,6 @@
   margin: 0px 8px;
   border-radius: 10px;
   background: $colorButtonDark;
-
   border: none;
   cursor: pointer;
   color: $colorTextLight;
