@@ -1,11 +1,20 @@
 "use client";
+import { linkHrefApplicantChat, linkHrefEmployerChat } from "@/Links";
+import Link from "next/link";
 import styles from "./AboutEmployerFromChat.module.scss";
 
-const AboutEmployerFromChat = () => {
+const AboutEmployerFromChat = ({ isApplicant = true }) => {
+  const chatPath = isApplicant ? linkHrefApplicantChat : linkHrefEmployerChat;
   return (
     <div className={styles.grid}>
       <div className={styles.titleContainer}>
-        <img src="/images/chats/back.svg" alt="back" />
+        <Link href={chatPath}>
+          <img
+            src="/images/chats/back.svg"
+            alt="back"
+            style={{ cursor: "pointer" }}
+          />
+        </Link>
         <h1 className={styles.titleCompany}>О компании</h1>
       </div>
       <div className={styles.mobileLogo}>
