@@ -6,6 +6,7 @@ import styles from "./SecondEmployerModal.module.scss";
 import { useDispatch, useSelector } from "react-redux";
 import { postReaction } from "@/store/API/reactionSlice";
 import { useState } from "react";
+import { postChatMessage } from "@/store/API/chatsSlice";
 
 const SecondEmployerModal = ({
   onClose,
@@ -17,18 +18,18 @@ const SecondEmployerModal = ({
   const dispatch = useDispatch;
   usePreventScroll(true);
   const resumeId = useSelector((state) => state.resume.resume.id);
-  console.log(resumeId);
+  // console.log(resumeId);
   const vacancyId = useSelector(
     (state) => state.resumeCard.idVacancyForReaction
   );
-  console.log(vacancyId);
+  // console.log(vacancyId);
   const [letter, setLetter] = useState('');
   // const letter = useSelector((state) => state.resumeCard.letter);
   // console.log(letter);
   const userData = useSelector((state) => {
     return state.accountUser.employer;
   });
-  console.log(userData);
+  // console.log(userData);
   // const reaction = useSelector(state => state.reaction.reaction);
   // console.log(reaction);
   const hendlePrev = () => {
@@ -52,13 +53,13 @@ const SecondEmployerModal = ({
     };
     // dispatch(postReaction(dataReaction));
 
-    //     // dispatch(getChat());
-    // Комплектуем dataChat для создания чата
-    //     // let dataChat ={
-    //     //   chat: id,
-    //     //   receiver: ,
-    //     //   text: coverLetter,
-    //     // }
+     // Комплектуем dataChat для создания чата
+        // let dataChat ={
+        //   // chat: id, // не обязательный параметр
+        //   receiver: applicantId,
+        //   text: letter,
+        // }
+        // dispatch(postChatMessage(dataChat));
     onNext();
   };
 
