@@ -1,3 +1,8 @@
+import {
+  linkHrefApplicantChat,
+  linkHrefCreateVacancy,
+  linkHrefVacanciesFilter,
+} from '@/Links';
 import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
@@ -5,6 +10,21 @@ const initialState = {
     link: '',
     title: '',
     currentPageTitle: '',
+  },
+  backToChat: {
+    link: linkHrefApplicantChat,
+    title: 'Чат и отклики',
+    currentPageTitle: 'О компании/Вакансии компании',
+  },
+  backToSearch: {
+    link: linkHrefCreateVacancy,
+    title: 'Поиск вакансий',
+    currentPageTitle: 'О компании/Вакансии компании',
+  },
+  backToFiler: {
+    link: linkHrefVacanciesFilter,
+    title: 'Фильтр вакансий',
+    currentPageTitle: 'О компании/Вакансии компании',
   },
 };
 

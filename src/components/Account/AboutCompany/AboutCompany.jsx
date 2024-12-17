@@ -33,6 +33,7 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import FormText from '@/components/UI/Form/FormText/FormText';
 import { linkHrefEmployerAccount } from '@/Links';
+import { updateNavToBackPage } from '@/store/navigationSlice';
 
 const AboutCompany = () => {
   const dispatch = useDispatch();
