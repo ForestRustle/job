@@ -1,12 +1,12 @@
 'use client';
 
-import { setIdVacancyForReaction, setLetter } from "@/store/applicantCardSlice";
-import usePreventScroll from "../../../hooks/usePreventScroll";
-import styles from "./SecondEmployerModal.module.scss";
-import { useDispatch, useSelector } from "react-redux";
-import { postReaction } from "@/store/API/reactionSlice";
-import { useState } from "react";
-import { postChatMessage } from "@/store/API/chatsSlice";
+import { setIdVacancyForReaction, setLetter } from '@/store/applicantCardSlice';
+import usePreventScroll from '../../../hooks/usePreventScroll';
+import styles from './SecondEmployerModal.module.scss';
+import { useDispatch, useSelector } from 'react-redux';
+import { postReaction } from '@/store/API/reactionSlice';
+import { useState } from 'react';
+import { postChatMessage } from '@/store/API/chatsSlice';
 
 const SecondEmployerModal = ({
   onClose,
@@ -15,7 +15,7 @@ const SecondEmployerModal = ({
   message,
   setMessage,
 }) => {
-  const dispatch = useDispatch;
+  const dispatch = useDispatch();
   usePreventScroll(true);
   const resumeId = useSelector((state) => state.resume.resume.id);
   // console.log(resumeId);
@@ -51,15 +51,16 @@ const SecondEmployerModal = ({
       reaction_to_resume: 2,
       reaction_to_vacancy: null,
     };
-    // dispatch(postReaction(dataReaction));
+    console.log(dataReaction);
+    dispatch(postReaction(dataReaction));
 
-     // Комплектуем dataChat для создания чата
-        // let dataChat ={
-        //   // chat: id, // не обязательный параметр
-        //   receiver: applicantId,
-        //   text: letter,
-        // }
-        // dispatch(postChatMessage(dataChat));
+    // Комплектуем dataChat для создания чата
+    // let dataChat ={
+    //   // chat: id, // не обязательный параметр
+    //   receiver: applicantId,
+    //   text: letter,
+    // }
+    // dispatch(postChatMessage(dataChat));
     onNext();
   };
 
@@ -73,7 +74,7 @@ const SecondEmployerModal = ({
         </p>
         <textarea
           value={message}
-          onChange={(e) => { 
+          onChange={(e) => {
             // dispatch(setLetter(e.target.value))
             // setMessage(e.target.value);
             hendleMessage(e);

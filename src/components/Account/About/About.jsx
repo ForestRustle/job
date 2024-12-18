@@ -21,9 +21,25 @@ import {
 } from '@/store/API/accountUserSlice';
 import { useUserId } from '@/hooks/useUserId';
 import Nav from '@/components/Nav/Nav';
+import { useFormatePhone } from '@/hooks/useFormatePhone';
+import { updateNavToBackPage } from '@/store/navigationSlice';
+import {
+  linkHrefApplicantAboutEmployer,
+  linkHrefApplicantAccount,
+} from '@/Links';
 
 const About = () => {
   const dispatch = useDispatch();
+  dispatch(
+    updateNavToBackPage({
+      key: 'backPage',
+      data: {
+        link: linkHrefApplicantAccount,
+        title: 'Аккаунт',
+        currentPageTitle: 'О себе',
+      },
+    })
+  );
   useEffect(() => {
     dispatch(getApplicantData(useUserId('access_token')));
   }, [dispatch]);
@@ -34,7 +50,7 @@ const About = () => {
     last_name: accountUserData.last_name || '',
     user: {
       email: accountUserData.user.email || '',
-      phone: accountUserData.user.phone || '',
+      phone: useFormatePhone(accountUserData.user.phone) || '',
     },
   });
 
@@ -213,7 +229,6 @@ const About = () => {
         </div>
       )}
       <div onSubmit={handleSubmit} className={`${styles.form}`} role="form">
-      
         <div className={styles.formCard}>
           <div className={styles.formGroup}>
             <FormInput
