@@ -61,18 +61,6 @@ const VacancieDescription = () => {
     setShowResponseModalAccount(true);
     dispatch(setIdForReaction(id));
   };
-
-  // const data = {
-  //   resume: integer
-  //   vacancy: integer
-  //   letter:  string,
-  //   reaction_to_resume: integer
-  //   reaction_to_vacancy: integer,
-  //   }
-  // reaction_to_...
-  // 0 - 'Вы откликнулись'
-  // 1 - 'Вам отказали'
-  // 2 - 'Вас пригласили'
   return (
     <div className={styles.card}>
       <div className={styles.card__info}>

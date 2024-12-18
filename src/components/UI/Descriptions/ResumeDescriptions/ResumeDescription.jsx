@@ -28,7 +28,8 @@ const ResumeDescription = () => {
   const dispatch = useDispatch();
   const [showResponseModalAccount, setShowResponseModalAccount] =
     useState(false);
-
+  const reactionList = useSelector(state => state.reaction.reactionList);
+  console.log(reactionList);
   const data = useSelector((state) => state.resume.resume);
   console.log(data);
   // const userData = useSelector((state) => {
@@ -36,13 +37,14 @@ const ResumeDescription = () => {
   // });
   // const userResumeId = userData.resume_ids[0];
   const currentCardId = useSelector((state) => state.resumeCard.currentId);
+  const isReaction = Boolean(reactionList.find(el => el.resume === data.id));
   // const data = useSelector((state) => state.resumeCard.currentResume);
   // Для отображения начальных данных опыта на карточке используем первый из указанных в массиве объектов с опытом(или высчитать все и сложить?!)
   const experience = data.experience[0];
 
   //Высчитываем возраст соискателя на сегодняшний день
   const userAge = Number(getAge(data.birth_date));
-  console.log(userAge);
+  // console.log(userAge);
   // Получаем года и месяцы опыта с округлением в меньшую сторону(в том числе отрицательные значения)
 
   //! немного подругому переписала эти переменные, чтобы не было ошибок для резюме как 61
