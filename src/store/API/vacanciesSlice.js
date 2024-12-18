@@ -437,7 +437,7 @@ const initialState = {
     created_at: null,
     is_moderated: false,
     is_favorited: false,
-    employer: { company_name: null, logo: null },
+    employer: { user: null, company_name: null, logo: null },
   },
   vacanciesList: [],
   responseErrors: [],
