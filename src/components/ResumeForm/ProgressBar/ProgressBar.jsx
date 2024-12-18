@@ -32,8 +32,9 @@ const ProgressBar = () => {
           >
             <div className={styles.stepMarker}></div>
             <div className={styles.stepMobileProgress}>
-              {[0, 1, 2, 3, 4, 5, 6].map((item) => (
+              {[0, 1, 2, 3, 4, 5, 6].map((item, index) => (
                 <div
+                  key={index}
                   className={`${styles.line} ${
                     item <= currentStep ? styles.completedStep : ''
                   } `}

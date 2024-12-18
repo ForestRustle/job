@@ -7,7 +7,7 @@
   @include flex(column, flex-start, flex-start);
   @include _screenMobile {
     margin: 0;
-    padding: 0 20px;
+    padding: 16px 20px 40px 20px;
     background-color: $colorBackgroundForm;
   }
   .nav {
@@ -17,6 +17,12 @@
     width: 100%;
     @include _screenMobile {
       display: none;
+    }
+  }
+  .back {
+    display: none;
+    @include _screenMobile {
+      display: inline-block;
     }
   }
   .container {

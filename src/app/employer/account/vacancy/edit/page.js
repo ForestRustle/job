@@ -10,6 +10,8 @@ import { useEffect } from 'react';
 import styles from './page.module.scss';
 import { getEmployerData } from '@/store/API/accountUserSlice';
 import { getVacancyForEmployer } from '@/store/API/vacanciesSlice';
+import BackButton from '@/components/UI/BackButton/BackButton';
+import { linkHrefResumes } from '@/Links';
 
 const EditVacancyPage = () => {
   const dispatch = useDispatch();
@@ -40,6 +42,11 @@ const EditVacancyPage = () => {
         </Link>
       </nav>
       <div className={styles.container}>
+        <BackButton
+          nameLink={'Редактирование вакансии'}
+          linkToBack={linkHrefResumes}
+          isMobile={true}
+        />
         <aside>
           <div className={styles.sidebarContainer}>
             <ProgressBarV />

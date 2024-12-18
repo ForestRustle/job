@@ -55,55 +55,62 @@ function FormLanguages() {
               language.length > 1 ? styles.showDelete : ''
             }`}
           >
-            <div className={styles.languageContainer}>
-              <FormSelect
-                array={languages}
-                label="Язык"
-                className={styles.date}
-                id={`language-${index}`}
-                name={`language-${index}`}
-                value={language.language}
-                isNumber={true}
-                onChange={(selectedValue) =>
-                  dispatch(
-                    updateLanguage({
-                      index,
-                      key: 'language',
-                      value: Number(selectedValue),
-                    })
-                  )
-                }
-              />
-              <FormSelect
-                array={languageLevels}
-                label="Уровень"
-                className={styles.date}
-                id={`level-${index}`}
-                name={`level-${index}`}
-                value={language.language_level}
-                isNumber={true}
-                onChange={(selectedValue) =>
-                  dispatch(
-                    updateLanguage({
-                      index,
-                      key: 'language_level',
-                      value: Number(selectedValue),
-                    })
-                  )
-                }
-              />
+            <div className={styles.languageBox}>
+              <div className={styles.languageContainer}>
+                <FormSelect
+                  array={languages}
+                  label="Язык"
+                  className={styles.date}
+                  id={`language-${index}`}
+                  name={`language-${index}`}
+                  value={language.language}
+                  isNumber={true}
+                  onChange={(selectedValue) =>
+                    dispatch(
+                      updateLanguage({
+                        index,
+                        key: 'language',
+                        value: Number(selectedValue),
+                      })
+                    )
+                  }
+                />
+                <FormSelect
+                  array={languageLevels}
+                  label="Уровень"
+                  className={styles.date}
+                  id={`level-${index}`}
+                  name={`level-${index}`}
+                  value={language.language_level}
+                  isNumber={true}
+                  onChange={(selectedValue) =>
+                    dispatch(
+                      updateLanguage({
+                        index,
+                        key: 'language_level',
+                        value: Number(selectedValue),
+                      })
+                    )
+                  }
+                />
+              </div>
+
               {languagesStore.length > 1 && (
-                <button
-                  className={styles.deletebtn}
-                  onClick={() => removeLanguage(index)}
-                  aria-label="Удалить язык"
-                >
-                  <img
-                    className={styles.deletebtn__label}
-                    src="/images/form/delete.svg"
-                    alt="Delete"
-                  />
-                </button>
+                <div className={styles.deleteBox}>
+                  <div className={styles.line}></div>
+                  <button
+                    className={styles.deletebtn}
+                    onClick={() => removeLanguage(index)}
+                    aria-label="Удалить язык"
+                  >
+                    <img
+                      className={styles.deletebtn__label}
+                      src="/images/form/delete.svg"
+                      alt="Delete"
+                    />
+                  </button>
+                  <div className={styles.line}></div>
+                </div>
               )}
             </div>
           </div>

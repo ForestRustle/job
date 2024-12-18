@@ -34,6 +34,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { cleanForm } from '@/store/API/vacanciesSlice';
 import styles from './page.module.scss';
 import BackButton from '@/components/UI/BackButton/BackButton';
+import { linkHrefResumes } from '@/Links';
 
 const CreateVacancyPage = () => {
   const dispatch = useDispatch();
@@ -85,6 +86,11 @@ const CreateVacancyPage = () => {
       <nav className={styles.nav}>
         <Nav page="Создание вакансии" />
       </nav>
+      <BackButton
+        nameLink={'Создание вакансии'}
+        linkToBack={linkHrefResumes}
+        isMobile={true}
+      />
       <div className={styles.container}>
         <aside>
           <div className={styles.sidebarContainer}>
