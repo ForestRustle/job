@@ -6,7 +6,9 @@
   display: flex;
   @include flex(column, flex-start, flex-start);
   @include _screenMobile {
-    margin: 0 20px;
+    margin: 0;
+    padding: 0 20px;
+    background-color: $colorBackgroundForm;
   }
   .nav {
     margin: 32px 0;
