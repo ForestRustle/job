@@ -26,6 +26,7 @@
     width: 100%;
 
     @include _screenMobile {
+      gap: 0px;
       width: 100%;
       display: flex;
       @include flex(column, flex-start, flex-start);

@@ -5,10 +5,16 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
+  @include _screenMobile {
+    gap: 20px;
+  }
   .languageWrap {
     display: flex;
     flex-direction: column;
     gap: 12px;
+    @include _screenMobile {
+      gap: 24px;
+    }
   }
   .box {
     min-height: fit-content;
@@ -21,24 +27,38 @@
       display: flex;
       @include flex(row, space-between, center);
       position: relative;
-      .label__title {
-        white-space: nowrap;
-        line-height: 19.2px;
-        @include font(16px, $colorText, 500);
+    }
+    .label__wrap label {
+      white-space: nowrap;
+      line-height: 19.2px;
+      @include font(16px, $colorText, 500);
+      @include _screenMobile {
+        @include font(14px, $colorText, 500);
+        line-height: 16.8px;
       }
     }
-
     .languageContainer {
       display: flex;
       flex-direction: row;
       align-content: center;
       gap: 12px;
       width: 100%;
+      @include _screenMobile {
+        gap: 8px;
+        flex-direction: column;
+        align-content: flex-start;
+      }
       > div:nth-child(1) {
         width: 161px;
+        @include _screenMobile {
+          width: 167px;
+        }
       }
       > div:nth-child(2) {
         width: 182px;
+        @include _screenMobile {
+          width: 167px;
+        }
       }
     }
 
@@ -104,6 +124,10 @@
   font-weight: 500;
   line-height: 19.2px;
   text-align: left;
+  @include _screenMobile {
+    @include font(14px, $colorText, 500);
+    line-height: 16.8px;
+  }
 }
 .deletebtn {
   border: none;
@@ -117,7 +141,8 @@
 }
 
 .addButtonBox {
-  width: 736px;
+  max-width: 736px;
+  width: 100%;
   height: 19px;
   gap: 8px;
   display: flex;
@@ -134,7 +159,10 @@
     border: none;
     cursor: pointer;
     margin-top: 8px;
-
+    @include _screenMobile {
+      @include font(14px, #0040e3, 500);
+      line-height: 16.8px;
+    }
     &:hover {
       color: #0056b3;
       text-decoration: underline;

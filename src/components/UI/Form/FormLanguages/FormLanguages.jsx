@@ -46,7 +46,7 @@ function FormLanguages() {
     <div className={styles.container}>
       <div className={styles.languageWrap}>
         <div className={styles.label__wrap}>
-          <label>Владение языками</label>
+          <label className={styles.label__title}>Владение языками</label>
         </div>
         {languagesStore.map((language, index) => (
           <div
