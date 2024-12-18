@@ -68,7 +68,8 @@ class UrlBuilder {
   }
 
   createPath(endpoint) {
-    return `/${this.baseSegment}/${this.id}/${endpoint}`.replace(/\/+/g, '/');
+    // return `/${this.baseSegment}/${this.id}/${endpoint}`.replace(/\/+/g, '/');
+    return `/${this.baseSegment}/${endpoint}`.replace(/\/+/g, '/');
   }
 
   static createStaticPath(path) {
