@@ -220,7 +220,7 @@ const Header = () => {
 
   useEffect(() => {
     const checkMobile = () => {
-      setIsMobile(window.innerWidth <= 360);
+      setIsMobile(window.innerWidth <= 580);
     };
 
     // Первоначальная проверка
@@ -295,7 +295,9 @@ const Header = () => {
         </div>
       </div>
 
-      {filter ? <Filter forVacancy={vacancy} forResume={resume} /> : null}
+      {filter && !isMobile ? (
+        <Filter forVacancy={vacancy} forResume={resume} />
+      ) : null}
 
       <div
         className={`${styles.header__btns} ${

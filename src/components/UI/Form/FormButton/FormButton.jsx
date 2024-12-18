@@ -58,7 +58,9 @@ const FormButton = ({ themeBack, onClickNext, onClickBack }) => {
       {currentStep !== lastStep && (
         <button
           type="button"
-          className={`${styles.btn} ${styles.next}`}
+          className={`${styles.btn} ${styles.next} ${
+            themeBack && styles.mobileBtn
+          }`}
           onClick={handleNext}
         >
           Далее

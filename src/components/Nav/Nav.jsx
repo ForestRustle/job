@@ -26,7 +26,7 @@ const Nav = ({
       {isMobileAccount ? (
         <>
           <Link
-            className={`${styles.nav__item} ${styles.main} ${styles.noline}`}
+            className={`${styles.nav__item} ${styles.noline}`}
             href={navigation.link}
           >
             {navigation.title}
@@ -40,10 +40,7 @@ const Nav = ({
         </>
       ) : isAboutCompany ? (
         <>
-          <Link
-            className={`${styles.nav__item} ${styles.main}`}
-            href={navigation.link}
-          >
+          <Link className={`${styles.nav__item}`} href={navigation.link}>
             {/* {navigation.title} */}
             Назад
           </Link>
@@ -54,15 +51,12 @@ const Nav = ({
         </>
       ) : isAboutCompanyVacancy ? (
         <>
-          <Link
-            className={`${styles.nav__item} ${styles.main}`}
-            href={navigation.link}
-          >
+          <Link className={`${styles.nav__item}`} href={navigation.link}>
             {/* {navigation.title} */}
             Назад
           </Link>
           <Link
-            className={`${styles.nav__item} ${styles.main} ${styles.noline}`}
+            className={`${styles.nav__item} ${styles.noline}`}
             // нужно вставить ссылку на страницу с выбранной вакансией и нужно придумать как ее передать
             href={linkHrefApplicantAboutEmployer}
           >
@@ -76,10 +70,16 @@ const Nav = ({
       ) : (
         <>
           <Link
-            className={`${styles.nav__item} ${styles.main}`}
+            className={`${styles.nav__item}  ${styles.main}`}
             href={mode ? '/vacancies' : '/resumes'}
           >
             Главная страница
+          </Link>
+          <Link
+            className={`${styles.nav__item} ${styles.main_mobile} ${styles.noline}`}
+            href={mode ? '/vacancies' : '/resumes'}
+          >
+            Главная
           </Link>
           <span className={`${styles.nav__item} ${styles.graph}`}>
             &nbsp;/&nbsp;
@@ -88,7 +88,7 @@ const Nav = ({
           {isVacancy && (
             <>
               <Link
-                className={`${styles.nav__item} ${styles.main} ${styles.noline}`}
+                className={`${styles.nav__item} ${styles.noline}`}
                 // нужно вставить ссылку на страницу с выбранной вакансией и нужно придумать как ее передать
                 href={linkHrefEmployerAccount}
               >
@@ -98,7 +98,7 @@ const Nav = ({
                 &nbsp;/&nbsp;
               </span>
               <Link
-                className={`${styles.nav__item} ${styles.main} ${styles.noline}`}
+                className={`${styles.nav__item} ${styles.noline}`}
                 href={linkHrefEmployerAccount}
                 onClick={(e) => {
                   e.preventDefault();
@@ -116,7 +116,7 @@ const Nav = ({
           {isEditVacancy && (
             <>
               <Link
-                className={`${styles.nav__item} ${styles.main} ${styles.noline}`}
+                className={`${styles.nav__item} ${styles.noline}`}
                 // нужно вставить ссылку на страницу с выбранной вакансией и нужно придумать как ее передать
                 href={linkHrefEmployerAccount}
               >
@@ -126,7 +126,7 @@ const Nav = ({
                 &nbsp;/&nbsp;
               </span>
               <Link
-                className={`${styles.nav__item} ${styles.main} ${styles.noline}`}
+                className={`${styles.nav__item} ${styles.noline}`}
                 href={linkHrefEmployerAccount}
                 onClick={(e) => {
                   e.preventDefault();
@@ -140,7 +140,7 @@ const Nav = ({
                 &nbsp;/&nbsp;
               </span>
               <Link
-                className={`${styles.nav__item} ${styles.main} ${styles.noline}`}
+                className={`${styles.nav__item} ${styles.noline}`}
                 // нужно вставить ссылку на страницу с выбранной вакансией и нужно придумать как ее передать
                 href={linkHrefAccountVacancy}
               >

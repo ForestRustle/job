@@ -7,7 +7,7 @@ import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
   backPage: {
-    link: '',
+    link: '/',
     title: '',
     currentPageTitle: '',
   },
