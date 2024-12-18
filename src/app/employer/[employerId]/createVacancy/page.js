@@ -22,17 +22,18 @@
 //   );
 // }
 
-"use client";
-import ModalCompanyInfo from "@/components/modals/ModalCompanyInfo";
-import ModalFillCompanyInfo from "@/components/modals/ModalFillCompanyInfo";
-import Nav from "@/components/Nav/Nav";
-import ProgressBarV from "@/components/VacancyForm/ProgressBar/ProgressBarV";
-import VacancyForm from "@/components/VacancyForm/VacancyForm";
-import { useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+'use client';
+import ModalCompanyInfo from '@/components/modals/ModalCompanyInfo';
+import ModalFillCompanyInfo from '@/components/modals/ModalFillCompanyInfo';
+import Nav from '@/components/Nav/Nav';
+import ProgressBarV from '@/components/VacancyForm/ProgressBar/ProgressBarV';
+import VacancyForm from '@/components/VacancyForm/VacancyForm';
+import { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
-import { cleanForm } from "@/store/API/vacanciesSlice";
-import styles from "./page.module.scss";
+import { cleanForm } from '@/store/API/vacanciesSlice';
+import styles from './page.module.scss';
+import BackButton from '@/components/UI/BackButton/BackButton';
 
 const CreateVacancyPage = () => {
   const dispatch = useDispatch();
