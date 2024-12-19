@@ -128,7 +128,7 @@ const staticUrls = {
   resumesFilter: UrlBuilder.createStaticPath('resumes/filter'),
   aboutEmployer: UrlBuilder.createStaticPath('aboutEmployer'),
   aboutEmployersVacancies: UrlBuilder.createStaticPath(
-    'aboutEmployer/aboutEmployersVacancies'
+    'aboutEmployer/employerVacancies'
   ),
 };
 
