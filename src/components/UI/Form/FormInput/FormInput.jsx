@@ -45,6 +45,27 @@ function FormInput({
         newValue = newValue.slice(1);
       }
     }
+    if (type === 'number') {
+      if (newValue.startsWith('-') || newValue.startsWith('+')) {
+        newValue = newValue.slice(1);
+      }
+      if (newValue.endsWith('-') || newValue.endsWith('+')) {
+        newValue = newValue.slice(0, -1);
+      }
+
+      if (inputName.includes('experience')) {
+        const validExperiences = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+        console.log(newValue, validExperiences.includes(newValue));
+        if (
+          !validExperiences.includes(Number(newValue)) ||
+          newValue.includes('-') ||
+          newValue.includes('+')
+        ) {
+          newValue = '';
+        }
+      }
+    }
+
     if (trimmedValue === '') {
       newValue = newValue.trim();
     }

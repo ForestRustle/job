@@ -106,10 +106,24 @@ const FilterExperience = ({ currentExperience, onSelect }) => {
 
   const handleInputChange = (e) => {
     let { name, value } = e.target;
-
+    const validExperiences = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+    console.log(value, validExperiences.includes(value));
     const idsToRemove = [];
 
     if (name === 'experience_from' || name === 'experience_to') {
+      if (value.startsWith('-') || value.startsWith('+')) {
+        value = value.slice(1);
+      }
+      if (value.endsWith('-') || value.endsWith('+')) {
+        value = value.slice(0, -1);
+      }
+      if (
+        !validExperiences.includes(Number(value)) ||
+        value.includes('-') ||
+        value.includes('+')
+      ) {
+        value = '';
+      }
       idsToRemove.push(
         'experience',
         name === 'experience_from' ? 'experience_from' : 'experience_to'
