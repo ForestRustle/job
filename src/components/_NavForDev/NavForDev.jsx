@@ -29,26 +29,24 @@ const NavForDev = () => {
           <Link href={linkHrefApplicantAccount}>Личный кабинет соискателя</Link>
         </li>
         <li>
-          <Link href={linkHrefApplicantFav}>Favs</Link>
-        </li>
-        <li>
           <Link href={linkHrefApplicantChat}>Chat applicant</Link>
         </li>
         <li>
-          <Link href={linkHrefApplicantAboutEmployersVacancies}>
-            Вакансии из чата
-          </Link>
-        </li>
-        <li>
-          <Link href={linkHrefApplicantAboutEmployer}>O компании из чата</Link>
-        </li>
-
-        <li>
           <Link href={linkHrefVacancies}>Поиск вакансий</Link>
         </li>
-
         <li>
           <Link href={linkHrefVacanciesFilter}>Фильтр вакансий</Link>
+        </li>
+        <li>
+          <Link href={linkHrefApplicantFav}>Favs</Link>
+        </li>
+        <li>
+          <Link href={linkHrefApplicantAboutEmployer}>O компании</Link>
+        </li>
+        <li>
+          <Link href={linkHrefApplicantAboutEmployersVacancies}>
+            Вакансии конкретной компании
+          </Link>
         </li>
       </ol>
       <ol>

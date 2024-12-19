@@ -7,7 +7,6 @@ import Vacancy from './Vacancy/Vacancy';
 import Additional from './Additional/Additional';
 import styles from './VacancyForm.module.scss';
 
-
 const VacancyForm = () => {
   const page = useSelector((state) => state.page);
   const dispatch = useDispatch();

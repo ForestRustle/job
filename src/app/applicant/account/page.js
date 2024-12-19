@@ -10,9 +10,7 @@ import { useEffect, useState } from 'react';
 import { useUserId } from '@/hooks/useUserId';
 import BackButton from '@/components/UI/BackButton/BackButton';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
-import {
-  linkHrefVacancies
-} from '@/Links';
+import { linkHrefVacancies } from '@/Links';
 
 export default function ApplicantAccount() {
   const dispatch = useDispatch();
@@ -22,19 +20,19 @@ export default function ApplicantAccount() {
 
   const { isAsideVisible, setAsideVisible, isMobile } = useResponsiveLayout();
   const [currentStepTitle, setCurrentStepTitle] = useState('');
-  
+
   const goBack = () => {
     setAsideVisible(true);
-  }
+  };
 
   return (
     <main className={styles.main}>
       {!isMobile || (isMobile && !isAsideVisible) ? (
         <nav className={styles.nav}>
-          <Nav page="Аккаунт" /> 
+          <Nav page="Аккаунт" isMobileAccount={isMobile} />
         </nav>
       ) : null}
-    
+
       <div className={styles.container}>
         {isMobile ? (
           !isAsideVisible ? (

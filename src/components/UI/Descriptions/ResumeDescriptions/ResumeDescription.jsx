@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import React, { useEffect, useState } from 'react';
-import { useSelector, useDispatch } from 'react-redux';
-import styles from './ResumeDescription.module.scss';
-import ResponseModalForEmployer from '@/components/Response/ResponseModalForEmployer/ResponseModalForEmployer';
+import React, { useEffect, useState } from "react";
+import { useSelector, useDispatch } from "react-redux";
+import styles from "./ResumeDescription.module.scss";
+import ResponseModalForEmployer from "@/components/Response/ResponseModalForEmployer/ResponseModalForEmployer";
 import {
   calcExp,
   getAge,
@@ -11,34 +11,33 @@ import {
   getMonthString,
   getYearString,
   monthConvert,
-} from '@/helpers/ageAndMonthCalculaiter';
+} from "@/helpers/ageAndMonthCalculaiter";
 import {
   expPeriodToString,
   format,
   schedule,
-} from '@/helpers/formatAndScheduleCalculater';
+} from "@/helpers/formatAndScheduleCalculater";
 import {
   educationLevel,
   languageLevel,
   languageName,
-} from '@/helpers/educationAndLanguageCalculater';
-import { setIdForReaction } from '@/store/favPageSlice';
+} from "@/helpers/educationAndLanguageCalculater";
+import { setIdForReaction } from "@/store/favPageSlice";
 
 const ResumeDescription = () => {
   const dispatch = useDispatch();
   const [showResponseModalAccount, setShowResponseModalAccount] =
     useState(false);
-  const reactionList = useSelector(state => state.reaction.reactionList);
-  console.log(reactionList);
+  const reactionList = useSelector((state) => state.reaction.reactionList);
+  // console.log(reactionList);
   const data = useSelector((state) => state.resume.resume);
-  console.log(data);
+  // console.log(data);
   // const userData = useSelector((state) => {
   //   return state.accountUser.applicant;
   // });
   // const userResumeId = userData.resume_ids[0];
   const currentCardId = useSelector((state) => state.resumeCard.currentId);
-  const isReaction = Boolean(reactionList.find(el => el.resume === data.id));
-  // const data = useSelector((state) => state.resumeCard.currentResume);
+  const isReaction = Boolean(reactionList.find((el) => el.resume === data.id));
   // Для отображения начальных данных опыта на карточке используем первый из указанных в массиве объектов с опытом(или высчитать все и сложить?!)
   const experience = data.experience[0];
 
@@ -57,7 +56,7 @@ const ResumeDescription = () => {
   let expPeriod = {
     expYears: null,
     expMonths: null,
-    no: '',
+    no: "",
   };
   //! считает, если есть данные
   if (experience) {
@@ -68,7 +67,7 @@ const ResumeDescription = () => {
       getExpPeriod(experience.start_month, experience.end_month)
     );
   } else {
-    expPeriod.no = 'Нет опыта';
+    expPeriod.no = "Нет опыта";
   }
   //!объявляем переменные
   const expYears = expPeriod.expYears;
@@ -76,13 +75,13 @@ const ResumeDescription = () => {
   //Создаём валидные строки для отображения возраста и опыта
   let currentExpYear =
     calcExp(expYears, expMonths)[0] +
-    ' ' +
+    " " +
     getYearString(calcExp(expYears, expMonths)[0]);
   let currentExpMonth =
-    calcExp(expYears, expMonths)[1] + ' ' + getMonthString(expMonths);
+    calcExp(expYears, expMonths)[1] + " " + getMonthString(expMonths);
 
   //! пишет Нет опыта
-  const expString = (expPeriod.no = 'Нет опыта'
+  const expString = (expPeriod.no = "Нет опыта"
     ? expPeriod.no
     : `${currentExpYear} ${currentExpMonth}`);
 
@@ -90,20 +89,16 @@ const ResumeDescription = () => {
 
   // Проверяем выбран ли формат работы и возврвщаем строку с ответом
   const workFormat = () => {
-    if (data.work_format.length <= 0) return 'любой формат';
+    if (data.work_format.length <= 0) return "любой формат";
     else return format(data.work_format);
   };
 
   // Проверяем выбран ли график работы и возврвщаем строку с ответом
   const workSchedule = () => {
-    if (data.schedule.length <= 0) return 'любой график';
+    if (data.schedule.length <= 0) return "любой график";
     else return schedule(data.schedule);
   };
 
-  // useEffect(() => {
-  //   console.log(currentCardId);
-  // dispatch(getResumeDetailById(currentCardId));
-  //  },[currentCardId]);
   const hendleReaction = (id) => {
     setShowResponseModalAccount(true);
     dispatch(setIdForReaction(id));
@@ -113,9 +108,11 @@ const ResumeDescription = () => {
       <div className={styles.card__info}>
         <img
           className={styles.card__info__img}
-          // src={data.length > 0? `${data.photo}` : "/images/card/avatar_def/avatar_def_woman"}
-          // src={`${data.photo}`}
-          src="/images/card/avatars_def/ava_def_woman.svg"
+          src={
+            data.photo !== null
+              ? `${data.photo}`
+              : "/images/card/avatars_def/ava_def_woman.svg"
+          }
           alt="avatar"
         />
         <div className={styles.card__info__data}>
@@ -134,17 +131,34 @@ const ResumeDescription = () => {
                 Опыт работы: {expString}
               </p>
             </div>
-            <button
-              className={styles.card__info__btn}
-              onClick={() => hendleReaction(data.id)}
-            >
-              Пригласить
-            </button>
-            {showResponseModalAccount && (
-              <ResponseModalForEmployer
-                onClose={() => setShowResponseModalAccount(false)}
-              />
-            )}
+            <div className={styles.card__info__bottom}>
+              {isReaction ? (
+                <div className={styles.card__info__bottom__reaction}>
+                  <img
+                    className={styles.card__info__bottom__reaction__icon}
+                    src="/images/card/info.svg"
+                  />
+                  <p className={styles.card__info__bottom__reaction__txt}>
+                    Вы отправили приглашение
+                  </p>
+                </div>
+              ) : (
+                ""
+              )}
+              <div className={styles.card__info__bottom__btnblock}>
+                <button
+                  className={styles.card__info__bottom__btnblock__btn}
+                  onClick={() => hendleReaction(data.id)}
+                >
+                  {isReaction ? "Перейти в чат" : "Пригласить"}
+                </button>
+                {showResponseModalAccount && (
+                  <ResponseModalForEmployer
+                    onClose={() => setShowResponseModalAccount(false)}
+                  />
+                )}
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -190,7 +204,7 @@ const ResumeDescription = () => {
                         {item.profession}
                       </p>
                     </div>
-                    {item.responsibility !== '' ? (
+                    {item.responsibility !== "" ? (
                       <div className={styles.smallBox__content__exp__main}>
                         <p
                           className={styles.smallBox__content__exp__main__title}
@@ -202,9 +216,9 @@ const ResumeDescription = () => {
                         </p>
                       </div>
                     ) : (
-                      ''
+                      ""
                     )}
-                    {item.achievements !== '' ? (
+                    {item.achievements !== "" ? (
                       <div className={styles.smallBox__content__exp__main}>
                         <p
                           className={styles.smallBox__content__exp__main__title}
@@ -216,7 +230,7 @@ const ResumeDescription = () => {
                         </p>
                       </div>
                     ) : (
-                      ''
+                      ""
                     )}
                   </div>
                 </div>
