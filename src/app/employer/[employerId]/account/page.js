@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import useResponsiveLayout from "@/hooks/useResponsiveLayout";
 import BackButton from "@/components/UI/BackButton/BackButton";
 import {
-  linkHrefVacancies
+  linkHrefResumes
 } from '@/Links';
 
 export default function EmployerAccount() {
@@ -44,7 +44,7 @@ export default function EmployerAccount() {
                 <BackButton
                   isMobile={isMobile}
                   isAsideVisible={isAsideVisible}
-                  linkToBack={linkHrefVacancies}
+                  linkToBack={linkHrefResumes}
                   nameLink="Аккаунт"
                 />
                 <AsideSteps
