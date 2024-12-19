@@ -2,6 +2,7 @@ import { useCookie } from '@/hooks/useCookie';
 import { useCookieExpirationTime } from '@/hooks/useCookieExpirationTime';
 import { useDispatch } from 'react-redux';
 import { useRef, useEffect } from 'react';
+import { postAutorizationRefreshData } from '@/store/API/autorizationAndRegistrationSlice';
 
 const TokenRefresh = () => {
   const ACCESS_TOKEN = useCookie('access_token');
@@ -44,7 +45,7 @@ const TokenRefresh = () => {
 
       const timeUntilRefresh = ACCESS_TOKEN_TIME
         ? new Date(ACCESS_TOKEN_TIME).getTime() - Date.now() - 10 * 60 * 1000
-        : 4.5 * 24 * 60 * 60 * 1000; // 4.5 дня
+        : 1 * 24 * 60 * 60 * 1000; // 1 дня
       console.log('Time until refresh ' + timeUntilRefresh);
       if (timeUntilRefresh > 0) {
         refreshTimerRef.current = setTimeout(refreshTokens, timeUntilRefresh);
