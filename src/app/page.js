@@ -17,7 +17,7 @@ export default function Home() {
     return state.accountUser.applicant;
   });
   // useEffect(() => {
-  //     router.push('/vacancies')
+  //   router.push('/vacancies');
   // }, []);
 
   return (

@@ -1,5 +1,5 @@
-@import "@/template";
-@import "@/variables";
+@import '@/template';
+@import '@/variables';
 
 .select__wrapper {
   position: relative;
@@ -39,7 +39,7 @@
   }
 
   .select__arrow {
-    content: "";
+    content: '';
     // position: absolute;
     // right: 23px;
     // top: 39%;
@@ -129,4 +129,10 @@
   .select__arrow {
     display: none;
   }
+}
+.notification {
+  position: absolute;
+  z-index: 5000;
+  top: 2%;
+  left: 68.7%;
 }

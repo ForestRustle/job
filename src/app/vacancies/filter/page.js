@@ -14,6 +14,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import VacansyCardSkeleton from '@/components/UI/CardSkeletons/vacancyCardSkeletons';
 import VacancyDescriptionSkeleton from '@/components/UI/CardSkeletons/vacancyDescriptionSkeletons';
 import VacancieDescription from '@/components/UI/Descriptions/VacancieDescription/VacancieDescription';
+import { addBackLink } from '@/helpers/addBackLinkToNavigationSlice';
+import { linkHrefVacanciesFilter } from '@/Links';
 
 export default function FilterVacancy() {
   const dispatch = useDispatch();
@@ -77,7 +79,21 @@ export default function FilterVacancy() {
           {isLoading ? (
             <VacancyDescriptionSkeleton />
           ) : (
-            <>{data.length > 0 ? <VacancieDescription /> : ''}</>
+            <>
+              {data.length > 0 ? (
+                <VacancieDescription
+                  addBackLink={() =>
+                    addBackLink(
+                      linkHrefVacanciesFilter,
+                      'Фильтр вакансий',
+                      'О компании/Вакансии компании'
+                    )
+                  }
+                />
+              ) : (
+                ''
+              )}
+            </>
           )}
         </div>
         {/* <button onClick={() => setShowResponseModal(true)}>

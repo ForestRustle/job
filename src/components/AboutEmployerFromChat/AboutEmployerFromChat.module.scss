@@ -79,13 +79,57 @@
   color: #131315;
   margin-top: 24px;
 }
+.mobileLogo,
+.titleContainer {
+  display: none;
+}
 
 .link {
-  color: #007bff;
+  color: $colorTextChangeInfo;
   text-decoration: underline;
 }
 .paragraph {
   font-weight: 400;
   font-size: 18px;
   line-height: 1.4;
+}
+@media screen and (max-width: 360px) {
+  .header .logoContainer,
+  .divider,
+  .title {
+    display: none;
+  }
+  .titleContainer,
+  .titleCompany {
+    display: block;
+  }
+  .titleContainer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .mobileLogo {
+    display: block;
+    width: 320px;
+    max-width: 100%;
+    .logoContainer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+  }
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .sidebarContent,
+  .mainContent {
+    width: 320px;
+    max-width: 100%;
+    padding: 16px;
+  }
+  .sidebarContent {
+    box-shadow: -1px 1px 20px 0px rgba(92, 117, 206, 0.15);
+  }
 }

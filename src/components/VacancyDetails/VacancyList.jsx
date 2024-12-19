@@ -110,7 +110,7 @@
 // };
 
 // export default VacancyList;
-import styles from "./VacancyList.module.scss";
+import styles from "@/components/VacancyDetails/VacancyList.module.scss";
 
 const VacancyList = ({ vacancies, onVacancySelect, selectedVacancy }) => {
   const formatSalary = (from, to) => {

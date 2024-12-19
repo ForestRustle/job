@@ -7,7 +7,7 @@ const ACCESS_TOKEN = useCookie("access_token");
 // ! get chat
 export const getChat = createAsyncThunk("chat/getChat", async (thunkAPI) => {
   try {
-    const response = await fetch(`${path}/chat/chat/`, {
+    const response = await fetch(`${path}/chat/`, {
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${useCookie("access_token")}`,
@@ -133,26 +133,33 @@ export const getChatMessages = createAsyncThunk(
 const chatsAndMessagesSlice = createSlice({
   name: "chatsAndMessages",
   initialState: {
-    chat: [],
+    chats: [],
     chatMessages: [],
+    isLoading: true,
   },
   reducers: {
     updateChat: (state, action) => {
-      state.chat = action.payload;
+      state.chats = action.payload;
     },
     updateChatMessages: (state, action) => {
       state.chatMessages = action.payload;
     },
   },
   extraReducers: (builder) => {
-    //! get chat
+    //! get chat state.isLoading = true;
+    builder.addCase(getChat.pending, (state, action) => {
+      state.isLoading = true;
+    });
     builder.addCase(getChat.fulfilled, (state, action) => {
       state.responseErrors = [];
+      state.chats = action.payload;
+      state.isLoading = false;
       console.log("Get Chat");
     });
     builder.addCase(getChat.rejected, (state, action) => {
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
+      state.isLoading = false;
       console.log("Fetch error to getChat", action.payload);
     });
     //! post Chat Message
@@ -166,6 +173,9 @@ const chatsAndMessagesSlice = createSlice({
       console.log("Fetch error to post Chat Message", action.payload);
     });
     //! delete Chat Message
+    // builder.addCase(deleteChatMessage.pending, (state, action) => {
+    //   state.isLoading = true;
+    // });
     builder.addCase(deleteChatMessage.fulfilled, (state, action) => {
       state.responseErrors = [];
       console.log("delete Chat Message");
@@ -176,13 +186,19 @@ const chatsAndMessagesSlice = createSlice({
       console.log("Fetch error to delete Chat Message", action.payload);
     });
     //! get Chat Messages
+    builder.addCase(getChatMessages.pending, (state, action) => {
+      state.isLoading = true;
+    });
     builder.addCase(getChatMessages.fulfilled, (state, action) => {
       state.responseErrors = [];
+      state.chatMessages = action.payload;
+      state.isLoading = false;
       console.log("Get Chat Messages");
     });
     builder.addCase(getChatMessages.rejected, (state, action) => {
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
+      state.isLoading = false;
       console.log("Fetch error to get Chat Messages", action.payload);
     });
   },

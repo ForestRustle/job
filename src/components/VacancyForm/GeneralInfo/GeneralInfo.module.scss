@@ -6,15 +6,25 @@
   @include flex(column, flex-start, flex-start);
   gap: 32px;
   width: 100%;
+  @include _screenMobile {
+    gap: 28px;
+  }
   .form {
     display: flex;
     @include flex(column, flex-start, flex-start);
     gap: 24px;
     width: 100%;
+    @include _screenMobile {
+      gap: 20px;
+    }
     .label {
       @include font(16px, $colorText, 400);
       line-height: 19.2px;
       text-align: left;
+      @include _screenMobile {
+        @include font(14px, $colorText, 400);
+        line-height: 16.8px;
+      }
     }
     .box {
       margin-top: 12px;
@@ -22,8 +32,12 @@
       @include flex(row, flex-start, flex-end);
       gap: 12px;
       flex-wrap: wrap;
+      width: 100%;
       > div {
         max-width: 125px;
+        @include _screenMobile {
+          max-width: 154px;
+        }
       }
     }
     .city {
@@ -34,6 +48,10 @@
       display: flex;
       @include flex(row, flex-start, flex-start);
       gap: 13%;
+      @include _screenMobile {
+        flex-direction: column;
+        gap: 20px;
+      }
     }
   }
   .notification {

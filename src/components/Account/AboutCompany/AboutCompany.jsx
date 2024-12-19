@@ -1,42 +1,52 @@
 'use client';
-import { useState, useRef, useEffect } from 'react';
-import { useSelector, useDispatch } from 'react-redux';
-import FormAddress from '@/components/UI/Form/FormAddress/FormAddress';
-import FormInput from '@/components/UI/Form/FormInput/FormInput';
-import FormAvatar from '@/components/UI/Form/FormAvatar/FormAvatar';
-import styles from './AboutCompany.module.scss';
+import styles from '@/components/Account/AboutCompany/AboutCompany.module.scss';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
+import FormAddress from '@/components/UI/Form/FormAddress/FormAddress';
+import FormAvatar from '@/components/UI/Form/FormAvatar/FormAvatar';
+import FormInput from '@/components/UI/Form/FormInput/FormInput';
 import Notification from '@/components/UI/Notification/Notification';
-import { useUserId } from '@/hooks/useUserId';
 import {
-  regexEmail,
-  regexTaxNum,
-  regexPhone,
-  regexUrl,
-  regexProfessionEducationWork,
-} from '@/regex';
-import {
+  errorEmailFormat,
   errorEmpty,
   errorMaxSymbols,
   errorMinSymbols,
-  errorSymbol,
   errorPhoneFormat,
-  errorUrlFormat,
-  errorEmailFormat,
+  errorSymbol,
   errorTaxNumberFormat,
+  errorUrlFormat,
 } from '@/error';
+import { useUserId } from '@/hooks/useUserId';
+import {
+  regexEmail,
+  regexPhone,
+  regexProfessionEducationWork,
+  regexTaxNum,
+  regexUrl,
+} from '@/regex';
 import {
   getEmployerData,
   patchEmployerData,
-  patchEmployerLogo,
   updateAccountUser,
 } from '@/store/API/accountUserSlice';
+import { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
 import FormText from '@/components/UI/Form/FormText/FormText';
+import { linkHrefEmployerAccount } from '@/Links';
+import { updateNavToBackPage } from '@/store/navigationSlice';
 
 const AboutCompany = () => {
   const dispatch = useDispatch();
-
+  dispatch(
+    updateNavToBackPage({
+      key: 'backPage',
+      data: {
+        link: linkHrefEmployerAccount,
+        title: 'Аккаунт',
+        currentPageTitle: 'О компании',
+      },
+    })
+  );
   const accountUserData = useSelector((state) => state.accountUser.employer);
   useEffect(() => {
     dispatch(getEmployerData(useUserId('access_token')));

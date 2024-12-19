@@ -1,5 +1,5 @@
-@import '@/variables';
-@import '@/template';
+@import "@/variables";
+@import "@/template";
 
 .container {
   position: fixed;
@@ -14,7 +14,7 @@
   background: $colorBackgroundForm;
   margin: 380px 0 0 100px;
   z-index: 100;
-  box-shadow: -1px 1px 20px 0px #5C75CE26;
+  box-shadow: -1px 1px 20px 0px #5c75ce26;
   .container__item {
     display: flex;
     marker: none;

@@ -15,6 +15,8 @@ import VacancyDescriptionSkeleton from '@/components/UI/CardSkeletons/vacancyDes
 import VacancieDescription from '@/components/UI/Descriptions/VacancieDescription/VacancieDescription';
 import { getReactionList } from '@/store/API/reactionSlice';
 import usePreventScroll from '@/hooks/usePreventScroll';
+import { linkHrefVacancies } from '@/Links';
+import { addBackLink } from '@/helpers/addBackLinkToNavigationSlice';
 
 export default function SearchVacancy() {
   // usePreventScroll(true);
@@ -83,7 +85,21 @@ export default function SearchVacancy() {
           {isLoading ? (
             <VacancyDescriptionSkeleton />
           ) : (
-            <>{data.length > 0 ? <VacancieDescription /> : ''}</>
+            <>
+              {data.length > 0 ? (
+                <VacancieDescription
+                  addBackLink={() =>
+                    addBackLink(
+                      linkHrefVacancies,
+                      'Поиск вакансий',
+                      'О компании/Вакансии компании'
+                    )
+                  }
+                />
+              ) : (
+                ''
+              )}
+            </>
           )}
         </div>
         {/* <button onClick={() => setShowResponseModal(true)}>

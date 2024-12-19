@@ -9,7 +9,7 @@ import ModalDeleteAccount from '@/components/modals/ModalDeleteAccount/ModalDele
 import ModalDeleteComplete from '@/components/modals/ModalDeleteAccount/ModalDeleteComplete';
 import ModalGoodbye from '@/components/modals/ModalDeleteAccount/ModalGoodbye';
 
-const AsideSteps = () => {
+const AsideSteps = ({ onOptionClick, setCurrentStepTitle  }) => {
   const dispatch = useDispatch();
   const currentPage = useSelector((state) => state.pageSave);
   const mode = useSelector((state) => state.mode);
@@ -38,7 +38,10 @@ const AsideSteps = () => {
       ];
 
   const handleStepClick = (index) => {
-    dispatch(setPage(index));
+      const stepTitle = steps[index].title;
+      setCurrentStepTitle(stepTitle);
+  
+      dispatch(setPage(index));
   };
 
   const handleDeleteAccountClick = () => {
@@ -83,7 +86,7 @@ const AsideSteps = () => {
           <div
             key={index}
             className={`${styles.step} ${currentPage === step.pageIndex ? styles.active : ''}`}
-            onClick={() => handleStepClick(step.pageIndex)}
+            onClick={() => {handleStepClick(step.pageIndex);  if (onOptionClick) onOptionClick(); }}
           >
             <h3 className={styles.stepTitle}>{step.title}</h3>
             <p className={styles.stepSubtitle}>{step.subtitle}</p>

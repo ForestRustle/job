@@ -35,6 +35,7 @@ import workPlaceSlice from './workPlaceSlice';
 import chatsAndMessagesSlice from './API/chatsSlice';
 import reactionsSlice from './API/reactionSlice';
 import filterSlice from './filterSlice';
+import navigationSlice from './navigationSlice';
 
 export const store = configureStore({
   reducer: {
@@ -77,6 +78,7 @@ export const store = configureStore({
 
     resumeCard: applicantCardSlice,
     filter: filterSlice,
+    navigation: navigationSlice,
   },
 
   devTools: true,
