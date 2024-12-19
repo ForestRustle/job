@@ -1007,7 +1007,7 @@ const ModalSignUp = ({ open }) => {
               {showedPage.applicant ? (
                 <Link
                   className={`${styles.btn} `}
-                  href={linkHrefCreateResume}
+                  href={'/applicant/createResume'}
                   onClick={(e) => {
                     e.preventDefault();
                     dispatch(hideModalSign());
@@ -1024,7 +1024,7 @@ const ModalSignUp = ({ open }) => {
               ) : (
                 <Link
                   className={`${styles.btn} `}
-                  href={linkHrefCreateVacancy}
+                  href={'/employer/createVacancy'}
                   onClick={(e) => {
                     e.preventDefault();
                     dispatch(hideModalSign());
