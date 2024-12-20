@@ -90,7 +90,8 @@ const AsideSteps = ({ onOptionClick, setCurrentStepTitle }) => {
   };
 
   const handleLogout = () => {
-    localStorage.removeItem('token');
+    //! такого в localStorage нет и не записывается нигде! Вызывает ошибку деплоя!
+    // localStorage.removeItem('token');
     Cookies.remove('access_token');
     Cookies.remove('refresh_token');
     Cookies.remove('user_mode');

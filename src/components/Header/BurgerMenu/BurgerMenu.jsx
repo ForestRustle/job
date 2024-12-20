@@ -46,7 +46,8 @@ const BurgerMenu = () => {
     // Для перехода на нужную страницу назначаем шаг или отменяем авторизацию
     let step = 0;
     if (item === "Выйти") {
-      localStorage.removeItem("token");
+      //! такого в localStorage нет и не записывается нигде! Вызывает ошибку деплоя!
+      // localStorage.removeItem("token");
       Cookies.remove("access_token");
       Cookies.remove("refresh_token");
       Cookies.remove("user_mode");
