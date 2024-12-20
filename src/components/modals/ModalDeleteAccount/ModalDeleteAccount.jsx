@@ -6,6 +6,7 @@ import FormCheckbox from '../../UI/Form/FormCheckbox/FormCheckbox';
 import { useUserId } from '../../../hooks/useUserId';
 import { useSelector } from 'react-redux';
 import styles from './ModalDeleteAccount.module.scss';
+import { useCookie } from '@/hooks/useCookie';
 
 const ModalDeleteAccount = ({ open, handleClose, handleNext, goToSupport }) => {
   usePreventScroll(open);
