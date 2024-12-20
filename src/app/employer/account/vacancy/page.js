@@ -101,7 +101,7 @@ import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import styles from './page.module.scss';
 
-const EditVacancyPage = () => {
+const VacancyPage = () => {
   const dispatch = useDispatch();
   // const searchParams = useSearchParams();
   //! использование useSearchParams() без Suspense вызывает ошибку деплоя: useSearchParams() should be wrapped in a suspense boundary at page "/employer/account/vacancy". Read more: https://nextjs.org/docs/messages/missing-suspense-with-csr-bailout
@@ -155,7 +155,7 @@ const EditVacancyPage = () => {
   );
 };
 
-export default EditVacancyPage;
+export default VacancyPage;
 //! + еще одна ошибка деплоя
 // ReferenceError: vacancyIdFromURL is not defined
 // at y (/vercel/path0/.next/server/app/employer/account/vacancy/page.js:1:6516)

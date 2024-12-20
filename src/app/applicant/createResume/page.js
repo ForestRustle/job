@@ -8,12 +8,14 @@ import { getResumeDetailById } from '@/store/API/resumeSlice';
 import { useUserId } from '@/hooks/useUserId';
 import { useDispatch, useSelector } from 'react-redux';
 import { useEffect } from 'react';
+import LoadingSpinner from '@/components/UI/LoadingSpinner/LoadingSpinner';
 
 export default function CreateResume() {
   const dispatch = useDispatch();
   const userData = useSelector((state) => {
     return state.accountUser.applicant;
   });
+  const isLoading = useSelector((state) => state.resume.isLoading);
   useEffect(() => {
     if (userData.resume_ids) {
       userData.resume_ids.forEach((id_resume, index) => {
@@ -34,7 +36,7 @@ export default function CreateResume() {
             <ProgressBar />
           </div>
         </aside>
-        <ResumeForm />
+        {isLoading ? <LoadingSpinner /> : <ResumeForm />}
       </div>
     </main>
   );

@@ -40,9 +40,9 @@ const About = () => {
       },
     })
   );
-  useEffect(() => {
-    dispatch(getApplicantData(useUserId('access_token')));
-  }, [dispatch]);
+  // useEffect(() => {
+  //   dispatch(getApplicantData(useUserId('access_token')));
+  // }, [dispatch]);
   const accountUserData = useSelector((state) => state.accountUser.applicant);
 
   const [formData, setFormData] = useState({
