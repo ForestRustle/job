@@ -16,9 +16,9 @@ export default function Home() {
   const userData = useSelector((state) => {
     return state.accountUser.applicant;
   });
-  // useEffect(() => {
-  //   router.push('/vacancies');
-  // }, []);
+  useEffect(() => {
+    router.push('/vacancies');
+  }, []);
 
   return (
     <main className={styles.main}>

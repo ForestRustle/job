@@ -21,9 +21,11 @@ import {
 import { postAutorizationData } from '@/store/API/autorizationAndRegistrationSlice';
 import { useCookie } from '@/hooks/useCookie';
 import ErrorBackendMessage from '@/components/UI/ErrorBackendMessage/ErrorBackendMessage';
+import { useRouter } from 'next/navigation';
 
 const ModalLogIn = ({ open }) => {
   usePreventScroll(open);
+  const router = useRouter();
   const [showPasswordRecovery, setShowPasswordRecovery] = useState(false);
 
   const responseErrors = useSelector(
@@ -50,13 +52,13 @@ const ModalLogIn = ({ open }) => {
   // }
 
   useEffect(() => {
-    if (ACCESS_TOKEN) {
+    if (useCookie('access_token')) {
       dispatch(switchToAutorization());
       dispatch(hideModalLog());
 
       setSubmit(false);
     }
-  }, [ACCESS_TOKEN, submit]);
+  }, [useCookie('access_token'), submit]);
   //! ошибки сервера
   useEffect(() => {
     if (responseErrors.length > 0) {
@@ -223,6 +225,7 @@ const ModalLogIn = ({ open }) => {
             className={styles.modal_backimgwrap}
             onClick={(e) => {
               e.preventDefault();
+              router.push('/vacancies');
               dispatch(hideModalLog());
             }}
           >

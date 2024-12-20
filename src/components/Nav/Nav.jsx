@@ -55,6 +55,9 @@ const Nav = ({
             {/* {navigation.title} */}
             Назад
           </Link>
+          <span className={`${styles.nav__item} ${styles.graph}`}>
+            &nbsp;/&nbsp;
+          </span>
           <Link
             className={`${styles.nav__item} ${styles.noline}`}
             // нужно вставить ссылку на страницу с выбранной вакансией и нужно придумать как ее передать
