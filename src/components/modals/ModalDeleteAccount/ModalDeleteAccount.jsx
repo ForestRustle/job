@@ -16,7 +16,9 @@ const ModalDeleteAccount = ({ open, handleClose, handleNext, goToSupport }) => {
   const [error, setError] = useState('');
 
   const userId = useUserId('access_token');
-  const accessToken = document.cookie.match(/access_token=([^;]+)/)?.[1];
+  const accessToken = useCookie('access_token');
+  //! через document идут ошибки деплоя - используй useCookie
+  // document.cookie.match(/access_token=([^;]+)/)?.[1];
   //! такого в localStorage не записывается! Вызывает ошибку деплоя!
   // localStorage.getItem('access_token') ||
   const mode = useSelector((state) => state.mode);
