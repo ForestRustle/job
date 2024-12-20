@@ -27,14 +27,14 @@ const Profession = () => {
   });
   const dispatch = useDispatch();
 
-  useEffect(() => {
-    if (userData.resume_ids) {
-      userData.resume_ids.forEach((id_resume, index) => {
-        dispatch(getResumeDetailById(id_resume));
-      });
-    }
-    dispatch(getApplicantData(useUserId('access_token')));
-  }, [dispatch]);
+  // useEffect(() => {
+  //   if (userData.resume_ids) {
+  //     userData.resume_ids.forEach((id_resume, index) => {
+  //       dispatch(getResumeDetailById(id_resume));
+  //     });
+  //   }
+  //   dispatch(getApplicantData(useUserId('access_token')));
+  // }, [dispatch]);
   const resumeStoreData = useSelector((state) => state.resume.resume);
   useEffect(() => {
     if (resumeStoreData.birth_date !== null) {

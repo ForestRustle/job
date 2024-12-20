@@ -48,9 +48,9 @@ const AboutCompany = () => {
     })
   );
   const accountUserData = useSelector((state) => state.accountUser.employer);
-  useEffect(() => {
-    dispatch(getEmployerData(useUserId('access_token')));
-  }, [dispatch]);
+  // useEffect(() => {
+  //   dispatch(getEmployerData(useUserId('access_token')));
+  // }, [dispatch]);
   const [showNotification, setShowNotification] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [errors, setErrors] = useState({

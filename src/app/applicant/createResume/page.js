@@ -8,12 +8,16 @@ import { getResumeDetailById } from '@/store/API/resumeSlice';
 import { useUserId } from '@/hooks/useUserId';
 import { useDispatch, useSelector } from 'react-redux';
 import { useEffect } from 'react';
+import LoadingSpinner from '@/components/UI/LoadingSpinner/LoadingSpinner';
+import { linkHrefVacancies } from '@/Links';
+import BackButton from '@/components/UI/BackButton/BackButton';
 
 export default function CreateResume() {
   const dispatch = useDispatch();
   const userData = useSelector((state) => {
     return state.accountUser.applicant;
   });
+  const isLoading = useSelector((state) => state.resume.isLoading);
   useEffect(() => {
     if (userData.resume_ids) {
       userData.resume_ids.forEach((id_resume, index) => {
@@ -28,13 +32,20 @@ export default function CreateResume() {
         <Nav page="Создание резюме" />
         {/* <button className={styles.btn__download}>Загрузить с hh</button> */}
       </nav>
+      <div className={styles.back}>
+        <BackButton
+          nameLink={'Создание резюме'}
+          linkToBack={linkHrefVacancies}
+          isMobile={true}
+        />
+      </div>
       <div className={styles.container}>
         <aside>
           <div className={styles.sidebarContainer}>
             <ProgressBar />
           </div>
         </aside>
-        <ResumeForm />
+        {isLoading ? <LoadingSpinner /> : <ResumeForm />}
       </div>
     </main>
   );

@@ -12,6 +12,7 @@ import { getEmployerData } from '@/store/API/accountUserSlice';
 import { getVacancyForEmployer } from '@/store/API/vacanciesSlice';
 import BackButton from '@/components/UI/BackButton/BackButton';
 import { linkHrefResumes } from '@/Links';
+import LoadingSpinner from '@/components/UI/LoadingSpinner/LoadingSpinner';
 
 const EditVacancyPage = () => {
   const dispatch = useDispatch();
@@ -42,17 +43,19 @@ const EditVacancyPage = () => {
         </Link>
       </nav>
       <div className={styles.container}>
-        <BackButton
-          nameLink={'Редактирование вакансии'}
-          linkToBack={linkHrefResumes}
-          isMobile={true}
-        />
+        <div className={styles.back}>
+          <BackButton
+            nameLink={'Редактирование вакансии'}
+            linkToBack={linkHrefResumes}
+            isMobile={true}
+          />
+        </div>
         <aside>
           <div className={styles.sidebarContainer}>
             <ProgressBarV />
           </div>
         </aside>
-        {isLoading ? <></> : <VacancyForm />}
+        {isLoading ? <LoadingSpinner /> : <VacancyForm />}
       </div>
     </main>
   );
