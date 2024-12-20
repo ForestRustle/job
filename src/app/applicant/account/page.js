@@ -11,9 +11,11 @@ import { useUserId } from '@/hooks/useUserId';
 import BackButton from '@/components/UI/BackButton/BackButton';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 import { linkHrefVacancies } from '@/Links';
+import LoadingSpinner from '@/components/UI/LoadingSpinner/LoadingSpinner';
 
 export default function ApplicantAccount() {
   const dispatch = useDispatch();
+  const isLoading = useSelector((state) => state.accountUser.isLoading);
   useEffect(() => {
     dispatch(getApplicantData(useUserId('access_token')));
   }, [dispatch]);
@@ -68,9 +70,7 @@ export default function ApplicantAccount() {
                 <AsideSteps setCurrentStepTitle={setCurrentStepTitle} />
               </div>
             </aside>
-            <div>
-              <Account />
-            </div>
+            <div>{isLoading ? <LoadingSpinner /> : <Account />}</div>
           </>
         )}
       </div>

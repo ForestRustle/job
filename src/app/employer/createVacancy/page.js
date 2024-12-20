@@ -86,11 +86,14 @@ const CreateVacancyPage = () => {
       <nav className={styles.nav}>
         <Nav page="Создание вакансии" />
       </nav>
-      <BackButton
-        nameLink={'Создание вакансии'}
-        linkToBack={linkHrefResumes}
-        isMobile={true}
-      />
+      <div className={styles.back}>
+        <BackButton
+          nameLink={'Создание вакансии'}
+          linkToBack={linkHrefResumes}
+          isMobile={true}
+        />
+      </div>
+
       <div className={styles.container}>
         <aside>
           <div className={styles.sidebarContainer}>

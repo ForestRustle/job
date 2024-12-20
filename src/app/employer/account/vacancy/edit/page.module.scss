@@ -43,13 +43,20 @@
     grid-template-columns: 31.61% 65.8%;
     gap: 32px;
     width: 100%;
-    background-color: $colorBackgroundForm;
+
     @include _screenMobile {
+      background-color: $colorBackgroundForm;
       padding: 0 20px 40px 20px;
       gap: 0px;
       width: 100%;
       display: flex;
       @include flex(column, flex-start, flex-start);
+    }
+    .back {
+      display: none;
+      @include _screenMobile {
+        display: inline-block;
+      }
     }
   }
   .container aside {
