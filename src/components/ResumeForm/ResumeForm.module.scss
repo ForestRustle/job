@@ -9,6 +9,8 @@
     border-radius: 10px;
     @include _screenMobile {
       padding: 0px;
+      border-radius: 0px;
+      width: 100%;
     }
   }
 }

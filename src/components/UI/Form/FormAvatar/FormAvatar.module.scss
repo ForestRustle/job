@@ -59,6 +59,10 @@
     border: none;
     background-color: transparent;
     text-decoration: underline;
+    @include _screenMobile {
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
     &:hover {
       color: $colorLinkBtnHover;
       cursor: pointer;
