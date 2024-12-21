@@ -45,7 +45,8 @@
     @include _screenMobile {
       width: 100%;
       display: flex;
-      @include flex(column, flex-start, flex-start);
+      gap: 5px;
+      flex-direction: column;
     }
   }
   .sidebarContainer {

@@ -1,14 +1,12 @@
-"use client";
-import Account from "@/components/Account/AccountEmployer";
-import AsideSteps from "@/components/Account/AsideSteps/AsideSteps";
-import Nav from "@/components/Nav/Nav";
-import styles from "./page.module.scss";
-import { useEffect, useState } from "react";
-import useResponsiveLayout from "@/hooks/useResponsiveLayout";
-import BackButton from "@/components/UI/BackButton/BackButton";
-import {
-  linkHrefVacancies
-} from '@/Links';
+'use client';
+import Account from '@/components/Account/AccountEmployer';
+import AsideSteps from '@/components/Account/AsideSteps/AsideSteps';
+import Nav from '@/components/Nav/Nav';
+import styles from './page.module.scss';
+import { useEffect, useState } from 'react';
+import useResponsiveLayout from '@/hooks/useResponsiveLayout';
+import BackButton from '@/components/UI/BackButton/BackButton';
+import { linkHrefResumes } from '@/Links';
 
 export default function EmployerAccount() {
   const { isAsideVisible, setAsideVisible, isMobile } = useResponsiveLayout();

@@ -18,6 +18,10 @@
     display: flex;
     @include flex(row, flex-start, flex-start);
     gap: 13%;
+    @include _screenMobile {
+      @include flex(column, flex-start, flex-start);
+      gap: 30px;
+    }
   }
 }
 .errorInput {

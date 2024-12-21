@@ -38,6 +38,9 @@
     .imageHidden {
       display: none;
     }
+    @include _screenMobile {
+      margin: 0 auto;
+    }
   }
   .upload {
     &:hover {
