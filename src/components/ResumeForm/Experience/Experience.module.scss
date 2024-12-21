@@ -14,6 +14,9 @@
     display: flex;
     @include flex(column, flex-start, flex-start);
     gap: 24px;
+    @include _screenMobile {
+      max-height: 990px;
+    }
     .addButton {
       @include font(16px, $colorLinkBtn, 400);
       border: none;
@@ -28,6 +31,9 @@
       }
       &:disabled {
         color: $colorButtonDisabled;
+      }
+      @include _screenMobile {
+        font-size: 14px;
       }
     }
     .workperiod {

@@ -8,16 +8,25 @@
   gap: 12px;
   .container__title {
     @include font(16px, $colorText, 400);
+    @include _screenMobile {
+      font-size: 14px;
+    }
   }
   .box {
     display: flex;
     @include flex(row, flex-start, center);
     gap: 12px;
+    @include _screenMobile { 
+      width: 100%;
+    }
   }
   .radioWrapper {
     position: relative;
     display: inline-block;
     cursor: pointer;
+    @include _screenMobile {
+      flex: 1;
+    }
   }
   .label {
     padding: 12px 24px;
@@ -27,8 +36,15 @@
     line-height: 19.2px;
     display: inline-block;
     user-select: none;
+
     &:hover {
       background-color: $colorButtonLightHover;
+    }
+    @include _screenMobile {
+      @include font(14px, $colorText, 400);
+      width: 100%;
+      padding: 10px 16px; 
+      text-align: center;
     }
   }
 

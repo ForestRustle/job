@@ -7,10 +7,7 @@ import styles from './page.module.scss';
 import { useEffect, useState } from 'react';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 import BackButton from '@/components/UI/BackButton/BackButton';
-import { linkHrefVacancies } from '@/Links';
-import { getEmployerData } from '@/store/API/accountUserSlice';
-import { useUserId } from '@/hooks/useUserId';
-import LoadingSpinner from '@/components/UI/LoadingSpinner/LoadingSpinner';
+import { linkHrefResumes } from '@/Links';
 
 export default function EmployerAccount() {
   const dispatch = useDispatch();
@@ -54,7 +51,7 @@ export default function EmployerAccount() {
                 <BackButton
                   isMobile={isMobile}
                   isAsideVisible={isAsideVisible}
-                  linkToBack={linkHrefVacancies}
+                  linkToBack={linkHrefResumes}
                   nameLink="Аккаунт"
                 />
                 <AsideSteps
