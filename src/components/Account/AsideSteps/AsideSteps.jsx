@@ -60,12 +60,12 @@ const AsideSteps = ({ onOptionClick, setCurrentStepTitle }) => {
         },
       ];
 
-  const handleStepClick = (index) => {
-    const stepTitle = steps[index].title;
-    setCurrentStepTitle(stepTitle);
+  // const handleStepClick = (index) => {
+  //   const stepTitle = steps[index].title;
+  //   setCurrentStepTitle(stepTitle);
 
-    dispatch(setPage(index));
-  };
+  //   dispatch(setPage(index));
+  // };
 
   const handleDeleteAccountClick = () => {
     setDeleteModalOpen(true);
@@ -113,7 +113,10 @@ const AsideSteps = ({ onOptionClick, setCurrentStepTitle }) => {
               currentPage === step.pageIndex ? styles.active : ''
             }`}
             onClick={() => {
-              handleStepClick(step.pageIndex);
+              // handleStepClick(step.pageIndex);
+              // const stepTitle = steps[index].title;
+              setCurrentStepTitle(step.title);
+              dispatch(setPage(step.pageIndex));
               if (onOptionClick) onOptionClick();
             }}
           >
