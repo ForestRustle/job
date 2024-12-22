@@ -67,7 +67,7 @@ const FormButton = ({ themeBack, onClickNext, onClickBack }) => {
           >
             Опубликовать
           </button>
-        )}{' '}
+        )}
         <button
           type="button"
           className={`${styles.btn} ${styles.back} ${themeBack}`}
@@ -76,7 +76,7 @@ const FormButton = ({ themeBack, onClickNext, onClickBack }) => {
         >
           Назад
         </button>
-      </div>{' '}
+      </div>
       {isVacansyStep ? (
         <ModalPublishVacancy
           open={isModalOpen}
