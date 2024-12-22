@@ -8,6 +8,9 @@ import { useEffect, useState } from 'react';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 import BackButton from '@/components/UI/BackButton/BackButton';
 import { linkHrefResumes } from '@/Links';
+import { getEmployerData } from '@/store/API/accountUserSlice';
+import { useUserId } from '@/hooks/useUserId';
+import LoadingSpinner from '@/components/UI/LoadingSpinner/LoadingSpinner';
 
 export default function EmployerAccount() {
   const dispatch = useDispatch();
