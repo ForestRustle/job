@@ -12,9 +12,7 @@ const Security = () => {
   const [showNotification, setShowNotification] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
 
-
   const getSavedPassword = () => 'testPassword123';
-
 
   const validateNewPassword = (password) => {
     const validationErrors = [];
@@ -25,11 +23,12 @@ const Security = () => {
       validationErrors.push('Допустима только латиница.');
     }
     if (!/[0-9!@#$%^&*]/.test(password)) {
-      validationErrors.push('Пароль должен содержать хотя бы одну цифру или специальный символ.');
+      validationErrors.push(
+        'Пароль должен содержать хотя бы одну цифру или специальный символ.'
+      );
     }
     return validationErrors;
   };
-
 
   const handleChangePasswordClick = () => {
     setIsChangingPassword(true);
@@ -40,12 +39,10 @@ const Security = () => {
   const handleSaveClick = async (e) => {
     e.preventDefault();
 
-
     if (currentPassword !== getSavedPassword()) {
       setErrors(['Введенный пароль не совпадает с текущим паролем']);
       return;
     }
-
 
     const newPasswordErrors = validateNewPassword(newPassword);
     if (newPasswordErrors.length > 0) {
@@ -53,12 +50,10 @@ const Security = () => {
       return;
     }
 
-
     setIsSaving(true);
     await new Promise((resolve) => setTimeout(resolve, 1000));
     setIsSaving(false);
     setShowNotification(true);
-
 
     setCurrentPassword('');
     setNewPassword('');
@@ -78,17 +73,18 @@ const Security = () => {
       )}
 
       <div className={styles.formGroup}>
-        <label className={styles.label}>Текущий пароль</label>
         <div className={styles.inputContainer}>
-        <FormPassword
-          value={currentPassword}
-          id="currentPassword"
-          inputName="currentPassword"
-          placeholder={isChangingPassword ? '' : '••••••••'}
-          onChange={(e) => setCurrentPassword(e.target.value)}
-          className={styles.input}
-          disabled={!isChangingPassword} 
-        />
+          <FormPassword
+            value={currentPassword}
+            label={'Текущий пароль'}
+            id="currentPassword"
+            biggerErrorText={true}
+            inputName="currentPassword"
+            placeholder={isChangingPassword ? '' : '••••••••'}
+            onChange={(e) => setCurrentPassword(e.target.value)}
+            className={styles.input}
+            disabled={!isChangingPassword}
+          />
           {!isChangingPassword && (
             <button
               className={styles.changePasswordButton}
@@ -102,11 +98,12 @@ const Security = () => {
         {isChangingPassword && (
           <>
             <div className={styles.formGroup}>
-              <label className={styles.label}>Новый пароль</label>
               <FormPassword
                 value={newPassword}
+                label="Новый пароль"
                 id="newPassword"
                 inputName="newPassword"
+                biggerErrorText={true}
                 onChange={(e) => setNewPassword(e.target.value)}
                 className={styles.input}
               />
@@ -125,14 +122,15 @@ const Security = () => {
                 ))}
               </div>
             )}
-
-            <button
-              className={styles.saveButton}
-              onClick={handleSaveClick}
-              disabled={isSaving}
-            >
-              Сохранить
-            </button>
+            <div className={styles.boxBtn}>
+              <button
+                className={styles.saveButton}
+                onClick={handleSaveClick}
+                disabled={isSaving}
+              >
+                Сохранить
+              </button>
+            </div>
           </>
         )}
       </div>

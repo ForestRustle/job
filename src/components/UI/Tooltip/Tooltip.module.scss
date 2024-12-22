@@ -30,6 +30,10 @@
     margin-left: -20px;
     opacity: 0;
     transition: opacity 0.3s;
+    @include _screenMobile {
+      @include font(14px, $colorTextUnactive, 400);
+      line-height: 16.8px;
+    }
     &::before,
     &::after {
       content: '';
@@ -64,6 +68,11 @@
     transition: opacity 0.3s;
     width: 260px;
     padding: 8px 10px 8px 30.78px;
+    @include _screenMobile {
+      margin-left: -212px;
+      width: 230px;
+      padding: 8px 10px 8px 27px;
+    }
     &::before,
     &::after {
       content: '';
@@ -74,6 +83,9 @@
       height: 0;
       width: 0;
       pointer-events: none;
+      @include _screenMobile {
+        left: 212px;
+      }
     }
     &::after {
       border-bottom-color: $colorBackgroundForm;
@@ -89,5 +101,9 @@
   .biggerText {
     @include font(16px, $colorTextUnactive, 400);
     line-height: 19.2px;
+    @include _screenMobile {
+      @include font(14px, $colorTextUnactive, 400);
+      line-height: 16.8px;
+    }
   }
 }
