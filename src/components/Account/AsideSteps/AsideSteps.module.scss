@@ -85,7 +85,7 @@
   @include _screenMobile {
     font-size: 14px;
     margin-left: 16px;
-    background-color: $colorBackgroundForm;
+    background-color: transparent;
   }
 }
 
@@ -104,7 +104,7 @@
   @include _screenMobile {
     font-size: 14px;
     margin-left: 16px;
-    background-color: $colorBackgroundForm;
+    background-color: transparent;
   }
 }
 
