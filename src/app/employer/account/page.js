@@ -27,7 +27,6 @@ export default function EmployerAccount() {
   useEffect(() => {
     console.log(isLoading);
   }, [isLoading]);
-
   return (
     <main className={styles.main}>
       {!isMobile || (isMobile && !isAsideVisible) ? (

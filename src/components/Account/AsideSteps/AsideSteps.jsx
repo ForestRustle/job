@@ -11,6 +11,8 @@ import styles from './AsideSteps.module.scss';
 import ModalDeleteAccount from '@/components/modals/ModalDeleteAccount/ModalDeleteAccount';
 import ModalDeleteComplete from '@/components/modals/ModalDeleteAccount/ModalDeleteComplete';
 import ModalGoodbye from '@/components/modals/ModalDeleteAccount/ModalGoodbye';
+import { updateNavToBackPage } from '@/store/navigationSlice';
+import { linkHrefApplicantAccount, linkHrefEmployerAccount } from '@/Links';
 
 const AsideSteps = ({ onOptionClick, setCurrentStepTitle }) => {
   const dispatch = useDispatch();
@@ -118,6 +120,18 @@ const AsideSteps = ({ onOptionClick, setCurrentStepTitle }) => {
               setCurrentStepTitle(step.title);
               dispatch(setPage(step.pageIndex));
               if (onOptionClick) onOptionClick();
+              dispatch(
+                updateNavToBackPage({
+                  key: 'backPage',
+                  data: {
+                    link: mode
+                      ? linkHrefApplicantAccount
+                      : linkHrefEmployerAccount,
+                    title: 'Аккаунт',
+                    currentPageTitle: step.title,
+                  },
+                })
+              );
             }}
           >
             <h3 className={styles.stepTitle}>{step.title}</h3>

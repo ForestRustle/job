@@ -20,6 +20,10 @@
     word-wrap: break-word;
     overflow-wrap: break-word;
     white-space: normal;
+    @include _screenMobile {
+      @include font(12px, $colorTextError, 400);
+      line-height: 14.4px;
+    }
   }
   .biggerText {
     line-height: 19.2px;

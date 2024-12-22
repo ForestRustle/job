@@ -37,16 +37,6 @@ import { updateNavToBackPage } from '@/store/navigationSlice';
 
 const AboutCompany = () => {
   const dispatch = useDispatch();
-  dispatch(
-    updateNavToBackPage({
-      key: 'backPage',
-      data: {
-        link: linkHrefEmployerAccount,
-        title: 'Аккаунт',
-        currentPageTitle: 'О компании',
-      },
-    })
-  );
   const accountUserData = useSelector((state) => state.accountUser.employer);
   // useEffect(() => {
   //   dispatch(getEmployerData(useUserId('access_token')));
