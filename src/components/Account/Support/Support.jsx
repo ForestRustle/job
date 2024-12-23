@@ -1,15 +1,15 @@
-"use client";
+'use client';
 
-import React, { useState } from "react";
-import styles from "./Support.module.scss";
-import { useSelector, useDispatch } from "react-redux";
-import FormInput from "@/components/UI/Form/FormText/FormText";
-import FormButtonSend from "@/components/UI/Form/FormButtonSend/FormButtonSend";
-import { updatePageApplicant } from "@/store/accountApplicantDataSlice";
-import { updatePageEmployer } from "@/store/accountEmployerDataSlice";
-import { errorFileFormat, errorFileSize } from "@/error";
-import Notification from "@/components/UI/Notification/Notification";
-import ErrorSupport from "@/components/UI/ErrorSupport/ErrorSupport";
+import React, { useState } from 'react';
+import styles from './Support.module.scss';
+import { useSelector, useDispatch } from 'react-redux';
+import FormInput from '@/components/UI/Form/FormText/FormText';
+import FormButtonSend from '@/components/UI/Form/FormButtonSend/FormButtonSend';
+import { updatePageApplicant } from '@/store/accountApplicantDataSlice';
+import { updatePageEmployer } from '@/store/accountEmployerDataSlice';
+import { errorFileFormat, errorFileSize } from '@/error';
+import Notification from '@/components/UI/Notification/Notification';
+import ErrorSupport from '@/components/UI/ErrorSupport/ErrorSupport';
 
 const Support = () => {
   const page = useSelector((state) => state.page);
@@ -17,7 +17,7 @@ const Support = () => {
   const dispatch = useDispatch();
   const [isFileAdd, setIsFileAdd] = useState(false);
   const [addedfile, setAddedFile] = useState(null);
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState('');
   const [errors, setErrors] = useState([]);
   const [showNotification, setShowNotification] = useState(false);
 
@@ -25,8 +25,8 @@ const Support = () => {
 
   const hendleChageMessage = (e) => {
     let message = e.target.value;
-    message = message.replace(/\s{2,}/g, " ");
-    if (message.startsWith(" ")) {
+    message = message.replace(/\s{2,}/g, ' ');
+    if (message.startsWith(' ')) {
       message = message.slice(1);
     }
     if (message.length > 0) {
@@ -39,19 +39,19 @@ const Support = () => {
   const handleAddFile = (e) => {
     setShowAlertError(false);
     const file = e.target.files[0];
-    const fileChosen = document.getElementById("file-chosen");
+    const fileChosen = document.getElementById('file-chosen');
     setAddedFile(null);
 
     const validTypes = [
-      "application/pdf",
-      "application/msword",
-      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-      "image/jpeg",
-      "image/jpg",
-      "image/png",
+      'application/pdf',
+      'application/msword',
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      'image/jpeg',
+      'image/jpg',
+      'image/png',
     ];
 
-    fileChosen.textContent = "Прикрепить файл";
+    fileChosen.textContent = 'Прикрепить файл';
     if (file.size > 10 * 1024 * 1024) {
       setIsFileAdd(false);
       setShowAlertError(true);
@@ -72,8 +72,8 @@ const Support = () => {
   const hendleDelFile = () => {
     setAddedFile(null);
     setIsFileAdd(false);
-    const fileChosen = document.getElementById("file-chosen");
-    fileChosen.textContent = "Прикрепить файл";
+    const fileChosen = document.getElementById('file-chosen');
+    fileChosen.textContent = 'Прикрепить файл';
   };
 
   const validateForm = () => {
@@ -81,28 +81,28 @@ const Support = () => {
 
     const regex = /^[A-Za-zА-Яа-яЁё0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?]*$/;
     if (message && (!regex.test(message) || !/[A-Za-zА-Яа-я]/.test(message)))
-      newErrors.push("Некорректное значение в поле");
-    if (message.length < 49) newErrors.push("Введите не менее 50 символов");
-    if (message.length > 1000) newErrors.push("Введите не более 1000 символов");
+      newErrors.push('Некорректное значение в поле');
+    if (message.length < 49) newErrors.push('Введите не менее 50 символов');
+    if (message.length > 1000) newErrors.push('Введите не более 1000 символов');
 
     setErrors(newErrors);
     return newErrors.length === 0;
   };
 
   const clearState = () => {
-    const getInput = document.getElementById("input");
-    const fileChosen = document.getElementById("file-chosen");
-    setMessage("");
-    getInput.value = "";
-    fileChosen.textContent = "Прикрепить файл";
+    const getInput = document.getElementById('input');
+    const fileChosen = document.getElementById('file-chosen');
+    setMessage('');
+    getInput.value = '';
+    fileChosen.textContent = 'Прикрепить файл';
     setIsFileAdd(false);
     setAddedFile(null);
     setShowNotification(true);
   };
 
   const handleClick = () => {
-    const getInput = document.getElementById("input");
-    const fileChosen = document.getElementById("file-chosen");
+    const getInput = document.getElementById('input');
+    const fileChosen = document.getElementById('file-chosen');
 
     const isValid = validateForm();
     if (isValid) {
@@ -139,7 +139,10 @@ const Support = () => {
         </div>
       )}
       {showAlertError && (
-        <div className={styles.errorBox} onClick={() => setShowAlertError(false)}>
+        <div
+          className={styles.errorBox}
+          onClick={() => setShowAlertError(false)}
+        >
           <ErrorSupport />
         </div>
       )}
@@ -155,12 +158,12 @@ const Support = () => {
             name="support"
             minlenght="50"
             maxLength="1001"
-            rows="7"
+            rows="8"
             value={message}
             onChange={(e) => {
               let message = e.target.value;
-              message = message.replace(/\s{2,}/g, " ");
-              if (message.startsWith(" ")) {
+              message = message.replace(/\s{2,}/g, ' ');
+              if (message.startsWith(' ')) {
                 message = message.slice(1);
               }
               if (message.length > 0) {
@@ -169,7 +172,7 @@ const Support = () => {
               setMessage(message);
               validateForm();
             }}
-            className={errors.length > 0 ? styles.errorInput : ""}
+            className={errors.length > 0 ? styles.errorInput : ''}
           />
           {errors.length > 0 && <p className={styles.error}>{errors[0]}</p>}
         </div>
@@ -197,7 +200,7 @@ const Support = () => {
                 onClick={hendleDelFile}
               />
             ) : (
-              "pdf, doc, docx, jpeg, jpg, png, не более 10 Мб"
+              'pdf, doc, docx, jpeg, jpg, png, не более 10 Мб'
             )}
           </p>
         </div>
