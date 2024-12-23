@@ -18,6 +18,7 @@ import { addBackLink } from '@/helpers/addBackLinkToNavigationSlice';
 import { linkHrefVacanciesFilter } from '@/Links';
 import { useCookie } from '@/hooks/useCookie';
 import { useRouter } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 
 export default function FilterVacancy() {
   const dispatch = useDispatch();
@@ -29,13 +30,10 @@ export default function FilterVacancy() {
   const n = 5;
   const router = useRouter();
   // useEffect(() => {
-  //   if (useCookie('user_mode') === 'applicant') {
-  //     router.push('/vacancies/filter');
-  //   }
-  //   if (useCookie('user_mode') === 'employer') {
+  //   if (useCookie('user_mode') === 'employer' && useCookie('access_token')) {
   //     router.push('/resumes');
   //   }
-  // }, [useCookie('user_mode')]);
+  // }, [useCookie('user_mode'), useCookie('access_token')]);
   // useEffect(() => {
   //   // Этот запрос для авторизованного пользователя
   //   dispatch(getVacanciesListForApplicant());

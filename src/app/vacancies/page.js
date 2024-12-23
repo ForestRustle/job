@@ -32,13 +32,10 @@ export default function SearchVacancy() {
 
   const router = useRouter();
   // useEffect(() => {
-  //   if (useCookie('user_mode') === 'applicant') {
-  //     router.push('/vacancies');
-  //   }
-  //   if (useCookie('user_mode') === 'employer') {
+  //   if (useCookie('user_mode') === 'employer' && useCookie('access_token')) {
   //     router.push('/resumes');
   //   }
-  // }, [useCookie('user_mode')]);
+  // }, [useCookie('user_mode'), useCookie('access_token')]);
 
   useEffect(() => {
     // Получаем все реакции пользователя

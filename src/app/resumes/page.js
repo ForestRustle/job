@@ -35,13 +35,10 @@ export default function SearchResume() {
   // const dataResume = useSelector((state) => state.resume.resume);
   const router = useRouter();
   // useEffect(() => {
-  //   if (useCookie('user_mode') === 'applicant') {
+  //   if (!useCookie('access_token') || useCookie('user_mode') === 'applicant') {
   //     router.push('/vacancies');
   //   }
-  //   if (useCookie('user_mode') === 'employer') {
-  //     router.push('/resumes');
-  //   }
-  // }, [useCookie('user_mode')]);
+  // }, [useCookie('user_mode'), useCookie('access_token')]);
 
   useEffect(() => {
     dispatch(getReactionList());
