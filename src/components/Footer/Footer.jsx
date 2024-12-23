@@ -49,7 +49,7 @@ const Footer = () => {
   };
   const clickAccount = () => {
     if (useCookie('access_token')) {
-      mode
+      useCookie('user_mode') === 'applicant'
         ? router.push(linkHrefApplicantAccount)
         : router.push(linkHrefEmployerAccount);
     } else {
@@ -59,7 +59,7 @@ const Footer = () => {
   };
   const clickChat = () => {
     if (useCookie('access_token')) {
-      mode
+      useCookie('user_mode') === 'applicant'
         ? router.push(linkHrefApplicantChat)
         : router.push(linkHrefEmployerChat);
     } else {

@@ -16,6 +16,8 @@ import VacancyDescriptionSkeleton from '@/components/UI/CardSkeletons/vacancyDes
 import VacancieDescription from '@/components/UI/Descriptions/VacancieDescription/VacancieDescription';
 import { addBackLink } from '@/helpers/addBackLinkToNavigationSlice';
 import { linkHrefVacanciesFilter } from '@/Links';
+import { useCookie } from '@/hooks/useCookie';
+import { useRouter } from 'next/navigation';
 
 export default function FilterVacancy() {
   const dispatch = useDispatch();
@@ -25,7 +27,15 @@ export default function FilterVacancy() {
 
   const currentCardId = useSelector((state) => state.favPage.currentId);
   const n = 5;
-
+  const router = useRouter();
+  // useEffect(() => {
+  //   if (useCookie('user_mode') === 'applicant') {
+  //     router.push('/vacancies/filter');
+  //   }
+  //   if (useCookie('user_mode') === 'employer') {
+  //     router.push('/resumes');
+  //   }
+  // }, [useCookie('user_mode')]);
   // useEffect(() => {
   //   // Этот запрос для авторизованного пользователя
   //   dispatch(getVacanciesListForApplicant());
