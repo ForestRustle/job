@@ -10,6 +10,7 @@ import { switchToAutorization } from '@/store/authorizationSlice';
 import { addAddress } from '@/store/addressSlice';
 import Cookies from 'js-cookie';
 import { useCookie } from '@/hooks/useCookie';
+import { getResumeList } from '@/store/API/resumeSlice';
 
 const UserMode = () => {
   const userData = useSelector((state) => {
@@ -48,6 +49,7 @@ const UserMode = () => {
       });
       dispatch(switchToEmployer());
       dispatch(switchToAutorization());
+      dispatch(getResumeList());
     }
   }, [userData.applicant.user.email, userData.employer.user.email, user_id]);
 
