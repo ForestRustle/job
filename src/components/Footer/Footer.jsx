@@ -1,5 +1,4 @@
 'use client';
-import Image from 'next/image';
 import Link from 'next/link';
 import { useDispatch, useSelector } from 'react-redux';
 import styles from './Footer.module.scss';
@@ -15,6 +14,10 @@ import {
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 import { showModalLog } from '@/store/modalSlice';
 import { useCookie } from '@/hooks/useCookie';
+import { switchToFalseKeys } from '@/store/API/autorizationAndRegistrationSlice';
+import { disableAutorization } from '@/store/authorizationSlice';
+import { switchToApplicant, switchToEmployer } from '@/store/modeSlice';
+import Cookies from 'js-cookie';
 
 const Footer = () => {
   const router = useRouter();
