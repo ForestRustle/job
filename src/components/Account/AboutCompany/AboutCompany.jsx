@@ -34,6 +34,10 @@ import { useDispatch, useSelector } from 'react-redux';
 import FormText from '@/components/UI/Form/FormText/FormText';
 import { linkHrefEmployerAccount } from '@/Links';
 import { updateNavToBackPage } from '@/store/navigationSlice';
+import {
+  useDivideIntoInputText,
+  useDivideIntoParagraphs,
+} from '@/hooks/useDivideIntoParagraphs';
 
 const AboutCompany = () => {
   const dispatch = useDispatch();
@@ -60,7 +64,7 @@ const AboutCompany = () => {
     logo: accountUserData.logo || null,
     legal_address: accountUserData.legal_address || null,
     url: accountUserData.url || null,
-    description: accountUserData.description || null,
+    description: useDivideIntoInputText(accountUserData.description) || null,
     user: {
       email: accountUserData.user.email || null,
       phone: accountUserData.user.phone || null,
@@ -75,7 +79,7 @@ const AboutCompany = () => {
         logo: accountUserData.logo,
         legal_address: accountUserData.legal_address,
         url: accountUserData.url,
-        description: accountUserData.description,
+        description: useDivideIntoInputText(accountUserData.description),
         user: {
           email: accountUserData.user.email,
           phone: accountUserData.user.phone,
@@ -219,7 +223,18 @@ const AboutCompany = () => {
       dispatch(
         patchEmployerData({
           user_id: useUserId('access_token'),
-          data: formData,
+          data: {
+            company_name: formData.company_name,
+            tux_number: formData.tux_number,
+            logo: formData.logo,
+            legal_address: formData.legal_address,
+            url: formData.url,
+            description: useDivideIntoParagraphs(formData.description.trim()),
+            user: {
+              email: formData.user.email,
+              phone: formData.user.phone,
+            },
+          },
           logo: formData.logo,
         })
       );
@@ -402,7 +417,8 @@ const AboutCompany = () => {
                 onChange={handleChange}
                 rows={7}
                 name="description"
-                value={formData.description}
+                value={useDivideIntoInputText(formData.description)}
+                // value={formData.description}
                 id="description"
                 label="Описание компании"
                 inputName="description"

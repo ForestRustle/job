@@ -35,13 +35,13 @@ const UserMode = () => {
     }
   }, [keys]);
 
-  useEffect(() => {
-    if (useCookie('user_mode') === 'applicant') {
-      router.push('/vacancies');
-    } else {
-      router.push('/resumes');
-    }
-  }, [useCookie('user_mode')]);
+  // useEffect(() => {
+  //   if (useCookie('user_mode') === 'applicant') {
+  //     router.push('/vacancies');
+  //   } else {
+  //     router.push('/resumes');
+  //   }
+  // }, [useCookie('user_mode')]);
 
   useEffect(() => {
     if (userData.applicant.user.email) {
