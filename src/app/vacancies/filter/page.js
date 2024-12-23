@@ -1,24 +1,26 @@
-'use client';
-import styles from './page.module.scss';
-import Sorter from '@/components/UI/Sorter/Sorter';
-import ResponseModalForEmployer from '@/components/Response/ResponseModalForEmployer/ResponseModalForEmployer';
-import Filter from '@/components/UI/Filter/Filter';
-import { useEffect, useState } from 'react';
-import EmployerCard from '@/components/UI/EmployerCard/EmployerCard';
+"use client";
+import styles from "./page.module.scss";
+import Sorter from "@/components/UI/Sorter/Sorter";
+import ResponseModalForEmployer from "@/components/Response/ResponseModalForEmployer/ResponseModalForEmployer";
+import Filter from "@/components/UI/Filter/Filter";
+import { useEffect, useState } from "react";
+import EmployerCard from "@/components/UI/EmployerCard/EmployerCard";
 import {
   getVacanciesListForApplicant,
   getVacancyForApplicant,
   setIsLoading,
-} from '@/store/API/vacanciesSlice';
-import { useDispatch, useSelector } from 'react-redux';
-import VacansyCardSkeleton from '@/components/UI/CardSkeletons/vacancyCardSkeletons';
-import VacancyDescriptionSkeleton from '@/components/UI/CardSkeletons/vacancyDescriptionSkeletons';
-import VacancieDescription from '@/components/UI/Descriptions/VacancieDescription/VacancieDescription';
-import { addBackLink } from '@/helpers/addBackLinkToNavigationSlice';
-import { linkHrefVacanciesFilter } from '@/Links';
+} from "@/store/API/vacanciesSlice";
+import { useDispatch, useSelector } from "react-redux";
+import VacansyCardSkeleton from "@/components/UI/CardSkeletons/vacancyCardSkeletons";
+import VacancyDescriptionSkeleton from "@/components/UI/CardSkeletons/vacancyDescriptionSkeletons";
+import VacancieDescription from "@/components/UI/Descriptions/VacancieDescription/VacancieDescription";
+import { addBackLink } from "@/helpers/addBackLinkToNavigationSlice";
+import { linkHrefVacanciesFilter } from "@/Links";
+import FilterPage from "@/components/FilterPage/FilterPage";
 
 export default function FilterVacancy() {
   const dispatch = useDispatch();
+  const [isMobile, setIsMobile] = useState(false);
   const [showResponseModal, setShowResponseModal] = useState(false);
   const isRender = useSelector((state) => state.favPage.isRender);
   const isLoading = useSelector((state) => state.vacancies.isLoading);
@@ -37,6 +39,14 @@ export default function FilterVacancy() {
   // useEffect(() => {
   //   dispatch(getVacancyForApplicant(currentCardId));
   // }, [currentCardId]);
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 580);
+    };
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
 
   // !запрос первой карты
   const list = useSelector((state) => state.vacancies.vacanciesList);
@@ -54,6 +64,9 @@ export default function FilterVacancy() {
   useEffect(() => {
     console.log(vacanciesList);
   }, [isRender]);
+  if (isMobile) {
+    return <FilterPage forVacancy={true} />;
+  }
   return (
     <main className={styles.main}>
       <div className={styles.sorter}>
@@ -71,7 +84,7 @@ export default function FilterVacancy() {
                       <EmployerCard key={item.id} index={index} item={item} />
                     );
                   })
-                : ''}
+                : ""}
             </>
           )}
         </aside>
@@ -85,13 +98,13 @@ export default function FilterVacancy() {
                   addBackLink={() =>
                     addBackLink(
                       linkHrefVacanciesFilter,
-                      'Фильтр вакансий',
-                      'О компании/Вакансии компании'
+                      "Фильтр вакансий",
+                      "О компании/Вакансии компании"
                     )
                   }
                 />
               ) : (
-                ''
+                ""
               )}
             </>
           )}
