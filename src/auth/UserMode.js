@@ -1,6 +1,7 @@
 import { useUserId } from '@/hooks/useUserId';
 import { useDispatch, useSelector } from 'react-redux';
 import { useRef, useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import {
   getApplicantData,
   getEmployerData,
@@ -10,8 +11,11 @@ import { switchToAutorization } from '@/store/authorizationSlice';
 import { addAddress } from '@/store/addressSlice';
 import Cookies from 'js-cookie';
 import { useCookie } from '@/hooks/useCookie';
+import { getResumeList } from '@/store/API/resumeSlice';
+import { switchToFalseKeys } from '@/store/API/autorizationAndRegistrationSlice';
 
 const UserMode = () => {
+  const router = useRouter();
   const userData = useSelector((state) => {
     return state.accountUser;
   });
@@ -26,9 +30,18 @@ const UserMode = () => {
     if (keys) {
       if (useCookie('access_token')) {
         setUserId(useUserId('access_token'));
+        dispatch(switchToFalseKeys());
       }
     }
   }, [keys]);
+
+  // useEffect(() => {
+  //   if (useCookie('user_mode') === 'applicant') {
+  //     router.push('/vacancies');
+  //   } else {
+  //     router.push('/resumes');
+  //   }
+  // }, [useCookie('user_mode')]);
 
   useEffect(() => {
     if (userData.applicant.user.email) {
@@ -48,6 +61,7 @@ const UserMode = () => {
       });
       dispatch(switchToEmployer());
       dispatch(switchToAutorization());
+      dispatch(getResumeList());
     }
   }, [userData.applicant.user.email, userData.employer.user.email, user_id]);
 

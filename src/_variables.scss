@@ -5,6 +5,7 @@ $font: 'Fira Sans', sans-serif;
 $colorBackground: #f5f6fd;
 $colorBackgroundGrey: rgba(159, 161, 171, 1);
 $colorBackgroundError: #fbe9e9;
+$colorBackgroundFooter: #5c75ce;
 
 $colorBackgroundForm: #ffffff;
 
@@ -12,9 +13,9 @@ $colorIconBackground: #d7e0f9;
 $colorIconBackgroundActive: #5c75ce;
 
 $colorShadowCards: #5c75ce26;
-$colorShadowCardsSkeleton: #43464E1A;
+$colorShadowCardsSkeleton: #43464e1a;
 
-$colorSceletonItem: #E7EDFF;
+$colorSceletonItem: #e7edff;
 
 // в резюме и т.д. цвета боковой панели, так же есть при заполенении форм
 $colorItemActive: #d7e0f9;
@@ -22,7 +23,7 @@ $colorItem: #ffffff;
 $colorItemOnHover: #f4f7ff;
 $colorItemBorder: #5c75ce;
 
-//  цвета заполняющегося столбика в боковой панели 
+//  цвета заполняющегося столбика в боковой панели
 $colorCircleActive: #5c75ce;
 $colorCircle: #9fa1ab;
 
@@ -36,8 +37,7 @@ $colorTextChecked: #4756a1;
 $colorTextError: #d42727;
 $colorTextSuccess: #0ca64a;
 $colorTextLight: #ffffff;
-$colorTextMessage: #606E80;
-
+$colorTextMessage: #606e80;
 
 // поля ввода информации
 $colorInput: #f4f7ff;
@@ -95,4 +95,3 @@ $colorArrow: #404b5a;
 
 $borderBlur: rgba(92, 117, 206, 0.15);
 $borderBlurActive: rgba(92, 117, 206, 0.3);
-

@@ -42,11 +42,13 @@
       flex-direction: row;
       align-content: flex-start;
       justify-content: flex-start;
+      flex-wrap: wrap;
       gap: 12px;
       width: 100%;
     }
     .deleteBox {
-      display: none;
+      display: flex;
+      @include flex(row, center, center);
       @include _screenMobile {
         display: flex;
         flex-direction: column;
@@ -66,7 +68,7 @@
       flex-direction: row;
       align-content: center;
       gap: 12px;
-
+      flex-wrap: wrap;
       @include _screenMobile {
         gap: 8px;
         flex-direction: column;

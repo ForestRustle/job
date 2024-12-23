@@ -11,6 +11,8 @@ import { setCurrentId } from '@/store/applicantCardSlice';
 import ResumeCardSkeleton from '@/components/UI/CardSkeletons/resumeCardSkeletons';
 import ResumeDescriptionSkeleton from '@/components/UI/CardSkeletons/resumeDescriptionSkeletons';
 import { getReactionList } from '@/store/API/reactionSlice';
+import { useCookie } from '@/hooks/useCookie';
+import { useRouter } from 'next/navigation';
 
 export default function SearchResume() {
   const dispatch = useDispatch();
@@ -31,6 +33,15 @@ export default function SearchResume() {
   const isRender = useSelector((state) => state.resumeCard.isRender); //resumeCard
   const n = 5;
   // const dataResume = useSelector((state) => state.resume.resume);
+  const router = useRouter();
+  // useEffect(() => {
+  //   if (useCookie('user_mode') === 'applicant') {
+  //     router.push('/vacancies');
+  //   }
+  //   if (useCookie('user_mode') === 'employer') {
+  //     router.push('/resumes');
+  //   }
+  // }, [useCookie('user_mode')]);
 
   useEffect(() => {
     dispatch(getReactionList());

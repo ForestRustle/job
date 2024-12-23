@@ -208,7 +208,7 @@ function FormInput({
         <label
           htmlFor={id}
           className={
-            disabled
+            disabled && inputValue.length === 0
               ? `${styles.label} ${styles.disabled} ${
                   forModalSign && styles.labelModal
                 }`
