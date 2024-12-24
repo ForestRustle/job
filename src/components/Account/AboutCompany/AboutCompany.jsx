@@ -300,18 +300,19 @@ const AboutCompany = () => {
               )}
             </div>
             <div className={styles.formGroup}>
-              <label className={styles.formLabel}>
-                Налоговый номер компании
-              </label>
-              <input
+              <FormInput
                 className={`${styles.formInput} ${
-                  showErrors && errors.tux_number ? styles.errorBorder : ''
+                  showErrors && errors.url ? styles.errorBorder : ''
                 }`}
+                id="tux_number"
+                label="Налоговый номер компании"
+                type="text"
+                disabled={true}
+                inputName="tux_number"
                 value={formData.tux_number}
                 onChange={handleChange}
-                name="tux_number"
-                disabled
               />
+
               {showErrors && errors.tux_number && (
                 <ErrorMessage
                   text={

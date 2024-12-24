@@ -65,7 +65,7 @@
     &:disabled {
       background-color: $colorInputDisabled;
       border: 0.5px solid $colorInputDisabled;
-      // color: $colorTextUnactive;
+      color: $colorText;
     }
   }
   .inputModal {
