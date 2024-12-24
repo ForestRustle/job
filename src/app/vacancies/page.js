@@ -114,6 +114,7 @@ export default function SearchVacancy() {
             </>
           )}
         </div>
+
         {/* <button onClick={() => setShowResponseModal(true)}>
           SearchVacancy
         </button>
