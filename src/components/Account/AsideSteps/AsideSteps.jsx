@@ -45,7 +45,7 @@ const AsideSteps = ({ onOptionClick, setCurrentStepTitle }) => {
     : [
         {
           title: 'О компании',
-          subtitle: 'Информация о компании',
+          subtitle: 'Общая информация, логотип',
           pageIndex: 0,
         },
         {
