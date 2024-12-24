@@ -7,9 +7,10 @@ import FormInput from '@/components/UI/Form/FormText/FormText';
 import FormButtonSend from '@/components/UI/Form/FormButtonSend/FormButtonSend';
 import { updatePageApplicant } from '@/store/accountApplicantDataSlice';
 import { updatePageEmployer } from '@/store/accountEmployerDataSlice';
-import { errorFileFormat, errorFileSize } from '@/error';
 import Notification from '@/components/UI/Notification/Notification';
 import ErrorSupport from '@/components/UI/ErrorSupport/ErrorSupport';
+import { useCookie } from '@/hooks/useCookie'; 
+import { errorFileFormat, errorFileSize } from '@/error';
 
 const Support = () => {
   const page = useSelector((state) => state.page);
@@ -20,12 +21,14 @@ const Support = () => {
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState([]);
   const [showNotification, setShowNotification] = useState(false);
-
   const [showAlertError, setShowAlertError] = useState(false);
+
+  // Получаем токен через useCookie
+  const accessToken = useCookie('access_token');
 
   const hendleChageMessage = (e) => {
     let message = e.target.value;
-    message = message.replace(/\s{2,}/g, ' ');
+    message = message.replace(/\s{2,}/g, ' '); 
     if (message.startsWith(' ')) {
       message = message.slice(1);
     }
@@ -52,15 +55,19 @@ const Support = () => {
     ];
 
     fileChosen.textContent = 'Прикрепить файл';
-    if (file.size > 10 * 1024 * 1024) {
+
+    // Используем errorFileSize
+    if (file.size > 10 * 1024 * 1024) { // 10 MB
       setIsFileAdd(false);
       setShowAlertError(true);
+      setErrors([errorFileSize]);  // Ошибка размера файла
       return;
     }
+    // Используем errorFileFormat
     if (!validTypes.includes(file.type)) {
-      console.log(Boolean(validTypes.includes(file.type)));
       setIsFileAdd(false);
       setShowAlertError(true);
+      setErrors([errorFileFormat]);  // Ошибка формата файла
       return;
     } else {
       setIsFileAdd(true);
@@ -100,29 +107,60 @@ const Support = () => {
     setShowNotification(true);
   };
 
-  const handleClick = () => {
-    const getInput = document.getElementById('input');
-    const fileChosen = document.getElementById('file-chosen');
+  const sendSupportMessage = async (supportData) => {
+    try {
+      const formData = new FormData();
+      formData.append('message', supportData.message);
+      if (supportData.file) {
+        formData.append('file', supportData.file);
+      }
 
+      // Логика с использованием токена
+      if (!accessToken) {
+        throw new Error('Токен не найден');
+      }
+
+      const response = await fetch('https://api.test.job.akatosphere.ru/support-messages/', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+        },
+        body: formData,
+      });
+
+      if (!response.ok) {
+        throw new Error('Ошибка при отправке сообщения');
+      }
+
+      return await response.json();
+    } catch (error) {
+      setErrors(['Ошибка при отправке сообщения. Попробуйте позже.']);
+      setShowAlertError(true);
+      throw error;
+    }
+  };
+
+  const handleClick = async () => {
     const isValid = validateForm();
     if (isValid) {
-      //добавить сохранение данных в разные слайсы в зависимости от пользователя(employer/applicant) и очистить стэйт
-      if (mode) {
-        dispatch(
-          updatePageApplicant(3, {
-            message,
-            file: addedfile,
-          })
-        );
+      try {
+        const supportData = {
+          message,
+          file: addedfile,
+        };
+
+        await sendSupportMessage(supportData);
+
+        if (mode) {
+          dispatch(updatePageApplicant(3, supportData));
+        } else {
+          dispatch(updatePageEmployer(4, supportData));
+        }
+
         clearState();
-      } else {
-        dispatch(
-          updatePageEmployer(4, {
-            message,
-            file: addedfile,
-          })
-        );
-        clearState();
+      } catch (error) {
+        setErrors(['Ошибка при отправке сообщения. Попробуйте позже.']);
+        setShowAlertError(true);
       }
     }
     return isValid;
@@ -139,10 +177,7 @@ const Support = () => {
         </div>
       )}
       {showAlertError && (
-        <div
-          className={styles.errorBox}
-          onClick={() => setShowAlertError(false)}
-        >
+        <div className={styles.errorBox} onClick={() => setShowAlertError(false)}>
           <ErrorSupport />
         </div>
       )}
@@ -160,18 +195,7 @@ const Support = () => {
             maxLength="1001"
             rows="8"
             value={message}
-            onChange={(e) => {
-              let message = e.target.value;
-              message = message.replace(/\s{2,}/g, ' ');
-              if (message.startsWith(' ')) {
-                message = message.slice(1);
-              }
-              if (message.length > 0) {
-                message = message[0].toUpperCase() + message.slice(1);
-              }
-              setMessage(message);
-              validateForm();
-            }}
+            onChange={hendleChageMessage}
             className={errors.length > 0 ? styles.errorInput : ''}
           />
           {errors.length > 0 && <p className={styles.error}>{errors[0]}</p>}
@@ -183,7 +207,7 @@ const Support = () => {
             id="add-button"
             hidden
             accept=".jpeg, .png, .pdf, .doc, .docx, .jpg"
-            onChange={(e) => handleAddFile(e)}
+            onChange={handleAddFile}
           />
           <label
             htmlFor="add-button"
