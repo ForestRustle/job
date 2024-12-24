@@ -12,6 +12,26 @@ const getDeclension = (count, isVacancy) => {
   }
 };
 
+function getYearsDeclension(number) {
+  const lastDigit = number % 10;
+  const lastTwoDigits = number % 100;
+
+  if (lastTwoDigits >= 11 && lastTwoDigits <= 14) {
+    return "лет";
+  }
+
+  if (lastDigit === 1) {
+    return "год";
+  }
+
+  if (lastDigit >= 2 && lastDigit <= 4) {
+    return "года";
+  }
+
+  return "лет";
+}
+
+
 const Sorter = ({ forResume = false, forVacancy = false, count = 0 }) => {
   const filters = forResume
     ? ["Зарплата", "График", "Формат", "Образование"]
@@ -61,38 +81,33 @@ const Sorter = ({ forResume = false, forVacancy = false, count = 0 }) => {
   const filterRefs = useRef(filters.map(() => React.createRef()));
   const sortMenuRef = useRef(null);
 
+
   const getFilterLabel = (filter) => {
     switch (filter) {
       case "Зарплата":
         return selectedFilters.salaryFrom 
-          ? `От ${selectedFilters.salaryFrom}₽`
+          ? `от ${selectedFilters.salaryFrom}`
           : filter;
-      case "Опыт":
-        if (selectedFilters.experienceFrom || selectedFilters.experienceTo) {
-          const from = selectedFilters.experienceFrom ? `от ${selectedFilters.experienceFrom}` : '';
-          const to = selectedFilters.experienceTo ? `до ${selectedFilters.experienceTo}` : '';
-          return `${from}${from && to ? ' ' : ''}${to}`;
-        }
-        return filter;
+          case "Опыт":
+            if (selectedFilters.experienceFrom || selectedFilters.experienceTo) {
+              const from = selectedFilters.experienceFrom 
+                ? `от ${selectedFilters.experienceFrom} ${getYearsDeclension(Number(selectedFilters.experienceFrom))}` 
+                : '';
+              const to = selectedFilters.experienceTo 
+                ? `до ${selectedFilters.experienceTo} ${getYearsDeclension(Number(selectedFilters.experienceTo))}` 
+                : '';
+              return `${from}${from && to ? ' ' : ''}${to}`;
+            }
+            return filter;                              
       case "Формат":
-        if (Array.isArray(selectedFilters.format) && selectedFilters.format.length > 0) {
-          return selectedFilters.format.join(', ');
-        }
-        return filter;
       case "График":
-        if (Array.isArray(selectedFilters.schedule) && selectedFilters.schedule.length > 0) {
-          return selectedFilters.schedule.join(', ');
-        }
-        return filter;
       case "Образование":
-        if (Array.isArray(selectedFilters.education) && selectedFilters.education.length > 0) {
-          return selectedFilters.education.join(', ');
-        }
         return filter;
       default:
         return filter;
     }
   };
+  
 
   const isFilterActive = (filter) => {
     switch (filter) {
@@ -111,6 +126,29 @@ const Sorter = ({ forResume = false, forVacancy = false, count = 0 }) => {
     }
   };
 
+  const formatSalary = (value) => {
+
+    const rawValue = value.replace(/\D/g, '');
+
+    return rawValue.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  };
+  
+  const handleSalaryChange = (e) => {
+
+    let value = e.target.value.replace(/\D/g, ''); 
+
+    if (value.length > 6) {
+      value = value.slice(0, 6);
+    }
+
+    const formattedValue = formatSalary(value);
+
+    setSelectedFilters((prev) => ({
+      ...prev,
+      salaryFrom: formattedValue,
+    }));
+  };
+
   const toggleFilter = (filter) => {
     setShowFilter(showFilter === filter ? null : filter);
   };
@@ -124,9 +162,8 @@ const Sorter = ({ forResume = false, forVacancy = false, count = 0 }) => {
     setShowSortMenu(false);
   };
 
-  const getSortLabel = () => {
-    const option = sortingOptions.find(opt => opt.value === sortOption);
-    return option ? option.label : "Сортировка";
+const getSortLabel = () => {
+    return "Сортировка";
   };
 
   const applyFilter = (filter, value) => {
@@ -138,6 +175,8 @@ const Sorter = ({ forResume = false, forVacancy = false, count = 0 }) => {
     setSelectedFilters({});
     setSortOption("date");
   };
+
+  
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -176,69 +215,83 @@ const Sorter = ({ forResume = false, forVacancy = false, count = 0 }) => {
               <div key={filter} className={styles.filterItem} ref={filterRefs.current[index]}>
                 <button 
                   onClick={() => toggleFilter(filter)}
-                  className={isFilterActive(filter) ? styles.active : ''}
+                  className={`${styles.filterButton} ${isFilterActive(filter) ? styles.active : ''}`}
                 >
                   {getFilterLabel(filter)}
                 </button>
                 {showFilter === filter && (
                   <div className={styles.dropdown} onClick={(e) => e.stopPropagation()}>
-                    {filter === "Зарплата" && (
-                      <div className={styles.salaryFilter}>
-                        <label>
-                          От:
-                          <input
-                            type="number"
-                            min="0"
-                            placeholder="Минимальная зарплата в ₽"
-                            value={selectedFilters.salaryFrom || ''}
-                            onChange={(e) =>
-                              setSelectedFilters((prev) => ({
-                                ...prev,
-                                salaryFrom: e.target.value,
-                              }))
-                            }
-                          />
-                        </label>
-                        <button onClick={() => applyFilter("Зарплата", selectedFilters.salaryFrom)}>
-                          Применить
-                        </button>
-                      </div>
-                    )}
-                    {filter === "Опыт" && (
-                      <div className={styles.experienceFilter}>
-                        <label>
-                          От:
-                          <input
-                            type="number"
-                            placeholder="лет"
-                            value={selectedFilters.experienceFrom || ''}
-                            onChange={(e) =>
-                              setSelectedFilters((prev) => ({
-                                ...prev,
-                                experienceFrom: e.target.value,
-                              }))
-                            }
-                          />
-                        </label>
-                        <label>
-                          До:
-                          <input
-                            type="number"
-                            placeholder="лет"
-                            value={selectedFilters.experienceTo || ''}
-                            onChange={(e) =>
-                              setSelectedFilters((prev) => ({
-                                ...prev,
-                                experienceTo: e.target.value,
-                              }))
-                            }
-                          />
-                        </label>
-                        <button onClick={() => applyFilter("Опыт", { from: selectedFilters.experienceFrom, to: selectedFilters.experienceTo })}>
-                          Применить
-                        </button>
-                      </div>
-                    )}
+            {filter === "Зарплата" && (
+              <div className={styles.salaryFilter}>
+                <label>
+                  <input
+                    type="text"
+                    placeholder="от, ₽"
+                    value={selectedFilters.salaryFrom || ''}
+                    onChange={handleSalaryChange}
+                  />
+                </label>
+                <button
+                  onClick={() => applyFilter("Зарплата", selectedFilters.salaryFrom)}
+                  className={styles.applyButtonSal}
+                >
+                  Применить
+                </button>
+              </div>
+            )}
+              {filter === "Опыт" && (
+                <div className={styles.experienceFilter}>
+                  <div className={styles.inputsContainer}>
+                  <label>
+  <input
+    type="number"
+    placeholder="от"
+    value={selectedFilters.experienceFrom || ''}
+    onChange={(e) => {
+      const value = parseInt(e.target.value, 10);
+      if (value >= 0 && value <= 99) {
+        setSelectedFilters((prev) => ({
+          ...prev,
+          experienceFrom: value,
+        }));
+      }
+    }}
+    className={styles.numberInput}
+    min="0"
+    max="99"
+  />
+</label>
+<label>
+  <input
+    type="number"
+    placeholder="до, лет"
+    value={selectedFilters.experienceTo || ''}
+    onChange={(e) => {
+      const value = parseInt(e.target.value, 10);
+      if (value >= 0 && value <= 99) {
+        setSelectedFilters((prev) => ({
+          ...prev,
+          experienceTo: value,
+        }));
+      }
+    }}
+    className={styles.numberInput}
+    min="0"
+    max="99"
+  />
+</label>
+
+                  </div>
+                  <button
+                  onClick={() =>
+                    applyFilter("Опыт", { from: selectedFilters.experienceFrom, to: selectedFilters.experienceTo })
+                  }
+                  className={styles.applyButtonExp}
+                >
+                  Применить
+                </button>
+                </div>
+              )}
                     {filter === "Формат" && (
                       <div className={styles.checkboxFilter}>
                         {formatOptions.map((option) => (

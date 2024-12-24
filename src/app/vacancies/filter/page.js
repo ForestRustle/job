@@ -18,10 +18,11 @@ import { addBackLink } from '@/helpers/addBackLinkToNavigationSlice';
 import { linkHrefVacanciesFilter } from '@/Links';
 import { useCookie } from '@/hooks/useCookie';
 import { useRouter } from 'next/navigation';
-import { useRouter } from 'next/navigation';
+import FilterPage from '@/components/FilterPage/FilterPage';
 
 export default function FilterVacancy() {
   const dispatch = useDispatch();
+  const [isMobile, setIsMobile] = useState(false);
   const [showResponseModal, setShowResponseModal] = useState(false);
   const isRender = useSelector((state) => state.favPage.isRender);
   const isLoading = useSelector((state) => state.vacancies.isLoading);
@@ -45,6 +46,14 @@ export default function FilterVacancy() {
   // useEffect(() => {
   //   dispatch(getVacancyForApplicant(currentCardId));
   // }, [currentCardId]);
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 580);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   // !запрос первой карты
   const list = useSelector((state) => state.vacancies.vacanciesList);
@@ -62,6 +71,9 @@ export default function FilterVacancy() {
   useEffect(() => {
     console.log(vacanciesList);
   }, [isRender]);
+  if (isMobile) {
+    return <FilterPage forVacancy={true} />;
+  }
   return (
     <main className={styles.main}>
       <div className={styles.sorter}>
