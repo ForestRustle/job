@@ -1,0 +1,116 @@
+@import "@/variables";
+@import "@/template";
+.filterPage {
+  width: 100%;
+  height: 100%;
+  background-color: $colorBackgroundForm;
+}
+
+.filterHeader {
+  padding: 16px 20px;
+  background-color: $colorBackground;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.filterTitle {
+  color: $colorText;
+
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.closeButton {
+  color: $colorArrow;
+  padding: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.filterContent {
+  background-color: $colorBackgroundForm;
+  padding: 36px 20px;
+}
+.filterReset {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .reset {
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: #0040e3;
+    font-size: 14px;
+    font-weight: 400;
+  }
+}
+
+.filterSection {
+  margin-bottom: 20px;
+  background-color: $colorBackgroundForm;
+}
+
+.filterLabel {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 400;
+  font-size: 14px;
+  color: $colorText;
+}
+
+.filterInput {
+  width: 320px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  height: 46px;
+  font-weight: 400;
+  outline: none;
+
+  background-color: $colorItemOnHover;
+  color: $colorText;
+  &:hover {
+    border: 0.5px solid $colorButtonBorder;
+  }
+  &:disabled {
+    background-color: $colorInputDisabled;
+  }
+  &::placeholder {
+    color: #7f7f7f;
+  }
+}
+
+.filterActions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 28px 0;
+  width: 320px;
+}
+
+.applyButton {
+  width: 100%;
+  padding: 12px 24px;
+
+  border: none;
+  border-radius: 10px;
+  font-weight: 400;
+  font-size: 14px;
+  text-align: center;
+  cursor: pointer;
+  display: block;
+  text-decoration: none;
+}
+.applyButton:first-child {
+  color: #ffffff;
+  background-color: $colorInputBorderActive;
+}
+.applyButton:last-child {
+  border: 0.5px solid $colorButtonBorder;
+  background-color: $colorInput;
+  color: $colorText;
+}
