@@ -3,7 +3,7 @@ import usePreventScroll from "../../../hooks/usePreventScroll";
 import styles from "./FirstModalForAccount.module.scss";
 import { useDispatch, useSelector } from "react-redux";
 import { postReaction } from "@/store/API/reactionSlice";
-import { getChat } from "@/store/API/chatsSlice";
+import { postChatMessage } from "@/store/API/chatsSlice";
 import { useUserId } from "@/hooks/useUserId";
 import { setIdForReaction } from "@/store/favPageSlice";
 
@@ -13,8 +13,10 @@ const FirstModalForAccount = ({ onSubmit, onClose }) => {
   const [coverLetter, setCoverLetter] = useState("");
   const vacansyId = useSelector(state => state.favPage.idForReaction);
   const reaction = useSelector(state => state.reaction.reaction);
-  console.log(reaction);
-  console.log(vacansyId);
+  const employerId = useSelector((state) => state.vacancies.vacancy.employer.user);
+  // console.log(employerId);
+  // console.log(reaction);
+  // console.log(vacansyId);
   const userData = useSelector((state) => {
     return state.accountUser.applicant;
   });
@@ -23,25 +25,26 @@ const FirstModalForAccount = ({ onSubmit, onClose }) => {
   // console.log(chat);
 
   const handleCancel = (onClose) => {
-    onClose();
+    onClose;
     dispatch(setIdForReaction(null));
   }
   const handleSubmit = () => {
-    const data ={
+    // Комплектуем dataReaction для отправки реакции
+    const dataReaction = {
     resume: userData.resume_ids[0],
     vacancy: vacansyId,
     letter:  coverLetter,
-    reaction_to_resume: 0,
+    reaction_to_resume: null,
     reaction_to_vacancy: 0,
     }
-    dispatch(postReaction(data));
-    // dispatch(getChat());
-    // let id = chat[0].id;
-    // let data ={
-    //   chat: id,
-    //   receiver: ,
-    //   text: coverLetter,
-    // }
+    dispatch(postReaction(dataReaction));
+    // Комплектуем data для создания чата
+    let dataChat ={
+      // chat: id, // не обязательный параметр
+      receiver: employerId,
+      text: coverLetter,
+    }
+    dispatch(postChatMessage(dataChat));
     onSubmit(coverLetter);
   };
 
@@ -59,7 +62,7 @@ const FirstModalForAccount = ({ onSubmit, onClose }) => {
           placeholder=""
         />
         <div className={styles.modal_buttons}>
-          <button onClick={() => handleCancel()}>Отмена</button>
+          <button onClick={onClose}>Отмена</button>
           <button onClick={handleSubmit}>Откликнуться</button>
         </div>
       </div>

@@ -1,5 +1,5 @@
-@import "@/template";
-@import "@/variables";
+@import '@/template';
+@import '@/variables';
 .form {
   // без необходимости лучше не использовать абсолютное позиционирование - это выбивает из общего потока
   // position: relative;
@@ -7,7 +7,7 @@
   flex-direction: column;
 
   @include _screenMobile {
-    padding: 20px;
+    padding: 20px 0;
   }
   .formCard {
     display: flex;
@@ -28,16 +28,12 @@
       //  не $colorTextUnactive, здесь просто $colorText
       color: $colorText;
       margin-bottom: 8px;
-      font-family: $font;
-      font-size: 16px;
-      font-weight: 400;
     }
 
     .input {
       color: $colorText;
       font-family: $font;
-      font-size: 16px;
-      font-weight: 400;
+
       border: none;
       outline: none;
       width: 100%;
@@ -107,11 +103,11 @@
   &:active {
     background-color: $colorButtonDarkActive;
   }
-    @include _screenMobile {
-      width: 100%; 
-      align-self: center; 
-      margin: 0 auto; 
-    }
+  @include _screenMobile {
+    width: 100%;
+    align-self: center;
+    margin: 0 auto;
+  }
 }
 .notification {
   z-index: 20;

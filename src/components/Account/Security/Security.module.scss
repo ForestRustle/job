@@ -1,38 +1,63 @@
 @import '@/variables';
 @import '@/template';
 
-.form {
-  background-color: $colorBackgroundForm;
-  padding: 48px 40px;
-  border-radius: 10px;
+// .form {
+//   background-color: $colorBackgroundForm;
+//   padding: 48px 40px;
+//   border-radius: 10px;
+// }
+.container {
+  width: 100%;
+  @include _screenMobile {
+    min-height: 594.75px;
+  }
 }
-
 .formGroup {
   display: flex;
   flex-direction: column;
   gap: 8px;
-}
+  width: 100%;
 
-.label {
-  color: #0a0a0a;
-  font-family: $font; 
-  font-size: 16px; 
-  font-weight: 400; 
+  .label {
+    width: 100%;
+    color: #0a0a0a;
+    font-family: $font;
+    font-size: 16px;
+    font-weight: 400;
+    @include _screenMobile {
+      font-size: 14px;
+      line-height: 16.8px;
+      margin-top: 20px;
+    }
+  }
+  .inputContainer {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    gap: 12px;
+    max-width: 536px;
+    width: 100%;
+    @include _screenMobile {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 8px;
+    }
+  }
 }
 
 .input {
-  color: rgb(19, 19, 21); 
-  font-family: $font; 
-  font-size: 16px; 
-  font-weight: 400; 
+  color: rgb(19, 19, 21);
+  font-family: $font;
+  font-size: 16px;
+  font-weight: 400;
   border: 1px solid transparent;
-  outline: none; 
-  width: 100%; 
+  outline: none;
+  width: 100%;
   border-radius: 10px;
-  background-color: rgb(244, 247, 255); 
-  max-width: 392px; 
-  height: 46px; 
-  padding: 8px 16px; 
+  background-color: rgb(244, 247, 255);
+  max-width: 392px;
+  height: 46px;
+  padding: 8px 16px;
   box-sizing: border-box;
 
   &.placeholder {
@@ -40,9 +65,8 @@
   }
 
   &.error {
-    border-color: rgb(213, 39, 39); 
+    border-color: rgb(213, 39, 39);
   }
-
 
   &:focus {
     border: 1px solid #2f2cf7;
@@ -54,42 +78,52 @@
     color: #888; /* более светлый цвет текста */
   }
 }
-
-.saveButton{
-    position: relative;  
-    padding: 12px 24px;
-    margin-left: 600px;
-    width: 127px;
-    height: 46px;
-    gap: 12px;
-    background-color: $colorButtonDark;
-    color: $colorTextLight;
-    font-family: $font;
-    font-size: 16px;
-    line-height: 19.2px;
-    align-items: center;
-    border: 0.5px solid $colorButtonBorder;
-    border-radius: 10px;
-    border: none;
-    cursor: pointer;
-    &:hover {
-      background-color: $colorButtonDarkHover;
-    }
-  
-    &:active {
-      background-color: $colorButtonDarkActive;
-    }
-}
-
-.inputContainer {
+.boxBtn {
+  width: 100%;
   display: flex;
+  @include flex(row, flex-end, flex);
+  margin-top: 24px;
+  @include _screenMobile {
+    margin-top: 20px;
+  }
+}
+.saveButton {
+  position: relative;
+  padding: 12px 24px;
+  width: 127px;
+  height: 46px;
+  gap: 12px;
+  background-color: $colorButtonDark;
+  color: $colorTextLight;
+  font-family: $font;
+  font-size: 16px;
+  line-height: 19.2px;
   align-items: center;
+  border: 0.5px solid $colorButtonBorder;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  @include _screenMobile {
+    width: 100%;
+  }
+  &:hover {
+    background-color: $colorButtonDarkHover;
+  }
+
+  &:active {
+    background-color: $colorButtonDarkActive;
+  }
 }
 
 .changePasswordButton {
+  margin-bottom: 16px;
   background-color: transparent;
   border: none;
+  text-align: left;
   color: #007bff;
+  font-family: $font;
+  font-size: 16px;
+  line-height: 19.2px;
   cursor: pointer;
   text-decoration: underline;
   white-space: nowrap;
@@ -104,7 +138,6 @@
   color: rgba(19, 19, 21, 1);
 }
 
-
 .changePasswordButton {
   background-color: transparent;
   border: none;
@@ -112,12 +145,5 @@
   cursor: pointer;
   text-decoration: underline;
   white-space: nowrap;
-  margin-right: 230px;
-}
-
-
-.inputContainer {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start; 
+  // margin-right: 230px;
 }

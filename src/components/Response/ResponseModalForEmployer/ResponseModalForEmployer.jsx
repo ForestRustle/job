@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import FirstEmployerModal from "../FirstEmployerModal/FirstEmployerModal";
 import SecondEmployerModal from "../SecondEmployerModal/SecondEmployerModal";
@@ -13,6 +15,7 @@ const ResponseModalForEmployer = ({ onClose }) => {
   };
 
   const handleInviteClick = () => {
+
     console.log("Приглашение отправлено с сообщением:", message);
     setStep(3);
   };

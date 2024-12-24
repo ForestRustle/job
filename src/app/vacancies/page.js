@@ -15,6 +15,10 @@ import VacancyDescriptionSkeleton from '@/components/UI/CardSkeletons/vacancyDes
 import VacancieDescription from '@/components/UI/Descriptions/VacancieDescription/VacancieDescription';
 import { getReactionList } from '@/store/API/reactionSlice';
 import usePreventScroll from '@/hooks/usePreventScroll';
+import { linkHrefVacancies } from '@/Links';
+import { addBackLink } from '@/helpers/addBackLinkToNavigationSlice';
+import { useCookie } from '@/hooks/useCookie';
+import { useRouter } from 'next/navigation';
 
 export default function SearchVacancy() {
   // usePreventScroll(true);
@@ -25,6 +29,16 @@ export default function SearchVacancy() {
 
   const currentCardId = useSelector((state) => state.favPage.currentId);
   const n = 5;
+
+  const router = useRouter();
+  // useEffect(() => {
+  //   if (useCookie('user_mode') === 'applicant') {
+  //     router.push('/vacancies');
+  //   }
+  //   if (useCookie('user_mode') === 'employer') {
+  //     router.push('/resumes');
+  //   }
+  // }, [useCookie('user_mode')]);
 
   useEffect(() => {
     // Получаем все реакции пользователя
@@ -83,7 +97,21 @@ export default function SearchVacancy() {
           {isLoading ? (
             <VacancyDescriptionSkeleton />
           ) : (
-            <>{data.length > 0 ? <VacancieDescription /> : ''}</>
+            <>
+              {data.length > 0 ? (
+                <VacancieDescription
+                  addBackLink={() =>
+                    addBackLink(
+                      linkHrefVacancies,
+                      'Поиск вакансий',
+                      'О компании/Вакансии компании'
+                    )
+                  }
+                />
+              ) : (
+                ''
+              )}
+            </>
           )}
         </div>
         {/* <button onClick={() => setShowResponseModal(true)}>

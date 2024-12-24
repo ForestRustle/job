@@ -46,33 +46,37 @@ const FormButton = ({ themeBack, onClickNext, onClickBack }) => {
     setIsModalOpen(false);
   };
   return (
-    <div className={styles.formBtn}>
-      <button
-        type="button"
-        className={`${styles.btn} ${styles.back} ${themeBack}`}
-        onClick={handlePrev}
-        disabled={currentStep === 0}
-      >
-        Назад
-      </button>
-      {currentStep !== lastStep && (
+    <>
+      <div className={styles.formBtn}>
+        {currentStep !== lastStep && (
+          <button
+            type="button"
+            className={`${styles.btn} ${styles.next} ${
+              themeBack && styles.mobileBtn
+            }`}
+            onClick={handleNext}
+          >
+            Далее
+          </button>
+        )}
+        {currentStep === lastStep && (
+          <button
+            type="button"
+            className={`${styles.btn} ${styles.publish}`}
+            onClick={handlePublish}
+          >
+            Опубликовать
+          </button>
+        )}
         <button
           type="button"
-          className={`${styles.btn} ${styles.next}`}
-          onClick={handleNext}
+          className={`${styles.btn} ${styles.back} ${themeBack}`}
+          onClick={handlePrev}
+          disabled={currentStep === 0}
         >
-          Далее
+          Назад
         </button>
-      )}
-      {currentStep === lastStep && (
-        <button
-          type="button"
-          className={`${styles.btn} ${styles.publish}`}
-          onClick={handlePublish}
-        >
-          Опубликовать
-        </button>
-      )}
+      </div>
       {isVacansyStep ? (
         <ModalPublishVacancy
           open={isModalOpen}
@@ -81,7 +85,7 @@ const FormButton = ({ themeBack, onClickNext, onClickBack }) => {
       ) : (
         <ModalPublishResume open={isModalOpen} handleClose={handleCloseModal} />
       )}
-    </div>
+    </>
   );
 };
 

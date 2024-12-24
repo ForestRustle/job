@@ -6,6 +6,7 @@ import FormCheckbox from '../../UI/Form/FormCheckbox/FormCheckbox';
 import { useUserId } from '../../../hooks/useUserId';
 import { useSelector } from 'react-redux';
 import styles from './ModalDeleteAccount.module.scss';
+import { useCookie } from '@/hooks/useCookie';
 
 const ModalDeleteAccount = ({ open, handleClose, handleNext, goToSupport }) => {
   usePreventScroll(open);
@@ -16,9 +17,12 @@ const ModalDeleteAccount = ({ open, handleClose, handleNext, goToSupport }) => {
   const [error, setError] = useState('');
 
   const userId = useUserId('access_token');
-  const accessToken = localStorage.getItem('access_token') || document.cookie.match(/access_token=([^;]+)/)?.[1];
 
-  const mode = useSelector(state => state.mode);
+  //! через document идут ошибки деплоя - используй useCookie
+  //  //! такого в localStorage не записывается! Вызывает ошибку деплоя!
+  // const accessToken = localStorage.getItem('access_token') || document.cookie.match(/access_token=([^;]+)/)?.[1];
+  const accessToken = useCookie('access_token');
+  const mode = useSelector((state) => state.mode);
 
   const handleModalClose = () => {
     setShowNewPassword(false);
@@ -69,7 +73,7 @@ const ModalDeleteAccount = ({ open, handleClose, handleNext, goToSupport }) => {
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${accessToken}`,
+          Authorization: `Bearer ${accessToken}`,
         },
         body: JSON.stringify(requestBody),
       });
@@ -117,22 +121,33 @@ const ModalDeleteAccount = ({ open, handleClose, handleNext, goToSupport }) => {
         <h2 className={styles.modal_title}>Удалить аккаунт</h2>
         <div className={styles.modal_content}>
           <p className={styles.modal_content_text}>
-            Вы можете решить Ваш вопрос через <a href="" onClick={handleSupportClick}>поддержку</a>
+            Вы можете решить Ваш вопрос через{' '}
+            <a href="" onClick={handleSupportClick}>
+              поддержку
+            </a>
           </p>
 
           <div className={styles.modal_input_group}>
-            <label htmlFor="currentPassword" className={styles.modal_label}>Текущий пароль:</label>
+            <label htmlFor="currentPassword" className={styles.modal_label}>
+              Текущий пароль:
+            </label>
             <div className={styles.inputContainer}>
               <input
-                type={showNewPassword ? "text" : "password"}
+                type={showNewPassword ? 'text' : 'password'}
                 id="currentPassword"
                 value={currentPassword}
                 onChange={handlePasswordChange}
-                className={`${styles.modal_input} ${!showNewPassword && styles.hiddenPassword}`}
+                className={`${styles.modal_input} ${
+                  !showNewPassword && styles.hiddenPassword
+                }`}
                 autoComplete="new-password"
               />
               <img
-                src={showNewPassword ? '/images/form/visibility_on.svg' : '/images/form/visibility_off.svg'}
+                src={
+                  showNewPassword
+                    ? '/images/form/visibility_on.svg'
+                    : '/images/form/visibility_off.svg'
+                }
                 alt="toggle visibility"
                 className={styles.icon}
                 onClick={toggleNewPasswordVisibility}
@@ -143,7 +158,9 @@ const ModalDeleteAccount = ({ open, handleClose, handleNext, goToSupport }) => {
 
           <FormCheckbox
             label={null}
-            array={['Вы подтверждаете, что все Ваши данные будут удалены без возможности восстановления']}
+            array={[
+              'Вы подтверждаете, что все Ваши данные будут удалены без возможности восстановления',
+            ]}
             nameCheckbox="confirmCheckbox"
             id="confirmCheckbox"
             onChange={handleCheckboxChange}
@@ -160,7 +177,9 @@ const ModalDeleteAccount = ({ open, handleClose, handleNext, goToSupport }) => {
           </button>
           <button
             onClick={handleDeleteAccount}
-            className={`${styles.modal_dialog_button} ${styles.modal_next_btn} ${!isDeleteButtonEnabled ? styles.disabled_button : ''}`}
+            className={`${styles.modal_dialog_button} ${
+              styles.modal_next_btn
+            } ${!isDeleteButtonEnabled ? styles.disabled_button : ''}`}
             disabled={!isDeleteButtonEnabled}
           >
             <span className={styles.first_letter}>Удалить аккаунт</span>

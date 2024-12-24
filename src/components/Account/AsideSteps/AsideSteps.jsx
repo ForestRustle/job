@@ -1,22 +1,27 @@
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { setPage } from '@/store/pageSliceAccount';
-import { toggleAuthorization, disableAutorization } from '@/store/authorizationSlice';
+import {
+  toggleAuthorization,
+  disableAutorization,
+} from '@/store/authorizationSlice';
 import { useRouter } from 'next/navigation';
 import Cookies from 'js-cookie';
 import styles from './AsideSteps.module.scss';
 import ModalDeleteAccount from '@/components/modals/ModalDeleteAccount/ModalDeleteAccount';
 import ModalDeleteComplete from '@/components/modals/ModalDeleteAccount/ModalDeleteComplete';
 import ModalGoodbye from '@/components/modals/ModalDeleteAccount/ModalGoodbye';
+import { updateNavToBackPage } from '@/store/navigationSlice';
+import { linkHrefApplicantAccount, linkHrefEmployerAccount } from '@/Links';
 
-const AsideSteps = ({ onOptionClick, setCurrentStepTitle  }) => {
+const AsideSteps = ({ onOptionClick, setCurrentStepTitle }) => {
   const dispatch = useDispatch();
   const currentPage = useSelector((state) => state.pageSave);
   const mode = useSelector((state) => state.mode);
   const isAuthorized = useSelector((state) => state.authorization); // Получаем как булево значение
   const router = useRouter();
 
-  console.log("Authorization status:", isAuthorized); // Проверка авторизации в консоли
+  console.log('Authorization status:', isAuthorized); // Проверка авторизации в консоли
 
   const [isDeleteModalOpen, setDeleteModalOpen] = useState(false);
   const [isCompleteModalOpen, setCompleteModalOpen] = useState(false);
@@ -24,25 +29,45 @@ const AsideSteps = ({ onOptionClick, setCurrentStepTitle  }) => {
 
   const steps = mode
     ? [
-        { title: 'О себе', subtitle: 'Личная информация, контакты', pageIndex: 0 },
-        { title: 'Уведомления', subtitle: 'Настройки email', pageIndex: 1 },
+        {
+          title: 'О себе',
+          subtitle: 'Личная информация, контакты',
+          pageIndex: 0,
+        },
+        // { title: 'Уведомления', subtitle: 'Настройки email', pageIndex: 1 },
         { title: 'Безопасность', subtitle: 'Смена пароля', pageIndex: 2 },
-        { title: 'Поддержка', subtitle: 'Вопрос или предложение', pageIndex: 3 },
+        {
+          title: 'Поддержка',
+          subtitle: 'Вопрос или предложение',
+          pageIndex: 3,
+        },
       ]
     : [
-        { title: 'О компании', subtitle: 'Информация о компании', pageIndex: 0 },
-        { title: 'Вакансии компании', subtitle: 'Активные, архивные, на модерации', pageIndex: 1 },
-        { title: 'Уведомления', subtitle: 'Настройки email', pageIndex: 2 },
+        {
+          title: 'О компании',
+          subtitle: 'Информация о компании',
+          pageIndex: 0,
+        },
+        {
+          title: 'Вакансии компании',
+          subtitle: 'Активные, архивные, на модерации',
+          pageIndex: 1,
+        },
+        // { title: 'Уведомления', subtitle: 'Настройки email', pageIndex: 2 },
         { title: 'Безопасность', subtitle: 'Смена пароля', pageIndex: 3 },
-        { title: 'Поддержка', subtitle: 'Вопрос или предложение', pageIndex: 4 },
+        {
+          title: 'Поддержка',
+          subtitle: 'Вопрос или предложение',
+          pageIndex: 4,
+        },
       ];
 
-  const handleStepClick = (index) => {
-      const stepTitle = steps[index].title;
-      setCurrentStepTitle(stepTitle);
-  
-      dispatch(setPage(index));
-  };
+  // const handleStepClick = (index) => {
+  //   const stepTitle = steps[index].title;
+  //   setCurrentStepTitle(stepTitle);
+
+  //   dispatch(setPage(index));
+  // };
 
   const handleDeleteAccountClick = () => {
     setDeleteModalOpen(true);
@@ -67,7 +92,8 @@ const AsideSteps = ({ onOptionClick, setCurrentStepTitle  }) => {
   };
 
   const handleLogout = () => {
-    localStorage.removeItem('token');
+    //! такого в localStorage нет и не записывается нигде! Вызывает ошибку деплоя!
+    // localStorage.removeItem('token');
     Cookies.remove('access_token');
     Cookies.remove('refresh_token');
     Cookies.remove('user_mode');
@@ -85,8 +111,28 @@ const AsideSteps = ({ onOptionClick, setCurrentStepTitle  }) => {
         {steps.map((step, index) => (
           <div
             key={index}
-            className={`${styles.step} ${currentPage === step.pageIndex ? styles.active : ''}`}
-            onClick={() => {handleStepClick(step.pageIndex);  if (onOptionClick) onOptionClick(); }}
+            className={`${styles.step} ${
+              currentPage === step.pageIndex ? styles.active : ''
+            }`}
+            onClick={() => {
+              // handleStepClick(step.pageIndex);
+              // const stepTitle = steps[index].title;
+              setCurrentStepTitle(step.title);
+              dispatch(setPage(step.pageIndex));
+              if (onOptionClick) onOptionClick();
+              dispatch(
+                updateNavToBackPage({
+                  key: 'backPage',
+                  data: {
+                    link: mode
+                      ? linkHrefApplicantAccount
+                      : linkHrefEmployerAccount,
+                    title: 'Аккаунт',
+                    currentPageTitle: step.title,
+                  },
+                })
+              );
+            }}
           >
             <h3 className={styles.stepTitle}>{step.title}</h3>
             <p className={styles.stepSubtitle}>{step.subtitle}</p>
@@ -99,7 +145,10 @@ const AsideSteps = ({ onOptionClick, setCurrentStepTitle  }) => {
           <button className={styles.goOut} onClick={handleLogout}>
             Выйти
           </button>
-          <button className={styles.deleteAccount} onClick={handleDeleteAccountClick}>
+          <button
+            className={styles.deleteAccount}
+            onClick={handleDeleteAccountClick}
+          >
             Удалить аккаунт
           </button>
         </>

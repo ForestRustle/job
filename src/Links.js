@@ -68,7 +68,8 @@ class UrlBuilder {
   }
 
   createPath(endpoint) {
-    return `/${this.baseSegment}/${this.id}/${endpoint}`.replace(/\/+/g, '/');
+    // return `/${this.baseSegment}/${this.id}/${endpoint}`.replace(/\/+/g, '/');
+    return `/${this.baseSegment}/${endpoint}`.replace(/\/+/g, '/');
   }
 
   static createStaticPath(path) {
@@ -92,12 +93,6 @@ class ApplicantUrls extends UrlBuilder {
   }
   get chat() {
     return this.createPath('chat');
-  }
-  get aboutEmployer() {
-    return this.createPath('chat/aboutEmployer');
-  }
-  get aboutEmployersVacancies() {
-    return this.createPath('chat/aboutEmployer/employerVacancies');
   }
 }
 
@@ -131,6 +126,10 @@ const staticUrls = {
   resumes: UrlBuilder.createStaticPath('resumes'),
   vacanciesFilter: UrlBuilder.createStaticPath('vacancies/filter'),
   resumesFilter: UrlBuilder.createStaticPath('resumes/filter'),
+  aboutEmployer: UrlBuilder.createStaticPath('aboutEmployer'),
+  aboutEmployersVacancies: UrlBuilder.createStaticPath(
+    'aboutEmployer/employerVacancies'
+  ),
 };
 
 export const {
@@ -138,16 +137,14 @@ export const {
   account: linkHrefApplicantAccount,
   favorites: linkHrefApplicantFav,
   chat: linkHrefApplicantChat,
-  aboutEmployer: linkHrefApplicantAboutEmployer,
-  aboutEmployersVacancies: linkHrefApplicantAboutEmployersVacancies,
 } = applicantUrls;
 
 export const {
   createVacancy: linkHrefCreateVacancy,
   account: linkHrefEmployerAccount,
   chat: linkHrefEmployerChat,
-  editVacancy: linkHrefEditVacancy, //! для ссылки на ваканчию
-  vacancy: linkHrefAccountVacancy, //! для ссылки на редактировать вакансию
+  editVacancy: linkHrefEditVacancy,
+  vacancy: linkHrefAccountVacancy,
 } = employerUrls;
 
 export const {
@@ -155,4 +152,6 @@ export const {
   resumes: linkHrefResumes,
   vacanciesFilter: linkHrefVacanciesFilter,
   resumesFilter: linkHrefResumesFilter,
+  aboutEmployer: linkHrefApplicantAboutEmployer,
+  aboutEmployersVacancies: linkHrefApplicantAboutEmployersVacancies,
 } = staticUrls;

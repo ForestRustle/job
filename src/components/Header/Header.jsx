@@ -134,7 +134,12 @@
 // // // export default Header;
 
 'use client';
-import { linkHrefApplicantChat, linkHrefEmployerChat } from '@/Links';
+import {
+  linkHrefApplicantChat,
+  linkHrefEmployerChat,
+  linkHrefResumes,
+  linkHrefVacancies,
+} from '@/Links';
 import HeaderSelectModeButton from '@/components/UI/HeaderSelectModeButton/HeaderSelectModeButton';
 import { useCookie } from '@/hooks/useCookie';
 import { disableAutorization } from '@/store/authorizationSlice';
@@ -220,7 +225,7 @@ const Header = () => {
 
   useEffect(() => {
     const checkMobile = () => {
-      setIsMobile(window.innerWidth <= 360);
+      setIsMobile(window.innerWidth <= 580);
     };
 
     // Первоначальная проверка
@@ -239,7 +244,7 @@ const Header = () => {
       className={`${headerClass} ${isBurgerOpen ? styles.header_menuOpen : ''}`}
     >
       <div className={styles.header__box}>
-        <Link href="/">
+        <Link href={mode ? linkHrefVacancies : linkHrefResumes}>
           <div
             className={`${styles.header__logowrap} ${
               isBurgerOpen ? styles.header__logowrap_hidden : ''
@@ -295,7 +300,9 @@ const Header = () => {
         </div>
       </div>
 
-      {filter ? <Filter forVacancy={vacancy} forResume={resume} /> : null}
+      {filter && !isMobile ? (
+        <Filter forVacancy={vacancy} forResume={resume} />
+      ) : null}
 
       <div
         className={`${styles.header__btns} ${
@@ -326,7 +333,8 @@ const Header = () => {
           <button
             className={styles.header__logout}
             onClick={() => {
-              localStorage.removeItem('token');
+              //! такого в localStorage нет и не записывается нигде! Вызывает ошибку деплоя!
+              // localStorage.removeItem('token');
               Cookies.remove('access_token');
               Cookies.remove('refresh_token');
               Cookies.remove('user_mode');

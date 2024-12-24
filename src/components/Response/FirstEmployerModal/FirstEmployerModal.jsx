@@ -1,4 +1,4 @@
-// "use client";
+"use client";
 // import { linkHrefAccountVacancy } from "@/Links";
 // import Link from "next/link";
 // import usePreventScroll from "../../../hooks/usePreventScroll";
@@ -67,6 +67,7 @@ import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import usePreventScroll from "../../../hooks/usePreventScroll";
 import styles from "./FirstEmployerModal.module.scss";
+import { setIdVacancyForReaction } from "@/store/applicantCardSlice";
 
 const FirstEmployerModal = ({
   onClose,
@@ -76,7 +77,7 @@ const FirstEmployerModal = ({
 }) => {
   const dispatch = useDispatch();
   const { vacanciesList, isLoading } = useSelector((state) => state.vacancies);
-  const reactionList = useSelector(state => state.reaction.reactionList);
+  // const reactionList = useSelector(state => state.reaction.reactionList);
   usePreventScroll(true);
 
   useEffect(() => {
@@ -92,6 +93,10 @@ const FirstEmployerModal = ({
   //     </div>
   //   );
   // }
+  const hendleChange = (id) => {
+    setSelectedVacancy(id);
+    dispatch(setIdVacancyForReaction(id));
+  }
 
   return (
     <div className={styles.modal_overlay}>
@@ -105,7 +110,7 @@ const FirstEmployerModal = ({
                 name="vacancy"
                 value={vacancy.id}
                 checked={selectedVacancy === vacancy.id}
-                onChange={() => setSelectedVacancy(vacancy.id)}
+                onChange={() => hendleChange(vacancy.id)}
               />
               {vacancy.position},{vacancy.city || "Город не указан"},
               {vacancy.salary_from && vacancy.salary_to

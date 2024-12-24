@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import styles from './ModalPublish.module.scss';
 import Link from 'next/link';
+import { linkHrefVacancies } from '@/Links';
 
 const ModalPublishResume = ({ open, handleClose }) => {
   useEffect(() => {
@@ -36,7 +37,7 @@ const ModalPublishResume = ({ open, handleClose }) => {
         </div>
         <div className={styles.modalDialogActions}>
           <Link
-            href="/"
+            href={linkHrefVacancies}
             className={`${styles.modalDialogButton} ${styles.backButton}`}
           >
             <span className={styles.firstLetter}>Н</span>а главную
