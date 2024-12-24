@@ -1,0 +1,9 @@
+.mobileFilterWrapper {
+  display: none;
+  width: 100%;
+
+  @media (max-width: 580px) {
+    display: block;
+    padding: 0 16px;
+  }
+}
