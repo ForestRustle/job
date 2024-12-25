@@ -29,7 +29,8 @@
     padding-bottom: 24px;
     @include _screenMobile {
       width: 320px;
-      height: 290px;
+      // height: 290px;
+      height: fit-content;
       display: flex;
       flex-direction: column;
       gap: 32px;
