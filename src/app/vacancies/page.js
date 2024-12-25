@@ -19,6 +19,7 @@ import { linkHrefVacancies } from '@/Links';
 import { addBackLink } from '@/helpers/addBackLinkToNavigationSlice';
 import { useCookie } from '@/hooks/useCookie';
 import { useRouter } from 'next/navigation';
+import MobileFilterWrapper from '@/components/MobileFilterWrapper/MobileFilterWrapper';
 
 export default function SearchVacancy() {
   // usePreventScroll(true);
@@ -32,13 +33,10 @@ export default function SearchVacancy() {
 
   const router = useRouter();
   // useEffect(() => {
-  //   if (useCookie('user_mode') === 'applicant') {
-  //     router.push('/vacancies');
-  //   }
-  //   if (useCookie('user_mode') === 'employer') {
+  //   if (useCookie('user_mode') === 'employer' && useCookie('access_token')) {
   //     router.push('/resumes');
   //   }
-  // }, [useCookie('user_mode')]);
+  // }, [useCookie('user_mode'), useCookie('access_token')]);
 
   useEffect(() => {
     // Получаем все реакции пользователя
@@ -74,6 +72,7 @@ export default function SearchVacancy() {
     <main className={styles.main}>
       <div className={styles.filter}>
         <Filter isBig={true} forVacancy={true} />
+        <MobileFilterWrapper />
       </div>
 
       <div className={styles.new}>Новые вакансии</div>

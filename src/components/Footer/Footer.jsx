@@ -72,7 +72,13 @@ const Footer = () => {
       <div className={styles.footer_top}>
         <Link
           className={styles.footer_logo}
-          href={mode ? linkHrefVacancies : linkHrefResumes}
+          href={
+            useCookie('user_mode') === 'applicant'
+              ? linkHrefVacancies
+              : useCookie('user_mode') === 'employer'
+              ? linkHrefResumes
+              : linkHrefVacancies
+          }
         >
           {isMobile ? (
             <svg

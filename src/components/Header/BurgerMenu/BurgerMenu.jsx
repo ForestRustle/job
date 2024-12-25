@@ -10,14 +10,15 @@ import { toggleIsBurgerMenuOpen } from '@/store/headerSlice';
 import { setPage } from '@/store/pageSliceAccount';
 import Cookies from 'js-cookie';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useDispatch } from 'react-redux';
 import styles from './BurgerMenu.module.scss';
+import { switchToFalseKeys } from '@/store/API/autorizationAndRegistrationSlice';
 
 const BurgerMenu = () => {
   const pathname = usePathname();
   const dispatch = useDispatch();
-
+  const router = useRouter();
   const isEmployerAuthorizate =
     pathname.includes('employer') || pathname.includes('resumes');
   const employerMenuItems = [
@@ -46,12 +47,12 @@ const BurgerMenu = () => {
     // Для перехода на нужную страницу назначаем шаг или отменяем авторизацию
     let step = 0;
     if (item === 'Выйти') {
-      //! такого в localStorage нет и не записывается нигде! Вызывает ошибку деплоя!
-      // localStorage.removeItem("token");
+      router.push('/vacancies');
+      Cookies.remove('user_mode');
       Cookies.remove('access_token');
       Cookies.remove('refresh_token');
-      Cookies.remove('user_mode');
       dispatch(disableAutorization());
+      dispatch(switchToFalseKeys());
     }
     if (isEmployerAuthorizate) {
       if (item === 'Вакансии компании') step = 1;

@@ -1,5 +1,5 @@
-@import "@/variables";
-@import "@/template";
+@import '@/variables';
+@import '@/template';
 
 .main {
   margin: 0 100px 60px 100px;
@@ -17,6 +17,9 @@
     display: flex;
     @include flex(row, center, center);
     width: 100%;
+    @include _screenMobile {
+      margin: 0;
+    }
   }
   .new {
     margin: 22px 0 32px 0;

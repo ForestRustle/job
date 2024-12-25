@@ -1,24 +1,24 @@
-"use client";
-import styles from "./page.module.scss";
-import Sorter from "@/components/UI/Sorter/Sorter";
-import ResponseModalForEmployer from "@/components/Response/ResponseModalForEmployer/ResponseModalForEmployer";
-import Filter from "@/components/UI/Filter/Filter";
-import { useEffect, useState } from "react";
-import EmployerCard from "@/components/UI/EmployerCard/EmployerCard";
+'use client';
+import styles from './page.module.scss';
+import Sorter from '@/components/UI/Sorter/Sorter';
+import ResponseModalForEmployer from '@/components/Response/ResponseModalForEmployer/ResponseModalForEmployer';
+import Filter from '@/components/UI/Filter/Filter';
+import { useEffect, useState } from 'react';
+import EmployerCard from '@/components/UI/EmployerCard/EmployerCard';
 import {
   getVacanciesListForApplicant,
   getVacancyForApplicant,
   setIsLoading,
-} from "@/store/API/vacanciesSlice";
-import { useDispatch, useSelector } from "react-redux";
-import VacansyCardSkeleton from "@/components/UI/CardSkeletons/vacancyCardSkeletons";
-import VacancyDescriptionSkeleton from "@/components/UI/CardSkeletons/vacancyDescriptionSkeletons";
-import VacancieDescription from "@/components/UI/Descriptions/VacancieDescription/VacancieDescription";
-import { addBackLink } from "@/helpers/addBackLinkToNavigationSlice";
-import { linkHrefVacanciesFilter } from "@/Links";
-import { useCookie } from "@/hooks/useCookie";
-import { useRouter } from "next/navigation";
-import FilterPage from "@/components/FilterPage/FilterPage";
+} from '@/store/API/vacanciesSlice';
+import { useDispatch, useSelector } from 'react-redux';
+import VacansyCardSkeleton from '@/components/UI/CardSkeletons/vacancyCardSkeletons';
+import VacancyDescriptionSkeleton from '@/components/UI/CardSkeletons/vacancyDescriptionSkeletons';
+import VacancieDescription from '@/components/UI/Descriptions/VacancieDescription/VacancieDescription';
+import { addBackLink } from '@/helpers/addBackLinkToNavigationSlice';
+import { linkHrefVacanciesFilter } from '@/Links';
+import { useCookie } from '@/hooks/useCookie';
+import { useRouter } from 'next/navigation';
+import FilterPage from '@/components/FilterPage/FilterPage';
 
 export default function FilterVacancy() {
   const dispatch = useDispatch();
@@ -31,13 +31,10 @@ export default function FilterVacancy() {
   const n = 5;
   const router = useRouter();
   // useEffect(() => {
-  //   if (useCookie('user_mode') === 'applicant') {
-  //     router.push('/vacancies/filter');
-  //   }
-  //   if (useCookie('user_mode') === 'employer') {
+  //   if (useCookie('user_mode') === 'employer' && useCookie('access_token')) {
   //     router.push('/resumes');
   //   }
-  // }, [useCookie('user_mode')]);
+  // }, [useCookie('user_mode'), useCookie('access_token')]);
   // useEffect(() => {
   //   // Этот запрос для авторизованного пользователя
   //   dispatch(getVacanciesListForApplicant());
@@ -54,8 +51,8 @@ export default function FilterVacancy() {
       setIsMobile(window.innerWidth <= 580);
     };
     checkMobile();
-    window.addEventListener("resize", checkMobile);
-    return () => window.removeEventListener("resize", checkMobile);
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
   // !запрос первой карты
@@ -94,7 +91,7 @@ export default function FilterVacancy() {
                       <EmployerCard key={item.id} index={index} item={item} />
                     );
                   })
-                : ""}
+                : ''}
             </>
           )}
         </aside>
@@ -108,13 +105,13 @@ export default function FilterVacancy() {
                   addBackLink={() =>
                     addBackLink(
                       linkHrefVacanciesFilter,
-                      "Фильтр вакансий",
-                      "О компании/Вакансии компании"
+                      'Фильтр вакансий',
+                      'О компании/Вакансии компании'
                     )
                   }
                 />
               ) : (
-                ""
+                ''
               )}
             </>
           )}
