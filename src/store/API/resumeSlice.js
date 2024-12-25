@@ -339,7 +339,7 @@ export const postResume = createAsyncThunk(
       const resumeData = await jsonResponse.json();
       console.log('Resume created:', resumeData);
 
-      if (photo) {
+      if (photo !== null) {
         const photoFormData = new FormData();
         photoFormData.append('photo', photo); // Исправлено с formData на photo
 
