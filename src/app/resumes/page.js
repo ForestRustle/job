@@ -27,8 +27,7 @@ export default function SearchResume() {
   //   experience_to: "",
   //   no_experience: "",
   // };
-  // const isLoading = useSelector((state) => state.resume.isLoading);
-  const isLoading = true;
+  const isLoading = useSelector((state) => state.resume.isLoading);
   const currentCardId = useSelector((state) => state.resumeCard.currentId);
 
   const isRender = useSelector((state) => state.resumeCard.isRender); //resumeCard
