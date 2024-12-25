@@ -26,7 +26,7 @@ export default function SearchVacancy() {
   const [showResponseModal, setShowResponseModal] = useState(false);
   const isRender = useSelector((state) => state.favPage.isRender);
   const isLoading = useSelector((state) => state.vacancies.isLoading);
-
+  // const isLoading = true;
   const currentCardId = useSelector((state) => state.favPage.currentId);
   const n = 5;
 
@@ -111,6 +111,7 @@ export default function SearchVacancy() {
             </>
           )}
         </div>
+
         {/* <button onClick={() => setShowResponseModal(true)}>
           SearchVacancy
         </button>

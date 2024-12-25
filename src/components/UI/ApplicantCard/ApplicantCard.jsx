@@ -33,11 +33,12 @@ const ApplicantCard = (props) => {
   const expString = data.total_exp ? data.total_exp : 'Нет опыта';
   const ageString = `${data.age} ${getYearString(data.age)}`;
   const currentCardId = useSelector((state) => state.resumeCard.currentId);
+  const idResume = useSelector((state) => state.resume.resume.id);
   // console.log(currentCardId);
   return (
     <div
       className={`${styles.card} ${
-        currentCardId === data.id ? styles.card_active : ''
+        idResume === data.id ? styles.card_active : ''
       }`}
       onClick={() => dispatch(getResumeDetailById(data.id))}
     >

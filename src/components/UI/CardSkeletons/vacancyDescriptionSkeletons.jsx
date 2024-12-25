@@ -6,6 +6,10 @@ const VacancyDescriptionSkeleton = () => {
   return (
     <div className={styles.card}>
       <div className={styles.card__info}>
+        <div className={styles.card__info__subtitle}>
+        <p className={styles.card__info__subtitle__circle}></p>
+        <p className={styles.card__info__subtitle__txt}></p>
+        </div>
         <p className={styles.card__info__title}></p>
         <div className={styles.card__info__content}>
           <p className={styles.card__info__content__top}></p>
