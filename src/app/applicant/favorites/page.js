@@ -6,7 +6,6 @@ import VacancieDescription from '@/components/UI/Descriptions/VacancieDescriptio
 import { useDispatch, useSelector } from 'react-redux';
 import { useEffect, useState } from 'react';
 import {
-  getVacanciesList,
   getVacanciesListForApplicant,
   getVacancyForApplicant,
 } from '@/store/API/vacanciesSlice';
@@ -18,6 +17,7 @@ export default function Favorites() {
   const vacanciesList = useSelector((state) => state.vacancies.vacanciesList);
   const currentCardId = useSelector((state) => state.favPage.currentId);
   const isLoading = useSelector((state) => state.vacancies.isLoading);
+  // const isLoading = true;
   const n = 5;
 
   useEffect(() => {
@@ -71,6 +71,7 @@ export default function Favorites() {
             </>
           )}
         </aside>
+        <div className={styles.container__descBox}>
         {isLoading ? (
           <VacancyDescriptionSkeleton />
         ) : (
@@ -88,6 +89,7 @@ export default function Favorites() {
             )}
           </>
         )}
+        </div>
       </div>
     </main>
   );

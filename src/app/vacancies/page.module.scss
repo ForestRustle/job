@@ -1,10 +1,22 @@
-@import '@/variables';
-@import '@/template';
+@import "@/variables";
+@import "@/template";
 
 .main {
   margin: 0 100px 60px 100px;
   display: flex;
   @include flex(column, flex-start, flex-start);
+  @include _screenMobile {
+    width: 360px;
+    // height: fit-content;
+    height: 1497px;
+    display: flex;
+    @include flex(column, flex-start, center);
+    gap: 40px;
+    padding: 0;
+    margin: 0;
+    background: $colorBackgroundForm;
+  }
+
   .filter {
     margin: 12px 0 32px 0;
     display: flex;
@@ -22,19 +34,39 @@
     grid-template-columns: 40.16% 57.26%;
     gap: 32px;
     width: 100%;
+    @include _screenMobile {
+      width: 360px;
+      height: 803px;
+      display: flex;
+      @include flex(column, flex-start, center);
+      gap: 24px;
+    }
     .aside {
       width: 498px;
-      // height: 822px;
       height: 1365px;
       display: flex;
       @include flex(column, flex-start, flex-start);
       gap: 24px;
       overflow-y: scroll;
       overflow-x: hidden;
+      @include _screenMobile {
+        width: 360px;
+        height: 690px;
+        display: flex;
+        @include flex(column, flex-start, center);
+        gap: 24px;
+        // margin: 24px 20px;
+        // display: none;
+      }
     }
     .content {
       width: 710px;
       height: 1365px;
+      @include _screenMobile {
+        display: none;
+        width: 360px;
+        height: fit-content;
+      }
     }
   }
 }
