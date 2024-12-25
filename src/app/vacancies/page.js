@@ -19,6 +19,7 @@ import { linkHrefVacancies } from '@/Links';
 import { addBackLink } from '@/helpers/addBackLinkToNavigationSlice';
 import { useCookie } from '@/hooks/useCookie';
 import { useRouter } from 'next/navigation';
+import MobileFilterWrapper from '@/components/MobileFilterWrapper/MobileFilterWrapper';
 
 export default function SearchVacancy() {
   // usePreventScroll(true);
@@ -71,6 +72,7 @@ export default function SearchVacancy() {
     <main className={styles.main}>
       <div className={styles.filter}>
         <Filter isBig={true} forVacancy={true} />
+        <MobileFilterWrapper />
       </div>
 
       <div className={styles.new}>Новые вакансии</div>

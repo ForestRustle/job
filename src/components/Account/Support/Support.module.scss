@@ -113,7 +113,7 @@
     text-align: left;
     color: $colorTextError;
     @include _screenMobile {
-      @include font(12px, $colorTextSuccess, 400);
+      @include font(12px, $colorTextError, 400);
       line-height: 14.4px;
     }
   }
