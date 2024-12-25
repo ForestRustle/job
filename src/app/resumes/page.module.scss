@@ -5,11 +5,21 @@
   margin: 0 100px 60px 100px;
   display: flex;
   @include flex(column, flex-start, flex-start);
+  @include _screenMobile {
+    width: 360px;
+    height: fit-content;
+    background: $colorBackgroundForm;
+    padding: 0;
+    margin: 0;
+  }
   .filter {
     margin: 12px 0 32px 0;
     display: flex;
     @include flex(row, center, center);
     width: 100%;
+    @include _screenMobile {
+      margin: 0;
+    }
   }
   .new {
     margin: 22px 0 32px 0;
@@ -22,6 +32,14 @@
     grid-template-columns: 40.16% 57.26%;
     gap: 32px;
     width: 100%;
+    @include _screenMobile {
+      width: 360px;
+      // height: 800px;
+      height: fit-content;
+      background: $colorBackgroundForm;
+      padding: 0;
+      margin: 0;
+    }
     .aside {
       width: 498px;
       height: 810px;
@@ -30,10 +48,23 @@
       gap: 12px;
       overflow-x: hidden;
       overflow-y: scroll;
+      @include _screenMobile {
+        width: 360px;
+        // height: 746px;
+        height: fit-content;
+        @include flex(column, flex-start, center);
+        gap: 24px;
+        // display: none;
+      }
     }
     .content {
       width: 710px;
       height: fit-content;
+      @include _screenMobile {
+        width: 360px;
+        height: fit-content;
+        display: none;
+      }
     }
   }
 }

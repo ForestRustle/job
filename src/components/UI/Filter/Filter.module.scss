@@ -1,5 +1,5 @@
-@import '@/variables';
-@import '@/template';
+@import "@/variables";
+@import "@/template";
 
 .filter {
   width: 100%;
@@ -231,4 +231,9 @@
 .third_min {
   position: absolute;
   left: calc((261px / 438px) * 100%);
+}
+@media screen and (max-width: 580px) {
+  .filter_wrap {
+    display: none;
+  }
 }

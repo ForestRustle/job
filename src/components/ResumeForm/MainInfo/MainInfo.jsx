@@ -506,7 +506,7 @@ const MainInfo = () => {
       salary: resumeStoreData.salary,
       schedule: resumeStoreData.schedule,
       work_format: resumeStoreData.work_format,
-      photo: formData.photo,
+      // photo: formData.photo,
       sex: formData.sex,
       birth_date: formData.birth_date,
       only_year: formData.only_year,

@@ -11,6 +11,9 @@ import { setCurrentId } from '@/store/applicantCardSlice';
 import ResumeCardSkeleton from '@/components/UI/CardSkeletons/resumeCardSkeletons';
 import ResumeDescriptionSkeleton from '@/components/UI/CardSkeletons/resumeDescriptionSkeletons';
 import { getReactionList } from '@/store/API/reactionSlice';
+import { useCookie } from '@/hooks/useCookie';
+import { useRouter } from 'next/navigation';
+import MobileFilterWrapper from '@/components/MobileFilterWrapper/MobileFilterWrapper';
 
 export default function SearchResume() {
   const dispatch = useDispatch();
@@ -31,6 +34,12 @@ export default function SearchResume() {
   const isRender = useSelector((state) => state.resumeCard.isRender); //resumeCard
   const n = 5;
   // const dataResume = useSelector((state) => state.resume.resume);
+  const router = useRouter();
+  // useEffect(() => {
+  //   if (!useCookie('access_token') || useCookie('user_mode') === 'applicant') {
+  //     router.push('/vacancies');
+  //   }
+  // }, [useCookie('user_mode'), useCookie('access_token')]);
 
   useEffect(() => {
     dispatch(getReactionList());
@@ -64,6 +73,7 @@ export default function SearchResume() {
     <main className={styles.main}>
       <div className={styles.filter}>
         <Filter isBig={true} forResume={true} />
+        <MobileFilterWrapper />
       </div>
       <div className={styles.new}>Новые резюме</div>
       <div className={styles.container}>

@@ -16,16 +16,25 @@ import VacancyDescriptionSkeleton from '@/components/UI/CardSkeletons/vacancyDes
 import VacancieDescription from '@/components/UI/Descriptions/VacancieDescription/VacancieDescription';
 import { addBackLink } from '@/helpers/addBackLinkToNavigationSlice';
 import { linkHrefVacanciesFilter } from '@/Links';
+import { useCookie } from '@/hooks/useCookie';
+import { useRouter } from 'next/navigation';
+import FilterPage from '@/components/FilterPage/FilterPage';
 
 export default function FilterVacancy() {
   const dispatch = useDispatch();
+  const [isMobile, setIsMobile] = useState(false);
   const [showResponseModal, setShowResponseModal] = useState(false);
   const isRender = useSelector((state) => state.favPage.isRender);
   const isLoading = useSelector((state) => state.vacancies.isLoading);
 
   const currentCardId = useSelector((state) => state.favPage.currentId);
   const n = 5;
-
+  const router = useRouter();
+  // useEffect(() => {
+  //   if (useCookie('user_mode') === 'employer' && useCookie('access_token')) {
+  //     router.push('/resumes');
+  //   }
+  // }, [useCookie('user_mode'), useCookie('access_token')]);
   // useEffect(() => {
   //   // Этот запрос для авторизованного пользователя
   //   dispatch(getVacanciesListForApplicant());
@@ -37,6 +46,14 @@ export default function FilterVacancy() {
   // useEffect(() => {
   //   dispatch(getVacancyForApplicant(currentCardId));
   // }, [currentCardId]);
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 580);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   // !запрос первой карты
   const list = useSelector((state) => state.vacancies.vacanciesList);
@@ -54,6 +71,9 @@ export default function FilterVacancy() {
   useEffect(() => {
     console.log(vacanciesList);
   }, [isRender]);
+  if (isMobile) {
+    return <FilterPage forVacancy={true} />;
+  }
   return (
     <main className={styles.main}>
       <div className={styles.sorter}>

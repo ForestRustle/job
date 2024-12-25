@@ -131,7 +131,36 @@ const ResumeDescription = () => {
                 Опыт работы: {expString}
               </p>
             </div>
-            <div className={styles.card__info__bottom}>
+            {/* <div className={styles.card__info__bottom}>
+              {isReaction ? (
+                <div className={styles.card__info__bottom__reaction}>
+                  <img
+                    className={styles.card__info__bottom__reaction__icon}
+                    src="/images/card/info.svg"
+                  />
+                  <p className={styles.card__info__bottom__reaction__txt}>
+                    Вы отправили приглашение
+                  </p>
+                </div>
+              ) : (
+                ""
+              )}
+              <div className={styles.card__info__bottom__btnblock}>
+                <button
+                  className={styles.card__info__bottom__btnblock__btn}
+                  onClick={() => hendleReaction(data.id)}
+                >
+                  {isReaction ? "Перейти в чат" : "Пригласить"}
+                </button>
+                {showResponseModalAccount && (
+                  <ResponseModalForEmployer
+                    onClose={() => setShowResponseModalAccount(false)}
+                  />
+                )}
+              </div>
+            </div> */}
+          </div>
+          <div className={styles.card__info__bottom}>
               {isReaction ? (
                 <div className={styles.card__info__bottom__reaction}>
                   <img
@@ -159,7 +188,6 @@ const ResumeDescription = () => {
                 )}
               </div>
             </div>
-          </div>
         </div>
       </div>
       <div className={styles.card__description}>

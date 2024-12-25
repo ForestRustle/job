@@ -22,8 +22,6 @@ export default function Home() {
 
   return (
     <main className={styles.main}>
-      <NavForDev />
-      <CookieNoticeContainer />
       <UserMode />
     </main>
   );

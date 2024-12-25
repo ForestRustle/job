@@ -15,6 +15,11 @@
     @include flex(column, flex-start, flex-start);
     gap: 24px;
     z-index: 0;
+    @include _screenMobile {
+      height: auto;
+      max-height: none;
+      overflow-y: unset;
+    }
     .place {
       width: 100%;
       display: flex;
@@ -130,6 +135,9 @@
       }
       &:active {
         color: $colorLinkBtnActive;
+      }
+      @include _screenMobile {
+        @include font(14px, $colorLinkBtn, 400);
       }
     }
   }

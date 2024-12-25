@@ -6,6 +6,9 @@
   @include flex(column, flex-start, flex-start);
   gap: 32px;
   padding-right: 20px;
+  @include _screenMobile {
+    padding: 0px;
+  }
 
   .input {
     width: 100%;
@@ -18,6 +21,10 @@
     display: flex;
     @include flex(row, flex-start, flex-start);
     gap: 13%;
+    @include _screenMobile {
+      @include flex(column, flex-start, flex-start);
+      gap: 30px;
+    }
   }
 }
 .errorInput {

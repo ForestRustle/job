@@ -339,7 +339,7 @@ export const postResume = createAsyncThunk(
       const resumeData = await jsonResponse.json();
       console.log('Resume created:', resumeData);
 
-      if (photo) {
+      if (photo !== null) {
         const photoFormData = new FormData();
         photoFormData.append('photo', photo); // Исправлено с formData на photo
 
@@ -698,31 +698,7 @@ export const patchResumePortfolio = createAsyncThunk(
 export const patchResume = createAsyncThunk(
   'resume/patchResume',
   async ({ id_resume, data, photo }, thunkAPI) => {
-    const sendData =
-      data.photo === null
-        ? {
-            job_title: data.job_title,
-            salary: data.salary,
-            schedule: data.schedule,
-            work_format: data.work_format,
-            photo: data.photo,
-            sex: data.sex,
-            birth_date: data.birth_date,
-            only_year: data.only_year,
-            city: data.city,
-            remote_is_available: data.remote_is_available,
-          }
-        : {
-            job_title: data.job_title,
-            salary: data.salary,
-            schedule: data.schedule,
-            work_format: data.work_format,
-            sex: data.sex,
-            birth_date: data.birth_date,
-            only_year: data.only_year,
-            city: data.city,
-            remote_is_available: data.remote_is_available,
-          };
+    const sendData = data;
     try {
       // First request with JSON data
       const jsonResponse = await fetch(`${path}/resume/resume/${id_resume}/`, {
