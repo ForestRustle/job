@@ -74,7 +74,7 @@
     background: $colorSceletonItem;
     @include _screenMobile {
       width: 220px;
-      height: 120px;
+      height: 20px;
     }
   }
   .card__content {
@@ -84,20 +84,28 @@
     @include flex(column, space-between, flex-start);
     gap: 12px;
     @include _screenMobile {
-      width: 220px;
-      height: 120px;
+      width: 160px;
+      height: 40px;
     }
     .card__content__firstEl {
       width: 226px;
       height: 16px;
       border-radius: 100px;
       background: $colorSceletonItem;
+      @include _screenMobile {
+        width: 160px;
+        height: 14px;
+      }
     }
     .card__content__lastEl {
       width: 139px;
       height: 16px;
       border-radius: 100px;
       background: $colorSceletonItem;
+      @include _screenMobile {
+        width: 91px;
+        height: 14px;
+      }
     }
   }
   .card__footer {
@@ -105,5 +113,9 @@
     height: 22px;
     border-radius: 100px;
     background: $colorSceletonItem;
+    @include _screenMobile {
+      width: 160px;
+      height: 18px;
+    }
   }
 }
