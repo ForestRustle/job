@@ -31,8 +31,12 @@
     opacity: 0;
     transition: opacity 0.3s;
     @include _screenMobile {
-      @include font(14px, $colorTextUnactive, 400);
+      @include font(12px, $colorTextUnactive, 400);
       line-height: 16.8px;
+      width: 200px;
+      margin-left: -30px;
+
+
     }
     &::before,
     &::after {
