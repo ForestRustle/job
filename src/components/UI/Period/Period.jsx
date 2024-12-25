@@ -129,6 +129,8 @@ function Period({
   return (
     <div className={styles.container}>
       <div className={styles.wrap}>
+        <span className={styles.labelMobile}>с</span>
+
         <FormSelect
           label="Месяц"
           array={months}
@@ -151,8 +153,9 @@ function Period({
           className={`${periodErrors.startYear ? styles.errorInput : ''}`}
         />
       </div>
-      <div> &#8212;</div>
+      <div className={`${styles.dash} ${styles.hideOnMobile}`}> &#8212;</div>
       <div className={styles.wrap}>
+        <span className={styles.labelMobile}>по</span>
         <FormSelect
           label="Месяц"
           array={months}
@@ -169,11 +172,59 @@ function Period({
           disabled={disabled || disabledTime}
           onChange={handleEndYearChange}
           value={selectedEndYear}
-          // className={className}
           className={`${periodErrors.endYear ? styles.errorInput : ''}`}
         />
       </div>
-    </div>
+  </div>
+  
+
+    // <div className={styles.container}>
+    //   <div className={styles.wrap}>
+    //     <FormSelect
+    //       label="Месяц"
+    //       array={months}
+    //       disabled={disabled}
+    //       onChange={handleStartMonthChange}
+    //       isNumber={true}
+    //       value={selectedStartMonth}
+    //       // className={`${
+    //       //   periodErrors.startMonth === 'startMonth' ? className : null
+    //       // }`}
+    //       className={`${periodErrors.startMonth ? styles.errorInput : ''}`}
+    //     />
+    //     <FormSelect
+    //       label="Год"
+    //       array={years}
+    //       disabled={disabled}
+    //       onChange={handleStartYearChange}
+    //       value={selectedStartYear}
+    //       // className={className}
+    //       className={`${periodErrors.startYear ? styles.errorInput : ''}`}
+    //     />
+    //   </div>
+    //   <div> &#8212;</div>
+    //   <div className={styles.wrap}>
+    //     <FormSelect
+    //       label="Месяц"
+    //       array={months}
+    //       disabled={disabled || disabledTime}
+    //       onChange={handleEndMonthChange}
+    //       value={selectedEndMonth}
+    //       isNumber={true}
+    //       // className={className}
+    //       className={`${periodErrors.endMonth ? styles.errorInput : ''}`}
+    //     />
+    //     <FormSelect
+    //       label="Год"
+    //       array={years}
+    //       disabled={disabled || disabledTime}
+    //       onChange={handleEndYearChange}
+    //       value={selectedEndYear}
+    //       // className={className}
+    //       className={`${periodErrors.endYear ? styles.errorInput : ''}`}
+    //     />
+    //   </div>
+    // </div>
   );
 }
 

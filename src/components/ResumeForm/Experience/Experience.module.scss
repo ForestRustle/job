@@ -15,7 +15,7 @@
     @include flex(column, flex-start, flex-start);
     gap: 24px;
     @include _screenMobile {
-      max-height: 990px;
+      max-height: upset;
     }
     .addButton {
       @include font(16px, $colorLinkBtn, 400);
