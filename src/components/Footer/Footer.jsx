@@ -126,30 +126,38 @@ const Footer = () => {
         </Link>
         <div className={styles.button_box}>
           <div className={styles.button_links}>
-            {mode ? (
-              <button
-                className={styles.link}
-                onClick={() => handleChangeMode('employer')}
-              >
-                Работодателям
+            <div className={styles.link_wrap}>
+              {mode ? (
+                <button
+                  className={styles.link}
+                  onClick={() => handleChangeMode('employer')}
+                >
+                  Работодателям
+                </button>
+              ) : (
+                <button
+                  className={styles.link}
+                  onClick={() => handleChangeMode('applicant')}
+                >
+                  Соискателям
+                </button>
+              )}
+            </div>
+            <div className={styles.link_wrap}>
+              <button className={styles.link} onClick={clickAccount}>
+                Личный кабинет
               </button>
-            ) : (
-              <button
-                className={styles.link}
-                onClick={() => handleChangeMode('applicant')}
-              >
-                Соискателям
+            </div>
+            <div className={styles.link_wrap}>
+              <button className={styles.link} onClick={clickChat}>
+                Чаты
               </button>
-            )}
-            <button className={styles.link} onClick={clickAccount}>
-              Личный кабинет
-            </button>
-            <button className={styles.link} onClick={clickChat}>
-              Чаты
-            </button>
-            <Link className={styles.link} href="/feedback">
-              Обратная связь
-            </Link>
+            </div>
+            <div className={styles.link_wrap}>
+              <Link className={styles.link} href="/feedback">
+                Обратная связь
+              </Link>
+            </div>
           </div>
           <div className={styles.button_contacts}>
             <a className={styles.contact} href="tel:+79169999999">
