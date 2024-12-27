@@ -13,9 +13,12 @@ const initialState = {
     },
   },
   filterPage: {
-    region: '',
-    schedule: '',
-    profession: '',
+    //для соискателя по мобилке
+    salary_from: '', //отличается для работодателя, по сути также зп "от ...",  буду использовать  salary_from, но в параметрах для запроса по резюме нужно будет указать "salary"
+    work_format: [],
+    //для работодателя по мобилке
+    education: '',
+    // добавь, если параметров больше
   },
   visibleMobileFilter: false,
 };

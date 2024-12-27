@@ -9,7 +9,7 @@ import { getResumeDetailById, getResumeList } from '@/store/API/resumeSlice';
 import ResumeCardSkeleton from '@/components/UI/CardSkeletons/resumeCardSkeletons';
 import ResumeDescriptionSkeleton from '@/components/UI/CardSkeletons/resumeDescriptionSkeletons';
 import { getReactionList } from '@/store/API/reactionSlice';
-import FilterPage from '@/components/UI/Filter/FilterPage/FilterPage';
+import FilterPage from '@/components/UI/Filter/FilterMobilePage/FilterMobilePage';
 export default function FilterResume() {
   const dispatch = useDispatch();
   const [isMobile, setIsMobile] = useState(false);

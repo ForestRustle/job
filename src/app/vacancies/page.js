@@ -7,25 +7,25 @@ import EmployerCard from '@/components/UI/EmployerCard/EmployerCard';
 import {
   getVacanciesListForApplicant,
   getVacancyForApplicant,
-  setIsLoading,
 } from '@/store/API/vacanciesSlice';
 import { useDispatch, useSelector } from 'react-redux';
 import VacansyCardSkeleton from '@/components/UI/CardSkeletons/vacancyCardSkeletons';
 import VacancyDescriptionSkeleton from '@/components/UI/CardSkeletons/vacancyDescriptionSkeletons';
 import VacancieDescription from '@/components/UI/Descriptions/VacancieDescription/VacancieDescription';
 import { getReactionList } from '@/store/API/reactionSlice';
-import usePreventScroll from '@/hooks/usePreventScroll';
 import { linkHrefVacancies } from '@/Links';
 import { addBackLink } from '@/helpers/addBackLinkToNavigationSlice';
-import { useCookie } from '@/hooks/useCookie';
 import { useRouter } from 'next/navigation';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
-import MobileFilterWrapper from '@/components/MobileFilterWrapper/MobileFilterWrapper';
 import FilterForMobile from '@/components/UI/Filter/FilterForMobile/FilterForMobile';
+import FilterMobilePage from '@/components/UI/Filter/FilterMobilePage/FilterMobilePage';
 
 export default function SearchVacancy() {
   // usePreventScroll(true);
   const dispatch = useDispatch();
+  const visibleMobileFilter = useSelector(
+    (state) => state.filter.visibleMobileFilter
+  );
   const [showResponseModal, setShowResponseModal] = useState(false);
   const isRender = useSelector((state) => state.favPage.isRender);
   const isLoading = useSelector((state) => state.vacancies.isLoading);
@@ -71,56 +71,65 @@ export default function SearchVacancy() {
   // }, [isRender]);
 
   return (
-    <main className={styles.main}>
-      <div className={styles.filter}>
-        {isMobile ? (
-          <FilterForMobile forVacancy={true} />
-        ) : (
-          <Filter isBig={true} forVacancy={true} />
-        )}
-        {/* <MobileFilterWrapper /> */}
-      </div>
+    <>
+      {visibleMobileFilter ? (
+        <FilterMobilePage forVacancy={true} />
+      ) : (
+        <main className={styles.main}>
+          <div className={styles.filter}>
+            {isMobile ? (
+              <FilterForMobile forVacancy={true} />
+            ) : (
+              <Filter isBig={true} forVacancy={true} />
+            )}
+          </div>
 
-      <div className={styles.new}>Новые вакансии</div>
-      <div className={styles.container}>
-        <aside className={styles.aside}>
-          {isLoading ? (
-            [...Array(n)].map((index) => <VacansyCardSkeleton key={index} />)
-          ) : (
-            <>
-              {data.length > 0
-                ? data.map((item, index) => {
-                    return (
-                      <EmployerCard key={item.id} index={index} item={item} />
-                    );
-                  })
-                : ''}
-            </>
-          )}
-        </aside>
-        <div className={styles.content}>
-          {isLoading ? (
-            <VacancyDescriptionSkeleton />
-          ) : (
-            <>
-              {data.length > 0 ? (
-                <VacancieDescription
-                  addBackLink={() =>
-                    addBackLink(
-                      linkHrefVacancies,
-                      'Поиск вакансий',
-                      'О компании/Вакансии компании'
-                    )
-                  }
-                />
+          <div className={styles.new}>Новые вакансии</div>
+          <div className={styles.container}>
+            <aside className={styles.aside}>
+              {isLoading ? (
+                [...Array(n)].map((index) => (
+                  <VacansyCardSkeleton key={index} />
+                ))
               ) : (
-                ''
+                <>
+                  {data.length > 0
+                    ? data.map((item, index) => {
+                        return (
+                          <EmployerCard
+                            key={item.id}
+                            index={index}
+                            item={item}
+                          />
+                        );
+                      })
+                    : ''}
+                </>
               )}
-            </>
-          )}
-        </div>
+            </aside>
+            <div className={styles.content}>
+              {isLoading ? (
+                <VacancyDescriptionSkeleton />
+              ) : (
+                <>
+                  {data.length > 0 ? (
+                    <VacancieDescription
+                      addBackLink={() =>
+                        addBackLink(
+                          linkHrefVacancies,
+                          'Поиск вакансий',
+                          'О компании/Вакансии компании'
+                        )
+                      }
+                    />
+                  ) : (
+                    ''
+                  )}
+                </>
+              )}
+            </div>
 
-        {/* <button onClick={() => setShowResponseModal(true)}>
+            {/* <button onClick={() => setShowResponseModal(true)}>
           SearchVacancy
         </button>
         {showResponseModal && (
@@ -128,7 +137,9 @@ export default function SearchVacancy() {
             onClose={() => setShowResponseModal(false)}
           />
         )} */}
-      </div>
-    </main>
+          </div>
+        </main>
+      )}
+    </>
   );
 }

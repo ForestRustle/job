@@ -18,7 +18,7 @@ import { addBackLink } from '@/helpers/addBackLinkToNavigationSlice';
 import { linkHrefVacanciesFilter } from '@/Links';
 import { useCookie } from '@/hooks/useCookie';
 import { useRouter } from 'next/navigation';
-import FilterPage from '@/components/UI/Filter/FilterPage/FilterPage';
+import FilterPage from '@/components/UI/Filter/FilterMobilePage/FilterMobilePage';
 import FilterForMobile from '@/components/UI/Filter/FilterForMobile/FilterForMobile';
 
 export default function FilterVacancy() {

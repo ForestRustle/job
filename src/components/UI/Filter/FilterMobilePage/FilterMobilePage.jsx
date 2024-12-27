@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { updateFilterState } from '@/store/filterSlice';
 import { getVacanciesListForApplicant } from '@/store/API/vacanciesSlice';
 import { getResumeList } from '@/store/API/resumeSlice';
-import styles from './FilterPage.module.scss';
+import styles from './FilterMobilePage.module.scss';
 import Link from 'next/link';
 import FilterSection from '@/components/UI/Filter/FilterSection/FilterSection';
 
@@ -14,7 +14,7 @@ import FilterSchedule from '../FilterSchedule/FilterSchedule';
 import FormCheckbox from '../../Form/FormCheckbox/FormCheckbox';
 import { regexCity, regexLetterNumberSymbol } from '@/regex';
 
-const FilterPage = ({ forVacancy }) => {
+const FilterMobilePage = ({ forVacancy }) => {
   const dispatch = useDispatch();
   const filterData = useSelector((state) => state.filter.searchPage);
 
@@ -335,7 +335,7 @@ const FilterPage = ({ forVacancy }) => {
   };
 
   return (
-    <div className={styles.filterPage}>
+    <div className={styles.FilterMobilePage}>
       <div className={styles.filterHeader}>
         <span className={styles.filterTitle}>Фильтры</span>
         <Link
@@ -498,4 +498,4 @@ const FilterPage = ({ forVacancy }) => {
     </div>
   );
 };
-export default FilterPage;
+export default FilterMobilePage;
