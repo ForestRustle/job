@@ -1575,7 +1575,7 @@ const resumeSlice = createSlice({
     //!patch
     //patchResumeDetailById
     builder.addCase(patchResumeDetailById.pending, (state, action) => {
-      state.isLoading = true;
+      // state.isLoading = true;
     });
     builder.addCase(patchResumeDetailById.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1590,7 +1590,7 @@ const resumeSlice = createSlice({
     });
     //patchResumeEducation
     builder.addCase(patchResumeEducation.pending, (state, action) => {
-      state.isLoading = true;
+      // state.isLoading = true;
     });
     builder.addCase(patchResumeEducation.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1605,7 +1605,7 @@ const resumeSlice = createSlice({
     });
     //patchResumeExperience
     builder.addCase(patchResumeExperience.pending, (state, action) => {
-      state.isLoading = true;
+      // state.isLoading = true;
     });
     builder.addCase(patchResumeExperience.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1620,7 +1620,7 @@ const resumeSlice = createSlice({
     });
     //patchResumeLanguage
     builder.addCase(patchResumeLanguage.pending, (state, action) => {
-      state.isLoading = true;
+      // state.isLoading = true;
     });
     builder.addCase(patchResumeLanguage.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1635,7 +1635,7 @@ const resumeSlice = createSlice({
     });
     //patchResumePortfolio
     builder.addCase(patchResumePortfolio.pending, (state, action) => {
-      state.isLoading = true;
+      // state.isLoading = true;
     });
     builder.addCase(patchResumePortfolio.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1650,7 +1650,7 @@ const resumeSlice = createSlice({
     });
     //patchResume
     builder.addCase(patchResume.pending, (state, action) => {
-      state.isLoading = true;
+      // state.isLoading = true;
     });
     builder.addCase(patchResume.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1665,7 +1665,7 @@ const resumeSlice = createSlice({
     });
     //patchResumeTraining
     builder.addCase(patchResumeTraining.pending, (state, action) => {
-      state.isLoading = true;
+      // state.isLoading = true;
     });
     builder.addCase(patchResumeTraining.fulfilled, (state, action) => {
       state.responseErrors = [];

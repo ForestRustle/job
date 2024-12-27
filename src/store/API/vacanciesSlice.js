@@ -605,7 +605,7 @@ const vacanciesSlice = createSlice({
     );
     //!patch
     builder.addCase(patchVacancy.pending, (state, action) => {
-      state.isLoading = true;
+      // state.isLoading = true;
     });
     builder.addCase(patchVacancy.fulfilled, (state, action) => {
       state.responseErrors = [];
