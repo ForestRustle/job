@@ -17,6 +17,7 @@ const initialState = {
     schedule: '',
     profession: '',
   },
+  visibleMobileFilter: false,
 };
 
 const filterSlice = createSlice({
@@ -29,9 +30,16 @@ const filterSlice = createSlice({
         state[`${page}`][`${key}`] = data;
       }
     },
+    showMobileFilter: (state) => {
+      state.visibleMobileFilter = true;
+    },
+    closeMobileFilter: (state) => {
+      state.visibleMobileFilter = false;
+    },
   },
 });
 
-export const { updateFilterState } = filterSlice.actions;
+export const { updateFilterState, showMobileFilter, closeMobileFilter } =
+  filterSlice.actions;
 
 export default filterSlice.reducer;

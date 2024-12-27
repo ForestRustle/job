@@ -1,81 +1,81 @@
-import { useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { updateFilterState } from "@/store/filterSlice";
-import { getVacanciesListForApplicant } from "@/store/API/vacanciesSlice";
-import { getResumeList } from "@/store/API/resumeSlice";
-import styles from "./FilterPage.module.scss";
-import Link from "next/link";
-import FilterSection from "@/components/FilterSection/FilterSection";
+import { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { updateFilterState } from '@/store/filterSlice';
+import { getVacanciesListForApplicant } from '@/store/API/vacanciesSlice';
+import { getResumeList } from '@/store/API/resumeSlice';
+import styles from './FilterPage.module.scss';
+import Link from 'next/link';
+import FilterSection from '@/components/UI/Filter/FilterSection/FilterSection';
 
-import FilterExperience from "../UI/Filter/FilterExperience/FilterExperience";
-import FilterProfession from "../UI/Filter/FilterProfession/FilterProfession";
-import FilterRegion from "../UI/Filter/FilterRegion/FilterRegion";
-import FilterSchedule from "../UI/Filter/FilterSchedule/FilterSchedule";
-import FormCheckbox from "../UI/Form/FormCheckbox/FormCheckbox";
-import { regexCity, regexLetterNumberSymbol } from "@/regex";
+import FilterExperience from '../FilterExperience/FilterExperience';
+import FilterProfession from '../FilterProfession/FilterProfession';
+import FilterRegion from '../FilterRegion/FilterRegion';
+import FilterSchedule from '../FilterSchedule/FilterSchedule';
+import FormCheckbox from '../../Form/FormCheckbox/FormCheckbox';
+import { regexCity, regexLetterNumberSymbol } from '@/regex';
 
 const FilterPage = ({ forVacancy }) => {
   const dispatch = useDispatch();
   const filterData = useSelector((state) => state.filter.searchPage);
 
   const [filterDataForVacancy, setFilterDataForVacancy] = useState({
-    profession: filterData.position || "",
-    region: filterData.city || "",
+    profession: filterData.position || '',
+    region: filterData.city || '',
     schedule: filterData.work_schedule || [],
     format: filterData.format || [],
-    salary_from: filterData.salary_from || "",
+    salary_from: filterData.salary_from || '',
   });
 
   const [filterDataForResume, setFilterDataForResume] = useState({
-    profession: filterData.job_title || "",
-    region: filterData.city || "",
+    profession: filterData.job_title || '',
+    region: filterData.city || '',
     experience: {
-      experience_from: filterData.experience.experience_from || "",
-      experience_to: filterData.experience.experience_to || "",
+      experience_from: filterData.experience.experience_from || '',
+      experience_to: filterData.experience.experience_to || '',
       no_experience: filterData.experience.no_experience || false,
     },
     schedule: filterData.work_schedule || [],
     format: filterData.format || [],
     education: filterData.education || [],
-    salary_from: filterData.salary_from || "",
+    salary_from: filterData.salary_from || '',
   });
 
   const [activeFilter, setActiveFilter] = useState(null);
 
   const FORMAT_OPTIONS = [
-    "Полная занятость",
-    "Частичная занятость",
-    "Стажировка",
-    "Проектная работа",
+    'Полная занятость',
+    'Частичная занятость',
+    'Стажировка',
+    'Проектная работа',
   ];
 
   const EDUCATION_OPTIONS = [
-    "Среднее",
-    "Средне специальное",
-    "Высшее",
-    "Не требуется",
+    'Среднее',
+    'Средне специальное',
+    'Высшее',
+    'Не требуется',
   ];
 
   const resetHandlers = {
     profession: () => {
       if (forVacancy) {
-        setFilterDataForVacancy((prev) => ({ ...prev, profession: "" }));
+        setFilterDataForVacancy((prev) => ({ ...prev, profession: '' }));
       } else {
-        setFilterDataForResume((prev) => ({ ...prev, profession: "" }));
+        setFilterDataForResume((prev) => ({ ...prev, profession: '' }));
       }
     },
     region: () => {
       if (forVacancy) {
-        setFilterDataForVacancy((prev) => ({ ...prev, region: "" }));
+        setFilterDataForVacancy((prev) => ({ ...prev, region: '' }));
       } else {
-        setFilterDataForResume((prev) => ({ ...prev, region: "" }));
+        setFilterDataForResume((prev) => ({ ...prev, region: '' }));
       }
     },
     salary: () => {
       if (forVacancy) {
-        setFilterDataForVacancy((prev) => ({ ...prev, salary_from: "" }));
+        setFilterDataForVacancy((prev) => ({ ...prev, salary_from: '' }));
       } else {
-        setFilterDataForResume((prev) => ({ ...prev, salary_from: "" }));
+        setFilterDataForResume((prev) => ({ ...prev, salary_from: '' }));
       }
     },
     format: () => {
@@ -96,8 +96,8 @@ const FilterPage = ({ forVacancy }) => {
       setFilterDataForResume((prev) => ({
         ...prev,
         experience: {
-          experience_from: "",
-          experience_to: "",
+          experience_from: '',
+          experience_to: '',
           no_experience: false,
         },
       }));
@@ -137,15 +137,15 @@ const FilterPage = ({ forVacancy }) => {
     const name = e.target.name;
     let newValue = value;
 
-    if (e.target.type === "text" && value.length > 0) {
+    if (e.target.type === 'text' && value.length > 0) {
       newValue = value
-        .replace(/\s{2,}/g, " ")
+        .replace(/\s{2,}/g, ' ')
         .replace(/^(.)/, (c) => c.toUpperCase());
     }
 
     if (
-      (name === "region" && !regexCity.test(newValue)) ||
-      (name === "profession" && !regexLetterNumberSymbol.test(newValue))
+      (name === 'region' && !regexCity.test(newValue)) ||
+      (name === 'profession' && !regexLetterNumberSymbol.test(newValue))
     ) {
       newValue = newValue.slice(0, -1);
     }
@@ -214,29 +214,29 @@ const FilterPage = ({ forVacancy }) => {
   useEffect(() => {
     dispatch(
       updateFilterState({
-        page: "searchPage",
-        key: "position",
+        page: 'searchPage',
+        key: 'position',
         data: filterDataForVacancy.profession,
       })
     );
     dispatch(
       updateFilterState({
-        page: "searchPage",
-        key: "city",
+        page: 'searchPage',
+        key: 'city',
         data: filterDataForVacancy.region,
       })
     );
     dispatch(
       updateFilterState({
-        page: "searchPage",
-        key: "work_schedule",
+        page: 'searchPage',
+        key: 'work_schedule',
         data: filterDataForVacancy.schedule,
       })
     );
     dispatch(
       updateFilterState({
-        page: "searchPage",
-        key: "format",
+        page: 'searchPage',
+        key: 'format',
         data: forVacancy
           ? filterDataForVacancy.format
           : filterDataForResume.format,
@@ -245,15 +245,15 @@ const FilterPage = ({ forVacancy }) => {
     if (!forVacancy) {
       dispatch(
         updateFilterState({
-          page: "searchPage",
-          key: "education",
+          page: 'searchPage',
+          key: 'education',
           data: filterDataForResume.education,
         })
       );
       dispatch(
         updateFilterState({
-          page: "searchPage",
-          key: "salary_from",
+          page: 'searchPage',
+          key: 'salary_from',
           data: forVacancy
             ? filterDataForVacancy.salary_from
             : filterDataForResume.salary_from,
@@ -265,22 +265,22 @@ const FilterPage = ({ forVacancy }) => {
   useEffect(() => {
     dispatch(
       updateFilterState({
-        page: "searchPage",
-        key: "job_title",
+        page: 'searchPage',
+        key: 'job_title',
         data: filterDataForResume.profession,
       })
     );
     dispatch(
       updateFilterState({
-        page: "searchPage",
-        key: "city",
+        page: 'searchPage',
+        key: 'city',
         data: filterDataForResume.region,
       })
     );
     dispatch(
       updateFilterState({
-        page: "searchPage",
-        key: "experience",
+        page: 'searchPage',
+        key: 'experience',
         data: {
           experience_from: filterDataForResume.experience.experience_from,
           experience_to: filterDataForResume.experience.experience_to,
@@ -290,8 +290,8 @@ const FilterPage = ({ forVacancy }) => {
     );
     dispatch(
       updateFilterState({
-        page: "searchPage",
-        key: "work_schedule",
+        page: 'searchPage',
+        key: 'work_schedule',
         data: filterDataForResume.schedule,
       })
     );
@@ -300,7 +300,7 @@ const FilterPage = ({ forVacancy }) => {
   const handleSubmit = () => {
     let vacancyParams = {};
     let resumeParams = {};
-    if (filterData.city && filterData.city !== "Любой город") {
+    if (filterData.city && filterData.city !== 'Любой город') {
       vacancyParams.city = filterData.city;
       resumeParams.city = filterData.city;
     }
@@ -339,7 +339,7 @@ const FilterPage = ({ forVacancy }) => {
       <div className={styles.filterHeader}>
         <span className={styles.filterTitle}>Фильтры</span>
         <Link
-          href={forVacancy ? "/vacancies" : "/resumes"}
+          href={forVacancy ? '/vacancies' : '/resumes'}
           className={styles.closeButton}
         >
           <img src="/images/header/filterX.svg" alt="Close" />
@@ -362,9 +362,9 @@ const FilterPage = ({ forVacancy }) => {
                 ? filterDataForVacancy.profession
                 : filterDataForResume.profession
             }
-            onChange={(e) => handleInputChange(e, "profession")}
+            onChange={(e) => handleInputChange(e, 'profession')}
           />
-          {activeFilter === "profession" && (
+          {activeFilter === 'profession' && (
             <div className={styles.dropdownWrapper}>
               <FilterProfession
                 currentProfession={
@@ -393,9 +393,9 @@ const FilterPage = ({ forVacancy }) => {
                 ? filterDataForVacancy.region
                 : filterDataForResume.region
             }
-            onChange={(e) => handleInputChange(e, "region")}
+            onChange={(e) => handleInputChange(e, 'region')}
           />
-          {activeFilter === "region" && (
+          {activeFilter === 'region' && (
             <div className={styles.dropdownWrapper}>
               <FilterRegion
                 currentRegion={
@@ -435,7 +435,7 @@ const FilterPage = ({ forVacancy }) => {
                 ? filterDataForVacancy.salary_from
                 : filterDataForResume.salary_from
             }
-            onChange={(e) => handleInputChange(e, "salary_from")}
+            onChange={(e) => handleInputChange(e, 'salary_from')}
           />
         </FilterSection>
 

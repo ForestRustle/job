@@ -19,7 +19,9 @@ import { linkHrefVacancies } from '@/Links';
 import { addBackLink } from '@/helpers/addBackLinkToNavigationSlice';
 import { useCookie } from '@/hooks/useCookie';
 import { useRouter } from 'next/navigation';
+import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 import MobileFilterWrapper from '@/components/MobileFilterWrapper/MobileFilterWrapper';
+import FilterForMobile from '@/components/UI/Filter/FilterForMobile/FilterForMobile';
 
 export default function SearchVacancy() {
   // usePreventScroll(true);
@@ -30,7 +32,7 @@ export default function SearchVacancy() {
   // const isLoading = true;
   const currentCardId = useSelector((state) => state.favPage.currentId);
   const n = 5;
-
+  const { isMobile } = useResponsiveLayout();
   const router = useRouter();
   // useEffect(() => {
   //   if (useCookie('user_mode') === 'employer' && useCookie('access_token')) {
@@ -71,8 +73,12 @@ export default function SearchVacancy() {
   return (
     <main className={styles.main}>
       <div className={styles.filter}>
-        <Filter isBig={true} forVacancy={true} />
-        <MobileFilterWrapper />
+        {isMobile ? (
+          <FilterForMobile forVacancy={true} />
+        ) : (
+          <Filter isBig={true} forVacancy={true} />
+        )}
+        {/* <MobileFilterWrapper /> */}
       </div>
 
       <div className={styles.new}>Новые вакансии</div>

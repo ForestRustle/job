@@ -18,7 +18,8 @@ import { addBackLink } from '@/helpers/addBackLinkToNavigationSlice';
 import { linkHrefVacanciesFilter } from '@/Links';
 import { useCookie } from '@/hooks/useCookie';
 import { useRouter } from 'next/navigation';
-import FilterPage from '@/components/FilterPage/FilterPage';
+import FilterPage from '@/components/UI/Filter/FilterPage/FilterPage';
+import FilterForMobile from '@/components/UI/Filter/FilterForMobile/FilterForMobile';
 
 export default function FilterVacancy() {
   const dispatch = useDispatch();
@@ -71,12 +72,13 @@ export default function FilterVacancy() {
   useEffect(() => {
     console.log(vacanciesList);
   }, [isRender]);
-  if (isMobile) {
-    return <FilterPage forVacancy={true} />;
-  }
+  // if (isMobile) {
+  //   return
+  // }
   return (
     <main className={styles.main}>
       <div className={styles.sorter}>
+        <FilterForMobile forVacancy={true} />;
         <Sorter forVacancy={true} />
       </div>
       <div className={styles.container}>

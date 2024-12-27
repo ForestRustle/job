@@ -1,15 +1,15 @@
-"use client";
-import styles from "./page.module.scss";
-import Sorter from "@/components/UI/Sorter/Sorter";
-import { useEffect, useState } from "react";
-import ApplicantCard from "@/components/UI/ApplicantCard/ApplicantCard";
-import ResumeDescription from "@/components/UI/Descriptions/ResumeDescriptions/ResumeDescription";
-import { useDispatch, useSelector } from "react-redux";
-import { getResumeDetailById, getResumeList } from "@/store/API/resumeSlice";
-import ResumeCardSkeleton from "@/components/UI/CardSkeletons/resumeCardSkeletons";
-import ResumeDescriptionSkeleton from "@/components/UI/CardSkeletons/resumeDescriptionSkeletons";
-import { getReactionList } from "@/store/API/reactionSlice";
-import FilterPage from "@/components/FilterPage/FilterPage";
+'use client';
+import styles from './page.module.scss';
+import Sorter from '@/components/UI/Sorter/Sorter';
+import { useEffect, useState } from 'react';
+import ApplicantCard from '@/components/UI/ApplicantCard/ApplicantCard';
+import ResumeDescription from '@/components/UI/Descriptions/ResumeDescriptions/ResumeDescription';
+import { useDispatch, useSelector } from 'react-redux';
+import { getResumeDetailById, getResumeList } from '@/store/API/resumeSlice';
+import ResumeCardSkeleton from '@/components/UI/CardSkeletons/resumeCardSkeletons';
+import ResumeDescriptionSkeleton from '@/components/UI/CardSkeletons/resumeDescriptionSkeletons';
+import { getReactionList } from '@/store/API/reactionSlice';
+import FilterPage from '@/components/UI/Filter/FilterPage/FilterPage';
 export default function FilterResume() {
   const dispatch = useDispatch();
   const [isMobile, setIsMobile] = useState(false);
@@ -20,8 +20,8 @@ export default function FilterResume() {
       setIsMobile(window.innerWidth <= 580);
     };
     checkMobile();
-    window.addEventListener("resize", checkMobile);
-    return () => window.removeEventListener("resize", checkMobile);
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
   useEffect(() => {
@@ -62,7 +62,7 @@ export default function FilterResume() {
           </aside>
           <div className={styles.content}>
             {/* // <ResumeDescription /> */}
-            <>{data.length > 0 ? <ResumeDescription /> : ""}</>
+            <>{data.length > 0 ? <ResumeDescription /> : ''}</>
           </div>
         </div>
       ) : (
@@ -73,12 +73,12 @@ export default function FilterResume() {
                 ? resumeList.map((item) => {
                     return <ApplicantCard item={item} key={item.id} />;
                   })
-                : ""}
+                : ''}
             </>
           </aside>
           <div className={styles.content}>
             {/* // <ResumeDescription /> */}
-            <>{data.length > 0 ? <ResumeDescription /> : ""}</>
+            <>{data.length > 0 ? <ResumeDescription /> : ''}</>
           </div>
         </div>
       )}
