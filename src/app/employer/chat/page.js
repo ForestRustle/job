@@ -1,3 +1,4 @@
+"use client";
 import SearchAndMenu from "@/components/Chat/SearchAndMenu/SearchAndMenu";
 import ChatWindow from "@/components/Chat/ChatWindow/ChatWindow";
 import Nav from "@/components/Nav/Nav";
