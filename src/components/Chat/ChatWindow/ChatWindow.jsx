@@ -2,13 +2,11 @@
 import MessageList from "@/components/MessageList/MessageList";
 import MessageInput from "@/components/UI/MessageInput/MessageInput";
 import UserStatus from "@/components/UserStatus/UserStatus";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import styles from "./ChatWindow.module.scss";
 import { useSelector } from "react-redux";
 
 const ChatWindow = () => {
-  const currentChat = useSelector((state) => state.userChats.currentChat);
-  console.log(currentChat);
   const [messages, setMessages] = useState([]);
 
   const handleSendMessage = (formData) => {
