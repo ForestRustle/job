@@ -5,8 +5,22 @@ import Nav from "@/components/Nav/Nav";
 import styles from "./page.module.scss";
 import { addBackLink } from "@/helpers/addBackLinkToNavigationSlice";
 import { linkHrefApplicantAboutEmployer } from "@/Links";
+import { useSearchParams } from "next/navigation";
+import { useEffect } from "react";
+import { useDispatch } from "react-redux";
+import { getChat } from "@/store/API/chatsSlice";
+import { useSelector } from "react-redux";
 
 export default function ApplicantChat() {
+  const dispatch = useDispatch();
+  const chats = useSelector((state) => state.chatsAndMessages.chats);
+  const searchParams = useSearchParams();
+  const chatId = searchParams.get("chatId");
+
+  useEffect(() => {
+    dispatch(getChat());
+  }, [dispatch]);
+
   return (
     <main className={styles.main}>
       <nav className={styles.nav}>
