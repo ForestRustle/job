@@ -13,9 +13,16 @@ import ResumeDescriptionSkeleton from '@/components/UI/CardSkeletons/resumeDescr
 import { getReactionList } from '@/store/API/reactionSlice';
 import { useCookie } from '@/hooks/useCookie';
 import { useRouter } from 'next/navigation';
+import useResponsiveLayout from '@/hooks/useResponsiveLayout';
+import FilterForMobile from '@/components/UI/Filter/FilterForMobile/FilterForMobile';
+import FilterMobilePage from '@/components/UI/Filter/FilterMobilePage/FilterMobilePage';
 
 export default function SearchResume() {
   const dispatch = useDispatch();
+  const { isMobile } = useResponsiveLayout();
+  const visibleMobileFilter = useSelector(
+    (state) => state.filter.visibleMobileFilter
+  );
   // let psrsms = {
   //   salary: "",
   //   schedule: "",
@@ -69,34 +76,44 @@ export default function SearchResume() {
   //  }, [isRender]);
   const data = resumeList.length > 0 ? resumeList : [];
   return (
-    <main className={styles.main}>
-      <div className={styles.filter}>
-        <Filter isBig={true} forResume={true} />
-      </div>
-      <div className={styles.new}>Новые резюме</div>
-      <div className={styles.container}>
-        <aside className={styles.aside}>
-          {isLoading ? (
-            [...Array(n)].map((index) => <ResumeCardSkeleton key={index} />)
-          ) : (
-            <>
-              {data.length > 0
-                ? resumeList.map((item) => {
-                    return <ApplicantCard item={item} key={item.id} />;
-                  })
-                : ''}
-            </>
-          )}
-        </aside>
-        <div className={styles.content}>
-          {isLoading || !idResume ? (
-            <ResumeDescriptionSkeleton />
-          ) : (
-            // <ResumeDescription />
-            <>{data.length > 0 ? <ResumeDescription /> : ''}</>
-          )}
-        </div>
-      </div>
-    </main>
+    <>
+      {visibleMobileFilter ? (
+        <FilterMobilePage forVacancy={false} />
+      ) : (
+        <main className={styles.main}>
+          <div className={styles.filter}>
+            {isMobile ? (
+              <FilterForMobile forVacancy={false} />
+            ) : (
+              <Filter isBig={true} forVacancy={true} />
+            )}
+          </div>
+          <div className={styles.new}>Новые резюме</div>
+          <div className={styles.container}>
+            <aside className={styles.aside}>
+              {isLoading ? (
+                [...Array(n)].map((index) => <ResumeCardSkeleton key={index} />)
+              ) : (
+                <>
+                  {data.length > 0
+                    ? resumeList.map((item) => {
+                        return <ApplicantCard item={item} key={item.id} />;
+                      })
+                    : ''}
+                </>
+              )}
+            </aside>
+            <div className={styles.content}>
+              {isLoading || !idResume ? (
+                <ResumeDescriptionSkeleton />
+              ) : (
+                // <ResumeDescription />
+                <>{data.length > 0 ? <ResumeDescription /> : ''}</>
+              )}
+            </div>
+          </div>
+        </main>
+      )}
+    </>
   );
 }

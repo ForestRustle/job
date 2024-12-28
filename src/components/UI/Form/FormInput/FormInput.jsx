@@ -24,9 +24,7 @@ function FormInput({
   className,
   forModalSign,
 }) {
-  const filterData = useSelector(
-    (state) => state.filter.filterParams.experience
-  );
+  const filterData = useSelector((state) => state.filter.filterParams);
 
   const [inputValue, setInputValue] = useState(value || '');
   const [isClean, setIsClean] = useState(false);
@@ -211,10 +209,19 @@ function FormInput({
   }, [disabled]);
 
   useEffect(() => {
-    if (inputName === 'experience_to' && filterData.experience_to === '') {
+    if (
+      inputName === 'experience_to' &&
+      filterData.experience.experience_to === ''
+    ) {
       setInputValue('');
     }
-    if (inputName === 'experience_from' && filterData.experience_from === '') {
+    if (
+      inputName === 'experience_from' &&
+      filterData.experience.experience_from === ''
+    ) {
+      setInputValue('');
+    }
+    if (inputName === 'salary_from' && filterData.salary_from === '') {
       setInputValue('');
     }
   }, [filterData]);
@@ -238,7 +245,9 @@ function FormInput({
         <div className={styles.container}>
           <input
             {...inputProps}
-            className={`${inputProps.className} ${styles.inputCustom}  ${
+            className={`${inputProps.className} ${styles.inputCustom} ${
+              inputName.includes('experience') && styles.experience
+            } ${filterData.salary_from.length === 0 && styles.salary} ${
               forModalSign && styles.inputModal
             }`}
           />

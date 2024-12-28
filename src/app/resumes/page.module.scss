@@ -6,7 +6,6 @@
   display: flex;
   @include flex(column, flex-start, flex-start);
   @include _screenMobile {
-    width: 360px;
     height: fit-content;
     background: $colorBackgroundForm;
     padding: 0;

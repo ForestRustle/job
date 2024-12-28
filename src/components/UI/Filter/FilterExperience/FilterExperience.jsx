@@ -229,11 +229,11 @@ const FilterExperience = ({ currentExperience, onSelect }) => {
       <div className={styles.inputWrapper}>
         <div className={styles.box}>
           <FormInput
-            // limit="от"
+            limit="от, лет"
             id="experience"
             type="number"
             inputName="experience_from"
-            placeholder="от, лет"
+            // placeholder="от, лет"
             value={formData.experience_from}
             disabled={disabledExperience}
             onChange={handleInputChange}
@@ -244,11 +244,11 @@ const FilterExperience = ({ currentExperience, onSelect }) => {
             }
           />
           <FormInput
-            // limit="до"
+            limit="до, лет"
             id="experience"
             type="number"
             inputName="experience_to"
-            placeholder="до, лет"
+            // placeholder="до, лет"
             min={1}
             max={10}
             value={formData.experience_to}

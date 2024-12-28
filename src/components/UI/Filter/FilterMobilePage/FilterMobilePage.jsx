@@ -11,10 +11,15 @@ import FilterProfession from '../FilterProfession/FilterProfession';
 import FilterRegion from '../FilterRegion/FilterRegion';
 import FilterSchedule from '../FilterSchedule/FilterSchedule';
 import FormCheckbox from '../../Form/FormCheckbox/FormCheckbox';
-import { regexCity, regexLetterNumberSymbol } from '@/regex';
+import { regexCity, regexLetterNumberSymbol, regexSalary } from '@/regex';
+import FormRadio from '../../Form/FormRadio/FormRadio';
+import FormInput from '../../Form/FormInput/FormInput';
+import { useRouter } from 'next/navigation';
+import { linkHrefVacanciesFilter, linkHrefResumesFilter } from '@/Links';
 
 const FilterMobilePage = ({ forVacancy }) => {
   const dispatch = useDispatch();
+  const router = useRouter();
   const filterData = useSelector((state) => state.filter.filterParams);
   const [anycity, setAnycity] = useState(['']);
   const [filterFormData, setFilterFormData] = useState({
@@ -76,6 +81,15 @@ const FilterMobilePage = ({ forVacancy }) => {
     },
     education: () => filterFormData.education.length > 0,
   };
+
+  const handleRadioChange = (response) => {
+    const updatedValue = Number(response.target.value);
+    setFilterFormData((prev) => ({
+      ...prev,
+      education: updatedValue,
+    }));
+  };
+
   const handleInputChange = (e, nameField) => {
     const value = e.target.value.trim();
     const name = e.target.name;
@@ -202,42 +216,53 @@ const FilterMobilePage = ({ forVacancy }) => {
   }, [filterFormData, forVacancy, filterFormData]);
 
   const handleSubmit = () => {
-    let vacancyParams = {};
-    let resumeParams = {};
+    let params = {};
+
+    if (filterData.profession) {
+      forVacancy
+        ? (params.position = filterData.profession)
+        : (params.job_title = filterData.profession);
+    }
     if (filterData.city && filterData.city !== 'Любой город') {
-      vacancyParams.city = filterData.city;
-      resumeParams.city = filterData.city;
+      params.city = filterData.city;
     }
-
-    if (filterData.profession) {
-      vacancyParams.profession = filterData.profession;
+    if (filterData.schedule.length > 0) {
+      params.schedule = filterData.schedule;
     }
-    if (filterData.schedule) {
-      vacancyParams.schedule = filterData.schedule;
+    if (filterData.experience.experience_from) {
+      params.experience_from = filterData.experience.experience_from;
     }
-
-    if (filterData.profession) {
-      resumeParams.profession = filterData.profession;
+    if (filterData.experience.experience_to) {
+      params.experience_to = filterData.experience.experience_to;
     }
-    if (filterData.experience_from) {
-      resumeParams.experience_from = filterData.experience_from;
+    if (filterData.experience.no_experience === true) {
+      params.no_experience = filterData.experience.no_experience;
     }
-    if (filterData.experience_to) {
-      resumeParams.experience_to = filterData.experience_to;
-    }
-    if (filterData.experience_from) {
-      resumeParams.no_experience = filterData.no_experience;
-    }
-
     if (filterData.salary_from) {
-      vacancyParams.salary_from = filterData.salary_from;
-      resumeParams.salary_from = filterData.salary_from;
+      forVacancy
+        ? (params.salary_from = filterData.salary_from)
+        : (params.salary = filterData.salary_from);
     }
-    forVacancy
-      ? dispatch(getVacanciesListForApplicant(vacancyParams))
-      : dispatch(getResumeList(resumeParams));
+    if (filterData.work_format.length > 0) {
+      params.work_format = filterData.work_format;
+    }
+    if (filterData.education) {
+      params.education = filterData.education;
+    }
+    dispatch(closeMobileFilter());
+    if (forVacancy) {
+      console.log(params);
+      dispatch(getVacanciesListForApplicant(params));
+      router.push(linkHrefVacanciesFilter);
+    } else {
+      console.log(params);
+      dispatch(getResumeList(params));
+      router.push(linkHrefResumesFilter);
+    }
   };
-
+  useEffect(() => {
+    console.log(filterFormData);
+  }, [filterFormData]);
   return (
     <div className={styles.filterPage}>
       <div className={styles.filterHeader}>
@@ -351,11 +376,20 @@ const FilterMobilePage = ({ forVacancy }) => {
             onReset={resetHandlers.salary}
             hasValue={hasValue.salary()}
           >
-            <input
+            {/* <input
               type="number"
               name="salary_from"
               placeholder="от, &#8381;"
               className={styles.filterInput}
+              value={filterFormData.salary_from}
+              onChange={(e) => handleInputChange(e, 'salary_from')}
+            /> */}
+            <FormInput
+              limit={filterFormData.salary_from.length > 0 ? 'от' : 'от, ₽'}
+              id="salary_from"
+              type="number"
+              pattern={regexSalary}
+              inputName="salary_from"
               value={filterFormData.salary_from}
               onChange={(e) => handleInputChange(e, 'salary_from')}
             />
@@ -388,18 +422,24 @@ const FilterMobilePage = ({ forVacancy }) => {
               onReset={resetHandlers.education}
               hasValue={hasValue.education()}
             >
-              <FormCheckbox
-                id="education"
-                array={[
+              <div className={styles.radioWrap}>
+                {[
                   'Среднее',
                   'Средне специальное',
                   'Высшее',
                   'Не требуется',
-                ]}
-                nameCheckbox="education"
-                selectedValues={filterFormData.education}
-                onChange={(event) => handleEducationSelect(event.target.value)}
-              />
+                ].map((level, index) => (
+                  <FormRadio
+                    key={`${index}`}
+                    label={level}
+                    idRadio={`education-${index}`}
+                    nameRadio={`education-`}
+                    selectedValue={filterFormData.education}
+                    onChange={handleRadioChange}
+                    value={index + 1}
+                  />
+                ))}
+              </div>
             </FilterSectionMobile>
           </div>
         )}

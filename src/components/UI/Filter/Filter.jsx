@@ -268,14 +268,14 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
     if (filterData.profession) {
       resumeParams.job_title = filterData.profession;
     }
-    if (filterData.experience_from) {
-      resumeParams.experience_from = filterData.experience_from;
+    if (filterData.experience.experience_from) {
+      resumeParams.experience_from = filterData.experience.experience_from;
     }
-    if (filterData.experience_to) {
-      resumeParams.experience_to = filterData.experience_to;
+    if (filterData.experience.experience_to) {
+      resumeParams.experience_to = filterData.experience.experience_to;
     }
-    if (filterData.experience_from) {
-      resumeParams.no_experience = filterData.no_experience;
+    if (filterData.experience.experience_from) {
+      resumeParams.no_experience = filterData.experience.no_experience;
     }
 
     forVacancy
