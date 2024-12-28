@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { updateFilterState } from '@/store/filterSlice';
+import { closeMobileFilter, updateFilterState } from '@/store/filterSlice';
 import { getVacanciesListForApplicant } from '@/store/API/vacanciesSlice';
 import { getResumeList } from '@/store/API/resumeSlice';
 import styles from './FilterMobilePage.module.scss';
 import Link from 'next/link';
-import FilterSection from '@/components/UI/Filter/FilterSection/FilterSection';
-
+import FilterSectionMobile from '@/components/UI/Filter/FilterSectionMobile/FilterSectionMobile';
 import FilterExperience from '../FilterExperience/FilterExperience';
 import FilterProfession from '../FilterProfession/FilterProfession';
 import FilterRegion from '../FilterRegion/FilterRegion';
@@ -16,84 +15,42 @@ import { regexCity, regexLetterNumberSymbol } from '@/regex';
 
 const FilterMobilePage = ({ forVacancy }) => {
   const dispatch = useDispatch();
-  const filterData = useSelector((state) => state.filter.searchPage);
-
-  const [filterDataForVacancy, setFilterDataForVacancy] = useState({
-    profession: filterData.position || '',
+  const filterData = useSelector((state) => state.filter.filterParams);
+  const [anycity, setAnycity] = useState(['']);
+  const [filterFormData, setFilterFormData] = useState({
+    profession: filterData.profession || '',
     region: filterData.city || '',
-    schedule: filterData.work_schedule || [],
-    format: filterData.format || [],
-    salary_from: filterData.salary_from || '',
-  });
-
-  const [filterDataForResume, setFilterDataForResume] = useState({
-    profession: filterData.job_title || '',
-    region: filterData.city || '',
+    schedule: filterData.schedule || [],
     experience: {
       experience_from: filterData.experience.experience_from || '',
       experience_to: filterData.experience.experience_to || '',
       no_experience: filterData.experience.no_experience || false,
     },
-    schedule: filterData.work_schedule || [],
-    format: filterData.format || [],
-    education: filterData.education || [],
     salary_from: filterData.salary_from || '',
+    work_format: filterData.work_format || [],
+    education: filterData.education || [],
   });
 
   const [activeFilter, setActiveFilter] = useState(null);
 
-  const FORMAT_OPTIONS = [
-    'Полная занятость',
-    'Частичная занятость',
-    'Стажировка',
-    'Проектная работа',
-  ];
-
-  const EDUCATION_OPTIONS = [
-    'Среднее',
-    'Средне специальное',
-    'Высшее',
-    'Не требуется',
-  ];
-
   const resetHandlers = {
     profession: () => {
-      if (forVacancy) {
-        setFilterDataForVacancy((prev) => ({ ...prev, profession: '' }));
-      } else {
-        setFilterDataForResume((prev) => ({ ...prev, profession: '' }));
-      }
+      setFilterFormData((prev) => ({ ...prev, profession: '' }));
     },
     region: () => {
-      if (forVacancy) {
-        setFilterDataForVacancy((prev) => ({ ...prev, region: '' }));
-      } else {
-        setFilterDataForResume((prev) => ({ ...prev, region: '' }));
-      }
+      setFilterFormData((prev) => ({ ...prev, region: '' }));
     },
     salary: () => {
-      if (forVacancy) {
-        setFilterDataForVacancy((prev) => ({ ...prev, salary_from: '' }));
-      } else {
-        setFilterDataForResume((prev) => ({ ...prev, salary_from: '' }));
-      }
+      setFilterFormData((prev) => ({ ...prev, salary_from: '' }));
     },
-    format: () => {
-      if (forVacancy) {
-        setFilterDataForVacancy((prev) => ({ ...prev, format: [] }));
-      } else {
-        setFilterDataForResume((prev) => ({ ...prev, format: [] }));
-      }
+    work_format: () => {
+      setFilterFormData((prev) => ({ ...prev, work_format: [] }));
     },
     schedule: () => {
-      if (forVacancy) {
-        setFilterDataForVacancy((prev) => ({ ...prev, schedule: [] }));
-      } else {
-        setFilterDataForResume((prev) => ({ ...prev, schedule: [] }));
-      }
+      setFilterFormData((prev) => ({ ...prev, schedule: [] }));
     },
     experience: () => {
-      setFilterDataForResume((prev) => ({
+      setFilterFormData((prev) => ({
         ...prev,
         experience: {
           experience_from: '',
@@ -103,34 +60,21 @@ const FilterMobilePage = ({ forVacancy }) => {
       }));
     },
     education: () => {
-      setFilterDataForResume((prev) => ({ ...prev, education: [] }));
+      setFilterFormData((prev) => ({ ...prev, education: [] }));
     },
   };
 
   const hasValue = {
-    profession: () =>
-      forVacancy
-        ? filterDataForVacancy.profession
-        : filterDataForResume.profession,
-    region: () =>
-      forVacancy ? filterDataForVacancy.region : filterDataForResume.region,
-    salary: () =>
-      forVacancy
-        ? filterDataForVacancy.salary_from
-        : filterDataForResume.salary_from,
-    format: () =>
-      (forVacancy ? filterDataForVacancy.format : filterDataForResume.format)
-        .length > 0,
-    schedule: () =>
-      (forVacancy
-        ? filterDataForVacancy.schedule
-        : filterDataForResume.schedule
-      ).length > 0,
+    profession: () => filterFormData.profession,
+    region: () => filterFormData.region,
+    salary: () => filterFormData.salary_from,
+    work_format: () => filterFormData.work_format.length > 0,
+    schedule: () => filterFormData.schedule.length > 0,
     experience: () => {
-      const exp = filterDataForResume.experience;
+      const exp = filterFormData.experience;
       return exp.experience_from || exp.experience_to || exp.no_experience;
     },
-    education: () => filterDataForResume.education.length > 0,
+    education: () => filterFormData.education.length > 0,
   };
   const handleInputChange = (e, nameField) => {
     const value = e.target.value.trim();
@@ -150,60 +94,44 @@ const FilterMobilePage = ({ forVacancy }) => {
       newValue = newValue.slice(0, -1);
     }
 
-    if (forVacancy) {
-      setFilterDataForVacancy((prev) => ({ ...prev, [nameField]: newValue }));
-    } else {
-      setFilterDataForResume((prev) => ({ ...prev, [nameField]: newValue }));
-    }
+    setFilterFormData((prev) => ({ ...prev, [nameField]: newValue }));
     setActiveFilter(nameField);
   };
 
   const handleProfessionSelect = (profession) => {
-    if (forVacancy) {
-      setFilterDataForVacancy((prev) => ({ ...prev, profession: profession }));
-    } else {
-      setFilterDataForResume((prev) => ({ ...prev, profession: profession }));
-    }
+    setFilterFormData((prev) => ({ ...prev, profession: profession }));
     setActiveFilter(null);
   };
 
   const handleRegionSelect = (region) => {
-    if (forVacancy) {
-      setFilterDataForVacancy((prev) => ({ ...prev, region: region }));
-    } else {
-      setFilterDataForResume((prev) => ({ ...prev, region: region }));
-    }
+    setFilterFormData((prev) => ({ ...prev, region: region }));
     setActiveFilter(null);
   };
 
-  const handleScheduleSelect = (schedule) => {
-    setFilterDataForVacancy((prev) => ({ ...prev, schedule: schedule }));
+  const handleScheduleSelect = (value) => {
+    setFilterFormData((prev) => ({
+      ...prev,
+      schedule: prev.schedule.includes(value)
+        ? prev.schedule.filter((f) => f !== value)
+        : [...prev.schedule, value],
+    }));
   };
 
   const handleExperienceSelect = (experience) => {
-    setFilterDataForResume((prev) => ({ ...prev, experience: experience }));
+    setFilterFormData((prev) => ({ ...prev, experience: experience }));
   };
 
   const handleFormatSelect = (value) => {
-    if (forVacancy) {
-      setFilterDataForVacancy((prev) => ({
-        ...prev,
-        format: prev.format.includes(value)
-          ? prev.format.filter((f) => f !== value)
-          : [...prev.format, value],
-      }));
-    } else {
-      setFilterDataForResume((prev) => ({
-        ...prev,
-        format: prev.format.includes(value)
-          ? prev.format.filter((f) => f !== value)
-          : [...prev.format, value],
-      }));
-    }
+    setFilterFormData((prev) => ({
+      ...prev,
+      work_format: prev.work_format.includes(value)
+        ? prev.work_format.filter((f) => f !== value)
+        : [...prev.work_format, value],
+    }));
   };
 
   const handleEducationSelect = (value) => {
-    setFilterDataForResume((prev) => ({
+    setFilterFormData((prev) => ({
       ...prev,
       education: prev.education.includes(value)
         ? prev.education.filter((e) => e !== value)
@@ -214,88 +142,64 @@ const FilterMobilePage = ({ forVacancy }) => {
   useEffect(() => {
     dispatch(
       updateFilterState({
-        page: 'searchPage',
-        key: 'position',
-        data: filterDataForVacancy.profession,
+        page: 'filterParams',
+        key: 'profession',
+        data: filterFormData.profession,
       })
     );
     dispatch(
       updateFilterState({
-        page: 'searchPage',
+        page: 'filterParams',
         key: 'city',
-        data: filterDataForVacancy.region,
+        data: filterFormData.region,
       })
     );
     dispatch(
       updateFilterState({
-        page: 'searchPage',
-        key: 'work_schedule',
-        data: filterDataForVacancy.schedule,
+        page: 'filterParams',
+        key: 'schedule',
+        data: filterFormData.schedule,
       })
     );
     dispatch(
       updateFilterState({
-        page: 'searchPage',
-        key: 'format',
-        data: forVacancy
-          ? filterDataForVacancy.format
-          : filterDataForResume.format,
-      })
-    );
-    if (!forVacancy) {
-      dispatch(
-        updateFilterState({
-          page: 'searchPage',
-          key: 'education',
-          data: filterDataForResume.education,
-        })
-      );
-      dispatch(
-        updateFilterState({
-          page: 'searchPage',
-          key: 'salary_from',
-          data: forVacancy
-            ? filterDataForVacancy.salary_from
-            : filterDataForResume.salary_from,
-        })
-      );
-    }
-  }, [filterDataForVacancy, forVacancy, filterDataForResume]);
-
-  useEffect(() => {
-    dispatch(
-      updateFilterState({
-        page: 'searchPage',
-        key: 'job_title',
-        data: filterDataForResume.profession,
-      })
-    );
-    dispatch(
-      updateFilterState({
-        page: 'searchPage',
-        key: 'city',
-        data: filterDataForResume.region,
-      })
-    );
-    dispatch(
-      updateFilterState({
-        page: 'searchPage',
+        page: 'filterParams',
         key: 'experience',
         data: {
-          experience_from: filterDataForResume.experience.experience_from,
-          experience_to: filterDataForResume.experience.experience_to,
-          no_experience: filterDataForResume.experience.no_experience,
+          experience_from: filterFormData.experience.experience_from,
+          experience_to: filterFormData.experience.experience_to,
+          no_experience: filterFormData.experience.no_experience,
         },
       })
     );
     dispatch(
       updateFilterState({
-        page: 'searchPage',
-        key: 'work_schedule',
-        data: filterDataForResume.schedule,
+        page: 'filterParams',
+        key: 'salary_from',
+        data: forVacancy
+          ? filterFormData.salary_from
+          : filterFormData.salary_from,
       })
     );
-  }, [filterDataForResume]);
+    dispatch(
+      updateFilterState({
+        page: 'filterParams',
+        key: 'work_format',
+        data: forVacancy
+          ? filterFormData.work_format
+          : filterFormData.work_format,
+      })
+    );
+    if (!forVacancy) {
+      dispatch(
+        updateFilterState({
+          page: 'filterParams',
+          key: 'education',
+          data: filterFormData.education,
+        })
+      );
+    }
+  }, [filterFormData, forVacancy, filterFormData]);
 
   const handleSubmit = () => {
     let vacancyParams = {};
@@ -305,15 +209,15 @@ const FilterMobilePage = ({ forVacancy }) => {
       resumeParams.city = filterData.city;
     }
 
-    if (filterData.position) {
-      vacancyParams.position = filterData.position;
+    if (filterData.profession) {
+      vacancyParams.profession = filterData.profession;
     }
-    if (filterData.work_schedule) {
-      vacancyParams.schedule = filterData.work_schedule;
+    if (filterData.schedule) {
+      vacancyParams.schedule = filterData.schedule;
     }
 
-    if (filterData.job_title) {
-      resumeParams.job_title = filterData.job_title;
+    if (filterData.profession) {
+      resumeParams.profession = filterData.profession;
     }
     if (filterData.experience_from) {
       resumeParams.experience_from = filterData.experience_from;
@@ -335,164 +239,183 @@ const FilterMobilePage = ({ forVacancy }) => {
   };
 
   return (
-    <div className={styles.FilterMobilePage}>
+    <div className={styles.filterPage}>
       <div className={styles.filterHeader}>
-        <span className={styles.filterTitle}>Фильтры</span>
-        <Link
-          href={forVacancy ? '/vacancies' : '/resumes'}
+        <h3 className={styles.filterTitle}>Фильтр</h3>
+        <button
+          onClick={(e) => {
+            e.preventDefault();
+            dispatch(closeMobileFilter());
+          }}
           className={styles.closeButton}
         >
-          <img src="/images/header/filterX.svg" alt="Close" />
-        </Link>
+          <img src="/images/search/filterX.svg" alt="Close" />
+        </button>
       </div>
 
       <div className={styles.filterContent}>
-        <FilterSection
-          label="Должность сотрудника"
-          onReset={resetHandlers.profession}
-          hasValue={hasValue.profession()}
-        >
-          <input
-            type="text"
-            name="profession"
-            placeholder="Должность сотрудника"
-            className={styles.filterInput}
-            value={
-              forVacancy
-                ? filterDataForVacancy.profession
-                : filterDataForResume.profession
-            }
-            onChange={(e) => handleInputChange(e, 'profession')}
-          />
-          {activeFilter === 'profession' && (
-            <div className={styles.dropdownWrapper}>
-              <FilterProfession
-                currentProfession={
-                  forVacancy
-                    ? filterDataForVacancy.profession
-                    : filterDataForResume.profession
-                }
-                onSelect={handleProfessionSelect}
-              />
-            </div>
-          )}
-        </FilterSection>
-
-        <FilterSection
-          label="Город"
-          onReset={resetHandlers.region}
-          hasValue={hasValue.region()}
-        >
-          <input
-            type="text"
-            name="region"
-            placeholder="Город"
-            className={styles.filterInput}
-            value={
-              forVacancy
-                ? filterDataForVacancy.region
-                : filterDataForResume.region
-            }
-            onChange={(e) => handleInputChange(e, 'region')}
-          />
-          {activeFilter === 'region' && (
-            <div className={styles.dropdownWrapper}>
-              <FilterRegion
-                currentRegion={
-                  forVacancy
-                    ? filterDataForVacancy.region
-                    : filterDataForResume.region
-                }
-                onSelect={handleRegionSelect}
-              />
-            </div>
-          )}
-        </FilterSection>
-
-        <FilterSection
-          label="Опыт работы"
-          onReset={resetHandlers.experience}
-          hasValue={hasValue.experience()}
-        >
-          <FilterExperience
-            currentExperience={filterDataForResume.experience}
-            onSelect={handleExperienceSelect}
-          />
-        </FilterSection>
-
-        <FilterSection
-          label="Зарплата"
-          onReset={resetHandlers.salary}
-          hasValue={hasValue.salary()}
-        >
-          <input
-            type="number"
-            name="salary_from"
-            placeholder="От"
-            className={styles.filterInput}
-            value={
-              forVacancy
-                ? filterDataForVacancy.salary_from
-                : filterDataForResume.salary_from
-            }
-            onChange={(e) => handleInputChange(e, 'salary_from')}
-          />
-        </FilterSection>
-
-        <FilterSection
-          label="График работы"
-          onReset={resetHandlers.schedule}
-          hasValue={hasValue.schedule()}
-        >
-          <FilterSchedule
-            currentSchedule={
-              forVacancy
-                ? filterDataForVacancy.schedule
-                : filterDataForResume.schedule
-            }
-            onSelect={handleScheduleSelect}
-          />
-        </FilterSection>
-
-        <FilterSection
-          label="Формат работы"
-          onReset={resetHandlers.format}
-          hasValue={hasValue.format()}
-        >
-          <FormCheckbox
-            id="format"
-            array={FORMAT_OPTIONS}
-            nameCheckbox="format"
-            selectedValues={
-              forVacancy
-                ? filterDataForVacancy.format
-                : filterDataForResume.format
-            }
-            onChange={(event) => handleFormatSelect(event.target.value)}
-          />
-        </FilterSection>
-
-        {!forVacancy && (
-          <FilterSection
-            label="Образование"
-            onReset={resetHandlers.education}
-            hasValue={hasValue.education()}
+        <div className={styles.sectionWrap}>
+          <FilterSectionMobile
+            label={forVacancy ? 'Профессия' : 'Должность сотрудника'}
+            onReset={resetHandlers.profession}
+            hasValue={hasValue.profession()}
+          >
+            <input
+              type="text"
+              name="profession"
+              className={styles.filterInput}
+              value={filterFormData.profession}
+              onChange={(e) => handleInputChange(e, 'profession')}
+            />
+            {activeFilter === 'profession' && (
+              <div className={styles.dropdownWrapper}>
+                <FilterProfession
+                  currentProfession={filterFormData.profession}
+                  onSelect={handleProfessionSelect}
+                />
+              </div>
+            )}
+          </FilterSectionMobile>
+        </div>
+        <div className={styles.sectionWrap}>
+          <FilterSectionMobile
+            label="Город"
+            onReset={resetHandlers.region}
+            hasValue={hasValue.region()}
+          >
+            <input
+              type="text"
+              name="region"
+              className={styles.filterInput}
+              disabled={anycity[0] === 'Любой город'}
+              value={filterFormData.region}
+              onChange={(e) => handleInputChange(e, 'region')}
+            />
+            <FormCheckbox
+              array={['Любой город']}
+              nameCheckbox="city"
+              id="city"
+              onChange={(e) => {
+                const isChecked = e.target.checked;
+                resetHandlers.region();
+                setAnycity(isChecked ? ['Любой город'] : ['']);
+              }}
+              selectedValues={anycity}
+            />
+            {activeFilter === 'region' && (
+              <div className={styles.dropdownWrapper}>
+                <FilterRegion
+                  currentRegion={filterFormData.region}
+                  onSelect={handleRegionSelect}
+                />
+              </div>
+            )}
+          </FilterSectionMobile>
+        </div>
+        <div className={styles.sectionWrap}>
+          <FilterSectionMobile
+            label="График работы"
+            onReset={resetHandlers.schedule}
+            hasValue={hasValue.schedule()}
           >
             <FormCheckbox
-              id="education"
-              array={EDUCATION_OPTIONS}
-              nameCheckbox="education"
-              selectedValues={filterDataForResume.education}
-              onChange={(event) => handleEducationSelect(event.target.value)}
+              id="schedule"
+              array={[
+                'Полный день',
+                'Гибкий график',
+                'Удалённая работа',
+                'Сменный график',
+                'Вахта',
+              ]}
+              nameCheckbox="schedule"
+              selectedValues={filterFormData.schedule}
+              onChange={(event) => handleScheduleSelect(event.target.value)}
             />
-          </FilterSection>
+          </FilterSectionMobile>
+        </div>
+        <div className={styles.sectionWrap}>
+          <FilterSectionMobile
+            label="Опыт работы"
+            onReset={resetHandlers.experience}
+            hasValue={hasValue.experience()}
+          >
+            <FilterExperience
+              currentExperience={filterFormData.experience}
+              onSelect={handleExperienceSelect}
+            />
+          </FilterSectionMobile>
+        </div>
+        <div className={styles.sectionWrap}>
+          <FilterSectionMobile
+            label="Зарплата"
+            onReset={resetHandlers.salary}
+            hasValue={hasValue.salary()}
+          >
+            <input
+              type="number"
+              name="salary_from"
+              placeholder="от, &#8381;"
+              className={styles.filterInput}
+              value={filterFormData.salary_from}
+              onChange={(e) => handleInputChange(e, 'salary_from')}
+            />
+          </FilterSectionMobile>
+        </div>
+        <div className={styles.sectionWrap}>
+          <FilterSectionMobile
+            label="Формат работы"
+            onReset={resetHandlers.work_format}
+            hasValue={hasValue.work_format()}
+          >
+            <FormCheckbox
+              id="work_format"
+              array={[
+                'Полная занятость',
+                'Частичная занятость',
+                'Стажировка',
+                'Проектная работа',
+              ]}
+              nameCheckbox="work_format"
+              selectedValues={filterFormData.work_format}
+              onChange={(event) => handleFormatSelect(event.target.value)}
+            />
+          </FilterSectionMobile>
+        </div>
+        {!forVacancy && (
+          <div className={styles.sectionWrap}>
+            <FilterSectionMobile
+              label="Образование"
+              onReset={resetHandlers.education}
+              hasValue={hasValue.education()}
+            >
+              <FormCheckbox
+                id="education"
+                array={[
+                  'Среднее',
+                  'Средне специальное',
+                  'Высшее',
+                  'Не требуется',
+                ]}
+                nameCheckbox="education"
+                selectedValues={filterFormData.education}
+                onChange={(event) => handleEducationSelect(event.target.value)}
+              />
+            </FilterSectionMobile>
+          </div>
         )}
-
         <div className={styles.filterActions}>
           <button className={styles.applyButton} onClick={handleSubmit}>
             Искать
           </button>
-          <button className={styles.applyButton}>Сбросить все фильтры</button>
+          <button
+            className={styles.resetButton}
+            onClick={(e) => {
+              e.preventDefault();
+              Object.values(resetHandlers).forEach((handler) => handler());
+            }}
+          >
+            Сбросить все фильтры
+          </button>
         </div>
       </div>
     </div>

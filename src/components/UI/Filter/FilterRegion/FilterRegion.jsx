@@ -7,11 +7,13 @@ import {
 } from '@/store/cityAndRegionSlice';
 import { useEffect, useState } from 'react';
 import { cities } from '@/data/cities';
+import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 
 const FilterRegion = ({ onSelect, currentRegion }) => {
   const [selected, setSeleted] = useState(
     currentRegion === 'Любой город' ? ['Любой город'] : []
   );
+  const { isMobile } = useResponsiveLayout();
   const dispatch = useDispatch();
   const citiesAndRegions = useSelector((state) => {
     return state.citiesAndRegions.data;
@@ -61,17 +63,19 @@ const FilterRegion = ({ onSelect, currentRegion }) => {
           styles.cities
         }`}
       >
-        <FormCheckbox
-          array={['Любой город']}
-          nameCheckbox="city"
-          id="city"
-          onChange={(e) => {
-            e.preventDefault();
-            e.target.checked ? onSelect('Любой город') : onSelect('');
-            setSeleted(e.target.checked ? 'Любой город' : '');
-          }}
-          selectedValues={selected}
-        />
+        {isMobile ? null : (
+          <FormCheckbox
+            array={['Любой город']}
+            nameCheckbox="city"
+            id="city"
+            onChange={(e) => {
+              e.preventDefault();
+              e.target.checked ? onSelect('Любой город') : onSelect('');
+              setSeleted(e.target.checked ? 'Любой город' : '');
+            }}
+            selectedValues={selected}
+          />
+        )}
       </div>
       {currentRegion.length > 3 &&
         currentRegion !== 'Любой город' &&

@@ -2,6 +2,7 @@
 import { regexPhone } from '@/regex';
 import styles from './FormInput.module.scss';
 import { useState, useEffect } from 'react';
+import { useSelector } from 'react-redux';
 
 function FormInput({
   value,
@@ -23,6 +24,10 @@ function FormInput({
   className,
   forModalSign,
 }) {
+  const filterData = useSelector(
+    (state) => state.filter.filterParams.experience
+  );
+
   const [inputValue, setInputValue] = useState(value || '');
   const [isClean, setIsClean] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
@@ -201,7 +206,18 @@ function FormInput({
     maxLength: type === 'tel' ? 18 : undefined,
     onKeyDown: handleKeyDown,
   };
+  useEffect(() => {
+    disabled && setInputValue('');
+  }, [disabled]);
 
+  useEffect(() => {
+    if (inputName === 'experience_to' && filterData.experience_to === '') {
+      setInputValue('');
+    }
+    if (inputName === 'experience_from' && filterData.experience_from === '') {
+      setInputValue('');
+    }
+  }, [filterData]);
   return (
     <div className={styles.box}>
       {label && (

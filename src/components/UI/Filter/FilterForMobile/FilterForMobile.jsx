@@ -16,10 +16,10 @@ const FilterForMobile = ({ forVacancy, forResume }) => {
   const dispatch = useDispatch();
   const router = useRouter();
   const filterRef = useRef(null);
-  const filterData = useSelector((state) => state.filter.searchPage);
+  const filterData = useSelector((state) => state.filter.filterParams);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [formData, setFormData] = useState({
-    profession: forVacancy ? filterData.position : filterData.job_title,
+    profession: filterData.profession,
   });
   const handleClickOutside = (e) => {
     if (filterRef.current && !filterRef.current.contains(e.target)) {
@@ -68,14 +68,14 @@ const FilterForMobile = ({ forVacancy, forResume }) => {
     forVacancy
       ? dispatch(
           updateFilterState({
-            page: 'searchPage',
+            page: 'filterParams',
             key: 'position',
             data: formData.profession,
           })
         )
       : dispatch(
           updateFilterState({
-            page: 'searchPage',
+            page: 'filterParams',
             key: 'job_title',
             data: formData.profession,
           })
@@ -86,8 +86,8 @@ const FilterForMobile = ({ forVacancy, forResume }) => {
     e.preventDefault();
     let params = {};
     forVacancy
-      ? (params.position = filterData.position)
-      : (params.job_title = filterData.job_title);
+      ? (params.position = filterData.profession)
+      : (params.job_title = filterData.profession);
     if (formData.profession.length > 0) {
       console.log(params);
       if (forVacancy) {
@@ -134,14 +134,14 @@ const FilterForMobile = ({ forVacancy, forResume }) => {
                 forVacancy
                   ? dispatch(
                       updateFilterState({
-                        page: 'searchPage',
+                        page: 'filterParams',
                         key: 'position',
                         data: '',
                       })
                     )
                   : dispatch(
                       updateFilterState({
-                        page: 'searchPage',
+                        page: 'filterParams',
                         key: 'job_title',
                         data: '',
                       })
