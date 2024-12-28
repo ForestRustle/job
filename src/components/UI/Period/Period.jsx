@@ -129,6 +129,7 @@ function Period({
   return (
     <div className={styles.container}>
       <div className={styles.wrap}>
+        <span className={styles.labelMobile}>с</span>
         <FormSelect
           label="Месяц"
           array={months}
@@ -151,8 +152,9 @@ function Period({
           className={`${periodErrors.startYear ? styles.errorInput : ''}`}
         />
       </div>
-      <div> &#8212;</div>
+      <div className={`${styles.dash}`}> &#8212;</div>
       <div className={styles.wrap}>
+        <span className={styles.labelMobile}>по</span>
         <FormSelect
           label="Месяц"
           array={months}
@@ -169,7 +171,6 @@ function Period({
           disabled={disabled || disabledTime}
           onChange={handleEndYearChange}
           value={selectedEndYear}
-          // className={className}
           className={`${periodErrors.endYear ? styles.errorInput : ''}`}
         />
       </div>

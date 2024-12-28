@@ -31,17 +31,11 @@
     }
 
     .input {
-      color: $colorText;
-      font-family: $font;
-
       border: none;
       outline: none;
       width: 100%;
       border-radius: 10px;
       background-color: rgb(244, 247, 255);
-      max-width: 392px;
-      height: 46px;
-      padding: 8px 16px;
       &:focus {
         outline: none;
         border: 0.5px solid $colorInputBorderActive;
@@ -56,7 +50,7 @@
       &:disabled {
         background-color: $colorInputDisabled;
         border: 0.5px solid $colorInputDisabled;
-        color: $colorTextUnactive;
+        color: $colorText;
       }
     }
 
