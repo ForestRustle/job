@@ -130,6 +130,36 @@ export const getChatMessages = createAsyncThunk(
   }
 );
 
+// ! Запрос на получение всех сообщений чата по id, НЕсохраняющий данные в стор
+export const getAllMessagesFromChat = createAsyncThunk(
+  "chat/getAllMessagesFromChat ",
+  async (chat_id, thunkAPI) => {
+    try {
+      const response = await fetch(`${path}/chat/${chat_id}/messages/`, {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${useCookie("access_token")}`,
+        },
+      });
+      console.log("Response status:", response.status);
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        const errorObject = JSON.parse(errorText);
+        console.log("Error response:", errorObject);
+        return thunkAPI.rejectWithValue(errorObject);
+      }
+
+      const responseJson = await response.json();
+      console.log(response, responseJson);
+      return responseJson;
+    } catch (error) {
+      console.error("Get data error:", error);
+      return thunkAPI.rejectWithValue({ message: error.message });
+    }
+  }
+);
+
 const chatsAndMessagesSlice = createSlice({
   name: "chatsAndMessages",
   initialState: {
@@ -146,7 +176,7 @@ const chatsAndMessagesSlice = createSlice({
     },
   },
   extraReducers: (builder) => {
-    //! get chat state.isLoading = true;
+    //! get chat
     builder.addCase(getChat.pending, (state, action) => {
       state.isLoading = true;
     });
