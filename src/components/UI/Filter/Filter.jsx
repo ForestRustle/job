@@ -263,7 +263,7 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
       vacancyParams.position = filterData.profession;
     }
     if (filterData.work_schedule) {
-      vacancyParams.schedule = filterData.work_schedule;
+      vacancyParams.work_schedule = filterData.work_schedule;
     }
     if (filterData.profession) {
       resumeParams.job_title = filterData.profession;

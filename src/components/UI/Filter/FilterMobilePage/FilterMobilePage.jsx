@@ -227,7 +227,9 @@ const FilterMobilePage = ({ forVacancy }) => {
       params.city = filterData.city;
     }
     if (filterData.schedule.length > 0) {
-      params.schedule = filterData.schedule;
+      forVacancy
+        ? (params.work_schedule = filterData.schedule)
+        : (params.schedule = filterData.schedule);
     }
     if (filterData.experience.experience_from) {
       params.experience_from = filterData.experience.experience_from;
