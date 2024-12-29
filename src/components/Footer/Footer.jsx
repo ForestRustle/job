@@ -18,6 +18,7 @@ import { switchToFalseKeys } from '@/store/API/autorizationAndRegistrationSlice'
 import { disableAutorization } from '@/store/authorizationSlice';
 import { switchToApplicant, switchToEmployer } from '@/store/modeSlice';
 import Cookies from 'js-cookie';
+import { setPage } from '@/store/pageSliceAccount';
 
 const Footer = () => {
   const router = useRouter();
@@ -62,6 +63,20 @@ const Footer = () => {
       useCookie('user_mode') === 'applicant'
         ? router.push(linkHrefApplicantChat)
         : router.push(linkHrefEmployerChat);
+    } else {
+      dispatch(showModalLog);
+      return;
+    }
+  };
+  const clickFeedback = () => {
+    if (useCookie('access_token')) {
+      if (useCookie('user_mode') === 'applicant') {
+        router.push(linkHrefApplicantAccount);
+        dispatch(setPage(3));
+      } else {
+        router.push(linkHrefEmployerAccount);
+        dispatch(setPage(4));
+      }
     } else {
       dispatch(showModalLog);
       return;
@@ -154,9 +169,9 @@ const Footer = () => {
               </button>
             </div>
             <div className={styles.link_wrap}>
-              <Link className={styles.link} href="/feedback">
+              <button className={styles.link} onClick={clickFeedback}>
                 Обратная связь
-              </Link>
+              </button>
             </div>
           </div>
           <div className={styles.button_contacts}>
