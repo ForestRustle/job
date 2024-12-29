@@ -17,7 +17,7 @@
     @include flex(row, center, center);
     width: 100%;
     @include _screenMobile {
-      margin: 0;
+      margin: 0px;
     }
   }
   .new {
@@ -25,6 +25,10 @@
     @include font(20px, $colorText, 500);
     line-height: 24px;
     width: 100%;
+    @include _screenMobile {
+      margin: 36px 00px 24px 00px;
+      padding: 0 20px;
+    }
   }
   .container {
     display: grid;
@@ -32,12 +36,13 @@
     gap: 32px;
     width: 100%;
     @include _screenMobile {
-      width: 360px;
-      // height: 800px;
       height: fit-content;
+      display: flex;
+      @include flex(column, flex-start, center);
       background: $colorBackgroundForm;
-      padding: 0;
+      padding: 0 20px 40px 20px;
       margin: 0;
+      gap: 0px;
     }
     .aside {
       width: 498px;
@@ -48,21 +53,17 @@
       overflow-x: hidden;
       overflow-y: scroll;
       @include _screenMobile {
-        width: 360px;
-        // height: 746px;
         height: fit-content;
         @include flex(column, flex-start, center);
-        gap: 24px;
-        // display: none;
+        gap: 20px;
       }
     }
     .content {
       width: 710px;
       height: fit-content;
       @include _screenMobile {
-        width: 360px;
-        height: fit-content;
-        display: none;
+        display: flex;
+        @include flex(column, flex-start, center);
       }
     }
   }

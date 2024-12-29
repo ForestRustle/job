@@ -6,14 +6,10 @@
   display: flex;
   @include flex(column, flex-start, flex-start);
   @include _screenMobile {
-    // height: fit-content;
-    height: 1497px;
-    display: flex;
-    @include flex(column, flex-start, center);
-    gap: 40px;
+    height: fit-content;
+    background: $colorBackgroundForm;
     padding: 0;
     margin: 0;
-    background: $colorBackgroundForm;
   }
 
   .filter {
@@ -30,6 +26,10 @@
     @include font(20px, $colorText, 500);
     line-height: 24px;
     width: 100%;
+    @include _screenMobile {
+      margin: 36px 00px 24px 00px;
+      padding: 0 20px;
+    }
   }
   .container {
     display: grid;
@@ -37,11 +37,13 @@
     gap: 32px;
     width: 100%;
     @include _screenMobile {
-      width: 360px;
-      height: 803px;
+      height: fit-content;
       display: flex;
       @include flex(column, flex-start, center);
-      gap: 24px;
+      background: $colorBackgroundForm;
+      padding: 0 20px 40px 20px;
+      margin: 0;
+      gap: 0px;
     }
     .aside {
       width: 498px;
@@ -52,22 +54,17 @@
       overflow-y: scroll;
       overflow-x: hidden;
       @include _screenMobile {
-        width: 360px;
-        height: 690px;
-        display: flex;
+        height: fit-content;
         @include flex(column, flex-start, center);
-        gap: 24px;
-        // margin: 24px 20px;
-        // display: none;
+        gap: 20px;
       }
     }
     .content {
       width: 710px;
-      height: 1365px;
+      height: fit-content;
       @include _screenMobile {
-        display: none;
-        width: 360px;
-        height: fit-content;
+        display: flex;
+        @include flex(column, flex-start, center);
       }
     }
   }
