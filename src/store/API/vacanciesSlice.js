@@ -620,7 +620,7 @@ const vacanciesSlice = createSlice({
     });
     //! put
     builder.addCase(putVacancy.pending, (state, action) => {
-      state.isLoading = true;
+      //    state.isLoading = true;
     });
     builder.addCase(putVacancy.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -635,7 +635,7 @@ const vacanciesSlice = createSlice({
     });
     //!Delete
     builder.addCase(deleteAllVacancies.pending, (state, action) => {
-      state.isLoading = true;
+      //    state.isLoading = true;
     });
     builder.addCase(deleteAllVacancies.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -649,7 +649,7 @@ const vacanciesSlice = createSlice({
       console.log('Fail to get user data');
     });
     builder.addCase(deleteVacancy.pending, (state, action) => {
-      state.isLoading = true;
+      //    state.isLoading = true;
     });
     builder.addCase(deleteVacancy.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -665,7 +665,7 @@ const vacanciesSlice = createSlice({
     builder.addCase(
       deleteVacancyFromApplicantFavorite.pending,
       (state, action) => {
-        state.isLoading = true;
+        //    state.isLoading = true;
       }
     );
     builder.addCase(
