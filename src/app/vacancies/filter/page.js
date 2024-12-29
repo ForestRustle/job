@@ -22,6 +22,7 @@ import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 import FilterPage from '@/components/UI/Filter/FilterMobilePage/FilterMobilePage';
 import FilterForMobile from '@/components/UI/Filter/FilterForMobile/FilterForMobile';
 import FilterMobilePage from '@/components/UI/Filter/FilterMobilePage/FilterMobilePage';
+import { getReactionList } from '@/store/API/reactionSlice';
 
 export default function FilterVacancy() {
   const dispatch = useDispatch();
@@ -61,7 +62,10 @@ export default function FilterVacancy() {
   //   window.addEventListener('resize', checkMobile);
   //   return () => window.removeEventListener('resize', checkMobile);
   // }, []);
-
+  useEffect(() => {
+    // Обновляем развёрнутые данные вакансии, при смене id
+    dispatch(getVacancyForApplicant(currentCardId));
+  }, [currentCardId]);
   // !запрос первой карты
   const list = useSelector((state) => state.vacancies.vacanciesList);
   useEffect(() => {
@@ -75,12 +79,6 @@ export default function FilterVacancy() {
 
   const data = vacanciesList.length > 0 ? vacanciesList : [];
 
-  useEffect(() => {
-    console.log(vacanciesList);
-  }, [isRender]);
-  // if (isMobile) {
-  //   return
-  // }
   return (
     <>
       {visibleMobileFilter ? (
@@ -122,8 +120,8 @@ export default function FilterVacancy() {
                     <VacancieDescription
                       addBackLink={() =>
                         addBackLink(
-                          linkHrefVacanciesFilter,
-                          'Фильтр вакансий',
+                          linkHrefVacancies,
+                          'Поиск вакансий',
                           'О компании/Вакансии компании'
                         )
                       }
@@ -134,6 +132,7 @@ export default function FilterVacancy() {
                 </>
               )}
             </div>
+
             {/* <button onClick={() => setShowResponseModal(true)}>
           SearchVacancy
         </button>

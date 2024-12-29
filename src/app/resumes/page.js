@@ -85,7 +85,7 @@ export default function SearchResume() {
             {isMobile ? (
               <FilterForMobile forVacancy={false} />
             ) : (
-              <Filter isBig={true} forVacancy={true} />
+              <Filter isBig={true} forResume={true} />
             )}
           </div>
           <div className={styles.new}>Новые резюме</div>

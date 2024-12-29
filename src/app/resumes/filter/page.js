@@ -35,7 +35,7 @@ export default function FilterResume() {
   useEffect(() => {
     dispatch(getReactionList());
   }, []);
-
+ 
   // !запрос первой карты
   const resumeList = useSelector((state) => state.resume.resumeList.results);
   const idResume = useSelector((state) => state.resume.resume.id);

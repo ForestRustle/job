@@ -14,9 +14,11 @@ import { linkHrefResumesFilter, linkHrefVacanciesFilter } from '@/Links';
 import { getVacanciesListForApplicant } from '@/store/API/vacanciesSlice';
 import { getResumeList } from '@/store/API/resumeSlice';
 import { useCookie } from '@/hooks/useCookie';
+import { useRouter } from 'next/navigation';
 
 const Filter = ({ forResume, forVacancy, isBig }) => {
   const dispatch = useDispatch();
+  const router = useRouter();
   const filterData = useSelector((state) => state.filter.filterParams);
   const filterRef = useRef(null);
   const [activeForm, setActiveForm] = useState(false);
@@ -219,7 +221,7 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
     dispatch(
       updateFilterState({
         page: 'filterParams',
-        key: 'work_schedule',
+        key: 'schedule',
         data: filterDataForVacancy.schedule,
       })
     );
@@ -253,34 +255,39 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
   }, [filterDataForResume]);
 
   const handleSubmit = () => {
-    let vacancyParams = {};
-    let resumeParams = {};
+    let params = {};
+    if (filterData.profession) {
+      forVacancy
+        ? (params.position = filterData.profession)
+        : (params.job_title = filterData.profession);
+    }
     if (filterData.city && filterData.city !== 'Любой город') {
-      vacancyParams.city = filterData.city;
-      resumeParams.city = filterData.city;
+      params.city = filterData.city;
     }
-    if (filterData.profession) {
-      vacancyParams.position = filterData.profession;
-    }
-    if (filterData.work_schedule) {
-      vacancyParams.work_schedule = filterData.work_schedule;
-    }
-    if (filterData.profession) {
-      resumeParams.job_title = filterData.profession;
+    if (filterData.schedule.length > 0) {
+      forVacancy
+        ? (params.work_schedule = filterData.schedule)
+        : (params.schedule = filterData.schedule);
     }
     if (filterData.experience.experience_from) {
-      resumeParams.experience_from = filterData.experience.experience_from;
+      params.experience_from = filterData.experience.experience_from;
     }
     if (filterData.experience.experience_to) {
-      resumeParams.experience_to = filterData.experience.experience_to;
+      params.experience_to = filterData.experience.experience_to;
     }
-    if (filterData.experience.experience_from) {
-      resumeParams.no_experience = filterData.experience.no_experience;
+    if (filterData.experience.no_experience === true) {
+      params.no_experience = filterData.experience.no_experience;
     }
 
-    forVacancy
-      ? dispatch(getVacanciesListForApplicant(vacancyParams))
-      : dispatch(getResumeList(resumeParams));
+    if (forVacancy) {
+      console.log(params);
+      dispatch(getVacanciesListForApplicant(params));
+      router.push(linkHrefVacanciesFilter);
+    } else {
+      console.log(params);
+      dispatch(getResumeList(params));
+      router.push(linkHrefResumesFilter);
+    }
   };
 
   return (
@@ -498,17 +505,13 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
               />
             </div>
           </form>
-          <Link
-            href={forVacancy ? linkHrefVacanciesFilter : linkHrefResumesFilter}
-            className={styles.filter__search}
-            onClick={handleSubmit}
-          >
+          <button className={styles.filter__search} onClick={handleSubmit}>
             <img
               className={styles.filter__img}
               src="/images/header/search.svg"
               alt="Search"
             />
-          </Link>
+          </button>
         </div>
       )}
       <div className={`${styles.windows} ${!isBig && styles.windows_min}`}>
