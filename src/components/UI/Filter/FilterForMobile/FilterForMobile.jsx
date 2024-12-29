@@ -65,21 +65,13 @@ const FilterForMobile = ({ forVacancy, forResume }) => {
     setFormData((prev) => ({ ...prev, profession: selectProfession }));
   };
   useEffect(() => {
-    forVacancy
-      ? dispatch(
-          updateFilterState({
-            page: 'filterParams',
-            key: 'position',
-            data: formData.profession,
-          })
-        )
-      : dispatch(
-          updateFilterState({
-            page: 'filterParams',
-            key: 'job_title',
-            data: formData.profession,
-          })
-        );
+    dispatch(
+      updateFilterState({
+        page: 'filterParams',
+        key: 'profession',
+        data: formData.profession,
+      })
+    );
   }, [formData]);
 
   const handleSearch = (e) => {
@@ -154,7 +146,6 @@ const FilterForMobile = ({ forVacancy, forResume }) => {
           <input
             type="text"
             name="profession"
-            placeholder="Профессия"
             className={styles.inputSearch}
             value={formData.profession}
             onChange={handleInputChange}

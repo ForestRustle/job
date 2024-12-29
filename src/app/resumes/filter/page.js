@@ -10,19 +10,27 @@ import ResumeCardSkeleton from '@/components/UI/CardSkeletons/resumeCardSkeleton
 import ResumeDescriptionSkeleton from '@/components/UI/CardSkeletons/resumeDescriptionSkeletons';
 import { getReactionList } from '@/store/API/reactionSlice';
 import FilterPage from '@/components/UI/Filter/FilterMobilePage/FilterMobilePage';
+import useResponsiveLayout from '@/hooks/useResponsiveLayout';
+import FilterForMobile from '@/components/UI/Filter/FilterForMobile/FilterForMobile';
+import FilterMobilePage from '@/components/UI/Filter/FilterMobilePage/FilterMobilePage';
+
 export default function FilterResume() {
   const dispatch = useDispatch();
-  const [isMobile, setIsMobile] = useState(false);
+  const { isMobile } = useResponsiveLayout();
+  // const [isMobile, setIsMobile] = useState(false);
   const isLoading = useSelector((state) => state.resume.isLoading);
+  const visibleMobileFilter = useSelector(
+    (state) => state.filter.visibleMobileFilter
+  );
   const n = 5;
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth <= 580);
-    };
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
+  // useEffect(() => {
+  //   const checkMobile = () => {
+  //     setIsMobile(window.innerWidth <= 580);
+  //   };
+  //   checkMobile();
+  //   window.addEventListener('resize', checkMobile);
+  //   return () => window.removeEventListener('resize', checkMobile);
+  // }, []);
 
   useEffect(() => {
     dispatch(getReactionList());
@@ -45,44 +53,47 @@ export default function FilterResume() {
   }, [resumeList]);
 
   const data = resumeList.length > 0 ? resumeList : [];
-  if (isMobile) {
-    return <FilterPage forResume={true} />;
-  }
+
   return (
-    <main className={styles.main}>
-      <div className={styles.sorter}>
-        <Sorter forResume={true} />
-      </div>
-      {isLoading ? (
-        <div className={styles.container}>
-          <aside className={styles.aside}>
-            {[...Array(n)].map((index) => (
-              <ResumeCardSkeleton key={index} />
-            ))}
-          </aside>
-          <div className={styles.content}>
-            {/* // <ResumeDescription /> */}
-            <>{data.length > 0 ? <ResumeDescription /> : ''}</>
-          </div>
-        </div>
+    <>
+      {visibleMobileFilter ? (
+        <FilterMobilePage forVacancy={false} />
       ) : (
-        <div className={styles.container}>
-          <aside className={styles.aside}>
-            <>
-              {data.length > 0
-                ? resumeList.map((item) => {
-                    return <ApplicantCard item={item} key={item.id} />;
-                  })
-                : ''}
-            </>
-          </aside>
-          <div className={styles.content}>
-            {/* // <ResumeDescription /> */}
-            <>{data.length > 0 ? <ResumeDescription /> : ''}</>
+        <main className={styles.main}>
+          <div className={styles.sorter}>
+            {isMobile && <FilterForMobile forVacancy={false} />}
+            <Sorter forResume={true} />
           </div>
-        </div>
-      )}
-      {/* <div className={styles.container}>
+          {isLoading ? (
+            <div className={styles.container}>
+              <aside className={styles.aside}>
+                {[...Array(n)].map((index) => (
+                  <ResumeCardSkeleton key={index} />
+                ))}
+              </aside>
+              <div className={styles.content}>
+                {/* // <ResumeDescription /> */}
+                <>{data.length > 0 ? <ResumeDescription /> : ''}</>
+              </div>
+            </div>
+          ) : (
+            <div className={styles.container}>
+              <aside className={styles.aside}>
+                <>
+                  {data.length > 0
+                    ? resumeList.map((item) => {
+                        return <ApplicantCard item={item} key={item.id} />;
+                      })
+                    : ''}
+                </>
+              </aside>
+              <div className={styles.content}>
+                {/* // <ResumeDescription /> */}
+                <>{data.length > 0 ? <ResumeDescription /> : ''}</>
+              </div>
+            </div>
+          )}
+          {/* <div className={styles.container}>
        
         <aside className={styles.aside}>
           {isLoading ? (
@@ -106,6 +117,8 @@ export default function FilterResume() {
           )}
         </div>
       </div> */}
-    </main>
+        </main>
+      )}
+    </>
   );
 }
