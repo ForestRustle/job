@@ -6,6 +6,9 @@
   flex-direction: column;
   gap: 32px;
   padding-right: 20px;
+  @include _screenMobile {
+    gap: 20px;
+  }
   .box {
     display: flex;
     flex-direction: column;
@@ -46,6 +49,11 @@
         }
       }
     }
+    .label__wrap label {
+      @include _screenMobile {
+        font-size: 14px;
+      }
+    }
 
     // Показывать кнопку и линию, когда есть возможность удаления
     &.showDelete {
@@ -63,6 +71,11 @@
       flex-direction: row;
       align-items: center;
       gap: 16px;
+      @include _screenMobile {
+        flex-direction: column;
+        align-items: start;
+        gap: 5px;
+      }
     }
 
     .clearInput {
@@ -102,6 +115,9 @@
       &:active {
         color: #004085;
       }
+      @include _screenMobile {
+        font-size: 14px;
+      }
     }
 
     .attachmentButton {
@@ -111,7 +127,6 @@
       border: none;
       background-color: transparent;
       align-self: baseline;
-
       &:hover {
         color: $colorLinkBtnHover;
         cursor: pointer;
@@ -131,6 +146,9 @@
 
       &:active {
         color: #004085;
+      }
+      @include _screenMobile {
+        @include font(14px, $colorLinkBtn, 400);
       }
     }
 
@@ -183,6 +201,9 @@
   }
   &:active {
     color: $colorLinkBtnActive;
+  }
+  @include _screenMobile {
+    @include font(14px, $colorLinkBtn, 400);
   }
 }
 
@@ -247,6 +268,11 @@
   > div:nth-child(2) {
     width: 182px;
   }
+  @include _screenMobile {
+    > div:nth-child(1) {
+      width: 182px;
+    }
+  }
 }
 
 .removeFileButton {
@@ -297,4 +323,11 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
+}
+
+.inputWrapper textarea {
+  @include _screenMobile {
+    max-width: 100%;
+    font-size: 14px;
+  }
 }
