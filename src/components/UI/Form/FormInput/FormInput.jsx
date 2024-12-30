@@ -205,7 +205,9 @@ function FormInput({
     onKeyDown: handleKeyDown,
   };
   useEffect(() => {
-    disabled && setInputValue('');
+    if (disabled && inputName !== 'email' && inputName !== 'tux_number') {
+      setInputValue('');
+    }
   }, [disabled]);
 
   useEffect(() => {
