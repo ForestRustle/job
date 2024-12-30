@@ -1,14 +1,14 @@
-import FormPassword from "@/components/UI/Form/FormPassword/FormPassword";
-import { useState } from "react";
-import classes from "../PasswordRecovery.module.scss";
-import styles from "./ModalStep3.module.scss";
+import FormPassword from '@/components/UI/Form/FormPassword/FormPassword';
+import { useState } from 'react';
+import classes from '../PasswordRecovery.module.scss';
+import styles from './ModalStep3.module.scss';
 
 const ModalStep3 = ({ isOpen, onBack, onSave }) => {
-  const [password, setPassword] = useState("");
+  const [password, setPassword] = useState('');
   const [passwordErrors, setPasswordErrors] = useState([]);
 
   const handlePasswordChange = (newPassword) => {
-    setPassword(newPassword);
+    setPassword(newPassword.target.value);
     setPasswordErrors([]);
   };
   const handleSave = () => {
@@ -17,7 +17,7 @@ const ModalStep3 = ({ isOpen, onBack, onSave }) => {
     }
   };
   const handleKeyDown = (e) => {
-    if (e.key === "Enter") {
+    if (e.key === 'Enter') {
       e.preventDefault();
       handleSave();
     }
@@ -48,9 +48,9 @@ const ModalStep3 = ({ isOpen, onBack, onSave }) => {
           <div className={styles.input_wrapper}>
             <FormPassword
               forModalSign={true}
-              label={"Новый пароль"}
+              label={'Новый пароль'}
               value={password}
-              inputName={"password"}
+              inputName={'password'}
               onError={(errors) => setPasswordErrors(errors)}
               onChange={handlePasswordChange}
               biggerErrorText={true}

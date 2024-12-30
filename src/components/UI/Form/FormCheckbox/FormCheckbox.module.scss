@@ -38,7 +38,7 @@
     gap: 12px;
     margin: 12px 0;
     @include _screenMobile {
-      margin: 12px 0 8px 0;
+      margin: 8px 0 12px 0;
     }
     > div {
       display: flex;

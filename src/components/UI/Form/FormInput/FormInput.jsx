@@ -2,6 +2,7 @@
 import { regexPhone } from '@/regex';
 import styles from './FormInput.module.scss';
 import { useState, useEffect } from 'react';
+import { useSelector } from 'react-redux';
 
 function FormInput({
   value,
@@ -23,6 +24,8 @@ function FormInput({
   className,
   forModalSign,
 }) {
+  const filterData = useSelector((state) => state.filter.filterParams);
+
   const [inputValue, setInputValue] = useState(value || '');
   const [isClean, setIsClean] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
@@ -201,7 +204,29 @@ function FormInput({
     maxLength: type === 'tel' ? 18 : undefined,
     onKeyDown: handleKeyDown,
   };
+  useEffect(() => {
+    if (disabled && inputName !== 'email' && inputName !== 'tux_number') {
+      setInputValue('');
+    }
+  }, [disabled]);
 
+  useEffect(() => {
+    if (
+      inputName === 'experience_to' &&
+      filterData.experience.experience_to === ''
+    ) {
+      setInputValue('');
+    }
+    if (
+      inputName === 'experience_from' &&
+      filterData.experience.experience_from === ''
+    ) {
+      setInputValue('');
+    }
+    if (inputName === 'salary_from' && filterData.salary_from === '') {
+      setInputValue('');
+    }
+  }, [filterData]);
   return (
     <div className={styles.box}>
       {label && (
@@ -222,7 +247,9 @@ function FormInput({
         <div className={styles.container}>
           <input
             {...inputProps}
-            className={`${inputProps.className} ${styles.inputCustom}  ${
+            className={`${inputProps.className} ${styles.inputCustom} ${
+              inputName.includes('experience') && styles.experience
+            } ${filterData.salary_from.length === 0 && styles.salary} ${
               forModalSign && styles.inputModal
             }`}
           />
