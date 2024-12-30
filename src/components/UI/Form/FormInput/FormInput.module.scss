@@ -75,6 +75,13 @@
   .inputCustom {
     padding-left: 44px;
   }
+
+  .salary {
+    padding-left: 55px;
+  }
+  .experience {
+    padding-left: 70px;
+  }
   .customPlaceholder {
     position: absolute;
     top: 50%;
@@ -83,6 +90,11 @@
     pointer-events: none;
     @include font(16px, $colorTextUnactive, 400);
     transition: all 0.3s;
+    @include _screenMobile {
+      @include font(14px, $colorTextUnactive, 400);
+      line-height: 16.8px;
+      gap: 8px;
+    }
   }
   .clean {
     position: absolute;

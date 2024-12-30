@@ -1475,7 +1475,7 @@ const resumeSlice = createSlice({
     //! PHOTO
     //patchResumePhoto
     builder.addCase(patchResumePhoto.pending, (state, action) => {
-      state.isLoading = true;
+      //    state.isLoading = true;
     });
     builder.addCase(patchResumePhoto.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1492,7 +1492,7 @@ const resumeSlice = createSlice({
     //!get
     //getResumeDetailById
     builder.addCase(getResumeDetailById.pending, (state, action) => {
-      state.isLoading = true;
+         state.isLoading = true;
     });
     builder.addCase(getResumeDetailById.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1507,7 +1507,7 @@ const resumeSlice = createSlice({
     });
     //getResumeList
     builder.addCase(getResumeList.pending, (state, action) => {
-      state.isLoading = true;
+         state.isLoading = true;
     });
     builder.addCase(getResumeList.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1575,7 +1575,7 @@ const resumeSlice = createSlice({
     //!patch
     //patchResumeDetailById
     builder.addCase(patchResumeDetailById.pending, (state, action) => {
-      state.isLoading = true;
+      // state.isLoading = true;
     });
     builder.addCase(patchResumeDetailById.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1590,7 +1590,7 @@ const resumeSlice = createSlice({
     });
     //patchResumeEducation
     builder.addCase(patchResumeEducation.pending, (state, action) => {
-      state.isLoading = true;
+      // state.isLoading = true;
     });
     builder.addCase(patchResumeEducation.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1605,7 +1605,7 @@ const resumeSlice = createSlice({
     });
     //patchResumeExperience
     builder.addCase(patchResumeExperience.pending, (state, action) => {
-      state.isLoading = true;
+      // state.isLoading = true;
     });
     builder.addCase(patchResumeExperience.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1620,7 +1620,7 @@ const resumeSlice = createSlice({
     });
     //patchResumeLanguage
     builder.addCase(patchResumeLanguage.pending, (state, action) => {
-      state.isLoading = true;
+      // state.isLoading = true;
     });
     builder.addCase(patchResumeLanguage.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1635,7 +1635,7 @@ const resumeSlice = createSlice({
     });
     //patchResumePortfolio
     builder.addCase(patchResumePortfolio.pending, (state, action) => {
-      state.isLoading = true;
+      // state.isLoading = true;
     });
     builder.addCase(patchResumePortfolio.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1650,7 +1650,7 @@ const resumeSlice = createSlice({
     });
     //patchResume
     builder.addCase(patchResume.pending, (state, action) => {
-      state.isLoading = true;
+      // state.isLoading = true;
     });
     builder.addCase(patchResume.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1665,7 +1665,7 @@ const resumeSlice = createSlice({
     });
     //patchResumeTraining
     builder.addCase(patchResumeTraining.pending, (state, action) => {
-      state.isLoading = true;
+      // state.isLoading = true;
     });
     builder.addCase(patchResumeTraining.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1680,7 +1680,7 @@ const resumeSlice = createSlice({
     //!put
     //putResumeDetailById
     builder.addCase(putResumeDetailById.pending, (state, action) => {
-      state.isLoading = true;
+      //    state.isLoading = true;
     });
     builder.addCase(putResumeDetailById.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1695,7 +1695,7 @@ const resumeSlice = createSlice({
     });
     //putResumeEducation
     builder.addCase(putResumeEducation.pending, (state, action) => {
-      state.isLoading = true;
+      //    state.isLoading = true;
     });
     builder.addCase(putResumeEducation.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1710,7 +1710,7 @@ const resumeSlice = createSlice({
     });
     //putResumeExperience
     builder.addCase(putResumeExperience.pending, (state, action) => {
-      state.isLoading = true;
+      //    state.isLoading = true;
     });
     builder.addCase(putResumeExperience.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1725,7 +1725,7 @@ const resumeSlice = createSlice({
     });
     //putResumeLanguage
     builder.addCase(putResumeLanguage.pending, (state, action) => {
-      state.isLoading = true;
+      //    state.isLoading = true;
     });
     builder.addCase(putResumeLanguage.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1740,7 +1740,7 @@ const resumeSlice = createSlice({
     });
     //putResumePortfolio
     builder.addCase(putResumePortfolio.pending, (state, action) => {
-      state.isLoading = true;
+      //    state.isLoading = true;
     });
     builder.addCase(putResumePortfolio.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1755,7 +1755,7 @@ const resumeSlice = createSlice({
     });
     //putResume
     builder.addCase(putResume.pending, (state, action) => {
-      state.isLoading = true;
+      //    state.isLoading = true;
     });
     builder.addCase(putResume.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1769,7 +1769,7 @@ const resumeSlice = createSlice({
     });
     //putResumeTrainiing
     builder.addCase(putResumeTrainiing.pending, (state, action) => {
-      state.isLoading = true;
+      //    state.isLoading = true;
     });
     builder.addCase(putResumeTrainiing.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1784,7 +1784,7 @@ const resumeSlice = createSlice({
     //!Delete
     //deleteResumeEducation
     builder.addCase(deleteResumeEducation.pending, (state, action) => {
-      state.isLoading = true;
+      //    state.isLoading = true;
     });
     builder.addCase(deleteResumeEducation.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1799,7 +1799,7 @@ const resumeSlice = createSlice({
     });
     //deleteResumeExperience
     builder.addCase(deleteResumeExperience.pending, (state, action) => {
-      state.isLoading = true;
+      //    state.isLoading = true;
     });
     builder.addCase(deleteResumeExperience.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1814,7 +1814,7 @@ const resumeSlice = createSlice({
     });
     //deleteResumeLanguage
     builder.addCase(deleteResumeLanguage.pending, (state, action) => {
-      state.isLoading = true;
+      //    state.isLoading = true;
     });
     builder.addCase(deleteResumeLanguage.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1829,7 +1829,7 @@ const resumeSlice = createSlice({
     });
     //deleteResumePortfolio
     builder.addCase(deleteResumePortfolio.pending, (state, action) => {
-      state.isLoading = true;
+      //    state.isLoading = true;
     });
     builder.addCase(deleteResumePortfolio.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1844,7 +1844,7 @@ const resumeSlice = createSlice({
     });
     //deleteResumeTraining
     builder.addCase(deleteResumeTraining.pending, (state, action) => {
-      state.isLoading = true;
+      //    state.isLoading = true;
     });
     builder.addCase(deleteResumeTraining.fulfilled, (state, action) => {
       state.responseErrors = [];

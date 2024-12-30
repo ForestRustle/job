@@ -18,6 +18,7 @@ import { switchToFalseKeys } from '@/store/API/autorizationAndRegistrationSlice'
 import { disableAutorization } from '@/store/authorizationSlice';
 import { switchToApplicant, switchToEmployer } from '@/store/modeSlice';
 import Cookies from 'js-cookie';
+import { setPage } from '@/store/pageSliceAccount';
 
 const Footer = () => {
   const router = useRouter();
@@ -62,6 +63,20 @@ const Footer = () => {
       useCookie('user_mode') === 'applicant'
         ? router.push(linkHrefApplicantChat)
         : router.push(linkHrefEmployerChat);
+    } else {
+      dispatch(showModalLog);
+      return;
+    }
+  };
+  const clickFeedback = () => {
+    if (useCookie('access_token')) {
+      if (useCookie('user_mode') === 'applicant') {
+        router.push(linkHrefApplicantAccount);
+        dispatch(setPage(3));
+      } else {
+        router.push(linkHrefEmployerAccount);
+        dispatch(setPage(4));
+      }
     } else {
       dispatch(showModalLog);
       return;
@@ -126,30 +141,38 @@ const Footer = () => {
         </Link>
         <div className={styles.button_box}>
           <div className={styles.button_links}>
-            {mode ? (
-              <button
-                className={styles.link}
-                onClick={() => handleChangeMode('employer')}
-              >
-                Работодателям
+            <div className={styles.link_wrap}>
+              {mode ? (
+                <button
+                  className={styles.link}
+                  onClick={() => handleChangeMode('employer')}
+                >
+                  Работодателям
+                </button>
+              ) : (
+                <button
+                  className={styles.link}
+                  onClick={() => handleChangeMode('applicant')}
+                >
+                  Соискателям
+                </button>
+              )}
+            </div>
+            <div className={styles.link_wrap}>
+              <button className={styles.link} onClick={clickAccount}>
+                Личный кабинет
               </button>
-            ) : (
-              <button
-                className={styles.link}
-                onClick={() => handleChangeMode('applicant')}
-              >
-                Соискателям
+            </div>
+            <div className={styles.link_wrap}>
+              <button className={styles.link} onClick={clickChat}>
+                Чаты
               </button>
-            )}
-            <button className={styles.link} onClick={clickAccount}>
-              Личный кабинет
-            </button>
-            <button className={styles.link} onClick={clickChat}>
-              Чаты
-            </button>
-            <Link className={styles.link} href="/feedback">
-              Обратная связь
-            </Link>
+            </div>
+            <div className={styles.link_wrap}>
+              <button className={styles.link} onClick={clickFeedback}>
+                Обратная связь
+              </button>
+            </div>
           </div>
           <div className={styles.button_contacts}>
             <a className={styles.contact} href="tel:+79169999999">

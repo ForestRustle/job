@@ -5,6 +5,9 @@
   font-size: 16px;
   font-weight: normal;
   margin-bottom: 10px;
+  @include _screenMobile {
+    font-size: 14px;
+  }
 }
 
 .textarea {
@@ -44,6 +47,9 @@
     color: #adb5bd;
     font-family: $font;
   }
+  @include _screenMobile {
+    @include font(14px, $colorText, 400);
+  }
 }
 
 .form__page5 {
@@ -78,4 +84,8 @@
 }
 .aboutSection {
   padding-right: 20px;
+  @include _screenMobile {
+    margin-top: 30px;
+    margin-bottom: 300px;
+  }
 }

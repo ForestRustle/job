@@ -38,6 +38,7 @@ const FormButton = ({ themeBack, onClickNext, onClickBack }) => {
   const handlePublish = () => {
     const canProceed = onClickNext();
     if (canProceed) {
+      console.log(canProceed, isVacansyStep);
       dispatch(publishForm());
       setIsModalOpen(true);
     }

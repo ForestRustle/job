@@ -301,14 +301,17 @@
 // };
 
 // export default ModalStep2;
-"use client";
-import FormOtp from "@/components/UI/Form/FormOtp/FormOtp";
-import { postRestorePasswordConfirm } from "@/store/API/restorePasswordSlice";
-import { useEffect, useState } from "react";
-import { useDispatch } from "react-redux";
-import classes from "../PasswordRecovery.module.scss";
+'use client';
+import FormOtp from '@/components/UI/Form/FormOtp/FormOtp';
+import {
+  postRestorePasswordConfirm,
+  postRestorePasswordResendCode,
+} from '@/store/API/restorePasswordSlice';
+import { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import classes from '../PasswordRecovery.module.scss';
 
-import styles from "./ModalStep2.module.scss";
+import styles from './ModalStep2.module.scss';
 const ModalStep2 = ({
   isOpen,
   onClose,
@@ -320,13 +323,16 @@ const ModalStep2 = ({
   restorePasswordData,
   onCodeChange,
 }) => {
+  const dispatch = useDispatch();
   const [disabled, setDisabled] = useState(false);
-  const [sendMoreTime, setSendMoreTime] = useState("Отправить снова");
+  const [sendMoreTime, setSendMoreTime] = useState('Отправить снова');
   const [seconds, setSeconds] = useState(60);
   const [isActive, setIsActive] = useState(false);
-  const [otp, setOtp] = useState("");
+  const [otp, setOtp] = useState('');
   const [errorOtp, setErrorOtp] = useState(false);
-  const dispatch = useDispatch();
+  const responseStatus = useSelector(
+    ({ restorePassword }) => restorePassword.status
+  );
 
   useEffect(() => {
     if (isOpen) {
@@ -343,7 +349,7 @@ const ModalStep2 = ({
       }, 1000);
     } else if (seconds === 0 && isActive) {
       setIsActive(false);
-      setSendMoreTime("Отправить снова");
+      setSendMoreTime('Отправить снова');
       setDisabled(false);
     }
 
@@ -357,7 +363,7 @@ const ModalStep2 = ({
       setSendMoreTime(
         `Отправить снова через ${minutes
           .toString()
-          .padStart(2, "0")}:${remainingSeconds.toString().padStart(2, "0")}`
+          .padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`
       );
     }
   }, [seconds]);
@@ -366,7 +372,13 @@ const ModalStep2 = ({
     setSeconds(60);
     setDisabled(true);
     setIsActive(true);
-    onResend(); // Вызываем функцию повторной отправки кода
+    onResend();
+    // console.log(email);
+    // dispatch(
+    //   postRestorePasswordResendCode({
+    //     email: email,
+    //   })
+    // );
   };
 
   const handleOtpChange = (e) => {
@@ -382,15 +394,16 @@ const ModalStep2 = ({
           email: email,
           otp: Number(newOtp),
         })
-      ).then((response) => {
-        if (response.meta.requestStatus === "fulfilled") {
-          onNext();
-        } else {
-          setErrorOtp(true);
-        }
-      });
+      );
     }
   };
+
+  useEffect(() => {
+    console.log(responseStatus);
+    if (!responseStatus === 'confirmed' && responseStatus === 'error') {
+      setErrorOtp(true);
+    }
+  }, [responseStatus]);
 
   if (!isOpen) return null;
 
@@ -417,7 +430,7 @@ const ModalStep2 = ({
         <form className={styles.modal_content}>
           <h3 className={styles.otp_form_title}>Подтвердите Ваш Email</h3>
           <div className={styles.otp_form_text}>
-            Введите код, отправленный на почту{" "}
+            Введите код, отправленный на почту{' '}
             <div className={styles.otp_form_email}>{email}</div>
           </div>
 
@@ -425,7 +438,7 @@ const ModalStep2 = ({
             <FormOtp
               value={otp}
               onChange={handleOtpChange}
-              inputName={"otp"}
+              inputName={'otp'}
               biggerErrorText={true}
               maxLength={4}
             />
@@ -434,13 +447,13 @@ const ModalStep2 = ({
                 Проверьте правильность ввода или отправьте новый код
               </div>
             )}
-            {errors && errors.length > 0 && (
+            {/* {errors && errors.length > 0 && (
               <div className={styles.otp_error}>
                 {errors.map((error, index) => (
                   <div key={index}>{error.message}</div>
                 ))}
               </div>
-            )}
+            )} */}
           </div>
           <div className={styles.btn_wrap_step_two}>
             <button
