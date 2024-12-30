@@ -18,6 +18,7 @@
     align-items: center;
     position: relative;
     .dateInput {
+      max-height: 46px;
       display: flex;
       @include flex(column, center, center);
       padding: 13.5px 16px;
@@ -28,9 +29,9 @@
       text-align: center;
       line-height: 19.2px;
       @include _screenMobile {
+        max-height: 46px;
         @include font(14px, $colorText, 400);
         padding: 16px;
-
       }
       &:focus {
         outline: none;
@@ -46,6 +47,7 @@
         line-height: 19.2px;
         @include _screenMobile {
           @include font(14px, $colorTextUnactive, 400);
+          line-height: 16.8px;
         }
       }
       -moz-appearance: textfield;
@@ -61,7 +63,6 @@
   }
   .month {
     width: 61px;
-    
   }
   .year {
     width: 68px;
