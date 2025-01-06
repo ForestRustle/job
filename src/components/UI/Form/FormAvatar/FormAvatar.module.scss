@@ -34,12 +34,20 @@
       display: block;
       margin: 0 auto;
       object-fit: cover;
+      @include _screenMobile {
+        border-radius: 10px;
+        width: 172px;
+        height: 210px;
+      }
     }
     .imageHidden {
       display: none;
     }
     @include _screenMobile {
       margin: 0 auto;
+      border-radius: 10px;
+      display: block;
+      max-width: 172px;
     }
   }
   .upload {
@@ -60,7 +68,7 @@
     background-color: transparent;
     text-decoration: underline;
     @include _screenMobile {
-      font-size: 14px;
+      font-size: 16px;
       margin-bottom: 10px;
     }
     &:hover {
@@ -100,6 +108,9 @@
       background-color: none;
       opacity: 0.2;
     }
+    @include _screenMobile {
+      height: 210px;
+    }
   }
   .errorImage {
     z-index: 10;
@@ -113,6 +124,11 @@
     @include flex(row, center, center);
     @include font(16px, $colorTextError, 400);
     pointer-events: none;
+    @include _screenMobile {
+      max-width: 172px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
   }
   .circle {
     width: 120px;
