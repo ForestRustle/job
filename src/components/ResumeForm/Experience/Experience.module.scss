@@ -17,6 +17,7 @@
     @include _screenMobile {
       height: auto;
       max-height: none;
+      padding-right: 0px;
     }
     .addButton {
       @include font(16px, $colorLinkBtn, 400);
