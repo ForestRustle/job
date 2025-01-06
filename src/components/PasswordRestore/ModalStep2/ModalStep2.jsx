@@ -366,7 +366,7 @@ const ModalStep2 = ({
     setSeconds(60);
     setDisabled(true);
     setIsActive(true);
-    onResend(); // Вызываем функцию повторной отправки кода
+    onResend();
   };
 
   const handleOtpChange = (e) => {
@@ -432,13 +432,6 @@ const ModalStep2 = ({
             {errorOtp && (
               <div className={styles.otp_error}>
                 Проверьте правильность ввода или отправьте новый код
-              </div>
-            )}
-            {errors && errors.length > 0 && (
-              <div className={styles.otp_error}>
-                {errors.map((error, index) => (
-                  <div key={index}>{error.message}</div>
-                ))}
               </div>
             )}
           </div>

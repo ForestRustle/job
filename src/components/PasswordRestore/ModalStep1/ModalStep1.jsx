@@ -122,7 +122,7 @@ const ModalStep1 = ({ isOpen, onClose, onNext }) => {
                 label="Email"
                 type="email"
                 inputName="email"
-                placeholder="example@gmail.com"
+                placeholder=""
                 value={email}
                 onChange={handleInputChange}
                 onKeyDown={handleKeyDown}

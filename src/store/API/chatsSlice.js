@@ -34,7 +34,7 @@ export const getChat = createAsyncThunk("chat/getChat", async (thunkAPI) => {
 //! post message
 export const postChatMessage = createAsyncThunk(
   "resume/postChatMessage",
-  async (data, thunkAPI) => {
+  async ({ data, formData, isFormData }, thunkAPI) => {
     //   data: {
     //       chat:	null,
     //       receiver*: '',
@@ -43,11 +43,15 @@ export const postChatMessage = createAsyncThunk(
     try {
       const response = await fetch(`${path}/chat/message/`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${useCookie("access_token")}`,
-        },
-        body: JSON.stringify(data),
+        headers: isFormData
+          ? {
+              Authorization: `Bearer ${useCookie("access_token")}`,
+            }
+          : {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${useCookie("access_token")}`,
+            },
+        body: isFormData ? formData : JSON.stringify(data),
       });
       console.log("Response status:", response.status);
 
