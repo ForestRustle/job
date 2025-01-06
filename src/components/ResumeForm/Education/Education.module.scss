@@ -61,6 +61,9 @@
         .label__title {
           @include font(16px, $colorText, 500);
           line-height: 19.2px;
+          @include _screenMobile {
+            font-size: 14px;
+          }
         }
       }
     }
@@ -72,6 +75,10 @@
         @include font(16px, $colorText, 400);
         line-height: 19.2px;
         text-align: left;
+        @include _screenMobile {
+          font-size: 14px;
+          width: 320px;
+        }
       }
       .year__box {
         display: flex;

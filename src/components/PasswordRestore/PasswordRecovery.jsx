@@ -217,14 +217,15 @@ import {
   postRestorePasswordResendCode,
   resetRestorePasswordState,
   updateRestorePasswordData,
-} from "@/store/API/restorePasswordSlice";
-import { useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+} from '@/store/API/restorePasswordSlice';
+import { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
-import ModalStep1 from "./ModalStep1/ModalStep1";
-import ModalStep2 from "./ModalStep2/ModalStep2";
-import ModalStep3 from "./ModalStep3/ModalStep3";
-import ModalStep4 from "./ModalStep4/ModalStep4";
+import ModalStep1 from './ModalStep1/ModalStep1';
+import ModalStep2 from './ModalStep2/ModalStep2';
+import ModalStep3 from './ModalStep3/ModalStep3';
+import ModalStep4 from './ModalStep4/ModalStep4';
+import { showModalLog } from '@/store/modalSlice';
 
 const PasswordRecovery = ({ isOpen, onClose }) => {
   const dispatch = useDispatch();
@@ -237,13 +238,14 @@ const PasswordRecovery = ({ isOpen, onClose }) => {
     dispatch(postRestorePasswordInitiate({ email: enteredEmail }));
     dispatch(
       updateRestorePasswordData({
-        nameKey: "email",
+        nameKey: 'email',
         data: enteredEmail,
       })
     );
   };
 
   const handlePasswordSave = (newPassword) => {
+    console.log(newPassword, restorePasswordData.user.email);
     dispatch(
       postRestorePasswordComplete({
         email: restorePasswordData.user.email,
@@ -253,6 +255,7 @@ const PasswordRecovery = ({ isOpen, onClose }) => {
   };
 
   const handleResendCode = () => {
+    console.log(restorePasswordData.user.email);
     dispatch(postRestorePasswordResendCode(restorePasswordData.user.email));
   };
 
@@ -260,10 +263,13 @@ const PasswordRecovery = ({ isOpen, onClose }) => {
 
   useEffect(() => {
     switch (status) {
-      case "initiated":
+      case 'initiated':
         setStep(2);
         break;
-      case "completed":
+      case 'confirmed':
+        setStep(3);
+        break;
+      case 'completed':
         setStep(4);
         break;
       default:
@@ -275,6 +281,7 @@ const PasswordRecovery = ({ isOpen, onClose }) => {
 
   const handleClose = () => {
     dispatch(resetRestorePasswordState());
+    dispatch(showModalLog());
     onClose();
   };
 
@@ -310,7 +317,7 @@ const PasswordRecovery = ({ isOpen, onClose }) => {
                   otp,
                 })
               ).then((response) => {
-                if (response.meta.requestStatus === "fulfilled") {
+                if (response.meta.requestStatus === 'fulfilled') {
                   setStep(3); // Переход на следующий шаг при успешном подтверждении
                 } else {
                   // Обработка ошибки в ModalStep2

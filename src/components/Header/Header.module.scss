@@ -83,8 +83,8 @@
 // // //     }
 // // // }
 
-@import "@/variables";
-@import "@/template";
+@import '@/variables';
+@import '@/template';
 
 .header {
   min-height: 116px;
@@ -197,7 +197,7 @@
 @media screen and (max-width: 580px) {
   .header.header {
     background-color: rgb(245, 246, 253);
-    min-height: 56px;
+    min-height: 92px;
     padding: 8px 16px;
     position: relative;
     border-bottom: none;
@@ -240,7 +240,7 @@
       border: none;
     }
     .header__logout::before {
-      content: "";
+      content: '';
       position: absolute;
       bottom: 76px;
 

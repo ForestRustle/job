@@ -366,7 +366,7 @@ const ModalStep2 = ({
     setSeconds(60);
     setDisabled(true);
     setIsActive(true);
-    onResend();
+    onResend(); // Вызываем функцию повторной отправки кода
   };
 
   const handleOtpChange = (e) => {

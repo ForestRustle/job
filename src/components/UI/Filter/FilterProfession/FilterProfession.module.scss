@@ -11,6 +11,10 @@
   border-radius: 10px;
   box-shadow: -1px 1px 20px 0px $borderBlurActive;
   z-index: 10;
+  @include _screenMobile {
+    max-width: 540px;
+    padding: 20px 0px 20px 0px;
+  }
   .menu {
     margin-right: 10px;
     width: 100%;
@@ -20,6 +24,10 @@
     display: flex;
     @include flex(column, flex-start, flex-start);
     gap: 8px;
+    @include _screenMobile {
+      max-width: 540px;
+      gap: 4px;
+    }
     .option {
       padding: 12px 16px;
       max-width: 370px;
@@ -33,20 +41,35 @@
       white-space: normal;
       overflow-wrap: break-word;
       word-wrap: break-word;
+      @include _screenMobile {
+        max-width: 540px;
+        @include font(14px, $colorText, 400);
+        line-height: 16.8px;
+        padding: 13px 24px;
+      }
       &:hover {
         border-radius: 14px;
         background-color: $colorCheckboxHover;
         cursor: pointer;
+        @include _screenMobile {
+          border-radius: 0px;
+        }
       }
       &:active {
         border-radius: 14px;
         background-color: $colorCheckboxActive;
         cursor: pointer;
+        @include _screenMobile {
+          border-radius: 0px;
+        }
       }
     }
     .option_active {
       border-radius: 14px;
       background-color: $colorCheckboxActive;
+      @include _screenMobile {
+        border-radius: 0px;
+      }
     }
   }
 }
