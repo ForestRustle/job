@@ -109,7 +109,7 @@ const SearchAndMenu = () => {
             // console.log(reactionsFirstMember, reactionsSecondMember);
             // const chatMessages = getAllMessagesFromChat(id);
             // console.log(chatMessages);
-            return <ChatCard chat={chat} key={chat.id} />
+            return <ChatCard chat={chat} key={chat.id} />;
           })
         )}
       </div>
