@@ -93,7 +93,11 @@
   font-size: 18px;
   line-height: 1.4;
 }
-@media screen and (max-width: 360px) {
+@media screen and (max-width: 580px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
   .header .logoContainer,
   .divider,
   .title {
@@ -102,6 +106,10 @@
   .titleContainer,
   .titleCompany {
     display: block;
+  }
+  .titleCompany {
+    font-size: 16px;
+    font-weight: 500;
   }
   .titleContainer {
     display: flex;
@@ -117,12 +125,13 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      .logo {
+        width: 36px;
+        height: 36px;
+      }
     }
   }
-  .grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
+
   .sidebarContent,
   .mainContent {
     width: 320px;
@@ -131,5 +140,13 @@
   }
   .sidebarContent {
     box-shadow: -1px 1px 20px 0px rgba(92, 117, 206, 0.15);
+  }
+  .paragraph {
+    font-size: 16px;
+    margin-top: 0;
+    padding: 0;
+  }
+  .sidebar {
+    height: auto;
   }
 }

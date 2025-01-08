@@ -60,12 +60,23 @@
   }
   .day {
     width: 56px;
+    @include _screenMobile {
+      width: 52px;
+      height: 46px;
+    }
   }
   .month {
     width: 61px;
+    @include _screenMobile {
+      width: 52px;
+      height: 46px;
+    }
   }
   .year {
     width: 68px;
+    @include _screenMobile {
+      height: 46px;
+    }
   }
 
   .calendarBtn {

@@ -1,33 +1,76 @@
+// import styles from "./Message.module.scss";
+
+// const Message = ({ message }) => {
+//   const isUserMessage = message.sender === "me";
+
+//   return (
+//     <div
+//       className={`${styles.message} ${
+//         isUserMessage ? styles.myMessage : styles.otherMessage
+//       }`}
+//     >
+//       <img src={message.avatar} alt="avatar" className={styles.avatar} />
+//       <div className={styles.messageContent}>
+//         <p>{message.text}</p>
+//         {message.files && message.files.length > 0 && (
+//           <div className={styles.attachedFiles}>
+//             <img
+//               src="/images/chats/attach.svg"
+//               alt="Attached_file"
+//               className={styles.icon}
+//             />
+//             {message.files.map((file, fileIndex) => (
+//               <p key={fileIndex} className={styles.fileName}>
+//                 {file.name}
+//               </p>
+//             ))}
+//           </div>
+//         )}
+//         <div className={styles.timeContainer}>
+//           <span className={styles.messageTime}>{message.time}</span>
+//         </div>
+//       </div>
+//     </div>
+//   );
+// };
+
+// export default Message;
 import styles from "./Message.module.scss";
 
-const Message = ({ message }) => {
-  const isUserMessage = message.sender === "me";
+const Message = ({ message, isOwnMessage }) => {
+  const file = message.file;
+  const getFileName = (fileUrl) => {
+    return fileUrl?.split("/").pop();
+  };
 
   return (
     <div
       className={`${styles.message} ${
-        isUserMessage ? styles.myMessage : styles.otherMessage
+        isOwnMessage ? styles.myMessage : styles.otherMessage
       }`}
     >
-      <img src={message.avatar} alt="avatar" className={styles.avatar} />
       <div className={styles.messageContent}>
         <p>{message.text}</p>
-        {message.files && message.files.length > 0 && (
+        {file && (
           <div className={styles.attachedFiles}>
             <img
               src="/images/chats/attach.svg"
               alt="Attached_file"
               className={styles.icon}
             />
-            {message.files.map((file, fileIndex) => (
-              <p key={fileIndex} className={styles.fileName}>
-                {file.name}
-              </p>
-            ))}
+            <a href={file} target="_blank" className={styles.fileName}>
+              {getFileName(file)}
+            </a>
           </div>
         )}
+
         <div className={styles.timeContainer}>
-          <span className={styles.messageTime}>{message.time}</span>
+          <span className={styles.messageTime}>
+            {new Date(message.created_at).toLocaleTimeString("ru-RU", {
+              hour: "2-digit",
+              minute: "2-digit",
+            })}
+          </span>
         </div>
       </div>
     </div>
