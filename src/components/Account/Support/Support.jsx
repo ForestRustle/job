@@ -9,7 +9,7 @@ import { updatePageApplicant } from '@/store/accountApplicantDataSlice';
 import { updatePageEmployer } from '@/store/accountEmployerDataSlice';
 import Notification from '@/components/UI/Notification/Notification';
 import ErrorSupport from '@/components/UI/ErrorSupport/ErrorSupport';
-import { useCookie } from '@/hooks/useCookie'; 
+import { useCookie } from '@/hooks/useCookie';
 import { errorFileFormat, errorFileSize } from '@/error';
 
 const Support = () => {
@@ -28,7 +28,7 @@ const Support = () => {
 
   const hendleChageMessage = (e) => {
     let message = e.target.value;
-    message = message.replace(/\s{2,}/g, ' '); 
+    message = message.replace(/\s{2,}/g, ' ');
     if (message.startsWith(' ')) {
       message = message.slice(1);
     }
@@ -36,7 +36,6 @@ const Support = () => {
       message = message[0].toUpperCase() + message.slice(1);
     }
     setMessage(message);
-    validateForm();
   };
 
   const handleAddFile = (e) => {
@@ -57,17 +56,18 @@ const Support = () => {
     fileChosen.textContent = 'Прикрепить файл';
 
     // Используем errorFileSize
-    if (file.size > 10 * 1024 * 1024) { // 10 MB
+    if (file.size > 10 * 1024 * 1024) {
+      // 10 MB
       setIsFileAdd(false);
       setShowAlertError(true);
-      setErrors([errorFileSize]);  // Ошибка размера файла
+      setErrors([errorFileSize]); // Ошибка размера файла
       return;
     }
     // Используем errorFileFormat
     if (!validTypes.includes(file.type)) {
       setIsFileAdd(false);
       setShowAlertError(true);
-      setErrors([errorFileFormat]);  // Ошибка формата файла
+      setErrors([errorFileFormat]); // Ошибка формата файла
       return;
     } else {
       setIsFileAdd(true);
@@ -89,7 +89,7 @@ const Support = () => {
     const regex = /^[A-Za-zА-Яа-яЁё0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?]*$/;
     if (message && (!regex.test(message) || !/[A-Za-zА-Яа-я]/.test(message)))
       newErrors.push('Некорректное значение в поле');
-    if (message.length < 49) newErrors.push('Введите не менее 50 символов');
+    if (message.length < 50) newErrors.push('Введите не менее 50 символов');
     if (message.length > 1000) newErrors.push('Введите не более 1000 символов');
 
     setErrors(newErrors);
@@ -120,13 +120,16 @@ const Support = () => {
         throw new Error('Токен не найден');
       }
 
-      const response = await fetch('https://api.test.job.akatosphere.ru/support-messages/', {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-        },
-        body: formData,
-      });
+      const response = await fetch(
+        'https://api.test.job.akatosphere.ru/support-messages/',
+        {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+          },
+          body: formData,
+        }
+      );
 
       if (!response.ok) {
         throw new Error('Ошибка при отправке сообщения');
@@ -177,7 +180,10 @@ const Support = () => {
         </div>
       )}
       {showAlertError && (
-        <div className={styles.errorBox} onClick={() => setShowAlertError(false)}>
+        <div
+          className={styles.errorBox}
+          onClick={() => setShowAlertError(false)}
+        >
           <ErrorSupport />
         </div>
       )}
@@ -219,7 +225,7 @@ const Support = () => {
           <p className={styles.content__addBox__p}>
             {isFileAdd ? (
               <img
-                src="../../../images/form/delete.svg"
+                src="../../../images/form/trash.svg"
                 className={styles.content__addBox__btn_del}
                 onClick={hendleDelFile}
               />
