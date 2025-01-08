@@ -26,6 +26,8 @@ const EditVacancyPage = () => {
   //     });
   //   }
   // }, [userData.user.email]);
+  const openPublish = useSelector((state) => state.form.openPublish);
+
   const isLoading = useSelector((state) => state.vacancies.isLoading);
   const currentVacancy = useSelector((state) => state.vacancies.vacancy);
   useEffect(() => {
@@ -44,15 +46,17 @@ const EditVacancyPage = () => {
       </nav>
       <div className={styles.container}>
         <div className={styles.back}>
-          <BackButton
-            nameLink={'Редактирование вакансии'}
-            linkToBack={linkHrefResumes}
-            isMobile={true}
-          />
+          {!openPublish && (
+            <BackButton
+              nameLink={'Редактирование вакансии'}
+              linkToBack={linkHrefResumes}
+              isMobile={true}
+            />
+          )}
         </div>
         <aside>
           <div className={styles.sidebarContainer}>
-            <ProgressBarV />
+            {!openPublish && <ProgressBarV />}
           </div>
         </aside>
         {isLoading ? <LoadingSpinner /> : <VacancyForm />}

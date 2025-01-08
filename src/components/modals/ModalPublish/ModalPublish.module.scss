@@ -135,7 +135,10 @@
   justify-content: center;
   align-items: center;
   @include _screenMobile {
-    top: 92px;
+    position: relative;
+    height: 688px;
+    // top: 92px;
+    // left: 0;
     background-color: transparent;
   }
 }
@@ -150,7 +153,9 @@
   padding: 3.75rem;
   gap: 20px;
   @include _screenMobile {
+    // margin: 92px 0 470px 0;
     height: 100%;
+    width: 100%;
     justify-content: flex-start;
     padding: 125px 20px;
     border-radius: 0px;
@@ -242,9 +247,11 @@
     &:hover {
       color: $colorLinkBtnHover;
       cursor: pointer;
+      background-color: transparent;
     }
     &:active {
       color: $colorLinkBtnActive;
+      background-color: transparent;
     }
     &:disabled {
       color: $colorTextUnactive;

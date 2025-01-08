@@ -31,6 +31,7 @@ import VacancyForm from '@/components/VacancyForm/VacancyForm';
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
+import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 import { cleanForm } from '@/store/API/vacanciesSlice';
 import styles from './page.module.scss';
 import BackButton from '@/components/UI/BackButton/BackButton';
@@ -41,6 +42,8 @@ const CreateVacancyPage = () => {
   const accountUserData = useSelector((state) => state.accountUser.employer);
   const [isCompanyInfoOpen, setCompanyInfoOpen] = useState(false);
   const [isFillInfoOpen, setFillInfoOpen] = useState(false);
+  const openPublish = useSelector((state) => state.form.openPublish);
+
   dispatch(cleanForm());
   useEffect(() => {
     const {
@@ -86,18 +89,20 @@ const CreateVacancyPage = () => {
       <nav className={styles.nav}>
         <Nav page="Создание вакансии" />
       </nav>
-      <div className={styles.back}>
-        <BackButton
-          nameLink={'Создание вакансии'}
-          linkToBack={linkHrefResumes}
-          isMobile={true}
-        />
-      </div>
+      {!openPublish && (
+        <div className={styles.back}>
+          <BackButton
+            nameLink={'Создание вакансии'}
+            linkToBack={linkHrefResumes}
+            isMobile={true}
+          />
+        </div>
+      )}
 
       <div className={styles.container}>
         <aside>
           <div className={styles.sidebarContainer}>
-            <ProgressBarV />
+            {!openPublish && <ProgressBarV />}
           </div>
         </aside>
         <VacancyForm />
