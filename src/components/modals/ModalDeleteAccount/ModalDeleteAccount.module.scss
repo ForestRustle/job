@@ -13,7 +13,6 @@
   justify-content: center;
   align-items: center;
   z-index: 1000;
-  gap: 40px;
 }
 
 .modal_info {
@@ -22,10 +21,9 @@
   align-items: stretch;
   background-color: $colorBackgroundForm;
   border-radius: 14px;
-  width: 604px;
-  height:473px;
   padding: 60px 60px 60px 60px;
-  gap: 20px;
+  max-width: 604px;
+  max-height: 490px;
 }
 
 .modal_content {
@@ -35,13 +33,12 @@
 
   &_text {
     text-align: center;
-    margin-bottom: 20px;
   }
 }
 
 .modal_title {
   text-align: center;
-  margin-bottom: 20px;
+  margin-bottom: 28px;
   font-size: 30px;
   font-weight: 500;
   line-height: 36px;
@@ -54,7 +51,6 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  margin-bottom: 20px;
   color: rgba(19, 19, 21, 1);
 }
 
@@ -64,16 +60,30 @@
   line-height: 24px;
   text-align: center;
   color: rgba(19, 19, 21, 1);
+  font-family: $font;
+}
+
+.modal_content_text a {
+  color: rgba(0, 64, 227, 1);
+  font-family: $font;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 24px;
+  text-align: center;
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-underline-position: from-font;
+  text-decoration-skip-ink: none;
 }
 
 .modal_label {
+  margin-top: 40px;
   margin-bottom: 5px;
   font-size: 16px;
   font-weight: 400;
   line-height: 19.2px;
   text-align: left;
   color: rgba(19, 19, 21, 1);
-
 }
 
 .modal_input {
@@ -115,15 +125,18 @@
 
 .modal_actions {
   display: flex;
-  justify-content: center;
-  align-items: center;
+  margin-top: 40px;
+  gap: 32px; /* Пространство между кнопками */
+  justify-content: space-between;
 }
 
 .modal_dialog_button {
-  margin: 0 10px;
-  padding: 10px 20px;
+  flex: 1; 
+  max-width: 226px; 
+  height: 46px;
+  padding: 12px 24px;
+  border-radius: 10px;
   border: none;
-  border-radius: 4px;
   cursor: pointer;
 }
 
@@ -164,7 +177,6 @@
   width: 226px;
   height: 46px;
   padding: 12px 24px 12px 24px;
-  gap: 12px;
   border-radius: 10px;
   background-color: rgba(92, 117, 206, 1);
   color: rgba(255, 255, 255, 1);
@@ -179,7 +191,6 @@
   width: 226px;
   height: 46px;
   padding: 12px 24px 12px 24px;
-  gap: 8px;
   border-radius: 10px;
   border: 0.5px solid rgba(92, 117, 206, 1);
   color: rgba(19, 19, 21, 1);
