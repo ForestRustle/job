@@ -32,29 +32,6 @@ const CompanyVacancies = () => {
   const modeStep = useSelector((state) => state.companyVacancies.modeStep);
   console.log(modeStep);
 
-  // async function getVacansiesCompany(vacanciesList) {
-  //   //Получаем массив вакансий из бэка и сохраняем в store
-  //   await dispatch(getVacanciesListForEmployer([])).then(() =>{
-  //     dispatch(setAllVacancies(vacanciesList));
-  //     console.log(vacanciesList);
-  //   }
-  //   ).then(() => {
-  //      //Фильтруем массив вакансий и сохраняем в store получившиеся массивы
-  //   let activeVacancies = vacanciesList.filter(
-  //     (item) => item.is_active === true
-  //   );
-  //   dispatch(setActiveVacancies(activeVacancies));
-  //   let archivedVacancies = vacanciesList.filter(
-  //     (item) => item.is_archived === true
-  //   );
-  //   dispatch(setArchivedVacancies(archivedVacancies));
-  //   let moderatedVacancies = vacanciesList.filter(
-  //     (item) => item.is_moderated === true
-  //   );
-  //   dispatch(setModeratedVacancies(moderatedVacancies));
-  //   })
-  //   .then(() => setIsLoad(false))
-  // }
   useEffect(() => {
     //Получаем массив вакансий из бэка и сохраняем в store
     dispatch(getVacanciesListForEmployer([]));
@@ -65,7 +42,7 @@ const CompanyVacancies = () => {
     );
     dispatch(setActiveVacancies(activeVacancies));
     let archivedVacancies = vacanciesList.filter(
-      (item) => item.is_archived === true
+      (item) => item.is_archieved === true
     );
     dispatch(setArchivedVacancies(archivedVacancies));
     let moderatedVacancies = vacanciesList.filter(
