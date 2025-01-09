@@ -19,7 +19,7 @@
     color: $colorButtonLightActive;
   }
 }
-@media screen and (max-width: 360px) {
+@include _screenMobile {
   .btn {
     width: 320px;
     height: 46px;

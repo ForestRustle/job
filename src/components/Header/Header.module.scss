@@ -288,6 +288,10 @@
       display: none;
       border-radius: 0px 0px 14px 14px;
       z-index: 100;
+      @include _screenMobile {
+        height: 405px;
+        gap: 0px;
+      }
 
       &_active {
         display: flex;

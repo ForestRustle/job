@@ -115,7 +115,7 @@
   border-radius: 10px;
   border: 0.5px solid $colorInputBorderActive;
 }
-@media screen and (max-width: 360px) {
+@include _screenMobile {
   .mobile_mode_text {
     font-size: 18px;
     font-weight: 400;

@@ -24,18 +24,12 @@
   }
 }
 
-@media screen and (min-width: 361px) {
-  .text {
-    display: none;
-  }
-}
-@media screen and (max-width: 360px) {
+@include _screenMobile {
   .iconWithText {
     display: flex;
     width: 100%;
     justify-content: flex-start;
     align-items: center;
-
     padding: 10px 0px 10px 20px;
   }
 
@@ -48,7 +42,7 @@
     justify-content: flex-start;
     align-items: flex-start;
     padding: 0px;
-    margin: 16px 0px;
+    margin: 5px 0px 20px;
     gap: 0;
   }
   .btnicon {
