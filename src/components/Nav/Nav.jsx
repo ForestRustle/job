@@ -8,6 +8,8 @@ import {
   linkHrefAccountVacancy,
   linkHrefApplicantAboutEmployer,
 } from '@/Links';
+import useResponsiveLayout from '@/hooks/useResponsiveLayout';
+import { useEffect } from 'react';
 
 const Nav = ({
   page,
@@ -17,6 +19,7 @@ const Nav = ({
   isVacancy,
   isMobileAccount,
 }) => {
+  const { isMobile } = useResponsiveLayout();
   const mode = useSelector(({ mode }) => mode);
   const navigation = useSelector(({ navigation }) => navigation.backPage);
   const dispatch = useDispatch();
@@ -38,7 +41,21 @@ const Nav = ({
             {navigation.currentPageTitle}
           </div>
         </>
-      ) : isAboutCompany ? (
+      ) : // ! О компании
+      isAboutCompany && isMobile && navigation.link.includes('chat') ? (
+        <>
+          <Link className={`${styles.nav__item}`} href={navigation.link}>
+            {/* {navigation.title} */}
+            Чаты
+          </Link>
+          <span className={`${styles.nav__item} ${styles.graph}`}>
+            &nbsp;/&nbsp;
+          </span>
+          <div className={`${styles.nav__item} ${styles.page}`}>{page}</div>
+        </>
+      ) : isAboutCompany &&
+        isMobile &&
+        !navigation.link.includes('chat') ? null : isAboutCompany ? (
         <>
           <Link className={`${styles.nav__item}`} href={navigation.link}>
             {/* {navigation.title} */}
@@ -48,8 +65,33 @@ const Nav = ({
             &nbsp;/&nbsp;
           </span>
           <div className={`${styles.nav__item} ${styles.page}`}>{page}</div>
+        </> //! О вакансии из комании
+      ) : isAboutCompanyVacancy &&
+        isMobile &&
+        navigation.link.includes('chat') ? (
+        <>
+          <Link className={`${styles.nav__item}`} href={navigation.link}>
+            {/* {navigation.title} */}
+            Чаты
+          </Link>
+          <span className={`${styles.nav__item} ${styles.graph}`}>
+            &nbsp;/&nbsp;
+          </span>
+          <Link
+            className={`${styles.nav__item} ${styles.noline}`}
+            // нужно вставить ссылку на страницу с выбранной вакансией и нужно придумать как ее передать
+            href={linkHrefApplicantAboutEmployer}
+          >
+            О компании
+          </Link>
+          <span className={`${styles.nav__item} ${styles.graph}`}>
+            &nbsp;/&nbsp;
+          </span>
+          <div className={`${styles.nav__item} ${styles.page}`}>{page}</div>
         </>
-      ) : isAboutCompanyVacancy ? (
+      ) : isAboutCompanyVacancy &&
+        isMobile &&
+        !navigation.link.includes('chat') ? null : isAboutCompanyVacancy ? (
         <>
           <Link className={`${styles.nav__item}`} href={navigation.link}>
             {/* {navigation.title} */}
