@@ -26,7 +26,7 @@ const ChatCard = (props) => {
   const dispatch = useDispatch();
   console.log(props.chat);
   const id = props.chat.id;
-//   const messages = getAllMessagesFromChat(id);
+  //   const messages = getAllMessagesFromChat(id);
 
   //   const isLoading = useSelector(state => state.chats.isLoading);
   //   useEffect(() => {

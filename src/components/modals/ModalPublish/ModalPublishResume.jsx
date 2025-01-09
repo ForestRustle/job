@@ -38,6 +38,9 @@ const ModalPublishResume = ({ open, handleClose }) => {
         <div className={styles.modalDialogActions}>
           <Link
             href={linkHrefVacancies}
+            onClick={() => {
+              handleClose();
+            }}
             className={`${styles.modalDialogButton} ${styles.backButton}`}
           >
             <span className={styles.firstLetter}>Н</span>а главную

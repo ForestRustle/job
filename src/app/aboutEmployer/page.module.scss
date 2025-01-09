@@ -18,8 +18,17 @@
     width: 100%;
   }
 }
-@media screen and (max-width: 360px) {
+@media screen and (max-width: 580px) {
   .main {
-    margin: 40px 20px;
+    width: 100%;
+    margin: 0;
+  }
+  .nav {
+    padding-left: 20px;
+  }
+  .aboutEmployerFromChat {
+    background-color: #fff;
+    width: 100%;
+    padding: 24px 20px;
   }
 }

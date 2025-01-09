@@ -127,7 +127,7 @@ const ModalDeleteAccount = ({ open, handleClose, handleNext, goToSupport }) => {
 
           <div className={styles.modal_input_group}>
             <label htmlFor="currentPassword" className={styles.modal_label}>
-              Текущий пароль:
+              Текущий пароль
             </label>
             <div className={styles.inputContainer}>
               <input

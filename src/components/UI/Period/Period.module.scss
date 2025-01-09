@@ -6,6 +6,11 @@
   @include flex(row, flex-start, center);
   gap: 8px;
   flex-wrap: wrap;
+  @include _screenMobile {
+    flex-direction: column;
+    align-content: flex-start;
+    align-items: flex-start;
+  }
 
   .wrap {
     display: flex;
@@ -18,7 +23,7 @@
       min-width: 126px;
       flex: 1;
       @include _screenMobile {
-        width: 100%; 
+        width: 100%;
       }
     }
   }
@@ -66,12 +71,14 @@
     margin-bottom: 4px;
     @include _screenMobile {
       display: block;
+      text-align: center;
+      width: 20px;
     }
   }
 
   .dash {
     @include _screenMobile {
-      display: none; 
+      display: none;
     }
   }
 }

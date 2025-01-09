@@ -42,12 +42,18 @@ const ModalPublishVacancy = ({ open, handleClose }) => {
           <Link
             href={linkHrefResumes}
             className={`${styles.modalDialogButton} ${styles.backButton}`}
+            onClick={() => {
+              handleClose();
+            }}
           >
             <span className={styles.firstLetter}>Н</span>а главную
           </Link>
           <Link
             href={linkHrefEmployerAccount}
-            onClick={() => dispatch(setPage(1))}
+            onClick={() => {
+              dispatch(setPage(1));
+              handleClose();
+            }}
             className={`${styles.modalDialogButton} ${styles.resumeButton}`}
           >
             <span className={styles.firstLetter}>В</span>акансии компании

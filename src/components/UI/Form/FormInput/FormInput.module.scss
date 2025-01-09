@@ -16,6 +16,7 @@
     @include _screenMobile {
       @include font(14px, $colorText, 400);
       line-height: 16.8px;
+      width: 320px;
     }
   }
   .labelModal {
@@ -52,6 +53,8 @@
       @include font(14px, $colorText, 400);
       line-height: 16.8px;
       gap: 8px;
+      max-width: 320px;
+      box-sizing: border-box;
     }
     line-height: 19.2px;
     text-align: left;
@@ -78,6 +81,9 @@
 
   .salary {
     padding-left: 55px;
+    @include _screenMobile {
+      padding-left: 45px;
+    }
   }
   .experience {
     padding-left: 70px;
