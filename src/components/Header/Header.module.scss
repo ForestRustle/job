@@ -98,6 +98,9 @@
     display: flex;
     @include flex(row, space-between, center);
     gap: 40px;
+    @include _screenMobile {
+      gap: 16px;
+    }
   }
   .header__logout {
     display: none;
@@ -116,6 +119,10 @@
       height: auto;
       display: block;
       margin: 0 auto;
+      @include _screenMobile {
+        max-width: 72px;
+        height: 28px;
+      }
     }
   }
 
@@ -194,7 +201,13 @@
   }
 }
 
-@media screen and (max-width: 580px) {
+.btn__item {
+  @include _screenMobile {
+    max-width: 16px;
+  }
+}
+
+@include _screenMobile {
   .header.header {
     background-color: rgb(245, 246, 253);
     min-height: 92px;
@@ -214,7 +227,7 @@
     .btniconChat {
       background-color: $colorIconBackground;
       border: transparent;
-      border-radius: 10px;
+      border-radius: 6px;
       padding: 0;
       display: flex;
       align-items: center;
@@ -311,7 +324,7 @@
         display: block;
         width: 19px;
         height: 1.5px;
-        background-color: $colorText;
+        background-color: $colorArrow;
         position: absolute;
         left: 6px;
         transition: all 0.3s ease;
