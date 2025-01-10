@@ -8,7 +8,7 @@ const HeaderButton = ({ selectedMode, authorized }) => {
     <>
       {authorized ? (
         <Link href="/applicant/createResume" className={styles.link}>
-          <button className={styles.btn}>Резюме</button>
+          <button className={styles.btn}>Мое Резюме</button>
         </Link>
       ) : (
         <button onClick={() => dispatch(showModalLog())} className={styles.btn}>

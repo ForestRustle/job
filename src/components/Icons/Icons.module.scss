@@ -14,29 +14,35 @@
     border: transparent;
     border-radius: 10px;
     cursor: pointer;
+    @include _screenMobile {
+      width: 32px;
+      height: 32px;
+    }
   }
   .fav {
     padding-top: 2.75px;
     width: 46px;
+    @include _screenMobile {
+      width: 32px;
+      height: 32px;
+    }
   }
   .active {
     background-color: $colorIconBackgroundActive;
   }
 }
 
-@media screen and (min-width: 361px) {
-  .text {
-    display: none;
-  }
-}
-@media screen and (max-width: 360px) {
+@include _screenMobile {
   .iconWithText {
     display: flex;
     width: 100%;
     justify-content: flex-start;
     align-items: center;
-
     padding: 10px 0px 10px 20px;
+  }
+  .btn__item {
+    width: 19px;
+    max-height: 16px;
   }
 
   .iconbox {
@@ -48,8 +54,8 @@
     justify-content: flex-start;
     align-items: flex-start;
     padding: 0px;
-    margin: 16px 0px;
-    gap: 0;
+    margin: 5px 0px 20px;
+    gap: 5px;
   }
   .btnicon {
     width: 32px;
