@@ -3,6 +3,7 @@ import styles from './Security.module.scss';
 import FormPassword from '@/components/UI/Form/FormPassword/FormPassword';
 import Notification from '@/components/UI/Notification/Notification';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
+import { useCookie } from '@/hooks/useCookie';
 
 const Security = () => {
   const [currentPassword, setCurrentPassword] = useState('');
@@ -12,7 +13,8 @@ const Security = () => {
   const [showNotification, setShowNotification] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
 
-  const getSavedPassword = () => 'testPassword123';
+
+  const accessToken = useCookie('access_token');
 
   const validateNewPassword = (password) => {
     const validationErrors = [];
@@ -35,14 +37,13 @@ const Security = () => {
     setErrors([]);
   };
 
-  // Handle save click
-  const handleSaveClick = async (e) => {
-    e.preventDefault();
 
-    if (currentPassword !== getSavedPassword()) {
-      setErrors(['Введенный пароль не совпадает с текущим паролем']);
+  const changePassword = async () => {
+    if (!accessToken) {
+      setErrors(['Не удалось найти токен для авторизации']);
       return;
     }
+
 
     const newPasswordErrors = validateNewPassword(newPassword);
     if (newPasswordErrors.length > 0) {
@@ -50,15 +51,46 @@ const Security = () => {
       return;
     }
 
-    setIsSaving(true);
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    setIsSaving(false);
-    setShowNotification(true);
 
-    setCurrentPassword('');
-    setNewPassword('');
-    setIsChangingPassword(false);
-    setErrors([]);
+    const changePasswordResponse = await fetch('https://api.test.job.akatosphere.ru/change-password/', {
+      method: 'POST',
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${accessToken}`,
+      },
+      body: JSON.stringify({
+        password: currentPassword,
+        new_password: newPassword,
+      }),
+    });
+
+    const data = await changePasswordResponse.json();
+    console.log('API Response:', data); 
+
+    if (!changePasswordResponse.ok) {
+      setErrors([data.error || 'Ошибка при изменении пароля. Попробуйте позже.']);
+      return;
+    }
+
+
+    if (changePasswordResponse.status === 200) {
+      setShowNotification(true);
+      setCurrentPassword('');
+      setNewPassword('');
+      setIsChangingPassword(false);
+      setErrors([]);
+    } else {
+      setErrors(['Неверный текущий пароль']);
+    }
+  };
+
+  const handleSaveClick = async (e) => {
+    e.preventDefault();
+
+    setIsSaving(true);
+    await changePassword();
+    setIsSaving(false);
   };
 
   return (
