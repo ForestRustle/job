@@ -70,7 +70,7 @@ const ModalDeleteComplete = ({ open, handleClose, handleNext, handleSkip }) => {
         <h2 className={styles.modal_title}>Ваш аккаунт удалён</h2>
         <div className={styles.modal_content}>
           <p className={styles.modal_content_text}>
-            Расскажите о причинах удаления аккаунта:
+            Расскажите о причинах удаления аккаунта
           </p>
 
           <div className={styles.modal_input_group}>

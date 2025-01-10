@@ -17,8 +17,6 @@ const ModalDeleteAccount = ({ open, handleClose, handleNext, goToSupport }) => {
   const [error, setError] = useState('');
 
   const userId = useUserId('access_token');
-
-
   const accessToken = useCookie('access_token');
   const mode = useSelector((state) => state.mode);
 
@@ -56,8 +54,6 @@ const ModalDeleteAccount = ({ open, handleClose, handleNext, goToSupport }) => {
     }
 
     const userType = mode === true ? 'applicant' : 'employer';
-    console.log('Determined userType:', userType);
-
     const baseUrl = 'https://api.test.job.akatosphere.ru';
     const deleteUrl = `${baseUrl}/${userType}/${userId}/delete/`;
 
@@ -77,6 +73,10 @@ const ModalDeleteAccount = ({ open, handleClose, handleNext, goToSupport }) => {
       });
 
       if (response.status === 204) {
+        // Clear cookies before closing modal and showing goodbye
+        document.cookie = 'access_token=; path=/; expires=Thu, 01 Jan 1970 00:00:01 GMT';
+        document.cookie = 'refresh_token=; path=/; expires=Thu, 01 Jan 1970 00:00:01 GMT';
+        
         setError('');
         handleModalClose();
         handleNext();
