@@ -79,7 +79,12 @@ function FormPassword({
 
     setErrors(validationErrors);
     setSuccessMessages(success);
-    onError(validationErrors);
+
+    // Проверка на существование onError
+    if (typeof onError === "function") {
+      onError(validationErrors);  // Вызываем только если onError передан как функция
+    }
+
     return validationErrors.length === 0;
   };
 
@@ -163,3 +168,4 @@ function FormPassword({
 }
 
 export default FormPassword;
+
