@@ -14,10 +14,18 @@
     border: transparent;
     border-radius: 10px;
     cursor: pointer;
+    @include _screenMobile {
+      width: 32px;
+      height: 32px;
+    }
   }
   .fav {
     padding-top: 2.75px;
     width: 46px;
+    @include _screenMobile {
+      width: 32px;
+      height: 32px;
+    }
   }
   .active {
     background-color: $colorIconBackgroundActive;
@@ -31,6 +39,10 @@
     justify-content: flex-start;
     align-items: center;
     padding: 10px 0px 10px 20px;
+  }
+  .btn__item {
+    width: 19px;
+    max-height: 16px;
   }
 
   .iconbox {

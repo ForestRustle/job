@@ -243,7 +243,6 @@
     .header__logout {
       display: flex;
       width: 100%;
-
       padding: 10px 20px;
       color: rgb(213, 39, 39);
       font-size: 14px;
@@ -252,13 +251,19 @@
       text-align: left;
       background-color: transparent;
       border: none;
+      max-width: 360px;
+      position: relative; 
     }
     .header__logout::before {
       content: '';
       position: absolute;
       bottom: 76px;
 
-      width: 80%;
+      // width: 80%;
+      // max-width: 360px;
+      width: calc(100% - 40px); 
+      max-width: 360px;
+      top: -15px;      
       height: 1px;
       background-color: rgb(92, 117, 206);
     }
@@ -289,10 +294,9 @@
       display: none;
       border-radius: 0px 0px 14px 14px;
       z-index: 100;
-      @include _screenMobile {
-        height: 405px;
-        gap: 2px;
-      }
+      height: 405px;
+      gap: 2px;
+      
 
       &_active {
         display: flex;
@@ -352,16 +356,20 @@
         span {
           &:first-child {
             top: 50%;
-            transform: translateY(-50%) rotate(45deg);
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(45deg);
+            width: 23.54px;
           }
-
+      
           &:nth-child(2) {
             opacity: 0;
           }
-
+      
           &:last-child {
             bottom: 50%;
-            transform: translateY(50%) rotate(-45deg);
+            left: 50%;
+            transform: translate(-50%, 50%) rotate(-45deg);
+            width: 23.54px;
           }
         }
       }
