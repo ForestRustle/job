@@ -204,7 +204,7 @@ const CalendarWithSelect = () => {
                 {years.map((year, index) => (
                   <div
                     key={index}
-                    className="option"
+                    className={`option year_option`}
                     onClick={() => handleYearChange(year)}
                   >
                     {year}

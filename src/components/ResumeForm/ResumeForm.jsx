@@ -17,12 +17,17 @@ import {
   setYear,
   setDateStringDoc,
 } from '@/store/calendarSlice';
+import useResponsiveLayout from '@/hooks/useResponsiveLayout';
+import { closePublishModal } from '@/store/formSlice';
+import ModalPublishResume from '@/components/modals/ModalPublish/ModalPublishResume';
 
 const ResumeForm = () => {
   const calendarRef = useRef(null);
   const dispatch = useDispatch();
   const page = useSelector(({ page }) => page);
   const calendar = useSelector(({ calendar }) => calendar);
+  const openPublish = useSelector((state) => state.form.openPublish);
+  const { isMobile } = useResponsiveLayout();
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -39,22 +44,36 @@ const ResumeForm = () => {
 
   return (
     <div className={styles.box}>
-      <div className={calendar.showCalendar ? `${styles.form_dark} ` : null}>
-        <form
-          className={
-            calendar.showCalendar
-              ? `${styles.form} ${styles.form_disabled}`
-              : `${styles.form} `
-          }
-        >
-          {page === 0 ? <Profession /> : null}
-          {page === 1 ? <MainInfo /> : null}
-          {page === 2 ? <Experience /> : null}
-          {page === 3 ? <Education /> : null}
-          {page === 4 ? <Additional /> : null}
-          {page === 5 ? <PersonalInfo /> : null}
-        </form>
-      </div>
+      {isMobile && openPublish && (
+        <>
+          {' '}
+          <ModalPublishResume
+            open={openPublish}
+            handleClose={(e) => {
+              e.preventDefault();
+              dispatch(closePublishModal());
+            }}
+          />
+        </>
+      )}
+      {!openPublish && (
+        <div className={calendar.showCalendar ? `${styles.form_dark} ` : null}>
+          <form
+            className={
+              calendar.showCalendar
+                ? `${styles.form} ${styles.form_disabled}`
+                : `${styles.form} `
+            }
+          >
+            {page === 0 ? <Profession /> : null}
+            {page === 1 ? <MainInfo /> : null}
+            {page === 2 ? <Experience /> : null}
+            {page === 3 ? <Education /> : null}
+            {page === 4 ? <Additional /> : null}
+            {page === 5 ? <PersonalInfo /> : null}
+          </form>
+        </div>
+      )}
       {calendar.showCalendar && (
         <div ref={calendarRef} className={`${styles.calendarWrapperAll}`}>
           <CalendarWithSelect />

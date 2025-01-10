@@ -67,10 +67,13 @@ const Education = () => {
     years.push(i);
   }
   useEffect(() => {
-    resumeStoreData.education.length > 0 &&
-    resumeStoreData.education[0].education_level === '4'
-      ? setDisabled(true)
-      : setDisabled(false);
+    if (resumeStoreData.education.length > 0) {
+      resumeStoreData.education.forEach((item, index) => {
+        item.education_level === '4' || item.education_level === '1'
+          ? setDisabled(true)
+          : setDisabled(false);
+      });
+    }
   }, [resumeStoreData.education]);
 
   const handleAddEducationPlace = (e) => {
