@@ -7,6 +7,8 @@ import styles from './FormButton.module.scss';
 import ModalPublishResume from '@/components/modals/ModalPublish/ModalPublishResume';
 import ModalPublishVacancy from '@/components/modals/ModalPublish/ModalPublishVacancy';
 import { usePathname } from 'next/navigation';
+import useResponsiveLayout from '@/hooks/useResponsiveLayout';
+import { openPublishModal } from '@/store/formSlice';
 
 const FormButton = ({ themeBack, onClickNext, onClickBack }) => {
   const dispatch = useDispatch();
@@ -16,7 +18,7 @@ const FormButton = ({ themeBack, onClickNext, onClickBack }) => {
   const isVacansyStep = Boolean(pathname.includes('createVacancy'));
   // Меняем значение последнего шага в зависивости от страницы
   const lastStep = isVacansyStep ? totalSteps - 4 : totalSteps - 1;
-
+  const { isMobile } = useResponsiveLayout();
   const [isModalOpen, setIsModalOpen] = useState(false); // Состояние для управления видимостью модального окна
 
   const handleNext = () => {
@@ -40,7 +42,11 @@ const FormButton = ({ themeBack, onClickNext, onClickBack }) => {
     if (canProceed) {
       console.log(canProceed, isVacansyStep);
       dispatch(publishForm());
-      setIsModalOpen(true);
+      if (isMobile) {
+        dispatch(openPublishModal());
+      } else {
+        setIsModalOpen(true);
+      }
     }
   };
   const handleCloseModal = () => {
@@ -78,7 +84,7 @@ const FormButton = ({ themeBack, onClickNext, onClickBack }) => {
           Назад
         </button>
       </div>
-      {isVacansyStep ? (
+      {!isMobile && isVacansyStep ? (
         <ModalPublishVacancy
           open={isModalOpen}
           handleClose={handleCloseModal}

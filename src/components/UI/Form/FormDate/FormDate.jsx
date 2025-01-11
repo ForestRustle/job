@@ -3,6 +3,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import styles from './FormDate.module.scss';
 import CalendarWithSelect from '../../CalendarWithSelect/CalendarWithSelect';
 import { useDispatch, useSelector } from 'react-redux';
+import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 import {
   showCalendar,
   hideCalendar,
@@ -16,6 +17,7 @@ import {
 function FormDate({ label, className, onChange, errorDate }) {
   const dispatch = useDispatch();
   const calendarRef = useRef(null);
+  const { isMobile } = useResponsiveLayout();
   const storeDateObject = useSelector((state) => {
     return state.calendar.dateObject;
   });
@@ -56,7 +58,8 @@ function FormDate({ label, className, onChange, errorDate }) {
 
   const handleCalendarBtnClickAll = (e) => {
     e.preventDefault();
-    dispatch(showCalendar());
+    // dispatch(showCalendar());
+    isMobile ? setIsOpen(!isOpen) : dispatch(showCalendar());
   };
 
   const handleInputChange = (field) => (e) => {

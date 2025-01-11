@@ -6,17 +6,38 @@ import GeneralInfo from './GeneralInfo/GeneralInfo';
 import Vacancy from './Vacancy/Vacancy';
 import Additional from './Additional/Additional';
 import styles from './VacancyForm.module.scss';
+import useResponsiveLayout from '@/hooks/useResponsiveLayout';
+import { closePublishModal } from '@/store/formSlice';
+import ModalPublishVacancy from '../modals/ModalPublish/ModalPublishVacancy';
 
 const VacancyForm = () => {
   const page = useSelector((state) => state.page);
   const dispatch = useDispatch();
-
+  const openPublish = useSelector((state) => state.form.openPublish);
+  const { isMobile } = useResponsiveLayout();
   return (
-    <form className={styles.form}>
-      {page === 0 && <GeneralInfo />}
-      {page === 1 && <Vacancy />}
-      {page === 2 && <Additional />}
-    </form>
+    <>
+      {' '}
+      {isMobile && openPublish && (
+        <>
+          {' '}
+          <ModalPublishVacancy
+            open={openPublish}
+            handleClose={(e) => {
+              e.preventDefault();
+              dispatch(closePublishModal());
+            }}
+          />
+        </>
+      )}
+      {!openPublish && (
+        <form className={styles.form}>
+          {page === 0 && <GeneralInfo />}
+          {page === 1 && <Vacancy />}
+          {page === 2 && <Additional />}
+        </form>
+      )}
+    </>
   );
 };
 

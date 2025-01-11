@@ -20,12 +20,19 @@
   position: absolute;
   top: 128px;
   right: 13vw;
+  @include _screenMobile {
+    top: 24px;
+    right: 0;
+  }
 }
 .errorBox {
   z-index: 20;
   position: absolute;
   top: 123px;
   right: 0vw;
+  @include _screenMobile {
+    top: 24px;
+  }
 }
 .content {
   max-width: 752px;
@@ -50,6 +57,9 @@
         max-height: 160px;
       }
     }
+    .errorInput {
+      border-color: $colorInputBorderError;
+    }
     .content__inputBox__lable {
       @include font(16px, $colorText, 400);
       line-height: 19.2px;
@@ -66,7 +76,7 @@
     height: 19px;
     display: flex;
     gap: 12px;
-
+    @include flex(row, flex-start, center);
     .content__addBox__btn {
       // width: fit-content;
 
@@ -104,9 +114,7 @@
       cursor: pointer;
     }
   }
-  .errorInput {
-    border-color: $colorInputBorderError;
-  }
+
   .error {
     @include font(14px, $colorTextUnactive, 400);
     line-height: 16.8px;
