@@ -53,16 +53,13 @@ const Message = ({ message, isOwnMessage }) => {
   };
   const getAvatar = () => {
     if (isOwnMessage && userMode === "employer") {
-   
       return employerData?.logo || "";
     }
-  
+
     if (!isOwnMessage && userMode !== "employer") {
-     
       return employerData?.logo || "";
     }
-  
- 
+
     return "";
   };
 
