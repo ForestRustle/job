@@ -12,25 +12,34 @@ const getDeclension = (count, isVacancy) => {
   }
 };
 
-function getYearsDeclension(number) {
-  const lastDigit = number % 10;
-  const lastTwoDigits = number % 100;
-
-  if (lastTwoDigits >= 11 && lastTwoDigits <= 14) {
-    return "лет";
+const showExperience = (from, to, no_experience = false) => {
+  no_experience ? 'Без опыта' : '';
+  if (!from && !to && !no_experience) {
+    return '';
   }
-
-  if (lastDigit === 1) {
-    return "год";
+  // до ...
+  if (to && !from && Number(to) === 1) {
+    return `До ${to} года`;
   }
-
-  if (lastDigit >= 2 && lastDigit <= 4) {
-    return "года";
+  if (to && !from && Number(to) > 1) {
+    return `До ${to} лет`;
   }
-
-  return "лет";
-}
-
+  // от ....
+  if (!to && from && Number(from) === 1) {
+    return `От ${from} года`;
+  }
+  if (!to && from && Number(from) > 1) {
+    return `От ${from} лет`;
+  }
+  // от ... до ...
+  if (to && from) {
+    return `От ${from} до ${to} лет`;
+  }
+  if (no_experience) {
+    return 'Без опыта';
+  }
+  return '';
+};
 
 const Sorter = ({ forResume = false, forVacancy = false, count = 0 }) => {
   const filters = forResume
@@ -81,24 +90,21 @@ const Sorter = ({ forResume = false, forVacancy = false, count = 0 }) => {
   const filterRefs = useRef(filters.map(() => React.createRef()));
   const sortMenuRef = useRef(null);
 
-
   const getFilterLabel = (filter) => {
     switch (filter) {
       case "Зарплата":
         return selectedFilters.salaryFrom 
           ? `от ${selectedFilters.salaryFrom}`
           : filter;
-          case "Опыт":
-            if (selectedFilters.experienceFrom || selectedFilters.experienceTo) {
-              const from = selectedFilters.experienceFrom 
-                ? `от ${selectedFilters.experienceFrom} ${getYearsDeclension(Number(selectedFilters.experienceFrom))}` 
-                : '';
-              const to = selectedFilters.experienceTo 
-                ? `до ${selectedFilters.experienceTo} ${getYearsDeclension(Number(selectedFilters.experienceTo))}` 
-                : '';
-              return `${from}${from && to ? ' ' : ''}${to}`;
-            }
-            return filter;                              
+      case "Опыт":
+        if (selectedFilters.experienceFrom || selectedFilters.experienceTo) {
+          return showExperience(
+            selectedFilters.experienceFrom,
+            selectedFilters.experienceTo,
+            false
+          );
+        }
+        return filter;
       case "Формат":
       case "График":
       case "Образование":
@@ -107,7 +113,6 @@ const Sorter = ({ forResume = false, forVacancy = false, count = 0 }) => {
         return filter;
     }
   };
-  
 
   const isFilterActive = (filter) => {
     switch (filter) {
@@ -127,14 +132,11 @@ const Sorter = ({ forResume = false, forVacancy = false, count = 0 }) => {
   };
 
   const formatSalary = (value) => {
-
     const rawValue = value.replace(/\D/g, '');
-
     return rawValue.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
   };
   
   const handleSalaryChange = (e) => {
-
     let value = e.target.value.replace(/\D/g, ''); 
 
     if (value.length > 6) {
@@ -162,7 +164,7 @@ const Sorter = ({ forResume = false, forVacancy = false, count = 0 }) => {
     setShowSortMenu(false);
   };
 
-const getSortLabel = () => {
+  const getSortLabel = () => {
     return "Сортировка";
   };
 
@@ -175,8 +177,6 @@ const getSortLabel = () => {
     setSelectedFilters({});
     setSortOption("date");
   };
-
-  
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -198,17 +198,14 @@ const getSortLabel = () => {
   return (
     <div className={styles.sorter}>
       <div className={styles.sorterContent}>
-        {/* Левая часть - счётчик */}
         <div className={styles.leftSection}>
           <div className={styles.count}>
             Найдено {getDeclension(count, forVacancy)}
           </div>
         </div>
 
-        {/* Разделительная линия */}
         <div className={styles.divider}></div>
 
-        {/* Центральная часть - фильтры */}
         <div className={styles.centerSection}>
           <div className={styles.filterOptions}>
             {filters.map((filter, index) => (
@@ -221,77 +218,79 @@ const getSortLabel = () => {
                 </button>
                 {showFilter === filter && (
                   <div className={styles.dropdown} onClick={(e) => e.stopPropagation()}>
-            {filter === "Зарплата" && (
-              <div className={styles.salaryFilter}>
-                <label>
-                  <input
-                    type="text"
-                    placeholder="от, ₽"
-                    value={selectedFilters.salaryFrom || ''}
-                    onChange={handleSalaryChange}
-                  />
-                </label>
-                <button
-                  onClick={() => applyFilter("Зарплата", selectedFilters.salaryFrom)}
-                  className={styles.applyButtonSal}
-                >
-                  Применить
-                </button>
-              </div>
-            )}
-              {filter === "Опыт" && (
-                <div className={styles.experienceFilter}>
-                  <div className={styles.inputsContainer}>
-                  <label>
-  <input
-    type="number"
-    placeholder="от"
-    value={selectedFilters.experienceFrom || ''}
-    onChange={(e) => {
-      const value = parseInt(e.target.value, 10);
-      if (value >= 0 && value <= 99) {
-        setSelectedFilters((prev) => ({
-          ...prev,
-          experienceFrom: value,
-        }));
-      }
-    }}
-    className={styles.numberInput}
-    min="0"
-    max="99"
-  />
-</label>
-<label>
-  <input
-    type="number"
-    placeholder="до, лет"
-    value={selectedFilters.experienceTo || ''}
-    onChange={(e) => {
-      const value = parseInt(e.target.value, 10);
-      if (value >= 0 && value <= 99) {
-        setSelectedFilters((prev) => ({
-          ...prev,
-          experienceTo: value,
-        }));
-      }
-    }}
-    className={styles.numberInput}
-    min="0"
-    max="99"
-  />
-</label>
-
-                  </div>
-                  <button
-                  onClick={() =>
-                    applyFilter("Опыт", { from: selectedFilters.experienceFrom, to: selectedFilters.experienceTo })
-                  }
-                  className={styles.applyButtonExp}
-                >
-                  Применить
-                </button>
-                </div>
-              )}
+                    {filter === "Зарплата" && (
+                      <div className={styles.salaryFilter}>
+                        <label>
+                          <input
+                            type="text"
+                            placeholder="от, ₽"
+                            value={selectedFilters.salaryFrom || ''}
+                            onChange={handleSalaryChange}
+                          />
+                        </label>
+                        <button
+                          onClick={() => applyFilter("Зарплата", selectedFilters.salaryFrom)}
+                          className={styles.applyButtonSal}
+                        >
+                          Применить
+                        </button>
+                      </div>
+                    )}
+                    {filter === "Опыт" && (
+                      <div className={styles.experienceFilter}>
+                        <div className={styles.inputsContainer}>
+                          <label>
+                            <input
+                              type="number"
+                              placeholder="от"
+                              value={selectedFilters.experienceFrom || ''}
+                              onChange={(e) => {
+                                const value = parseInt(e.target.value, 10);
+                                if (value >= 0 && value <= 99) {
+                                  setSelectedFilters((prev) => ({
+                                    ...prev,
+                                    experienceFrom: value,
+                                  }));
+                                }
+                              }}
+                              className={styles.numberInput}
+                              min="0"
+                              max="99"
+                            />
+                          </label>
+                          <label>
+                            <input
+                              type="number"
+                              placeholder="до, лет"
+                              value={selectedFilters.experienceTo || ''}
+                              onChange={(e) => {
+                                const value = parseInt(e.target.value, 10);
+                                if (value >= 0 && value <= 99) {
+                                  setSelectedFilters((prev) => ({
+                                    ...prev,
+                                    experienceTo: value,
+                                  }));
+                                }
+                              }}
+                              className={styles.numberInput}
+                              min="0"
+                              max="99"
+                            />
+                          </label>
+                        </div>
+                        <button
+                          onClick={() =>
+                            applyFilter("Опыт", {
+                              from: selectedFilters.experienceFrom,
+                              to: selectedFilters.experienceTo
+                            })
+                          }
+                          className={styles.applyButtonExp}
+                        >
+                          Применить
+                        </button>
+                      </div>
+                    )}
                     {filter === "Формат" && (
                       <div className={styles.checkboxFilter}>
                         {formatOptions.map((option) => (
@@ -372,7 +371,6 @@ const getSortLabel = () => {
           )}
         </div>
 
-        {/* Правая часть - сортировка */}
         <div className={styles.rightSection} ref={sortMenuRef}>
           <div className={styles.sortButtonContainer}>
             <button onClick={toggleSortMenu} className={styles.sortButton}>
