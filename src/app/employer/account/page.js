@@ -18,6 +18,7 @@ export default function EmployerAccount() {
   const { isAsideVisible, setAsideVisible, isMobile } = useResponsiveLayout();
   const [currentStepTitle, setCurrentStepTitle] = useState("");
   const isLoading = useSelector((state) => state.accountUser.isLoading);
+  const page = useSelector((state) => state.pageSave); // находится в pageSliceAccount
   useEffect(() => {
     dispatch(getEmployerData(useUserId("access_token")));
     console.log(isLoading);
@@ -47,9 +48,9 @@ export default function EmployerAccount() {
                 onGoBack={goBack}
                 currentSection={currentStepTitle || "Назад"}
               />
-               
-            <p className={styles.navBtns__add}><a className={styles.navBtns__add__link} href={linkHrefCreateVacancy}>Добавить новую</a></p>
-          
+            {page === 1 ? 
+            <p className={styles.navBtns__add}><a className={styles.navBtns__add__link} href={linkHrefCreateVacancy}>Добавить новую</a></p> : ''
+          }
           </div>
               <Account />
             </>
