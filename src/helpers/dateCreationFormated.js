@@ -5,5 +5,5 @@ export const dateCreationFormat = (date) => {
    if (x > 10) month = x;
    if (x < 10) month = `0${x}`
    const year = date.getFullYear();
-return `Опубликовано ${day}/${month}/${year}`
+return `Опубликовано ${day}. ${month}. ${year}`
 }

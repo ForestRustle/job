@@ -66,6 +66,7 @@ const CompanyVacancies = () => {
     dispatch(setModeStep(mode));
   };
   const hendelDelete = () => {
+    // dispatch(deleteAllVacancies())
     dispatch(setArchivedVacancies([]));
     dispatch(setCurrentVacancies());
     setIsOpen(false);

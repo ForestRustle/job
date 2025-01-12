@@ -5,6 +5,8 @@ import { useSelector, useDispatch } from "react-redux";
 import styles from "./VacancyCard.module.scss";
 import { calcDaysLeft } from "@/helpers/ageAndMonthCalculaiter";
 import { dateCreationFormat } from "@/helpers/dateCreationFormated";
+import { deleteVacancy, patchVacancy } from "@/store/API/vacanciesSlice";
+import { linkHrefEditVacancy } from "@/Links";
 
 const VacancyCard = (props) => {
   const dispatch = useDispatch();
@@ -30,6 +32,41 @@ const VacancyCard = (props) => {
     if (item.experience_to == 1) return "год";
     if (item.experience_to <= 4) return "года";
     if (item.experience_to >= 5) return "лет";
+  };
+  const handleArhivate = (item) => {
+    let id = item.id;
+    let data = {
+      position: item.position,
+      description: item.description,
+      qualification_requirements: item.qualification_requirements,
+      responsibilities: item.responsibilities,
+      address: item.address,
+      city: item.city,
+      conditions: item.conditions,
+      education_level: item.education_level,
+      is_active: false,
+      is_archieved: true
+    };
+    dispatch(patchVacancy(id, data));
+  };
+  const handleActivate = (item) => {
+    let data = {
+      is_active: true,
+      is_archieved: false,
+      position: item.position,
+      description: item.description,
+      qualification_requirements: item.qualification_requirements,
+      responsibilities: item.responsibilities,
+      address: item.address,
+      city: item.city,
+      conditions: item.conditions,
+      education_level: item.education_level
+    };
+    let id = item.id;
+    dispatch(patchVacancy(id, data));
+  };
+  const handleDelete = (id) => {
+    dispatch(deleteVacancy(id));
   };
 
   return (
@@ -89,12 +126,15 @@ const VacancyCard = (props) => {
               src="/images/card/archive.svg"
               alt="archive"
               className={styles.card__options__icons__img}
+              onClick={() => handleArhivate(item)}
             />
+            <a href={linkHrefEditVacancy}>
             <img
               src="/images/card/redact.svg"
               alt="redact"
               className={styles.card__options__icons__img}
             />
+            </a>
           </div>
         ) : (
           <div className={styles.card__options__icons}>
@@ -102,11 +142,13 @@ const VacancyCard = (props) => {
               src="/images/card/restore_trash.svg"
               alt="archive"
               className={styles.card__options__icons__img}
+              onClick={() => handleActivate(item.id)}
             />
             <img
               src="/images/card/trash.svg"
               alt="redact"
               className={styles.card__options__icons__img}
+              onClick={() => handleDelete(item.id)}
             />
           </div>
         )}
