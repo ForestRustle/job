@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState, useRef } from 'react';
 import Link from 'next/link';
 import usePreventScroll from '../../../hooks/usePreventScroll';
@@ -7,10 +9,13 @@ const ModalDeleteComplete = ({ open, handleClose, handleNext, handleSkip }) => {
   usePreventScroll(open);
 
   const [reason, setReason] = useState('');
+  const [error, setError] = useState(null);
+  const [isSending, setIsSending] = useState(false);
   const overlayRef = useRef(null);
 
   const handleModalClose = () => {
     setReason('');
+    setError(null);
     handleClose();
   };
 
@@ -26,7 +31,35 @@ const ModalDeleteComplete = ({ open, handleClose, handleNext, handleSkip }) => {
     setReason(event.target.value);
   };
 
-  const handleSendReason = () => {
+  const sendFeedback = async () => {
+    setIsSending(true);
+    setError(null);
+
+    try {
+      const response = await fetch('https://api.test.job.akatosphere.ru/send_feedback/', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ feedback: reason }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Ошибка при отправке данных. Попробуйте позже.');
+      }
+
+      const data = await response.json();
+      console.log('Feedback sent successfully:', data);
+    } catch (err) {
+      console.error(err);
+      setError('Ошибка при отправке данных. Попробуйте позже.');
+    } finally {
+      setIsSending(false);
+    }
+  };
+
+  const handleSendReason = async () => {
+    await sendFeedback();
     handleModalClose();
     handleNext();
   };
@@ -37,7 +70,7 @@ const ModalDeleteComplete = ({ open, handleClose, handleNext, handleSkip }) => {
         <h2 className={styles.modal_title}>Ваш аккаунт удалён</h2>
         <div className={styles.modal_content}>
           <p className={styles.modal_content_text}>
-            Расскажите о причинах удаления аккаунта:
+            Расскажите о причинах удаления аккаунта
           </p>
 
           <div className={styles.modal_input_group}>
@@ -47,8 +80,12 @@ const ModalDeleteComplete = ({ open, handleClose, handleNext, handleSkip }) => {
               onChange={handleReasonChange}
               className={styles.modal_input}
               rows="4"
+              placeholder="Введите причину (необязательно)"
+              disabled={isSending}
             />
           </div>
+
+          {error && <p className={styles.error_text}>{error}</p>}
         </div>
 
         <div className={styles.modal_actions}>
@@ -58,14 +95,16 @@ const ModalDeleteComplete = ({ open, handleClose, handleNext, handleSkip }) => {
               handleSkip(); // Open goodbye modal
               handleModalClose(); // Close the current modal
             }}
+            disabled={isSending}
           >
             <span className={styles.first_letter}>Пропустить</span>
           </button>
           <button
             onClick={handleSendReason}
             className={`${styles.modal_dialog_button} ${styles.modal_next_btn}`}
+            disabled={isSending || !reason.trim()}
           >
-            <span className={styles.first_letter}>Отправить</span>
+            {isSending ? 'Отправка...' : <span className={styles.first_letter}>Отправить</span>}
           </button>
         </div>
       </div>
@@ -74,5 +113,3 @@ const ModalDeleteComplete = ({ open, handleClose, handleNext, handleSkip }) => {
 };
 
 export default ModalDeleteComplete;
-
-

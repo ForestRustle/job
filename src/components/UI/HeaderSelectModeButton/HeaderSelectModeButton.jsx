@@ -138,7 +138,7 @@ function HeaderSelectModeButton({
                   key={index}
                   id={index}
                   className={`${styles.option}
-               ${item.label === mode && styles.optionActive}
+                ${item.label === mode && styles.optionActive}
                 `}
                   onClick={() => {
                     handleChange(item.label, index);
