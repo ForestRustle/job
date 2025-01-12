@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import styles from "./VacancyCard.module.scss";
 import { calcDaysLeft } from "@/helpers/ageAndMonthCalculaiter";
 import { dateCreationFormat } from "@/helpers/dateCreationFormated";
 import { deleteVacancy, patchVacancy } from "@/store/API/vacanciesSlice";
 import { linkHrefEditVacancy } from "@/Links";
+import { setIsPatch } from "@/store/CompanyVacanciesSlice";
 
 const VacancyCard = (props) => {
   const dispatch = useDispatch();
@@ -14,7 +15,9 @@ const VacancyCard = (props) => {
   const item = props.item;
   const isActive = Boolean(item.is_active === true);
   const isModerated = Boolean(item.is_moderated === true);
+  // Стэйт для открытия/закрытия карточки удаления вакансии
   const [isDelCard, setIsDelCard] = useState(false);
+  
   const publicationStatus = () => {
     const dateCreate = new Date(item.created_at);
     // if(item.is_active) return calcDaysLeft(item.created_at); //Возвращает количество дней, оставшихся до архивации
@@ -50,6 +53,7 @@ const VacancyCard = (props) => {
       is_archieved: true,
     };
     dispatch(patchVacancy({ id, data }));
+    dispatch(setIsPatch());
   };
   const handleActivate = (item) => {
     let data = {
@@ -67,7 +71,8 @@ const VacancyCard = (props) => {
       experience_to: item.experience_to,
     };
     let id = item.id;
-    dispatch(patchVacancy({id, data}));
+    dispatch(patchVacancy({ id, data }));
+    dispatch(setIsPatch());
   };
   const openDeleteModal = () => {
     setIsDelCard(true);
@@ -78,6 +83,7 @@ const VacancyCard = (props) => {
 
   const handleDelete = (id) => {
     dispatch(deleteVacancy(id));
+    dispatch(setIsPatch());
     setIsDelCard(false);
   };
 
@@ -87,7 +93,10 @@ const VacancyCard = (props) => {
         <div className={styles.delCard}>
           <h2 className={styles.delCard__header}>Удалить вакансию</h2>
           <div className={styles.delCard__footer}>
-            <div className={styles.delCard__footer__left} onClick={() => handleDelete(item.id)}>
+            <div
+              className={styles.delCard__footer__left}
+              onClick={() => handleDelete(item.id)}
+            >
               <img
                 className={styles.delCard__footer__left__img}
                 src="/images/card/trash.svg"

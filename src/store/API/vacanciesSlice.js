@@ -260,8 +260,6 @@ export const patchVacancy = createAsyncThunk(
   'vacancy/patchVacancy',
   async ({id, data}, thunkAPI) => {
     const newData = JSON.stringify(data);
-    console.log(data);
-    console.log(newData);
     try {
       const response = await fetch(`${path}/vacancies/employer/${id}/`, {
         method: 'PATCH',
@@ -608,7 +606,7 @@ const vacanciesSlice = createSlice({
     );
     //!patch
     builder.addCase(patchVacancy.pending, (state, action) => {
-      // state.isLoading = true;
+      state.isLoading = true;
     });
     builder.addCase(patchVacancy.fulfilled, (state, action) => {
       state.responseErrors = [];

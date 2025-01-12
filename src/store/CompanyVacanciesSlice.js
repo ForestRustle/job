@@ -7,6 +7,7 @@ const initialState = {
   moderatedVacancies: [],
   currentVacancies: [],
   modeStep: "Все вакансии",
+  isPatch: false,
 };
 
 const CompanyVacanciesSlice = createSlice({
@@ -34,9 +35,12 @@ const CompanyVacanciesSlice = createSlice({
     setModeStep: (state, action) => {
       state.modeStep = action.payload;
     },
+    setIsPatch: (state) => {
+      state.isPatch = !state.isPatch;
+    },
   },
 });
 
-export const { setAllVacancies, setActiveVacancies,  setArchivedVacancies, setModeratedVacancies, setCurrentVacancies, setModeStep } = CompanyVacanciesSlice.actions;
+export const { setAllVacancies, setActiveVacancies,  setArchivedVacancies, setModeratedVacancies, setCurrentVacancies, setModeStep, setIsPatch } = CompanyVacanciesSlice.actions;
 
 export default CompanyVacanciesSlice.reducer;
