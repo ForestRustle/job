@@ -149,3 +149,93 @@
     color: $colorTextUnactive;
   }
 }
+.delCard {
+  width: 392px;
+  height: 241px;
+  padding: 24px;
+  @include font(16px, $colorText, 400);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 14px;
+  box-shadow: -1px 1px 20px 0px $colorShadowCards;
+  background: $colorBackgroundForm;
+  @include _screenMobile {
+    width: 320px;
+    height: 216px;
+    padding: 20px;
+  }
+  .delCard__header {
+    width: 344px;
+    height: 24px;
+    max-height: 58px;
+    @include font(20px, $colorText, 500);
+    line-height: 24px;
+    text-align: left;
+    @include _screenMobile {
+      width: 280px;
+      height: 22px;
+      max-height: 58px;
+      @include font(18px, $colorText, 500);
+      line-height: 21.6px;
+      text-align: left;
+    }
+  }
+  .delCard__footer {
+    width: 344px;
+    height: 24px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    @include _screenMobile {
+      width: 280px;
+    }
+    .delCard__footer__left {
+      width: 88px;
+      height: 24px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      @include _screenMobile {
+        width: 81px;
+      }
+      .delCard__footer__left__img {
+        width: 24px;
+        height: 24px;
+      }
+      .delCard__footer__left__txt {
+        width: 60px;
+        height: 19px;
+        @include font(16px, $colorTextError, 400);
+        line-height: 19.2px;
+        text-align: left;
+        @include _screenMobile {
+          width: 53px;
+          height: 17px;
+          @include font(14px, $colorTextError, 400);
+          line-height: 16.8px;
+        }
+      }
+    }
+    .delCard__footer__right {
+      all: unset;
+      width: 54px;
+      height: 19px;
+      @include font(16px, $colorTextChangeInfo, 400);
+      line-height: 19.2px;
+      text-align: center;
+      cursor: pointer;
+      @include _screenMobile {
+        width: 47px;
+        height: 17px;
+        @include font(14px, $colorTextChangeInfo, 400);
+        line-height: 16.8px;
+      }
+    }
+  }
+}
