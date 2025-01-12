@@ -35,7 +35,7 @@
 "use client";
 import Link from "next/link";
 import styles from "./UserStatus.module.scss";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import {
   getEmployerData,
@@ -58,6 +58,10 @@ const UserStatus = () => {
   const userMode = useCookie("user_mode");
 
   useEffect(() => {
+    console.log("fetchChatPartnerInfo запустился");
+    console.log("currentChat:", currentChat);
+    console.log("currentUserId:", currentUserId);
+    console.log("members:", currentChat?.members);
     const fetchChatPartnerInfo = async () => {
       if (!currentChat?.members || !currentUserId) return;
 
@@ -69,11 +73,10 @@ const UserStatus = () => {
 
       try {
         if (userMode === "employer") {
-          const result = await dispatch(getApplicantData(partnerId));
-          console.log("Получены данные соискателя:", result.payload);
+          const applicantResult = await dispatch(getApplicantData(partnerId));
+          console.log("Получены данные соискателя:", applicantResult.payload);
         } else {
-          const result = await dispatch(getEmployerData(partnerId));
-          console.log("Получены данные работодателя:", result.payload);
+          await dispatch(getEmployerData(partnerId));
         }
       } catch (error) {
         console.error("Ошибка при получении данных собеседника:", error);
@@ -83,32 +86,20 @@ const UserStatus = () => {
     fetchChatPartnerInfo();
   }, [currentChat?.members, currentUserId, dispatch, userMode]);
 
-  // console.log("employerData:", employerData);
-  // console.log("applicantData:", applicantData);
-  // console.log("userMode:", userMode);
-
   const chatPartner = userMode === "employer" ? applicantData : employerData;
   const isEmployerChat = userMode === "applicant";
-  const profileImage =
-    chatPartner?.logo ||
-    (isEmployerChat ? "/images/chats/company.svg" : "/images/chats/user.svg");
+  const profileImage = isEmployerChat ? chatPartner?.logo || "" : "";
 
-  // console.log("chatPartner:", chatPartner);
+  console.log("Все данные состояния:");
+  console.log("employerData:", employerData);
+  console.log("applicantData:", applicantData);
+  console.log("chatPartner:", chatPartner);
 
   return (
     <div className={styles.chatHeader}>
       <div className={styles.headerLeft}>
         <div className={styles.logoContainer}>
-          <img
-            src={profileImage}
-            alt="profile"
-            className={styles.logo}
-            onError={(e) => {
-              e.target.src = isEmployerChat
-                ? "/images/chats/company.svg"
-                : "/images/chats/user.svg";
-            }}
-          />
+          <img src={profileImage} alt="profile" className={styles.logo} />
         </div>
         <div className={styles.statusContainer}>
           <p className={styles.companyName}>
