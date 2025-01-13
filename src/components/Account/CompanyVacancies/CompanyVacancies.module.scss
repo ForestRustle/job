@@ -29,10 +29,11 @@
       max-width: 580px;
       height: 33px;
       gap: 12px;
+      overflow: scroll;
+      overflow-x: hidden;
       scroll-snap-type: x;
       scroll-snap-align: center;
       // scroll-snap:index($list: , $value: );
-      overflow: hidden;
     }
     .container__buttons__button {
       width: fit-content;
@@ -43,11 +44,22 @@
       border-radius: 10px;
       border: 0.5px solid $colorCheckboxBorderActive;
       background: $colorItemOnHover;
+      @include font(16px, $colorText, 400);
+      line-height: 19.2px;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       cursor: pointer;
       @include _screenMobile {
+        max-width: 127px;
         width: fit-content;
         height: 32px;
         max-height: 32px;
+        overflow: hidden;
+        @include font(14px, $colorText, 400);
+        line-height: 16.8px;
+        text-align: center;
       }
       &:hover,
       &:active {
@@ -110,7 +122,7 @@
       background: $colorBackgroundForm;
       box-shadow: -1px 1px 20px 0px $colorShadowCards;
       @include _screenMobile {
-         display: none;
+        display: none;
       }
       .addBlock__title {
         width: 344px;
@@ -134,20 +146,19 @@
   }
 }
 
-
 .nav__add {
-   display: none;
-   @include _screenMobile {
-     display: block;
-     all: unset;
-     width: 156px;
-     height: 35px;
-     padding: 12px 24px;
-     border-radius: 10px;
-     font-family: Fira Sans;
-     font-size: 14px;
-     font-weight: 400;
-     line-height: 16.8px;
-     text-align: center;
-   }
- }
+  display: none;
+  @include _screenMobile {
+    display: block;
+    all: unset;
+    width: 156px;
+    height: 35px;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-family: Fira Sans;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 16.8px;
+    text-align: center;
+  }
+}
