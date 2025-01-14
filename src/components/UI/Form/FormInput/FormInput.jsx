@@ -30,8 +30,36 @@ function FormInput({
   const [isClean, setIsClean] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
 
+  const handleKeyPress = (e) => {
+    if (
+      !/[0-9]/.test(e.key) &&
+      e.key !== 'Backspace' &&
+      e.key !== 'Delete' &&
+      e.key !== 'ArrowLeft' &&
+      e.key !== 'ArrowRight'
+    ) {
+      e.preventDefault();
+    }
+  };
+
+  const handlePaste = (e) => {
+    e.preventDefault();
+    const pastedText = e.clipboardData.getData('text');
+    const numbersOnly = pastedText.replace(/[^0-9]/g, '');
+    const input = e.target;
+    input.value = numbersOnly;
+  };
+
+  const handleInput = (e) => {
+    e.target.value = e.target.value.replace(/[^0-9]/g, '');
+    if (inputProps.onChange) {
+      inputProps.onChange(e);
+    }
+  };
+
   const handleInputChange = (e) => {
     let newValue = e.target.value;
+    console.log(newValue);
     const trimmedValue = newValue.trim();
 
     if (type === 'email' || inputName === 'email') {
@@ -49,6 +77,9 @@ function FormInput({
       }
     }
     if (type === 'number') {
+      if (newValue.length > 0 && !/[0-9]/.test(newValue[newValue.length - 1])) {
+        newValue = newValue.slice(0, -1);
+      }
       if (newValue.startsWith('-') || newValue.startsWith('+')) {
         newValue = newValue.slice(1);
       }
@@ -247,6 +278,11 @@ function FormInput({
         <div className={styles.container}>
           <input
             {...inputProps}
+            onKeyPress={handleKeyPress}
+            onPaste={handlePaste}
+            onInput={handleInput}
+            inputMode={type === 'number' ? 'numeric' : undefined}
+            pattern={type === 'number' ? '[0-9]*' : undefined}
             className={`${inputProps.className} ${styles.inputCustom} ${
               inputName.includes('experience') && styles.experience
             } ${filterData.salary_from.length === 0 && styles.salary} ${
@@ -268,6 +304,11 @@ function FormInput({
         <div className={styles.container}>
           <input
             {...inputProps}
+            onKeyPress={handleKeyPress}
+            onPaste={handlePaste}
+            onInput={handleInput}
+            inputMode={type === 'number' ? 'numeric' : undefined}
+            pattern={type === 'number' ? '[0-9]*' : undefined}
             className={`${inputProps.className}  ${
               forModalSign && styles.inputModal
             }`}

@@ -1,5 +1,5 @@
-@import "@/variables";
-@import "@/template";
+@import '@/variables';
+@import '@/template';
 
 .experience {
   width: 100%;
@@ -40,6 +40,7 @@
       .box {
         flex-direction: row;
         flex-wrap: nowrap;
+        gap: 12px;
         > div {
           max-width: 154px;
         }
