@@ -137,8 +137,6 @@
   @include _screenMobile {
     position: relative;
     height: 688px;
-    // top: 92px;
-    // left: 0;
     background-color: transparent;
   }
 }
@@ -157,7 +155,7 @@
     height: 100%;
     width: 100%;
     justify-content: flex-start;
-    padding: 125px 20px;
+    padding: 125px 0px;
     border-radius: 0px;
   }
 }
