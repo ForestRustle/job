@@ -89,14 +89,20 @@ const ResumeDescription = () => {
 
   // Проверяем выбран ли формат работы и возврвщаем строку с ответом
   const workFormat = () => {
-    if (data.work_format.length <= 0) return "любой формат";
-    else return format(data.work_format);
+    if (!data || !data.work_format || data.work_format.length <= 0) {
+      return "любой формат";
+    } else {
+      return format(data.work_format);
+    }
   };
 
   // Проверяем выбран ли график работы и возврвщаем строку с ответом
   const workSchedule = () => {
-    if (data.schedule.length <= 0) return "любой график";
-    else return schedule(data.schedule);
+    if (!data || !data.schedule || data.schedule.length <= 0) {
+      return "любой график";
+    } else {
+      return schedule(data.schedule);
+    }
   };
 
   const hendleReaction = (id) => {
