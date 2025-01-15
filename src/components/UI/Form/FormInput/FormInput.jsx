@@ -14,7 +14,7 @@ function FormInput({
   pattern,
   size,
   accept,
-  maxLength,
+  forFilter,
   min,
   max,
   placeholder,
@@ -80,6 +80,7 @@ function FormInput({
       if (newValue.length > 0 && !/[0-9]/.test(newValue[newValue.length - 1])) {
         newValue = newValue.slice(0, -1);
       }
+      newValue = newValue.replace(/[^0-9]/g, '');
       if (newValue.startsWith('-') || newValue.startsWith('+')) {
         newValue = newValue.slice(1);
       }
@@ -89,12 +90,7 @@ function FormInput({
 
       if (inputName.includes('experience')) {
         const validExperiences = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-        console.log(newValue, validExperiences.includes(newValue));
-        if (
-          !validExperiences.includes(Number(newValue)) ||
-          newValue.includes('-') ||
-          newValue.includes('+')
-        ) {
+        if (!validExperiences.includes(Number(newValue))) {
           newValue = '';
         }
       }
@@ -242,22 +238,25 @@ function FormInput({
   }, [disabled]);
 
   useEffect(() => {
-    if (
-      inputName === 'experience_to' &&
-      filterData.experience.experience_to === ''
-    ) {
-      setInputValue('');
-    }
-    if (
-      inputName === 'experience_from' &&
-      filterData.experience.experience_from === ''
-    ) {
-      setInputValue('');
-    }
-    if (inputName === 'salary_from' && filterData.salary_from === '') {
-      setInputValue('');
+    if (forFilter) {
+      if (
+        inputName === 'experience_to' &&
+        filterData.experience.experience_to === ''
+      ) {
+        setInputValue('');
+      }
+      if (
+        inputName === 'experience_from' &&
+        filterData.experience.experience_from === ''
+      ) {
+        setInputValue('');
+      }
+      if (inputName === 'salary_from' && filterData.salary_from === '') {
+        setInputValue('');
+      }
     }
   }, [filterData]);
+
   return (
     <div className={styles.box}>
       {label && (
@@ -278,16 +277,16 @@ function FormInput({
         <div className={styles.container}>
           <input
             {...inputProps}
-            onKeyPress={handleKeyPress}
-            onPaste={handlePaste}
-            onInput={handleInput}
+            onKeyPress={type === 'number' ? handleKeyPress : undefined}
+            onPaste={type === 'number' ? handlePaste : undefined}
+            onInput={type === 'number' ? handleInput : undefined}
             inputMode={type === 'number' ? 'numeric' : undefined}
             pattern={type === 'number' ? '[0-9]*' : undefined}
             className={`${inputProps.className} ${styles.inputCustom} ${
-              inputName.includes('experience') && styles.experience
-            } ${filterData.salary_from.length === 0 && styles.salary} ${
-              forModalSign && styles.inputModal
-            }`}
+              forFilter && inputName.includes('experience') && styles.experience
+            } ${
+              forFilter && filterData.salary_from.length === 0 && styles.salary
+            } ${forModalSign && styles.inputModal}`}
           />
           <span className={styles.customPlaceholder}>{limit}</span>
           {isClean && (
@@ -304,9 +303,9 @@ function FormInput({
         <div className={styles.container}>
           <input
             {...inputProps}
-            onKeyPress={handleKeyPress}
-            onPaste={handlePaste}
-            onInput={handleInput}
+            onKeyPress={type === 'number' ? handleKeyPress : undefined}
+            onPaste={type === 'number' ? handlePaste : undefined}
+            onInput={type === 'number' ? handleInput : undefined}
             inputMode={type === 'number' ? 'numeric' : undefined}
             pattern={type === 'number' ? '[0-9]*' : undefined}
             className={`${inputProps.className}  ${

@@ -27,25 +27,29 @@ const VacancieDescription = () => {
   // const currentCardIndex = useSelector((state) => state.favPage.currentIndex);
   const list = useSelector((state) => state.vacancies.vacanciesList);
   const isRender = useSelector((state) => state.favPage.isRender);
-  const reaction = useSelector(state => state.reaction.reaction);
-  const reactionList = useSelector(state => state.reaction.reactionList);
+  const reaction = useSelector((state) => state.reaction.reaction);
+  const reactionList = useSelector((state) => state.reaction.reactionList);
   console.log(reactionList);
-  
+  // const isReaction = Boolean(reactionList.find(el => el.vacancy === data.id));
+
   const currentCardId = useSelector((state) => state.favPage.currentId);
 
   const currentVacancy = useSelector((state) => state.vacancies.vacancy);
   // console.log(currentVacancy);
-
+  const data = currentVacancy;
+  const [isReaction, setIsReaction] = useState(
+    // Boolean(reactionList.find((el) => el.vacancy === data.id))
+    false
+  );
   useEffect(() => {
-    console.log(isReaction);
+    console.log(isReaction, 'карта', reactionList.length > 0);
+    setIsReaction(Boolean(reactionList.find((el) => el.vacancy === data.id)));
   }, [currentCardId, dispatch, reactionList]);
 
   // useEffect(() => {
   //   console.log('dispatch!');
   // }, [isRender]);
 
-  const data = currentVacancy;
-  const isReaction = Boolean(reactionList.find(el => el.vacancy === data.id));
   const hendleLike = (id) => {
     // e.stopPropagation();
     if (data.is_favorited === true) {
@@ -118,15 +122,25 @@ const VacancieDescription = () => {
           </div>
         </div>
         <div className={styles.card__info__bottom}>
-          {isReaction ? <div className={styles.card__info__bottom__reaction}>
-            <img className={styles.card__info__bottom__reaction__icon} src='/images/card/info.svg'/>
-            <p className={styles.card__info__bottom__reaction__txt}>Вы откликнулись</p>
-          </div> : ""}
+          {isReaction ? (
+            <div className={styles.card__info__bottom__reaction}>
+              <img
+                className={styles.card__info__bottom__reaction__icon}
+                src="/images/card/info.svg"
+              />
+              <p className={styles.card__info__bottom__reaction__txt}>
+                Вы откликнулись
+              </p>
+            </div>
+          ) : (
+            ''
+          )}
           <div className={styles.card__info__bottom__btnblock}>
             <button
               className={styles.card__info__bottom__btnblock__btn}
               onClick={() => hendleReaction(data.id)}
-            >{isReaction ? "Перейти в чат" : "Откликнуться"}
+            >
+              {isReaction ? 'Перейти в чат' : 'Откликнуться'}
             </button>
             <button
               className={styles.card__info__bottom__btnblock__like}
@@ -144,7 +158,8 @@ const VacancieDescription = () => {
             </button>
             {showResponseModalAccount && (
               <ResponseModalForAccount
-                onClose={() => setShowResponseModalAccount(false)} id={data.id}
+                onClose={() => setShowResponseModalAccount(false)}
+                id={data.id}
               />
             )}
           </div>

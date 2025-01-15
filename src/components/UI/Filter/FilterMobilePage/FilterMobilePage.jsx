@@ -390,6 +390,7 @@ const FilterMobilePage = ({ forVacancy }) => {
               limit={filterFormData.salary_from.length > 0 ? 'от' : 'от, ₽'}
               id="salary_from"
               type="number"
+              forFilter={true}
               pattern={regexSalary}
               inputName="salary_from"
               value={filterFormData.salary_from}
