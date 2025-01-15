@@ -16,10 +16,11 @@ import { useRouter } from 'next/navigation';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 import FilterForMobile from '@/components/UI/Filter/FilterForMobile/FilterForMobile';
 import FilterMobilePage from '@/components/UI/Filter/FilterMobilePage/FilterMobilePage';
+import BackButton from '@/components/UI/BackButton/BackButton';
 
 export default function SearchResume() {
   const dispatch = useDispatch();
-  const { isMobile } = useResponsiveLayout();
+  const { isAsideVisible, setAsideVisible, isMobile } = useResponsiveLayout();
   const visibleMobileFilter = useSelector(
     (state) => state.filter.visibleMobileFilter
   );
@@ -75,6 +76,10 @@ export default function SearchResume() {
   //     console.log(resumeList);
   //  }, [isRender]);
   const data = resumeList.length > 0 ? resumeList : [];
+  const goBack = () => {
+    setAsideVisible(true);
+  };
+  
   return (
     <>
       {visibleMobileFilter ? (
@@ -88,31 +93,78 @@ export default function SearchResume() {
               <Filter isBig={true} forResume={true} />
             )}
           </div>
-          <div className={styles.new}>Новые резюме</div>
-          <div className={styles.container}>
-            <aside className={styles.aside}>
-              {isLoading ? (
-                [...Array(n)].map((index) => <ResumeCardSkeleton key={index} />)
-              ) : (
+
+            {isMobile ? (
+              !isAsideVisible ? (
+                <div className={styles.container}>
+                  <div className={styles.content}>
+                    {isLoading || !idResume ? (
+                      <ResumeDescriptionSkeleton />
+                    ) : (
+                      // <ResumeDescription />
+                      <>
+                        <BackButton
+                          isMobile={isMobile}
+                          isAsideVisible={isAsideVisible}
+                          onGoBack={goBack}
+                          nameLink="Карточка резюме"
+                          customClassName="goBack_resumes"
+                        />
+                        {data.length > 0 ? <ResumeDescription /> : ''}
+                      </>
+                    )}
+                  </div>
+                </div>
+                ) : (
+                  <div className={styles.container}>
+                  <aside className={styles.aside}>
+                    {isLoading ? (
+                      [...Array(n)].map((index) => <ResumeCardSkeleton key={index} />)
+                    ) : (
+                      <>
+                        <div className={styles.new}>Новые резюме</div>
+                        {data.length > 0
+                          ? resumeList.map((item) => {
+                              return <ApplicantCard item={item} key={item.id} onOptionClick={() => setAsideVisible(false)} />;
+                            })
+                          : ''}
+                      </>
+                    )}
+                  </aside>
+                  </div>
+                
+                )
+                ) :  (
+                //ДЕСКТОП 
                 <>
-                  {data.length > 0
-                    ? resumeList.map((item) => {
-                        return <ApplicantCard item={item} key={item.id} />;
-                      })
-                    : ''}
+                  <div className={styles.new}>Новые резюме</div>
+                  <div className={styles.container}>
+                    <aside className={styles.aside}>
+                      {isLoading ? (
+                        [...Array(n)].map((index) => <ResumeCardSkeleton key={index} />)
+                      ) : (
+                        <>
+                          {data.length > 0
+                            ? resumeList.map((item) => {
+                                return <ApplicantCard item={item} key={item.id} />;
+                              })
+                            : ''}
+                        </>
+                      )}
+                    </aside>
+                    <div className={styles.content}>
+                      {isLoading || !idResume ? (
+                        <ResumeDescriptionSkeleton />
+                      ) : (
+                        // <ResumeDescription />
+                        <>{data.length > 0 ? <ResumeDescription /> : ''}</>
+                      )}
+                    </div>
+                  </div>
                 </>
-              )}
-            </aside>
-            <div className={styles.content}>
-              {isLoading || !idResume ? (
-                <ResumeDescriptionSkeleton />
-              ) : (
-                // <ResumeDescription />
-                <>{data.length > 0 ? <ResumeDescription /> : ''}</>
-              )}
-            </div>
-          </div>
+            )}
         </main>
+        
       )}
     </>
   );

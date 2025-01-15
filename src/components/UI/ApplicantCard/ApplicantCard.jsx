@@ -16,6 +16,8 @@ import { setCurrentId } from '@/store/applicantCardSlice';
 const ApplicantCard = (props) => {
   const dispatch = useDispatch();
   const data = props.item;
+  const onOptionClick = props.onOptionClick;
+
   // console.log(data);
   //Высчитываем возраст соискателя на сегодняшний день
   // const userAge = Number(getAge(data.birth_date));
@@ -35,12 +37,17 @@ const ApplicantCard = (props) => {
   const currentCardId = useSelector((state) => state.resumeCard.currentId);
   const idResume = useSelector((state) => state.resume.resume.id);
   // console.log(currentCardId);
+  const handleClick = () => {
+    dispatch(getResumeDetailById(data.id));
+    if (onOptionClick) onOptionClick()
+  }
+  
   return (
     <div
       className={`${styles.card} ${
         idResume === data.id ? styles.card_active : ''
       }`}
-      onClick={() => dispatch(getResumeDetailById(data.id))}
+      onClick={handleClick}
     >
       <div className={styles.card__header}>
         <div className={styles.card__header__logo}>

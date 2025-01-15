@@ -8,12 +8,15 @@ const BackButton = ({
   currentSection,
   linkToBack,
   nameLink,
+  customClassName
 }) => {
   if (!isMobile) {
     return null;
   }
+  
+  console.log("HELLO ")
   return (
-    <div className={styles.backButtonWrapper}>
+    <div className={customClassName ? styles[customClassName] : styles.backButtonWrapper}>
       {linkToBack ? (
         <Link href={linkToBack} className={styles.link_linkToBack}>
           <svg
@@ -55,7 +58,7 @@ const BackButton = ({
               strokeLinecap="round"
             />
           </svg>
-          <span className={styles.span_currentSection}>{currentSection}</span>
+          <span className={styles.span_currentSection}>{currentSection ? currentSection : nameLink}</span>
         </button>
       )}
     </div>
