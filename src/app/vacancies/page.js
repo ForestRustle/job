@@ -92,9 +92,9 @@ export default function SearchVacancy() {
               <Filter isBig={true} forVacancy={true} />
             )}
           </div>
-
+          {!isMobile && <div className={styles.new}>Новые вакансии</div>}
           <div className={styles.container}>
-            {isMobile ? (
+              {isMobile ? (
               !isAsideVisible ? (
                 <div className={styles.content}>
                   {isLoading ? (
@@ -157,7 +157,6 @@ export default function SearchVacancy() {
           //ДЕСКТОПНАЯ ВЕРСИЯ
           <>
             <aside className={styles.aside}>
-              <div className={styles.new}>Новые вакансии</div>
               {isLoading ? (
                   [...Array(n)].map((index) => (
                     <VacansyCardSkeleton key={index} />
