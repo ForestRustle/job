@@ -187,7 +187,11 @@ const Education = () => {
         setErrorStyle(styles.errorColor);
       }
 
-      if (education.education_level && education.education_level !== '4') {
+      if (
+        // education.education_level &&
+        education.education_level !== '4' &&
+        education.education_level !== '1'
+      ) {
         if (!education.institute_name) {
           newErrors.push({
             id: `institute_name-${index}`,
@@ -281,23 +285,24 @@ const Education = () => {
     const isValid = validateForm();
     // return true;
     if (isValid) {
-      resumeStoreData.education.forEach((item, index) => {
-        let fetchData = {
-          education_level: item.education_level,
-          institute_name: item.institute_name,
-          faculty: item.faculty,
-          profession: item.profession,
-          education_end_year: item.education_end_year,
-          resume: resumeStoreData.id,
-        };
-        if (item.id !== null) {
-          dispatch(
-            patchResumeEducation({ id_resume: item.id, data: fetchData })
-          );
-        } else {
-          dispatch(postResumeEducation(fetchData));
-        }
-      });
+      console.log('Valid', isValid);
+      // resumeStoreData.education.forEach((item, index) => {
+      //   let fetchData = {
+      //     education_level: item.education_level,
+      //     institute_name: item.institute_name,
+      //     faculty: item.faculty,
+      //     profession: item.profession,
+      //     education_end_year: item.education_end_year,
+      //     resume: resumeStoreData.id,
+      //   };
+      //   // if (item.id !== null) {
+      //   //   dispatch(
+      //   //     patchResumeEducation({ id_resume: item.id, data: fetchData })
+      //   //   );
+      //   // } else {
+      //   //   dispatch(postResumeEducation(fetchData));
+      //   // }
+      // });
     }
     return isValid;
   };
