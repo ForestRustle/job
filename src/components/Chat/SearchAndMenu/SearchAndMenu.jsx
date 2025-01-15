@@ -10,10 +10,8 @@ import {
   setInputValue,
 } from "@/store/chatsSlice";
 import ChatSkeleton from "@/components/UI/ChatSkeleton/ChatSkeleton";
-// import { getVacanciesList } from "@/store/API/vacanciesSlice";
 import { useUserId } from "@/hooks/useUserId";
 import { getApplicantData } from "@/store/API/accountUserSlice";
-// import { getResumeList } from "@/store/API/resumeSlice";
 import {
   deleteChatMessage,
   getAllMessagesFromChat,
@@ -30,7 +28,7 @@ const SearchAndMenu = () => {
   const [isLoad, setIsLoad] = useState(true);
   // const isLoading = useSelector((state) => state.chats.isLoading);
   const dataChatsFromBack = useSelector((state) => state.chats.chats);
-  console.log(dataChatsFromBack);
+  // console.log(dataChatsFromBack);
 
   useEffect(() => {
     dispatch(getChat());
@@ -43,12 +41,6 @@ const SearchAndMenu = () => {
   // назначаем нужное количество отображаемых скелетонов
   const n = 5;
   const chatsData = dataChatsFromBack.length > 0 ? dataChatsFromBack : [];
-
-  // useEffect(() => {
-  //   dispatch(setCurrentChatsList(chatsData));
-  //   dispatch(setAllChats(chatsData));
-  //   setIsLoad(false);
-  // }, [chatsData]);
 
   useEffect(() => {
     dispatch(setCurrentChatsList(dataChatsFromBack));
