@@ -36,12 +36,38 @@
 
 // export default Message;
 import styles from "./Message.module.scss";
+import { useSelector } from "react-redux";
+import {
+  getEmployerData,
+  getApplicantData,
+} from "@/store/API/accountUserSlice";
+import { useCookie } from "@/hooks/useCookie";
 
 const Message = ({ message, isOwnMessage }) => {
+  const employerData = useSelector((state) => state.accountUser.employer);
+  const applicantData = useSelector((state) => state.accountUser.applicant);
+  const userMode = useCookie("user_mode");
   const file = message.file;
   const getFileName = (fileUrl) => {
     return fileUrl?.split("/").pop();
   };
+  const getAvatar = () => {
+    if (isOwnMessage && userMode === "employer") {
+      return employerData?.logo || "";
+    }
+
+    if (!isOwnMessage && userMode !== "employer") {
+      return employerData?.logo || "";
+    }
+
+    return "";
+  };
+
+  const avatar = getAvatar();
+
+  console.log("UserMode:", userMode);
+  console.log("isOwnMessage:", isOwnMessage);
+  console.log("Avatar:", avatar);
 
   return (
     <div
@@ -49,6 +75,7 @@ const Message = ({ message, isOwnMessage }) => {
         isOwnMessage ? styles.myMessage : styles.otherMessage
       }`}
     >
+      <img src={avatar} alt="avatar" className={styles.avatar} />
       <div className={styles.messageContent}>
         <p>{message.text}</p>
         {file && (
