@@ -27,7 +27,7 @@ function FormInput({
   const filterData = useSelector((state) => state.filter.filterParams);
 
   const [inputValue, setInputValue] = useState(value || '');
-  const [isClean, setIsClean] = useState(false);
+  const [isClean, setIsClean] = useState(isCleanedInput && Boolean(value));
   const [isFocused, setIsFocused] = useState(false);
 
   const handleKeyPress = (e) => {

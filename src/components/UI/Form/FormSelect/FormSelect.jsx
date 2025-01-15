@@ -77,10 +77,16 @@ function FormSelect({
       <div
         className={
           disabled
-            ? `${styles.select} ${className} ${styles.disabled}`
+            ? `${styles.select} ${className} ${styles.disabled} ${
+                label === displayedValue && styles.placeholder
+              }`
             : isOpen
-            ? `${styles.select} ${className} ${styles.active}`
-            : `${styles.select} ${className}`
+            ? `${styles.select} ${className} ${styles.active} ${
+                label === displayedValue && styles.placeholder
+              }`
+            : `${styles.select} ${className} ${
+                label === displayedValue && styles.placeholder
+              }`
         }
         disabled={disabled || disabledTime}
         id={id}
