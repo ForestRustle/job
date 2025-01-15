@@ -292,27 +292,27 @@ const Experience = () => {
     // return true;
     const isValid = validateForm();
     if (isValid) {
-      // resumeStoreData.experience.forEach((item, index) => {
-      //   let fetchData = {
-      //     responsibility: item.responsibility,
-      //     achievements: item.achievements,
-      //     start_month: item.start_month,
-      //     start_year: item.start_year,
-      //     end_month: item.end_month,
-      //     end_year: item.end_year,
-      //     to_date: item.to_date,
-      //     company_name: item.company_name,
-      //     profession: item.profession,
-      //     resume: resumeStoreData.id,
-      //   };
-      //   if (item.id !== null) {
-      //     dispatch(
-      //       patchResumeExperience({ id_resume: item.id, data: fetchData })
-      //     );
-      //   } else {
-      //     dispatch(postResumeExperience(fetchData));
-      //   }
-      // });
+      resumeStoreData.experience.forEach((item, index) => {
+        let fetchData = {
+          responsibility: item.responsibility,
+          achievements: item.achievements,
+          start_month: item.start_month,
+          start_year: item.start_year,
+          end_month: item.end_month,
+          end_year: item.end_year,
+          to_date: item.to_date,
+          company_name: item.company_name,
+          profession: item.profession,
+          resume: resumeStoreData.id,
+        };
+        if (item.id !== null) {
+          dispatch(
+            patchResumeExperience({ id_resume: item.id, data: fetchData })
+          );
+        } else {
+          dispatch(postResumeExperience(fetchData));
+        }
+      });
     }
     return isValid;
   };
