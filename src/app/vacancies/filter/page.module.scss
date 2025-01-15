@@ -58,6 +58,7 @@
       @include _screenMobile {
         display: flex;
         @include flex(column, flex-start, center);
+        width: 330px;
       }
     }
   }
