@@ -43,7 +43,7 @@ const ResumeDescription = () => {
     false
   );
   useEffect(() => {
-    console.log(isReaction, 'карта', reactionList.length > 0);
+    // console.log(isReaction, 'карта', reactionList.length > 0);
     setIsReaction(Boolean(reactionList.find((el) => el.resume === data.id)));
     и;
   }, [currentCardId, dispatch, reactionList]);
