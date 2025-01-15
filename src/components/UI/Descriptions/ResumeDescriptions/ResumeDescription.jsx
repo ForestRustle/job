@@ -45,7 +45,6 @@ const ResumeDescription = () => {
   useEffect(() => {
     // console.log(isReaction, 'карта', reactionList.length > 0);
     setIsReaction(Boolean(reactionList.find((el) => el.resume === data.id)));
-    и;
   }, [currentCardId, dispatch, reactionList]);
   // Для отображения начальных данных опыта на карточке используем первый из указанных в массиве объектов с опытом(или высчитать все и сложить?!)
   const experience = data.experience[0];
