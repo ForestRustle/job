@@ -47,8 +47,10 @@
       margin: 0;
       gap: 0px;
     }
+    
+    }
     .aside {
-      width: 498px;
+      width: 502px;
       height: 1365px;
       display: flex;
       @include flex(column, flex-start, flex-start);
@@ -70,6 +72,5 @@
         @include flex(column, flex-start, center);
         width: 330px;
       }
-    }
   }
 }

@@ -11,7 +11,13 @@ const VacansyCompanyCardSkeleton = () => {
         <p className={styles.card__content__bottom}></p>
       </div>
       <p className={styles.card__bottom}></p>
-      <div className={styles.card__footer}></div>
+      <div className={styles.card__footer}>
+        <p className={styles.card__footer__left}></p>
+        <div className={styles.card__footer__right}>
+        <p className={styles.card__footer__right__item}></p>
+        <p className={styles.card__footer__right__item}></p>
+        </div>
+      </div>
     </div>
   );
 };

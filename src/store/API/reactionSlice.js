@@ -161,7 +161,7 @@ const reactionsSlice = createSlice({
     },
   },
   extraReducers: (builder) => {
-    //! get reaction
+    //! get reaction list
     builder.addCase(getReactionList.fulfilled, (state, action) => {
       state.responseErrors = [];
       state.reactionList = action.payload;

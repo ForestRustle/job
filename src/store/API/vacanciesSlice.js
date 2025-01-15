@@ -258,15 +258,16 @@ export const postVacancyToApplicantFavorite = createAsyncThunk(
 //! patch
 export const patchVacancy = createAsyncThunk(
   'vacancy/patchVacancy',
-  async ({ id_vacancy, data }, thunkAPI) => {
+  async ({id, data}, thunkAPI) => {
+    const newData = JSON.stringify(data);
     try {
-      const response = await fetch(`${path}/vacancies/${id_vacancy}/`, {
+      const response = await fetch(`${path}/vacancies/employer/${id}/`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${useCookie('access_token')}`,
         },
-        body: JSON.stringify(data),
+        body: newData, id,
       });
       console.log('Response status:', response.status);
 
