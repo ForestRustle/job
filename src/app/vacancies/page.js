@@ -19,6 +19,8 @@ import { useRouter } from 'next/navigation';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 import FilterForMobile from '@/components/UI/Filter/FilterForMobile/FilterForMobile';
 import FilterMobilePage from '@/components/UI/Filter/FilterMobilePage/FilterMobilePage';
+import BackButton from '@/components/UI/BackButton/BackButton';
+import Link from 'next/link';
 
 export default function SearchVacancy() {
   // usePreventScroll(true);
@@ -32,7 +34,14 @@ export default function SearchVacancy() {
   // const isLoading = true;
   const currentCardId = useSelector((state) => state.favPage.currentId);
   const n = 5;
-  const { isMobile } = useResponsiveLayout();
+  //const { isMobile } = useResponsiveLayout();
+
+  const { isAsideVisible, setAsideVisible, isMobile } = useResponsiveLayout();
+
+  const goBack = () => {
+    setAsideVisible(true);
+  };
+
   const router = useRouter();
   // useEffect(() => {
   //   if (useCookie('user_mode') === 'employer' && useCookie('access_token')) {
@@ -83,51 +92,123 @@ export default function SearchVacancy() {
               <Filter isBig={true} forVacancy={true} />
             )}
           </div>
-
-          <div className={styles.new}>Новые вакансии</div>
+          {!isMobile && <div className={styles.new}>Новые вакансии</div>}
           <div className={styles.container}>
+              {isMobile ? (
+              !isAsideVisible ? (
+                <div className={styles.content}>
+                  {isLoading ? (
+                    <VacancyDescriptionSkeleton />
+                  ) : (
+                    <>
+                      {data.length > 0 ? (
+                        <>
+                          <BackButton
+                            isMobile={isMobile}
+                            isAsideVisible={isAsideVisible}
+                            onGoBack={goBack}
+                            nameLink="Карточка вакансии"
+                            customClassName="goBack_vacancies"
+                          />
+                          <VacancieDescription
+                            addBackLink={() =>
+                              addBackLink(
+                                linkHrefVacancies,
+                                'Поиск вакансий',
+                                'О компании/Вакансии компании'
+                              )
+                            }
+                          />
+                        </>
+                      ) : (
+                        ''
+                      )}
+                    </>
+                  )}
+                </div>
+            ) : (
+              <>
+              <div className={styles.new}>Новые вакансии</div>
+              <aside className={styles.aside}>
+                {isLoading ? (
+                  [...Array(n)].map((index) => (
+                    <VacansyCardSkeleton key={index} />
+                  ))
+                ) : (
+                  <>
+                    {data.length > 0
+                      ? data.map((item, index) => {
+                          return (
+                            <EmployerCard
+                              key={item.id}
+                              index={index}
+                              item={item}
+                              onOptionClick={() => setAsideVisible(false)}
+                            />
+                          );
+                        })
+                      : ''}
+                  </>
+                )}
+              </aside>
+              </>
+            )
+          ) : ( 
+          //ДЕСКТОПНАЯ ВЕРСИЯ
+          <>
             <aside className={styles.aside}>
               {isLoading ? (
-                [...Array(n)].map((index) => (
-                  <VacansyCardSkeleton key={index} />
-                ))
-              ) : (
-                <>
-                  {data.length > 0
-                    ? data.map((item, index) => {
-                        return (
-                          <EmployerCard
-                            key={item.id}
-                            index={index}
-                            item={item}
-                          />
-                        );
-                      })
-                    : ''}
-                </>
-              )}
+                  [...Array(n)].map((index) => (
+                    <VacansyCardSkeleton key={index} />
+                  ))
+                ) : (
+                  <>
+                    {data.length > 0
+                      ? data.map((item, index) => {
+                          return (
+                            <EmployerCard
+                              key={item.id}
+                              index={index}
+                              item={item}                          
+                            />
+                          );
+                        })
+                      : ''}
+                  </>
+                )}
             </aside>
+
             <div className={styles.content}>
               {isLoading ? (
                 <VacancyDescriptionSkeleton />
               ) : (
                 <>
                   {data.length > 0 ? (
-                    <VacancieDescription
-                      addBackLink={() =>
-                        addBackLink(
-                          linkHrefVacancies,
-                          'Поиск вакансий',
-                          'О компании/Вакансии компании'
-                        )
-                      }
-                    />
+                    <>
+                      <VacancieDescription
+                        addBackLink={() =>
+                          addBackLink(
+                            linkHrefVacancies,
+                            'Поиск вакансий',
+                            'О компании/Вакансии компании'
+                          )
+                        }
+                      />
+                    </>
                   ) : (
                     ''
                   )}
                 </>
               )}
             </div>
+          </>
+        )}
+      </div>
+    </main>
+    )}
+    </>
+  );
+}
 
             {/* <button onClick={() => setShowResponseModal(true)}>
           SearchVacancy
@@ -137,9 +218,3 @@ export default function SearchVacancy() {
             onClose={() => setShowResponseModal(false)}
           />
         )} */}
-          </div>
-        </main>
-      )}
-    </>
-  );
-}

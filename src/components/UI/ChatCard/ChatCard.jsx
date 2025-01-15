@@ -21,11 +21,55 @@ import {
   getChatMessages,
 } from "@/store/API/chatsSlice";
 import { getReactionList } from "@/store/API/reactionSlice";
+import {path} from "../../../store/API/path"
+import { useCookie } from "@/hooks/useCookie";
 
 const ChatCard = (props) => {
   const dispatch = useDispatch();
-  console.log(props.chat);
-  const id = props.chat.id;
+  const chat = props.chat;
+  console.log(chat);
+  const id = chat.id;
+  let dataChat = {};
+  const reactionList = useSelector((state) => state.registration.reactionList);
+  console.log(reactionList);
+  // useEffect(() => {
+  // },[])
+  async function getDataChat(id) {
+    // const chatMessages = getAllMessagesFromChat(id);
+    // const currentReaction = reactionList.filter(el => )
+     try {
+          const response = await fetch(`${path}/chat/${id}/messages/`, {
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${useCookie("access_token")}`,
+            },
+          });
+          console.log("Response status:", response.status);
+    
+          if (!response.ok) {
+            const errorText = await response.text();
+            const errorObject = JSON.parse(errorText);
+            console.log("Error response:", errorObject);
+          }
+    
+          const responseJson = await response.json();
+          console.log(response, responseJson);
+          dataChat.messages = responseJson;
+          // return responseJson;
+        } catch (error) {
+          console.error("Get data error:", error);
+        }
+    
+  } 
+  // const id = chat.id;
+  // const firstMemberId = chat.members[0];
+  // const secondMemberId = chat.members[1];
+  // const reactionsFirstMember = dispatch(getReactionById(firstMemberId));
+  // const reactionsSecondMember = getReactionById(secondMemberId);
+  // console.log(reactionsFirstMember, reactionsSecondMember);
+  // const chatMessages = getAllMessagesFromChat(id);
+  // console.log(chatMessages);
+
   //   const messages = getAllMessagesFromChat(id);
 
   //   const isLoading = useSelector(state => state.chats.isLoading);

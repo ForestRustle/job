@@ -26,8 +26,10 @@
     line-height: 24px;
     width: 100%;
     @include _screenMobile {
-      margin: 36px 00px 24px 00px;
+      margin: 36px 00px 0px 00px;
       padding: 0 20px;
+      @include font(16px, $colorText, 500);
+      width: 360px;
     }
   }
   .container {
@@ -40,7 +42,7 @@
       display: flex;
       @include flex(column, flex-start, center);
       background: $colorBackgroundForm;
-      padding: 0 20px 40px 20px;
+      padding: 0 23px 40px 23px;
       margin: 0;
       gap: 0px;
     }
@@ -64,6 +66,7 @@
       @include _screenMobile {
         display: flex;
         @include flex(column, flex-start, center);
+        width: 330px;
       }
     }
   }
