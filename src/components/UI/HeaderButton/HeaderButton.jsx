@@ -20,7 +20,7 @@ const HeaderButton = ({ selectedMode, authorized }) => {
     <>
       {authorized ? (
         <Link href="/employer/createVacancy" className={styles.link}>
-          <button className={styles.btn}>Новая вакансия</button>
+          <button className={styles.btn}><span className={styles.btn_span}>Новая вакансия</span></button>
         </Link>
       ) : (
         <button onClick={() => dispatch(showModalLog())} className={styles.btn}>
