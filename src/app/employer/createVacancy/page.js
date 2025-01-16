@@ -36,6 +36,7 @@ import { cleanForm } from '@/store/API/vacanciesSlice';
 import styles from './page.module.scss';
 import BackButton from '@/components/UI/BackButton/BackButton';
 import { linkHrefResumes } from '@/Links';
+import { setStep } from '@/store/progressSlice';
 
 const CreateVacancyPage = () => {
   const dispatch = useDispatch();
@@ -44,7 +45,6 @@ const CreateVacancyPage = () => {
   const [isFillInfoOpen, setFillInfoOpen] = useState(false);
   const openPublish = useSelector((state) => state.form.openPublish);
 
-  dispatch(cleanForm());
   useEffect(() => {
     const {
       company_name,
@@ -81,8 +81,11 @@ const CreateVacancyPage = () => {
   };
 
   useEffect(() => {
+    dispatch(setStep(0));
     setCompanyInfoOpen(true);
   }, []);
+
+  dispatch(cleanForm());
 
   return (
     <main className={styles.main}>

@@ -38,8 +38,8 @@
   gap: 16px;
   background-color: $colorBackground;
   .filterButton {
-    width: 32px;
-    height: 32px;
+    min-width: 32px;
+    min-height: 32px;
     display: flex;
     @include flex(row, center, center);
     border: none;

@@ -1,5 +1,5 @@
-@import "@/template";
-@import "@/variables";
+@import '@/template';
+@import '@/variables';
 
 .card {
   width: 710px;
@@ -235,8 +235,8 @@
 
   .card__description {
     width: 646px;
-    height: 1868px;
-    // height: fit-content;
+    // height: 1868px;
+    height: fit-content;
     display: flex;
     flex-direction: column;
     gap: 28px;

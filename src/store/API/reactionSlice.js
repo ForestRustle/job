@@ -1,26 +1,26 @@
-import { useCookie } from "@/hooks/useCookie";
-import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import { path } from "./path";
+import { useCookie } from '@/hooks/useCookie';
+import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
+import { path } from './path';
 
-const ACCESS_TOKEN = useCookie("access_token");
+const ACCESS_TOKEN = useCookie('access_token');
 
 //! get reactions - возвращает массив всех реакций пользователя
 export const getReactionList = createAsyncThunk(
-  "reaction/getReactionList",
+  'reaction/getReactionList',
   async (thunkAPI) => {
     try {
       const response = await fetch(`${path}/reaction/`, {
         headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${useCookie("access_token")}`,
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
       });
-      console.log("Response status:", response.status);
+      console.log('Response status:', response.status);
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log("Error response:", errorObject);
+        console.log('Error response:', errorObject);
         return thunkAPI.rejectWithValue(errorObject);
       }
 
@@ -28,7 +28,7 @@ export const getReactionList = createAsyncThunk(
       console.log(response, responseJson);
       return responseJson;
     } catch (error) {
-      console.error("Get data error:", error);
+      console.error('Get data error:', error);
       return thunkAPI.rejectWithValue({ message: error.message });
     }
   }
@@ -48,23 +48,23 @@ export const getReactionList = createAsyncThunk(
 // 1 - 'Вам отказали'
 // 2 - 'Вас пригласили'
 export const postReaction = createAsyncThunk(
-  "reaction/postReaction",
+  'reaction/postReaction',
   async (data, thunkAPI) => {
     try {
       const response = await fetch(`${path}/reaction/`, {
-        method: "POST",
+        method: 'POST',
         headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${useCookie("access_token")}`,
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
         body: JSON.stringify(data),
       });
-      console.log("Response status:", response.status);
+      console.log('Response status:', response.status);
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log("Error response:", errorObject);
+        console.log('Error response:', errorObject);
         return thunkAPI.rejectWithValue(errorObject);
       }
 
@@ -72,7 +72,7 @@ export const postReaction = createAsyncThunk(
       console.log(response, responseJson);
       return responseJson;
     } catch (error) {
-      console.error("Get data error:", error);
+      console.error('Get data error:', error);
       return thunkAPI.rejectWithValue({ message: error.message });
     }
   }
@@ -80,50 +80,50 @@ export const postReaction = createAsyncThunk(
 
 //! patch reaction
 export const patchReaction = createAsyncThunk(
-  "reaction/patchReaction",
+  'reaction/patchReaction',
   async (id, thunkAPI) => {
     try {
       const response = await fetch(`${path}/reaction/${id}/`, {
-        method: "PATCH",
+        method: 'PATCH',
         headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${useCookie("access_token")}`,
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
       });
-      console.log("Response status:", response.status);
+      console.log('Response status:', response.status);
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log("Error response:", errorObject);
+        console.log('Error response:', errorObject);
         return thunkAPI.rejectWithValue(errorObject);
       }
 
-      console.log("Patch Reaction");
+      console.log('Patch Reaction');
       return;
     } catch (error) {
-      console.error("Get data error:", error);
+      console.error('Get data error:', error);
       return thunkAPI.rejectWithValue({ message: error.message });
     }
   }
 );
 //! get reaction by id
 export const getReactionById = createAsyncThunk(
-  "reaction/getReactionById",
+  'reaction/getReactionById',
   async (id, thunkAPI) => {
     try {
       const response = await fetch(`${path}/reaction/${id}/`, {
         headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${useCookie("access_token")}`,
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
       });
-      console.log("Response status:", response.status);
+      console.log('Response status:', response.status);
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log("Error response:", errorObject);
+        console.log('Error response:', errorObject);
         return thunkAPI.rejectWithValue(errorObject);
       }
 
@@ -131,14 +131,14 @@ export const getReactionById = createAsyncThunk(
       console.log(response, responseJson);
       return responseJson;
     } catch (error) {
-      console.error("Get data error:", error);
+      console.error('Get data error:', error);
       return thunkAPI.rejectWithValue({ message: error.message });
     }
   }
 );
 
 const reactionsSlice = createSlice({
-  name: "reaction",
+  name: 'reaction',
   initialState: {
     reaction: {
       id: null,
@@ -165,43 +165,44 @@ const reactionsSlice = createSlice({
     builder.addCase(getReactionList.fulfilled, (state, action) => {
       state.responseErrors = [];
       state.reactionList = action.payload;
-      console.log("Get Reaction");
+      console.log('Get Reaction');
     });
     builder.addCase(getReactionList.rejected, (state, action) => {
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
-      console.log("Fetch error to get Reaction", action.payload);
+      console.log('Fetch error to get Reaction', action.payload);
     });
     //! post reaction
     builder.addCase(postReaction.fulfilled, (state, action) => {
       state.responseErrors = [];
-      console.log("Post Reaction");
+      state.reactionList.push(action.payload);
+      console.log('Post Reaction');
     });
     builder.addCase(postReaction.rejected, (state, action) => {
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
-      console.log("Fetch error to post Reaction", action.payload);
+      console.log('Fetch error to post Reaction', action.payload);
     });
     //! patch reaction
     builder.addCase(patchReaction.fulfilled, (state, action) => {
       state.responseErrors = [];
-      console.log("Patch Reaction");
+      console.log('Patch Reaction');
     });
     builder.addCase(patchReaction.rejected, (state, action) => {
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
-      console.log("Fetch error to patch Reaction", action.payload);
+      console.log('Fetch error to patch Reaction', action.payload);
     });
     //! get reaction by id
     builder.addCase(getReactionById.fulfilled, (state, action) => {
       state.responseErrors = [];
       state.reaction = action.payload;
-      console.log("Get Reaction By Id");
+      console.log('Get Reaction By Id');
     });
     builder.addCase(getReactionById.rejected, (state, action) => {
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
-      console.log("Fetch error to get Reaction By Id", action.payload);
+      console.log('Fetch error to get Reaction By Id', action.payload);
     });
   },
 });

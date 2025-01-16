@@ -42,6 +42,7 @@ const FormButton = ({ themeBack, onClickNext, onClickBack }) => {
     if (canProceed) {
       console.log(canProceed, isVacansyStep);
       dispatch(publishForm());
+
       if (isMobile) {
         dispatch(openPublishModal());
       } else {
