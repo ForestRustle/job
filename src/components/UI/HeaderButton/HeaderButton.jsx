@@ -1,9 +1,11 @@
 'use client';
 import { showModalLog } from '@/store/modalSlice';
+import { useDispatch } from 'react-redux';
 import styles from './HeaderButton.module.scss';
 import Link from 'next/link';
 
 const HeaderButton = ({ selectedMode, authorized }) => {
+  const dispatch = useDispatch();
   return selectedMode ? (
     <>
       {authorized ? (

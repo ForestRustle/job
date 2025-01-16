@@ -81,9 +81,6 @@
 
   .salary {
     padding-left: 55px;
-    @include _screenMobile {
-      padding-left: 45px;
-    }
   }
   .experience {
     padding-left: 70px;

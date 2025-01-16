@@ -1,5 +1,5 @@
-@import "@/template";
-@import "@/variables";
+@import '@/template';
+@import '@/variables';
 
 .card {
   width: 710px;
@@ -25,7 +25,7 @@
     gap: 24px;
     @include _screenMobile {
       width: 320px;
-      height: 476px;
+      height: 428px;
       // height: fit-content;
       flex-direction: column;
     }
@@ -186,6 +186,9 @@
         display: flex;
         align-items: center;
         gap: 16px;
+        @include _screenMobile {
+          width: 100%;
+        }
         .card__info__bottom__btnblock__btn {
           all: unset;
           width: 224px;
@@ -232,8 +235,8 @@
 
   .card__description {
     width: 646px;
-    height: 1868px;
-    // height: fit-content;
+    // height: 1868px;
+    height: fit-content;
     display: flex;
     flex-direction: column;
     gap: 28px;

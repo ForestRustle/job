@@ -657,9 +657,9 @@ const MainInfo = () => {
               labelFirst="Женский"
               labelSecond="Мужской"
               valueFirst="FEMALE"
-              valueSecond="male"
+              valueSecond="MALE"
               nameRadio="sex"
-              idFirst="female"
+              idFirst="FEMALE"
               idSecond="MALE"
               // добавить и изменить для реакции на изменения FormRadioButton (между этими комментариями)
               selectedValue={formData.sex}

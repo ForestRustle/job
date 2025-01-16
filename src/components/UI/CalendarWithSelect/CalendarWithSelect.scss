@@ -135,7 +135,7 @@
     @include _screenMobile {
       padding-right: 0px;
       gap: 4px;
-      overflow: hidden;
+      scrollbar-width: none;
       .year_option {
         padding-left: 30.5px;
       }

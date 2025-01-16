@@ -84,6 +84,7 @@
   @include flex(row, flex-end, flex);
   margin-top: 24px;
   @include _screenMobile {
+    @include flex(row, flex-start, flex);
     margin-top: 20px;
   }
 }
@@ -98,6 +99,7 @@
   font-family: $font;
   font-size: 16px;
   line-height: 19.2px;
+  font-weight: 400;
   align-items: center;
   border: 0.5px solid $colorButtonBorder;
   border-radius: 10px;
@@ -105,6 +107,8 @@
   cursor: pointer;
   @include _screenMobile {
     width: 100%;
+    font-size: 14px;
+    line-height: 16.8px;
   }
   &:hover {
     background-color: $colorButtonDarkHover;
@@ -120,13 +124,23 @@
   background-color: transparent;
   border: none;
   text-align: left;
-  color: #007bff;
+  color: $colorLinkBtn;
   font-family: $font;
   font-size: 16px;
   line-height: 19.2px;
   cursor: pointer;
   text-decoration: underline;
   white-space: nowrap;
+  &:hover {
+    color: $colorLinkBtnHover;
+  }
+  &:active {
+    color: $colorLinkBtnActive;
+  }
+  @include _screenMobile {
+    font-size: 14px;
+    line-height: 16.8px;
+  }
 }
 
 .input::placeholder {
@@ -136,14 +150,4 @@
   text-align: left;
   text-decoration-skip-ink: none;
   color: rgba(19, 19, 21, 1);
-}
-
-.changePasswordButton {
-  background-color: transparent;
-  border: none;
-  color: #007bff;
-  cursor: pointer;
-  text-decoration: underline;
-  white-space: nowrap;
-  // margin-right: 230px;
 }

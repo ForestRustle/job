@@ -23,11 +23,12 @@ import FilterPage from '@/components/UI/Filter/FilterMobilePage/FilterMobilePage
 import FilterForMobile from '@/components/UI/Filter/FilterForMobile/FilterForMobile';
 import FilterMobilePage from '@/components/UI/Filter/FilterMobilePage/FilterMobilePage';
 import { getReactionList } from '@/store/API/reactionSlice';
+import BackButton from '@/components/UI/BackButton/BackButton';
 
 export default function FilterVacancy() {
   const dispatch = useDispatch();
   // const [isMobile, setIsMobile] = useState(false);
-  const { isMobile } = useResponsiveLayout();
+  const { isAsideVisible, setAsideVisible, isMobile } = useResponsiveLayout();
   const visibleMobileFilter = useSelector(
     (state) => state.filter.visibleMobileFilter
   );
@@ -79,6 +80,10 @@ export default function FilterVacancy() {
 
   const data = vacanciesList.length > 0 ? vacanciesList : [];
 
+  const goBack = () => {
+    setAsideVisible(true);
+  };
+
   return (
     <>
       {visibleMobileFilter ? (
@@ -90,48 +95,108 @@ export default function FilterVacancy() {
             <Sorter forVacancy={true} />
           </div>
           <div className={styles.container}>
-            <aside className={styles.aside}>
-              {isLoading ? (
-                [...Array(n)].map((index) => (
-                  <VacansyCardSkeleton key={index} />
-                ))
-              ) : (
-                <>
-                  {data.length > 0
-                    ? data.map((item, index) => {
-                        return (
-                          <EmployerCard
-                            key={item.id}
-                            index={index}
-                            item={item}
-                          />
-                        );
-                      })
-                    : ''}
-                </>
-              )}
-            </aside>
-            <div className={styles.content}>
-              {isLoading ? (
-                <VacancyDescriptionSkeleton />
-              ) : (
-                <>
-                  {data.length > 0 ? (
-                    <VacancieDescription
-                      addBackLink={() =>
-                        addBackLink(
-                          linkHrefVacancies,
-                          'Поиск вакансий',
-                          'О компании/Вакансии компании'
-                        )
-                      }
-                    />
+            {isMobile ? (
+              !isAsideVisible ? (
+                <div className={styles.content}>
+                  {isLoading ? (
+                    <VacancyDescriptionSkeleton />
                   ) : (
-                    ''
+                    <>
+                      <BackButton
+                        isMobile={isMobile}
+                        isAsideVisible={isAsideVisible}
+                        onGoBack={goBack}
+                        nameLink="Карточка вакансии"
+                        customClassName="goBack_vacancies"
+                      />
+                      {data.length > 0 ? (
+                        <VacancieDescription
+                          addBackLink={() =>
+                            addBackLink(
+                              linkHrefVacancies,
+                              'Поиск вакансий',
+                              'О компании/Вакансии компании'
+                            )
+                          }
+                        />
+                      ) : (
+                        ''
+                      )}
+                    </>
                   )}
-                </>
-              )}
-            </div>
+                </div>
+              ) : (
+                <aside className={styles.aside}>
+                  {isLoading ? (
+                    [...Array(n)].map((index) => (
+                      <VacansyCardSkeleton key={index} />
+                    ))
+                  ) : (
+                    <>
+                      {data.length > 0
+                        ? data.map((item, index) => {
+                            return (
+                              <EmployerCard
+                                key={item.id}
+                                index={index}
+                                item={item}
+                                onOptionClick={() => setAsideVisible(false)}
+                              />
+                            );
+                          })
+                        : ''}
+                    </>
+                  )}
+                </aside>
+              )
+            ) : (
+              //ДЕСКТОПНАЯ ВЕРСИЯ
+
+              <>
+                <aside className={styles.aside}>
+                  {isLoading ? (
+                    [...Array(n)].map((index) => (
+                      <VacansyCardSkeleton key={index} />
+                    ))
+                  ) : (
+                    <>
+                      {data.length > 0
+                        ? data.map((item, index) => {
+                            return (
+                              <EmployerCard
+                                key={item.id}
+                                index={index}
+                                item={item}
+                              />
+                            );
+                          })
+                        : ''}
+                    </>
+                  )}
+                </aside>
+                <div className={styles.content}>
+                  {isLoading ? (
+                    <VacancyDescriptionSkeleton />
+                  ) : (
+                    <>
+                      {data.length > 0 ? (
+                        <VacancieDescription
+                          addBackLink={() =>
+                            addBackLink(
+                              linkHrefVacancies,
+                              'Поиск вакансий',
+                              'О компании/Вакансии компании'
+                            )
+                          }
+                        />
+                      ) : (
+                        ''
+                      )}
+                    </>
+                  )}
+                </div>
+              </>
+            )}
 
             {/* <button onClick={() => setShowResponseModal(true)}>
           SearchVacancy
