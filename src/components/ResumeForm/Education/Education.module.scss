@@ -19,6 +19,7 @@
       height: auto;
       max-height: none;
       overflow-y: unset;
+      padding-right: 0px;
     }
     .place {
       width: 100%;
@@ -63,6 +64,7 @@
           line-height: 19.2px;
           @include _screenMobile {
             font-size: 14px;
+            line-height: 16.8px;
           }
         }
       }
