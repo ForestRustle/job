@@ -33,7 +33,7 @@ const FilterMobilePage = ({ forVacancy }) => {
     },
     salary_from: filterData.salary_from || '',
     work_format: filterData.work_format || [],
-    education: filterData.education || [],
+    education: filterData.education || null,
   });
 
   const [activeFilter, setActiveFilter] = useState(null);
@@ -79,7 +79,7 @@ const FilterMobilePage = ({ forVacancy }) => {
       const exp = filterFormData.experience;
       return exp.experience_from || exp.experience_to || exp.no_experience;
     },
-    education: () => filterFormData.education.length > 0,
+    education: () => filterFormData.education,
   };
 
   const handleRadioChange = (response) => {
@@ -390,6 +390,7 @@ const FilterMobilePage = ({ forVacancy }) => {
               limit={filterFormData.salary_from.length > 0 ? 'от' : 'от, ₽'}
               id="salary_from"
               type="number"
+              forFilter={true}
               pattern={regexSalary}
               inputName="salary_from"
               value={filterFormData.salary_from}

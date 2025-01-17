@@ -450,7 +450,7 @@ const vacanciesSlice = createSlice({
   initialState,
   reducers: {
     cleanForm: (state, action) => {
-      if (state.vacancy.id) {
+      if (state.vacancy.id !== null || state.vacancy.position !== null) {
         state.vacancy = {
           id: null,
           language: [{ language: '', language_level: '' }],

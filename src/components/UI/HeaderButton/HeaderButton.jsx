@@ -1,14 +1,16 @@
 'use client';
 import { showModalLog } from '@/store/modalSlice';
+import { useDispatch } from 'react-redux';
 import styles from './HeaderButton.module.scss';
 import Link from 'next/link';
 
 const HeaderButton = ({ selectedMode, authorized }) => {
+  const dispatch = useDispatch();
   return selectedMode ? (
     <>
       {authorized ? (
         <Link href="/applicant/createResume" className={styles.link}>
-          <button className={styles.btn}>Мое Резюме</button>
+          <button className={styles.btn}>Резюме</button>
         </Link>
       ) : (
         <button onClick={() => dispatch(showModalLog())} className={styles.btn}>

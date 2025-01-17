@@ -237,6 +237,7 @@ const FilterExperience = ({ currentExperience, onSelect }) => {
             value={formData.experience_from}
             disabled={disabledExperience}
             onChange={handleInputChange}
+            forFilter={true}
             min={1}
             max={5}
             className={
@@ -251,6 +252,7 @@ const FilterExperience = ({ currentExperience, onSelect }) => {
             // placeholder="до, лет"
             min={1}
             max={10}
+            forFilter={true}
             value={formData.experience_to}
             disabled={disabledExperience}
             onChange={handleInputChange}

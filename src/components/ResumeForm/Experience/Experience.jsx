@@ -53,7 +53,7 @@ const Experience = () => {
   const [errors, setErrors] = useState([]);
   const [periodErrors, setPeriodErrors] = useState({
     start_month: false,
-    startYear: false,
+    start_year: false,
     end_month: false,
     end_year: false,
   });
@@ -82,7 +82,7 @@ const Experience = () => {
       setErrors([]);
       setPeriodErrors({
         start_month: false,
-        startYear: false,
+        start_year: false,
         end_month: false,
         end_year: false,
       });
@@ -155,7 +155,7 @@ const Experience = () => {
           id: `timePeriod_${index}`,
           text: '',
         });
-        setPeriodErrors((prev) => ({ ...prev, startYear: true }));
+        setPeriodErrors((prev) => ({ ...prev, start_year: true }));
       }
       if (workPeriod.end_month === '' && !workPeriod.to_date) {
         newErrors.push({
