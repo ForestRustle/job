@@ -24,6 +24,7 @@ const VacancieDescription = () => {
     return state.accountUser.applicant;
   });
   const userResumeId = userData.resume_ids[0];
+  console.log(userResumeId);
   // const currentCardIndex = useSelector((state) => state.favPage.currentIndex);
   const list = useSelector((state) => state.vacancies.vacanciesList);
   const isRender = useSelector((state) => state.favPage.isRender);
@@ -31,16 +32,19 @@ const VacancieDescription = () => {
   const reactionList = useSelector((state) => state.reaction.reactionList);
   console.log(reactionList);
   // const isReaction = Boolean(reactionList.find(el => el.vacancy === data.id));
-
+  const IsInvited = Boolean(reactionList.find(el => el.resume === userResumeId));
+  
   const currentCardId = useSelector((state) => state.favPage.currentId);
 
   const currentVacancy = useSelector((state) => state.vacancies.vacancy);
-  // console.log(currentVacancy);
+  console.log(currentVacancy);
   const data = currentVacancy;
   const [isReaction, setIsReaction] = useState(
-    // Boolean(reactionList.find((el) => el.vacancy === data.id))
-    false
+    Boolean(reactionList.find((el) => el.vacancy === data.id))
+    // false
   );
+  console.log(isReaction, IsInvited);
+
   useEffect(() => {
     console.log(isReaction, 'карта', reactionList.length > 0);
     setIsReaction(Boolean(reactionList.find((el) => el.vacancy === data.id)));
@@ -74,9 +78,8 @@ const VacancieDescription = () => {
             <a className={styles.title__logo} href="#">
               <img
                 className={styles.title__logo__img}
-                // src={data? `${data.employer.logo}` : "/images/card/avatars_def/logo_def_company1.svg"}
-                src="/images/card/avatars_def/logo_def_company1.svg"
-                // src={`${data.employer.logo}`}
+                src={data && data.employer.logo !== null ? `${data.employer.logo}` : "/images/card/avatars_def/logo_def_company1.svg"}
+                // src="/images/card/avatars_def/logo_def_company1.svg"
                 alt="logo"
               />
 
