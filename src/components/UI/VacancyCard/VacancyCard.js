@@ -3,9 +3,9 @@
 import React, { useEffect, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import styles from "./VacancyCard.module.scss";
-import { calcDaysLeft } from "@/helpers/ageAndMonthCalculaiter";
+// import { calcDaysLeft } from "@/helpers/ageAndMonthCalculaiter";
 import { dateCreationFormat } from "@/helpers/dateCreationFormated";
-import { deleteVacancy, patchVacancy } from "@/store/API/vacanciesSlice";
+import { deleteVacancy, getVacancyForEmployer, patchVacancy } from "@/store/API/vacanciesSlice";
 import { linkHrefEditVacancy } from "@/Links";
 import { setIsPatch } from "@/store/CompanyVacanciesSlice";
 
@@ -173,7 +173,8 @@ const VacancyCard = (props) => {
                   className={styles.card__options__icons__img}
                   onClick={() => handleArhivate(item)}
                 />
-                <a href={linkHrefEditVacancy}>
+                <a href={linkHrefEditVacancy}
+                onClick={() => dispatch(getVacancyForEmployer(item.id))}>
                   <img
                     src="/images/card/redact.svg"
                     alt="redact"
