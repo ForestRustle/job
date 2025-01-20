@@ -1,5 +1,5 @@
-@import "@/template";
-@import "@/variables";
+@import '@/template';
+@import '@/variables';
 
 .addressBlock {
   display: flex;
@@ -28,7 +28,7 @@
     @include _screenMobile {
       @include font(14px, $colorLinkBtn, 400);
       padding: 5px;
-      margin-left: 0; 
+      margin-left: 0;
     }
   }
   .cancel_button {
@@ -44,8 +44,8 @@
     @include flex(row, flex-start, center);
 
     @include _screenMobile {
-      flex-direction: column; 
-      align-items: flex-start; 
+      flex-direction: column;
+      align-items: flex-start;
     }
   }
 
@@ -93,7 +93,7 @@
     }
 
     .select__arrow {
-      content: "";
+      content: '';
       position: absolute;
       right: 23px;
       top: 39%;
@@ -200,8 +200,9 @@
 .errorBorder {
   border-color: $colorInputBorderError !important;
 }
-@media (max-width: 360px) {
+@media (max-width: 580px) {
   .addressBlock {
+    max-width: 320px;
     .address__selectbox {
       flex-direction: column;
       align-items: flex-start;
@@ -213,12 +214,20 @@
     }
 
     .input__wrap {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 10px;
-
+      display: grid;
+      grid-template: 46px 17px / 63px 1fr;
+      grid-column-gap: 16px;
+      grid-row-gap: 8px;
+      .cancel_button {
+        grid-area: 2/1/3/2;
+      }
+      .save_button {
+        grid-area: 2/2/3/3;
+        text-align: left;
+      }
       > div:nth-child(1) {
-        max-width: 100%;
+        grid-area: 1/1/2/3;
+        width: 100%;
       }
     }
   }

@@ -29,12 +29,12 @@ const EditVacancyPage = () => {
   const openPublish = useSelector((state) => state.form.openPublish);
 
   const isLoading = useSelector((state) => state.vacancies.isLoading);
-  const currentVacancy = useSelector((state) => state.vacancies.vacancy);
-  useEffect(() => {
-    if (currentVacancy.id) {
-      dispatch(getVacancyForEmployer(currentVacancy.id));
-    }
-  }, [currentVacancy]);
+  // const currentVacancy = useSelector((state) => state.vacancies.vacancy);
+  // useEffect(() => {
+  //   if (currentVacancy.id) {
+  //     dispatch(getVacancyForEmployer(currentVacancy.id));
+  //   }
+  // }, [currentVacancy]);
 
   return (
     <main className={styles.main}>
