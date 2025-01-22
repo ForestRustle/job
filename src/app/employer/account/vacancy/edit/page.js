@@ -1,7 +1,7 @@
 'use client';
 import Nav from '@/components/Nav/Nav';
 import ProgressBarV from '@/components/VacancyForm/ProgressBar/ProgressBarV';
-import { linkHrefAccountVacancy } from '@/Links';
+import { linkHrefAccountVacancy, linkHrefEmployerAccount } from '@/Links';
 import VacancyForm from '@/components/VacancyForm/VacancyForm';
 import Link from 'next/link';
 import { useDispatch, useSelector } from 'react-redux';
@@ -29,12 +29,12 @@ const EditVacancyPage = () => {
   const openPublish = useSelector((state) => state.form.openPublish);
 
   const isLoading = useSelector((state) => state.vacancies.isLoading);
-  const currentVacancy = useSelector((state) => state.vacancies.vacancy);
-  useEffect(() => {
-    if (currentVacancy.id) {
-      dispatch(getVacancyForEmployer(currentVacancy.id));
-    }
-  }, [currentVacancy]);
+  // const currentVacancy = useSelector((state) => state.vacancies.vacancy);
+  // useEffect(() => {
+  //   if (currentVacancy.id) {
+  //     dispatch(getVacancyForEmployer(currentVacancy.id));
+  //   }
+  // }, [currentVacancy]);
 
   return (
     <main className={styles.main}>
@@ -49,7 +49,7 @@ const EditVacancyPage = () => {
           {!openPublish && (
             <BackButton
               nameLink={'Редактирование вакансии'}
-              linkToBack={linkHrefResumes}
+              linkToBack={linkHrefEmployerAccount}
               isMobile={true}
             />
           )}

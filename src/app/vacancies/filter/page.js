@@ -1,6 +1,6 @@
 'use client';
 import styles from './page.module.scss';
-import Sorter from '@/components/UI/Sorter/Sorter';
+import Sorter from '@/components/UI/Filter/Sorter/Sorter';
 import ResponseModalForEmployer from '@/components/Response/ResponseModalForEmployer/ResponseModalForEmployer';
 import Filter from '@/components/UI/Filter/Filter';
 import { useEffect, useState } from 'react';
@@ -91,7 +91,7 @@ export default function FilterVacancy() {
       ) : (
         <main className={styles.main}>
           <div className={styles.sorter}>
-            {isMobile && <FilterForMobile forVacancy={false} />}
+            {isMobile && <FilterForMobile forVacancy={true} />}
             <Sorter forVacancy={true} />
           </div>
           <div className={styles.container}>
