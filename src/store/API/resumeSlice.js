@@ -73,8 +73,24 @@ export const getResumeList = createAsyncThunk(
   'resume/getResumeList',
   async (params, thunkAPI) => {
     try {
-      const queryParams = new URLSearchParams(params).toString();
-      const response = await fetch(`${path}/resume/list/?${queryParams}`, {
+      let query;
+      if (params !== undefined) {
+        const searchParams = new URLSearchParams();
+
+        Object.entries(params).forEach(([key, value]) => {
+          if (Array.isArray(value)) {
+            value.forEach((item) => {
+              searchParams.append(key, item);
+            });
+          } else {
+            searchParams.append(key, value);
+          }
+        });
+
+        query = searchParams.toString();
+      }
+      // const query = new URLSearchParams(params).toString();
+      const response = await fetch(`${path}/resume/list/?${query}`, {
         headers: {
           'Content-Type': 'application/json',
           ...(useCookie('access_token')
@@ -1492,7 +1508,7 @@ const resumeSlice = createSlice({
     //!get
     //getResumeDetailById
     builder.addCase(getResumeDetailById.pending, (state, action) => {
-         state.isLoading = true;
+      state.isLoading = true;
     });
     builder.addCase(getResumeDetailById.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1507,7 +1523,7 @@ const resumeSlice = createSlice({
     });
     //getResumeList
     builder.addCase(getResumeList.pending, (state, action) => {
-         state.isLoading = true;
+      state.isLoading = true;
     });
     builder.addCase(getResumeList.fulfilled, (state, action) => {
       state.responseErrors = [];

@@ -1,6 +1,6 @@
 'use client';
 import styles from './page.module.scss';
-import Sorter from '@/components/UI/Sorter/Sorter';
+import Sorter from '@/components/UI/Filter/Sorter/Sorter';
 import { useEffect, useState } from 'react';
 import ApplicantCard from '@/components/UI/ApplicantCard/ApplicantCard';
 import ResumeDescription from '@/components/UI/Descriptions/ResumeDescriptions/ResumeDescription';
@@ -38,7 +38,7 @@ export default function FilterResume() {
   useEffect(() => {
     dispatch(getReactionList());
   }, []);
- 
+
   // !запрос первой карты
   const resumeList = useSelector((state) => state.resume.resumeList.results);
   const idResume = useSelector((state) => state.resume.resume.id);
@@ -59,7 +59,7 @@ export default function FilterResume() {
   const goBack = () => {
     setAsideVisible(true);
   };
-  
+
   return (
     <>
       {visibleMobileFilter ? (
@@ -80,9 +80,7 @@ export default function FilterResume() {
               </aside>
               <div className={styles.content}>
                 {/* // <ResumeDescription /> */}
-                <>
-                  {data.length > 0 ? <ResumeDescription /> : ''}
-                </>
+                <>{data.length > 0 ? <ResumeDescription /> : ''}</>
               </div>
             </div>
           ) : (
@@ -105,15 +103,21 @@ export default function FilterResume() {
                 ) : (
                   // Рендер для мобильного, когда aside виден
                   <div className={styles.container}>
-                  <aside className={styles.aside}>
-                    <>
-                      {data.length > 0
-                        ? resumeList.map((item) => {
-                            return <ApplicantCard item={item} key={item.id} onOptionClick={() => setAsideVisible(false)} />;
-                          })
-                        : ''}
-                    </>
-                  </aside>
+                    <aside className={styles.aside}>
+                      <>
+                        {data.length > 0
+                          ? resumeList.map((item) => {
+                              return (
+                                <ApplicantCard
+                                  item={item}
+                                  key={item.id}
+                                  onOptionClick={() => setAsideVisible(false)}
+                                />
+                              );
+                            })
+                          : ''}
+                      </>
+                    </aside>
                   </div>
                 )
               ) : (
@@ -123,7 +127,7 @@ export default function FilterResume() {
                     <>
                       {data.length > 0
                         ? resumeList.map((item) => {
-                            return <ApplicantCard item={item} key={item.id}  />;
+                            return <ApplicantCard item={item} key={item.id} />;
                           })
                         : ''}
                     </>
@@ -136,7 +140,7 @@ export default function FilterResume() {
               )}
             </>
           )}
-            {/* <div className={styles.container}>
+          {/* <div className={styles.container}>
             <aside className={styles.aside}>
               {isLoading ? (
                 [...Array(n)].map((index) => <ResumeCardSkeleton key={index} />)
@@ -159,8 +163,8 @@ export default function FilterResume() {
               )}
             </div>
           </div> */}
-          </main>
-        )}
-      </>
+        </main>
+      )}
+    </>
   );
 }

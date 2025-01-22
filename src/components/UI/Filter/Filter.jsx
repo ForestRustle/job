@@ -8,15 +8,25 @@ import FilterExperience from './FilterExperience/FilterExperience';
 import { regexCity, regexLetterNumberSymbol } from '@/regex';
 import { useSelector, useDispatch } from 'react-redux';
 import { schedule } from '@/helpers/formatAndScheduleCalculater';
-import { updateFilterState } from '@/store/filterSlice';
+import {
+  updateFilterExperienceState,
+  updateFilterState,
+} from '@/store/filterSlice';
 import Link from 'next/link';
 import { linkHrefResumesFilter, linkHrefVacanciesFilter } from '@/Links';
 import { getVacanciesListForApplicant } from '@/store/API/vacanciesSlice';
 import { getResumeList } from '@/store/API/resumeSlice';
 import { useCookie } from '@/hooks/useCookie';
-import { useRouter } from 'next/navigation';
-
-const Filter = ({ forResume, forVacancy, isBig }) => {
+import { useRouter, usePathname } from 'next/navigation';
+//  - props
+const Filter = ({ isBig, forResume, forVacancy }) => {
+  // const pathname = usePathname();
+  // const [forVacancy, setForVacancy] = useState(true);
+  // const [forResume, setForResume] = useState(false);
+  // useEffect(() => {
+  //   pathname.includes('vacancies') ? setForVacancy(true) : setForVacancy(false);
+  //   pathname.includes('resumes') ? setForResume(true) : setForResume(false);
+  // }, [pathname]);
   const dispatch = useDispatch();
   const router = useRouter();
   const filterData = useSelector((state) => state.filter.filterParams);
@@ -48,7 +58,7 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
   const [filterDataForVacancy, setFilterDataForVacancy] = useState({
     profession: filterData.profession || '',
     region: filterData.city || '',
-    schedule: filterData.work_schedule || [],
+    schedule: filterData.schedule || [],
   });
   const [filterDataForResume, setFilterDataForResume] = useState({
     profession: filterData.profession || '',
@@ -256,6 +266,49 @@ const Filter = ({ forResume, forVacancy, isBig }) => {
 
   const handleSubmit = () => {
     let params = {};
+    dispatch(
+      updateFilterState({
+        page: 'filterParams',
+        key: 'work_format',
+        data: [],
+      })
+    );
+    dispatch(
+      updateFilterState({
+        page: 'filterParams',
+        key: 'salary_from',
+        data: '',
+      })
+    );
+    if (forVacancy) {
+      dispatch(
+        updateFilterExperienceState({
+          key: 'experience_to',
+          data: '',
+        })
+      );
+      dispatch(
+        updateFilterExperienceState({
+          key: 'experience_from',
+          data: '',
+        })
+      );
+    } else {
+      dispatch(
+        updateFilterState({
+          page: 'filterParams',
+          key: 'education',
+          data: '',
+        })
+      );
+      dispatch(
+        updateFilterState({
+          page: 'filterParams',
+          key: 'schedule',
+          data: [],
+        })
+      );
+    }
     if (filterData.profession) {
       forVacancy
         ? (params.position = filterData.profession)

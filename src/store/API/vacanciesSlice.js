@@ -67,7 +67,25 @@ export const getVacanciesListForApplicant = createAsyncThunk(
   'vacancy/getVacancyListForApplicant',
   async (params, thunkAPI) => {
     try {
-      const query = new URLSearchParams(params).toString();
+      let query;
+      if (params !== undefined) {
+        const searchParams = new URLSearchParams();
+
+        Object.entries(params).forEach(([key, value]) => {
+          if (Array.isArray(value)) {
+            value.forEach((item) => {
+              searchParams.append(key, item);
+            });
+          } else {
+            searchParams.append(key, value);
+          }
+        });
+
+        query = searchParams.toString();
+      }
+      // const query = new URLSearchParams(params).toString();
+      console.log('Params get', params);
+      console.log('Params get2', query);
       const response = await fetch(`${path}/vacancies/applicant/?${query}`, {
         headers: {
           'Content-Type': 'application/json',
@@ -258,7 +276,7 @@ export const postVacancyToApplicantFavorite = createAsyncThunk(
 //! patch
 export const patchVacancy = createAsyncThunk(
   'vacancy/patchVacancy',
-  async ({id, data}, thunkAPI) => {
+  async ({ id, data }, thunkAPI) => {
     const newData = JSON.stringify(data);
     try {
       const response = await fetch(`${path}/vacancies/employer/${id}/`, {
@@ -267,7 +285,8 @@ export const patchVacancy = createAsyncThunk(
           'Content-Type': 'application/json',
           Authorization: `Bearer ${useCookie('access_token')}`,
         },
-        body: newData, id,
+        body: newData,
+        id,
       });
       console.log('Response status:', response.status);
 
