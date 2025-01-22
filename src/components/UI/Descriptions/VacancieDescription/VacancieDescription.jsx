@@ -32,7 +32,7 @@ const VacancieDescription = () => {
   const currentCardId = useSelector((state) => state.favPage.currentId);
 
   const currentVacancy = useSelector((state) => state.vacancies.vacancy);
-  // console.log(currentVacancy);
+  console.log(currentVacancy);
   const data = currentVacancy;
   const currentReaction = reactionList.find((el) => el.vacancy === data.id);
   const [isReaction, setIsReaction] = useState(

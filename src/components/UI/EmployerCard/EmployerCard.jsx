@@ -23,7 +23,7 @@ const EmployerCard = (props) => {
   const isRender = useSelector((state) => state.favPage.isRender);
 
   const data = props.item;
-  // console.log(data);
+  console.log(data);
   const index = props.index;
   const onOptionClick = props.onOptionClick;
 
