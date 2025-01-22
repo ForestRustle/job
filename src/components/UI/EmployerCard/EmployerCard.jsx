@@ -105,7 +105,7 @@ const EmployerCard = (props) => {
       </div>
       <h2 className={styles.card__salary}>
         {data.salary_to && data.salary_from
-          ? `${data.salary_to} - ${data.salary_from} ₽`
+          ? `${data.salary_from} ₽ - ${data.salary_to}`
           : "₽ по договоренности"}
       </h2>
     </div>
