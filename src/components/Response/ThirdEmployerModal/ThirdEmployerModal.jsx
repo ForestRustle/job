@@ -8,7 +8,7 @@ const ThirdEmployerModal = ({ onClose }) => {
     <div className={styles.modal_overlay}>
       <div className={styles.modal}>
         <h2>Приглашение отправлено</h2>
-        <p>Вы можете проверить статус вашего приглашения в чате.</p>
+        <p>Узнать о статусе приглашения можно в чате</p>
         <div className={styles.modal_buttons}>
           <button onClick={onClose} className={styles.button}>
             Назад к резюме
