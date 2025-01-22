@@ -1,14 +1,21 @@
-"use client";
+'use client';
 
-import React, { useEffect, useState } from "react";
-import { useSelector, useDispatch } from "react-redux";
-import styles from "./EmployerCard.module.scss";
-import { setCurrentId, setCurrentIndex, setIsRender } from "@/store/favPageSlice";
+import React, { useEffect, useState } from 'react';
+import { useSelector, useDispatch } from 'react-redux';
+import styles from './EmployerCard.module.scss';
+import {
+  setCurrentId,
+  setCurrentIndex,
+  setIsRender,
+} from '@/store/favPageSlice';
 import {
   deleteVacancyFromApplicantFavorite,
   postVacancyToApplicantFavorite,
-} from "@/store/API/vacanciesSlice";
-import { getMonthString, getYearString } from "@/helpers/ageAndMonthCalculaiter";
+} from '@/store/API/vacanciesSlice';
+import {
+  getMonthString,
+  getYearString,
+} from '@/helpers/ageAndMonthCalculaiter';
 
 const EmployerCard = (props) => {
   const dispatch = useDispatch();
@@ -16,10 +23,9 @@ const EmployerCard = (props) => {
   const isRender = useSelector((state) => state.favPage.isRender);
 
   const data = props.item;
-  console.log(data);
+  // console.log(data);
   const index = props.index;
   const onOptionClick = props.onOptionClick;
-
 
   // useEffect(() => {
   //   console.log("dispatch!");
@@ -29,12 +35,11 @@ const EmployerCard = (props) => {
     e.stopPropagation();
     dispatch(setCurrentIndex(index));
     dispatch(setCurrentId(id));
-    if (onOptionClick) onOptionClick()
+    if (onOptionClick) onOptionClick();
   };
 
   const hendleLike = (id, e) => {
-    
-   e.stopPropagation();
+    e.stopPropagation();
     if (data.is_favorited === true) {
       dispatch(deleteVacancyFromApplicantFavorite(id));
       dispatch(setIsRender());
@@ -47,11 +52,10 @@ const EmployerCard = (props) => {
   return (
     <div
       className={`${styles.card} ${
-        currentCardIndex === index ? styles.card_active : ""
+        currentCardIndex === index ? styles.card_active : ''
       }`}
       onClick={(e) => hendleClick(index, data.id, e)}
     >
-      
       <div className={styles.card__header}>
         <div className={styles.card__header__logo}>
           <img
@@ -73,8 +77,8 @@ const EmployerCard = (props) => {
             alt="like"
             src={
               data.is_favorited
-                ? "/images/card/hearts-fill.png"
-                : "/images/card/heart.svg"
+                ? '/images/card/hearts-fill.png'
+                : '/images/card/heart.svg'
             }
           />
         </button>
@@ -89,7 +93,7 @@ const EmployerCard = (props) => {
           />
           <p className={styles.card__data__title}>
             {data.city}
-            {data.remote_is_available ? ", можно удалённо" : ""}
+            {data.remote_is_available ? ', можно удалённо' : ''}
           </p>
         </div>
         <div className={styles.card__data__exp}>
@@ -99,14 +103,18 @@ const EmployerCard = (props) => {
             alt="experience"
           />
           <p className={styles.card__data__title}>
-            {data.no_experience ? "нет опыта" : `${data.experience_from}-${data.experience_to} ${getYearString(data.experience_to)}`}
+            {data.no_experience
+              ? 'нет опыта'
+              : `${data.experience_from}-${data.experience_to} ${getYearString(
+                  data.experience_to
+                )}`}
           </p>
         </div>
       </div>
       <h2 className={styles.card__salary}>
         {data.salary_to && data.salary_from
           ? `${data.salary_to} - ${data.salary_from} ₽`
-          : "₽ по договоренности"}
+          : '₽ по договоренности'}
       </h2>
     </div>
   );

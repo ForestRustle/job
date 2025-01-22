@@ -1,21 +1,21 @@
-"use client";
+'use client';
 
-import React, { useEffect, useState } from "react";
-import { useSelector, useDispatch } from "react-redux";
-import styles from "./VacancieDescription.module.scss";
-import ResponseModalForAccount from "@/components/Response/ResponseModalForAccount/ResponseModalForAccount";
-import { format, schedule } from "@/helpers/formatAndScheduleCalculater";
+import React, { useEffect, useState } from 'react';
+import { useSelector, useDispatch } from 'react-redux';
+import styles from './VacancieDescription.module.scss';
+import ResponseModalForAccount from '@/components/Response/ResponseModalForAccount/ResponseModalForAccount';
+import { format, schedule } from '@/helpers/formatAndScheduleCalculater';
 import {
   dayOfPublication,
   getYearString,
-} from "@/helpers/ageAndMonthCalculaiter";
+} from '@/helpers/ageAndMonthCalculaiter';
 import {
   deleteVacancyFromApplicantFavorite,
   postVacancyToApplicantFavorite,
-} from "@/store/API/vacanciesSlice";
-import { setIdForReaction, setIsRender } from "@/store/favPageSlice";
-import { useFindVacancyIdtoReaction } from "@/hooks/useFindVacancyIdtoReaction";
-import { linkHrefApplicantAboutEmployer, linkHrefApplicantChat } from "@/Links";
+} from '@/store/API/vacanciesSlice';
+import { setIdForReaction, setIsRender } from '@/store/favPageSlice';
+import { useFindVacancyIdtoReaction } from '@/hooks/useFindVacancyIdtoReaction';
+import { linkHrefApplicantAboutEmployer, linkHrefApplicantChat } from '@/Links';
 
 const VacancieDescription = () => {
   const dispatch = useDispatch();
@@ -32,7 +32,7 @@ const VacancieDescription = () => {
   const currentCardId = useSelector((state) => state.favPage.currentId);
 
   const currentVacancy = useSelector((state) => state.vacancies.vacancy);
-  console.log(currentVacancy);
+  // console.log(currentVacancy);
   const data = currentVacancy;
   const currentReaction = reactionList.find((el) => el.vacancy === data.id);
   const [isReaction, setIsReaction] = useState(
@@ -40,7 +40,6 @@ const VacancieDescription = () => {
     // false
   );
   useEffect(() => {
-    console.log(isReaction, "карта", reactionList.length > 0);
     setIsReaction(Boolean(reactionList.find((el) => el.vacancy === data.id)));
   }, [currentCardId, dispatch, reactionList]);
 
@@ -78,7 +77,7 @@ const VacancieDescription = () => {
                 src={
                   data && data.employer.logo !== null
                     ? `${data.employer.logo}`
-                    : "/images/card/avatars_def/logo_def_company1.svg"
+                    : '/images/card/avatars_def/logo_def_company1.svg'
                 }
                 alt="logo"
               />
@@ -111,9 +110,9 @@ const VacancieDescription = () => {
                 alt="experience"
               />
               <p className={styles.extra__box__title}>
-                Опыт работы:{" "}
+                Опыт работы:{' '}
                 {data.no_experience
-                  ? "нет опыта"
+                  ? 'нет опыта'
                   : `${data.experience_from}-${
                       data.experience_to
                     } ${getYearString(data.experience_to)}`}
@@ -141,8 +140,12 @@ const VacancieDescription = () => {
                   className={styles.card__info__bottom__btnblock__btn}
                   // onClick={() => setCurrentChat(chat.id)}
                 >
-                  <a className={styles.card__info__bottom__btnblock__btn}
-                  href={linkHrefApplicantChat} >Перейти в чат</a>
+                  <a
+                    className={styles.card__info__bottom__btnblock__btn}
+                    href={linkHrefApplicantChat}
+                  >
+                    Перейти в чат
+                  </a>
                 </button>
                 <button
                   className={styles.card__info__bottom__btnblock__like}
@@ -152,8 +155,8 @@ const VacancieDescription = () => {
                     className={styles.card__info__bottom__btnblock__like__img}
                     src={
                       data.is_favorited
-                        ? "/images/card/hearts-fill.png"
-                        : "/images/card/heart.svg"
+                        ? '/images/card/hearts-fill.png'
+                        : '/images/card/heart.svg'
                     }
                     alt="like"
                   />
@@ -177,8 +180,8 @@ const VacancieDescription = () => {
                     className={styles.card__info__bottom__btnblock__like__img}
                     src={
                       data.is_favorited
-                        ? "/images/card/hearts-fill.png"
-                        : "/images/card/heart.svg"
+                        ? '/images/card/hearts-fill.png'
+                        : '/images/card/heart.svg'
                     }
                     alt="like"
                   />

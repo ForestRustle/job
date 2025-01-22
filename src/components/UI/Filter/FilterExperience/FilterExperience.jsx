@@ -150,7 +150,7 @@ const FilterExperience = ({ currentExperience, onSelect }) => {
     let newErrors = [];
 
     if (!disabledExperience) {
-      if (formData.experience_from.trim() !== '') {
+      if (String(formData.experience_from).trim() !== '') {
         if (
           parseInt(formData.experience_from) < 1 ||
           parseInt(formData.experience_from) > 5
@@ -161,7 +161,7 @@ const FilterExperience = ({ currentExperience, onSelect }) => {
           });
         }
       }
-      if (formData.experience_to.trim() !== '') {
+      if (String(formData.experience_to).trim() !== '') {
         if (
           parseInt(formData.experience_to) < 1 ||
           parseInt(formData.experience_to) > 10
@@ -173,8 +173,8 @@ const FilterExperience = ({ currentExperience, onSelect }) => {
         }
       }
       if (
-        formData.experience_from.trim() !== '' &&
-        formData.experience_to.trim() !== ''
+        String(formData.experience_from).trim() !== '' &&
+        String(formData.experience_to).trim() !== ''
       ) {
         if (
           parseInt(formData.experience_to) -

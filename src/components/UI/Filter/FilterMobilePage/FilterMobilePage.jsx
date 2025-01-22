@@ -16,12 +16,20 @@ import FormRadio from '../../Form/FormRadio/FormRadio';
 import FormInput from '../../Form/FormInput/FormInput';
 import { useRouter } from 'next/navigation';
 import { linkHrefVacanciesFilter, linkHrefResumesFilter } from '@/Links';
+import { usePathname } from 'next/navigation';
 
-const FilterMobilePage = ({ forVacancy }) => {
+const FilterMobilePage = () => {
+  const pathname = usePathname();
+  const [forVacancy, setForVacancy] = useState(false);
+  useEffect(() => {
+    pathname.includes('vacancies') ? setForVacancy(true) : setForVacancy(false);
+  }, [pathname]);
+
   const dispatch = useDispatch();
   const router = useRouter();
   const filterData = useSelector((state) => state.filter.filterParams);
   const [anycity, setAnycity] = useState(['']);
+
   const [filterFormData, setFilterFormData] = useState({
     profession: filterData.profession || '',
     region: filterData.city || '',
@@ -418,7 +426,7 @@ const FilterMobilePage = ({ forVacancy }) => {
             />
           </FilterSectionMobile>
         </div>
-        {!forVacancy && (
+        {!forVacancy ? (
           <div className={styles.sectionWrap}>
             <FilterSectionMobile
               label="Образование"
@@ -445,7 +453,7 @@ const FilterMobilePage = ({ forVacancy }) => {
               </div>
             </FilterSectionMobile>
           </div>
-        )}
+        ) : null}
         <div className={styles.filterActions}>
           <button className={styles.applyButton} onClick={handleSubmit}>
             Искать

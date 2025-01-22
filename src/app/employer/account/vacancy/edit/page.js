@@ -1,7 +1,7 @@
 'use client';
 import Nav from '@/components/Nav/Nav';
 import ProgressBarV from '@/components/VacancyForm/ProgressBar/ProgressBarV';
-import { linkHrefAccountVacancy } from '@/Links';
+import { linkHrefAccountVacancy, linkHrefEmployerAccount } from '@/Links';
 import VacancyForm from '@/components/VacancyForm/VacancyForm';
 import Link from 'next/link';
 import { useDispatch, useSelector } from 'react-redux';
@@ -49,7 +49,7 @@ const EditVacancyPage = () => {
           {!openPublish && (
             <BackButton
               nameLink={'Редактирование вакансии'}
-              linkToBack={linkHrefResumes}
+              linkToBack={linkHrefEmployerAccount}
               isMobile={true}
             />
           )}
