@@ -21,7 +21,7 @@ import {
 import { getReactionById, getReactionList } from "@/store/API/reactionSlice";
 import ChatCard from "@/components/UI/ChatCard/ChatCard";
 
-const SearchAndMenu = () => {
+const SearchAndMenu = ({onOptionClick}) => {
   const dispatch = useDispatch();
   // usePreventScroll();
   // Создаём стэйт загрузки для отображения/скрытия скелетонов
@@ -101,7 +101,7 @@ const SearchAndMenu = () => {
             // console.log(reactionsFirstMember, reactionsSecondMember);
             // const chatMessages = getAllMessagesFromChat(id);
             // console.log(chatMessages);
-            return <ChatCard chat={chat} key={chat.id} />;
+            return <ChatCard chat={chat} key={chat.id} onOptionClick={onOptionClick}/>;
           })
         )}
       </div>
