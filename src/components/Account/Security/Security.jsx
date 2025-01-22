@@ -13,7 +13,6 @@ const Security = () => {
   const [showNotification, setShowNotification] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
 
-
   const accessToken = useCookie('access_token');
 
   const validateNewPassword = (password) => {
@@ -37,57 +36,51 @@ const Security = () => {
     setErrors([]);
   };
 
-
   const changePassword = async () => {
-    if (!accessToken) {
-      setErrors(['Не удалось найти токен для авторизации']);
-      return;
-    }
+    try {
+      if (!accessToken) {
+        throw new Error('Не удалось найти токен для авторизации');
+      }
 
+      const newPasswordErrors = validateNewPassword(newPassword);
+      if (newPasswordErrors.length > 0) {
+        setErrors(newPasswordErrors);
+        return;
+      }
 
-    const newPasswordErrors = validateNewPassword(newPassword);
-    if (newPasswordErrors.length > 0) {
-      setErrors(newPasswordErrors);
-      return;
-    }
+      const response = await fetch('https://api.test.job.akatosphere.ru/change-password/', {
+        method: 'POST',
+        headers: {
+          'Accept': 'application/json',
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${accessToken}`,
+        },
+        body: JSON.stringify({
+          password: currentPassword,
+          new_password: newPassword,
+        }),
+      });
 
+      const data = await response.json();
 
-    const changePasswordResponse = await fetch('https://api.test.job.akatosphere.ru/change-password/', {
-      method: 'POST',
-      headers: {
-        'Accept': 'application/json',
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${accessToken}`,
-      },
-      body: JSON.stringify({
-        password: currentPassword,
-        new_password: newPassword,
-      }),
-    });
+      if (!response.ok) {
+        throw new Error(data.error || 'Неверный текущий пароль');
+      }
 
-    const data = await changePasswordResponse.json();
-    console.log('API Response:', data); 
-
-    if (!changePasswordResponse.ok) {
-      setErrors([data.error || 'Ошибка при изменении пароля. Попробуйте позже.']);
-      return;
-    }
-
-
-    if (changePasswordResponse.status === 200) {
-      setShowNotification(true);
+      // Успешное изменение пароля
       setCurrentPassword('');
       setNewPassword('');
       setIsChangingPassword(false);
+      setShowNotification(true);
       setErrors([]);
-    } else {
-      setErrors(['Неверный текущий пароль']);
+
+    } catch (error) {
+      setErrors([error.message]);
     }
   };
 
   const handleSaveClick = async (e) => {
     e.preventDefault();
-
     setIsSaving(true);
     await changePassword();
     setIsSaving(false);
