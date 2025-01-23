@@ -1,12 +1,12 @@
-'use client';
+"use client";
 
-import { setIdVacancyForReaction, setLetter } from '@/store/applicantCardSlice';
-import usePreventScroll from '../../../hooks/usePreventScroll';
-import styles from './SecondEmployerModal.module.scss';
-import { useDispatch, useSelector } from 'react-redux';
-import { postReaction } from '@/store/API/reactionSlice';
-import { useState } from 'react';
-import { postChatMessage } from '@/store/API/chatsSlice';
+import { setIdVacancyForReaction, setLetter } from "@/store/applicantCardSlice";
+import usePreventScroll from "../../../hooks/usePreventScroll";
+import styles from "./SecondEmployerModal.module.scss";
+import { useDispatch, useSelector } from "react-redux";
+import { postReaction } from "@/store/API/reactionSlice";
+import { useState } from "react";
+import { postChatMessage } from "@/store/API/chatsSlice";
 
 const SecondEmployerModal = ({
   onClose,
@@ -23,7 +23,7 @@ const SecondEmployerModal = ({
     (state) => state.resumeCard.idVacancyForReaction
   );
   // console.log(vacancyId);
-  const [letter, setLetter] = useState('');
+  const [letter, setLetter] = useState("");
   const userData = useSelector((state) => {
     return state.accountUser.employer;
   });
@@ -62,10 +62,10 @@ const SecondEmployerModal = ({
   return (
     <div className={styles.modal_overlay}>
       <div className={styles.modal}>
-        <h2>Пригласить</h2>
+        <h2>Пригласите</h2>
         <p>
-          Добавьте сообщение, чтобы сделать ваше приглашение более
-          привлекательным
+          Добавьте сопроводительное сообщение, чтобы сделать ваше приглашение
+          более привлекательным
         </p>
         <textarea
           value={message}

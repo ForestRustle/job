@@ -151,3 +151,14 @@
   text-decoration-skip-ink: none;
   color: rgba(19, 19, 21, 1);
 }
+
+.notification {
+  z-index: 20;
+  position: absolute;
+  top: 128px;
+  right: 22vw;
+  @include _screenMobile {
+    top: 24px;
+    right: 0;
+  }
+}

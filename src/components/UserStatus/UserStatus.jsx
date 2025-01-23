@@ -47,8 +47,9 @@ import {
   linkHrefApplicantAboutEmployer,
   linkHrefApplicantAccount,
 } from "@/Links";
+import BackButton from "../UI/BackButton/BackButton";
 
-const UserStatus = () => {
+const UserStatus = ({ isMobile, isAsideVisible, onGoBack }) => {
   const dispatch = useDispatch();
   const currentChat = useSelector((state) => state.userChats.currentChat);
   const currentUserId = useUserId("access_token");
@@ -90,15 +91,23 @@ const UserStatus = () => {
   const isEmployerChat = userMode === "applicant";
   const profileImage = isEmployerChat ? chatPartner?.logo || "" : "";
 
-  console.log("Все данные состояния:");
-  console.log("employerData:", employerData);
-  console.log("applicantData:", applicantData);
-  console.log("chatPartner:", chatPartner);
+  // console.log("Все данные состояния:");
+  // console.log("employerData:", employerData);
+  // console.log("applicantData:", applicantData);
+  // console.log("chatPartner:", chatPartner);
 
   return (
     <div className={styles.chatHeader}>
       <div className={styles.headerLeft}>
         <div className={styles.logoContainer}>
+          {isMobile && !isAsideVisible && (
+            <BackButton
+              isMobile={isMobile}
+              isAsideVisible={isAsideVisible}
+              onGoBack={onGoBack}
+            />
+          )}
+
           <img src={profileImage} alt="profile" className={styles.logo} />
         </div>
         <div className={styles.statusContainer}>

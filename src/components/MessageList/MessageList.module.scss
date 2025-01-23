@@ -11,14 +11,21 @@
 
 .messageDate {
   background-color: $colorButtonBorder;
-  color: $colorLineFooter;
-  font-size: 16px;
+
+  @include font(16, $colorLineFooter, 400);
   text-align: center;
   padding: 4px;
+  height: 27px;
+
   border-radius: 14px;
   max-width: 97px;
   width: 100%;
   margin: 24px auto;
   display: block;
   white-space: nowrap;
+}
+@media screen and (max-width: 580px) {
+  .messageDate {
+    font-size: 14px;
+  }
 }

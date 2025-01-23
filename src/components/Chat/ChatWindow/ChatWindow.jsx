@@ -73,7 +73,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { postChatMessage, getChatMessages } from "@/store/API/chatsSlice";
 import { useUserId } from "@/hooks/useUserId";
 
-const ChatWindow = () => {
+const ChatWindow = ({ isMobile, isAsideVisible, onGoBack }) => {
   const dispatch = useDispatch();
   const currentUserId = useUserId("access_token");
   console.log("currentUserId из access_token:", currentUserId);
@@ -192,9 +192,13 @@ const ChatWindow = () => {
       </div>
     );
   }
+
   return (
     <div className={styles.chatContainer}>
-      <UserStatus />
+
+      <UserStatus isMobile={isMobile}
+        isAsideVisible={isAsideVisible}
+        onGoBack={onGoBack}/>
       <hr />
       {error && <div className={styles.errorMessage}>{error}</div>}
       <MessageList messages={messages} currentUserId={currentUserId} />

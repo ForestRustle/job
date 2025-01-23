@@ -56,32 +56,64 @@ import { useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { getChat, getChatMessages } from "@/store/API/chatsSlice";
+import useResponsiveLayout from "@/hooks/useResponsiveLayout";
 
 export default function ApplicantChat() {
   const dispatch = useDispatch();
   const chats = useSelector((state) => state.chatsAndMessages.chats);
 
+  const { isAsideVisible, setAsideVisible, isMobile } = useResponsiveLayout();
+  const goBack = () => {
+    setAsideVisible(true);
+  };
+
   return (
     <main className={styles.main}>
       <nav className={styles.nav}>
-        <Nav page="Чат и отклики" />
+        <Nav page="Чат и отклики"/>
       </nav>
-      <div className={styles.container}>
-        <div className={styles.container__aside}>
-          <SearchAndMenu />
+      <>
+        {isMobile ? (
+        !isAsideVisible ? (
+          <div className={styles.container__content}>
+            <ChatWindow
+              addBackLink={() =>
+                addBackLink(
+                  linkHrefApplicantAboutEmployer,
+                  "Чат и отклики",
+                  "О компании/Вакансии компании"
+                )
+              }
+              isMobile={isMobile}
+              isAsideVisible={isAsideVisible}
+              onGoBack={goBack}
+            />
+
+          </div>
+        ) : (
+          <div className={styles.container__aside}>
+            <SearchAndMenu  onOptionClick={() => setAsideVisible(false)}/>
+          </div>
+        )
+        ) : (
+        <div className={styles.container}>
+          <div className={styles.container__aside}>
+            <SearchAndMenu />
+          </div>
+          <div className={styles.container__content}>
+            <ChatWindow
+              addBackLink={() =>
+                addBackLink(
+                  linkHrefApplicantAboutEmployer,
+                  "Чат и отклики",
+                  "О компании/Вакансии компании"
+                )
+              }
+            />
+          </div>
         </div>
-        <div className={styles.container__content}>
-          <ChatWindow
-            addBackLink={() =>
-              addBackLink(
-                linkHrefApplicantAboutEmployer,
-                "Чат и отклики",
-                "О компании/Вакансии компании"
-              )
-            }
-          />
-        </div>
-      </div>
+      )}
+      </>
     </main>
   );
 }

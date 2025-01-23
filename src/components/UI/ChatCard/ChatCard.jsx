@@ -29,6 +29,7 @@ const ChatCard = (props) => {
   const chat = props.chat;
   console.log(chat);
   const id = chat.id;
+  const onOptionClick = props.onOptionClick;
   let dataChat = {};
   const reactionList = useSelector((state) => state.registration.reactionList);
   console.log(reactionList);
@@ -37,7 +38,7 @@ const ChatCard = (props) => {
   async function getDataChat(id) {
     // const chatMessages = getAllMessagesFromChat(id);
     // const currentReaction = reactionList.filter(el => )
-     try {
+      try {
           const response = await fetch(`${path}/chat/${id}/messages/`, {
             headers: {
               "Content-Type": "application/json",
@@ -98,6 +99,7 @@ const ChatCard = (props) => {
   const hendleSelectChat = (id) => {
     const newCurrentChat = currentChatsList.find((el) => el.id === id);
     dispatch(setCurrentChat(newCurrentChat));
+    if (onOptionClick) onOptionClick();
   };
 
   return (
