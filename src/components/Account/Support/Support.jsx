@@ -27,6 +27,7 @@ const Support = () => {
   const accessToken = useCookie('access_token');
 
   const hendleChageMessage = (e) => {
+    setErrors([]);
     let message = e.target.value;
     message = message.replace(/\s{2,}/g, ' ');
     if (message.startsWith(' ')) {
