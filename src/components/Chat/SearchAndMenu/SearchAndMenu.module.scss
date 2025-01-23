@@ -239,8 +239,8 @@
           }
         }
         .chat__content__status_invitation {
-         @include font(16, $colorTextSuccess, 400);
-         @include _screenMobile {
+          @include font(16, $colorTextSuccess, 400);
+          @include _screenMobile {
             width: 224px;
             height: 17px;
             font-size: 14px;
@@ -249,8 +249,8 @@
           }
         }
         .chat__content__status_refusal {
-         @include font(16, $colorTextError, 400);
-         @include _screenMobile {
+          @include font(16, $colorTextError, 400);
+          @include _screenMobile {
             width: 224px;
             height: 17px;
             font-size: 14px;
