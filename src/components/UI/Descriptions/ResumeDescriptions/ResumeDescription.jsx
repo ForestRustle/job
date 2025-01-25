@@ -66,6 +66,22 @@ const ResumeDescription = () => {
     else return schedule(data.schedule);
   };
 
+  const isTraining = () => {
+    if(data.training.length <= 0) return false;
+    else {
+      if(data.training[0].profession === null)return false;
+      else return true;
+    }
+  }
+
+  const isPrtfolio = () => {
+    if(data.portfolio.length <= 0) return false;
+    else {
+      if(data.portfolio[0].portfolio_description === "")return false;
+      else return true;
+    }
+  }
+
   const hendleReaction = (id) => {
     setShowResponseModalAccount(true);
     dispatch(setIdForReaction(id));
@@ -138,19 +154,6 @@ const ResumeDescription = () => {
                </div>
                </>
             )}
-            {/* <div className={styles.card__info__bottom__btnblock}>
-              <button
-                className={styles.card__info__bottom__btnblock__btn}
-                onClick={() => hendleReaction(data.id)}
-              >
-                {isReaction ? 'Перейти в чат' : 'Пригласить'}
-              </button>
-              {showResponseModalAccount && (
-                <ResponseModalForEmployer
-                  onClose={() => setShowResponseModalAccount(false)}
-                />
-              )}
-            </div> */}
           </div>
         </div>
       </div>
@@ -175,7 +178,7 @@ const ResumeDescription = () => {
             </div>
           </div>
         </div>
-        <div className={styles.smallBox}>
+   {     data.experience.length > 0 ? <div className={styles.smallBox}>
           <div className={styles.smallBox__header}>
             <h2 className={styles.smallBox__header__title}>Опыт работы</h2>
             <span className={styles.smallBox__header__period}></span>
@@ -229,8 +232,8 @@ const ResumeDescription = () => {
               </div>
             );
           })}
-        </div>
-        <div className={styles.smallBox}>
+        </div> : ''}
+        { isTraining() ? <div className={styles.smallBox}>
           <div className={styles.smallBox__header}>
             <h2 className={styles.smallBox__header__title}>Курсы</h2>
             <span className={styles.smallBox__header__period}></span>
@@ -263,8 +266,8 @@ const ResumeDescription = () => {
               </div>
             );
           })}
-        </div>
-        <div className={styles.smallBox}>
+        </div> : ''}
+        {data.education.length > 0 ? <div className={styles.smallBox}>
           <div className={styles.smallBox__header}>
             <h2 className={styles.smallBox__header__title}>Образование</h2>
             <span className={styles.smallBox__header__period}></span>
@@ -278,36 +281,36 @@ const ResumeDescription = () => {
                   </p>
                   <div className={styles.smallBox__content__exp}>
                     <div className={styles.smallBox__content__exp__header}>
-                      <p className={styles.smallBox__content__exp__title}>
+                      {item.education_level !== 4 ? <p className={styles.smallBox__content__exp__title}>
                         {item.institute_name}
-                      </p>
+                      </p> : ''}
                       <p className={styles.smallBox__content__exp__txt}>
                         {educationLevel(item.education_level)}
                       </p>
                     </div>
-                    <div className={styles.smallBox__content__exp__main}>
+                    {item.education_level !== 4 ? <div className={styles.smallBox__content__exp__main}>
                       <p className={styles.smallBox__content__exp__main__title}>
                         Факультет
                       </p>
                       <p className={styles.smallBox__content__exp__main__txt}>
                         {item.faculty}
                       </p>
-                    </div>
-                    <div className={styles.smallBox__content__exp__main}>
+                    </div> : ''}
+                    {item.education_level !== 4 ? <div className={styles.smallBox__content__exp__main}>
                       <p className={styles.smallBox__content__exp__main__title}>
                         Специальность
                       </p>
                       <p className={styles.smallBox__content__exp__main__txt}>
                         {item.profession}
                       </p>
-                    </div>
+                    </div> : ''}
                   </div>
                 </div>
               </div>
             );
           })}
-        </div>
-        <div className={styles.smallBox}>
+        </div> : ''}
+        {data.language.length > 0 ? <div className={styles.smallBox}>
           <div className={styles.smallBox__header}>
             <h2 className={styles.smallBox__header__title}>Владение языками</h2>
             <span className={styles.smallBox__header__period}></span>
@@ -330,8 +333,8 @@ const ResumeDescription = () => {
               </div>
             );
           })}
-        </div>
-        <div className={styles.smallBox}>
+        </div> : ''}
+        {isPrtfolio() ? <div className={styles.smallBox}>
           <div className={styles.smallBox__header}>
             <h2 className={styles.smallBox__header__title}>Портфолио</h2>
             <span className={styles.smallBox__header__period}></span>
@@ -344,8 +347,8 @@ const ResumeDescription = () => {
                 </p>
                 <a
                   className={styles.smallBox__link}
-                  href="#"
-                  //  href={item.portfolio_link}
+                  // href="#"
+                   href={item.portfolio_link}
                   //  href={item.portfolio_file}
                 >
                   Ссылка на портфолио
@@ -353,8 +356,8 @@ const ResumeDescription = () => {
               </div>
             );
           })}
-        </div>
-        <div className={styles.smallBox}>
+        </div> : ''}
+        {data.about_self.length > 0 ? <div className={styles.smallBox}>
           <div className={styles.smallBox__header}>
             <h2 className={styles.smallBox__header__title}>О себе</h2>
             <span className={styles.smallBox__header__period}></span>
@@ -362,7 +365,7 @@ const ResumeDescription = () => {
           <div className={styles.smallBox__container}>
             <p className={styles.smallBox__container__txt}>{data.about_self}</p>
           </div>
-        </div>
+        </div> : ''}
       </div>
       {/* <button onClick={() => setShowResponseModalAccount(true)}>
                SearchResume
