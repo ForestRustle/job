@@ -38,6 +38,11 @@ import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import usePreventScroll from '../../../hooks/usePreventScroll';
 import styles from './ModalSignUp.module.scss';
+import {
+  getApplicantData,
+  getEmployerData,
+} from '@/store/API/accountUserSlice';
+import { useUserId } from '@/hooks/useUserId';
 
 // const verifyOtpForTest = '1111';
 
@@ -300,7 +305,7 @@ const ModalSignUp = ({ open }) => {
 
   useEffect(() => {
     if (storeData.verified === 'Код верный') {
-      showedPage.applicant
+      const postAuthorization = showedPage.applicant
         ? dispatch(
             postAutorizationData({
               email: storeData.applicant.email,
@@ -313,6 +318,17 @@ const ModalSignUp = ({ open }) => {
               password: storeData.employer.password,
             })
           );
+      postAuthorization
+        .then((response) => {
+          if (response) {
+            showedPage.applicant
+              ? dispatch(getApplicantData(useUserId('access_token')))
+              : dispatch(getEmployerData(useUserId('access_token')));
+          }
+        })
+        .catch((error) => {
+          console.log('Ошибка авторизации:', error);
+        });
       setShowedPage((prev) => ({
         ...prev,
         step2: false,

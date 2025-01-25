@@ -22,6 +22,12 @@ import { postAutorizationData } from '@/store/API/autorizationAndRegistrationSli
 import { useCookie } from '@/hooks/useCookie';
 import ErrorBackendMessage from '@/components/UI/ErrorBackendMessage/ErrorBackendMessage';
 import { useRouter } from 'next/navigation';
+import {
+  getApplicantData,
+  getEmployerData,
+} from '@/store/API/accountUserSlice';
+import { useUserId } from '@/hooks/useUserId';
+import { linkHrefResumes, linkHrefVacancies } from '@/Links';
 
 const ModalLogIn = ({ open }) => {
   usePreventScroll(open);
@@ -32,8 +38,6 @@ const ModalLogIn = ({ open }) => {
     ({ autorizationAndRegistration }) =>
       autorizationAndRegistration.responseErrors
   );
-
-  const ACCESS_TOKEN = useCookie('access_token');
 
   const [submit, setSubmit] = useState(false);
   const dispatch = useDispatch();
@@ -55,7 +59,6 @@ const ModalLogIn = ({ open }) => {
     if (useCookie('access_token')) {
       dispatch(switchToAutorization());
       dispatch(hideModalLog());
-
       setSubmit(false);
     }
   }, [useCookie('access_token'), submit]);
@@ -201,6 +204,24 @@ const ModalLogIn = ({ open }) => {
           if (!response.error) {
             dispatch(switchToAutorization());
             dispatch(hideModalLog());
+            dispatch(getEmployerData(useUserId('access_token')))
+              .then((employerResponse) => {
+                if (employerResponse) {
+                  router.push(linkHrefResumes);
+                }
+              })
+              .catch((error) => {
+                console.log('Ошибка получения данных работодателя:', error);
+              });
+            dispatch(getApplicantData(useUserId('access_token')))
+              .then((applicantResponse) => {
+                if (applicantResponse) {
+                  router.push(linkHrefVacancies);
+                }
+              })
+              .catch((error) => {
+                console.log('Ошибка получения данных соискателя:', error);
+              });
           }
         })
         .catch((error) => {
@@ -215,6 +236,13 @@ const ModalLogIn = ({ open }) => {
         });
     }
     setSubmit(true);
+  };
+
+  const handleKeyPress = (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      handleSubmit(e);
+    }
   };
 
   return (
@@ -238,7 +266,11 @@ const ModalLogIn = ({ open }) => {
           <h2 className={styles.modal_title}>Вход</h2>
         </div>
         <div className={styles.modal_wrap}>
-          <form className={styles.modal_content} onSubmit={handleSubmit}>
+          <form
+            className={styles.modal_content}
+            onSubmit={handleSubmit}
+            onKeyPress={handleKeyPress}
+          >
             {errors.find((error) => error.id === 'detail') && (
               <ErrorBackendMessage
                 text={errors.find((error) => error.id === 'detail').text}
