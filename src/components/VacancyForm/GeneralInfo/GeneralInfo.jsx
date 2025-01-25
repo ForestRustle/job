@@ -132,6 +132,20 @@ const GeneralInfo = ({ id_vacancy }) => {
         };
       }
     });
+    // if (name === 'remote_is_available' && checkBox) {
+    //   setFormData((prevFormData) => ({
+    //     ...prevFormData,
+    //     city: null,
+    //     address: null,
+    //   }));
+    // }
+    if (name === 'no_experience' && checkBox) {
+      setFormData((prevFormData) => ({
+        ...prevFormData,
+        experience_from: null,
+        experience_to: null,
+      }));
+    }
     setCheckboxValue((prev) => {
       const currentValues = Array.isArray(prev[name]) ? prev[name] : [];
       const updatedValues = currentValues.includes(value)
@@ -250,7 +264,10 @@ const GeneralInfo = ({ id_vacancy }) => {
         });
       }
     }
-    if (formData.salary_to !== null && formData.salary_to.trim() !== '') {
+    if (
+      formData.salary_to !== null &&
+      String(formData.salary_to).trim() !== ''
+    ) {
       if (formData.salary_to.length > 10) {
         newErrors.push({
           id: 'salary_to',
@@ -275,8 +292,8 @@ const GeneralInfo = ({ id_vacancy }) => {
     }
     if (formData.salary_from !== null && formData.salary_to !== null) {
       if (
-        formData.salary_from.trim() !== '' &&
-        formData.salary_to.trim() !== ''
+        String(formData.salary_from).trim() !== '' &&
+        String(formData.salary_to).trim() !== ''
       ) {
         if (parseInt(formData.salary_to) - parseInt(formData.salary_from) < 0) {
           newErrors.push({
@@ -352,8 +369,8 @@ const GeneralInfo = ({ id_vacancy }) => {
           text: '',
         });
       } else if (
-        formData.experience_from.trim() === '' ||
-        formData.experience_to.trim() === ''
+        String(formData.experience_from).trim() === '' ||
+        String(formData.experience_to).trim() === ''
       ) {
         newErrors.push({
           id: 'experience',
@@ -398,8 +415,8 @@ const GeneralInfo = ({ id_vacancy }) => {
         formData.experience_to !== null
       ) {
         if (
-          formData.experience_from.trim() !== '' &&
-          formData.experience_to.trim() !== ''
+          String(formData.experience_from).trim() !== '' &&
+          String(formData.experience_to).trim() !== ''
         ) {
           if (
             parseInt(formData.experience_to) -

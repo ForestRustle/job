@@ -16,23 +16,22 @@
   .messageContent {
     display: flex;
     flex-direction: column;
-
-    width: auto;
+    min-width: 100px;
+    max-width: 430px;
     height: auto;
     word-wrap: break-word;
     padding: 16px 12px;
     border-radius: 10px;
     background-color: $colorInput;
-    font-size: 16px;
-    color: $colorText;
+    @include font(16, $colorText, 400);
+
     .timeContainer {
       display: flex;
       justify-content: flex-end;
       margin: 4px 0;
     }
     .messageTime {
-      color: $colorTextUnactive;
-      font-size: 16px;
+      @include font(16, $colorTextUnactive, 400);
     }
   }
 
@@ -54,10 +53,18 @@
     margin-left: 5px;
   }
   .fileName {
-    font-size: 16px;
-    font-weight: 400;
-    color: #131315;
+    @include font(16, $colorText, 400);
     text-decoration: none;
     cursor: pointer;
+  }
+}
+@media screen and (max-width: 580px) {
+  .messageContent {
+    word-break: break-word;
+    max-width: 252px;
+    font-size: 14px;
+    .messageTime {
+      font-size: 14px;
+    }
   }
 }

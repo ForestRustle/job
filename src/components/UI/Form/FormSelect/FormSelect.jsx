@@ -21,9 +21,10 @@ function FormSelect({
   const [selectClass, setSelectClass] = useState(`${styles.select}`);
 
   useEffect(() => {
-    const newSelectClass = pathname.includes('createVacancy')
-      ? `${styles.select__wrapper_vacancy}`
-      : `${styles.select__wrapper}`;
+    const newSelectClass =
+      pathname.includes('createVacancy') || pathname.includes('edit')
+        ? `${styles.select__wrapper_vacancy}`
+        : `${styles.select__wrapper}`;
 
     setSelectClass(newSelectClass);
   }, [pathname]);

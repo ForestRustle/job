@@ -64,6 +64,12 @@ const filterSlice = createSlice({
         state[`${page}`][`${key}`] = data;
       }
     },
+    updateFilterExperienceState: (state, action) => {
+      const { key, data } = action.payload;
+      if (state.filterParams.experience[`${key}`] !== undefined) {
+        state.filterParams.experience[`${key}`] = data;
+      }
+    },
     showMobileFilter: (state) => {
       state.visibleMobileFilter = true;
     },
@@ -73,7 +79,11 @@ const filterSlice = createSlice({
   },
 });
 
-export const { updateFilterState, showMobileFilter, closeMobileFilter } =
-  filterSlice.actions;
+export const {
+  updateFilterState,
+  showMobileFilter,
+  closeMobileFilter,
+  updateFilterExperienceState,
+} = filterSlice.actions;
 
 export default filterSlice.reducer;

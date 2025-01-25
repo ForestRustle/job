@@ -16,6 +16,7 @@
     margin-bottom: 8px;
     @include _screenMobile {
       font-size: 14px;
+      line-height: 16.8px;
     }
   }
   .disabled {

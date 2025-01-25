@@ -81,7 +81,7 @@ const ModalDeleteAccount = ({ open, handleClose, handleNext, goToSupport }) => {
         handleModalClose();
         handleNext();
       } else {
-        let errorMessage = 'Ошибка при удалении аккаунта. Проверьте данные.';
+        let errorMessage = 'Неверный пароль';
         const responseText = await response.text();
         try {
           const errorData = JSON.parse(responseText);
@@ -151,7 +151,16 @@ const ModalDeleteAccount = ({ open, handleClose, handleNext, goToSupport }) => {
                 onClick={toggleNewPasswordVisibility}
               />
             </div>
-            {error && <p className={styles.error_message}>{error}</p>}
+            {error && (
+              <div className={styles.error_container}>
+                <img
+                  src="/images/form/state-error.svg" 
+                  alt="Ошибка"
+                  className={styles.error_icon}
+                />
+                <p className={styles.error_message}>{error}</p>
+              </div>
+            )}
           </div>
 
           <FormCheckbox

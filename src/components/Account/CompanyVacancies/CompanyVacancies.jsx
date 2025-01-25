@@ -32,7 +32,7 @@ const CompanyVacancies = () => {
   const isLoading = useSelector((state) => state.vacancies.isLoading);
 
   useEffect(() => {
-    // dispatch(setModeStep("Все вакансии"));
+    dispatch(setModeStep("Все вакансии"));
     //Получаем массив вакансий из бэка и сохраняем в store 
     dispatch(getVacanciesListForEmployer([]));
     

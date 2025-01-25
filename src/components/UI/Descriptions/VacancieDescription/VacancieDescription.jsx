@@ -15,6 +15,7 @@ import {
 } from '@/store/API/vacanciesSlice';
 import { setIdForReaction, setIsRender } from '@/store/favPageSlice';
 import { useFindVacancyIdtoReaction } from '@/hooks/useFindVacancyIdtoReaction';
+import { linkHrefApplicantAboutEmployer, linkHrefApplicantChat } from '@/Links';
 
 const VacancieDescription = () => {
   const dispatch = useDispatch();
@@ -24,25 +25,21 @@ const VacancieDescription = () => {
     return state.accountUser.applicant;
   });
   const userResumeId = userData.resume_ids[0];
-  // const currentCardIndex = useSelector((state) => state.favPage.currentIndex);
-  const list = useSelector((state) => state.vacancies.vacanciesList);
+  // console.log(userResumeId);
   const isRender = useSelector((state) => state.favPage.isRender);
-  const reaction = useSelector((state) => state.reaction.reaction);
   const reactionList = useSelector((state) => state.reaction.reactionList);
-  console.log(reactionList);
-  // const isReaction = Boolean(reactionList.find(el => el.vacancy === data.id));
 
   const currentCardId = useSelector((state) => state.favPage.currentId);
 
   const currentVacancy = useSelector((state) => state.vacancies.vacancy);
-  // console.log(currentVacancy);
+  console.log(currentVacancy);
   const data = currentVacancy;
+  const currentReaction = reactionList.find((el) => el.vacancy === data.id);
   const [isReaction, setIsReaction] = useState(
-    // Boolean(reactionList.find((el) => el.vacancy === data.id))
-    false
+    Boolean(reactionList.find((el) => el.vacancy === data.id))
+    // false
   );
   useEffect(() => {
-    console.log(isReaction, 'карта', reactionList.length > 0);
     setIsReaction(Boolean(reactionList.find((el) => el.vacancy === data.id)));
   }, [currentCardId, dispatch, reactionList]);
 
@@ -71,12 +68,17 @@ const VacancieDescription = () => {
         <div className={styles.card__info__head}>
           <div className={styles.title}>
             <h3 className={styles.title__position}>{data.position}</h3>
-            <a className={styles.title__logo} href="#">
+            <a
+              className={styles.title__logo}
+              href={linkHrefApplicantAboutEmployer}
+            >
               <img
                 className={styles.title__logo__img}
-                // src={data? `${data.employer.logo}` : "/images/card/avatars_def/logo_def_company1.svg"}
-                src="/images/card/avatars_def/logo_def_company1.svg"
-                // src={`${data.employer.logo}`}
+                src={
+                  data && data.employer.logo !== null
+                    ? `${data.employer.logo}`
+                    : '/images/card/avatars_def/logo_def_company1.svg'
+                }
                 alt="logo"
               />
 
@@ -123,46 +125,76 @@ const VacancieDescription = () => {
         </div>
         <div className={styles.card__info__bottom}>
           {isReaction ? (
-            <div className={styles.card__info__bottom__reaction}>
-              <img
-                className={styles.card__info__bottom__reaction__icon}
-                src="/images/card/info.svg"
-              />
-              <p className={styles.card__info__bottom__reaction__txt}>
-                Вы откликнулись
-              </p>
-            </div>
+            <>
+              <div className={styles.card__info__bottom__reaction}>
+                <img
+                  className={styles.card__info__bottom__reaction__icon}
+                  src="/images/card/info.svg"
+                />
+                <p className={styles.card__info__bottom__reaction__txt}>
+                  Вы откликнулись
+                </p>
+              </div>
+              <div className={styles.card__info__bottom__btnblock}>
+                <button
+                  className={styles.card__info__bottom__btnblock__btn}
+                  // onClick={() => setCurrentChat(chat.id)}
+                >
+                  <a
+                    className={styles.card__info__bottom__btnblock__btn}
+                    href={linkHrefApplicantChat}
+                  >
+                    Перейти в чат
+                  </a>
+                </button>
+                <button
+                  className={styles.card__info__bottom__btnblock__like}
+                  onClick={() => hendleLike(data.id)}
+                >
+                  <img
+                    className={styles.card__info__bottom__btnblock__like__img}
+                    src={
+                      data.is_favorited
+                        ? '/images/card/hearts-fill.png'
+                        : '/images/card/heart.svg'
+                    }
+                    alt="like"
+                  />
+                </button>
+              </div>
+            </>
           ) : (
-            ''
+            <>
+              <div className={styles.card__info__bottom__btnblock}>
+                <button
+                  className={styles.card__info__bottom__btnblock__btn}
+                  onClick={() => hendleReaction(data.id)}
+                >
+                  Откликнуться
+                </button>
+                <button
+                  className={styles.card__info__bottom__btnblock__like}
+                  onClick={() => hendleLike(data.id)}
+                >
+                  <img
+                    className={styles.card__info__bottom__btnblock__like__img}
+                    src={
+                      data.is_favorited
+                        ? '/images/card/hearts-fill.png'
+                        : '/images/card/heart.svg'
+                    }
+                    alt="like"
+                  />
+                </button>
+                {showResponseModalAccount && (
+                  <ResponseModalForAccount
+                    onClose={() => setShowResponseModalAccount(false)}
+                    id={data.id}
+                  />
+                )}
+              </div>
+            </>
           )}
-          <div className={styles.card__info__bottom__btnblock}>
-            <button
-              className={styles.card__info__bottom__btnblock__btn}
-              onClick={() => hendleReaction(data.id)}
-            >
-              {isReaction ? 'Перейти в чат' : 'Откликнуться'}
-            </button>
-            <button
-              className={styles.card__info__bottom__btnblock__like}
-              onClick={() => hendleLike(data.id)}
-            >
-              <img
-                className={styles.card__info__bottom__btnblock__like__img}
-                src={
-                  data.is_favorited
-                    ? '/images/card/hearts-fill.png'
-                    : '/images/card/heart.svg'
-                }
-                alt="like"
-              />
-            </button>
-            {showResponseModalAccount && (
-              <ResponseModalForAccount
-                onClose={() => setShowResponseModalAccount(false)}
-                id={data.id}
-              />
-            )}
-          </div>
           <p className={styles.card__info__bottom__period}></p>
         </div>
       </div>

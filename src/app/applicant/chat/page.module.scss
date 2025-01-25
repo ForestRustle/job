@@ -14,7 +14,7 @@
     @include flex(row, space-between, center);
     width: 100%;
     @include _screenMobile {
-      // display: none;
+      margin: 32px 10px;
     }
   }
   .container {
@@ -22,21 +22,22 @@
     grid-template-columns: 31.61% 65.8%;
     gap: 32px;
     width: 100%;
-    .container__aside {
-      width: 392px;
-      height: fit-content;
-      @include _screenMobile {
-        display: flex;
-        @include flex(column, center, center);
-        // display: none;
-      }
+  }
+  .container__aside {
+    width: 392px;
+    height: fit-content;
+    @include _screenMobile {
+      display: flex;
+      @include flex(column, center, center);
+      width: 100%;
     }
-    .container__content {
-      width: 816px;
-      height: fit-content;
-      @include _screenMobile {
-        display: none;
-      }
+  }
+  .container__content {
+    width: 816px;
+    height: fit-content;
+    @include _screenMobile {
+      width: 100%;
+      
     }
   }
 }

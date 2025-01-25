@@ -31,6 +31,7 @@
   .companyName {
     font-size: 16px;
     color: $colorText;
+    font-weight: 500;
   }
 
   .status {
@@ -40,9 +41,18 @@
 
   .headerRight {
     a {
-      font-size: 16px;
-      color: rgb(0, 64, 227);
       text-decoration: underline;
+      @include font(16, $colorTextChangeInfo, 400);
+    }
+  }
+}
+@media screen and (max-width: 580px) {
+  .companyName {
+    font-size: 14px;
+  }
+  .headerRight {
+    a {
+      font-size: 14px;
     }
   }
 }
