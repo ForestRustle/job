@@ -21,7 +21,7 @@ import {
 import { postAutorizationData } from '@/store/API/autorizationAndRegistrationSlice';
 import { useCookie } from '@/hooks/useCookie';
 import ErrorBackendMessage from '@/components/UI/ErrorBackendMessage/ErrorBackendMessage';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import {
   getApplicantData,
   getEmployerData,
@@ -32,6 +32,7 @@ import { linkHrefResumes, linkHrefVacancies } from '@/Links';
 const ModalLogIn = ({ open }) => {
   usePreventScroll(open);
   const router = useRouter();
+  const pathname = usePathname();
   const [showPasswordRecovery, setShowPasswordRecovery] = useState(false);
 
   const responseErrors = useSelector(
@@ -204,25 +205,31 @@ const ModalLogIn = ({ open }) => {
           if (!response.error) {
             dispatch(switchToAutorization());
             dispatch(hideModalLog());
-            dispatch(getEmployerData(useUserId('access_token')))
-              .then((employerResponse) => {
-                if (employerResponse) {
-                  router.push(linkHrefResumes);
-                }
-              })
-              .catch((error) => {
-                console.log('Ошибка получения данных работодателя:', error);
-              });
             dispatch(getApplicantData(useUserId('access_token')))
               .then((applicantResponse) => {
-                if (applicantResponse) {
-                  router.push(linkHrefVacancies);
+                if (!applicantResponse.error) {
+                  if (!pathname.includes('vacancies')) {
+                    router.push(linkHrefVacancies);
+                  }
                 }
               })
               .catch((error) => {
-                console.log('Ошибка получения данных соискателя:', error);
+                // router.push(linkHrefVacancies);
+                console.log(error);
               });
           }
+          dispatch(getEmployerData(useUserId('access_token')))
+            .then((employerResponse) => {
+              if (!employerResponse.error) {
+                if (!pathname.includes('resumes')) {
+                  router.push(linkHrefResumes);
+                }
+              }
+            })
+            .catch((error) => {
+              // router.push(linkHrefVacancies);
+              console.log(error);
+            });
         })
         .catch((error) => {
           const errorMessage = error.message || 'An error occurred';
