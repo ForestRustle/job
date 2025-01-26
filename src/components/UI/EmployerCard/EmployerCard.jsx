@@ -1,39 +1,29 @@
-'use client';
+"use client";
 
-import React, { useEffect, useState } from 'react';
-import { useSelector, useDispatch } from 'react-redux';
-import styles from './EmployerCard.module.scss';
-import {
-  setCurrentId,
-  setCurrentIndex,
-  setIsRender,
-} from '@/store/favPageSlice';
+import React, { useEffect, useState } from "react";
+import { useSelector, useDispatch } from "react-redux";
+import styles from "./EmployerCard.module.scss";
+import { setCurrentId, setIsRender } from "@/store/favPageSlice";
 import {
   deleteVacancyFromApplicantFavorite,
   postVacancyToApplicantFavorite,
-} from '@/store/API/vacanciesSlice';
+} from "@/store/API/vacanciesSlice";
 import {
   getMonthString,
   getYearString,
-} from '@/helpers/ageAndMonthCalculaiter';
+} from "@/helpers/ageAndMonthCalculaiter";
 
 const EmployerCard = (props) => {
   const dispatch = useDispatch();
-  const currentCardIndex = useSelector((state) => state.favPage.currentIndex);
-  const isRender = useSelector((state) => state.favPage.isRender);
-
+  const currentCardId = useSelector((state) => state.favPage.currentId);
   const data = props.item;
-  console.log(data);
-  const index = props.index;
+  // console.log(data);
+  const id = data.id;
   const onOptionClick = props.onOptionClick;
 
-  // useEffect(() => {
-  //   console.log("dispatch!");
-  // }, [isRender]);
-
-  const hendleClick = (index, id, e) => {
-    e.stopPropagation();
-    dispatch(setCurrentIndex(index));
+  const hendleClick = (id) => {
+    // e.stopPropagation();
+    // dispatch(setCurrentIndex(index));
     dispatch(setCurrentId(id));
     if (onOptionClick) onOptionClick();
   };
@@ -52,16 +42,20 @@ const EmployerCard = (props) => {
   return (
     <div
       className={`${styles.card} ${
-        currentCardIndex === index ? styles.card_active : ''
+        currentCardId === id ? styles.card_active : ""
       }`}
-      onClick={(e) => hendleClick(index, data.id, e)}
+      onClick={(e) => hendleClick(id)}
     >
       <div className={styles.card__header}>
         <div className={styles.card__header__logo}>
           <img
             className={styles.card__header__logo__img}
-            // src={data? `${data.employer.logo}` : "/images/card/avatars_def/logo_def_company1.svg"}
-            src="/images/card/avatars_def/logo_def_company1.svg"
+            src={
+              data && data.employer.logo !== null
+                ? `${data.employer.logo}`
+                : "/images/card/avatars_def/logo_def_company1.svg"
+            }
+            // src="/images/card/avatars_def/logo_def_company1.svg"
             alt="logo"
           />
           <p className={styles.card__header__logo__title}>
@@ -77,8 +71,8 @@ const EmployerCard = (props) => {
             alt="like"
             src={
               data.is_favorited
-                ? '/images/card/hearts-fill.png'
-                : '/images/card/heart.svg'
+                ? "/images/card/hearts-fill.png"
+                : "/images/card/heart.svg"
             }
           />
         </button>
@@ -93,7 +87,7 @@ const EmployerCard = (props) => {
           />
           <p className={styles.card__data__title}>
             {data.city}
-            {data.remote_is_available ? ', можно удалённо' : ''}
+            {data.remote_is_available ? ", можно удалённо" : ""}
           </p>
         </div>
         <div className={styles.card__data__exp}>
@@ -104,7 +98,7 @@ const EmployerCard = (props) => {
           />
           <p className={styles.card__data__title}>
             {data.no_experience
-              ? 'нет опыта'
+              ? "нет опыта"
               : `${data.experience_from}-${data.experience_to} ${getYearString(
                   data.experience_to
                 )}`}
@@ -113,8 +107,8 @@ const EmployerCard = (props) => {
       </div>
       <h2 className={styles.card__salary}>
         {data.salary_to && data.salary_from
-          ? `${data.salary_to} - ${data.salary_from} ₽`
-          : '₽ по договоренности'}
+          ? `${data.salary_from} ₽ - ${data.salary_to}`
+          : "₽ по договоренности"}
       </h2>
     </div>
   );
