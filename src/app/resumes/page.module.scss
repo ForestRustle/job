@@ -91,13 +91,28 @@
         border-radius: 10px;
         background: $colorBackgroundForm;
         // @include _screenMobile {}
+        .content__empty__message {
+          width: 630px;
+          height: 43px;
+          border-bottom: 1px solid $colorInputBorderActive;
+          .content__empty__message__txt {
+            width: 630px;
+            height: 23px;
+            margin-bottom: 20px;
+            @include font(18px, $colorTextUnactive, 400);
+            line-height: 23.4px;
+            text-align: center;
+            text-underline-position: from-font;
+            text-decoration-skip-ink: none;
+          }
+        }
         .content__empty__box {
           width: 630px;
           height: 85px;
           display: flex;
           @include flex(column, flex-start, center);
           gap: 20px;
-          border-bottom: 1px solid #5c75ce;
+          border-bottom: 1px solid $colorInputBorderActive;
           .content__empty__box__title {
             width: 630px;
             height: 24px;

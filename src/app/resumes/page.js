@@ -20,10 +20,9 @@ import BackButton from "@/components/UI/BackButton/BackButton";
 
 export default function SearchResume() {
   const dispatch = useDispatch();
-
   useEffect(() => {
-    dispatch(getReactionList());
     dispatch(getResumeList({}));
+    dispatch(getReactionList());
     // dispatch(getResumeDetailById(currentCardId));
   }, []);
 
@@ -53,17 +52,16 @@ export default function SearchResume() {
   //   }
   // }, [useCookie('user_mode'), useCookie('access_token')]);
 
-  // !запрос первой карты
   const resumeList = useSelector((state) => state.resume.resumeList.results);
   const idResume = useSelector((state) => state.resume.resume.id);
-  useEffect(() => {
-    if (resumeList.length > 0 && !idResume && resumeList[0].id) {
-      const id = resumeList[0].id;
-      // dispatch(setCurrentId(id));
-      console.log(id);
-      dispatch(getResumeDetailById(id));
-    }
-  }, [resumeList, idResume]);
+  // !запрос первой карты
+  // useEffect(() => {
+  //   if (resumeList.length > 0 && !idResume && resumeList[0].id) {
+  //     const id = resumeList[0].id;
+  //     console.log(id);
+  //     dispatch(getResumeDetailById(id));
+  //   }
+  // }, [resumeList, idResume]);
 
   const data = resumeList.length > 0 ? resumeList : [];
   const goBack = () => {
@@ -150,38 +148,45 @@ export default function SearchResume() {
                         resumeList.map((item) => {
                           return <ApplicantCard item={item} key={item.id} />;
                         })
-                      ) : (
-                        <div className={styles.aside__empty}>
-                          <img
-                            className={styles.aside__empty__img}
-                            src="/images/card/empty_file.svg"
-                            alt="empty-file"
-                          />
-                        </div>
+                      ) : (""
+                        // <div className={styles.aside__empty}>
+                        //   <img
+                        //     className={styles.aside__empty__img}
+                        //     src="/images/card/empty_file.svg"
+                        //     alt="empty-file"
+                        //   />
+                        // </div>
                       )}
                     </>
                   )}
                 </aside>
                 <div className={styles.content}>
-                  {isLoading || !idResume ? (
+                  {isLoading ? (
                     <ResumeDescriptionSkeleton />
                   ) : (
+                    !idResume ? (
+                      <div className={styles.content__empty}>
+                      <div className={styles.content__empty__message}>
+                       <p className={styles.content__empty__message__txt}>Выберите резюме, чтобы увидеть больше деталей</p>
+                      </div>
+                    </div>) : (
                     <>
                       {data.length > 0 ? (
                         <ResumeDescription />
-                      ) : (
-                        <div className={styles.content__empty}>
-                          <div className={styles.content__empty__box}>
-                            <p className={styles.content__empty__box__title}>
-                              По вашему запросу ничего не найдено
-                            </p>
-                            <p className={styles.content__empty__box__txt}>
-                              Попробуйте изменить параметры поиска{" "}
-                            </p>
-                          </div>
-                        </div>
+                      ) : ( ""
+                        // <div className={styles.content__empty}>
+                        //   <div className={styles.content__empty__box}>
+                        //     <p className={styles.content__empty__box__title}>
+                        //       По вашему запросу ничего не найдено
+                        //     </p>
+                        //     <p className={styles.content__empty__box__txt}>
+                        //       Попробуйте изменить параметры поиска{" "}
+                        //     </p>
+                        //   </div>
+                        // </div>
                       )}
                     </>
+                    )
                   )}
                 </div>
               </div>
