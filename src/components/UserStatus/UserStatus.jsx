@@ -110,15 +110,23 @@ const UserStatus = ({ isMobile, isAsideVisible, onGoBack }) => {
 
           <img src={profileImage} alt="profile" className={styles.logo} />
         </div>
-        <div className={styles.statusContainer}>
-          <p className={styles.companyName}>
-            {isEmployerChat
-              ? chatPartner?.company_name || "Компания"
-              : chatPartner?.first_name && chatPartner?.last_name
-              ? `${chatPartner.first_name} ${chatPartner.last_name}`
-              : "Пользователь"}
-          </p>
-          <p className={styles.status}>Онлайн</p>
+        <div className={styles.vacansieName}>
+          <div className={styles.statusContainer}>
+            <p className={styles.companyName}>
+              {isEmployerChat
+                ? chatPartner?.company_name || "Компания"
+                : chatPartner?.first_name && chatPartner?.last_name
+                ? `${chatPartner.first_name} ${chatPartner.last_name}`
+                : "Пользователь"}
+            </p>
+            <p className={styles.status}>Онлайн</p>
+          </div>
+          {/* <div className={styles.vacansieLinkContainer}>
+            <span>Вакансия</span>
+            <div>
+              <a href="">vacansie</a>
+            </div>
+          </div> */}
         </div>
       </div>
       <div className={styles.headerRight}>
@@ -129,6 +137,10 @@ const UserStatus = ({ isMobile, isAsideVisible, onGoBack }) => {
           <Link href={linkHrefApplicantAccount}>Резюме</Link>
         )}
       </div>
+      {/* <div>
+        <div>Вакансия</div>
+        <div></div>
+      </div> */}
     </div>
   );
 };
