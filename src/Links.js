@@ -110,6 +110,9 @@ class EmployerUrls extends UrlBuilder {
   get chat() {
     return this.createPath('chat');
   }
+  get resume() {
+    return this.createPath('chat/resume');
+  }
   get editVacancy() {
     return this.createPath('account/vacancy/edit');
   }
@@ -143,6 +146,7 @@ export const {
   createVacancy: linkHrefCreateVacancy,
   account: linkHrefEmployerAccount,
   chat: linkHrefEmployerChat,
+  resume: linkHrefEmployerChatResume,
   editVacancy: linkHrefEditVacancy,
   vacancy: linkHrefAccountVacancy,
 } = employerUrls;
