@@ -1,5 +1,5 @@
-@import '@/template';
-@import '@/variables';
+@import "@/template";
+@import "@/variables";
 
 .card {
   width: 710px;
@@ -247,6 +247,7 @@
           line-height: 28.8px;
           text-align: left;
           @include _screenMobile {
+            height: 24px;
             font-size: 20px;
             line-height: 24px;
           }
@@ -436,6 +437,10 @@
         // text-underline-position: from-font;
         // text-decoration-skip-ink: none;
         text-decoration: none;
+        @include _screenMobile {
+          width: fit-content;
+          height: 17px;
+        }
       }
     }
   }
