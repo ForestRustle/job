@@ -29,9 +29,8 @@ export default function SearchVacancy() {
     (state) => state.filter.visibleMobileFilter
   );
   const [showResponseModal, setShowResponseModal] = useState(false);
-  const isRender = useSelector((state) => state.favPage.isRender);
+  // const isRender = useSelector((state) => state.favPage.isRender);
   const isLoading = useSelector((state) => state.vacancies.isLoading);
-  // const isLoading = true;
   const currentCardId = useSelector((state) => state.favPage.currentId);
   const n = 5;
   //const { isMobile } = useResponsiveLayout();
@@ -55,7 +54,7 @@ export default function SearchVacancy() {
     // Получаем все вакансии
     dispatch(getVacanciesListForApplicant());
     // Получаем развёрнутые данные вакансии
-    dispatch(getVacancyForApplicant(currentCardId));
+    // dispatch(getVacancyForApplicant(currentCardId));
   }, []);
 
   useEffect(() => {
@@ -65,11 +64,11 @@ export default function SearchVacancy() {
 
   // !запрос первой карты
   const list = useSelector((state) => state.vacancies.vacanciesList);
-  useEffect(() => {
-    if (list.length > 0) {
-      dispatch(getVacancyForApplicant(list[0].id));
-    }
-  }, [list]);
+  // useEffect(() => {
+  //   if (list.length > 0) {
+  //     dispatch(getVacancyForApplicant(list[0].id));
+  //   }
+  // }, [list]);
 
   const vacanciesList = useSelector((state) => state.vacancies.vacanciesList);
 
@@ -141,7 +140,7 @@ export default function SearchVacancy() {
                           return (
                             <EmployerCard
                               key={item.id}
-                              index={index}
+                              // index={index}
                               item={item}
                               onOptionClick={() => setAsideVisible(false)}
                             />
@@ -168,7 +167,7 @@ export default function SearchVacancy() {
                           return (
                             <EmployerCard
                               key={item.id}
-                              index={index}
+                              // index={index}
                               item={item}                          
                             />
                           );
@@ -183,7 +182,7 @@ export default function SearchVacancy() {
                 <VacancyDescriptionSkeleton />
               ) : (
                 <>
-                  {data.length > 0 ? (
+                  {data.length > 0 && currentCardId !== null ? (
                     <>
                       <VacancieDescription
                         addBackLink={() =>
@@ -196,7 +195,11 @@ export default function SearchVacancy() {
                       />
                     </>
                   ) : (
-                    ''
+                    <div className={styles.content__empty}>
+                      <div className={styles.content__empty__message}>
+                       <p className={styles.content__empty__message__txt}>Выберите вакансию, чтобы увидеть больше деталей</p>
+                      </div>
+                    </div>
                   )}
                 </>
               )}
@@ -209,12 +212,3 @@ export default function SearchVacancy() {
     </>
   );
 }
-
-            {/* <button onClick={() => setShowResponseModal(true)}>
-          SearchVacancy
-        </button>
-        {showResponseModal && (
-          <ResponseModalForEmployer
-            onClose={() => setShowResponseModal(false)}
-          />
-        )} */}

@@ -136,13 +136,16 @@ import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import BurgerMenu from "../Header/BurgerMenu/BurgerMenu";
 import styles from "./Icons.module.scss";
+import { setCurrentId } from "@/store/favPageSlice";
 
 const Icons = ({ selectedMode, isMobile = false }) => {
   const dispatch = useDispatch();
   const isBurgerMenuOpen = useSelector(
     (state) => state.header.isBurgerMenuOpen
   );
-
+  const hendleFavCleanId = () => {
+    dispatch(setCurrentId(null));
+  }
   const pathname = usePathname();
 
   const isEmployerPage = pathname.includes("employer");
@@ -212,6 +215,7 @@ const Icons = ({ selectedMode, isMobile = false }) => {
             >
               <img
                 className={styles.btn__item}
+                onClick={() => hendleFavCleanId()}
                 src={
                   activeIcon.fav
                     ? "/images/header/fav_active.svg"

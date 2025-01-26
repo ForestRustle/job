@@ -19,21 +19,23 @@ import {
 
 const EmployerCard = (props) => {
   const dispatch = useDispatch();
-  const currentCardIndex = useSelector((state) => state.favPage.currentIndex);
+  const currentCardId = useSelector((state) => state.favPage.currentId);
+  // const currentCardIndex = useSelector((state) => state.favPage.currentIndex);
   const isRender = useSelector((state) => state.favPage.isRender);
 
   const data = props.item;
-  console.log(data);
-  const index = props.index;
+  // console.log(data);
+  // const index = props.index;
+  const id = data.id;
   const onOptionClick = props.onOptionClick;
 
   // useEffect(() => {
   //   console.log("dispatch!");
   // }, [isRender]);
 
-  const hendleClick = (index, id, e) => {
-    e.stopPropagation();
-    dispatch(setCurrentIndex(index));
+  const hendleClick = (id) => {
+    // e.stopPropagation();
+    // dispatch(setCurrentIndex(index));
     dispatch(setCurrentId(id));
     if (onOptionClick) onOptionClick();
   };
@@ -52,9 +54,9 @@ const EmployerCard = (props) => {
   return (
     <div
       className={`${styles.card} ${
-        currentCardIndex === index ? styles.card_active : ''
+        currentCardId === id ? styles.card_active : ''
       }`}
-      onClick={(e) => hendleClick(index, data.id, e)}
+      onClick={(e) => hendleClick(id)}
     >
       <div className={styles.card__header}>
         <div className={styles.card__header__logo}>
