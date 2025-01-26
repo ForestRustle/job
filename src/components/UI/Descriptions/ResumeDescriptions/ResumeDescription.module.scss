@@ -1,5 +1,5 @@
-@import '@/template';
-@import '@/variables';
+@import "@/template";
+@import "@/variables";
 
 .card {
   width: 710px;
@@ -123,23 +123,6 @@
           }
         }
       }
-      // .card__info__btn {
-      //   all: unset;
-      //   width: 224px;
-      //   height: 46px;
-      //   padding: 12px 24px;
-      //   border-radius: 10px;
-      //   background: $colorButtonDark;
-      //   @include font(20px, $colorTextLight, 400);
-      //   line-height: 24px;
-      //   text-align: center;
-      //   @include _screenMobile {
-      //     width: 320px;
-      //     height: 46px;
-      //     font-size: 18px;
-      //     line-height: 21.6px;
-      //   }
-      // }
     }
     .card__info__bottom {
       width: 646px;
@@ -207,23 +190,6 @@
             line-height: 21.6px;
           }
         }
-        //   .card__info__bottom__btnblock__like {
-        //     all: unset;
-        //     width: 46px;
-        //     height: 46px;
-        //     display: flex;
-        //     align-items: center;
-        //     justify-content: center;
-        //     //  padding: 11px;
-        //     border-radius: 10px;
-        //     background: $colorItemOnHover;
-        //     .card__info__bottom__btnblock__like__img {
-        //       width: 24px;
-        //       height: 24px;
-        //       // padding: 3px 1px 2px 1px;
-        //       cursor: pointer;
-        //     }
-        //   }
       }
       .card__info__bottom__period {
         width: 100%;
@@ -281,6 +247,7 @@
           line-height: 28.8px;
           text-align: left;
           @include _screenMobile {
+            height: 24px;
             font-size: 20px;
             line-height: 24px;
           }
@@ -434,6 +401,7 @@
                   width: 225px;
                   font-size: 16px;
                   line-height: 22.4px;
+                  word-break: break-all;
                 }
               }
             }
@@ -444,15 +412,17 @@
             @include font(18px, $colorText, 400);
             line-height: 25.2px;
             text-align: left;
-            text-align: left;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
             @include _screenMobile {
               width: 225px;
-              height: 22px;
+              height: fit-content;
+              min-height: 22px;
               font-size: 16px;
               line-height: 22.4px;
+              white-space: wrap;
+              // word-break: break-all;
             }
           }
         }
@@ -467,6 +437,10 @@
         // text-underline-position: from-font;
         // text-decoration-skip-ink: none;
         text-decoration: none;
+        @include _screenMobile {
+          width: fit-content;
+          height: 17px;
+        }
       }
     }
   }
