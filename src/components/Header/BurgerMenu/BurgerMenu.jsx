@@ -14,6 +14,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useDispatch } from 'react-redux';
 import styles from './BurgerMenu.module.scss';
 import { switchToFalseKeys } from '@/store/API/autorizationAndRegistrationSlice';
+import { useRemoveAllCookies } from '@/hooks/useRemoveAllCookie';
 
 const BurgerMenu = () => {
   const pathname = usePathname();
@@ -53,6 +54,7 @@ const BurgerMenu = () => {
       Cookies.remove('refresh_token');
       dispatch(disableAutorization());
       dispatch(switchToFalseKeys());
+      useRemoveAllCookies();
     }
     if (isEmployerAuthorizate) {
       if (item === 'Вакансии компании') step = 1;

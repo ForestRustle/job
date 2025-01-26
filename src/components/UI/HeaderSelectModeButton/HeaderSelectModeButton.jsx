@@ -10,6 +10,7 @@ import styles from './HeaderSelectModeButton.module.scss';
 import { showModalLog } from '@/store/modalSlice';
 import ErrorSupport from '../ErrorSupport/ErrorSupport';
 import LoginNotification from '../LoginNotification/LoginNotification';
+import { useRemoveAllCookies } from '@/hooks/useRemoveAllCookie';
 
 function HeaderSelectModeButton({
   className,
@@ -65,6 +66,7 @@ function HeaderSelectModeButton({
       Cookies.remove('access_token');
       Cookies.remove('refresh_token');
       Cookies.remove('user_mode');
+      useRemoveAllCookies();
       dispatch(switchToFalseKeys());
     }
     if (selectedItem === modes[1].label) {
@@ -74,6 +76,7 @@ function HeaderSelectModeButton({
       Cookies.remove('access_token');
       Cookies.remove('refresh_token');
       Cookies.remove('user_mode');
+      useRemoveAllCookies();
       dispatch(switchToFalseKeys());
     }
   };
