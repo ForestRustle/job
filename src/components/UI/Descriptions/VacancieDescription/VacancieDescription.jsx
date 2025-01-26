@@ -24,21 +24,20 @@ const VacancieDescription = () => {
   const userData = useSelector((state) => {
     return state.accountUser.applicant;
   });
-  const userResumeId = userData.resume_ids[0];
-  // console.log(userResumeId);
-  const isRender = useSelector((state) => state.favPage.isRender);
-  const reactionList = useSelector((state) => state.reaction.reactionList);
-
-  const currentCardId = useSelector((state) => state.favPage.currentId);
-
   const currentVacancy = useSelector((state) => state.vacancies.vacancy);
-  console.log(currentVacancy);
+  const currentCardId = useSelector((state) => state.favPage.currentId);
+  const reactionList = useSelector((state) => state.reaction.reactionList);
   const data = currentVacancy;
-  const currentReaction = reactionList.find((el) => el.vacancy === data.id);
+  // const userResumeId = userData.resume_ids[0];
+  // console.log(userResumeId);
+  // const currentReaction = reactionList.find((el) => el.vacancy === data.id);
   const [isReaction, setIsReaction] = useState(
     Boolean(reactionList.find((el) => el.vacancy === data.id))
     // false
   );
+  useEffect(() => {
+    console.log(currentVacancy);
+  }, [currentCardId])
   useEffect(() => {
     setIsReaction(Boolean(reactionList.find((el) => el.vacancy === data.id)));
   }, [currentCardId, dispatch, reactionList]);
@@ -47,8 +46,8 @@ const VacancieDescription = () => {
   //   console.log('dispatch!');
   // }, [isRender]);
 
-  const hendleLike = (id) => {
-    // e.stopPropagation();
+  const hendleLike = (id, e) => {
+    e.stopPropagation();
     if (data.is_favorited === true) {
       dispatch(deleteVacancyFromApplicantFavorite(id));
       setIsRender();
@@ -149,7 +148,7 @@ const VacancieDescription = () => {
                 </button>
                 <button
                   className={styles.card__info__bottom__btnblock__like}
-                  onClick={() => hendleLike(data.id)}
+                  onClick={(e) => hendleLike(data.id, e)}
                 >
                   <img
                     className={styles.card__info__bottom__btnblock__like__img}
@@ -174,7 +173,7 @@ const VacancieDescription = () => {
                 </button>
                 <button
                   className={styles.card__info__bottom__btnblock__like}
-                  onClick={() => hendleLike(data.id)}
+                  onClick={(e) => hendleLike(data.id, e)}
                 >
                   <img
                     className={styles.card__info__bottom__btnblock__like__img}

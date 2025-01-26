@@ -31,14 +31,14 @@ export default function Favorites() {
 
   // !запрос первой карты
   const list = useSelector((state) => state.vacancies.vacanciesList);
-  useEffect(() => {
-    if (list.length > 0) {
-      const favoriteVacancies = list.filter(
-        (vacancy) => vacancy.is_favorited === true
-      );
-      dispatch(getVacancyForApplicant(favoriteVacancies[0].id));
-    }
-  }, [list]);
+  // useEffect(() => {
+  //   if (list.length > 0) {
+  //     const favoriteVacancies = list.filter(
+  //       (vacancy) => vacancy.is_favorited === true
+  //     );
+  //     dispatch(getVacancyForApplicant(favoriteVacancies[0].id));
+  //   }
+  // }, [list]);
 
   const data = vacanciesList.length > 0 ? vacanciesList : [];
 
