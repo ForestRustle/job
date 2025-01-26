@@ -132,6 +132,20 @@ const GeneralInfo = ({ id_vacancy }) => {
         };
       }
     });
+    // if (name === 'remote_is_available' && checkBox) {
+    //   setFormData((prevFormData) => ({
+    //     ...prevFormData,
+    //     city: null,
+    //     address: null,
+    //   }));
+    // }
+    if (name === 'no_experience' && checkBox) {
+      setFormData((prevFormData) => ({
+        ...prevFormData,
+        experience_from: null,
+        experience_to: null,
+      }));
+    }
     setCheckboxValue((prev) => {
       const currentValues = Array.isArray(prev[name]) ? prev[name] : [];
       const updatedValues = currentValues.includes(value)
