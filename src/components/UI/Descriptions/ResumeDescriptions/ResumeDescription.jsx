@@ -53,11 +53,11 @@ const ResumeDescription = () => {
   const workFormat = () => {
     if (data.work_format.length <= 0) return 'любой формат';
     else return format(data.work_format);
-    if (!data || !data.work_format || data.work_format.length <= 0) {
-      return 'любой формат';
-    } else {
-      return format(data.work_format);
-    }
+    // if (!data || !data.work_format || data.work_format.length <= 0) {
+    //   return 'любой формат';
+    // } else {
+    //   return format(data.work_format);
+    // }
   };
 
   // Проверяем выбран ли график работы и возвращаем строку с ответом
@@ -220,8 +220,8 @@ const ResumeDescription = () => {
                         >
                           Достижения
                         </p>
-                        <p className={styles.smallBox__content__}>
-                          {item.achievements}
+                        <p className={styles.smallBox__content__exp__main__txt}>
+                        {item.achievements}
                         </p>
                       </div>
                     ) : (
@@ -347,8 +347,8 @@ const ResumeDescription = () => {
                 </p>
                 <a
                   className={styles.smallBox__link}
-                  // href="#"
-                   href={item.portfolio_link}
+                  href="#"
+                  //  href={item.portfolio_link}
                   //  href={item.portfolio_file}
                 >
                   Ссылка на портфолио
