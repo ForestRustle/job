@@ -29,7 +29,6 @@ export default function SearchVacancy() {
     (state) => state.filter.visibleMobileFilter
   );
   const [showResponseModal, setShowResponseModal] = useState(false);
-  // const isRender = useSelector((state) => state.favPage.isRender);
   const isLoading = useSelector((state) => state.vacancies.isLoading);
   const currentCardId = useSelector((state) => state.favPage.currentId);
   const n = 5;
@@ -71,12 +70,7 @@ export default function SearchVacancy() {
   // }, [list]);
 
   const vacanciesList = useSelector((state) => state.vacancies.vacanciesList);
-
   const data = vacanciesList.length > 0 ? vacanciesList : [];
-
-  // useEffect(() => {
-  //   console.log(vacanciesList);
-  // }, [isRender]);
 
   return (
     <>

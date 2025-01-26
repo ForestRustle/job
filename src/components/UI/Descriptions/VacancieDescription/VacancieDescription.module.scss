@@ -14,7 +14,7 @@
   @include _screenMobile {
     width: 360px;
     height: fit-content;
-    padding: 0px 20px;
+    // padding: 0px 20px;
     display: flex;
     @include flex(column, flex-start, center);
     gap: 28px;
@@ -26,7 +26,7 @@
     display: flex;
     flex-direction: column;
     gap: 32px;
-    padding-bottom: 24px;
+    // padding-bottom: 24px;
     @include _screenMobile {
       width: 320px;
       // height: 290px;
@@ -61,6 +61,7 @@
         .title__position {
           width: 405px;
           height: 36px;
+          // height: fit-content;
           @include font(30px, $colorText, 500);
           line-height: 36px;
           letter-spacing: 0.02em;
@@ -71,6 +72,7 @@
           @include _screenMobile {
             width: 320px;
             height: 26px;
+            // height: fit-content;
             @include font(22px, $colorText, 500);
             line-height: 26.4px;
             text-align: left;
@@ -104,6 +106,7 @@
             overflow: hidden;
             text-overflow: ellipsis;
             @include _screenMobile {
+              height: 22px;
               @include font(18px, $colorText, 400);
               line-height: 21.6px;
               text-align: left;
@@ -162,7 +165,7 @@
       gap: 24px;
       @include _screenMobile {
         width: 320px;
-        height: 70px;
+        height: fit-content;
         display: flex;
         @include flex(column, flex-start, flex-start);
         gap: 24px;
@@ -239,6 +242,8 @@
         width: 100%;
         height: 0;
         border: 1px solid $colorItemBorder;
+        margin: 0;
+        padding: 0;
       }
     }
   }
@@ -306,6 +311,7 @@
           line-height: 28.8px;
           text-align: left;
           @include _screenMobile {
+            height: 24px;
             @include font(20px, $colorText, 500);
             line-height: 24px;
             text-align: left;
@@ -367,9 +373,10 @@
             @include _screenMobile {
               // width: 225px;
               width: fit-content;
-              height: 22px;
+              height: fit-content;
+              white-space: wrap;
               // gap: 16px;
-              @include font(16px, $colorTextUnactive, 400);
+              @include font(16px, $colorText, 400);
               line-height: 22.4px;
             }
           }
@@ -411,6 +418,10 @@
           @include font(24px, $colorText, 500);
           line-height: 28.8px;
           text-align: left;
+          @include _screenMobile {
+            height: 24px;
+            @include font(20px, $colorText, 500);
+          }
         }
         .bigBox__header__period {
           width: 100%;
