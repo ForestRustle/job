@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import styles from './Security.module.scss';
 import FormPassword from '@/components/UI/Form/FormPassword/FormPassword';
 import Notification from '@/components/UI/Notification/Notification';
@@ -6,14 +6,29 @@ import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 import { useCookie } from '@/hooks/useCookie';
 
 const Security = () => {
+  // Состояния для паролей
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [errors, setErrors] = useState([]);
   const [isChangingPassword, setIsChangingPassword] = useState(false);
   const [showNotification, setShowNotification] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
-
+  // Ключи для сброса компонентов FormPassword
+  const [currentPasswordKey, setCurrentPasswordKey] = useState(0);
+  const [newPasswordKey, setNewPasswordKey] = useState(0);
+  
   const accessToken = useCookie('access_token');
+
+  // Сброс всех состояний
+  const resetForm = () => {
+    setCurrentPassword('');
+    setNewPassword('');
+    setIsChangingPassword(false);
+    setErrors([]);
+    // Инкрементируем ключи для полного сброса компонентов FormPassword
+    setCurrentPasswordKey(prev => prev + 1);
+    setNewPasswordKey(prev => prev + 1);
+  };
 
   const validateNewPassword = (password) => {
     const validationErrors = [];
@@ -62,17 +77,17 @@ const Security = () => {
       });
 
       const data = await response.json();
-
+      
       if (!response.ok) {
         throw new Error(data.error || 'Неверный текущий пароль');
       }
 
-      // Успешное изменение пароля
-      setCurrentPassword('');
-      setNewPassword('');
-      setIsChangingPassword(false);
+      resetForm();
       setShowNotification(true);
-      setErrors([]);
+      
+      setTimeout(() => {
+        setShowNotification(false);
+      }, 3000);
 
     } catch (error) {
       setErrors([error.message]);
@@ -96,10 +111,10 @@ const Security = () => {
           />
         </div>
       )}
-
       <div className={styles.formGroup}>
         <div className={styles.inputContainer}>
           <FormPassword
+            key={currentPasswordKey} // Добавляем ключ для полного сброса компонента
             value={currentPassword}
             label={'Текущий пароль'}
             id="currentPassword"
@@ -110,20 +125,21 @@ const Security = () => {
             className={styles.input}
             disabled={!isChangingPassword}
           />
-          {!isChangingPassword && (
-            <button
-              className={styles.changePasswordButton}
-              onClick={handleChangePasswordClick}
-            >
-              Изменить пароль
-            </button>
-          )}
+        
+        {!isChangingPassword && (
+          <button
+            className={styles.changePasswordButton}
+            onClick={handleChangePasswordClick}
+          >
+            Изменить пароль
+          </button>
+        )}
         </div>
-
         {isChangingPassword && (
           <>
             <div className={styles.formGroup}>
               <FormPassword
+                key={newPasswordKey} // Добавляем ключ для полного сброса компонента
                 value={newPassword}
                 label="Новый пароль"
                 id="newPassword"
@@ -133,7 +149,6 @@ const Security = () => {
                 className={styles.input}
               />
             </div>
-
             {errors.length > 0 && (
               <div className={styles.errorMessage}>
                 {errors.map((error, index) => (
