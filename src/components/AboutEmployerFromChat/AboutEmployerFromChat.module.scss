@@ -96,7 +96,8 @@
 @media screen and (max-width: 580px) {
   .grid {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 0px;
+    max-width: 100%;
   }
   .header .logoContainer,
   .divider,
@@ -115,12 +116,13 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    margin: 16px 0;
+    margin: 16px 0 30px 0;
+    width: 100%;
   }
   .mobileLogo {
     display: block;
-    width: 320px;
-    max-width: 100%;
+    margin-bottom: 27px;
+    width: 100%;
     .logoContainer {
       display: flex;
       align-items: center;
@@ -134,19 +136,37 @@
 
   .sidebarContent,
   .mainContent {
-    width: 320px;
-    max-width: 100%;
+    width: 100%;
+    margin: 0 auto;
     padding: 16px;
+  }
+  .mainContent {
+    background-color: transparent;
   }
   .sidebarContent {
     box-shadow: -1px 1px 20px 0px rgba(92, 117, 206, 0.15);
   }
   .paragraph {
     font-size: 16px;
+    font-weight: 400;
+    line-height: 1.4;
     margin-top: 0;
     padding: 0;
   }
+  .heading,
+  .paragraph2 {
+    font-size: 14px;
+
+    line-height: 1.2;
+  }
+  .heading {
+    font-weight: 500;
+  }
+  .paragraph2 {
+    font-weight: 400;
+  }
   .sidebar {
     height: auto;
+    width: 100%;
   }
 }
