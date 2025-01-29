@@ -1,64 +1,71 @@
-import { useCookie } from "@/hooks/useCookie";
-import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import { path } from "./path";
-import { useFormateTaxNumber } from "@/hooks/useFormateTaxNumber";
-import { useUnformateTaxNumber } from "@/hooks/useUnformateTaxNumber";
-import { useFormatePhone } from "@/hooks/useFormatePhone";
-import { useUnformatePhone } from "@/hooks/useUnformatePhone";
-import Cookies from "js-cookie";
+import { useCookie } from '@/hooks/useCookie';
+import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
+import { path } from './path';
+import { useFormateTaxNumber } from '@/hooks/useFormateTaxNumber';
+import { useUnformateTaxNumber } from '@/hooks/useUnformateTaxNumber';
+import { useFormatePhone } from '@/hooks/useFormatePhone';
+import { useUnformatePhone } from '@/hooks/useUnformatePhone';
+import Cookies from 'js-cookie';
+import { validateTokenSecurity } from '@/auth/TokenSecurity';
 
 //! get
 export const getApplicantData = createAsyncThunk(
-  "accountUser/getApplicantData",
+  'accountUser/getApplicantData',
   async (user_id, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(`${path}/applicant/${user_id}/`, {
         headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${useCookie("access_token")}`,
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
       });
-      console.log("Response status:", response.status);
+      console.log('Response status:', response.status);
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log("Error response:", errorObject);
+        console.log('Error response:', errorObject);
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const applicantData = await response.json();
-      Cookies.remove("user_mode");
-      Cookies.set("user_mode", "applicant", {
+      Cookies.remove('user_mode');
+      Cookies.set('user_mode', 'applicant', {
         expires: 7,
         secure: true,
-        sameSite: "strict",
+        sameSite: 'strict',
       });
       console.log(response, applicantData);
       return applicantData;
     } catch (error) {
-      console.error("Get data error:", error);
+      console.error('Get data error:', error);
       return thunkAPI.rejectWithValue({ message: error.message });
     }
   }
 );
 
 export const getEmployerData = createAsyncThunk(
-  "accountUser/getEmployerData",
+  'accountUser/getEmployerData',
   async (user_id, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(`${path}/employer/${user_id}/`, {
         headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${useCookie("access_token")}`,
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
       });
-      console.log("Response status:", response.status);
+      console.log('Response status:', response.status);
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log("Error response:", errorObject);
+        console.log('Error response:', errorObject);
         return thunkAPI.rejectWithValue(errorObject);
       }
 
@@ -70,39 +77,42 @@ export const getEmployerData = createAsyncThunk(
         employerData.user.phone = useFormatePhone(employerData.user.phone);
       }
       console.log(response, employerData);
-      Cookies.remove("user_mode");
-      Cookies.set("user_mode", "employer", {
+      Cookies.remove('user_mode');
+      Cookies.set('user_mode', 'employer', {
         expires: 7,
         secure: true,
-        sameSite: "strict",
+        sameSite: 'strict',
       });
       return employerData;
     } catch (error) {
-      console.error("Get data error:", error);
+      console.error('Get data error:', error);
       return thunkAPI.rejectWithValue({ message: error.message });
     }
   }
 );
 //! patch
 export const patchApplicantData = createAsyncThunk(
-  "accountUser/patchApplicantData",
+  'accountUser/patchApplicantData',
   async ({ user_id, data }, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(`${path}/applicant/${user_id}/`, {
-        method: "PATCH",
+        method: 'PATCH',
         headers: {
-          "Content-Type": "application/json",
+          'Content-Type': 'application/json',
 
-          Authorization: `Bearer ${useCookie("access_token")}`,
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
         body: JSON.stringify(data),
       });
-      console.log("Response status:", response.status);
+      console.log('Response status:', response.status);
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log("Error response:", errorObject);
+        console.log('Error response:', errorObject);
         return thunkAPI.rejectWithValue(errorObject);
       }
 
@@ -110,14 +120,17 @@ export const patchApplicantData = createAsyncThunk(
       console.log(response, applicantData);
       return applicantData;
     } catch (error) {
-      console.error("Get data error:", error);
+      console.error('Get data error:', error);
       return thunkAPI.rejectWithValue({ message: error.message });
     }
   }
 );
 export const patchEmployerData = createAsyncThunk(
-  "accountUser/patchEmployerData",
+  'accountUser/patchEmployerData',
   async ({ user_id, data, logo }, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const unformattedTaxNumber = useUnformateTaxNumber(data.tux_number);
       const unformattedPhone = useUnformatePhone(data.user.phone);
@@ -151,10 +164,10 @@ export const patchEmployerData = createAsyncThunk(
       console.log(sendData);
       // First request with JSON data
       const jsonResponse = await fetch(`${path}/employer/${user_id}/`, {
-        method: "PATCH",
+        method: 'PATCH',
         headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${useCookie("access_token")}`,
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
         body: JSON.stringify(sendData),
       });
@@ -162,22 +175,22 @@ export const patchEmployerData = createAsyncThunk(
       if (!jsonResponse.ok) {
         const errorText = await jsonResponse.text();
         const errorObject = JSON.parse(errorText);
-        console.log("Error response:", errorObject);
+        console.log('Error response:', errorObject);
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       let employerData = await jsonResponse.json();
-      console.log("Data updated:", employerData);
+      console.log('Data updated:', employerData);
 
       // Second request with logo if provided
       if (logo) {
         const logoFormData = new FormData();
-        logoFormData.append("logo", logo);
+        logoFormData.append('logo', logo);
 
         const logoResponse = await fetch(`${path}/employer/${user_id}/`, {
-          method: "PATCH",
+          method: 'PATCH',
           headers: {
-            Authorization: `Bearer ${useCookie("access_token")}`,
+            Authorization: `Bearer ${useCookie('access_token')}`,
           },
           body: logoFormData,
         });
@@ -185,12 +198,12 @@ export const patchEmployerData = createAsyncThunk(
         if (!logoResponse.ok) {
           const errorText = await logoResponse.text();
           const errorObject = JSON.parse(errorText);
-          console.log("Logo upload error:", errorObject);
+          console.log('Logo upload error:', errorObject);
           return thunkAPI.rejectWithValue(errorObject);
         }
 
         employerData = await logoResponse.json();
-        console.log("Logo uploaded:", employerData);
+        console.log('Logo uploaded:', employerData);
       }
 
       if (employerData.tux_number) {
@@ -202,7 +215,7 @@ export const patchEmployerData = createAsyncThunk(
 
       return employerData;
     } catch (error) {
-      console.error("Get data error:", error);
+      console.error('Get data error:', error);
       return thunkAPI.rejectWithValue({ message: error.message });
     }
   }
@@ -269,26 +282,29 @@ export const patchEmployerData = createAsyncThunk(
 //   }
 // );
 export const patchEmployerLogo = createAsyncThunk(
-  "accountUser/patchEmployerLogo",
+  'accountUser/patchEmployerLogo',
   async ({ user_id, data }, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const formData = new FormData();
-      formData.append("logo", data);
+      formData.append('logo', data);
       const response = await fetch(`${path}/employer/${user_id}/`, {
-        method: "PATCH",
+        method: 'PATCH',
         headers: {
           // 'Content-Type': 'application/json',
           // 'Content-Type': 'multipart/form-data',
-          Authorization: `Bearer ${useCookie("access_token")}`,
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
         body: formData,
       });
-      console.log("Response status:", response.status);
+      console.log('Response status:', response.status);
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log("Error response:", errorObject);
+        console.log('Error response:', errorObject);
         return thunkAPI.rejectWithValue(errorObject);
       }
 
@@ -302,67 +318,73 @@ export const patchEmployerLogo = createAsyncThunk(
       console.log(response, employerData);
       return employerData;
     } catch (error) {
-      console.error("Get data error:", error);
+      console.error('Get data error:', error);
       return thunkAPI.rejectWithValue({ message: error.message });
     }
   }
 );
 //! delete
 export const deleteApplicantData = createAsyncThunk(
-  "accountUser/deleteApplicantData",
+  'accountUser/deleteApplicantData',
   async ({ user_id, data }, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(`${path}/applicant/${user_id}/delete/`, {
-        method: "DELETE",
+        method: 'DELETE',
         headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${useCookie("access_token")}`,
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
         body: JSON.stringify(data),
       });
-      console.log("Response status:", response.status);
+      console.log('Response status:', response.status);
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log("Error response:", errorObject);
+        console.log('Error response:', errorObject);
         return thunkAPI.rejectWithValue(errorObject);
       }
 
-      console.log("User was deleted");
+      console.log('User was deleted');
       return;
     } catch (error) {
-      console.error("Get data error:", error);
+      console.error('Get data error:', error);
       return thunkAPI.rejectWithValue({ message: error.message });
     }
   }
 );
 
 export const deleteEmployerData = createAsyncThunk(
-  "accountUser/deleteEmployerData",
+  'accountUser/deleteEmployerData',
   async (user_id, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(`${path}/employer/${user_id}/delete/`, {
-        method: "DELETE",
+        method: 'DELETE',
         headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${useCookie("access_token")}`,
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${useCookie('access_token')}`,
         },
         body: JSON.stringify(data),
       });
-      console.log("Response status:", response.status);
+      console.log('Response status:', response.status);
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log("Error response:", errorObject);
+        console.log('Error response:', errorObject);
         return thunkAPI.rejectWithValue(errorObject);
       }
 
-      console.log("User was deleted");
+      console.log('User was deleted');
       return;
     } catch (error) {
-      console.error("Get data error:", error);
+      console.error('Get data error:', error);
       return thunkAPI.rejectWithValue({ message: error.message });
     }
   }
@@ -396,7 +418,7 @@ const initialState = {
 };
 
 const accountUserSlice = createSlice({
-  name: "accountUser",
+  name: 'accountUser',
   initialState,
   reducers: {
     updateAccountUser: (state, action) => {
@@ -420,7 +442,7 @@ const accountUserSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      console.log("Fail to get user data");
+      console.log('Fail to get user data');
     });
     builder.addCase(getEmployerData.pending, (state, action) => {
       state.isLoading = true;
@@ -434,7 +456,7 @@ const accountUserSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      console.log("Fail to get user data");
+      console.log('Fail to get user data');
     });
     //!patch
     builder.addCase(patchApplicantData.pending, (state, action) => {
@@ -449,7 +471,7 @@ const accountUserSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      console.log("Fail to get user data");
+      console.log('Fail to get user data');
     });
     builder.addCase(patchEmployerData.pending, (state, action) => {
       state.isLoading = true;
@@ -463,7 +485,7 @@ const accountUserSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      console.log("Fail to get user data");
+      console.log('Fail to get user data');
     });
     builder.addCase(patchEmployerLogo.pending, (state, action) => {
       state.isLoading = true;
@@ -477,7 +499,7 @@ const accountUserSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      console.log("Fail to get user data");
+      console.log('Fail to get user data');
     });
     //!Delete
     builder.addCase(deleteApplicantData.pending, (state, action) => {
@@ -492,7 +514,7 @@ const accountUserSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      console.log("Fail to get user data");
+      console.log('Fail to get user data');
     });
     builder.addCase(deleteEmployerData.pending, (state, action) => {
       state.isLoading = true;
@@ -506,7 +528,7 @@ const accountUserSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      console.log("Fail to get user data");
+      console.log('Fail to get user data');
     });
   },
 });
