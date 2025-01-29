@@ -311,6 +311,7 @@ const ModalSignUp = ({ open }) => {
     }
   }, [responseErrors]);
 
+  //! авторизация после отправки данных
   useEffect(() => {
     if (storeData.verified === 'Код верный') {
       const postAuthorization = showedPage.applicant

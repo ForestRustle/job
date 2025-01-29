@@ -28,7 +28,7 @@ const TokenRefresh = () => {
           postAutorizationRefreshData({
             refresh: refreshToken,
           })
-        ).unwrap(); // Добавляем unwrap()
+        ).unwrap();
       }
     } catch (error) {
       console.error('Token refresh failed:', error);
