@@ -58,6 +58,7 @@ const VacancyForm = () => {
             handleClose={() => dispatch(closeInfoVacancyFillModal())}
             handleNext={() => {
               dispatch(closeInfoVacancyFillModal());
+              dispatch(closeInfoVacancyModal());
             }}
           />
         </>
