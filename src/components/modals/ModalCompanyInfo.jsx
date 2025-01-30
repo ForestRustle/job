@@ -14,7 +14,7 @@ const ModalCompanyInfo = ({ open, handleNext }) => {
         <h2 className={styles.modal_title}>Информация о компании</h2>
         <div className={styles.modal_content}>
           <p className={styles.modal_content_text}>
-            Заполните информацию о компании перед созданием вакансии
+            Заполните информацию о компании перед созданием первой вакансии
           </p>
         </div>
         <div className={styles.modal_actions}>

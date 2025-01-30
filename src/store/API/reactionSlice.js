@@ -1,6 +1,7 @@
 import { useCookie } from '@/hooks/useCookie';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { path } from './path';
+import { validateTokenSecurity } from '@/auth/TokenSecurity';
 
 const ACCESS_TOKEN = useCookie('access_token');
 
@@ -8,6 +9,9 @@ const ACCESS_TOKEN = useCookie('access_token');
 export const getReactionList = createAsyncThunk(
   'reaction/getReactionList',
   async (thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(`${path}/reaction/`, {
         headers: {
@@ -50,6 +54,9 @@ export const getReactionList = createAsyncThunk(
 export const postReaction = createAsyncThunk(
   'reaction/postReaction',
   async (data, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(`${path}/reaction/`, {
         method: 'POST',
@@ -82,6 +89,9 @@ export const postReaction = createAsyncThunk(
 export const patchReaction = createAsyncThunk(
   'reaction/patchReaction',
   async (id, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(`${path}/reaction/${id}/`, {
         method: 'PATCH',
@@ -111,6 +121,9 @@ export const patchReaction = createAsyncThunk(
 export const getReactionById = createAsyncThunk(
   'reaction/getReactionById',
   async (id, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(`${path}/reaction/${id}/`, {
         headers: {

@@ -1,6 +1,7 @@
 import { useCookie } from '@/hooks/useCookie';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { path } from './path';
+import { validateTokenSecurity } from '@/auth/TokenSecurity';
 
 //!ниже правильная функция С учетом параметров
 // export const getVacanciesList = createAsyncThunk(
@@ -66,6 +67,10 @@ import { path } from './path';
 export const getVacanciesListForApplicant = createAsyncThunk(
   'vacancy/getVacancyListForApplicant',
   async (params, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
+
     try {
       let query;
       if (params !== undefined) {
@@ -84,8 +89,8 @@ export const getVacanciesListForApplicant = createAsyncThunk(
         query = searchParams.toString();
       }
       // const query = new URLSearchParams(params).toString();
-      console.log('Params get', params);
-      console.log('Params get2', query);
+      // console.log('Params get', params);
+      // console.log('Params get2', query);
       const response = await fetch(`${path}/vacancies/applicant/?${query}`, {
         headers: {
           'Content-Type': 'application/json',
@@ -117,6 +122,10 @@ export const getVacanciesListForApplicant = createAsyncThunk(
 export const getVacancyForApplicant = createAsyncThunk(
   'vacancy/getVacancyForApplicant',
   async (vacancy_id, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
+
     try {
       const response = await fetch(
         `${path}/vacancies/applicant/${vacancy_id}`,
@@ -152,6 +161,10 @@ export const getVacancyForApplicant = createAsyncThunk(
 export const getVacanciesListForEmployer = createAsyncThunk(
   'vacancy/getVacanciesListForEmployer',
   async (_, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
+
     try {
       const response = await fetch(`${path}/vacancies/employer/`, {
         headers: {
@@ -180,6 +193,10 @@ export const getVacanciesListForEmployer = createAsyncThunk(
 export const getVacancyForEmployer = createAsyncThunk(
   'vacancy/getVacancyForEmployer',
   async (id_vacancy, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
+
     try {
       const response = await fetch(
         `${path}/vacancies/employer/${id_vacancy}/`,
@@ -212,6 +229,10 @@ export const getVacancyForEmployer = createAsyncThunk(
 export const postVacancy = createAsyncThunk(
   'vacancy/postVacancy',
   async (data, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
+
     try {
       const response = await fetch(`${path}/vacancies/employer/`, {
         method: 'POST',
@@ -242,6 +263,10 @@ export const postVacancy = createAsyncThunk(
 export const postVacancyToApplicantFavorite = createAsyncThunk(
   'vacancy/postVacancyToApplicantFavorite',
   async (vacancy_id, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
+
     console.log(vacancy_id, 'post');
     try {
       const response = await fetch(
@@ -277,6 +302,10 @@ export const postVacancyToApplicantFavorite = createAsyncThunk(
 export const patchVacancy = createAsyncThunk(
   'vacancy/patchVacancy',
   async ({ id, data }, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
+
     const newData = JSON.stringify(data);
     try {
       const response = await fetch(`${path}/vacancies/employer/${id}/`, {
@@ -310,6 +339,10 @@ export const patchVacancy = createAsyncThunk(
 export const putVacancy = createAsyncThunk(
   'vacancy/putVacancy',
   async ({ id_vacancy, data }, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
+
     try {
       const response = await fetch(`${path}/vacancies/${id_vacancy}/`, {
         method: 'PUT',
@@ -342,6 +375,10 @@ export const putVacancy = createAsyncThunk(
 export const deleteAllVacancies = createAsyncThunk(
   'vacancy/deleteAllVacancies',
   async (_, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
+
     try {
       const response = await fetch(`${path}/vacancies/employer/delete_all/`, {
         method: 'DELETE',
@@ -370,6 +407,10 @@ export const deleteAllVacancies = createAsyncThunk(
 export const deleteVacancy = createAsyncThunk(
   'vacancy/deleteVacancy',
   async (id_vacancy, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
+
     try {
       const response = await fetch(
         `${path}/vacancies/employer/${id_vacancy}/`,
@@ -401,6 +442,10 @@ export const deleteVacancy = createAsyncThunk(
 export const deleteVacancyFromApplicantFavorite = createAsyncThunk(
   'vacancy/deleteVacancyFromApplicantFavorite',
   async (id_vacancy, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
+
     console.log(id_vacancy, 'del');
     try {
       console.log(id_vacancy, 'del');
