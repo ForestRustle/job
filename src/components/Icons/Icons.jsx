@@ -178,31 +178,7 @@ const Icons = ({ selectedMode, isMobile = false }) => {
 
   return (
     <div className={styles.iconbox}>
-      <Link
-        href={selectedMode ? linkHrefApplicantChat : linkHrefEmployerChat}
-        className={styles.link}
-      >
-        <div className={styles.iconWithText}>
-          <button
-            className={
-              activeIcon.chat
-                ? `${styles.btnicon} ${styles.active}`
-                : `${styles.btnicon}`
-            }
-          >
-            <img
-              className={styles.btn__item}
-              src={
-                activeIcon.chat
-                  ? "/images/header/chat_active.svg"
-                  : "/images/header/chat.svg"
-              }
-              alt="Chat"
-            />
-          </button>
-          {isMobile && <span className={styles.text}>Чаты</span>}
-        </div>
-      </Link>
+      
       {selectedMode && (
         <Link href={linkHrefApplicantFav} className={styles.link}>
           <div className={styles.iconWithText}>
@@ -228,6 +204,34 @@ const Icons = ({ selectedMode, isMobile = false }) => {
           </div>
         </Link>
       )}
+      
+      <Link
+        href={selectedMode ? linkHrefApplicantChat : linkHrefEmployerChat}
+        className={styles.link}
+      >
+        <div className={styles.iconWithText}>
+          <button
+            className={
+              activeIcon.chat
+                ? `${styles.btnicon} ${styles.active}`
+                : `${styles.btnicon}`
+            }
+          >
+            <img
+              className={styles.btn__item}
+              src={
+                activeIcon.chat
+                  ? "/images/header/chat_active.svg"
+                  : "/images/header/chat.svg"
+              }
+              alt="Chat"
+            />
+          </button>
+          {isMobile && <span className={styles.text}>Чаты</span>}
+        </div>
+      </Link>
+
+
       
       <div className={styles.iconWithText}>
         <button
