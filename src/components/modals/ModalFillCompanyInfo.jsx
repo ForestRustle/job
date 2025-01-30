@@ -41,6 +41,8 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
   useEffect(() => {
     dispatch(getEmployerData(useUserId("access_token")));
   }, [dispatch]);
+  
+
 
   const [formData, setFormData] = useState({
     company_name: accountUserData.company_name || null,
