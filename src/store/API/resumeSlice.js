@@ -1,11 +1,15 @@
 import { useCookie } from '@/hooks/useCookie';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { path } from './path';
+import { validateTokenSecurity } from '@/auth/TokenSecurity';
 
 //! PHOTO
 export const patchResumePhoto = createAsyncThunk(
   'resume/patchResumePhoto',
   async ({ id_resume, data }, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const formData = new FormData();
       formData.append('photo', data);
@@ -41,6 +45,9 @@ export const patchResumePhoto = createAsyncThunk(
 export const getResumeDetailById = createAsyncThunk(
   'resume/getResumeDetailById',
   async (id_resume, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(`${path}/resume/detail/${id_resume}/`, {
         headers: {
@@ -72,6 +79,9 @@ export const getResumeDetailById = createAsyncThunk(
 export const getResumeList = createAsyncThunk(
   'resume/getResumeList',
   async (params, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       let query;
       if (params !== undefined) {
@@ -121,6 +131,9 @@ export const getResumeList = createAsyncThunk(
 export const postResumeEducation = createAsyncThunk(
   'resume/postResumeEducation',
   async (data, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(`${path}/resume/education/`, {
         method: 'POST',
@@ -154,6 +167,9 @@ export const postResumeEducation = createAsyncThunk(
 export const postResumeExperience = createAsyncThunk(
   'resume/postResumeExperience',
   async (data, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(`${path}/resume/experience/`, {
         method: 'POST',
@@ -185,6 +201,9 @@ export const postResumeExperience = createAsyncThunk(
 export const postResumeLanguage = createAsyncThunk(
   'resume/postResumeLanguage',
   async (data, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(`${path}/resume/language/`, {
         method: 'POST',
@@ -246,6 +265,9 @@ export const postResumeLanguage = createAsyncThunk(
 export const postResumePortfolio = createAsyncThunk(
   'resume/postResumePortfolio',
   async ({ data, file }, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       // Первый запрос для отправки данных
       const response = await fetch(`${path}/resume/portfolio/`, {
@@ -310,6 +332,9 @@ export const postResumePortfolio = createAsyncThunk(
 export const postResume = createAsyncThunk(
   'resume/postResume',
   async ({ data, photo }, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     const sendData =
       data.photo === null
         ? {
@@ -392,6 +417,9 @@ export const postResume = createAsyncThunk(
 export const postResumeTraining = createAsyncThunk(
   'resume/postResumeTraining',
   async ({ data, file }, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       // Первый запрос для отправки данных
       const response = await fetch(`${path}/resume/training/`, {
@@ -488,6 +516,9 @@ export const postResumeTraining = createAsyncThunk(
 export const patchResumeDetailById = createAsyncThunk(
   'resume/patchResumeDetailById',
   async ({ id_resume, data }, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(`${path}/resume/detail/${id_resume}/`, {
         method: 'PATCH',
@@ -518,6 +549,9 @@ export const patchResumeDetailById = createAsyncThunk(
 export const patchResumeEducation = createAsyncThunk(
   'resume/patchResumeEducation',
   async ({ id_resume, data }, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(`${path}/resume/education/${id_resume}/`, {
         method: 'PATCH',
@@ -548,6 +582,9 @@ export const patchResumeEducation = createAsyncThunk(
 export const patchResumeExperience = createAsyncThunk(
   'resume/patchResumeExperience',
   async ({ id_resume, data }, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(`${path}/resume/experience/${id_resume}/`, {
         method: 'PATCH',
@@ -578,6 +615,9 @@ export const patchResumeExperience = createAsyncThunk(
 export const patchResumeLanguage = createAsyncThunk(
   'resume/patchResumeLanguage',
   async ({ id_resume, data }, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(`${path}/resume/language/${id_resume}/`, {
         method: 'PATCH',
@@ -638,6 +678,9 @@ export const patchResumeLanguage = createAsyncThunk(
 export const patchResumePortfolio = createAsyncThunk(
   'resume/patchResumePortfolio',
   async ({ id_resume, data, file }, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     const sendData =
       data.portfolio_file === null
         ? {
@@ -714,6 +757,9 @@ export const patchResumePortfolio = createAsyncThunk(
 export const patchResume = createAsyncThunk(
   'resume/patchResume',
   async ({ id_resume, data, photo }, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     const sendData = data;
     try {
       // First request with JSON data
@@ -834,6 +880,9 @@ export const patchResume = createAsyncThunk(
 export const patchResumeTraining = createAsyncThunk(
   'resume/patchResumeTraining',
   async ({ id_resume, data, file }, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     const sendData =
       file === null
         ? {
@@ -916,6 +965,9 @@ export const patchResumeTraining = createAsyncThunk(
 export const putResumeDetailById = createAsyncThunk(
   'resume/putResumeDetailById',
   async ({ id_resume, data }, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(`${path}/resume/detail/${id_resume}/`, {
         method: 'PUT',
@@ -946,6 +998,9 @@ export const putResumeDetailById = createAsyncThunk(
 export const putResumeEducation = createAsyncThunk(
   'resume/putResumeEducation',
   async ({ id_resume, data }, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(`${path}/resume/education/${id_resume}/`, {
         method: 'PUT',
@@ -976,6 +1031,9 @@ export const putResumeEducation = createAsyncThunk(
 export const putResumeExperience = createAsyncThunk(
   'resume/putResumeExperience',
   async ({ id_resume, data }, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(`${path}/resume/experience/${id_resume}/`, {
         method: 'PUT',
@@ -1006,6 +1064,9 @@ export const putResumeExperience = createAsyncThunk(
 export const putResumeLanguage = createAsyncThunk(
   'resume/putResumeLanguage',
   async ({ id_resume, data }, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(`${path}/resume/language/${id_resume}/`, {
         method: 'PUT',
@@ -1036,6 +1097,9 @@ export const putResumeLanguage = createAsyncThunk(
 export const putResumePortfolio = createAsyncThunk(
   'resume/putResumePortfolio',
   async ({ id_resume, data }, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(`${path}/resume/portfolio/${id_resume}/`, {
         method: 'PUT',
@@ -1066,6 +1130,9 @@ export const putResumePortfolio = createAsyncThunk(
 export const putResume = createAsyncThunk(
   'resume/putResume',
   async ({ id_resume, data }, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(`${path}/resume/resume/${id_resume}/`, {
         method: 'PUT',
@@ -1096,6 +1163,9 @@ export const putResume = createAsyncThunk(
 export const putResumeTrainiing = createAsyncThunk(
   'resume/putResumeTrainiing',
   async ({ id_resume, data }, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(`${path}/resume/training/${id_resume}/`, {
         method: 'PUT',
@@ -1129,6 +1199,9 @@ export const putResumeTrainiing = createAsyncThunk(
 export const deleteResumeEducation = createAsyncThunk(
   'resume/deleteResumeEducation',
   async (id_education, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(
         `${path}/resume/education/delete/${id_education}/`,
@@ -1160,6 +1233,9 @@ export const deleteResumeEducation = createAsyncThunk(
 export const deleteResumeExperience = createAsyncThunk(
   'resume/deleteResumeExperience',
   async (id_experience, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(
         `${path}/resume/experience/delete/${id_experience}/`,
@@ -1191,6 +1267,9 @@ export const deleteResumeExperience = createAsyncThunk(
 export const deleteResumeLanguage = createAsyncThunk(
   'resume/deleteResumeLanguage',
   async (id_language, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(
         `${path}/resume/language/delete/${id_language}/`,
@@ -1222,6 +1301,9 @@ export const deleteResumeLanguage = createAsyncThunk(
 export const deleteResumePortfolio = createAsyncThunk(
   'resume/deleteResumePortfolio',
   async (id_portfolio, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(
         `${path}/resume/portfolio/delete/${id_portfolio}/`,
@@ -1253,6 +1335,9 @@ export const deleteResumePortfolio = createAsyncThunk(
 export const deleteResumeTraining = createAsyncThunk(
   'resume/deleteResumeTraining',
   async (id_training, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(
         `${path}/resume/training/delete/${id_training}/`,

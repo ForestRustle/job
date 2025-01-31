@@ -15,7 +15,12 @@ import { regexCity, regexLetterNumberSymbol, regexSalary } from '@/regex';
 import FormRadio from '../../Form/FormRadio/FormRadio';
 import FormInput from '../../Form/FormInput/FormInput';
 import { useRouter } from 'next/navigation';
-import { linkHrefVacanciesFilter, linkHrefResumesFilter } from '@/Links';
+import {
+  linkHrefVacanciesFilter,
+  linkHrefResumesFilter,
+  linkHrefVacancies,
+  linkHrefResumes,
+} from '@/Links';
 import { usePathname } from 'next/navigation';
 
 const FilterMobilePage = () => {
@@ -29,6 +34,7 @@ const FilterMobilePage = () => {
   const router = useRouter();
   const filterData = useSelector((state) => state.filter.filterParams);
   const [anycity, setAnycity] = useState(['']);
+  const [filterEmpty, setFilterEmpty] = useState(false);
 
   const [filterFormData, setFilterFormData] = useState({
     profession: filterData.profession || '',
@@ -261,18 +267,63 @@ const FilterMobilePage = () => {
     }
     dispatch(closeMobileFilter());
     if (forVacancy) {
-      console.log(params);
-      dispatch(getVacanciesListForApplicant(params));
-      router.push(linkHrefVacanciesFilter);
+      if (filterEmpty) {
+        // if (Object.keys(params).length === 0) {
+        //если фильтр пустой, то переведет на главную страницу
+        router.push(linkHrefVacancies);
+      } else {
+        dispatch(getVacanciesListForApplicant(params));
+        router.push(linkHrefVacanciesFilter);
+      }
     } else {
-      console.log(params);
-      dispatch(getResumeList(params));
-      router.push(linkHrefResumesFilter);
+      if (filterEmpty) {
+        // if (Object.keys(params).length === 0) {
+        //если фильтр пустой, то переведет на главную страницу
+        router.push(linkHrefResumes);
+      } else {
+        dispatch(getResumeList(params));
+        router.push(linkHrefResumesFilter);
+      }
     }
   };
+
+  //если фильтр пустой, то отобразит необходимую кнопку
   useEffect(() => {
-    console.log(filterFormData);
-  }, [filterFormData]);
+    setFilterEmpty(() => {
+      if (
+        (filterData.profession === '' ||
+          filterData.profession === null ||
+          filterData.profession === undefined) &&
+        (filterData.city === '' ||
+          filterData.city === null ||
+          filterData.city === undefined) &&
+        filterData.schedule.length === 0 &&
+        (filterData.experience.experience_from === '' ||
+          filterData.experience.experience_from === null ||
+          filterData.experience.experience_from === undefined) &&
+        (filterData.experience.experience_to === '' ||
+          filterData.experience.experience_to === null ||
+          filterData.experience.experience_to === undefined) &&
+        filterData.experience.no_experience === false &&
+        (filterData.salary_from === '' ||
+          filterData.salary_from === null ||
+          filterData.salary_from === undefined) &&
+        filterData.work_format.length === 0 &&
+        (filterData.education === '' ||
+          filterData.education === null ||
+          filterData.education === undefined)
+      ) {
+        setFilterEmpty(true);
+      } else {
+        setFilterEmpty(false);
+      }
+    });
+  }, [filterData]);
+
+  // useEffect(() => {
+  //   console.log(filterEmpty, filterData, filterFormData);
+  // }, [filterEmpty, filterFormData, filterData]);
+
   return (
     <div className={styles.filterPage}>
       <div className={styles.filterHeader}>
@@ -456,7 +507,9 @@ const FilterMobilePage = () => {
         ) : null}
         <div className={styles.filterActions}>
           <button className={styles.applyButton} onClick={handleSubmit}>
-            Искать
+            {filterEmpty
+              ? `Показать все ${forVacancy ? 'вакансии' : 'резюме'}`
+              : 'Искать'}
           </button>
           <button
             className={styles.resetButton}

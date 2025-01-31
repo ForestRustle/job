@@ -1,5 +1,5 @@
-@import "@/variables";
-@import "@/template";
+@import '@/variables';
+@import '@/template';
 
 .main {
   margin: 0 100px 60px 100px;
@@ -43,7 +43,7 @@
       display: flex;
       @include flex(column, flex-start, center);
       background: $colorBackgroundForm;
-      padding: 0 23px 40px 23px;
+      padding: 0 0px 40px 0px;
       margin: 0;
       gap: 0px;
     }
