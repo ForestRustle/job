@@ -44,7 +44,11 @@ const CreateVacancyPage = () => {
   const [isCompanyInfoOpen, setCompanyInfoOpen] = useState(false);
   const [isFillInfoOpen, setFillInfoOpen] = useState(false);
   const openPublish = useSelector((state) => state.form.openPublish);
-
+  const { isMobile } = useResponsiveLayout();
+  const openInfoVacancy = useSelector((state) => state.form.openInfoVacancy);
+  const openInfoVacancyFill = useSelector(
+    (state) => state.form.openInfoVacancyFill
+  );
   useEffect(() => {
     const {
       company_name,
@@ -92,7 +96,7 @@ const CreateVacancyPage = () => {
       <nav className={styles.nav}>
         <Nav page="Создание вакансии" />
       </nav>
-      {!openPublish && (
+      {!openPublish && !openInfoVacancy && !openInfoVacancyFill && (
         <div className={styles.back}>
           <BackButton
             nameLink={'Создание вакансии'}
@@ -105,14 +109,16 @@ const CreateVacancyPage = () => {
       <div className={styles.container}>
         <aside>
           <div className={styles.sidebarContainer}>
-            {!openPublish && <ProgressBarV />}
+            {!openPublish && !openInfoVacancy && !openInfoVacancyFill && (
+              <ProgressBarV />
+            )}
           </div>
         </aside>
         <VacancyForm />
       </div>
 
       {/* Модальные окна */}
-      {isCompanyInfoOpen && (
+      {isCompanyInfoOpen && !isMobile && (
         <ModalCompanyInfo
           open={isCompanyInfoOpen}
           handleClose={() => setCompanyInfoOpen(false)}

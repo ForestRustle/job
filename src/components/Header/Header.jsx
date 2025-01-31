@@ -21,6 +21,7 @@ import HeaderButton from "../UI/HeaderButton/HeaderButton";
 import ModalLogIn from "../modals/ModalLogIn/ModalLogIn";
 import ModalSignUp from "../modals/ModalSignUp/ModalSignUp";
 import styles from "./Header.module.scss";
+import { setCurrentId } from "@/store/favPageSlice";
 
 const Header = () => {
   const dispatch = useDispatch();
@@ -79,6 +80,10 @@ const Header = () => {
       : setButton(true);
   }, [pathname]);
 
+  const hendleFavCleanId = () => {
+      dispatch(setCurrentId(null));
+    }
+
   useEffect(() => {
     ACCESS_TOKEN ? setEnterButton(true) : setEnterButton(false);
   }, [ACCESS_TOKEN]);
@@ -115,6 +120,7 @@ const Header = () => {
           >
             <img
               className={styles.header__logo}
+              onClick={() => hendleFavCleanId()}
               src="/images/header/logo.svg"
               alt="Logo"
             />

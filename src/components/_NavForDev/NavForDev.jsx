@@ -16,6 +16,7 @@ import {
   linkHrefResumesFilter,
   linkHrefVacancies,
   linkHrefVacanciesFilter,
+  linkHrefEmployerChatResume,
 } from '@/Links';
 
 const NavForDev = () => {
@@ -53,7 +54,6 @@ const NavForDev = () => {
         <li>
           <Link href={linkHrefCreateVacancy}>Создать вакансию</Link>
         </li>
-
         <li>
           <Link href={linkHrefEmployerAccount}>
             Личный кабинет работодателя
@@ -62,20 +62,20 @@ const NavForDev = () => {
         <li>
           <Link href={linkHrefEmployerChat}>Chat employer</Link>
         </li>
-
         <li>
           <Link href={linkHrefResumes}>Поиск резюме</Link>
         </li>
-
         <li>
           <Link href={linkHrefResumesFilter}>Фильтр резюме</Link>
         </li>
         <li>
           <Link href={linkHrefAccountVacancy}>Вакансия в аккаунте</Link>
         </li>
-
         <li>
           <Link href={linkHrefEditVacancy}>Редактирование вакансии</Link>
+        </li>
+        <li>
+          <Link href={linkHrefEmployerChatResume}>Резюме из чата</Link>
         </li>
       </ol>
     </nav>

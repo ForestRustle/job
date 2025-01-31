@@ -34,14 +34,14 @@ const ModalDeleteComplete = ({ open, handleClose, handleNext, handleSkip }) => {
   const sendFeedback = async () => {
     setIsSending(true);
     setError(null);
-
+  
     try {
       const response = await fetch('https://api.test.job.akatosphere.ru/send_feedback/', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ feedback: reason }),
+        body: JSON.stringify({ message: reason }),
       });
 
       if (!response.ok) {

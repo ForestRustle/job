@@ -1,4 +1,9 @@
-import { linkHrefCreateResume, linkHrefCreateVacancy } from '@/Links';
+import {
+  linkHrefCreateResume,
+  linkHrefCreateVacancy,
+  linkHrefResumes,
+  linkHrefVacancies,
+} from '@/Links';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 import FormInput from '@/components/UI/Form/FormInput/FormInput';
 import FormOtp from '@/components/UI/Form/FormOtp/FormOtp';
@@ -38,10 +43,18 @@ import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import usePreventScroll from '../../../hooks/usePreventScroll';
 import styles from './ModalSignUp.module.scss';
+import {
+  getApplicantData,
+  getEmployerData,
+} from '@/store/API/accountUserSlice';
+import { useRouter, usePathname } from 'next/navigation';
+import { useUserId } from '@/hooks/useUserId';
 
 // const verifyOtpForTest = '1111';
 
 const ModalSignUp = ({ open }) => {
+  const router = useRouter();
+  const pathname = usePathname();
   usePreventScroll(open);
   // данные для обновления стора
   const dispatch = useDispatch();
@@ -298,9 +311,10 @@ const ModalSignUp = ({ open }) => {
     }
   }, [responseErrors]);
 
+  //! авторизация после отправки данных
   useEffect(() => {
     if (storeData.verified === 'Код верный') {
-      showedPage.applicant
+      const postAuthorization = showedPage.applicant
         ? dispatch(
             postAutorizationData({
               email: storeData.applicant.email,
@@ -313,6 +327,25 @@ const ModalSignUp = ({ open }) => {
               password: storeData.employer.password,
             })
           );
+      postAuthorization
+        .then((response) => {
+          if (!response.error) {
+            if (showedPage.applicant) {
+              dispatch(getApplicantData(useUserId('access_token')));
+              if (!pathname.includes('vacancies')) {
+                router.push(linkHrefVacancies);
+              }
+            } else {
+              dispatch(getEmployerData(useUserId('access_token')));
+              if (!pathname.includes('resumes')) {
+                router.push(linkHrefResumes);
+              }
+            }
+          }
+        })
+        .catch((error) => {
+          console.log('Ошибка авторизации:', error);
+        });
       setShowedPage((prev) => ({
         ...prev,
         step2: false,

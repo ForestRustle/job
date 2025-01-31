@@ -59,7 +59,6 @@ function FormInput({
 
   const handleInputChange = (e) => {
     let newValue = e.target.value;
-    console.log(newValue);
     const trimmedValue = newValue.trim();
 
     if (type === 'email' || inputName === 'email') {

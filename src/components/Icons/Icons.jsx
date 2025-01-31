@@ -136,13 +136,16 @@ import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import BurgerMenu from "../Header/BurgerMenu/BurgerMenu";
 import styles from "./Icons.module.scss";
+import { setCurrentId } from "@/store/favPageSlice";
 
 const Icons = ({ selectedMode, isMobile = false }) => {
   const dispatch = useDispatch();
   const isBurgerMenuOpen = useSelector(
     (state) => state.header.isBurgerMenuOpen
   );
-
+  const hendleFavCleanId = () => {
+    dispatch(setCurrentId(null));
+  }
   const pathname = usePathname();
 
   const isEmployerPage = pathname.includes("employer");
@@ -175,6 +178,33 @@ const Icons = ({ selectedMode, isMobile = false }) => {
 
   return (
     <div className={styles.iconbox}>
+      
+      {selectedMode && (
+        <Link href={linkHrefApplicantFav} className={styles.link}>
+          <div className={styles.iconWithText}>
+            <button
+              className={
+                activeIcon.fav
+                  ? `${styles.btnicon} ${styles.fav} ${styles.active}`
+                  : `${styles.btnicon} ${styles.fav}`
+              }
+            >
+              <img
+                className={styles.btn__item}
+                onClick={() => hendleFavCleanId()}
+                src={
+                  activeIcon.fav
+                    ? "/images/header/fav_active.svg"
+                    : "/images/header/fav.svg"
+                }
+                alt="Favorites"
+              />
+            </button>
+            {isMobile && <span className={styles.text}>Избранное</span>}
+          </div>
+        </Link>
+      )}
+      
       <Link
         href={selectedMode ? linkHrefApplicantChat : linkHrefEmployerChat}
         className={styles.link}
@@ -200,30 +230,8 @@ const Icons = ({ selectedMode, isMobile = false }) => {
           {isMobile && <span className={styles.text}>Чаты</span>}
         </div>
       </Link>
-      {selectedMode && (
-        <Link href={linkHrefApplicantFav} className={styles.link}>
-          <div className={styles.iconWithText}>
-            <button
-              className={
-                activeIcon.fav
-                  ? `${styles.btnicon} ${styles.fav} ${styles.active}`
-                  : `${styles.btnicon} ${styles.fav}`
-              }
-            >
-              <img
-                className={styles.btn__item}
-                src={
-                  activeIcon.fav
-                    ? "/images/header/fav_active.svg"
-                    : "/images/header/fav.svg"
-                }
-                alt="Favorites"
-              />
-            </button>
-            {isMobile && <span className={styles.text}>Избранное</span>}
-          </div>
-        </Link>
-      )}
+
+
       
       <div className={styles.iconWithText}>
         <button
