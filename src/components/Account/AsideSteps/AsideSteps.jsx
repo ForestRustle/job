@@ -12,10 +12,12 @@ import ModalDeleteAccount from '@/components/modals/ModalDeleteAccount/ModalDele
 import ModalDeleteComplete from '@/components/modals/ModalDeleteAccount/ModalDeleteComplete';
 import ModalGoodbye from '@/components/modals/ModalDeleteAccount/ModalGoodbye';
 import { updateNavToBackPage } from '@/store/navigationSlice';
+import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 import { linkHrefApplicantAccount, linkHrefEmployerAccount } from '@/Links';
 
 const AsideSteps = ({ onOptionClick, setCurrentStepTitle }) => {
   const dispatch = useDispatch();
+  const { isMobile } = useResponsiveLayout();
   const currentPage = useSelector((state) => state.pageSave);
   const mode = useSelector((state) => state.mode);
   const isAuthorized = useSelector((state) => state.authorization); // Получаем как булево значение
@@ -117,7 +119,9 @@ const AsideSteps = ({ onOptionClick, setCurrentStepTitle }) => {
             onClick={() => {
               // handleStepClick(step.pageIndex);
               // const stepTitle = steps[index].title;
-              setCurrentStepTitle(step.title);
+              step.title === 'Вакансии компании'
+                ? setCurrentStepTitle('Вакансии')
+                : setCurrentStepTitle(step.title);
               dispatch(setPage(step.pageIndex));
               if (onOptionClick) onOptionClick();
               dispatch(
@@ -128,7 +132,10 @@ const AsideSteps = ({ onOptionClick, setCurrentStepTitle }) => {
                       ? linkHrefApplicantAccount
                       : linkHrefEmployerAccount,
                     title: 'Аккаунт',
-                    currentPageTitle: step.title,
+                    currentPageTitle:
+                      step.title === 'Вакансии компании'
+                        ? 'Вакансии'
+                        : step.title,
                   },
                 })
               );
