@@ -276,7 +276,7 @@ const ModalLogIn = ({ open }) => {
           <form
             className={styles.modal_content}
             onSubmit={handleSubmit}
-            onKeyPress={handleKeyPress}
+            onKeyDown={handleKeyPress}
           >
             {errors.find((error) => error.id === 'detail') && (
               <ErrorBackendMessage

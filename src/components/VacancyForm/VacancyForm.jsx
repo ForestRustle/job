@@ -29,13 +29,39 @@ const VacancyForm = () => {
   );
   const { isMobile } = useResponsiveLayout();
   const { currentStep } = useSelector((state) => state.progress);
-
+  const accountUserData = useSelector((state) => state.accountUser.employer);
   useEffect(() => {
     if (currentStep === 0) {
       dispatch(setFirstPageForm());
-      dispatch(openInfoVacancyModal());
     }
   }, [currentStep]);
+  useEffect(() => {
+    const {
+      company_name,
+      tux_number,
+      logo,
+      legal_address,
+      url,
+      description,
+      user: { email, phone },
+    } = accountUserData;
+    const hasEmptyValues = [
+      company_name,
+      tux_number,
+      legal_address,
+
+      description,
+      email,
+      phone,
+    ].some((value) => !value);
+    if (isMobile) {
+      if (!hasEmptyValues) {
+        dispatch(closeInfoVacancyModal());
+      } else {
+        dispatch(openInfoVacancyModal());
+      }
+    }
+  }, [accountUserData]);
 
   return (
     <>
