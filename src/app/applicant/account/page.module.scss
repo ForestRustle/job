@@ -2,9 +2,10 @@
 @import '@/template';
 
 .main {
-  margin: 0 100px 60px 100px;
+  margin: 14px 100px 60px 100px;
   display: flex;
   @include flex(column, flex-start, flex-start);
+  gap: 15px;
   @include _screenMobile {
     margin: 0 0 0px 0px;
   }
