@@ -1,18 +1,18 @@
-'use client';
+"use client";
 
-import React, { useEffect, useState } from 'react';
-import { useSelector, useDispatch } from 'react-redux';
-import styles from './VacancyCard.module.scss';
+import React, { useEffect, useState } from "react";
+import { useSelector, useDispatch } from "react-redux";
+import styles from "./VacancyCard.module.scss";
 // import { calcDaysLeft } from "@/helpers/ageAndMonthCalculaiter";
-import { dateCreationFormat } from '@/helpers/dateCreationFormated';
+import { dateCreationFormat } from "@/helpers/dateCreationFormated";
 import {
   deleteVacancy,
   getVacancyForEmployer,
   patchVacancy,
-} from '@/store/API/vacanciesSlice';
-import { linkHrefEditVacancy } from '@/Links';
-import { setIsPatch } from '@/store/CompanyVacanciesSlice';
-import Link from 'next/link';
+} from "@/store/API/vacanciesSlice";
+import { linkHrefEditVacancy } from "@/Links";
+import { setIsPatch } from "@/store/CompanyVacanciesSlice";
+import Link from "next/link";
 
 const VacancyCard = (props) => {
   const dispatch = useDispatch();
@@ -23,23 +23,25 @@ const VacancyCard = (props) => {
   // Стэйт для открытия/закрытия карточки удаления вакансии
   const [isDelCard, setIsDelCard] = useState(false);
 
-  const publicationStatus = () => {
-    const dateCreate = new Date(item.created_at);
+  const publicationStatus = (item) => {
+    let dateCreate = 0;
+    if (item.activated_at === null) dateCreate = new Date(item.created_at);
+    else dateCreate = new Date(item.activated_at);
     // if(item.is_active) return calcDaysLeft(item.created_at); //Возвращает количество дней, оставшихся до архивации
     if (item.is_active === true) return dateCreationFormat(dateCreate);
-    if (item.is_archived === true) return 'вакансия в архиве';
-    if (item.is_moderated === true) return 'вакансия на модерации';
+    if (item.is_archived === true) return "вакансия в архиве";
+    if (item.is_moderated === true) return "вакансия на модерации";
   };
 
   const isRemote = () => {
-    if (item.remote_is_available) return 'можно удалённо';
-    else return '';
+    if (item.remote_is_available) return "можно удалённо";
+    else return "";
   };
 
   const years = () => {
-    if (item.experience_to == 1) return 'год';
-    if (item.experience_to <= 4) return 'года';
-    if (item.experience_to >= 5) return 'лет';
+    if (item.experience_to == 1) return "год";
+    if (item.experience_to <= 4) return "года";
+    if (item.experience_to >= 5) return "лет";
   };
   const handleArhivate = (item, e) => {
     e.stopPropagation();
@@ -57,18 +59,18 @@ const VacancyCard = (props) => {
       experience_to: item.experience_to,
       is_active: false,
       is_archieved: true,
-      is_moderated: false,
+      // is_moderated: false,
       no_experience: item.no_experience,
     };
     dispatch(patchVacancy({ id, data }));
     dispatch(setIsPatch());
   };
-  const handleActivate = (item) => {
+  const handleActivate = (item, e) => {
     e.stopPropagation();
     let data = {
       is_active: true,
       is_archieved: false,
-      is_moderated: false,
+      // is_moderated: false,
       position: item.position,
       description: item.description,
       qualification_requirements: item.qualification_requirements,
@@ -85,13 +87,17 @@ const VacancyCard = (props) => {
     dispatch(patchVacancy({ id, data }));
     dispatch(setIsPatch());
   };
-  const openDeleteModal = () => {
+  const openDeleteModal = (e) => {
+    e.stopPropagation();
     setIsDelCard(true);
   };
   const closeDeleteModal = () => {
     setIsDelCard(false);
   };
-
+  const hendleRedact = (id, e) => {
+    e.stopPropagation();
+    dispatch(getVacancyForEmployer(id));
+  };
   const handleDelete = (id) => {
     dispatch(deleteVacancy(id));
     dispatch(setIsPatch());
@@ -127,7 +133,7 @@ const VacancyCard = (props) => {
         <div className={styles.card}>
           <h2
             className={`${styles.card__title} ${
-              !isActive ? styles.card__archive : ''
+              !isActive ? styles.card__archive : ""
             }`}
           >
             {item.position}
@@ -151,7 +157,7 @@ const VacancyCard = (props) => {
               />
               <p className={styles.data__title}>
                 {item.no_experience
-                  ? 'Можно без опыта'
+                  ? "Можно без опыта"
                   : `${item.experience_from} - ${
                       item.experience_to
                     } ${years()}`}
@@ -160,7 +166,7 @@ const VacancyCard = (props) => {
           </div>
           <p
             className={`${styles.card__salary} ${
-              !isActive ? styles.card__archive : ''
+              !isActive ? styles.card__archive : ""
             }`}
           >
             {item.salary_from} ₽
@@ -173,7 +179,7 @@ const VacancyCard = (props) => {
                   : `${styles.card__options__days} ${styles.card__options__archive}`
               }
             >
-              {publicationStatus()}
+              {publicationStatus(item)}
             </p>
 
             {isActive || isModerated ? (
@@ -186,7 +192,7 @@ const VacancyCard = (props) => {
                 />
                 <Link
                   href={linkHrefEditVacancy}
-                  onClick={() => dispatch(getVacancyForEmployer(item.id))}
+                  onClick={(e) => hendleRedact(item.id, e)}
                 >
                   <img
                     src="/images/card/redact.svg"
@@ -207,10 +213,7 @@ const VacancyCard = (props) => {
                   src="/images/card/trash.svg"
                   alt="delete"
                   className={styles.card__options__icons__img}
-                  onClick={
-                    () => openDeleteModal()
-                    // handleDelete(item.id)
-                  }
+                  onClick={(e) => openDeleteModal(e)}
                 />
               </div>
             )}
