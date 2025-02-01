@@ -73,6 +73,7 @@ const AboutCompany = () => {
 
   useEffect(() => {
     if (accountUserData || formData.user.email === '') {
+      console.log("accountUserDataccountUserDataccountUserDataccountUserDat", accountUserData);
       setFormData({
         company_name: accountUserData.company_name,
         tux_number: accountUserData.tux_number,
