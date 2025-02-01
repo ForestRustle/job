@@ -26,9 +26,9 @@ const VacancyCard = (props) => {
   const publicationStatus = () => {
     const dateCreate = new Date(item.created_at);
     // if(item.is_active) return calcDaysLeft(item.created_at); //Возвращает количество дней, оставшихся до архивации
-    if (item.is_active) return dateCreationFormat(dateCreate);
-    if (item.is_archived) return 'вакансия в архиве';
-    if (item.is_moderated) return 'вакансия на модерации';
+    if (item.is_active === true) return dateCreationFormat(dateCreate);
+    if (item.is_archived === true) return 'вакансия в архиве';
+    if (item.is_moderated === true) return 'вакансия на модерации';
   };
 
   const isRemote = () => {
@@ -41,7 +41,8 @@ const VacancyCard = (props) => {
     if (item.experience_to <= 4) return 'года';
     if (item.experience_to >= 5) return 'лет';
   };
-  const handleArhivate = (item) => {
+  const handleArhivate = (item, e) => {
+    e.stopPropagation();
     let id = item.id;
     let data = {
       position: item.position,
@@ -56,14 +57,18 @@ const VacancyCard = (props) => {
       experience_to: item.experience_to,
       is_active: false,
       is_archieved: true,
+      is_moderated: false,
+      no_experience: item.no_experience,
     };
     dispatch(patchVacancy({ id, data }));
     dispatch(setIsPatch());
   };
   const handleActivate = (item) => {
+    e.stopPropagation();
     let data = {
       is_active: true,
       is_archieved: false,
+      is_moderated: false,
       position: item.position,
       description: item.description,
       qualification_requirements: item.qualification_requirements,
@@ -74,6 +79,7 @@ const VacancyCard = (props) => {
       education_level: item.education_level,
       experience_from: item.experience_from,
       experience_to: item.experience_to,
+      no_experience: item.no_experience,
     };
     let id = item.id;
     dispatch(patchVacancy({ id, data }));
@@ -176,7 +182,7 @@ const VacancyCard = (props) => {
                   src="/images/card/archive.svg"
                   alt="archive"
                   className={styles.card__options__icons__img}
-                  onClick={() => handleArhivate(item)}
+                  onClick={(e) => handleArhivate(item, e)}
                 />
                 <Link
                   href={linkHrefEditVacancy}
@@ -195,7 +201,7 @@ const VacancyCard = (props) => {
                   src="/images/card/restore_trash.svg"
                   alt="archive"
                   className={styles.card__options__icons__img}
-                  onClick={() => handleActivate(item)}
+                  onClick={(e) => handleActivate(item, e)}
                 />
                 <img
                   src="/images/card/trash.svg"
