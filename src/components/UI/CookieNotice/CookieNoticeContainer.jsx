@@ -1,31 +1,22 @@
-import { useEffect, useState } from "react";
-import DetailedCookieNotice from "./DetailedCookieNotice";
-import ShortCookieNotice from "./ShortCookieNotice";
+'use client';
+import { useEffect, useState } from 'react';
+import DetailedCookieNotice from './DetailedCookieNotice';
+import ShortCookieNotice from './ShortCookieNotice';
+import useResponsiveLayout from '@/hooks/useResponsiveLayout';
+
 const CookieNoticeContainer = () => {
   const [isAccepted, setIsAccepted] = useState(true);
   const [showDetailed, setShowDetailed] = useState(false);
-  const [isDesktop, setIsDesktop] = useState(false);
-  useEffect(() => {
-    const handleResize = () => {
-      setIsDesktop(window.innerWidth > 580);
-    };
-
-    handleResize();
-    window.addEventListener("resize", handleResize);
-
-    return () => {
-      window.removeEventListener("resize", handleResize);
-    };
-  }, []);
+  const { isMobile } = useResponsiveLayout();
 
   useEffect(() => {
-    const cookiesAccepted = localStorage.getItem("cookiesAccepted");
-    setIsAccepted(cookiesAccepted === "true");
+    const cookiesAccepted = localStorage.getItem('cookiesAccepted');
+    setIsAccepted(cookiesAccepted === 'true');
   }, []);
 
   const handleAccept = () => {
     setIsAccepted(true);
-    localStorage.setItem("cookiesAccepted", "true");
+    localStorage.setItem('cookiesAccepted', 'true');
   };
 
   const handleShowMore = () => {
@@ -35,14 +26,15 @@ const CookieNoticeContainer = () => {
   if (isAccepted) {
     return null;
   }
-  if (isDesktop) {
-    return <DetailedCookieNotice onAccept={handleAccept} />;
-  }
 
-  return showDetailed ? (
+  return !isMobile ? (
     <DetailedCookieNotice onAccept={handleAccept} />
   ) : (
-    <ShortCookieNotice onAccept={handleAccept} onShowMore={handleShowMore} />
+    <ShortCookieNotice
+      onAccept={handleAccept}
+      onShowMore={handleShowMore}
+      showDetailed={showDetailed}
+    />
   );
 };
 

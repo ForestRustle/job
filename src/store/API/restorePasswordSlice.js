@@ -1,9 +1,13 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { path } from './path';
+import { validateTokenSecurity } from '@/auth/TokenSecurity';
 
 export const postRestorePasswordInitiate = createAsyncThunk(
   'restorePassword/postRestorePasswordInitiate',
   async (user, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(`${path}/restore-password/`, {
         method: 'POST',
@@ -35,6 +39,9 @@ export const postRestorePasswordInitiate = createAsyncThunk(
 export const postRestorePasswordConfirm = createAsyncThunk(
   'restorePassword/postRestorePasswordConfirm',
   async (user, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     console.log(user);
     try {
       // Проверка наличия необходимых полей
@@ -70,6 +77,9 @@ export const postRestorePasswordConfirm = createAsyncThunk(
 export const postRestorePasswordComplete = createAsyncThunk(
   'restorePassword/postRestorePasswordComplete',
   async (user, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(`${path}/restore-password/complete/`, {
         method: 'POST',
@@ -101,6 +111,9 @@ export const postRestorePasswordComplete = createAsyncThunk(
 export const postRestorePasswordResendCode = createAsyncThunk(
   'restorePassword/postRestorePasswordResendCode',
   async (user, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(`${path}/restore-password/resend-code/`, {
         method: 'POST',

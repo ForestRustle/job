@@ -27,7 +27,7 @@
     }
     @include _screenMobile {
       @include font(14px, $colorLinkBtn, 400);
-      padding: 5px;
+      padding: 0px;
       margin-left: 0;
     }
   }

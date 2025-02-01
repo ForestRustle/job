@@ -15,9 +15,16 @@ body {
   margin: 0 auto;
 }
 .app {
+  position: relative;
   max-width: 1440px;
+  min-height: 100vh;
   margin: 0 auto;
+  display: grid;
+  grid-template-rows: 116px 1fr 282px;
   background-color: $colorBackground;
+  @include _screenMobile {
+    grid-template-rows: 92px 1fr 470px;
+  }
 }
 
 .none {
