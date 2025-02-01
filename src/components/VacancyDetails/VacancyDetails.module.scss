@@ -52,15 +52,15 @@
   .schedule_block {
     position: relative;
 
-    &::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      left: 30%;
-      right: 0;
-      height: 0.5px;
-      background-color: rgb(92, 117, 206);
-    }
+    // &::after {
+    //   content: "";
+    //   position: absolute;
+    //   bottom: 0;
+    //   left: 30%;
+    //   right: 0;
+    //   height: 0.5px;
+    //   // background-color: rgb(92, 117, 206);
+    // }
   }
 
   .section_header {
