@@ -76,17 +76,18 @@ const VacancyList = ({ vacancies, onVacancySelect, selectedVacancy }) => {
           onClick={() => onVacancySelect(vacancy)}
         >
           <h3 className={styles.vacancy_title}>{vacancy.position}</h3>
-          <div className={styles.location_container}>
+          <div className={styles.box}>
+          <div className={styles.box__row}>
             <img src="/images/vacancy/location.svg" alt="Location" />
             <p className={styles.location}>
               {vacancy.city || "Город не указан"}
             </p>
           </div>
-          <div className={styles.experience_container}>
+          <div className={styles.box__row}>
             <img src="/images/vacancy/experience.svg" alt="Experience" />
             <p className={styles.experience}>{exp(vacancy)}</p>
           </div>
-
+          </div>
           <p className={styles.salary}>
             {vacancy.salary_from.toLocaleString()} ₽
           </p>

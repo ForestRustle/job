@@ -117,7 +117,7 @@ const VacancyDetails = ({ vacancy }) => {
       <div className={styles.vacancyTitle}>
         <h2>{vacancy.position}</h2>
         <div className={styles.location_container}>
-          <img src="/images/vacancy/location.svg" alt="Location" />
+          <img src="/images/vacancy/location.svg" alt="Location"/>
           <p className={styles.location}>{vacancy.city || "Город не указан"}</p>
         </div>
         <div className={styles.experience_container}>

@@ -33,16 +33,23 @@
     cursor: pointer;
   }
 }
-.experience_container,
-.location_container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  gap: 3px;
-  img {
-    width: 15px;
-    height: 19px;
+.box {
+  width: Fill (450px) px;
+  height: Hug (56px) px;
+  gap: 8px;
+
+  .box__row {
+    width: fit-content;
+    height: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 3px;
+    img {
+      width: 24px;
+      height: 24px;
+    }
   }
 }
 .active {
