@@ -21,7 +21,7 @@
 }
 .icons {
   position: absolute;
-  cursor: pointer;
+  // cursor: pointer;
 
   bottom: 26px;
   right: 26px;
@@ -30,6 +30,7 @@
   .icon {
     width: 18px;
     height: 21px;
+    cursor: pointer;
   }
 }
 .experience_container,

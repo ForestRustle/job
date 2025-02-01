@@ -169,7 +169,8 @@ const VacancyCard = (props) => {
               !isActive ? styles.card__archive : ""
             }`}
           >
-            {item.salary_from} ₽
+            {/* {formatSalary(item.salary_from, item.salary_to)} */}
+            {item.salary_from.toLocaleString()} ₽
           </p>
           <div className={styles.card__options}>
             <p
