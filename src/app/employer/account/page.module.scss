@@ -6,7 +6,7 @@
   display: flex;
   @include flex(column, flex-start, flex-start);
   @include _screenMobile {
-    margin: 0 0 40px 0px;
+    margin: 0 0 00px 0px;
   }
   .nav {
     margin: 32px 0;
@@ -21,7 +21,7 @@
   .navBtns {
     display: flex;
     width: 100%;
-    width: 360px;
+    max-width: 360px;
     @include flex(row, space-between, center);
     .navBtns__add {
       display: none;
