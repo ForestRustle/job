@@ -28,12 +28,14 @@ import {
 } from '@/store/API/accountUserSlice';
 import { useUserId } from '@/hooks/useUserId';
 import { linkHrefResumes, linkHrefVacancies } from '@/Links';
+import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 
 const ModalLogIn = ({ open }) => {
   usePreventScroll(open);
   const router = useRouter();
   const pathname = usePathname();
   const [showPasswordRecovery, setShowPasswordRecovery] = useState(false);
+  const { isMobile } = useResponsiveLayout();
 
   const responseErrors = useSelector(
     ({ autorizationAndRegistration }) =>
@@ -266,7 +268,11 @@ const ModalLogIn = ({ open }) => {
           >
             <img
               className={styles.modal_backimg}
-              src="/images/modals/back.svg"
+              src={
+                isMobile
+                  ? '/images/modals/back-mobile.svg'
+                  : '/images/modals/back.svg'
+              }
               alt="Back"
             />
           </button>

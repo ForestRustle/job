@@ -16,7 +16,8 @@
     @include _screenMobile {
       @include font(14px, $colorText, 400);
       line-height: 16.8px;
-      width: 320px;
+      width: 100%;
+      max-width: 320px;
     }
   }
   .labelModal {
