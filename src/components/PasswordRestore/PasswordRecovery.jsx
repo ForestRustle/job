@@ -225,7 +225,7 @@ import ModalStep1 from './ModalStep1/ModalStep1';
 import ModalStep2 from './ModalStep2/ModalStep2';
 import ModalStep3 from './ModalStep3/ModalStep3';
 import ModalStep4 from './ModalStep4/ModalStep4';
-import { showModalLog } from '@/store/modalSlice';
+import { hideModalLog, showModalLog } from '@/store/modalSlice';
 
 const PasswordRecovery = ({ isOpen, onClose }) => {
   const dispatch = useDispatch();
@@ -284,6 +284,11 @@ const PasswordRecovery = ({ isOpen, onClose }) => {
     dispatch(showModalLog());
     onClose();
   };
+  const handleSkip = () => {
+    dispatch(resetRestorePasswordState());
+    dispatch(hideModalLog());
+    onClose();
+  };
 
   if (!isOpen) return null;
 
@@ -340,7 +345,7 @@ const PasswordRecovery = ({ isOpen, onClose }) => {
       )}
 
       {step === 4 && (
-        <ModalStep4 isOpen={true} onLogin={handleClose} onSkip={handleClose} />
+        <ModalStep4 isOpen={true} onLogin={handleClose} onSkip={handleSkip} />
       )}
     </>
   );

@@ -12,9 +12,11 @@ import classes from '../PasswordRecovery.module.scss';
 import styles from './ModalStep1.module.scss';
 import { useDispatch } from 'react-redux';
 import { showModalSign } from '@/store/modalSlice';
+import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 
 const ModalStep1 = ({ isOpen, onClose, onNext }) => {
   const dispatch = useDispatch();
+  const { isMobile } = useResponsiveLayout();
   const [email, setEmail] = useState('');
   const [errors, setErrors] = useState([]);
 
@@ -109,7 +111,11 @@ const ModalStep1 = ({ isOpen, onClose, onNext }) => {
           <button className={classes.modal_backimgwrap} onClick={onClose}>
             <img
               className={classes.modal_backimg}
-              src="/images/modals/back.svg"
+              src={
+                isMobile
+                  ? '/images/modals/back-mobile.svg'
+                  : '/images/modals/back.svg'
+              }
               alt="Назад"
             />
           </button>
