@@ -1,4 +1,4 @@
-import styles from "./SuccessMessage.module.scss";
+import styles from './SuccessMessage.module.scss';
 
 const SuccessMessage = ({ messages, center, biggerText }) => {
   return (
@@ -8,7 +8,12 @@ const SuccessMessage = ({ messages, center, biggerText }) => {
       }`}
     >
       {messages.map((message, index) => (
-        <div key={index} className={styles.successtext}>
+        <div
+          key={index}
+          className={`${styles.successtext} ${center && styles.center} ${
+            biggerText && styles.biggerText
+          }`}
+        >
           <img
             className={styles.successimg}
             src="/images/modals/success.svg"

@@ -21,7 +21,18 @@
   }
 
   .biggerText {
+    display: flex;
+    @include flex(row, flex-start, center);
+    text-align: left;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    white-space: normal;
+    line-height: 19.2px;
     font-size: 16px;
+    @include _screenMobile {
+      font-size: 14px;
+      line-height: 16.8px;
+    }
   }
 
   .center {

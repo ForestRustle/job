@@ -12,7 +12,7 @@ function FormRadio({
 }) {
   return (
     <div className={styles.container}>
-      <div className={styles.radio}>
+      <div className={`${styles.radio} ${forModalSign && styles.modalbox}`}>
         <input
           onChange={onChange}
           className={styles.input}
