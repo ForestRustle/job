@@ -10,8 +10,11 @@ import { regexEmail } from '@/regex';
 import { useState } from 'react';
 import classes from '../PasswordRecovery.module.scss';
 import styles from './ModalStep1.module.scss';
+import { useDispatch } from 'react-redux';
+import { showModalSign } from '@/store/modalSlice';
 
 const ModalStep1 = ({ isOpen, onClose, onNext }) => {
+  const dispatch = useDispatch();
   const [email, setEmail] = useState('');
   const [errors, setErrors] = useState([]);
 
@@ -136,6 +139,18 @@ const ModalStep1 = ({ isOpen, onClose, onNext }) => {
             <button className={classes.primary_button} onClick={handleSubmit}>
               Продолжить
             </button>
+            {emailError && (
+              <button
+                className={`${styles.link} `}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onClose();
+                  dispatch(showModalSign());
+                }}
+              >
+                Зарегистрироваться
+              </button>
+            )}
           </div>
         </div>
       </div>
