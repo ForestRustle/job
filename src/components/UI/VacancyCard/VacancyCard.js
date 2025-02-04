@@ -13,6 +13,7 @@ import {
 import { linkHrefEditVacancy } from '@/Links';
 import { setIsPatch } from '@/store/CompanyVacanciesSlice';
 import Link from 'next/link';
+import { formatNumWithSpaces } from '@/helpers/formatNumberInput';
 
 const VacancyCard = (props) => {
   const dispatch = useDispatch();
@@ -157,7 +158,7 @@ const VacancyCard = (props) => {
               !isActive ? styles.card__archive : ''
             }`}
           >
-            {item.salary_from} ₽
+            {formatNumWithSpaces(item.salary_from)} ₽
           </p>
           <div className={styles.card__options}>
             <p

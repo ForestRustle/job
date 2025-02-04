@@ -10,6 +10,7 @@ import {
   getVacancyForEmployer,
   updateVacancyKey,
 } from '@/store/API/vacanciesSlice';
+import { useDivideIntoInputText, useDivideIntoParagraphs } from '@/hooks/useDivideIntoParagraphs';
 
 const Vacancy = ({ id_vacancy }) => {
   const dispatch = useDispatch();
@@ -22,11 +23,12 @@ const Vacancy = ({ id_vacancy }) => {
   // Локальное состояние для полей ввода
   const [formData, setFormData] = useState({
     id: vacancyData.id || null,
-    description: vacancyData.description || '',
+    description: useDivideIntoInputText(vacancyData.description) || '',
     qualification_requirements: vacancyData.qualification_requirements || '',
     responsibilities: vacancyData.responsibilities || '',
     conditions: vacancyData.conditions || '',
   });
+  console.log(formData.description)
 
   const handleKeyDown = (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {
@@ -108,10 +110,11 @@ const Vacancy = ({ id_vacancy }) => {
     }
 
     const isValid = validateForm();
+    console.log(formData.description)
 
     if (isValid) {
       dispatch(
-        updateVacancyKey({ key: 'description', data: formData.description })
+        updateVacancyKey({ key: 'description', data: useDivideIntoParagraphs(formData.description)})
       );
       dispatch(
         updateVacancyKey({
@@ -137,7 +140,7 @@ const Vacancy = ({ id_vacancy }) => {
       e.preventDefault();
     }
     dispatch(
-      updateVacancyKey({ key: 'description', data: formData.description })
+      updateVacancyKey({ key: 'description', data: formData.description})
     );
     dispatch(
       updateVacancyKey({

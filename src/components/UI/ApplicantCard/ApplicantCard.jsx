@@ -12,6 +12,7 @@ import {
 } from '@/helpers/ageAndMonthCalculaiter';
 import { format, schedule } from '@/helpers/formatAndScheduleCalculater';
 import { setCurrentId } from '@/store/applicantCardSlice';
+import { formatNumWithSpaces } from '@/helpers/formatNumberInput';
 
 const ApplicantCard = (props) => {
   const dispatch = useDispatch();
@@ -77,7 +78,7 @@ const ApplicantCard = (props) => {
         </div>
       </div>
       <h2 className={styles.card__salary}>
-        {data.salary ? `${data.salary} ₽` : 'оплата по договоренности, ₽'}
+        {formatNumWithSpaces(data.salary) ? `${formatNumWithSpaces(data.salary)} ₽` : 'оплата по договоренности, ₽'}
       </h2>
     </div>
   );
