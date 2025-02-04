@@ -59,10 +59,9 @@ const CompanyVacancies = () => {
     dispatch(setCurrentVacancies());
   }, [vacanciesList]);
 
-
-  useEffect(() => {
-    console.log(modeStep);
-  },[modeStep])
+  // useEffect(() => {
+  //   console.log(modeStep);
+  // },[modeStep])
   
   //Получаем из store нужный массив вакансий
   const currentVacancies = useSelector(
@@ -70,6 +69,7 @@ const CompanyVacancies = () => {
   );
 
   useEffect(() => {
+    console.log(modeStep);
     dispatch(setCurrentVacancies());
   }, [modeStep]);
 

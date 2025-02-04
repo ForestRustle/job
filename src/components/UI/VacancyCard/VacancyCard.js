@@ -29,14 +29,14 @@ const VacancyCard = (props) => {
     else dateCreate = new Date(item.activated_at);
     // if(item.is_active) return calcDaysLeft(item.created_at); //Возвращает количество дней, оставшихся до архивации
     if (item.is_active === true) return dateCreationFormat(dateCreate);
-    if (item.is_archived === true) return "вакансия в архиве";
+    if (item.is_archieved === true) return "вакансия в архиве";
     if (item.is_moderated === true) return "вакансия на модерации";
   };
 
-  const isRemote = () => {
-    if (item.remote_is_available) return "можно удалённо";
-    else return "";
-  };
+  // const isRemote = () => {
+  //   if (item.remote_is_available) return ", можно удалённо";
+  //   else return "";
+  // };
 
   const years = () => {
     if (item.experience_to == 1) return "год";
@@ -146,7 +146,8 @@ const VacancyCard = (props) => {
                 alt="location"
               />
               <p className={styles.data__title}>
-                {item.city}, {isRemote()}
+              {item.remote_is_available ? "Можно удалённо" : `${item.city}`}
+              {/* ${item.address} */}
               </p>
             </div>
             <div className={styles.data}>
@@ -158,7 +159,7 @@ const VacancyCard = (props) => {
               <p className={styles.data__title}>
                 {item.no_experience
                   ? "Можно без опыта"
-                  : `${item.experience_from} - ${
+                  : `${item.experience_from}-${
                       item.experience_to
                     } ${years()}`}
               </p>
