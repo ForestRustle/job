@@ -20,7 +20,6 @@ import {
 } from '@/helpers/educationAndLanguageCalculater';
 import { setIdForReaction } from '@/store/favPageSlice';
 import { linkHrefEmployerChat } from '@/Links';
-import { useDivideIntoInputText } from '@/hooks/useDivideIntoParagraphs';
 
 const ResumeDescription = () => {
   const dispatch = useDispatch();

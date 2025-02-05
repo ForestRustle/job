@@ -16,7 +16,6 @@ import {
 import { setIdForReaction, setIsRender } from '@/store/favPageSlice';
 import { useFindVacancyIdtoReaction } from '@/hooks/useFindVacancyIdtoReaction';
 import { linkHrefApplicantAboutEmployer, linkHrefApplicantChat } from '@/Links';
-import { useDivideIntoInputText } from '@/hooks/useDivideIntoParagraphs';
 
 const VacancieDescription = () => {
   const dispatch = useDispatch();
@@ -200,7 +199,7 @@ const VacancieDescription = () => {
       </div>
 
       <div className={styles.card__description}>
-        <p className={styles.card__description__info}>{useDivideIntoInputText(data.description)}</p>
+        <p className={styles.card__description__info}>{data.description}</p>
         <div className={styles.smallBox}>
           <div className={styles.smallBox__header}>
             <h2 className={styles.smallBox__header__title}>График и формат</h2>
