@@ -69,7 +69,6 @@ const CompanyVacancies = () => {
   );
 
   useEffect(() => {
-    console.log(modeStep);
     dispatch(setCurrentVacancies());
   }, [modeStep]);
 

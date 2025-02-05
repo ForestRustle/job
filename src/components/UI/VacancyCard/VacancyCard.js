@@ -10,7 +10,7 @@ import {
   getVacancyForEmployer,
   patchVacancy,
 } from "@/store/API/vacanciesSlice";
-import { linkHrefEditVacancy } from "@/Links";
+import { linkHrefAccountVacancy, linkHrefEditVacancy } from "@/Links";
 import { setIsPatch } from "@/store/CompanyVacanciesSlice";
 import Link from "next/link";
 
@@ -32,11 +32,6 @@ const VacancyCard = (props) => {
     if (item.is_archieved === true) return "вакансия в архиве";
     if (item.is_moderated === true) return "вакансия на модерации";
   };
-
-  // const isRemote = () => {
-  //   if (item.remote_is_available) return ", можно удалённо";
-  //   else return "";
-  // };
 
   const years = () => {
     if (item.experience_to == 1) return "год";
@@ -103,6 +98,10 @@ const VacancyCard = (props) => {
     dispatch(setIsPatch());
     setIsDelCard(false);
   };
+  const hendlelink = (id, e) => {
+    e.stopPropagation();
+    dispatch(getVacancyForEmployer(id));
+  }
 
   return (
     <>
@@ -129,8 +128,9 @@ const VacancyCard = (props) => {
             </button>
           </div>
         </div>
-      ) : (
-        <div className={styles.card}>
+      ) : (<Link href={item.is_active? linkHrefAccountVacancy : "#"} className={styles.link}>
+        <div className={styles.card}
+        onClick={(e) => hendlelink(item.id, e)}>
           <h2
             className={`${styles.card__title} ${
               !isActive ? styles.card__archive : ""
@@ -221,6 +221,7 @@ const VacancyCard = (props) => {
             )}
           </div>
         </div>
+        </Link>
       )}
     </>
   );
