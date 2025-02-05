@@ -246,7 +246,9 @@
       padding: 0px;
       width: 100%;
       height: 100%;
+      max-height: fit-content;
       max-width: none;
+      overflow-y: hidden;
     }
   }
   .infoContainer {
@@ -290,12 +292,15 @@
     grid-template-columns: repeat(2, 1fr);
     .backButtonBox {
       width: 100%;
+      height: 46px;
     }
     .backButton {
       width: 100%;
+      height: 46px;
     }
     .nextButton {
       width: 100%;
+      height: 46px;
     }
   }
 }

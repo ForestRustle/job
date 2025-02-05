@@ -9,6 +9,7 @@ import FormInput from '@/components/UI/Form/FormInput/FormInput';
 import FormOtp from '@/components/UI/Form/FormOtp/FormOtp';
 import FormPassword from '@/components/UI/Form/FormPassword/FormPassword';
 import FormRadio from '@/components/UI/Form/FormRadio/FormRadio';
+import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 import {
   errorChoice,
   errorEmailFormat,
@@ -54,6 +55,7 @@ import { useUserId } from '@/hooks/useUserId';
 
 const ModalSignUp = ({ open }) => {
   const router = useRouter();
+  const { isMobile } = useResponsiveLayout();
   const pathname = usePathname();
   usePreventScroll(open);
   // данные для обновления стора
@@ -614,8 +616,9 @@ const ModalSignUp = ({ open }) => {
     <div className={styles.modal_overlay}>
       <div
         className={`${styles.modal_info}
-        // ${showedPage.step1 && styles.modalData}
-        // ${showedPage.step2 && styles.modalVerify}
+         ${showedPage.step1 && styles.modalData}
+        ${showedPage.step2 && styles.modalVerify}
+        ${showedPage.verified && isMobile && styles.verifiedModal}
         `}
       >
         {showedPage.mode && (
@@ -630,7 +633,11 @@ const ModalSignUp = ({ open }) => {
               >
                 <img
                   className={styles.modal_backimg}
-                  src="/images/modals/back.svg"
+                  src={
+                    isMobile
+                      ? '/images/modals/back-mobile.svg'
+                      : '/images/modals/back.svg'
+                  }
                   alt="Back"
                 />
               </button>
@@ -699,7 +706,11 @@ const ModalSignUp = ({ open }) => {
                 >
                   <img
                     className={styles.modal_backimg}
-                    src="/images/modals/back.svg"
+                    src={
+                      isMobile
+                        ? '/images/modals/back-mobile.svg'
+                        : '/images/modals/back.svg'
+                    }
                     alt="Back"
                   />
                 </button>
@@ -832,7 +843,7 @@ const ModalSignUp = ({ open }) => {
                     <br /> c{' '}
                     <a
                       href="#"
-                      className={`${styles.link} ${styles.underline} ${styles.smalltext}`}
+                      className={`${styles.link} ${styles.underline} ${styles.smalltext} ${styles.linksbox}`}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -842,7 +853,7 @@ const ModalSignUp = ({ open }) => {
                     и{' '}
                     <a
                       href="#"
-                      className={`${styles.link} ${styles.underline} ${styles.smalltext}`}
+                      className={`${styles.link} ${styles.underline} ${styles.smalltext}  ${styles.linksbox}`}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -851,46 +862,6 @@ const ModalSignUp = ({ open }) => {
                   </div>
                   <button
                     className={`${styles.btn} ${styles.top}`}
-                    // onClick={(e) => {
-                    //   e.preventDefault();
-                    //   if (validateForm()) {
-                    //     setShowedPage((prev) => ({
-                    //       ...prev,
-                    //       step1: false,
-                    //       step2: true,
-                    //     }));
-                    //     showedPage.applicant
-                    //       ? dispatch(
-                    //           updateRegistrationData({
-                    //             nameKey: 'applicant',
-                    //             data: formData,
-                    //           })
-                    //         )
-                    //       : dispatch(
-                    //           updateRegistrationData({
-                    //             nameKey: 'employer',
-                    //             data: formData,
-                    //           })
-                    //         );
-                    //     showedPage.applicant
-                    //       ? dispatch(postApplicantData(formData))
-                    //       : dispatch(postEmployerData(formData));
-                    //     dispatch(
-                    //       updateRegistrationData({
-                    //         nameKey: 'verify',
-                    //         data: {
-                    //           email: formData.email,
-                    //           otp: null,
-                    //         },
-                    //       })
-                    //     );
-                    //     setFormData({
-                    //       email: storeData.verify.email || null,
-                    //       otp: null,
-                    //     });
-                    //     startTimer();
-                    //   }
-                    // }}
                     onClick={onClickNext}
                   >
                     Зарегистрироваться
@@ -900,7 +871,7 @@ const ModalSignUp = ({ open }) => {
               <div className={styles.modal_actions}>
                 <div className={styles.text}>Есть аккаунт?</div>
                 <button
-                  className={`${styles.link} ${styles.underline}`}
+                  className={`${styles.link} ${styles.underline} `}
                   onClick={(e) => {
                     e.preventDefault();
                     dispatch(hideModalSign());
@@ -954,7 +925,11 @@ const ModalSignUp = ({ open }) => {
                 >
                   <img
                     className={styles.modal_backimg}
-                    src="/images/modals/back.svg"
+                    src={
+                      isMobile
+                        ? '/images/modals/back-mobile.svg'
+                        : '/images/modals/back.svg'
+                    }
                     alt="Back"
                   />
                 </button>
@@ -1035,12 +1010,17 @@ const ModalSignUp = ({ open }) => {
           <>
             <div className={`${styles.modal_header} ${styles.last_header}`}>
               <h2 className={styles.modal_title}>Регистрация завершена</h2>
+              {isMobile && (
+                <img
+                  src="/images/notification-success/success-state-1.00.svg"
+                  alt="success"
+                />
+              )}
             </div>
             <div className={styles.modal_wrap_nextbtns}>
               {showedPage.applicant ? (
-                <Link
+                <button
                   className={`${styles.btn} `}
-                  href={'/applicant/createResume'}
                   onClick={(e) => {
                     e.preventDefault();
                     dispatch(hideModalSign());
@@ -1050,14 +1030,14 @@ const ModalSignUp = ({ open }) => {
                       mode: true,
                       verified: false,
                     }));
+                    router.push(linkHrefCreateResume);
                   }}
                 >
                   Создать резюме
-                </Link>
+                </button>
               ) : (
-                <Link
+                <button
                   className={`${styles.btn} `}
-                  href={'/employer/createVacancy'}
                   onClick={(e) => {
                     e.preventDefault();
                     dispatch(hideModalSign());
@@ -1067,10 +1047,11 @@ const ModalSignUp = ({ open }) => {
                       mode: true,
                       verified: false,
                     }));
+                    router.push(linkHrefCreateVacancy);
                   }}
                 >
                   Создать вакансию
-                </Link>
+                </button>
               )}
               <button
                 className={`${styles.link} ${styles.underline}`}

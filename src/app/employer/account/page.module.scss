@@ -21,7 +21,7 @@
   .navBtns {
     display: flex;
     width: 100%;
-    width: 360px;
+    max-width: 360px;
     @include flex(row, space-between, center);
     .navBtns__add {
       display: none;

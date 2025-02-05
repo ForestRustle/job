@@ -1,5 +1,5 @@
-@import "@/template";
-@import "@/variables";
+@import '@/template';
+@import '@/variables';
 
 .modal_overlay {
   position: fixed;
@@ -11,8 +11,11 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 1000;
+  z-index: 100000;
   gap: 40px;
+  @include _screenMobile {
+    padding: 0;
+  }
 }
 
 .modal_info {
@@ -29,6 +32,15 @@
   gap: 32px;
   background-color: $colorBackgroundForm;
   border-radius: 14px;
+  @include _screenMobile {
+    padding: 0;
+    width: 100%;
+    height: 100vh;
+    border-radius: 0;
+    padding: 48px 20px;
+    overflow-y: hidden;
+    gap: 48px;
+  }
 }
 
 .modal_header {
@@ -39,6 +51,13 @@
   display: grid;
   grid-template-columns: 19.87% 1fr 19.87%;
   align-items: center;
+  @include _screenMobile {
+    max-height: 140px;
+    padding: 0;
+    display: flex;
+    @include flex(column, flex-start, flex-start);
+    gap: 80px;
+  }
   .modal_backimgwrap {
     max-width: 40px;
     max-height: 40px;
@@ -48,6 +67,10 @@
     @include flex(column, center, center);
     background-color: transparent;
     border: none;
+    @include _screenMobile {
+      max-width: 24px;
+      max-height: 24px;
+    }
     &:hover {
       cursor: pointer;
     }
@@ -63,6 +86,11 @@
     line-height: 36px;
     letter-spacing: 0.02em;
     text-align: center;
+    @include _screenMobile {
+      width: 100%;
+      font-size: 28px;
+      line-height: 33.6px;
+    }
   }
 }
 
@@ -72,6 +100,10 @@
   display: flex;
   @include flex(column, flex-start, center);
   gap: 48px;
+  @include _screenMobile {
+    padding: 0;
+    gap: 40px;
+  }
 }
 .modal_content {
   height: 100%;
@@ -80,20 +112,33 @@
   flex-direction: column;
   @include flex(column, flex-start, flex-start);
   gap: 24px;
+  @include _screenMobile {
+    gap: 16px;
+  }
   .inputWrapper {
     width: 100%;
     display: flex;
     flex-direction: column;
     gap: 4px;
+    @include _screenMobile {
+      gap: 8px;
+    }
   }
 }
 .modal_actions {
   display: flex;
   @include flex(row, center, center);
   gap: 4px;
+  @include _screenMobile {
+    padding: 0;
+  }
   .text {
     @include font(20px, $colorText, 400);
     line-height: 24px;
+    @include _screenMobile {
+      font-size: 18px;
+      line-height: 21.6px;
+    }
   }
 }
 .link {
@@ -103,6 +148,11 @@
   text-align: left;
   border: none;
   background-color: transparent;
+  @include _screenMobile {
+    font-size: 18px;
+    line-height: 21.6px;
+    text-decoration: none;
+  }
   &:hover {
     color: $colorLinkBtnHover;
     cursor: pointer;
@@ -122,6 +172,10 @@
   border-radius: 10px;
   border: none;
   background-color: $colorButtonDark;
+  @include _screenMobile {
+    font-size: 18px;
+    line-height: 21.6px;
+  }
   &:hover {
     background-color: $colorButtonDarkHover;
     transition: background-color 0.3s ease;
@@ -138,66 +192,69 @@
 }
 .underline {
   text-decoration: underline;
-}
-@media screen and (max-width: 480px) {
-  .modal_overlay {
-    padding: 0;
-  }
-
-  .modal_info {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    width: 100%;
-    max-width: 100%;
-    height: 100vh;
-    border-radius: 0;
-    background: rgb(255, 255, 255);
-    padding: 136px 20px;
-    position: relative;
-    overflow-y: auto;
-    gap: 48px;
-  }
-
-  .modal_wrap {
-    padding: 0 20px;
-  }
-
-  .modal_header {
-    padding: 0 20px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 80px;
-  }
-  .modal_backimgwrap {
-    position: absolute;
-    top: 48px;
-    left: 20px;
-    z-index: 10;
-    width: 24px !important;
-    height: 24px !important;
-    .modal_backimg {
-      width: 100%;
-    }
-  }
-
-  .modal_header .modal_title {
-    font-size: 28px;
-    text-align: center;
-  }
-
-  .btn,
-  .modal_header_wrap .modal_step,
-  .link,
-  .text {
-    font-size: 18px;
-  }
-
-  .modal_wrap_nextbtns {
-    padding: 0 20px;
-  }
-  .agree_block {
-    font-size: 14px;
+  @include _screenMobile {
+    text-decoration: none;
   }
 }
+// @media screen and (max-width: 580px) {
+//   .modal_overlay {
+//     padding: 0;
+//   }
+
+//   .modal_info {
+//     display: flex;
+//     flex-direction: column;
+//     justify-content: flex-start;
+//     width: 100%;
+//     max-width: 100%;
+//     height: 100vh;
+//     border-radius: 0;
+//     background: rgb(255, 255, 255);
+//     padding: 136px 20px;
+//     position: relative;
+//     overflow-y: auto;
+//     gap: 48px;
+//   }
+
+//   .modal_wrap {
+//     padding: 0 20px;
+//   }
+
+//   .modal_header {
+//     padding: 0 20px;
+//     display: flex;
+//     justify-content: center;
+//     align-items: center;
+//     gap: 80px;
+//   }
+//   .modal_backimgwrap {
+//     position: absolute;
+//     top: 48px;
+//     left: 20px;
+//     z-index: 10;
+//     width: 24px !important;
+//     height: 24px !important;
+//     .modal_backimg {
+//       width: 100%;
+//     }
+//   }
+
+//   .modal_header .modal_title {
+//     font-size: 28px;
+//     text-align: center;
+//   }
+
+//   .btn,
+//   .modal_header_wrap .modal_step,
+//   .link,
+//   .text {
+//     font-size: 18px;
+//   }
+
+//   .modal_wrap_nextbtns {
+//     padding: 0 20px;
+//   }
+//   .agree_block {
+//     font-size: 14px;
+//   }
+// }
