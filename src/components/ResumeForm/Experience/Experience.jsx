@@ -15,6 +15,7 @@ import {
   patchResumeExperience,
   postResumeExperience,
 } from '@/store/API/resumeSlice';
+import { useDivideIntoInputText, useDivideIntoParagraphs } from '@/hooks/useDivideIntoParagraphs';
 
 const Experience = () => {
   const dispatch = useDispatch();
@@ -294,8 +295,8 @@ const Experience = () => {
     if (isValid) {
       resumeStoreData.experience.forEach((item, index) => {
         let fetchData = {
-          responsibility: item.responsibility,
-          achievements: item.achievements,
+          responsibility: useDivideIntoParagraphs(item.responsibility),
+          achievements: useDivideIntoParagraphs(item.achievements),
           start_month: item.start_month,
           start_year: item.start_year,
           end_month: item.end_month,

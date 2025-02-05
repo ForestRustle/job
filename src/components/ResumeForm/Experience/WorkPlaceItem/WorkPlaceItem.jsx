@@ -9,6 +9,7 @@ import Period from '@/components/UI/Period/Period';
 import styles from './WorkPlace.module.scss';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 import { deleteExperience, updateExperience } from '@/store/API/resumeSlice';
+import { useDivideIntoInputText, useDivideIntoParagraphs } from '@/hooks/useDivideIntoParagraphs';
 
 const WorkPlaceItem = ({
   multiply,
@@ -49,8 +50,8 @@ const WorkPlaceItem = ({
     // company_name: company_name,
     // profession: profession,
     id: experienceItem.id,
-    responsibility: experienceItem.responsibility,
-    achievements: experienceItem.achievements,
+    responsibility: useDivideIntoInputText(experienceItem.responsibility),
+    achievements: useDivideIntoInputText(experienceItem.achievements),
     start_month: experienceItem.start_month,
     start_year: experienceItem.start_year,
     end_month: experienceItem.end_month,
@@ -167,6 +168,7 @@ const WorkPlaceItem = ({
   const handleBlur = (e) => {
     const { name, value } = e.target;
     let updatedValue = value.replace(/\s+$/g, '');
+
     // setFormData((prevFormData) => {
     //   const updatedexperience = [...prevFormData.experience];
     //   if (!updatedexperience[count]) {
