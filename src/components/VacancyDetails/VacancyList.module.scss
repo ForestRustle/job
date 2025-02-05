@@ -21,7 +21,7 @@
 }
 .icons {
   position: absolute;
-  cursor: pointer;
+  // cursor: pointer;
 
   bottom: 26px;
   right: 26px;
@@ -30,18 +30,26 @@
   .icon {
     width: 18px;
     height: 21px;
+    cursor: pointer;
   }
 }
-.experience_container,
-.location_container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  gap: 3px;
-  img {
-    width: 15px;
-    height: 19px;
+.box {
+  width: Fill (450px) px;
+  height: Hug (56px) px;
+  gap: 8px;
+
+  .box__row {
+    width: fit-content;
+    height: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 3px;
+    img {
+      width: 24px;
+      height: 24px;
+    }
   }
 }
 .active {

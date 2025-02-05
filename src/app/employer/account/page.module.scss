@@ -6,7 +6,7 @@
   display: flex;
   @include flex(column, flex-start, flex-start);
   @include _screenMobile {
-    margin: 0 0 00px 0px;
+    margin: 0;
   }
   .nav {
     margin: 32px 0;
@@ -55,7 +55,7 @@
       background-color: $colorBackgroundForm;
       grid-template-columns: 1fr;
       gap: 16px;
-      padding: 5px 20px 0 20px;
+      padding: 5px 20px 40px 20px;
     }
   }
 }
