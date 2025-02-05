@@ -54,7 +54,7 @@ const TokenRefresh = () => {
       // );
 
       const timeUntilRefresh = accessTokenExpiration
-        ? accessTokenExpiration.getTime() - Date.now() - 8639400000 //300000 //!заменить после проверки тестировщиками
+        ? accessTokenExpiration.getTime() - Date.now() - 300000 //8639400000  //!заменить после проверки тестировщиками
         : 1000;
 
       if (timeUntilRefresh > 0) {
