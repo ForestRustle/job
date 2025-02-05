@@ -140,7 +140,7 @@
   box-shadow: -1px 1px 20px 0px $borderBlurActive;
   z-index: 10;
   @include _screenMobile {
-    padding: 5px;
+    padding: 20px 5px;
   }
   .option {
     padding: 0 16px;
