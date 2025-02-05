@@ -1,101 +1,91 @@
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { setPage } from '@/store/pageSliceAccount';
-import {
-  toggleAuthorization,
-  disableAutorization,
-} from '@/store/authorizationSlice';
+import { toggleAuthorization, disableAutorization } from '@/store/authorizationSlice';
 import { useRouter } from 'next/navigation';
 import Cookies from 'js-cookie';
 import styles from './AsideSteps.module.scss';
+import useResponsiveLayout from '@/hooks/useResponsiveLayout';
+import SingleModal from '@/components/modals/ModalDeleteAccount/SingleModal'; 
+
 import ModalDeleteAccount from '@/components/modals/ModalDeleteAccount/ModalDeleteAccount';
 import ModalDeleteComplete from '@/components/modals/ModalDeleteAccount/ModalDeleteComplete';
 import ModalGoodbye from '@/components/modals/ModalDeleteAccount/ModalGoodbye';
-import { updateNavToBackPage } from '@/store/navigationSlice';
-import useResponsiveLayout from '@/hooks/useResponsiveLayout';
+
 import { linkHrefApplicantAccount, linkHrefEmployerAccount } from '@/Links';
+import { updateNavToBackPage } from '@/store/navigationSlice';
 
 const AsideSteps = ({ onOptionClick, setCurrentStepTitle }) => {
   const dispatch = useDispatch();
   const { isMobile } = useResponsiveLayout();
   const currentPage = useSelector((state) => state.pageSave);
   const mode = useSelector((state) => state.mode);
-  const isAuthorized = useSelector((state) => state.authorization); // Получаем как булево значение
+  const isAuthorized = useSelector((state) => state.authorization);
   const router = useRouter();
 
-  console.log('Authorization status:', isAuthorized); // Проверка авторизации в консоли
+  console.log('Authorization status:', isAuthorized);
 
   const [isDeleteModalOpen, setDeleteModalOpen] = useState(false);
   const [isCompleteModalOpen, setCompleteModalOpen] = useState(false);
   const [isGoodbyeModalOpen, setGoodbyeModalOpen] = useState(false);
+  const [singleModalState, setSingleModalState] = useState(null); 
 
   const steps = mode
     ? [
-        {
-          title: 'О себе',
-          subtitle: 'Личная информация, контакты',
-          pageIndex: 0,
-        },
-        // { title: 'Уведомления', subtitle: 'Настройки email', pageIndex: 1 },
+        { title: 'О себе', subtitle: 'Личная информация, контакты', pageIndex: 0 },
         { title: 'Безопасность', subtitle: 'Смена пароля', pageIndex: 2 },
-        {
-          title: 'Поддержка',
-          subtitle: 'Вопрос или предложение',
-          pageIndex: 3,
-        },
+        { title: 'Поддержка', subtitle: 'Вопрос или предложение', pageIndex: 3 },
       ]
     : [
-        {
-          title: 'О компании',
-          subtitle: 'Общая информация, логотип',
-          pageIndex: 0,
-        },
-        {
-          title: 'Вакансии компании',
-          subtitle: 'Активные, архивные, на модерации',
-          pageIndex: 1,
-        },
-        // { title: 'Уведомления', subtitle: 'Настройки email', pageIndex: 2 },
+        { title: 'О компании', subtitle: 'Общая информация, логотип', pageIndex: 0 },
+        { title: 'Вакансии компании', subtitle: 'Активные, архивные, на модерации', pageIndex: 1 },
         { title: 'Безопасность', subtitle: 'Смена пароля', pageIndex: 3 },
-        {
-          title: 'Поддержка',
-          subtitle: 'Вопрос или предложение',
-          pageIndex: 4,
-        },
+        { title: 'Поддержка', subtitle: 'Вопрос или предложение', pageIndex: 4 },
       ];
 
-  // const handleStepClick = (index) => {
-  //   const stepTitle = steps[index].title;
-  //   setCurrentStepTitle(stepTitle);
-
-  //   dispatch(setPage(index));
-  // };
-
   const handleDeleteAccountClick = () => {
-    setDeleteModalOpen(true);
+    if (isMobile && window.innerWidth < 581) {
+      setSingleModalState('delete'); 
+    } else {
+      setDeleteModalOpen(true);
+    }
   };
 
   const handleDeleteModalSuccess = () => {
-    setDeleteModalOpen(false);
-    setCompleteModalOpen(true);
+    if (isMobile && window.innerWidth < 581) {
+      setSingleModalState('complete'); 
+    } else {
+      setDeleteModalOpen(false);
+      setCompleteModalOpen(true);
+    }
   };
 
   const handleCompleteModalClose = () => {
-    setCompleteModalOpen(false);
+    if (isMobile && window.innerWidth < 581) {
+      setSingleModalState('goodbye'); 
+    } else {
+      setCompleteModalOpen(false);
+    }
   };
 
   const handleFinalStep = () => {
-    setCompleteModalOpen(false);
-    setGoodbyeModalOpen(true);
+    if (isMobile && window.innerWidth < 581) {
+      setSingleModalState('goodbye');
+    } else {
+      setCompleteModalOpen(false);
+      setGoodbyeModalOpen(true);
+    }
   };
 
   const handleSkip = () => {
-    setGoodbyeModalOpen(true);
+    if (isMobile && window.innerWidth < 581) {
+      setSingleModalState('goodbye');
+    } else {
+      setGoodbyeModalOpen(true);
+    }
   };
 
   const handleLogout = () => {
-    //! такого в localStorage нет и не записывается нигде! Вызывает ошибку деплоя!
-    // localStorage.removeItem('token');
     Cookies.remove('access_token');
     Cookies.remove('refresh_token');
     Cookies.remove('user_mode');
@@ -113,12 +103,8 @@ const AsideSteps = ({ onOptionClick, setCurrentStepTitle }) => {
         {steps.map((step, index) => (
           <div
             key={index}
-            className={`${styles.step} ${
-              currentPage === step.pageIndex ? styles.active : ''
-            }`}
+            className={`${styles.step} ${currentPage === step.pageIndex ? styles.active : ''}`}
             onClick={() => {
-              // handleStepClick(step.pageIndex);
-              // const stepTitle = steps[index].title;
               step.title === 'Вакансии компании'
                 ? setCurrentStepTitle('Вакансии')
                 : setCurrentStepTitle(step.title);
@@ -128,14 +114,10 @@ const AsideSteps = ({ onOptionClick, setCurrentStepTitle }) => {
                 updateNavToBackPage({
                   key: 'backPage',
                   data: {
-                    link: mode
-                      ? linkHrefApplicantAccount
-                      : linkHrefEmployerAccount,
+                    link: mode ? linkHrefApplicantAccount : linkHrefEmployerAccount,
                     title: 'Аккаунт',
                     currentPageTitle:
-                      step.title === 'Вакансии компании'
-                        ? 'Вакансии'
-                        : step.title,
+                      step.title === 'Вакансии компании' ? 'Вакансии' : step.title,
                   },
                 })
               );
@@ -147,39 +129,40 @@ const AsideSteps = ({ onOptionClick, setCurrentStepTitle }) => {
         ))}
       </div>
 
-      {isAuthorized && ( // Проверяем булево значение напрямую
+      {isAuthorized && (
         <>
           <button className={styles.goOut} onClick={handleLogout}>
             Выйти
           </button>
-          <button
-            className={styles.deleteAccount}
-            onClick={handleDeleteAccountClick}
-          >
-            Удалить аккаунт
-          </button>
-        </>
+          <button className={styles.deleteAccount} onClick={handleDeleteAccountClick}>Удалить аккаунт</button>
+          </>
       )}
 
-      <ModalDeleteAccount
-        open={isDeleteModalOpen}
-        handleClose={() => setDeleteModalOpen(false)}
-        handleNext={handleDeleteModalSuccess}
-        mode={mode}
-        goToSupport={goToSupport}
-      />
-
-      <ModalDeleteComplete
-        open={isCompleteModalOpen}
-        handleClose={handleCompleteModalClose}
-        handleNext={handleFinalStep}
-        handleSkip={handleSkip}
-      />
-
-      <ModalGoodbye
-        open={isGoodbyeModalOpen}
-        handleClose={() => setGoodbyeModalOpen(false)}
-      />
+      {/* Рендер старых модальных окон */}
+      {!isMobile || window.innerWidth >= 581 ? (
+        <>
+          <ModalDeleteAccount
+            open={isDeleteModalOpen}
+            handleClose={() => setDeleteModalOpen(false)}
+            handleNext={handleDeleteModalSuccess}
+            mode={mode}
+            goToSupport={goToSupport}
+          />
+          <ModalDeleteComplete
+            open={isCompleteModalOpen}
+            handleClose={handleCompleteModalClose}
+            handleNext={handleFinalStep}
+            handleSkip={handleSkip}
+          />
+          <ModalGoodbye 
+            open={isGoodbyeModalOpen} 
+            handleClose={() => setGoodbyeModalOpen(false)} />
+        </>
+      ) : (
+          <SingleModal 
+            state={singleModalState} 
+            onClose={() => setSingleModalState(null)} />
+      )}
     </div>
   );
 };
