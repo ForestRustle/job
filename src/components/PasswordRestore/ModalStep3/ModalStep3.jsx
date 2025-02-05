@@ -2,9 +2,11 @@ import FormPassword from '@/components/UI/Form/FormPassword/FormPassword';
 import { useState } from 'react';
 import classes from '../PasswordRecovery.module.scss';
 import styles from './ModalStep3.module.scss';
+import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 
 const ModalStep3 = ({ isOpen, onBack, onSave }) => {
   const [password, setPassword] = useState('');
+  const { isMobile } = useResponsiveLayout();
   const [passwordErrors, setPasswordErrors] = useState([]);
 
   const handlePasswordChange = (newPassword) => {
@@ -37,7 +39,11 @@ const ModalStep3 = ({ isOpen, onBack, onSave }) => {
           >
             <img
               className={classes.modal_backimg}
-              src="/images/modals/back.svg"
+              src={
+                isMobile
+                  ? '/images/modals/back-mobile.svg'
+                  : '/images/modals/back.svg'
+              }
               alt="Back"
             />
           </button>

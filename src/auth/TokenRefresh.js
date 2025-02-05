@@ -46,10 +46,16 @@ const TokenRefresh = () => {
       if (refreshTimerRef.current) {
         clearTimeout(refreshTimerRef.current);
       }
+      // console.log(accessTokenExpiration.getTime() - Date.now() - 8639400000);
+      // console.log(
+      //   accessTokenExpiration.getTime() - Date.now(),
+      //   accessTokenExpiration,
+      //   new Date()
+      // );
 
       const timeUntilRefresh = accessTokenExpiration
-        ? accessTokenExpiration.getTime() - Date.now() - 300000
-        : 300000;
+        ? accessTokenExpiration.getTime() - Date.now() - 8639400000 //300000 //!заменить после проверки тестировщиками
+        : 1000;
 
       if (timeUntilRefresh > 0) {
         refreshTimerRef.current = setTimeout(refreshTokens, timeUntilRefresh);

@@ -52,7 +52,7 @@ export default function EmployerAccount() {
             <p className={styles.navBtns__add}><a className={styles.navBtns__add__link} href={linkHrefCreateVacancy}>Добавить новую</a></p> : ''
           }
           </div>
-              <Account />
+              <Account isMobile={isMobile} />
             </>
           ) : (
             <aside>
@@ -77,7 +77,7 @@ export default function EmployerAccount() {
                 <AsideSteps setCurrentStepTitle={setCurrentStepTitle} />
               </div>
             </aside>
-            <div>{isLoading ? <LoadingSpinner /> : <Account />}</div>
+            <div>{isLoading ? <LoadingSpinner /> : <Account isMobile={isMobile}/>}</div>
           </>
         )}
       </div>

@@ -332,6 +332,11 @@ const FilterMobilePage = () => {
           onClick={(e) => {
             e.preventDefault();
             dispatch(closeMobileFilter());
+            if (filterEmpty) {
+              forVacancy
+                ? router.push(linkHrefVacancies)
+                : router.push(linkHrefResumes);
+            }
           }}
           className={styles.closeButton}
         >

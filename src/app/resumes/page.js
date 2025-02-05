@@ -17,6 +17,8 @@ import useResponsiveLayout from "@/hooks/useResponsiveLayout";
 import FilterForMobile from "@/components/UI/Filter/FilterForMobile/FilterForMobile";
 import FilterMobilePage from "@/components/UI/Filter/FilterMobilePage/FilterMobilePage";
 import BackButton from "@/components/UI/BackButton/BackButton";
+import { AsideEmptyBlock } from "@/components/UI/EmptyBlocks/AsideEmty";
+import { ContentEmptyBlock } from "@/components/UI/EmptyBlocks/ContentEmpty";
 
 export default function SearchResume() {
   const dispatch = useDispatch();
@@ -148,14 +150,8 @@ export default function SearchResume() {
                         resumeList.map((item) => {
                           return <ApplicantCard item={item} key={item.id} />;
                         })
-                      ) : (""
-                        // <div className={styles.aside__empty}>
-                        //   <img
-                        //     className={styles.aside__empty__img}
-                        //     src="/images/card/empty_file.svg"
-                        //     alt="empty-file"
-                        //   />
-                        // </div>
+                      ) : ( <AsideEmptyBlock />
+                        // ""
                       )}
                     </>
                   )}
@@ -164,7 +160,7 @@ export default function SearchResume() {
                   {isLoading ? (
                     <ResumeDescriptionSkeleton />
                   ) : (
-                    !idResume ? (
+                    !idResume && data.length !== 0 ? (
                       <div className={styles.content__empty}>
                       <div className={styles.content__empty__message}>
                        <p className={styles.content__empty__message__txt}>Выберите резюме, чтобы увидеть больше деталей</p>
@@ -173,17 +169,8 @@ export default function SearchResume() {
                     <>
                       {data.length > 0 ? (
                         <ResumeDescription />
-                      ) : ( ""
-                        // <div className={styles.content__empty}>
-                        //   <div className={styles.content__empty__box}>
-                        //     <p className={styles.content__empty__box__title}>
-                        //       По вашему запросу ничего не найдено
-                        //     </p>
-                        //     <p className={styles.content__empty__box__txt}>
-                        //       Попробуйте изменить параметры поиска{" "}
-                        //     </p>
-                        //   </div>
-                        // </div>
+                      ) : ( <ContentEmptyBlock />
+                        // ""
                       )}
                     </>
                     )

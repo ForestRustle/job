@@ -286,23 +286,23 @@ const Education = () => {
     // return true;
     if (isValid) {
       console.log('Valid', isValid);
-      // resumeStoreData.education.forEach((item, index) => {
-      //   let fetchData = {
-      //     education_level: item.education_level,
-      //     institute_name: item.institute_name,
-      //     faculty: item.faculty,
-      //     profession: item.profession,
-      //     education_end_year: item.education_end_year,
-      //     resume: resumeStoreData.id,
-      //   };
-      //   // if (item.id !== null) {
-      //   //   dispatch(
-      //   //     patchResumeEducation({ id_resume: item.id, data: fetchData })
-      //   //   );
-      //   // } else {
-      //   //   dispatch(postResumeEducation(fetchData));
-      //   // }
-      // });
+      resumeStoreData.education.forEach((item, index) => {
+        let fetchData = {
+          education_level: item.education_level,
+          institute_name: item.institute_name,
+          faculty: item.faculty,
+          profession: item.profession,
+          education_end_year: item.education_end_year,
+          resume: resumeStoreData.id,
+        };
+        if (item.id !== null) {
+          dispatch(
+            patchResumeEducation({ id_resume: item.id, data: fetchData })
+          );
+        } else {
+          dispatch(postResumeEducation(fetchData));
+        }
+      });
     }
     return isValid;
   };

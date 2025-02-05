@@ -87,6 +87,7 @@
 import styles from "@/components/VacancyDetails/VacancyDetails.module.scss";
 import { useState } from "react";
 import ResponseModalForAccount from "../Response/ResponseModalForAccount/ResponseModalForAccount";
+import { format, schedule } from "@/helpers/formatAndScheduleCalculater";
 
 const VacancyDetails = ({ vacancy }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -116,7 +117,7 @@ const VacancyDetails = ({ vacancy }) => {
       <div className={styles.vacancyTitle}>
         <h2>{vacancy.position}</h2>
         <div className={styles.location_container}>
-          <img src="/images/vacancy/location.svg" alt="Location" />
+          <img src="/images/vacancy/location.svg" alt="Location"/>
           <p className={styles.location}>{vacancy.city || "Город не указан"}</p>
         </div>
         <div className={styles.experience_container}>
@@ -128,22 +129,28 @@ const VacancyDetails = ({ vacancy }) => {
 
         <p className={styles.time}>
           Опубликовано: {""}
-          {vacancy.created_at
+          {vacancy.activated_at === null
             ? new Date(vacancy.created_at).toLocaleDateString("ru-RU", {
                 day: "numeric",
                 month: "long",
                 year: "numeric",
               })
-            : "Дата не указана"}
+            : new Date(vacancy.activated_at).toLocaleDateString("ru-RU", {
+              day: "numeric",
+              month: "long",
+              year: "numeric",
+            })
+            // "Дата не указана"
+            }
         </p>
-        <div className={styles.like_button_container}>
+        {/* <div className={styles.like_button_container}>
           <button className={styles.respond_button} onClick={handleOpenModal}>
             Откликнуться
           </button>
           <button className={styles.like_button}>
             <img src="/images/vacancy/heartLike.svg" alt="Like" />
           </button>
-        </div>
+        </div> */}
       </div>
       <hr className={styles.linie} />
       <p className={styles.main_text}>
@@ -159,18 +166,24 @@ const VacancyDetails = ({ vacancy }) => {
           <div className={styles.schedule_item}>
             <p className={styles.label}>График</p>
             <p className={styles.value}>
-              {vacancy.work_schedule || "Не указан"}
+              {schedule(vacancy.work_schedule) || "Не указан"}
+              {/* {vacancy.work_schedule || "Не указан"} */}
             </p>
           </div>
           <div className={styles.schedule_item}>
             <p className={styles.label}>Формат</p>
-            <p className={styles.value}>{vacancy.work_format || "Не указан"}</p>
+            <p className={styles.value}>{format(vacancy.work_format) || "Не указан"}
+              {/* {vacancy.work_format || "Не указан"} */}
+              </p>
           </div>
         </div>
       </div>
 
       {vacancy.qualification_requirements && (
         <>
+         <div className={styles.section_header}>
+            <h3>Требования</h3>
+          </div>
           <ul className={styles.ul_list}>
             {vacancy.qualification_requirements
               .split("\n")

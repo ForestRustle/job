@@ -197,15 +197,6 @@ export default function FilterVacancy() {
                 </div>
               </>
             )}
-
-            {/* <button onClick={() => setShowResponseModal(true)}>
-          SearchVacancy
-        </button>
-        {showResponseModal && (
-          <ResponseModalForEmployer
-            onClose={() => setShowResponseModal(false)}
-          />
-        )} */}
           </div>
         </main>
       )}{' '}

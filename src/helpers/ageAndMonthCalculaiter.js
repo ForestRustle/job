@@ -83,7 +83,7 @@ export const getWordToString = (x) => {
   let result = "";
     if (count === 1 && x !== 11) result = "остался";
       else result = "осталось";
- 
+
     return result;
   }
 

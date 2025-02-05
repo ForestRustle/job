@@ -1,17 +1,18 @@
-"use client";
+'use client';
 
-import React, { useEffect, useState } from "react";
-import { useSelector, useDispatch } from "react-redux";
-import styles from "./EmployerCard.module.scss";
-import { setCurrentId, setIsRender } from "@/store/favPageSlice";
+import React, { useEffect, useState } from 'react';
+import { useSelector, useDispatch } from 'react-redux';
+import styles from './EmployerCard.module.scss';
+import { setCurrentId, setIsRender } from '@/store/favPageSlice';
 import {
   deleteVacancyFromApplicantFavorite,
   postVacancyToApplicantFavorite,
-} from "@/store/API/vacanciesSlice";
+} from '@/store/API/vacanciesSlice';
 import {
   getMonthString,
   getYearString,
-} from "@/helpers/ageAndMonthCalculaiter";
+} from '@/helpers/ageAndMonthCalculaiter';
+import { formatNumWithSpaces } from '@/helpers/formatNumberInput';
 
 const EmployerCard = (props) => {
   const dispatch = useDispatch();
@@ -42,7 +43,7 @@ const EmployerCard = (props) => {
   return (
     <div
       className={`${styles.card} ${
-        currentCardId === id ? styles.card_active : ""
+        currentCardId === id ? styles.card_active : ''
       }`}
       onClick={(e) => hendleClick(id)}
     >
@@ -53,7 +54,7 @@ const EmployerCard = (props) => {
             src={
               data && data.employer.logo !== null
                 ? `${data.employer.logo}`
-                : "/images/card/avatars_def/logo_def_company1.svg"
+                : '/images/card/avatars_def/logo_def_company1.svg'
             }
             // src="/images/card/avatars_def/logo_def_company1.svg"
             alt="logo"
@@ -71,8 +72,8 @@ const EmployerCard = (props) => {
             alt="like"
             src={
               data.is_favorited
-                ? "/images/card/hearts-fill.png"
-                : "/images/card/heart.svg"
+                ? '/images/card/hearts-fill.png'
+                : '/images/card/heart.svg'
             }
           />
         </button>
@@ -87,7 +88,7 @@ const EmployerCard = (props) => {
           />
           <p className={styles.card__data__title}>
             {data.city}
-            {data.remote_is_available ? ", можно удалённо" : ""}
+            {data.remote_is_available ? ', можно удалённо' : ''}
           </p>
         </div>
         <div className={styles.card__data__exp}>
@@ -98,7 +99,7 @@ const EmployerCard = (props) => {
           />
           <p className={styles.card__data__title}>
             {data.no_experience
-              ? "нет опыта"
+              ? 'нет опыта'
               : `${data.experience_from}-${data.experience_to} ${getYearString(
                   data.experience_to
                 )}`}
@@ -107,8 +108,10 @@ const EmployerCard = (props) => {
       </div>
       <h2 className={styles.card__salary}>
         {data.salary_to && data.salary_from
-          ? `${data.salary_from} ₽ - ${data.salary_to}`
-          : "₽ по договоренности"}
+          ? `${formatNumWithSpaces(data.salary_from)} - ${formatNumWithSpaces(
+              data.salary_to
+            )} ₽`
+          : '₽ по договоренности'}
       </h2>
     </div>
   );
