@@ -24,9 +24,9 @@ const Vacancy = ({ id_vacancy }) => {
   const [formData, setFormData] = useState({
     id: vacancyData.id || null,
     description: useDivideIntoInputText(vacancyData.description) || '',
-    qualification_requirements: vacancyData.qualification_requirements || '',
-    responsibilities: vacancyData.responsibilities || '',
-    conditions: vacancyData.conditions || '',
+    qualification_requirements: useDivideIntoInputText(vacancyData.qualification_requirements) || '',
+    responsibilities: useDivideIntoInputText(vacancyData.responsibilities) || '',
+    conditions: useDivideIntoInputText(vacancyData.conditions) || '',
   });
   console.log(formData.description)
 
@@ -119,17 +119,17 @@ const Vacancy = ({ id_vacancy }) => {
       dispatch(
         updateVacancyKey({
           key: 'qualification_requirements',
-          data: formData.qualification_requirements,
+          data: useDivideIntoParagraphs(formData.qualification_requirements),
         })
       );
       dispatch(
         updateVacancyKey({
           key: 'responsibilities',
-          data: formData.responsibilities,
+          data: useDivideIntoParagraphs(formData.responsibilities),
         })
       );
       dispatch(
-        updateVacancyKey({ key: 'conditions', data: formData.conditions })
+        updateVacancyKey({ key: 'conditions', data: useDivideIntoParagraphs(formData.conditions) })
       );
     }
     return isValid;

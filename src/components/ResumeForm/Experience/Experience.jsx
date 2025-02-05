@@ -15,6 +15,7 @@ import {
   patchResumeExperience,
   postResumeExperience,
 } from '@/store/API/resumeSlice';
+import { useDivideIntoInputText, useDivideIntoParagraphs } from '@/hooks/useDivideIntoParagraphs';
 
 const Experience = () => {
   const dispatch = useDispatch();
