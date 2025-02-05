@@ -8,6 +8,7 @@ import { regexLetterNumberSymbol } from '@/regex';
 import { errorMaxSymbols, errorMinSymbols, errorSymbol } from '@/error';
 import { postApplicantResume } from '@/store/API/resumeApiSlice';
 import { patchResume, updateResumeKey } from '@/store/API/resumeSlice';
+import { useDivideIntoInputText, useDivideIntoParagraphs } from '@/hooks/useDivideIntoParagraphs';
 
 const PersonalInfo = ({ about }) => {
   const dispatch = useDispatch();
@@ -16,7 +17,7 @@ const PersonalInfo = ({ about }) => {
 
   const [formData, setFormData] = useState({
     id: resumeStoreData.id || null,
-    about_self: resumeStoreData.about_self || '',
+    about_self: useDivideIntoInputText(resumeStoreData.about_self) || '',
   });
 
   const [errors, setErrors] = useState([]);
@@ -69,12 +70,12 @@ const PersonalInfo = ({ about }) => {
   const handleNext = () => {
     if (errors.length === 0) {
       dispatch(
-        updateResumeKey({ key: 'about_self', data: formData.about_self })
+        updateResumeKey({ key: 'about_self', data: formData.about_self})
       );
       dispatch(
         patchResume({
           id_resume: formData.id,
-          data: { about_self: formData.about_self },
+          data: { about_self: useDivideIntoParagraphs(formData.about_self)},
         })
       );
       return true;
@@ -104,7 +105,7 @@ const PersonalInfo = ({ about }) => {
           onBlur={(e) => e.target.classList.remove(styles.focused)}
           id="about"
           minLength={50}
-          value={formData.about_self}
+          value={useDivideIntoInputText(formData.about_self)}
           onChange={handleInputChange}
         />
         {errors.find((error) => error.id === 'about') && (

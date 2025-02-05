@@ -14,7 +14,6 @@ const BackButton = ({
     return null;
   }
   
-  console.log("HELLO ")
   return (
     <div className={customClassName ? styles[customClassName] : styles.backButtonWrapper}>
       {linkToBack ? (

@@ -9,10 +9,11 @@ import {
   deleteVacancy,
   getVacancyForEmployer,
   patchVacancy,
-} from "@/store/API/vacanciesSlice";
-import { linkHrefAccountVacancy, linkHrefEditVacancy } from "@/Links";
-import { setIsPatch } from "@/store/CompanyVacanciesSlice";
-import Link from "next/link";
+} from '@/store/API/vacanciesSlice';
+import {  linkHrefAccountVacancy,linkHrefEditVacancy } from '@/Links';
+import { setIsPatch } from '@/store/CompanyVacanciesSlice';
+import Link from 'next/link';
+import { formatNumWithSpaces } from '@/helpers/formatNumberInput';
 
 const VacancyCard = (props) => {
   const dispatch = useDispatch();
@@ -170,8 +171,8 @@ const VacancyCard = (props) => {
               !isActive ? styles.card__archive : ""
             }`}
           >
-            {/* {formatSalary(item.salary_from, item.salary_to)} */}
-            {item.salary_from.toLocaleString()} ₽
+            {formatNumWithSpaces(item.salary_from)} ₽
+            {/*  {item.salary_from.toLocaleString()} ₽ */}
           </p>
           <div className={styles.card__options}>
             <p

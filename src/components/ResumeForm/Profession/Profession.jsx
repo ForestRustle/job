@@ -20,6 +20,7 @@ import {
 } from '@/store/API/resumeSlice';
 import { useUserId } from '@/hooks/useUserId';
 import { setDay, setMonth, setYear } from '@/store/calendarSlice';
+import { formatNumWithSpaces } from '@/helpers/formatNumberInput';
 
 const Profession = () => {
   const userData = useSelector((state) => {
