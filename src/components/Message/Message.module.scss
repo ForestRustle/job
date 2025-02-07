@@ -1,10 +1,9 @@
-@import "@/template";
-@import "@/variables";
+@import '@/template';
+@import '@/variables';
 .message {
   display: flex;
   align-items: flex-start;
-  margin-bottom: 10px;
-
+  gap: 12px;
   &.myMessage {
     flex-direction: row-reverse;
   }
@@ -16,30 +15,55 @@
   .messageContent {
     display: flex;
     flex-direction: column;
+    gap: 4px;
     min-width: 100px;
     max-width: 430px;
     height: auto;
+    width: 100%;
     word-wrap: break-word;
     padding: 16px 12px;
     border-radius: 10px;
     background-color: $colorInput;
-    @include font(16, $colorText, 400);
-
+    @include font(16px, $colorText, 400);
+    line-height: 22.4px;
+    text-underline-position: from-font;
+    text-decoration-skip-ink: none;
+    @include _screenMobile {
+      font-size: 14px;
+      line-height: 19.6px;
+      letter-spacing: 0%;
+      padding: 12px;
+    }
     .timeContainer {
       display: flex;
       justify-content: flex-end;
-      margin: 4px 0;
     }
     .messageTime {
-      @include font(16, $colorTextUnactive, 400);
+      @include font(16px, $colorTextUnactive, 400);
+      line-height: 22.4px;
+      @include _screenMobile {
+        font-size: 14px;
+        line-height: 19.6px;
+        letter-spacing: 0%;
+      }
     }
   }
 
-  .avatar {
-    width: 56px;
+  .avatarContainer {
+    min-width: 56px;
     height: 56px;
     border-radius: 50%;
-    margin: 20px 12px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    .avatar {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
   }
 
   .attachedFiles {
@@ -53,7 +77,13 @@
     margin-left: 5px;
   }
   .fileName {
-    @include font(16, $colorText, 400);
+    @include font(16px, $colorText, 400);
+    line-height: 22.4px;
+    @include _screenMobile {
+      font-size: 14px;
+      line-height: 19.6px;
+      letter-spacing: 0%;
+    }
     text-decoration: none;
     cursor: pointer;
   }

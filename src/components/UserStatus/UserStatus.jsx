@@ -103,8 +103,7 @@ const UserStatus = ({ isMobile, isAsideVisible, onGoBack }) => {
   return (
     <div className={styles.chatHeader}>
       <div className={styles.headerLeft}>
-        {isMobile && isAsideVisible && (
-          // {isMobile && !isAsideVisible && (
+        {isMobile && !isAsideVisible && (
           <div className={styles.backBtn}>
             <BackButton
               isMobile={isMobile}

@@ -17,19 +17,38 @@
 // };
 
 // export default MessageList;
-import Message from "@/components/Message/Message";
-import styles from "./MessageList.module.scss";
-import ReactionButtons from "../UI/ReactionButtons/ReactionButtons";
+import Message from '@/components/Message/Message';
+import styles from './MessageList.module.scss';
+import ReactionButtons from '../UI/ReactionButtons/ReactionButtons';
+import ReactionChatButton from '../UI/ReactionChatButton/ReactionChatButton';
+import ReactionChatStatus from '../UI/ReactionChatStatus/ReactionChatStatus';
 
 const MessageList = ({ messages, currentUserId }) => {
-  console.log("currentUserId:", currentUserId);
+  console.log('currentUserId:', currentUserId);
+
+  const reactionTexts = {
+    applicant: {
+      0: 'Вы откликнулись',
+      1: 'Вас пригласили', //зеленое
+      2: 'Вам отказали', //красное
+      3: 'Вы приняли приглашение', //зеленое
+      4: 'Вы отказали', //красное
+    },
+    employer: {
+      0: '',
+      1: 'Ваше приглашение принято', //зеленое
+      2: 'Вам отказали', //красное
+      3: 'Вы пригласили', //зеленое
+      4: 'Вы отказали', //красное
+    },
+  };
 
   const groupMessagesByDate = (messages) => {
     const groups = {};
     messages.forEach((message) => {
-      const date = new Date(message.created_at).toLocaleDateString("ru-RU", {
-        day: "numeric",
-        month: "long",
+      const date = new Date(message.created_at).toLocaleDateString('ru-RU', {
+        day: 'numeric',
+        month: 'long',
       });
       if (!groups[date]) {
         groups[date] = [];
@@ -44,8 +63,10 @@ const MessageList = ({ messages, currentUserId }) => {
   return (
     <div className={styles.chatBody}>
       {Object.entries(groupedMessages).map(([date, dateMessages]) => (
-        <div key={date}>
+        <div className={styles.dataBox} key={date}>
           <div className={styles.messageDate}>{date}</div>
+          <ReactionChatStatus />
+          <ReactionChatButton />
           {dateMessages.map((message) => (
             <Message
               key={message.id}
