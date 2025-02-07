@@ -63,24 +63,24 @@
 
 // export default ChatWindow;
 
-"use client";
-import MessageList from "@/components/MessageList/MessageList";
-import MessageInput from "@/components/UI/MessageInput/MessageInput";
-import UserStatus from "@/components/UserStatus/UserStatus";
-import { useEffect, useState } from "react";
-import styles from "./ChatWindow.module.scss";
-import { useDispatch, useSelector } from "react-redux";
-import { postChatMessage, getChatMessages } from "@/store/API/chatsSlice";
-import { useUserId } from "@/hooks/useUserId";
+'use client';
+import MessageList from '@/components/MessageList/MessageList';
+import MessageInput from '@/components/UI/MessageInput/MessageInput';
+import UserStatus from '@/components/UserStatus/UserStatus';
+import { useEffect, useState } from 'react';
+import styles from './ChatWindow.module.scss';
+import { useDispatch, useSelector } from 'react-redux';
+import { postChatMessage, getChatMessages } from '@/store/API/chatsSlice';
+import { useUserId } from '@/hooks/useUserId';
 
 const ChatWindow = ({ isMobile, isAsideVisible, onGoBack }) => {
   const dispatch = useDispatch();
-  const currentUserId = useUserId("access_token");
-  console.log("currentUserId из access_token:", currentUserId);
+  const currentUserId = useUserId('access_token');
+  console.log('currentUserId из access_token:', currentUserId);
 
   const messages = useSelector((state) => state.chatsAndMessages.chatMessages);
   const currentChat = useSelector((state) => state.userChats.currentChat);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
 
   useEffect(() => {
     if (currentChat?.id) {
@@ -89,16 +89,16 @@ const ChatWindow = ({ isMobile, isAsideVisible, onGoBack }) => {
   }, [currentChat?.id, dispatch]);
 
   const handleSendMessage = async (formData) => {
-    const messageText = formData.get("message").trim();
-    const file = formData.get("file");
-    setError("");
+    const messageText = formData.get('message').trim();
+    const file = formData.get('file');
+    setError('');
 
-    console.log("=== Отправка сообщения ===");
-    console.log("ID текущего пользователя:", currentUserId);
-    console.log("Участники чата:", currentChat?.members);
+    console.log('=== Отправка сообщения ===');
+    console.log('ID текущего пользователя:', currentUserId);
+    console.log('Участники чата:', currentChat?.members);
 
-    if (!currentUserId || currentUserId === "null") {
-      setError("Необходимо авторизоваться");
+    if (!currentUserId || currentUserId === 'null') {
+      setError('Необходимо авторизоваться');
       return;
     }
 
@@ -110,13 +110,13 @@ const ChatWindow = ({ isMobile, isAsideVisible, onGoBack }) => {
     }
 
     const receiver = currentChat.members.find(
-      (member) => member && member !== currentUserId && member !== "null"
+      (member) => member && member !== currentUserId && member !== 'null'
     );
 
-    console.log("Найденный получатель:", receiver);
+    console.log('Найденный получатель:', receiver);
 
     if (!receiver) {
-      setError("Ошибка: не удалось определить получателя");
+      setError('Ошибка: не удалось определить получателя');
       return;
     }
 
@@ -126,29 +126,29 @@ const ChatWindow = ({ isMobile, isAsideVisible, onGoBack }) => {
       if (file) {
         if (file) {
           if (file.size > 20 * 1024 * 1024) {
-            setError("Размер файла не должен превышать 20MB");
+            setError('Размер файла не должен превышать 20MB');
             return;
           }
 
           const allowedTypes = [
-            "application/pdf",
-            "image/jpeg",
-            "image/jpg",
-            "application/msword",
-            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            'application/pdf',
+            'image/jpeg',
+            'image/jpg',
+            'application/msword',
+            'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
           ];
 
           if (!allowedTypes.includes(file.type)) {
-            setError("Разрешены только файлы форматов PDF, JPG, DOC или DOCX");
+            setError('Разрешены только файлы форматов PDF, JPG, DOC или DOCX');
             return;
           }
         }
 
         const apiFormData = new FormData();
-        apiFormData.append("chat", currentChat.id);
-        apiFormData.append("text", messageText);
-        apiFormData.append("receiver", receiver);
-        apiFormData.append("file", file);
+        apiFormData.append('chat', currentChat.id);
+        apiFormData.append('text', messageText);
+        apiFormData.append('receiver', receiver);
+        apiFormData.append('file', file);
 
         response = await dispatch(
           postChatMessage({
@@ -171,34 +171,35 @@ const ChatWindow = ({ isMobile, isAsideVisible, onGoBack }) => {
         ).unwrap();
       }
 
-      console.log("Успешная отправка:", response);
+      console.log('Успешная отправка:', response);
       dispatch(getChatMessages(currentChat.id));
     } catch (error) {
-      console.error("Ошибка отправки:", error);
+      console.error('Ошибка отправки:', error);
       setError(
         error.non_field_errors?.[0] ||
           error.file?.[0] ||
-          "Не удалось отправить сообщение"
+          'Не удалось отправить сообщение'
       );
     }
   };
-  if (!currentChat?.id) {
-    return (
-      <div className={styles.chatEmptyContainer}>
-        <div className={styles.emptyState}>
-          Выберите чат, чтобы узнать детали отклика, приглашения или отказа
-        </div>
-        <hr />
-      </div>
-    );
-  }
+  // if (!currentChat?.id) {
+  //   return (
+  //     <div className={styles.chatEmptyContainer}>
+  //       <div className={styles.emptyState}>
+  //         Выберите чат, чтобы узнать детали отклика, приглашения или отказа
+  //       </div>
+  //       <hr />
+  //     </div>
+  //   );
+  // }
 
   return (
     <div className={styles.chatContainer}>
-
-      <UserStatus isMobile={isMobile}
+      <UserStatus
+        isMobile={isMobile}
         isAsideVisible={isAsideVisible}
-        onGoBack={onGoBack}/>
+        onGoBack={onGoBack}
+      />
       <hr />
       {error && <div className={styles.errorMessage}>{error}</div>}
       <MessageList messages={messages} currentUserId={currentUserId} />
