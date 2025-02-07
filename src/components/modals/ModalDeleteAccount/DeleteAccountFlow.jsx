@@ -134,13 +134,19 @@ const DeleteAccountFlow = ({ goToSupport, onCancel }) => {
     router.refresh();
   };
 
+  
   const handleSupportClick = (e) => {
     e.preventDefault();
-    // Добавляем проверку на существование функции goToSupport
+
     if (typeof goToSupport === 'function') {
-      goToSupport();
+      onCancel(); 
+      setTimeout(() => {
+        goToSupport(); 
+      }, 300); 
+    } else {
     }
   };
+  
 
   return (
     <div className="delete-account-flow">
@@ -168,7 +174,6 @@ const DeleteAccountFlow = ({ goToSupport, onCancel }) => {
                   className={`${styles.modal_input} ${
                     !showNewPassword && styles.hiddenPassword
                   }`}
-                  autoComplete="new-password"
                 />
                 <img
                   src={
@@ -207,12 +212,6 @@ const DeleteAccountFlow = ({ goToSupport, onCancel }) => {
 
           <div className={styles.modal_actions}>
             <button
-              onClick={onCancel}
-              className={`${styles.modal_dialog_button} ${styles.modal_back_btn}`}
-            >
-              <span className={styles.first_letter}>Отмена</span>
-            </button>
-            <button
               onClick={handleDeleteAccount}
               className={`${styles.modal_dialog_button} ${
                 styles.modal_next_btn
@@ -220,6 +219,12 @@ const DeleteAccountFlow = ({ goToSupport, onCancel }) => {
               disabled={!isDeleteButtonEnabled}
             >
               <span className={styles.first_letter}>Удалить аккаунт</span>
+            </button>
+            <button
+              onClick={onCancel}
+              className={`${styles.modal_dialog_button} ${styles.modal_back_btn}`}
+            >
+              <span className={styles.first_letter}>Отмена</span>
             </button>
           </div>
         </div>

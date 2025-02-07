@@ -1,9 +1,6 @@
 @import '@/template';
 @import '@/variables';
 
-@import '@/template';
-@import '@/variables';
-
 .delete-account-flow {
   display: flex;
   flex-direction: column;
@@ -136,10 +133,19 @@
   background-color: rgba(159, 161, 171, 1);
 }
 
+.error_container {
+  display: flex;
+}
+
+.error_icon {
+  margin-top: 10px;
+}
+
 .error_message {
   color: rgba(212, 39, 39, 1);
   font-size: 14px; 
   margin-top: 10px;
+  margin-left: 5px;
 }
 
 .inputContainer {
