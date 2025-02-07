@@ -114,12 +114,7 @@ const UserStatus = ({ isMobile, isAsideVisible, onGoBack }) => {
           </div>
         )}
         <div className={styles.logoContainer}>
-          <img
-            src={'/images/card/avatar.svg'}
-            alt="profile"
-            className={styles.logo}
-          />
-          {/* <img src={profileImage} alt="profile" className={styles.logo} /> */}
+          <img src={profileImage} alt="profile" className={styles.logo} />
         </div>
         <div className={styles.statusContainer}>
           <p className={styles.companyName}>
