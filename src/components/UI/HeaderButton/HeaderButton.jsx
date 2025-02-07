@@ -3,14 +3,31 @@ import { showModalLog } from '@/store/modalSlice';
 import { useDispatch } from 'react-redux';
 import styles from './HeaderButton.module.scss';
 import Link from 'next/link';
+import { useEffect, useState } from 'react';
 
 const HeaderButton = ({ selectedMode, authorized }) => {
   const dispatch = useDispatch();
+
+  const [windowWidth, setWindowWidth] = useState(window.innerWidth);
+  
+  useEffect(() => {
+    const handleResize = () => setWindowWidth(window.innerWidth);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  const resumeText = windowWidth <= 580 ? 'Мое резюме' : 'Резюме';
+
+
   return selectedMode ? (
     <>
       {authorized ? (
         <Link href="/applicant/createResume" className={styles.link}>
-          <button className={styles.btn}>Резюме</button>
+          <button className={styles.btn}>
+            <span className={styles.btn_resumeSpan}>
+              {resumeText}
+            </span>
+            </button>
         </Link>
       ) : (
         <button onClick={() => dispatch(showModalLog())} className={styles.btn}>
