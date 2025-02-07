@@ -120,36 +120,36 @@
 
 // // export default MessageInput;
 
-import { useRef, useState } from "react";
-import styles from "./MessageInput.module.scss";
+import { useRef, useState } from 'react';
+import styles from './MessageInput.module.scss';
 
 const MessageInput = ({ onSend }) => {
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState('');
   const [file, setFile] = useState(null);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
   const fileInputRef = useRef(null);
   const textareaRef = useRef(null);
 
   const allowedTypes = [
-    "application/pdf",
-    "image/jpeg",
-    "image/jpg",
-    "application/msword",
-    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    'application/pdf',
+    'image/jpeg',
+    'image/jpg',
+    'application/msword',
+    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
   ];
 
   const handleFileChange = (e) => {
     const selectedFile = e.target.files[0];
-    setError("");
+    setError('');
 
     if (selectedFile) {
       if (selectedFile.size > 20 * 1024 * 1024) {
-        setError("Размер файла не должен превышать 20MB");
+        setError('Размер файла не должен превышать 20MB');
         return;
       }
 
       if (!allowedTypes.includes(selectedFile.type)) {
-        setError("Разрешены только файлы форматов PDF, JPG, DOC или DOCX");
+        setError('Разрешены только файлы форматов PDF, JPG, DOC или DOCX');
         return;
       }
 
@@ -160,37 +160,37 @@ const MessageInput = ({ onSend }) => {
   const handleRemoveFile = () => {
     setFile(null);
     if (fileInputRef.current) {
-      fileInputRef.current.value = "";
+      fileInputRef.current.value = '';
     }
   };
 
   const handleSend = () => {
     if (message.trim() || file) {
       const formData = new FormData();
-      formData.append("message", message.trim());
+      formData.append('message', message.trim());
       if (file) {
-        formData.append("file", file);
+        formData.append('file', file);
       }
       onSend(formData);
-      setMessage("");
+      setMessage('');
       setFile(null);
       if (fileInputRef.current) {
-        fileInputRef.current.value = "";
+        fileInputRef.current.value = '';
       }
       if (textareaRef.current) {
-        textareaRef.current.style.height = "auto";
+        textareaRef.current.style.height = 'auto';
       }
     }
   };
 
   const handleTextareaChange = (e) => {
     setMessage(e.target.value);
-    e.target.style.height = "auto";
+    e.target.style.height = 'auto';
     e.target.style.height = `${e.target.scrollHeight}px`;
   };
 
   const handleKeyPress = (e) => {
-    if (e.key === "Enter" && !e.shiftKey) {
+    if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
       handleSend();
     }
@@ -211,7 +211,7 @@ const MessageInput = ({ onSend }) => {
           />
         </button>
 
-        <div className={styles.messageContainer}>
+        {/* <div className={styles.messageContainer}>
           {file && (
             <div className={styles.fileInfo}>
               <span className={styles.fileName}>{file.name}</span>
@@ -223,16 +223,28 @@ const MessageInput = ({ onSend }) => {
               </button>
             </div>
           )}
-        </div>
-        <textarea
-          ref={textareaRef}
-          value={message}
-          onChange={handleTextareaChange}
-          onKeyPress={handleKeyPress}
-          placeholder="Введите сообщение"
-          className={styles.textInput}
-          rows={1}
-        />
+        </div> */}
+        {file ? (
+          <div className={styles.fileInfo}>
+            <span className={styles.fileName}>{file.name}</span>
+            <button
+              onClick={handleRemoveFile}
+              className={styles.removeFileButton}
+            >
+              x
+            </button>
+          </div>
+        ) : (
+          <textarea
+            ref={textareaRef}
+            value={message}
+            onChange={handleTextareaChange}
+            onKeyPress={handleKeyPress}
+            placeholder="Введите сообщение"
+            className={styles.textInput}
+            rows={1}
+          />
+        )}
 
         <button onClick={handleSend} className={styles.sendButton}>
           <img

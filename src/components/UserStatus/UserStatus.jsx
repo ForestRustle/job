@@ -46,6 +46,7 @@ import { useUserId } from '@/hooks/useUserId';
 import {
   linkHrefApplicantAboutEmployer,
   linkHrefApplicantAccount,
+  linkHrefEmployerChatResume,
 } from '@/Links';
 import BackButton from '../UI/BackButton/BackButton';
 import { usePathname } from 'next/navigation';
@@ -102,15 +103,17 @@ const UserStatus = ({ isMobile, isAsideVisible, onGoBack }) => {
   return (
     <div className={styles.chatHeader}>
       <div className={styles.headerLeft}>
-        <div className={styles.logoContainer}>
-          {isMobile && !isAsideVisible && (
+        {isMobile && isAsideVisible && (
+          // {isMobile && !isAsideVisible && (
+          <div className={styles.backBtn}>
             <BackButton
               isMobile={isMobile}
               isAsideVisible={isAsideVisible}
               onGoBack={onGoBack}
             />
-          )}
-
+          </div>
+        )}
+        <div className={styles.logoContainer}>
           <img
             src={'/images/card/avatar.svg'}
             alt="profile"
@@ -134,13 +137,13 @@ const UserStatus = ({ isMobile, isAsideVisible, onGoBack }) => {
           <Link href={linkHrefApplicantAboutEmployer}>О компании</Link>
         )}
         {!isEmployerChat && chatPartner && (
-          <Link href={linkHrefApplicantAccount}>Резюме</Link>
+          <Link href={linkHrefEmployerChatResume}>Резюме</Link>
         )}
       </div>
       <div className={styles.vacWrap}>
-        <span className={styles.vacName}>Вакансия</span>
+        <span className={styles.vac}>Вакансия</span>
         <button className={styles.vacBtn}>
-          <span className={styles.vac}>digjidj</span>
+          <span className={styles.vacName}>Название</span>
           <svg
             width="24"
             height="24"
