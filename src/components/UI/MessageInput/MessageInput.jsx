@@ -207,8 +207,11 @@ const MessageInput = ({ onSend }) => {
           <img
             src="/images/chats/attach.svg"
             alt="Прикрепить файл"
-            className={styles.icon}
+            className={`${styles.icon} ${styles.tooltipicon}`}
           />
+          <div className={`${styles.tooltiptext}`}>
+            Можно прикрепить файл размером не более 20 МБ в pdf, word или jpg
+          </div>
         </button>
 
         {/* <div className={styles.messageContainer}>
