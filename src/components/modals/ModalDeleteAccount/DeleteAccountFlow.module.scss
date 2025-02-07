@@ -1,0 +1,201 @@
+@import '@/template';
+@import '@/variables';
+
+@import '@/template';
+@import '@/variables';
+
+.delete-account-flow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.modal_content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.modal_title {
+  text-align: center;
+  margin-top: 80px;
+  margin-bottom: 16px;
+  letter-spacing: 0.02em;
+  color: rgba(19, 19, 21, 1);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 26.4px;
+}
+
+.modal_input_group {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.modal_content_text {
+  color: rgba(19, 19, 21, 1);
+  font-family: $font;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 21.6px;
+  text-align: center;
+  margin: 0 5%; 
+}
+
+.modal_content_text a {
+  color: rgba(0, 64, 227, 1);
+  font-family: $font;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 21.6px;
+  text-decoration-line: underline;
+}
+
+.modal_label {
+  margin-top: 20px;
+  margin-bottom: 5px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 19.2px;
+  text-align: left;
+  color: rgba(19, 19, 21, 1);
+}
+
+
+.modal_input {
+  min-width: 320px; 
+  width: 100%; 
+  max-width: 100%;
+  height: 46px; 
+  padding: 8px 16px;
+  border: none;
+  border-radius: 10px;
+  background-color: rgba(244, 247, 255, 1);
+  box-sizing: border-box; 
+  font-size: 16px;
+
+  &:focus {
+    outline: none;
+    border: none; 
+    box-shadow: none; 
+  }
+
+  &:hover {
+    border: none; 
+    box-shadow: none; 
+  }
+}
+
+
+.modal_actions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px; 
+  align-items: center; 
+  margin-bottom: 100px;
+}
+
+.modal_dialog_button {
+  width: 100%; 
+  max-width: 320px; 
+  height: 46px;
+  padding: 12px 24px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px; 
+}
+
+.modal_back_btn {
+  background-color: transparent;
+  color: rgba(0, 64, 227, 1);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 21.6px;
+  text-align: center;
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+}
+
+.modal_next_btn {
+  margin-top: 48px;
+  background-color: rgba(92, 117, 206, 1);
+  color: white;
+}
+
+.disabled_button {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: rgba(159, 161, 171, 1);
+}
+
+.error_message {
+  color: rgba(212, 39, 39, 1);
+  font-size: 14px; 
+  margin-top: 10px;
+}
+
+.inputContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.icon {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.error_message {
+  color: rgba(212, 39, 39, 1);
+}
+
+.modal_input_textarea {
+  min-width: 320px; 
+  width: 100%; 
+  max-width: 100%;
+  height: 160px; 
+  padding: 8px 16px;
+  border: none;
+  border-radius: 10px;
+  background-color: rgba(244, 247, 255, 1);
+  box-sizing: border-box; 
+  font-size: 16px;
+  margin-top: 32px;
+
+  &:focus {
+    outline: none;
+    border: none; 
+    box-shadow: none; 
+  }
+
+  &:hover {
+    border: none; 
+    box-shadow: none; 
+  }
+}
+
+.modal_dialog_button_home {
+  margin-top: 48px;
+  margin-bottom: 300px;
+  background-color: rgba(92, 117, 206, 1);
+  color: white;
+  width: 100%; 
+  max-width: 320px; 
+  height: 46px;
+  padding: 12px 24px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
