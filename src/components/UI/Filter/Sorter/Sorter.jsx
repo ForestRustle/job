@@ -9,6 +9,8 @@ import {
 import { getVacanciesListForApplicant } from '@/store/API/vacanciesSlice';
 import { getResumeList } from '@/store/API/resumeSlice';
 import { usePathname } from 'next/navigation';
+import useResponsiveLayout from '@/hooks/useResponsiveLayout';
+import SorterForMobile from '@/components/UI/Filter/SorterForMobile/SorterForMobile';
 
 const getDeclension = (count, isVacancy) => {
   if (isVacancy) {
@@ -59,7 +61,7 @@ const selectedOptions = (array, formSelected) => {
 };
 
 // { forResume = false, forVacancy = false }
-const Sorter = () => {
+const Sorter = (props) => {
   const pathname = usePathname();
   const [forVacancy, setForVacancy] = useState(false);
   const [forResume, setForResume] = useState(false);
@@ -496,7 +498,16 @@ const Sorter = () => {
     filterData.education,
     filterData.salary_from,
   ]);
-  return (
+
+  const { isMobile } = useResponsiveLayout();
+  return isMobile ? (
+    <SorterForMobile {...props} 
+    count={count}
+    sortOption={sortOption}
+    handleSort={handleSort}
+    />
+  ) : (
+
     <div className={styles.sorter}>
       <div className={styles.sorterContent}>
         <div className={styles.leftSection}>
