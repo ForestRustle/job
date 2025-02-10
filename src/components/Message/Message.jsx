@@ -80,9 +80,9 @@ const Message = ({ message, isOwnMessage }) => {
 
   const avatar = getAvatar();
 
-  console.log('UserMode:', userMode);
-  console.log('isOwnMessage:', isOwnMessage);
-  console.log('Avatar:', avatar);
+  // console.log('UserMode:', userMode);
+  // console.log('isOwnMessage:', isOwnMessage);
+  // console.log('Avatar:', avatar);
 
   return (
     <div

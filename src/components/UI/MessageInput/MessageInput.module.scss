@@ -3,6 +3,9 @@
 .containerForInput {
   position: relative;
   width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .inputWrapper {
@@ -11,7 +14,8 @@
   display: grid;
   grid-template-columns: 24px minmax(150px, 615px) 30px;
   justify-content: center;
-  align-items: center;
+  // align-items: center;
+  align-items: flex-start;
   gap: 12px;
   padding: 16px 12px;
   background: $colorInput;
@@ -38,6 +42,7 @@
 
 .textInput {
   flex: 1;
+  width: 100%;
   margin-right: 20px;
   resize: none;
   background: $colorItemOnHover;
@@ -57,10 +62,6 @@
 }
 
 .fileName {
-  // white-space: nowrap;
-  // text-overflow: ellipsis;
-  max-width: 600px;
-  overflow: hidden;
   line-height: 22.4px;
   text-align: left;
   @include font(16px, $colorText, 400);
@@ -68,7 +69,25 @@
     @include font(14px, $colorText, 400);
     line-height: 19.6px;
     text-align: left;
-    max-width: 190px;
+  }
+}
+.fileNameBox {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  max-width: 600px;
+  @include _screenMobile {
+    max-width: 125px;
+  }
+}
+.fileInfo {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  max-width: 580px;
+  @include _screenMobile {
+    max-width: 120px;
   }
 }
 .attachButton,

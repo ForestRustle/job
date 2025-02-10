@@ -6,10 +6,11 @@
   padding: 10px;
   overflow-y: auto;
   min-height: 473px;
-  height: 100%;
+  max-height: 500px;
   margin: 0;
   @include _screenMobile {
     min-height: 514px;
+    max-height: 550px;
     padding: 0px;
   }
 }

@@ -34,8 +34,8 @@
   border-radius: 10px;
   background: #fff;
   padding: 48px 40px;
-  max-height: 798px;
-  height: 100%;
+  min-height: 798px;
+  height: fit-content;
   @include _screenMobile {
     padding: 28px 20px;
     padding-bottom: 38px;

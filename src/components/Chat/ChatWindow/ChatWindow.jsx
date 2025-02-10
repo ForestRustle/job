@@ -72,12 +72,12 @@ import styles from './ChatWindow.module.scss';
 import { useDispatch, useSelector } from 'react-redux';
 import { postChatMessage, getChatMessages } from '@/store/API/chatsSlice';
 import { useUserId } from '@/hooks/useUserId';
+import { usePathname } from 'next/navigation';
 
 const ChatWindow = ({ isMobile, isAsideVisible, onGoBack }) => {
   const dispatch = useDispatch();
+  const pathname = usePathname();
   const currentUserId = useUserId('access_token');
-  console.log('currentUserId из access_token:', currentUserId);
-
   const messages = useSelector((state) => state.chatsAndMessages.chatMessages);
   const currentChat = useSelector((state) => state.userChats.currentChat);
   const [error, setError] = useState('');
@@ -88,14 +88,12 @@ const ChatWindow = ({ isMobile, isAsideVisible, onGoBack }) => {
     }
   }, [currentChat?.id, dispatch]);
 
-  const handleSendMessage = async (formData) => {
-    const messageText = formData.get('text').trim();
-    const file = formData.get('file');
+  const handleSendMessage = async (sendText) => {
+    const messageText = sendText.get('text');
+    const file = sendText.get('file');
     setError('');
 
     console.log('=== Отправка сообщения ===');
-    console.log('ID текущего пользователя:', currentUserId);
-    console.log('Участники чата:', currentChat?.members);
 
     if (!currentUserId || currentUserId === 'null') {
       setError('Необходимо авторизоваться');
@@ -106,11 +104,9 @@ const ChatWindow = ({ isMobile, isAsideVisible, onGoBack }) => {
       setError(`Ошибка: некорректное количество участников `);
       return;
     }
-
-    if (!formData.get('receiver')) {
-      setError('Ошибка: не удалось определить получателя');
-      return;
-    }
+    const receiverId = pathname.includes('applicant')
+      ? currentChat.employer.uuid
+      : currentChat.applicant.uuid;
 
     try {
       let response;
@@ -135,12 +131,24 @@ const ChatWindow = ({ isMobile, isAsideVisible, onGoBack }) => {
             return;
           }
         }
-
+        const chatIds = JSON.stringify({
+          resume: currentChat.resume,
+          vacancy: currentChat.vacancy,
+        });
+        const chatData = {
+          resume: currentChat.resume,
+          vacancy: currentChat.vacancy,
+        };
         const apiFormData = new FormData();
-        apiFormData.append('chat', currentChat.chat);
+        // apiFormData.append('chat', chatIds);
+        apiFormData.append('chat', JSON.stringify(chatData));
+        // apiFormData.append('chat[resume]', currentChat.resume);
+        // apiFormData.append('chat[vacancy]', currentChat.vacancy);
         apiFormData.append('text', messageText);
-        apiFormData.append('receiver', formData.get('receiver'));
+        apiFormData.append('receiver', receiverId);
         apiFormData.append('file', file);
+
+        console.log(apiFormData, apiFormData.get('chat'), chatIds);
 
         response = await dispatch(
           postChatMessage({
@@ -151,14 +159,18 @@ const ChatWindow = ({ isMobile, isAsideVisible, onGoBack }) => {
         ).unwrap();
       } else {
         const messageData = {
-          chat: currentChat.id,
+          chat: { resume: currentChat.resume, vacancy: currentChat.vacancy },
           text: messageText,
-          receiver: receiver,
+          receiver: receiverId,
         };
-
+        console.log({
+          resume: currentChat.resume,
+          vacancy: currentChat.vacancy,
+        });
         response = await dispatch(
           postChatMessage({
             data: messageData,
+            formData: null,
             isFormData: false,
           })
         ).unwrap();

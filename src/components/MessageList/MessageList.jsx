@@ -28,7 +28,6 @@ import { usePathname } from 'next/navigation';
 import { patchReaction } from '@/store/API/reactionSlice';
 
 const MessageList = ({ messages, currentUserId }) => {
-  console.log('currentUserId:', currentUserId);
   const pathname = usePathname();
   const dispatch = useDispatch();
   const currentReaction = useSelector(

@@ -42,7 +42,7 @@ export const postChatMessage = createAsyncThunk(
     if (!validateTokenSecurity()) {
       return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
     }
-
+    // console.log('chat', formData.get('chat'));
     //   data: {
     //       chat:	null,
     //       receiver*: '',

@@ -122,7 +122,6 @@
 
 import { useEffect, useRef, useState } from 'react';
 import styles from './MessageInput.module.scss';
-import { usePathname } from 'next/navigation';
 import { useSelector } from 'react-redux';
 
 const MessageInput = ({ onSend }) => {
@@ -131,7 +130,6 @@ const MessageInput = ({ onSend }) => {
   const [error, setError] = useState('');
   const fileInputRef = useRef(null);
   const textareaRef = useRef(null);
-  const pathname = usePathname();
 
   const allowedTypes = [
     'application/pdf',
@@ -172,13 +170,6 @@ const MessageInput = ({ onSend }) => {
     if (message.trim() || file) {
       const formData = new FormData();
       formData.append('text', message.trim());
-      formData.append('chat', currentChat.chat);
-      formData.append(
-        'receiver',
-        pathname.includes('applicant')
-          ? currentChat.employer.uuid
-          : currentChat.applicant.uuid
-      );
       if (file) {
         formData.append('file', file);
       }
@@ -227,7 +218,6 @@ const MessageInput = ({ onSend }) => {
             Можно прикрепить файл размером не более 20 МБ в pdf, word или jpg
           </div>
         </button>
-
         {/* <div className={styles.messageContainer}>
           {file && (
             <div className={styles.fileInfo}>
@@ -241,7 +231,7 @@ const MessageInput = ({ onSend }) => {
             </div>
           )}
         </div> */}
-        {file ? (
+        {/* {file ? (
           <div className={styles.fileInfo}>
             <span className={styles.fileName}>{file.name}</span>
             <button
@@ -251,7 +241,9 @@ const MessageInput = ({ onSend }) => {
               x
             </button>
           </div>
-        ) : (
+        ) : ( */}
+        <div>
+          {' '}
           <textarea
             ref={textareaRef}
             value={message}
@@ -261,8 +253,22 @@ const MessageInput = ({ onSend }) => {
             className={styles.textInput}
             rows={1}
           />
-        )}
+          {file && (
+            <div className={styles.fileInfo}>
+              <div className={styles.fileNameBox}>
+                <span className={styles.fileName}>{file.name}</span>
+              </div>
+              <button
+                onClick={handleRemoveFile}
+                className={styles.removeFileButton}
+              >
+                x
+              </button>
+            </div>
+          )}{' '}
+        </div>
 
+        {/* )} */}
         <button onClick={handleSend} className={styles.sendButton}>
           <img
             src="/images/chats/sendMessage.svg"
