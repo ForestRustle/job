@@ -104,11 +104,9 @@ const ChatCard = (props) => {
 
   return (
     <div
-      className={
-        id === currentChat.id
-          ? `${styles.chat} ${styles.chat_active}`
-          : styles.chat
-      }
+      className={`${styles.chat} ${
+        id === currentChat.id && styles.chat_active
+      }`}
       onClick={() => hendleSelectChat(id)}
     >
       <div className={styles.chat__content}>
