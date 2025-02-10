@@ -85,7 +85,7 @@
     display: flex;
     justify-content: flex-end;
 
-    a {
+    .link {
       @include font(16px, $colorLinkBtn, 400);
       line-height: 19.2px;
       border: none;

@@ -182,16 +182,16 @@ const ChatWindow = ({ isMobile, isAsideVisible, onGoBack }) => {
       );
     }
   };
-  // if (!currentChat?.id) {
-  //   return (
-  //     <div className={styles.chatEmptyContainer}>
-  //       <div className={styles.emptyState}>
-  //         Выберите чат, чтобы узнать детали отклика, приглашения или отказа
-  //       </div>
-  //       <hr />
-  //     </div>
-  //   );
-  // }
+  if (!currentChat?.id) {
+    return (
+      <div className={styles.chatEmptyContainer}>
+        <div className={styles.emptyState}>
+          Выберите чат, чтобы узнать детали отклика, приглашения или отказа
+        </div>
+        <hr />
+      </div>
+    );
+  }
 
   return (
     <div className={styles.chatContainer}>

@@ -24,8 +24,10 @@ export const useDivideIntoInputText = (inputText) => {
   return formattedText;
 };
 // для  кода <p>${p}</p><p>${p}</p><p>${p}</p> - в компонент отображения данных в картах
-// import parse from 'html-react-parser';
+import parse from 'html-react-parser';
 // в компоненте:
-// <div> {typeof data.qualification_requirements === 'string'
-// ? parse(data.qualification_requirements)
-// : data.qualification_requirements}</div>;
+<div>
+  {typeof data.qualification_requirements === 'string'
+    ? parse(data.qualification_requirements)
+    : data.qualification_requirements}
+</div>;

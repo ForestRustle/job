@@ -42,8 +42,12 @@ import {
   getApplicantData,
 } from '@/store/API/accountUserSlice';
 import { useCookie } from '@/hooks/useCookie';
+import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 
 const Message = ({ message, isOwnMessage }) => {
+  const currentChat = useSelector((state) => state.userChats.currentChat);
+  const pathname = usePathname();
   const employerData = useSelector((state) => state.accountUser.employer);
   const applicantData = useSelector((state) => state.accountUser.applicant);
   const userMode = useCookie('user_mode');
@@ -51,13 +55,24 @@ const Message = ({ message, isOwnMessage }) => {
   const getFileName = (fileUrl) => {
     return fileUrl?.split('/').pop();
   };
-  const getAvatar = () => {
-    if (isOwnMessage && userMode === 'employer') {
-      return employerData?.logo || '';
-    }
+  const avatarApplicant = currentChat.applicant.photo
+    ? currentChat.applicant.photo
+    : '/images/card/avatars_def/logo_def_company1.svg';
+  const avatarEmployer = currentChat.applicant.photo
+    ? currentChat.applicant.photo
+    : '/images/card/avatars_def/logo_def_company2.svg';
 
-    if (!isOwnMessage && userMode !== 'employer') {
-      return employerData?.logo || '';
+  const getAvatar = () => {
+    // if (isOwnMessage && pathname.includes('employer')) {
+    //   currentChat.applicant;
+    // } else if (!isOwnMessage && pathname.includes('applicant')) {
+    //   return employerData?.logo || '';
+    // }
+    if (pathname.includes('applicant')) {
+      return isOwnMessage ? avatarApplicant : avatarEmployer;
+    }
+    if (pathname.includes('employer')) {
+      return isOwnMessage ? avatarEmployer : avatarApplicant;
     }
 
     return '';

@@ -45,17 +45,26 @@ import { useCookie } from '@/hooks/useCookie';
 import { useUserId } from '@/hooks/useUserId';
 import {
   linkHrefApplicantAboutEmployer,
+  linkHrefApplicantAboutEmployersVacancies,
   linkHrefApplicantAccount,
   linkHrefEmployerChatResume,
 } from '@/Links';
 import BackButton from '../UI/BackButton/BackButton';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
+import {
+  getVacanciesListForEmployer,
+  getVacancyForApplicant,
+  getVacancyForEmployer,
+} from '@/store/API/vacanciesSlice';
+import { getResumeDetailById } from '@/store/API/resumeSlice';
 
 const UserStatus = ({ isMobile, isAsideVisible, onGoBack }) => {
   const dispatch = useDispatch();
+  const router = useRouter();
   const pathname = usePathname();
   const currentChat = useSelector((state) => state.userChats.currentChat);
   const currentUserId = useUserId('access_token');
+  const vacancyData = useSelector((state) => state.vacancies.vacancy);
   const employerData = useSelector((state) => state.accountUser.employer);
   const applicantData = useSelector((state) => state.accountUser.applicant);
   const isLoading = useSelector((state) => state.accountUser.isLoading);
@@ -74,7 +83,6 @@ const UserStatus = ({ isMobile, isAsideVisible, onGoBack }) => {
       );
 
       if (!partnerId) return;
-
       try {
         if (userMode === 'employer') {
           const applicantResult = await dispatch(getApplicantData(partnerId));
@@ -91,9 +99,21 @@ const UserStatus = ({ isMobile, isAsideVisible, onGoBack }) => {
   }, [currentChat?.members, currentUserId, dispatch, userMode]);
 
   const chatPartner = userMode === 'employer' ? applicantData : employerData;
-  const isEmployerChat =
-    userMode === 'applicant' && pathname.includes('applicant');
-  const profileImage = isEmployerChat ? chatPartner?.logo || '' : '';
+  const isApplicantChat = pathname.includes('applicant');
+  const profileImage = isApplicantChat
+    ? currentChat.employer && currentChat.employer.logo
+      ? currentChat.employer.logo
+      : '/images/card/avatars_def/logo_def_company2.svg'
+    : currentChat.applicant && currentChat.applicant.photo
+    ? currentChat.applicant.photo
+    : '/images/card/avatars_def/logo_def_company1.svg';
+
+  useEffect(() => {
+    console.log(currentChat);
+    isApplicantChat
+      ? dispatch(getVacancyForApplicant(currentChat.vacancy))
+      : dispatch(getVacancyForEmployer(currentChat.vacancy));
+  }, [currentChat]);
 
   // console.log("Все данные состояния:");
   // console.log("employerData:", employerData);
@@ -113,31 +133,60 @@ const UserStatus = ({ isMobile, isAsideVisible, onGoBack }) => {
           </div>
         )}
         <div className={styles.logoContainer}>
-          <img src={profileImage} alt="profile" className={styles.logo} />
+          <img
+            alt="profile"
+            src={
+              profileImage
+                ? profileImage
+                : '/images/card/avatars_def/logo_def_company1.svg'
+            }
+            className={
+              styles.logo
+                ? styles.logo
+                : '/images/card/avatars_def/logo_def_company1.svg'
+            }
+          />
         </div>
         <div className={styles.statusContainer}>
           <p className={styles.companyName}>
-            {isEmployerChat
-              ? chatPartner?.company_name || 'Компания'
-              : chatPartner?.first_name && chatPartner?.last_name
-              ? `${chatPartner.first_name} ${chatPartner.last_name}`
-              : 'Пользователь'}
+            {isApplicantChat
+              ? currentChat.employer?.company_name
+              : `${currentChat.applicant?.first_name} ${currentChat.applicant?.last_name}`}
           </p>
           <p className={styles.status}>Онлайн</p>
         </div>
       </div>
       <div className={styles.headerRight}>
-        {isEmployerChat && chatPartner && (
-          <Link href={linkHrefApplicantAboutEmployer}>О компании</Link>
+        {isApplicantChat && chatPartner && (
+          <button
+            onClick={() => {
+              dispatch(getEmployerData(currentChat.employer.uuid));
+              router.push(linkHrefApplicantAboutEmployer);
+            }}
+            className={styles.link}
+          >
+            О компании
+          </button>
         )}
-        {!isEmployerChat && chatPartner && (
-          <Link href={linkHrefEmployerChatResume}>Резюме</Link>
+        {!isApplicantChat && chatPartner && (
+          <button
+            onClick={() => {
+              dispatch(getResumeDetailById(currentChat.resume));
+              router.push(linkHrefEmployerChatResume);
+            }}
+            className={styles.link}
+          >
+            Резюме
+          </button>
         )}
       </div>
       <div className={styles.vacWrap}>
         <span className={styles.vac}>Вакансия</span>
-        <button className={styles.vacBtn}>
-          <span className={styles.vacName}>Название</span>
+        <button
+          className={styles.vacBtn}
+          onClick={() => router.push(linkHrefApplicantAboutEmployersVacancies)}
+        >
+          <span className={styles.vacName}>{vacancyData.position}</span>
           <svg
             width="24"
             height="24"
