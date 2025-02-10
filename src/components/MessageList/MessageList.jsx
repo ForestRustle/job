@@ -22,26 +22,125 @@ import styles from './MessageList.module.scss';
 import ReactionButtons from '../UI/ReactionButtons/ReactionButtons';
 import ReactionChatButton from '../UI/ReactionChatButton/ReactionChatButton';
 import ReactionChatStatus from '../UI/ReactionChatStatus/ReactionChatStatus';
+import { useDispatch, useSelector } from 'react-redux';
+import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
+import { patchReaction } from '@/store/API/reactionSlice';
 
 const MessageList = ({ messages, currentUserId }) => {
   console.log('currentUserId:', currentUserId);
+  const pathname = usePathname();
+  const dispatch = useDispatch();
+  const currentReaction = useSelector(
+    (state) => state.userChats.currentChat.reactions
+  );
+
+  const [reactionStatus, setReactionStatus] = useState({
+    statusApplicant: '',
+    statusEmployer: '',
+    agree: false,
+    disagree: false,
+  });
+  const [reactionButton, setReactionButton] = useState(
+    pathname.includes('applicant')
+      ? currentReaction.reaction_to_vacancy !== null
+      : currentReaction.reaction_to_resume !== null
+  );
 
   const reactionTexts = {
     applicant: {
       0: 'Вы откликнулись',
-      1: 'Вас пригласили', //зеленое
-      2: 'Вам отказали', //красное
-      3: 'Вы приняли приглашение', //зеленое
-      4: 'Вы отказали', //красное
+      1: 'Вам отказали', //красное
+      2: 'Вас пригласили', //зеленое
+      3: 'Вы отказали', //красное
+      4: 'Вы приняли приглашение', //зеленое
     },
     employer: {
       0: '',
-      1: 'Ваше приглашение принято', //зеленое
-      2: 'Вам отказали', //красное
-      3: 'Вы пригласили', //зеленое
-      4: 'Вы отказали', //красное
+      1: 'Вы отказали', //красное
+      2: 'Вы пригласили', //зеленое
+      3: 'Вам отказали', //красное
+      4: 'Ваше приглашение принято', //зеленое
     },
   };
+
+  const getReactionStatusChat = () => {
+    // отклик соискателя
+    if (
+      currentReaction.reaction_to_resume === null &&
+      currentReaction.reaction_to_vacancy === 0
+    ) {
+      setReactionStatus((prev) => ({
+        ...prev,
+        statusApplicant: reactionTexts.applicant[0],
+        statusEmployer: reactionTexts.employer[0],
+      }));
+    }
+    //отклик соискателя, раб-ль отказал
+    if (
+      currentReaction.reaction_to_vacancy === 0 &&
+      currentReaction.reaction_to_resume === 1
+    ) {
+      setReactionStatus((prev) => ({
+        ...prev,
+        statusApplicant: reactionTexts.applicant[1],
+        statusEmployer: reactionTexts.employer[1],
+        disagree: true,
+      }));
+    }
+    //отклик соискателя,  раб-ль принял
+    if (
+      currentReaction.reaction_to_vacancy === 0 &&
+      currentReaction.reaction_to_resume === 2
+    ) {
+      setReactionStatus((prev) => ({
+        ...prev,
+        statusApplicant: reactionTexts.applicant[2],
+        statusEmployer: reactionTexts.employer[2],
+        agree: true,
+      }));
+    }
+    // отклик работодателя
+    if (
+      currentReaction.reaction_to_resume === 2 &&
+      currentReaction.reaction_to_vacancy === null
+    ) {
+      setReactionStatus((prev) => ({
+        ...prev,
+        statusApplicant: reactionTexts.applicant[2],
+        statusEmployer: reactionTexts.employer[2],
+        agree: true,
+      }));
+    }
+    // раб-ль пригласил, соискатель отказал
+    if (
+      currentReaction.reaction_to_vacancy === 1 &&
+      currentReaction.reaction_to_resume === 2
+    ) {
+      setReactionStatus((prev) => ({
+        ...prev,
+        statusApplicant: reactionTexts.applicant[3],
+        statusEmployer: reactionTexts.employer[3],
+        disagree: true,
+      }));
+    }
+    // раб-ль пригласил, соискатель принял
+    if (
+      currentReaction.reaction_to_vacancy === 2 &&
+      currentReaction.reaction_to_resume === 2
+    ) {
+      setReactionStatus((prev) => ({
+        ...prev,
+        statusApplicant: reactionTexts.applicant[4],
+        statusEmployer: reactionTexts.employer[4],
+        agree: true,
+      }));
+    }
+  };
+
+  useEffect(() => {
+    getReactionStatusChat();
+  }, [currentReaction]);
 
   const groupMessagesByDate = (messages) => {
     const groups = {};
@@ -58,15 +157,63 @@ const MessageList = ({ messages, currentUserId }) => {
     return groups;
   };
 
+  const onClickReset = (e) => {
+    e.preventDefault();
+    pathname.includes('applicant')
+      ? dispatch(
+          patchReaction({
+            id: currentReaction.id,
+            data: { reaction_to_vacancy: 1 },
+          })
+        )
+      : dispatch(
+          patchReaction({
+            id: currentReaction.id,
+            data: { reaction_to_resume: 1 },
+          })
+        );
+  };
+
+  const onClickAgree = (e) => {
+    e.preventDefault();
+    pathname.includes('applicant')
+      ? dispatch(
+          patchReaction({
+            id: currentReaction.id,
+            data: { reaction_to_vacancy: 2 },
+          })
+        )
+      : dispatch(
+          patchReaction({
+            id: currentReaction.id,
+            data: { reaction_to_resume: 2 },
+          })
+        );
+  };
   const groupedMessages = groupMessagesByDate(messages);
 
   return (
     <div className={styles.chatBody}>
-      {Object.entries(groupedMessages).map(([date, dateMessages]) => (
+      {Object.entries(groupedMessages).map(([date, dateMessages], index) => (
         <div className={styles.dataBox} key={date}>
           <div className={styles.messageDate}>{date}</div>
-          <ReactionChatStatus />
-          <ReactionChatButton />
+          {index === 0 && (
+            <ReactionChatStatus
+              statusReaction={
+                pathname.includes('applicant')
+                  ? reactionStatus.statusApplicant
+                  : reactionStatus.statusEmployer
+              }
+              agree={reactionStatus.agree}
+              disagree={reactionStatus.disagree}
+            />
+          )}
+          {index === 0 && !reactionButton && (
+            <ReactionChatButton
+              onClickReset={onClickReset}
+              onClickAgree={onClickAgree}
+            />
+          )}
           {dateMessages.map((message) => (
             <Message
               key={message.id}

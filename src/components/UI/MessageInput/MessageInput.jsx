@@ -120,8 +120,10 @@
 
 // // export default MessageInput;
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import styles from './MessageInput.module.scss';
+import { usePathname } from 'next/navigation';
+import { useSelector } from 'react-redux';
 
 const MessageInput = ({ onSend }) => {
   const [message, setMessage] = useState('');
@@ -129,6 +131,7 @@ const MessageInput = ({ onSend }) => {
   const [error, setError] = useState('');
   const fileInputRef = useRef(null);
   const textareaRef = useRef(null);
+  const pathname = usePathname();
 
   const allowedTypes = [
     'application/pdf',
@@ -137,6 +140,7 @@ const MessageInput = ({ onSend }) => {
     'application/msword',
     'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
   ];
+  const currentChat = useSelector((state) => state.userChats.currentChat);
 
   const handleFileChange = (e) => {
     const selectedFile = e.target.files[0];
@@ -167,7 +171,14 @@ const MessageInput = ({ onSend }) => {
   const handleSend = () => {
     if (message.trim() || file) {
       const formData = new FormData();
-      formData.append('message', message.trim());
+      formData.append('text', message.trim());
+      formData.append('chat', currentChat.chat);
+      formData.append(
+        'receiver',
+        pathname.includes('applicant')
+          ? currentChat.employer.uuid
+          : currentChat.applicant.uuid
+      );
       if (file) {
         formData.append('file', file);
       }
@@ -188,6 +199,9 @@ const MessageInput = ({ onSend }) => {
     e.target.style.height = 'auto';
     e.target.style.height = `${e.target.scrollHeight}px`;
   };
+  useEffect(() => {
+    console.log(message);
+  }, [message]);
 
   const handleKeyPress = (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {

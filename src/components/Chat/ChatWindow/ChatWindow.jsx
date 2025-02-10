@@ -89,7 +89,7 @@ const ChatWindow = ({ isMobile, isAsideVisible, onGoBack }) => {
   }, [currentChat?.id, dispatch]);
 
   const handleSendMessage = async (formData) => {
-    const messageText = formData.get('message').trim();
+    const messageText = formData.get('text').trim();
     const file = formData.get('file');
     setError('');
 
@@ -102,20 +102,12 @@ const ChatWindow = ({ isMobile, isAsideVisible, onGoBack }) => {
       return;
     }
 
-    if (!currentChat.members || currentChat.members.length !== 2) {
-      setError(
-        `Ошибка: некорректное количество участников (${currentChat.members?.length})`
-      );
+    if (!currentChat.applicant || !currentChat.employer) {
+      setError(`Ошибка: некорректное количество участников `);
       return;
     }
 
-    const receiver = currentChat.members.find(
-      (member) => member && member !== currentUserId && member !== 'null'
-    );
-
-    console.log('Найденный получатель:', receiver);
-
-    if (!receiver) {
+    if (!formData.get('receiver')) {
       setError('Ошибка: не удалось определить получателя');
       return;
     }
@@ -145,13 +137,14 @@ const ChatWindow = ({ isMobile, isAsideVisible, onGoBack }) => {
         }
 
         const apiFormData = new FormData();
-        apiFormData.append('chat', currentChat.id);
+        apiFormData.append('chat', currentChat.chat);
         apiFormData.append('text', messageText);
-        apiFormData.append('receiver', receiver);
+        apiFormData.append('receiver', formData.get('receiver'));
         apiFormData.append('file', file);
 
         response = await dispatch(
           postChatMessage({
+            data: null,
             formData: apiFormData,
             isFormData: true,
           })
@@ -182,6 +175,7 @@ const ChatWindow = ({ isMobile, isAsideVisible, onGoBack }) => {
       );
     }
   };
+
   if (!currentChat?.id) {
     return (
       <div className={styles.chatEmptyContainer}>
