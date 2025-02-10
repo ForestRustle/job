@@ -67,7 +67,7 @@
 import MessageList from '@/components/MessageList/MessageList';
 import MessageInput from '@/components/UI/MessageInput/MessageInput';
 import UserStatus from '@/components/UserStatus/UserStatus';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import styles from './ChatWindow.module.scss';
 import { useDispatch, useSelector } from 'react-redux';
 import { postChatMessage, getChatMessages } from '@/store/API/chatsSlice';
@@ -87,6 +87,10 @@ const ChatWindow = ({ isMobile, isAsideVisible, onGoBack }) => {
       dispatch(getChatMessages(currentChat.id));
     }
   }, [currentChat?.id, dispatch]);
+
+  // setInterval(() => {
+  //   dispatch(getChatMessages(currentChat.id));
+  // }, 15000);
 
   const handleSendMessage = async (sendText) => {
     const messageText = sendText.get('text');
@@ -209,7 +213,7 @@ const ChatWindow = ({ isMobile, isAsideVisible, onGoBack }) => {
       <hr />
       {error && <div className={styles.errorMessage}>{error}</div>}
       <MessageList messages={messages} currentUserId={currentUserId} />
-      <hr />
+      <hr className={styles.hr} />
       <MessageInput onSend={handleSendMessage} />
     </div>
   );

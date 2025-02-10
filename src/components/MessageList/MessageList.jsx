@@ -23,7 +23,7 @@ import ReactionButtons from '../UI/ReactionButtons/ReactionButtons';
 import ReactionChatButton from '../UI/ReactionChatButton/ReactionChatButton';
 import ReactionChatStatus from '../UI/ReactionChatStatus/ReactionChatStatus';
 import { useDispatch, useSelector } from 'react-redux';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { patchReaction } from '@/store/API/reactionSlice';
 
@@ -33,6 +33,13 @@ const MessageList = ({ messages, currentUserId }) => {
   const currentReaction = useSelector(
     (state) => state.userChats.currentChat.reactions
   );
+  const chatBodyRef = useRef(null);
+
+  useEffect(() => {
+    if (chatBodyRef.current) {
+      chatBodyRef.current.scrollTop = chatBodyRef.current.scrollHeight;
+    }
+  }, [messages]);
 
   const [reactionStatus, setReactionStatus] = useState({
     statusApplicant: '',
@@ -192,7 +199,7 @@ const MessageList = ({ messages, currentUserId }) => {
   const groupedMessages = groupMessagesByDate(messages);
 
   return (
-    <div className={styles.chatBody}>
+    <div className={styles.chatBody} ref={chatBodyRef}>
       {Object.entries(groupedMessages).map(([date, dateMessages], index) => (
         <div className={styles.dataBox} key={date}>
           <div className={styles.messageDate}>{date}</div>

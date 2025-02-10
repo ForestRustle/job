@@ -70,34 +70,6 @@ const UserStatus = ({ isMobile, isAsideVisible, onGoBack }) => {
   const isLoading = useSelector((state) => state.accountUser.isLoading);
   const userMode = useCookie('user_mode');
 
-  useEffect(() => {
-    console.log('fetchChatPartnerInfo запустился');
-    console.log('currentChat:', currentChat);
-    console.log('currentUserId:', currentUserId);
-    console.log('members:', currentChat?.members);
-    const fetchChatPartnerInfo = async () => {
-      if (!currentChat?.members || !currentUserId) return;
-
-      const partnerId = currentChat.members.find(
-        (member) => member && member !== currentUserId && member !== 'null'
-      );
-
-      if (!partnerId) return;
-      try {
-        if (userMode === 'employer') {
-          const applicantResult = await dispatch(getApplicantData(partnerId));
-          console.log('Получены данные соискателя:', applicantResult.payload);
-        } else {
-          await dispatch(getEmployerData(partnerId));
-        }
-      } catch (error) {
-        console.error('Ошибка при получении данных собеседника:', error);
-      }
-    };
-
-    fetchChatPartnerInfo();
-  }, [currentChat?.members, currentUserId, dispatch, userMode]);
-
   const chatPartner = userMode === 'employer' ? applicantData : employerData;
   const isApplicantChat = pathname.includes('applicant');
   const profileImage = isApplicantChat
@@ -109,16 +81,10 @@ const UserStatus = ({ isMobile, isAsideVisible, onGoBack }) => {
     : '/images/card/avatars_def/logo_def_company1.svg';
 
   useEffect(() => {
-    console.log(currentChat);
     isApplicantChat
       ? dispatch(getVacancyForApplicant(currentChat.vacancy))
       : dispatch(getVacancyForEmployer(currentChat.vacancy));
   }, [currentChat]);
-
-  // console.log("Все данные состояния:");
-  // console.log("employerData:", employerData);
-  // console.log("applicantData:", applicantData);
-  // console.log("chatPartner:", chatPartner);
 
   return (
     <div className={styles.chatHeader}>
@@ -153,7 +119,7 @@ const UserStatus = ({ isMobile, isAsideVisible, onGoBack }) => {
               ? currentChat.employer?.company_name
               : `${currentChat.applicant?.first_name} ${currentChat.applicant?.last_name}`}
           </p>
-          <p className={styles.status}>Онлайн</p>
+          {/* <p className={styles.status}>Онлайн</p> */}
         </div>
       </div>
       <div className={styles.headerRight}>

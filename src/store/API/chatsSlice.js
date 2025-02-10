@@ -139,7 +139,7 @@ export const getChatMessages = createAsyncThunk(
       }
 
       const responseJson = await response.json();
-      console.log(response, responseJson);
+      console.log(response, 'get chat', responseJson);
       return responseJson;
     } catch (error) {
       console.error('Get data error:', error);
@@ -172,7 +172,7 @@ export const getAllMessagesFromChat = createAsyncThunk(
       }
 
       const responseJson = await response.json();
-      console.log(response, responseJson);
+      console.log(response, 'get all chat', responseJson);
       return responseJson;
     } catch (error) {
       console.error('Get data error:', error);
