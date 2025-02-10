@@ -253,7 +253,7 @@ const MessageInput = ({ onSend }) => {
           <img
             src="/images/chats/sendMessage.svg"
             alt="Отправить"
-            className={styles.icon}
+            className={styles.icon_send}
           />
         </button>
       </div>

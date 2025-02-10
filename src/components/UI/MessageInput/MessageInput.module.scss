@@ -38,6 +38,7 @@
 
 .textInput {
   flex: 1;
+  margin-right: 20px;
   resize: none;
   background: $colorItemOnHover;
   border: none;
@@ -83,6 +84,10 @@
 .icon {
   width: 24px;
   height: 24px;
+}
+.icon_send {
+  width: 30px;
+  height: 25px;
 }
 .removeFileButton {
   border: none;
