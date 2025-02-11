@@ -39,6 +39,7 @@
   @include _screenMobile {
     padding: 28px 20px;
     padding-bottom: 38px;
+    min-height: 680px;
   }
   hr {
     border: none;
@@ -51,6 +52,9 @@
   }
   .hr {
     margin-top: 28px;
+    @include _screenMobile {
+      margin-top: 0px;
+    }
   }
   .reactionButtons {
     display: flex;

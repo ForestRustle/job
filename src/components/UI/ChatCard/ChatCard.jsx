@@ -34,7 +34,7 @@ const ChatCard = (props) => {
   const chat = props.chat;
   const currentReaction = chat.reactions;
   const isApplicant = pathname.includes('applicant');
-  console.log(chat);
+  // console.log(chat);
   const id = chat.id;
   const onOptionClick = props.onOptionClick;
   const currentChat = useSelector((state) => state.userChats.currentChat);
@@ -55,7 +55,7 @@ const ChatCard = (props) => {
     disagree: false,
   });
   const reactionList = useSelector((state) => state.registration.reactionList);
-  console.log(reactionList);
+  // console.log(reactionList);
   let dataChat = {};
 
   useEffect(() => {
@@ -83,32 +83,32 @@ const ChatCard = (props) => {
     }
   }, [chat.last_message.created_at]);
 
-  async function getDataChat(id) {
-    // const chatMessages = getAllMessagesFromChat(id);
-    // const currentReaction = reactionList.filter(el => )
-    try {
-      const response = await fetch(`${path}/chat/${id}/messages/`, {
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${useCookie('access_token')}`,
-        },
-      });
-      console.log('Response status:', response.status);
+  // async function getDataChat(id) {
+  //   // const chatMessages = getAllMessagesFromChat(id);
+  //   // const currentReaction = reactionList.filter(el => )
+  //   try {
+  //     const response = await fetch(`${path}/chat/${id}/messages/`, {
+  //       headers: {
+  //         'Content-Type': 'application/json',
+  //         Authorization: `Bearer ${useCookie('access_token')}`,
+  //       },
+  //     });
+  //     console.log('Response status:', response.status);
 
-      if (!response.ok) {
-        const errorText = await response.text();
-        const errorObject = JSON.parse(errorText);
-        console.log('Error response:', errorObject);
-      }
+  //     if (!response.ok) {
+  //       const errorText = await response.text();
+  //       const errorObject = JSON.parse(errorText);
+  //       console.log('Error response:', errorObject);
+  //     }
 
-      const responseJson = await response.json();
-      console.log(response, responseJson);
-      dataChat.messages = responseJson;
-      // return responseJson;
-    } catch (error) {
-      console.error('Get data error:', error);
-    }
-  }
+  //     const responseJson = await response.json();
+  //     console.log(response, responseJson);
+  //     dataChat.messages = responseJson;
+  //     // return responseJson;
+  //   } catch (error) {
+  //     console.error('Get data error:', error);
+  //   }
+  // }
   // const id = chat.id;
   // const firstMemberId = chat.members[0];
   // const secondMemberId = chat.members[1];

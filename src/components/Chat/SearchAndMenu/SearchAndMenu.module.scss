@@ -12,11 +12,14 @@
   flex-direction: column;
   gap: 24px;
   @include _screenMobile {
-    max-width: 360px;
+    max-width: 580px;
+    padding: 0 20px;
     height: fit-content;
-    gap: 28px;
+    // gap: 28px;
+    gap: 0;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
+    background-color: $colorBackgroundForm;
   }
   .container__input {
     max-width: 392px;
@@ -70,7 +73,7 @@
     }
     .btn {
       margin: 8px 12px;
-      min-max-width: 32px;
+      min-width: 32px;
       height: 32px;
       display: flex;
       @include flex(column, center, center);
@@ -102,8 +105,8 @@
     gap: 12px;
     @include _screenMobile {
       width: 100%;
-      max-width: 320px;
-      height: 748px;
+      max-width: 580px;
+      height: 673px;
       gap: 16px;
     }
     .container__chats__message {
@@ -327,6 +330,7 @@
 }
 .inputSearch {
   width: 100%;
+  margin-bottom: 28px;
   max-width: 100%;
   height: 48px;
   padding: 15.5px 56px 15.5px 48px;
@@ -334,7 +338,7 @@
   border: none;
   border-radius: 14px;
   box-shadow: -1px 1px 20px 0px #5c75ce26;
-  @include font(14px, $colorText, 500);
+  @include font(14px, $colorIconBackgroundActive, 500);
   line-height: 16.8px;
   text-align: left;
   overflow: hidden;
@@ -352,7 +356,11 @@
   }
 
   ::placeholder {
-    @include font(14px, $colorTextUnactive, 400);
+    @include font(14px, $colorTextUnactive, 500);
     line-height: 16.8px;
   }
+}
+.backButton {
+  padding-top: 6px;
+  padding-bottom: 15px;
 }

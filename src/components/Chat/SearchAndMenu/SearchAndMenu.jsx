@@ -21,9 +21,13 @@ import {
 import { getReactionById, getReactionList } from '@/store/API/reactionSlice';
 import ChatCard from '@/components/UI/ChatCard/ChatCard';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
+import BackButton from '@/components/UI/BackButton/BackButton';
+import { usePathname } from 'next/navigation';
+import { linkHrefResumes, linkHrefVacancies } from '@/Links';
 
 const SearchAndMenu = ({ onOptionClick }) => {
-  const { isMobile } = useResponsiveLayout();
+  const { isMobile, isAsideVisible } = useResponsiveLayout();
+  const pathname = usePathname();
   const dispatch = useDispatch();
   // usePreventScroll();
   // Создаём стэйт загрузки для отображения/скрытия скелетонов
@@ -53,40 +57,79 @@ const SearchAndMenu = ({ onOptionClick }) => {
   const currentChatsList = useSelector(
     (state) => state.userChats.currentChatsList
   );
+  const [chatList, setChatList] = useState(currentChatsList);
+
+  useEffect(() => {
+    setChatList(currentChatsList);
+  }, [currentChatsList]);
+
   const currentChat = useSelector((state) => state.userChats.currentChat);
   const inputValue = useSelector((state) => state.userChats.inputValue);
 
-  const hendleSearch = (inputValue) => {
-    let newChatsList = chatsData.filter(
-      (el) =>
-        el.applicant?.toLowerCase().includes(inputValue.toLowerCase()) ||
-        el.employer?.toLowerCase().includes(inputValue.toLowerCase())
-    );
-    console.log(newChatsList);
-    dispatch(setCurrentChatsList(newChatsList));
+  const handleSearch = (e, inputValue) => {
+    e.preventDefault();
+    if (pathname.includes('employer')) {
+      setChatList(
+        currentChatsList.filter(
+          (el) =>
+            el.applicant?.first_name
+              ?.toLowerCase()
+              .includes(inputValue.toLowerCase()) ||
+            el.applicant?.last_name
+              ?.toLowerCase()
+              .includes(inputValue.toLowerCase())
+        )
+      );
+    } else {
+      setChatList(
+        currentChatsList.filter((el) =>
+          el.employer?.company_name
+            ?.toLowerCase()
+            .includes(inputValue.toLowerCase())
+        )
+      );
+    }
+
+    // dispatch(setCurrentChatsList(newChatsList));
     // dispatch(setAllChats(newChatsList));
   };
 
   //!interval
   // setInterval(() => {
   //   dispatch(getChat());
-  // }, 30000);
+  // }, 60000);
 
   return (
     <div className={styles.container}>
+      {isMobile && (
+        <div className={styles.backButton}>
+          <BackButton
+            isMobile={isMobile}
+            isAsideVisible={isAsideVisible}
+            linkToBack={
+              pathname.includes('apllicant')
+                ? linkHrefVacancies
+                : linkHrefResumes
+            }
+            nameLink="Чат и отклики"
+          />
+        </div>
+      )}
       {!isMobile ? (
         <form className={styles.container__input}>
           {/* type="search" || type="text"*/}
           <input
             className={styles.input}
             placeholder="Поиск"
+            value={inputValue}
+            type="text"
             onChange={(e) => dispatch(setInputValue(e.target.value))}
           />
 
           <button
             className={styles.btn}
             type="submit"
-            onClick={() => hendleSearch(inputValue)}
+            onClick={(e) => handleSearch(e, inputValue)}
           >
             <img
               className={styles.filter__img}
@@ -98,12 +141,12 @@ const SearchAndMenu = ({ onOptionClick }) => {
       ) : (
         <form
           className={styles.searchFormWrapper}
-          onSubmit={() => hendleSearch(inputValue)}
+          onSubmit={(e) => handleSearch(e, inputValue)}
         >
           <button
             type="submit"
             className={styles.searchButton}
-            onClick={() => hendleSearch(inputValue)}
+            onClick={(e) => handleSearch(e, inputValue)}
           >
             <img
               src={
@@ -128,7 +171,6 @@ const SearchAndMenu = ({ onOptionClick }) => {
           ) : null}
           <input
             type="text"
-            name="profession"
             placeholder="Поиск"
             className={styles.inputSearch}
             value={inputValue}
@@ -137,7 +179,7 @@ const SearchAndMenu = ({ onOptionClick }) => {
         </form>
       )}
       <div className={styles.container__chats}>
-        {currentChatsList.length === 0 ? (
+        {chatList.length === 0 ? (
           isLoad ? (
             [...Array(n)].map((item, index) => <ChatSkeleton key={index} />)
           ) : (
@@ -146,7 +188,7 @@ const SearchAndMenu = ({ onOptionClick }) => {
             </p>
           )
         ) : (
-          currentChatsList.map((chat) => {
+          chatList.map((chat) => {
             // const id = chat.id;
             // const firstMemberId = chat.members[0];
             // const secondMemberId = chat.members[1];
