@@ -5,8 +5,8 @@ import styles from './ReactionChatStatus.module.scss';
 const ReactionChatStatus = ({ statusReaction, agree, disagree, left }) => {
   return (
     <div
-      className={`${styles.status} ${agree && styles.status} ${
-        disagree && styles.status
+      className={`${styles.status} ${agree && styles.agree} ${
+        disagree && styles.disagree
       } ${left && styles.left}`}
     >
       {statusReaction}

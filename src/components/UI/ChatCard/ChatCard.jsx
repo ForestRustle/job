@@ -190,7 +190,8 @@ const ChatCard = (props) => {
     }
     // отклик работодателя
     if (
-      currentReaction.reaction_to_resume === 2 &&
+      (currentReaction.reaction_to_resume === 2 ||
+        currentReaction.reaction_to_resume === 0) &&
       currentReaction.reaction_to_vacancy === null
     ) {
       setReactionStatus((prev) => ({
@@ -203,7 +204,8 @@ const ChatCard = (props) => {
     // раб-ль пригласил, соискатель отказал
     if (
       currentReaction.reaction_to_vacancy === 1 &&
-      currentReaction.reaction_to_resume === 2
+      (currentReaction.reaction_to_resume === 2 ||
+        currentReaction.reaction_to_resume === 0)
     ) {
       setReactionStatus((prev) => ({
         ...prev,
@@ -215,7 +217,10 @@ const ChatCard = (props) => {
     // раб-ль пригласил, соискатель принял
     if (
       currentReaction.reaction_to_vacancy === 2 &&
-      currentReaction.reaction_to_resume === 2
+      c(
+        currentReaction.reaction_to_resume === 2 ||
+          currentReaction.reaction_to_resume === 0
+      )
     ) {
       setReactionStatus((prev) => ({
         ...prev,
