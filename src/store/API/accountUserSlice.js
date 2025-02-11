@@ -427,6 +427,30 @@ const accountUserSlice = createSlice({
         state[`${user}`] = data;
       }
     },
+    cleanAccountUser: (state, action) => {
+      state.applicant = {
+        first_name: null,
+        last_name: null,
+        user: {
+          email: null,
+          phone: null,
+        },
+        resume_ids: [],
+      };
+      state.employer = {
+        company_name: null,
+        tux_number: null,
+        logo: null,
+        legal_address: null,
+        url: null,
+        description: null,
+        user: {
+          email: null,
+          phone: null,
+        },
+        vacancy_ids: [],
+      };
+    },
   },
   extraReducers: (builder) => {
     //!get
@@ -533,6 +557,6 @@ const accountUserSlice = createSlice({
   },
 });
 
-export const { updateAccountUser } = accountUserSlice.actions;
+export const { updateAccountUser, cleanAccountUser } = accountUserSlice.actions;
 
 export default accountUserSlice.reducer;

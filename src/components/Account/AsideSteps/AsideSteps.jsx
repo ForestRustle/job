@@ -3,7 +3,10 @@
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { setPage } from '@/store/pageSliceAccount';
-import { toggleAuthorization, disableAutorization } from '@/store/authorizationSlice';
+import {
+  toggleAuthorization,
+  disableAutorization,
+} from '@/store/authorizationSlice';
 import { useRouter } from 'next/navigation';
 import Cookies from 'js-cookie';
 import styles from './AsideSteps.module.scss';
@@ -14,6 +17,8 @@ import { updateNavToBackPage } from '@/store/navigationSlice';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 import { linkHrefApplicantAccount, linkHrefEmployerAccount } from '@/Links';
 import DeleteAccountFlow from '@/components/modals/ModalDeleteAccount/DeleteAccountFlow';
+import { cleanAccountUser } from '@/store/API/accountUserSlice';
+import { useRemoveAllCookies } from '@/hooks/useRemoveAllCookie';
 
 const AsideSteps = ({ onOptionClick, setCurrentStepTitle }) => {
   const dispatch = useDispatch();
@@ -43,31 +48,53 @@ const AsideSteps = ({ onOptionClick, setCurrentStepTitle }) => {
 
   const steps = mode
     ? [
-        { title: 'О себе', subtitle: 'Личная информация, контакты', pageIndex: 0 },
+        {
+          title: 'О себе',
+          subtitle: 'Личная информация, контакты',
+          pageIndex: 0,
+        },
         { title: 'Безопасность', subtitle: 'Смена пароля', pageIndex: 2 },
-        { title: 'Поддержка', subtitle: 'Вопрос или предложение', pageIndex: 3 },
+        {
+          title: 'Поддержка',
+          subtitle: 'Вопрос или предложение',
+          pageIndex: 3,
+        },
       ]
     : [
-        { title: 'О компании', subtitle: 'Общая информация, логотип', pageIndex: 0 },
-        { title: 'Вакансии компании', subtitle: 'Активные, архивные, на модерации', pageIndex: 1 },
+        {
+          title: 'О компании',
+          subtitle: 'Общая информация, логотип',
+          pageIndex: 0,
+        },
+        {
+          title: 'Вакансии компании',
+          subtitle: 'Активные, архивные, на модерации',
+          pageIndex: 1,
+        },
         { title: 'Безопасность', subtitle: 'Смена пароля', pageIndex: 3 },
-        { title: 'Поддержка', subtitle: 'Вопрос или предложение', pageIndex: 4 },
+        {
+          title: 'Поддержка',
+          subtitle: 'Вопрос или предложение',
+          pageIndex: 4,
+        },
       ];
 
   const handleLogout = () => {
     Cookies.remove('access_token');
     Cookies.remove('refresh_token');
     Cookies.remove('user_mode');
+    dispatch(cleanAccountUser());
     dispatch(disableAutorization());
+    useRemoveAllCookies();
     router.push('/');
   };
 
   const goToSupport = () => {
-    const supportStep = steps.find(step => step.title === 'Поддержка');
+    const supportStep = steps.find((step) => step.title === 'Поддержка');
     if (supportStep) {
       dispatch(setPage(supportStep.pageIndex));
-      console.log("setPage вызван с", supportStep.pageIndex);
-      router.push(window.location.pathname); 
+      console.log('setPage вызван с', supportStep.pageIndex);
+      router.push(window.location.pathname);
     } else {
       console.error("Не найден шаг 'Поддержка' в массиве steps");
     }
@@ -76,17 +103,19 @@ const AsideSteps = ({ onOptionClick, setCurrentStepTitle }) => {
   return (
     <div className={styles.container}>
       {isSmallScreen && showDeleteFlow ? (
-        <DeleteAccountFlow 
-        goToSupport={goToSupport} 
-        onCancel={() => setShowDeleteFlow(false)} 
-      />
+        <DeleteAccountFlow
+          goToSupport={goToSupport}
+          onCancel={() => setShowDeleteFlow(false)}
+        />
       ) : (
         <>
           <div className={styles.stepsList}>
             {steps.map((step, index) => (
               <div
                 key={index}
-                className={`${styles.step} ${currentPage === step.pageIndex ? styles.active : ''}`}
+                className={`${styles.step} ${
+                  currentPage === step.pageIndex ? styles.active : ''
+                }`}
                 onClick={() => {
                   step.title === 'Вакансии компании'
                     ? setCurrentStepTitle('Вакансии')
@@ -97,9 +126,14 @@ const AsideSteps = ({ onOptionClick, setCurrentStepTitle }) => {
                     updateNavToBackPage({
                       key: 'backPage',
                       data: {
-                        link: mode ? linkHrefApplicantAccount : linkHrefEmployerAccount,
+                        link: mode
+                          ? linkHrefApplicantAccount
+                          : linkHrefEmployerAccount,
                         title: 'Аккаунт',
-                        currentPageTitle: step.title === 'Вакансии компании' ? 'Вакансии' : step.title,
+                        currentPageTitle:
+                          step.title === 'Вакансии компании'
+                            ? 'Вакансии'
+                            : step.title,
                       },
                     })
                   );
@@ -116,18 +150,18 @@ const AsideSteps = ({ onOptionClick, setCurrentStepTitle }) => {
               <button className={styles.goOut} onClick={handleLogout}>
                 Выйти
               </button>
-                      <button
-          className={styles.deleteAccount}
-          onClick={() => {
-            if (isSmallScreen) {
-              setShowDeleteFlow(true);
-            } else {
-              setDeleteModalOpen(true);
-            }
-          }}
-        >
-          Удалить аккаунт
-        </button>
+              <button
+                className={styles.deleteAccount}
+                onClick={() => {
+                  if (isSmallScreen) {
+                    setShowDeleteFlow(true);
+                  } else {
+                    setDeleteModalOpen(true);
+                  }
+                }}
+              >
+                Удалить аккаунт
+              </button>
             </>
           )}
         </>
@@ -157,12 +191,14 @@ const AsideSteps = ({ onOptionClick, setCurrentStepTitle }) => {
             handleSkip={() => setGoodbyeModalOpen(true)}
           />
 
-          <ModalGoodbye open={isGoodbyeModalOpen} handleClose={() => setGoodbyeModalOpen(false)} />
+          <ModalGoodbye
+            open={isGoodbyeModalOpen}
+            handleClose={() => setGoodbyeModalOpen(false)}
+          />
         </>
       )}
     </div>
   );
 };
-
 
 export default AsideSteps;
