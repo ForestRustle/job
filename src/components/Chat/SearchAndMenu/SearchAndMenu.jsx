@@ -1,27 +1,29 @@
-"use client";
+'use client';
 
-import styles from "./SearchAndMenu.module.scss";
-import { useDispatch, useSelector } from "react-redux";
-import { useEffect, useState } from "react";
+import styles from './SearchAndMenu.module.scss';
+import { useDispatch, useSelector } from 'react-redux';
+import { useEffect, useState } from 'react';
 import {
   setAllChats,
   setCurrentChat,
   setCurrentChatsList,
   setInputValue,
-} from "@/store/chatsSlice";
-import ChatSkeleton from "@/components/UI/ChatSkeleton/ChatSkeleton";
-import { useUserId } from "@/hooks/useUserId";
-import { getApplicantData } from "@/store/API/accountUserSlice";
+} from '@/store/chatsSlice';
+import ChatSkeleton from '@/components/UI/ChatSkeleton/ChatSkeleton';
+import { useUserId } from '@/hooks/useUserId';
+import { getApplicantData } from '@/store/API/accountUserSlice';
 import {
   deleteChatMessage,
   getAllMessagesFromChat,
   getChat,
   getChatMessages,
-} from "@/store/API/chatsSlice";
-import { getReactionById, getReactionList } from "@/store/API/reactionSlice";
-import ChatCard from "@/components/UI/ChatCard/ChatCard";
+} from '@/store/API/chatsSlice';
+import { getReactionById, getReactionList } from '@/store/API/reactionSlice';
+import ChatCard from '@/components/UI/ChatCard/ChatCard';
+import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 
-const SearchAndMenu = ({onOptionClick}) => {
+const SearchAndMenu = ({ onOptionClick }) => {
+  const { isMobile } = useResponsiveLayout();
   const dispatch = useDispatch();
   // usePreventScroll();
   // Создаём стэйт загрузки для отображения/скрытия скелетонов
@@ -67,21 +69,68 @@ const SearchAndMenu = ({onOptionClick}) => {
 
   return (
     <div className={styles.container}>
-      <form className={styles.container__input}>
-        {/* type="search" || type="text"*/}
-        <input
-          className={styles.input}
-          placeholder="Поиск"
-          onChange={(e) => dispatch(setInputValue(e.target.value))}
-        />
-        <p
-          className={styles.btn}
-          type="submit"
-          onClick={() => hendleSearch(inputValue)}
+      {!isMobile ? (
+        <form className={styles.container__input}>
+          {/* type="search" || type="text"*/}
+          <input
+            className={styles.input}
+            placeholder="Поиск"
+            onChange={(e) => dispatch(setInputValue(e.target.value))}
+          />
+
+          <button
+            className={styles.btn}
+            type="submit"
+            onClick={() => hendleSearch(inputValue)}
+          >
+            <img
+              className={styles.filter__img}
+              src="/images/header/search.svg"
+              alt="Search"
+            />
+          </button>
+        </form>
+      ) : (
+        <form
+          className={styles.searchFormWrapper}
+          onSubmit={() => hendleSearch(inputValue)}
         >
-          search
-        </p>
-      </form>
+          <button
+            type="submit"
+            className={styles.searchButton}
+            onClick={() => hendleSearch(inputValue)}
+          >
+            <img
+              src={
+                inputValue.length > 0
+                  ? '/images/search/searchBtn-mobile_active.svg'
+                  : '/images/search/searchBtn-mobile.svg'
+              }
+              alt="Search"
+            />
+          </button>
+
+          {inputValue.length > 0 ? (
+            <button
+              className={styles.cleanInput}
+              onClick={(e) => {
+                e.preventDefault();
+                dispatch(setInputValue(''));
+              }}
+            >
+              <img src={'/images/search/delete.svg'} alt="clean" />
+            </button>
+          ) : null}
+          <input
+            type="text"
+            name="profession"
+            placeholder="Поиск"
+            className={styles.inputSearch}
+            value={inputValue}
+            onChange={(e) => dispatch(setInputValue(e.target.value))}
+          />
+        </form>
+      )}
       <div className={styles.container__chats}>
         {currentChatsList.length === 0 ? (
           isLoad ? (
@@ -101,7 +150,13 @@ const SearchAndMenu = ({onOptionClick}) => {
             // console.log(reactionsFirstMember, reactionsSecondMember);
             // const chatMessages = getAllMessagesFromChat(id);
             // console.log(chatMessages);
-            return <ChatCard chat={chat} key={chat.id} onOptionClick={onOptionClick}/>;
+            return (
+              <ChatCard
+                chat={chat}
+                key={chat.id}
+                onOptionClick={onOptionClick}
+              />
+            );
           })
         )}
       </div>
