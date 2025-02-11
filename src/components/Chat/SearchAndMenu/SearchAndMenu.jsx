@@ -67,6 +67,11 @@ const SearchAndMenu = ({ onOptionClick }) => {
     // dispatch(setAllChats(newChatsList));
   };
 
+  //!interval
+  // setInterval(() => {
+  //   dispatch(getChat());
+  // }, 30000);
+
   return (
     <div className={styles.container}>
       {!isMobile ? (

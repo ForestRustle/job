@@ -4,7 +4,7 @@
 .container {
   padding: 0;
   margin: 0;
-  max-max-width: 392px;
+  max-width: 392px;
   width: 100%;
   max-width: 100%;
   min-height: 170px;
@@ -12,14 +12,14 @@
   flex-direction: column;
   gap: 24px;
   @include _screenMobile {
-    max-max-width: 360px;
+    max-width: 360px;
     height: fit-content;
     gap: 28px;
     justify-content: center;
     align-items: center;
   }
   .container__input {
-    max-max-width: 392px;
+    max-width: 392px;
     width: 100%;
     max-width: 100%;
     height: 48px;
@@ -33,7 +33,7 @@
     box-shadow: -1px 1px 20px 0px #5c75ce26;
     color: $colorIconBackgroundActive;
     @include _screenMobile {
-      max-max-width: 320px;
+      max-width: 320px;
       height: 48px;
       padding: 0px 8px;
       flex-direction: row-reverse;
@@ -41,7 +41,7 @@
     }
     .input {
       all: unset;
-      max-max-width: 336px; //fill
+      max-width: 336px; //fill
       width: 100%;
       max-width: 100%;
       margin: 0;
@@ -61,7 +61,7 @@
       }
       // &:focus {}
       @include _screenMobile {
-        max-max-width: 264px;
+        max-width: 264px;
         height: 48px;
         padding: 12px 0px;
         font-size: 14px;
@@ -86,7 +86,7 @@
         background-color: $colorButtonDarkActive;
       }
       .filter__img {
-        max-max-width: 100%;
+        max-width: 100%;
         max-height: 18.68px;
         display: block;
         margin: 0px auto;

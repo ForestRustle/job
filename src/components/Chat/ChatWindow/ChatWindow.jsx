@@ -70,7 +70,11 @@ import UserStatus from '@/components/UserStatus/UserStatus';
 import { useEffect, useRef, useState } from 'react';
 import styles from './ChatWindow.module.scss';
 import { useDispatch, useSelector } from 'react-redux';
-import { postChatMessage, getChatMessages } from '@/store/API/chatsSlice';
+import {
+  postChatMessage,
+  getChatMessages,
+  getChat,
+} from '@/store/API/chatsSlice';
 import { useUserId } from '@/hooks/useUserId';
 import { usePathname } from 'next/navigation';
 
@@ -88,6 +92,7 @@ const ChatWindow = ({ isMobile, isAsideVisible, onGoBack }) => {
     }
   }, [currentChat?.id, dispatch]);
 
+  //!interval
   // setInterval(() => {
   //   dispatch(getChatMessages(currentChat.id));
   // }, 15000);
@@ -185,6 +190,7 @@ const ChatWindow = ({ isMobile, isAsideVisible, onGoBack }) => {
 
       console.log('Успешная отправка:', response);
       dispatch(getChatMessages(currentChat.id));
+      dispatch(getChat());
     } catch (error) {
       console.error('Ошибка отправки:', error);
       setError(

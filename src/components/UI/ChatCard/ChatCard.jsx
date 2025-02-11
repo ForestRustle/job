@@ -242,6 +242,7 @@ const ChatCard = (props) => {
         src={isApplicant ? avatarApplicant : avatarEmployer}
         alt="avatar"
       />
+      <div className={styles.chat__avatar__span}></div>
       <div className={styles.chat__content}>
         <div className={styles.chat__content__title}>
           <h3 className={styles.chat__content__title__header}>
@@ -255,9 +256,11 @@ const ChatCard = (props) => {
           <p className={styles.chat__content__middle__message}>
             {!chat.last_message.text ? 'Файл' : chat.last_message.text}
           </p>
-          <p className={styles.chat__content__middle__net}></p>
+          {chat.last_message.was_read && (
+            <p className={styles.chat__content__middle__net}></p>
+          )}
         </div>
-        <div>
+        <div className={styles.chat__content__status}>
           <ReactionChatStatus
             statusReaction={
               pathname.includes('applicant')
