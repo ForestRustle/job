@@ -203,20 +203,14 @@ const Header = () => {
             renderAsText={isBurgerOpen}
           />
         </div>
-        {button && (
+        {(button || isMobile) && (
           <HeaderButton
             selectedMode={mode}
             authorized={authorization}
             closeMobileMenu={() => setIsBurgerOpen(false)}
           />
         )}
-        {isMobile && (
-          <HeaderButton
-            selectedMode={mode}
-            authorized={authorization}
-            closeMobileMenu={() => setIsBurgerOpen(false)}
-          />
-        )}
+
         {enterButton ? (
           <Icons
             selectedMode={mode}
