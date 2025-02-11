@@ -17,11 +17,11 @@
 // };
 
 // export default MessageList;
-import Message from '@/components/Message/Message';
+import Message from '@/components/Chat/Message/Message';
 import styles from './MessageList.module.scss';
-import ReactionButtons from '../UI/ReactionButtons/ReactionButtons';
-import ReactionChatButton from '../UI/ReactionChatButton/ReactionChatButton';
-import ReactionChatStatus from '../UI/ReactionChatStatus/ReactionChatStatus';
+import ReactionButtons from '@/components//UI/ReactionButtons/ReactionButtons';
+import ReactionChatButton from '@/components/UI/ReactionChatButton/ReactionChatButton';
+import ReactionChatStatus from '@/components/UI/ReactionChatStatus/ReactionChatStatus';
 import { useDispatch, useSelector } from 'react-redux';
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';

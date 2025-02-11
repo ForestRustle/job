@@ -64,7 +64,7 @@
 // export default ChatWindow;
 
 'use client';
-import MessageList from '@/components/MessageList/MessageList';
+import MessageList from '@/components/Chat/MessageList/MessageList';
 import MessageInput from '@/components/UI/MessageInput/MessageInput';
 import UserStatus from '@/components/UserStatus/UserStatus';
 import { useEffect, useRef, useState } from 'react';
