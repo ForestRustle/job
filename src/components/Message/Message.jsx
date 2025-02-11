@@ -44,6 +44,7 @@ import {
 import { useCookie } from '@/hooks/useCookie';
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
+import { path } from '@/store/API/path';
 
 const Message = ({ message, isOwnMessage }) => {
   const currentChat = useSelector((state) => state.userChats.currentChat);
@@ -56,10 +57,10 @@ const Message = ({ message, isOwnMessage }) => {
     return fileUrl?.split('/').pop();
   };
   const avatarApplicant = currentChat.applicant.photo
-    ? currentChat.applicant.photo
+    ? `${path}${currentChat.applicant.photo}`
     : '/images/card/avatars_def/logo_def_company1.svg';
-  const avatarEmployer = currentChat.applicant.photo
-    ? currentChat.applicant.photo
+  const avatarEmployer = currentChat.employer.logo
+    ? `${path}${currentChat.employer.logo}`
     : '/images/card/avatars_def/logo_def_company2.svg';
 
   const getAvatar = () => {

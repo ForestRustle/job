@@ -79,6 +79,43 @@ export const postChatMessage = createAsyncThunk(
     }
   }
 );
+//! patch message
+export const patchChatMessage = createAsyncThunk(
+  'resume/patchChatMessage',
+  async ({ data, chat_id, message_id }, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
+    try {
+      const response = await fetch(
+        `${path}/chat/${chat_id}/message/${message_id}/`,
+        {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${useCookie('access_token')}`,
+          },
+          body: JSON.stringify(data),
+        }
+      );
+      console.log('Response status:', response.status);
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        const errorObject = JSON.parse(errorText);
+        console.log('Error response:', errorObject);
+        return thunkAPI.rejectWithValue(errorObject);
+      }
+
+      const responseJson = await response.json();
+      console.log(response, responseJson);
+      return responseJson;
+    } catch (error) {
+      console.error('Get data error:', error);
+      return thunkAPI.rejectWithValue({ message: error.message });
+    }
+  }
+);
 
 // ! delete message
 export const deleteChatMessage = createAsyncThunk(
@@ -222,6 +259,16 @@ const chatsAndMessagesSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       console.log('Fetch error to post Chat Message', action.payload);
+    });
+    //! patch Chat Message
+    builder.addCase(patchChatMessage.fulfilled, (state, action) => {
+      state.responseErrors = [];
+      console.log('Patch Chat Message');
+    });
+    builder.addCase(patchChatMessage.rejected, (state, action) => {
+      state.responseErrors = [];
+      state.responseErrors.push(action.payload);
+      console.log('Fetch error to patch Chat Message', action.payload);
     });
     //! delete Chat Message
     // builder.addCase(deleteChatMessage.pending, (state, action) => {

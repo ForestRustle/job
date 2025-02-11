@@ -19,22 +19,70 @@ import {
   getAllMessagesFromChat,
   getChat,
   getChatMessages,
+  patchChatMessage,
 } from '@/store/API/chatsSlice';
 import { getReactionList } from '@/store/API/reactionSlice';
 import { path } from '../../../store/API/path';
 import { useCookie } from '@/hooks/useCookie';
+import { usePathname } from 'next/navigation';
+import ReactionChatStatus from '../ReactionChatStatus/ReactionChatStatus';
+import { reactionTexts } from '@/reactionsTexts';
 
 const ChatCard = (props) => {
   const dispatch = useDispatch();
+  const pathname = usePathname();
   const chat = props.chat;
+  const currentReaction = chat.reactions;
+  const isApplicant = pathname.includes('applicant');
   console.log(chat);
   const id = chat.id;
   const onOptionClick = props.onOptionClick;
-  let dataChat = {};
+  const currentChat = useSelector((state) => state.userChats.currentChat);
+  const currentChatsList = useSelector(
+    (state) => state.userChats.currentChatsList
+  );
+  const avatarApplicant = chat.applicant.photo
+    ? `${path}${chat.applicant.photo}`
+    : '/images/card/avatars_def/logo_def_company1.svg';
+  const avatarEmployer = chat.employer.logo
+    ? `${path}${chat.employer.logo}`
+    : '/images/card/avatars_def/logo_def_company2.svg';
+  const [lastMessageTime, setLastMessageTime] = useState('');
+  const [reactionStatus, setReactionStatus] = useState({
+    statusApplicant: '',
+    statusEmployer: '',
+    agree: false,
+    disagree: false,
+  });
   const reactionList = useSelector((state) => state.registration.reactionList);
   console.log(reactionList);
-  // useEffect(() => {
-  // },[])
+  let dataChat = {};
+
+  useEffect(() => {
+    const messageDate = new Date(chat.last_message.created_at);
+    const now = new Date();
+
+    // Проверка на сегодня
+    if (messageDate.toDateString() === now.toDateString()) {
+      const hours = messageDate.getHours().toString().padStart(2, '0');
+      const minutes = messageDate.getMinutes().toString().padStart(2, '0');
+      setLastMessageTime(`${hours}:${minutes}`);
+    }
+    // Проверка на вчера
+    else if (
+      messageDate.toDateString() ===
+      new Date(now.setDate(now.getDate() - 1)).toDateString()
+    ) {
+      setLastMessageTime('вчера');
+    }
+    // В противном случае формат ДД.ММ
+    else {
+      const day = messageDate.getDate().toString().padStart(2, '0');
+      const month = (messageDate.getMonth() + 1).toString().padStart(2, '0'); // Месяцы начинаются с 0
+      setLastMessageTime(`${day}.${month}`);
+    }
+  }, [chat.last_message.created_at]);
+
   async function getDataChat(id) {
     // const chatMessages = getAllMessagesFromChat(id);
     // const currentReaction = reactionList.filter(el => )
@@ -80,12 +128,9 @@ const ChatCard = (props) => {
   //     // getAllMessagesFromChat(id);
   //   }, []);
 
-  const currentChat = useSelector((state) => state.userChats.currentChat);
   //   const inputValue = useSelector((state) => state.userChats.inputValue);
   const chatMessages = useSelector((state) => state.chats.chatMessages);
-  const currentChatsList = useSelector(
-    (state) => state.userChats.currentChatsList
-  );
+
   //   const firstMemberId = chat.members[0];
   //   const secondMemberId = chat.members[1];
   // const reactionsFirstMember = dispatch((firstMemberId));
@@ -98,9 +143,92 @@ const ChatCard = (props) => {
   const hendleSelectChat = (id) => {
     const newCurrentChat = currentChatsList.find((el) => el.id === id);
     dispatch(setCurrentChat(newCurrentChat));
-
+    dispatch(
+      patchChatMessage({
+        data: { was_read: true },
+        chat_id: chat.id,
+        message_id: chat.last_message.id,
+      })
+    );
     if (onOptionClick) onOptionClick();
   };
+  const getReactionStatusChat = () => {
+    // отклик соискателя
+    if (
+      currentReaction.reaction_to_resume === null &&
+      currentReaction.reaction_to_vacancy === 0
+    ) {
+      setReactionStatus((prev) => ({
+        ...prev,
+        statusApplicant: reactionTexts.applicant[0],
+        statusEmployer: reactionTexts.employer[0],
+      }));
+    }
+    //отклик соискателя, раб-ль отказал
+    if (
+      currentReaction.reaction_to_vacancy === 0 &&
+      currentReaction.reaction_to_resume === 1
+    ) {
+      setReactionStatus((prev) => ({
+        ...prev,
+        statusApplicant: reactionTexts.applicant[1],
+        statusEmployer: reactionTexts.employer[1],
+        disagree: true,
+      }));
+    }
+    //отклик соискателя,  раб-ль принял
+    if (
+      currentReaction.reaction_to_vacancy === 0 &&
+      currentReaction.reaction_to_resume === 2
+    ) {
+      setReactionStatus((prev) => ({
+        ...prev,
+        statusApplicant: reactionTexts.applicant[2],
+        statusEmployer: reactionTexts.employer[2],
+        agree: true,
+      }));
+    }
+    // отклик работодателя
+    if (
+      currentReaction.reaction_to_resume === 2 &&
+      currentReaction.reaction_to_vacancy === null
+    ) {
+      setReactionStatus((prev) => ({
+        ...prev,
+        statusApplicant: reactionTexts.applicant[2],
+        statusEmployer: reactionTexts.employer[2],
+        agree: true,
+      }));
+    }
+    // раб-ль пригласил, соискатель отказал
+    if (
+      currentReaction.reaction_to_vacancy === 1 &&
+      currentReaction.reaction_to_resume === 2
+    ) {
+      setReactionStatus((prev) => ({
+        ...prev,
+        statusApplicant: reactionTexts.applicant[3],
+        statusEmployer: reactionTexts.employer[3],
+        disagree: true,
+      }));
+    }
+    // раб-ль пригласил, соискатель принял
+    if (
+      currentReaction.reaction_to_vacancy === 2 &&
+      currentReaction.reaction_to_resume === 2
+    ) {
+      setReactionStatus((prev) => ({
+        ...prev,
+        statusApplicant: reactionTexts.applicant[4],
+        statusEmployer: reactionTexts.employer[4],
+        agree: true,
+      }));
+    }
+  };
+
+  useEffect(() => {
+    getReactionStatusChat();
+  }, [currentReaction]);
 
   return (
     <div
@@ -109,49 +237,39 @@ const ChatCard = (props) => {
       }`}
       onClick={() => hendleSelectChat(id)}
     >
+      <img
+        className={styles.chat__avatar}
+        src={isApplicant ? avatarApplicant : avatarEmployer}
+        alt="avatar"
+      />
       <div className={styles.chat__content}>
         <div className={styles.chat__content__title}>
-          <h3 className={styles.chat__content__title__header}>{id}</h3>
-          <p className={styles.chat__content__title__time}>
-            {/*  {chat.time} */}
-          </p>
+          <h3 className={styles.chat__content__title__header}>
+            {isApplicant
+              ? chat.employer.company_name
+              : `${chat.applicant.first_name} ${chat.applicant.last_name}`}
+          </h3>
+          <p className={styles.chat__content__title__time}>{lastMessageTime}</p>
         </div>
-      </div>
-      {/* <img className={styles.chat__avatar} src={chat.avatarUrl} alt="avatar" />
-      <p className={styles.chat__avatar__span}></p>
-      <div className={styles.chat__content}>
-        <div className={styles.chat__content__title}>
-          <h3 className={styles.chat__content__title__header}>{name}</h3>
-          <p className={styles.chat__content__title__time}>{chat.time}</p>
-        </div>
-        <div
-          className={
-            chat.lastMessage.length === 0
-              ? styles.hidden
-              : styles.chat__content__middle
-          }
-        >
+        <div className={styles.chat__content__middle}>
           <p className={styles.chat__content__middle__message}>
-            {chat.lastMessage}
+            {!chat.last_message.text ? 'Файл' : chat.last_message.text}
           </p>
           <p className={styles.chat__content__middle__net}></p>
         </div>
-        <p
-          className={
-            chat.status == true
-              ? styles.chat__content__status_invitation
-              : chat.status === null
-              ? styles.chat__content__status
-              : styles.chat__content__status_refusal
-          }
-        >
-          {chat.status == true
-            ? "Приглашение"
-            : chat.status === null
-            ? "Вы откликнулись"
-            : "Отказ"}
-        </p>
-      </div> */}
+        <div>
+          <ReactionChatStatus
+            statusReaction={
+              pathname.includes('applicant')
+                ? reactionStatus.statusApplicant
+                : reactionStatus.statusEmployer
+            }
+            agree={reactionStatus.agree}
+            disagree={reactionStatus.disagree}
+            left={true}
+          />
+        </div>
+      </div>
     </div>
   );
 };

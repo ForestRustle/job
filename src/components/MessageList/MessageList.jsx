@@ -26,6 +26,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { patchReaction } from '@/store/API/reactionSlice';
+import { reactionTexts } from '@/reactionsTexts';
 
 const MessageList = ({ messages, currentUserId }) => {
   const pathname = usePathname();
@@ -52,23 +53,6 @@ const MessageList = ({ messages, currentUserId }) => {
       ? currentReaction.reaction_to_vacancy !== null
       : currentReaction.reaction_to_resume !== null
   );
-
-  const reactionTexts = {
-    applicant: {
-      0: 'Вы откликнулись',
-      1: 'Вам отказали', //красное
-      2: 'Вас пригласили', //зеленое
-      3: 'Вы отказали', //красное
-      4: 'Вы приняли приглашение', //зеленое
-    },
-    employer: {
-      0: '',
-      1: 'Вы отказали', //красное
-      2: 'Вы пригласили', //зеленое
-      3: 'Вам отказали', //красное
-      4: 'Ваше приглашение принято', //зеленое
-    },
-  };
 
   const getReactionStatusChat = () => {
     // отклик соискателя
@@ -214,19 +198,19 @@ const MessageList = ({ messages, currentUserId }) => {
               disagree={reactionStatus.disagree}
             />
           )}
-          {index === 0 && !reactionButton && (
-            <ReactionChatButton
-              onClickReset={onClickReset}
-              onClickAgree={onClickAgree}
-            />
-          )}
           {dateMessages.map((message) => (
             <Message
               key={message.id}
               message={message}
               isOwnMessage={message.receiver !== currentUserId}
             />
-          ))}
+          ))}{' '}
+          {index === 0 && !reactionButton && (
+            <ReactionChatButton
+              onClickReset={onClickReset}
+              onClickAgree={onClickAgree}
+            />
+          )}
         </div>
       ))}
     </div>
