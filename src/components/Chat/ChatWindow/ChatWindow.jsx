@@ -99,8 +99,7 @@ const ChatWindow = ({ isMobile, isAsideVisible, onGoBack }) => {
 
     console.log('=== Отправка сообщения ===');
 
-    if (!currentUserId || currentUserId === 'null') {
-      setError('Необходимо авторизоваться');
+    if (!file && !messageText) {
       return;
     }
 
@@ -108,6 +107,7 @@ const ChatWindow = ({ isMobile, isAsideVisible, onGoBack }) => {
       setError(`Ошибка: некорректное количество участников `);
       return;
     }
+
     const receiverId = pathname.includes('applicant')
       ? currentChat.employer.uuid
       : currentChat.applicant.uuid;
@@ -116,43 +116,44 @@ const ChatWindow = ({ isMobile, isAsideVisible, onGoBack }) => {
       let response;
 
       if (file) {
-        if (file) {
-          if (file.size > 20 * 1024 * 1024) {
-            setError('Размер файла не должен превышать 20MB');
-            return;
-          }
-
-          const allowedTypes = [
-            'application/pdf',
-            'image/jpeg',
-            'image/jpg',
-            'application/msword',
-            'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-          ];
-
-          if (!allowedTypes.includes(file.type)) {
-            setError('Разрешены только файлы форматов PDF, JPG, DOC или DOCX');
-            return;
-          }
+        if (file.size > 20 * 1024 * 1024) {
+          setError('Размер файла не должен превышать 20MB');
+          return;
         }
-        const chatIds = JSON.stringify({
-          resume: currentChat.resume,
-          vacancy: currentChat.vacancy,
-        });
-        const chatData = {
-          resume: currentChat.resume,
-          vacancy: currentChat.vacancy,
-        };
+
+        const allowedTypes = [
+          'application/pdf',
+          'image/jpeg',
+          'image/jpg',
+          'application/msword',
+          'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+        ];
+
+        if (!allowedTypes.includes(file.type)) {
+          setError('Разрешены только файлы форматов PDF, JPG, DOC или DOCX');
+          return;
+        }
+
         const apiFormData = new FormData();
-        // apiFormData.append('chat', chatIds);
-        apiFormData.append('chat', JSON.stringify(chatData));
-        // apiFormData.append('chat[resume]', currentChat.resume);
-        // apiFormData.append('chat[vacancy]', currentChat.vacancy);
+
+        // Попробуем отправить как строковые значения
+        apiFormData.append('chat.resume', currentChat.resume.toString());
+        apiFormData.append('chat.vacancy', currentChat.vacancy.toString());
+        // Альтернативный вариант - отправить как один JSON-строку
+        // const chatData = JSON.stringify({
+        //   resume: currentChat.resume,
+        //   vacancy: currentChat.vacancy
+        // });
+        // apiFormData.append('chat', chatData);
+
         apiFormData.append('text', messageText);
         apiFormData.append('receiver', receiverId);
         apiFormData.append('file', file);
 
-        console.log(apiFormData, apiFormData.get('chat'), chatIds);
+        // Выведем содержимое FormData для проверки
+        for (let pair of apiFormData.entries()) {
+          console.log(pair[0] + ': ' + pair[1]);
+        }
 
         response = await dispatch(
           postChatMessage({
@@ -163,14 +164,16 @@ const ChatWindow = ({ isMobile, isAsideVisible, onGoBack }) => {
         ).unwrap();
       } else {
         const messageData = {
-          chat: { resume: currentChat.resume, vacancy: currentChat.vacancy },
+          chat: {
+            resume: Number(currentChat.resume),
+            vacancy: Number(currentChat.vacancy),
+          },
           text: messageText,
           receiver: receiverId,
         };
-        console.log({
-          resume: currentChat.resume,
-          vacancy: currentChat.vacancy,
-        });
+
+        console.log('Отправляемые данные:', messageData);
+
         response = await dispatch(
           postChatMessage({
             data: messageData,

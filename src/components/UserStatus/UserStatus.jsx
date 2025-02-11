@@ -57,6 +57,7 @@ import {
   getVacancyForEmployer,
 } from '@/store/API/vacanciesSlice';
 import { getResumeDetailById } from '@/store/API/resumeSlice';
+import { path } from '@/store/API/path';
 
 const UserStatus = ({ isMobile, isAsideVisible, onGoBack }) => {
   const dispatch = useDispatch();
@@ -74,10 +75,10 @@ const UserStatus = ({ isMobile, isAsideVisible, onGoBack }) => {
   const isApplicantChat = pathname.includes('applicant');
   const profileImage = isApplicantChat
     ? currentChat.employer && currentChat.employer.logo
-      ? currentChat.employer.logo
+      ? `${path}${currentChat.employer.logo}`
       : '/images/card/avatars_def/logo_def_company2.svg'
     : currentChat.applicant && currentChat.applicant.photo
-    ? currentChat.applicant.photo
+    ? `${path}${currentChat.applicant.photo}`
     : '/images/card/avatars_def/logo_def_company1.svg';
 
   useEffect(() => {
@@ -163,8 +164,8 @@ const UserStatus = ({ isMobile, isAsideVisible, onGoBack }) => {
             <path
               d="M9 5.5L15.3586 11.8586C15.4367 11.9367 15.4367 12.0633 15.3586 12.1414L9 18.5"
               stroke="#404B5A"
-              stroke-width="1.5"
-              stroke-linecap="round"
+              strokeWidth="1.5"
+              strokeLinecap="round"
             />
           </svg>
         </button>
