@@ -6,14 +6,14 @@ import Cookies from 'js-cookie';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import styles from './HeaderSelectModeButton.module.scss';
+import styles from './HeaderMenuMobile.module.scss';
 import { showModalLog } from '@/store/modalSlice';
-import ErrorSupport from '../ErrorSupport/ErrorSupport';
-import LoginNotification from '../LoginNotification/LoginNotification';
+import ErrorSupport from '../../UI/ErrorSupport/ErrorSupport';
+import LoginNotification from '../../UI/LoginNotification/LoginNotification';
 import { useRemoveAllCookies } from '@/hooks/useRemoveAllCookie';
 import { cleanAccountUser } from '@/store/API/accountUserSlice';
 
-function HeaderSelectModeButton({
+function HeaderMenuMobile({
   className,
   isMobile = false,
   renderAsText = false,
@@ -176,4 +176,4 @@ function HeaderSelectModeButton({
   );
 }
 
-export default HeaderSelectModeButton;
+export default HeaderMenuMobile;
