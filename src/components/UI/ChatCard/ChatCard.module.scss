@@ -93,6 +93,7 @@
     }
     .chat__content__middle {
       display: flex;
+      justify-content: space-between;
       @include _screenMobile {
         width: 100%;
         max-width: 100%;
@@ -101,7 +102,7 @@
 
       .chat__content__middle__message {
         width: 100%;
-        max-width: 272px;
+        max-width: 208px;
 
         font-size: 16;
         white-space: nowrap;
