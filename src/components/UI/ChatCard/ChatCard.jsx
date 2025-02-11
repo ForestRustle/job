@@ -259,7 +259,7 @@ const ChatCard = (props) => {
           <p className={styles.chat__content__middle__message}>
             {!chat.last_message.text ? 'Файл' : chat.last_message.text}
           </p>
-          {chat.last_message.was_read && (
+          {!chat.last_message.was_read && (
             <p className={styles.chat__content__middle__net}></p>
           )}
         </div>
