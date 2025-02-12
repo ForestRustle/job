@@ -48,11 +48,46 @@ const MessageList = ({ messages, currentUserId }) => {
     agree: false,
     disagree: false,
   });
+
+  const [reactionStatusFirst, setReactionStatusFirst] = useState({
+    statusApplicant: '',
+    statusEmployer: '',
+    agree: false,
+    disagree: false,
+  });
+
   const [reactionButton, setReactionButton] = useState(
     pathname.includes('applicant')
       ? currentReaction.reaction_to_vacancy !== null
       : currentReaction.reaction_to_resume !== null
   );
+
+  const getReactionStatusChatFirst = () => {
+    // отклик соискателя
+    if (currentReaction.reaction_to_vacancy === 0) {
+      setReactionStatusFirst((prev) => ({
+        ...prev,
+        statusApplicant: reactionTexts.applicant[0],
+        statusEmployer: reactionTexts.employer[0],
+        agree: false,
+        disagree: false,
+      }));
+    }
+
+    // отклик работодателя
+    if (
+      currentReaction.reaction_to_resume === 2 ||
+      currentReaction.reaction_to_resume === 0
+    ) {
+      setReactionStatusFirst((prev) => ({
+        ...prev,
+        statusApplicant: reactionTexts.applicant[2],
+        statusEmployer: reactionTexts.employer[2],
+        agree: true,
+        disagree: false,
+      }));
+    }
+  };
 
   const getReactionStatusChat = () => {
     // отклик соискателя
@@ -64,6 +99,8 @@ const MessageList = ({ messages, currentUserId }) => {
         ...prev,
         statusApplicant: reactionTexts.applicant[0],
         statusEmployer: reactionTexts.employer[0],
+        agree: false,
+        disagree: false,
       }));
     }
     //отклик соискателя, раб-ль отказал
@@ -76,6 +113,7 @@ const MessageList = ({ messages, currentUserId }) => {
         statusApplicant: reactionTexts.applicant[1],
         statusEmployer: reactionTexts.employer[1],
         disagree: true,
+        agree: false,
       }));
     }
     //отклик соискателя,  раб-ль принял
@@ -88,6 +126,7 @@ const MessageList = ({ messages, currentUserId }) => {
         statusApplicant: reactionTexts.applicant[2],
         statusEmployer: reactionTexts.employer[2],
         agree: true,
+        disagree: false,
       }));
     }
     // отклик работодателя
@@ -101,6 +140,7 @@ const MessageList = ({ messages, currentUserId }) => {
         statusApplicant: reactionTexts.applicant[2],
         statusEmployer: reactionTexts.employer[2],
         agree: true,
+        disagree: false,
       }));
     }
     // раб-ль пригласил, соискатель отказал
@@ -114,6 +154,7 @@ const MessageList = ({ messages, currentUserId }) => {
         statusApplicant: reactionTexts.applicant[3],
         statusEmployer: reactionTexts.employer[3],
         disagree: true,
+        agree: false,
       }));
     }
     // раб-ль пригласил, соискатель принял
@@ -127,11 +168,13 @@ const MessageList = ({ messages, currentUserId }) => {
         statusApplicant: reactionTexts.applicant[4],
         statusEmployer: reactionTexts.employer[4],
         agree: true,
+        disagree: false,
       }));
     }
   };
 
   useEffect(() => {
+    getReactionStatusChatFirst();
     getReactionStatusChat();
   }, [currentReaction]);
 
@@ -194,11 +237,11 @@ const MessageList = ({ messages, currentUserId }) => {
             <ReactionChatStatus
               statusReaction={
                 pathname.includes('applicant')
-                  ? reactionStatus.statusApplicant
-                  : reactionStatus.statusEmployer
+                  ? reactionStatusFirst.statusApplicant
+                  : reactionStatusFirst.statusEmployer
               }
-              agree={reactionStatus.agree}
-              disagree={reactionStatus.disagree}
+              agree={reactionStatusFirst.agree}
+              disagree={reactionStatusFirst.disagree}
             />
           )}
           {dateMessages.map((message) => (
@@ -216,6 +259,22 @@ const MessageList = ({ messages, currentUserId }) => {
           )}
         </div>
       ))}
+      <div className={styles.statusEnd}>
+        {!(
+          currentReaction.reaction_to_resume === null ||
+          currentReaction.reaction_to_vacancy === null
+        ) && (
+          <ReactionChatStatus
+            statusReaction={
+              pathname.includes('applicant')
+                ? reactionStatus.statusApplicant
+                : reactionStatus.statusEmployer
+            }
+            agree={reactionStatus.agree}
+            disagree={reactionStatus.disagree}
+          />
+        )}
+      </div>
     </div>
   );
 };

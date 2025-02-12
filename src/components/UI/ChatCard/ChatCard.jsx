@@ -162,6 +162,8 @@ const ChatCard = (props) => {
         ...prev,
         statusApplicant: reactionTexts.applicant[0],
         statusEmployer: reactionTexts.employer[0],
+        agree: false,
+        disagree: false,
       }));
     }
     //отклик соискателя, раб-ль отказал
@@ -174,6 +176,7 @@ const ChatCard = (props) => {
         statusApplicant: reactionTexts.applicant[1],
         statusEmployer: reactionTexts.employer[1],
         disagree: true,
+        agree: false,
       }));
     }
     //отклик соискателя,  раб-ль принял
@@ -186,6 +189,7 @@ const ChatCard = (props) => {
         statusApplicant: reactionTexts.applicant[2],
         statusEmployer: reactionTexts.employer[2],
         agree: true,
+        disagree: false,
       }));
     }
     // отклик работодателя
@@ -199,6 +203,7 @@ const ChatCard = (props) => {
         statusApplicant: reactionTexts.applicant[2],
         statusEmployer: reactionTexts.employer[2],
         agree: true,
+        disagree: false,
       }));
     }
     // раб-ль пригласил, соискатель отказал
@@ -211,7 +216,8 @@ const ChatCard = (props) => {
         ...prev,
         statusApplicant: reactionTexts.applicant[3],
         statusEmployer: reactionTexts.employer[3],
-        disagree: true,
+        agree: false,
+        disagree: false,
       }));
     }
     // раб-ль пригласил, соискатель принял
@@ -225,6 +231,7 @@ const ChatCard = (props) => {
         statusApplicant: reactionTexts.applicant[4],
         statusEmployer: reactionTexts.employer[4],
         agree: true,
+        disagree: false,
       }));
     }
   };
