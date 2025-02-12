@@ -87,7 +87,7 @@ export default function SearchVacancy() {
           </div>
           {!isMobile && <div className={styles.new}>Новые вакансии</div>}
           <div className={styles.container}>
-              {isMobile ? (
+            {isMobile ? (
               !isAsideVisible ? (
                 <div className={styles.content}>
                   {isLoading ? (
@@ -119,90 +119,92 @@ export default function SearchVacancy() {
                     </>
                   )}
                 </div>
-            ) : (
-              <>
-              <div className={styles.new}>Новые вакансии</div>
-              <aside className={styles.aside}>
-                {isLoading ? (
-                  [...Array(n)].map((index) => (
-                    <VacansyCardSkeleton key={index} />
-                  ))
-                ) : (
-                  <>
-                    {data.length > 0
-                      ? data.map((item, index) => {
-                          return (
-                            <EmployerCard
-                              key={item.id}
-                              // index={index}
-                              item={item}
-                              onOptionClick={() => setAsideVisible(false)}
-                            />
-                          );
-                        })
-                      : ''}
-                  </>
-                )}
-              </aside>
-              </>
-            )
-          ) : ( 
-          //ДЕСКТОПНАЯ ВЕРСИЯ
-          <>
-            <aside className={styles.aside}>
-              {isLoading ? (
-                  [...Array(n)].map((index) => (
-                    <VacansyCardSkeleton key={index} />
-                  ))
-                ) : (
-                  <>
-                    {data.length > 0
-                      ? data.map((item, index) => {
-                          return (
-                            <EmployerCard
-                              key={item.id}
-                              // index={index}
-                              item={item}                          
-                            />
-                          );
-                        })
-                      : ''}
-                  </>
-                )}
-            </aside>
-
-            <div className={styles.content}>
-              {isLoading ? (
-                <VacancyDescriptionSkeleton />
               ) : (
                 <>
-                  {data.length > 0 && currentCardId !== null ? (
-                    <>
-                      <VacancieDescription
-                        addBackLink={() =>
-                          addBackLink(
-                            linkHrefVacancies,
-                            'Поиск вакансий',
-                            'О компании/Вакансии компании'
-                          )
-                        }
-                      />
-                    </>
-                  ) : (
-                    <div className={styles.content__empty}>
-                      <div className={styles.content__empty__message}>
-                       <p className={styles.content__empty__message__txt}>Выберите вакансию, чтобы увидеть больше деталей</p>
-                      </div>
-                    </div>
-                  )}
+                  <div className={styles.new}>Новые вакансии</div>
+                  <aside className={styles.aside}>
+                    {isLoading ? (
+                      [...Array(n)].map((_, index) => (
+                        <VacansyCardSkeleton key={index} />
+                      ))
+                    ) : (
+                      <>
+                        {data.length > 0
+                          ? data.map((item, index) => {
+                              return (
+                                <EmployerCard
+                                  key={item.id}
+                                  // index={index}
+                                  item={item}
+                                  onOptionClick={() => setAsideVisible(false)}
+                                />
+                              );
+                            })
+                          : ''}
+                      </>
+                    )}
+                  </aside>
                 </>
-              )}
-            </div>
-          </>
-        )}
-      </div>
-    </main>
-    )}
+              )
+            ) : (
+              //ДЕСКТОПНАЯ ВЕРСИЯ
+              <>
+                <aside className={styles.aside}>
+                  {isLoading ? (
+                    [...Array(n)].map((_, index) => (
+                      <VacansyCardSkeleton key={index} />
+                    ))
+                  ) : (
+                    <>
+                      {data.length > 0
+                        ? data.map((item, index) => {
+                            return (
+                              <EmployerCard
+                                key={item.id}
+                                // index={index}
+                                item={item}
+                              />
+                            );
+                          })
+                        : ''}
+                    </>
+                  )}
+                </aside>
+
+                <div className={styles.content}>
+                  {isLoading ? (
+                    <VacancyDescriptionSkeleton />
+                  ) : (
+                    <>
+                      {data.length > 0 && currentCardId !== null ? (
+                        <>
+                          <VacancieDescription
+                            addBackLink={() =>
+                              addBackLink(
+                                linkHrefVacancies,
+                                'Поиск вакансий',
+                                'О компании/Вакансии компании'
+                              )
+                            }
+                          />
+                        </>
+                      ) : (
+                        <div className={styles.content__empty}>
+                          <div className={styles.content__empty__message}>
+                            <p className={styles.content__empty__message__txt}>
+                              Выберите вакансию, чтобы увидеть больше деталей
+                            </p>
+                          </div>
+                        </div>
+                      )}
+                    </>
+                  )}
+                </div>
+              </>
+            )}
+          </div>
+        </main>
+      )}
     </>
   );
 }

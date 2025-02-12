@@ -128,7 +128,7 @@ export default function FilterVacancy() {
               ) : (
                 <aside className={styles.aside}>
                   {isLoading ? (
-                    [...Array(n)].map((index) => (
+                    [...Array(n)].map((_, index) => (
                       <VacansyCardSkeleton key={index} />
                     ))
                   ) : (
@@ -155,7 +155,7 @@ export default function FilterVacancy() {
               <>
                 <aside className={styles.aside}>
                   {isLoading ? (
-                    [...Array(n)].map((index) => (
+                    [...Array(n)].map((_, index) => (
                       <VacansyCardSkeleton key={index} />
                     ))
                   ) : (

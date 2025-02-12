@@ -1,24 +1,24 @@
-"use client";
-import ResponseModalForAccount from "@/components/Response/ResponseModalForAccount/ResponseModalForAccount";
-import Filter from "@/components/UI/Filter/Filter";
-import { useEffect, useState } from "react";
-import styles from "./page.module.scss";
-import ApplicantCard from "@/components/UI/ApplicantCard/ApplicantCard";
-import ResumeDescription from "@/components/UI/Descriptions/ResumeDescriptions/ResumeDescription";
-import { useDispatch, useSelector } from "react-redux";
-import { getResumeDetailById, getResumeList } from "@/store/API/resumeSlice";
-import { setCurrentId } from "@/store/applicantCardSlice";
-import ResumeCardSkeleton from "@/components/UI/CardSkeletons/resumeCardSkeletons";
-import ResumeDescriptionSkeleton from "@/components/UI/CardSkeletons/resumeDescriptionSkeletons";
-import { getReactionList } from "@/store/API/reactionSlice";
-import { useCookie } from "@/hooks/useCookie";
-import { useRouter } from "next/navigation";
-import useResponsiveLayout from "@/hooks/useResponsiveLayout";
-import FilterForMobile from "@/components/UI/Filter/FilterForMobile/FilterForMobile";
-import FilterMobilePage from "@/components/UI/Filter/FilterMobilePage/FilterMobilePage";
-import BackButton from "@/components/UI/BackButton/BackButton";
-import { AsideEmptyBlock } from "@/components/UI/EmptyBlocks/AsideEmty";
-import { ContentEmptyBlock } from "@/components/UI/EmptyBlocks/ContentEmpty";
+'use client';
+import ResponseModalForAccount from '@/components/Response/ResponseModalForAccount/ResponseModalForAccount';
+import Filter from '@/components/UI/Filter/Filter';
+import { useEffect, useState } from 'react';
+import styles from './page.module.scss';
+import ApplicantCard from '@/components/UI/ApplicantCard/ApplicantCard';
+import ResumeDescription from '@/components/UI/Descriptions/ResumeDescriptions/ResumeDescription';
+import { useDispatch, useSelector } from 'react-redux';
+import { getResumeDetailById, getResumeList } from '@/store/API/resumeSlice';
+import { setCurrentId } from '@/store/applicantCardSlice';
+import ResumeCardSkeleton from '@/components/UI/CardSkeletons/resumeCardSkeletons';
+import ResumeDescriptionSkeleton from '@/components/UI/CardSkeletons/resumeDescriptionSkeletons';
+import { getReactionList } from '@/store/API/reactionSlice';
+import { useCookie } from '@/hooks/useCookie';
+import { useRouter } from 'next/navigation';
+import useResponsiveLayout from '@/hooks/useResponsiveLayout';
+import FilterForMobile from '@/components/UI/Filter/FilterForMobile/FilterForMobile';
+import FilterMobilePage from '@/components/UI/Filter/FilterMobilePage/FilterMobilePage';
+import BackButton from '@/components/UI/BackButton/BackButton';
+import { AsideEmptyBlock } from '@/components/UI/EmptyBlocks/AsideEmty';
+import { ContentEmptyBlock } from '@/components/UI/EmptyBlocks/ContentEmpty';
 
 export default function SearchResume() {
   const dispatch = useDispatch();
@@ -100,7 +100,7 @@ export default function SearchResume() {
                         nameLink="Карточка резюме"
                         customClassName="goBack_resumes"
                       />
-                      {data.length > 0 ? <ResumeDescription /> : ""}
+                      {data.length > 0 ? <ResumeDescription /> : ''}
                     </>
                   )}
                 </div>
@@ -111,7 +111,7 @@ export default function SearchResume() {
                 <div className={styles.container}>
                   <aside className={styles.aside}>
                     {isLoading ? (
-                      [...Array(n)].map((index) => (
+                      [...Array(n)].map((_, index) => (
                         <ResumeCardSkeleton key={index} />
                       ))
                     ) : (
@@ -127,7 +127,7 @@ export default function SearchResume() {
                                 />
                               );
                             })
-                          : ""}
+                          : ''}
                       </>
                     )}
                   </aside>
@@ -141,7 +141,7 @@ export default function SearchResume() {
               <div className={styles.container}>
                 <aside className={styles.aside}>
                   {isLoading ? (
-                    [...Array(n)].map((index) => (
+                    [...Array(n)].map((_, index) => (
                       <ResumeCardSkeleton key={index} />
                     ))
                   ) : (
@@ -150,7 +150,8 @@ export default function SearchResume() {
                         resumeList.map((item) => {
                           return <ApplicantCard item={item} key={item.id} />;
                         })
-                      ) : ( <AsideEmptyBlock />
+                      ) : (
+                        <AsideEmptyBlock />
                         // ""
                       )}
                     </>
@@ -159,21 +160,23 @@ export default function SearchResume() {
                 <div className={styles.content}>
                   {isLoading ? (
                     <ResumeDescriptionSkeleton />
-                  ) : (
-                    !idResume && data.length !== 0 ? (
-                      <div className={styles.content__empty}>
+                  ) : !idResume && data.length !== 0 ? (
+                    <div className={styles.content__empty}>
                       <div className={styles.content__empty__message}>
-                       <p className={styles.content__empty__message__txt}>Выберите резюме, чтобы увидеть больше деталей</p>
+                        <p className={styles.content__empty__message__txt}>
+                          Выберите резюме, чтобы увидеть больше деталей
+                        </p>
                       </div>
-                    </div>) : (
+                    </div>
+                  ) : (
                     <>
                       {data.length > 0 ? (
                         <ResumeDescription />
-                      ) : ( <ContentEmptyBlock />
+                      ) : (
+                        <ContentEmptyBlock />
                         // ""
                       )}
                     </>
-                    )
                   )}
                 </div>
               </div>

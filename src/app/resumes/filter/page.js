@@ -74,7 +74,7 @@ export default function FilterResume() {
           {isLoading ? (
             <div className={styles.container}>
               <aside className={styles.aside}>
-                {[...Array(n)].map((index) => (
+                {[...Array(n)].map((_, index) => (
                   <ResumeCardSkeleton key={index} />
                 ))}
               </aside>
@@ -126,7 +126,7 @@ export default function FilterResume() {
                   <aside className={styles.aside}>
                     <>
                       {data.length > 0
-                        ? resumeList.map((item) => {
+                        ? resumeList.map((_, index) => {
                             return <ApplicantCard item={item} key={item.id} />;
                           })
                         : ''}
