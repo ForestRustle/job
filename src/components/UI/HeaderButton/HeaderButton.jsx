@@ -27,7 +27,7 @@ const HeaderButton = ({ selectedMode, authorized }) => {
             <span className={styles.btn_resumeSpan}>
               {resumeText}
             </span>
-            </button>
+          </button>
         </Link>
       ) : (
         <button onClick={() => dispatch(showModalLog())} className={styles.btn}>
