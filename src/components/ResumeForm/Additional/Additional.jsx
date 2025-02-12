@@ -34,6 +34,10 @@ import {
   errorSymbol,
   errorUrlFormat,
 } from '@/error';
+import {
+  useDivideIntoInputText,
+  useDivideIntoParagraphs,
+} from '@/hooks/useDivideIntoParagraphs';
 
 const Additional = () => {
   const dispatch = useDispatch();
@@ -334,7 +338,9 @@ const Additional = () => {
       });
       resumeStoreData.portfolio.forEach((item, index) => {
         let fetchData = {
-          portfolio_description: item.portfolio_description,
+          portfolio_description: useDivideIntoParagraphs(
+            item.portfolio_description
+          ),
           portfolio_link: item.portfolio_link,
           resume: resumeStoreData.id,
         };
@@ -764,7 +770,7 @@ const Additional = () => {
               label="Описание"
               type="text"
               name={`portfolio-description-${index}`}
-              value={portfolio.portfolio_description}
+              value={useDivideIntoInputText(portfolio.portfolio_description)}
               onChange={(e) => {
                 let description = e.target.value;
                 description = description.replace(/\s{2,}/g, ' ');
@@ -780,7 +786,7 @@ const Additional = () => {
                     index,
                     key: 'portfolio_description',
                     // value: e.target.value,
-                    value: description,
+                    value: useDivideIntoInputText(description),
                   })
                 );
                 setErrors((prevErrors) => {
