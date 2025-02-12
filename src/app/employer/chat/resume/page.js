@@ -30,53 +30,32 @@ export default function ApplicantResumeFromChat() {
     <>
       <main className={styles.main}>
         {isMobile ? (
-          !isAsideVisible ? (
+          <>
+            <nav className={styles.nav}>
+              <Nav page="Резюме" isAboutResume={true} />
+            </nav>
             <div className={styles.container}>
-              <div className={styles.content}>
-                {isLoading || !idResume ? (
-                  <ResumeDescriptionSkeleton />
-                ) : (
-                  <>
-                    <BackButton
-                      isMobile={isMobile}
-                      isAsideVisible={isAsideVisible}
-                      linkToBack={linkHrefEmployerChat}
-                      nameLink="Резюме"
-                    />
-
-                    {data.length > 0 ? <ResumeDescription /> : ''}
-                  </>
-                )}
-              </div>
-            </div>
-          ) : (
-            <>
-              <nav className={styles.nav}>
-                <Nav page="Резюме" isAboutResume={true} />
-              </nav>
-              <div className={styles.container}>
-                <>
-                  {/* <BackButton
+              <>
+                {/* <BackButton
                     isMobile={isMobile}
                     isAsideVisible={isAsideVisible}
                     onGoBack={goBack}
                     nameLink="Карточка резюме"
                     customClassName="goBack_resumes"
                   /> */}
-                  <div className={styles.backBtn}>
-                    <BackButton
-                      isMobile={isMobile}
-                      isAsideVisible={isAsideVisible}
-                      linkToBack={linkHrefEmployerChat}
-                      nameLink="Карточка резюме"
-                    />
-                  </div>
+                <div className={styles.backBtn}>
+                  <BackButton
+                    isMobile={isMobile}
+                    isAsideVisible={isAsideVisible}
+                    linkToBack={linkHrefEmployerChat}
+                    nameLink="Карточка резюме"
+                  />
+                </div>
 
-                  {data.length > 0 ? <ResumeDescription /> : ''}
-                </>
-              </div>
-            </>
-          )
+                {data.length > 0 ? <ResumeDescription /> : ''}
+              </>
+            </div>
+          </>
         ) : (
           //ДЕСКТОП
           <>
