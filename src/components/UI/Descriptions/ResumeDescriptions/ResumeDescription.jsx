@@ -87,17 +87,19 @@ const ResumeDescription = () => {
   return (
     <div className={styles.card}>
       <div className={styles.card__info}>
-        <img
-          className={styles.card__info__img}
-          src={
-            data.photo !== null
-              ? `${data.photo}`
-              : // : (data.sex === "FEMALE" ? '/images/card/avatars_def/ava_def_woman.svg'
-                '/images/card/avatars_def/logo_def_company2.svg'
-            // )
-          }
-          alt="avatar"
-        />
+        <div className={styles.card__img_wrap}>
+          <img
+            className={styles.card__info__img}
+            src={
+              data.photo !== null
+                ? `${data.photo}`
+                : // : (data.sex === "FEMALE" ? '/images/card/avatars_def/ava_def_woman.svg'
+                  '/images/card/avatars_def/logo_def_company2.svg'
+              // )
+            }
+            alt="avatar"
+          />
+        </div>
         <div className={styles.card__info__data}>
           <div className={styles.head}>
             <div className={styles.head__title}>
@@ -290,13 +292,15 @@ const ResumeDescription = () => {
                           {item.profession}
                         </p>
                       </div>
-                      <a
-                        className={styles.smallBox__link}
-                        href="#"
-                        //  href={item.certificate}
-                      >
-                        Посмотреть сертификат
-                      </a>
+                      {item.certificate !== null && (
+                        <a
+                          className={styles.smallBox__link}
+                          // href="#"
+                          href={item.certificate}
+                        >
+                          Посмотреть сертификат
+                        </a>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -419,14 +423,24 @@ const ResumeDescription = () => {
                   <div className={styles.smallBox__container__txt}>
                     {parseText(item.portfolio_description)}
                   </div>
-                  <a
-                    className={styles.smallBox__link}
-                    href="#"
-                    //  href={item.portfolio_link}
-                    //  href={item.portfolio_file}
-                  >
-                    Ссылка на портфолио
-                  </a>
+                  {item.portfolio_link && (
+                    <a
+                      className={styles.smallBox__link}
+                      // href="#"
+                      href={item.portfolio_link}
+                    >
+                      Ссылка на портфолио
+                    </a>
+                  )}
+                  {item.portfolio_file && (
+                    <a
+                      className={styles.smallBox__link}
+                      // href="#"
+                      href={item.portfolio_file}
+                    >
+                      Ссылка на портфолио
+                    </a>
+                  )}
                 </div>
               );
             })}

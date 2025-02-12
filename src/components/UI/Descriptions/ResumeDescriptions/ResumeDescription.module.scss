@@ -18,6 +18,7 @@
     //  height: 2516px;
     height: fit-content;
     padding: 0px;
+    padding-top: 15px;
     gap: 24px;
   }
   .card__info {
@@ -33,11 +34,21 @@
       height: fit-content;
       flex-direction: column;
     }
-    .card__info__img {
+    .card__img_wrap {
       width: 100%;
       max-width: 172px;
       height: 210px;
       border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card__info__img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
     }
     .card__info__data {
       width: 100%;
@@ -315,7 +326,11 @@
           @include font(18px, $colorText, 400);
           line-height: 25.2px;
           text-align: left;
+          display: flex;
+          @include flex(column, flex-start, flex-start);
+          gap: 8px;
           @include _screenMobile {
+            gap: 12px;
             width: 100%;
             max-width: 320px;
             height: fit-content;
@@ -375,7 +390,7 @@
               width: 100%;
               max-width: 320px;
               height: fit-content;
-              gap: 24px;
+              gap: 16px;
             }
             .smallBox__content__exp__header {
               width: 100%;
@@ -386,7 +401,7 @@
               gap: 8px;
               @include _screenMobile {
                 width: 100%;
-                max-width: 225px;
+                max-width: 320px;
                 height: 52px;
               }
               .smallBox__content__exp__title {
@@ -401,7 +416,7 @@
                 text-overflow: ellipsis;
                 @include _screenMobile {
                   width: 100%;
-                  max-width: 225px;
+                  max-width: 320px;
                   height: 22px;
                   font-size: 18px;
                   line-height: 21.6px;
@@ -416,7 +431,7 @@
                 text-align: left;
                 @include _screenMobile {
                   width: 100%;
-                  max-width: 225px;
+                  max-width: 320px;
                   height: 22px;
                   font-size: 16px;
                   line-height: 22.4px;
@@ -430,11 +445,12 @@
               height: fit-content;
               display: flex;
               flex-direction: column;
-              gap: 16px;
+              gap: 8px;
               @include _screenMobile {
                 width: 100%;
                 max-width: 225px;
                 height: fit-content;
+                gap: 12px;
               }
               .smallBox__content__exp__main__title {
                 width: 100%;
@@ -459,7 +475,11 @@
                 @include font(18px, $colorText, 400);
                 line-height: 25.2px;
                 text-align: left;
+                display: flex;
+                @include flex(column, flex-start, flex-start);
+                gap: 8px;
                 @include _screenMobile {
+                  gap: 12px;
                   width: 100%;
                   max-width: 225px;
                   font-size: 16px;
@@ -518,6 +538,9 @@
           width: 100%;
           max-width: fit-content;
           height: 17px;
+          font-size: 14px;
+          line-height: 16.8px;
+          letter-spacing: 0%;
         }
       }
     }
