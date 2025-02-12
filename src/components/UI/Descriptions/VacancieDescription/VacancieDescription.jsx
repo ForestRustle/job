@@ -228,9 +228,9 @@ const VacancieDescription = () => {
       </div>
 
       <div className={styles.card__description}>
-        <p className={styles.card__description__info}>
+        <div className={styles.card__description__info}>
           {parseText(data.description)}
-        </p>
+        </div>
         <div className={styles.smallBox}>
           <div className={styles.smallBox__header}>
             <h2 className={styles.smallBox__header__title}>График и формат</h2>
@@ -265,9 +265,9 @@ const VacancieDescription = () => {
             <span className={styles.smallBox__header__period}></span>
           </div>
           <div className={styles.smallBox__content}>
-            <p className={styles.smallBox__content__str}>
+            <div className={styles.smallBox__content__str}>
               {parseText(data.qualification_requirements)}
-            </p>
+            </div>
           </div>
         </div>
         <div className={styles.bigBox}>

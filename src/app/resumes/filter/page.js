@@ -126,7 +126,7 @@ export default function FilterResume() {
                   <aside className={styles.aside}>
                     <>
                       {data.length > 0
-                        ? resumeList.map((_, index) => {
+                        ? resumeList.map((item) => {
                             return <ApplicantCard item={item} key={item.id} />;
                           })
                         : ''}
