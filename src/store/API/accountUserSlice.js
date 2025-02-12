@@ -57,7 +57,9 @@ export const getEmployerData = createAsyncThunk(
       const response = await fetch(`${path}/employer/${user_id}/`, {
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${useCookie('access_token')}`,
+          ...(useCookie('access_token')
+            ? { Authorization: `Bearer ${useCookie('access_token')}` }
+            : {}),
         },
       });
       console.log('Response status:', response.status);

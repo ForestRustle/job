@@ -30,16 +30,19 @@ import {
 
 const About = () => {
   const dispatch = useDispatch();
-  dispatch(
-    updateNavToBackPage({
-      key: 'backPage',
-      data: {
-        link: linkHrefApplicantAccount,
-        title: 'Аккаунт',
-        currentPageTitle: 'О себе',
-      },
-    })
-  );
+
+  useEffect(() => {
+    dispatch(
+      updateNavToBackPage({
+        key: 'backPage',
+        data: {
+          link: linkHrefApplicantAccount,
+          title: 'Аккаунт',
+          currentPageTitle: 'О себе',
+        },
+      })
+    );
+  }, [dispatch]);
   // useEffect(() => {
   //   dispatch(getApplicantData(useUserId('access_token')));
   // }, [dispatch]);
