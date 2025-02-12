@@ -47,6 +47,7 @@ import {
   linkHrefApplicantAboutEmployer,
   linkHrefApplicantAboutEmployersVacancies,
   linkHrefApplicantAccount,
+  linkHrefApplicantChat,
   linkHrefEmployerChatResume,
 } from '@/Links';
 import BackButton from '../UI/BackButton/BackButton';
@@ -58,6 +59,7 @@ import {
 } from '@/store/API/vacanciesSlice';
 import { getResumeDetailById } from '@/store/API/resumeSlice';
 import { path } from '@/store/API/path';
+import { backPageApplicantChat } from '@/store/navigationSlice';
 
 const UserStatus = ({ isMobile, isAsideVisible, onGoBack }) => {
   const dispatch = useDispatch();
@@ -128,6 +130,7 @@ const UserStatus = ({ isMobile, isAsideVisible, onGoBack }) => {
           <button
             onClick={() => {
               dispatch(getEmployerData(currentChat.employer.uuid));
+              dispatch(backPageApplicantChat());
               router.push(linkHrefApplicantAboutEmployer);
             }}
             className={styles.link}

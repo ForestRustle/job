@@ -15,16 +15,27 @@ import {
 } from '@/store/API/vacanciesSlice';
 import { setIdForReaction, setIsRender } from '@/store/favPageSlice';
 import { useFindVacancyIdtoReaction } from '@/hooks/useFindVacancyIdtoReaction';
-import { linkHrefApplicantAboutEmployer, linkHrefApplicantChat } from '@/Links';
+import {
+  linkHrefApplicantAboutEmployer,
+  linkHrefApplicantChat,
+  linkHrefVacancies,
+  linkHrefVacanciesFilter,
+} from '@/Links';
 import { getEmployerData } from '@/store/API/accountUserSlice';
 import Link from 'next/link';
 import parse from 'html-react-parser';
 import { parseText } from '@/hooks/useDivideIntoParagraphs';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
+import {
+  backPageFilterVacancy,
+  backPageSearchVacancy,
+  updateNavToBackPage,
+} from '@/store/navigationSlice';
 
 const VacancieDescription = () => {
   const dispatch = useDispatch();
   const router = useRouter();
+  const pathname = usePathname();
   const [showResponseModalAccount, setShowResponseModalAccount] =
     useState(false);
   const userData = useSelector((state) => {
@@ -48,6 +59,13 @@ const VacancieDescription = () => {
     setIsReaction(Boolean(reactionList.find((el) => el.vacancy === data.id)));
   }, [currentCardId, dispatch, reactionList]);
 
+  useEffect(() => {
+    if (!pathname.includes('chat') && !pathname.includes('filter')) {
+      dispatch(backPageSearchVacancy());
+    } else if (pathname.includes('filter')) {
+      dispatch(backPageFilterVacancy());
+    }
+  }, []);
   // useEffect(() => {
   //   console.log('dispatch!');
   // }, [isRender]);

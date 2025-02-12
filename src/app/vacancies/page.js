@@ -14,7 +14,6 @@ import VacancyDescriptionSkeleton from '@/components/UI/CardSkeletons/vacancyDes
 import VacancieDescription from '@/components/UI/Descriptions/VacancieDescription/VacancieDescription';
 import { getReactionList } from '@/store/API/reactionSlice';
 import { linkHrefVacancies } from '@/Links';
-import { addBackLink } from '@/helpers/addBackLinkToNavigationSlice';
 import { useRouter } from 'next/navigation';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 import FilterForMobile from '@/components/UI/Filter/FilterForMobile/FilterForMobile';
@@ -103,15 +102,7 @@ export default function SearchVacancy() {
                             nameLink="Карточка вакансии"
                             customClassName="goBack_vacancies"
                           />
-                          <VacancieDescription
-                            addBackLink={() =>
-                              addBackLink(
-                                linkHrefVacancies,
-                                'Поиск вакансий',
-                                'О компании/Вакансии компании'
-                              )
-                            }
-                          />
+                          <VacancieDescription />
                         </>
                       ) : (
                         ''
@@ -178,15 +169,7 @@ export default function SearchVacancy() {
                     <>
                       {data.length > 0 && currentCardId !== null ? (
                         <>
-                          <VacancieDescription
-                            addBackLink={() =>
-                              addBackLink(
-                                linkHrefVacancies,
-                                'Поиск вакансий',
-                                'О компании/Вакансии компании'
-                              )
-                            }
-                          />
+                          <VacancieDescription />
                         </>
                       ) : (
                         <div className={styles.content__empty}>

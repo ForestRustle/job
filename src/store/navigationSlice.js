@@ -1,6 +1,7 @@
 import {
   linkHrefApplicantChat,
   linkHrefCreateVacancy,
+  linkHrefVacancies,
   linkHrefVacanciesFilter,
 } from '@/Links';
 import { createSlice } from '@reduxjs/toolkit';
@@ -17,11 +18,11 @@ const initialState = {
     currentPageTitle: 'О компании/Вакансии компании',
   },
   backToSearch: {
-    link: linkHrefCreateVacancy,
+    link: linkHrefVacancies,
     title: 'Поиск вакансий',
     currentPageTitle: 'О компании/Вакансии компании',
   },
-  backToFiler: {
+  backToFilter: {
     link: linkHrefVacanciesFilter,
     title: 'Фильтр вакансий',
     currentPageTitle: 'О компании/Вакансии компании',
@@ -38,9 +39,35 @@ const navigationSlice = createSlice({
         state[`${key}`] = data;
       }
     },
+    backPageSearchVacancy: (state, action) => {
+      state.backPage = {
+        link: linkHrefVacancies,
+        title: 'Поиск вакансий',
+        currentPageTitle: 'О компании/Вакансии компании',
+      };
+    },
+    backPageFilterVacancy: (state, action) => {
+      state.backPage = {
+        link: linkHrefVacanciesFilter,
+        title: 'Фильтр вакансий',
+        currentPageTitle: 'О компании/Вакансии компании',
+      };
+    },
+    backPageApplicantChat: (state, action) => {
+      state.backPage = {
+        link: linkHrefApplicantChat,
+        title: 'Чат и отклики',
+        currentPageTitle: 'О компании/Вакансии компании',
+      };
+    },
   },
 });
 
-export const { updateNavToBackPage } = navigationSlice.actions;
+export const {
+  updateNavToBackPage,
+  backPageApplicantChat,
+  backPageFilterVacancy,
+  backPageSearchVacancy,
+} = navigationSlice.actions;
 
 export default navigationSlice.reducer;
