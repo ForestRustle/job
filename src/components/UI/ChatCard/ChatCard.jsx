@@ -249,7 +249,7 @@ const ChatCard = (props) => {
     >
       <img
         className={styles.chat__avatar}
-        src={isApplicant ? avatarApplicant : avatarEmployer}
+        src={isApplicant ? avatarEmployer : avatarApplicant}
         alt="avatar"
       />
       <div className={styles.chat__avatar__span}></div>
