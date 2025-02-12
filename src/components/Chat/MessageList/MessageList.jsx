@@ -27,6 +27,7 @@ import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { patchReaction } from '@/store/API/reactionSlice';
 import { reactionTexts } from '@/reactionsTexts';
+import { getChat, getChatMessages } from '@/store/API/chatsSlice';
 
 const MessageList = ({ messages, currentUserId }) => {
   const pathname = usePathname();
@@ -34,6 +35,7 @@ const MessageList = ({ messages, currentUserId }) => {
   const currentReaction = useSelector(
     (state) => state.userChats.currentChat.reactions
   );
+  const currentChat = useSelector((state) => state.userChats.currentChat);
   const chatBodyRef = useRef(null);
 
   useEffect(() => {
@@ -208,6 +210,8 @@ const MessageList = ({ messages, currentUserId }) => {
             data: { reaction_to_resume: 1 },
           })
         );
+    dispatch(getChatMessages(currentChat.id));
+    dispatch(getChat());
   };
 
   const onClickAgree = (e) => {
@@ -225,6 +229,8 @@ const MessageList = ({ messages, currentUserId }) => {
             data: { reaction_to_resume: 2 },
           })
         );
+    dispatch(getChatMessages(currentChat.id));
+    dispatch(getChat());
   };
   const groupedMessages = groupMessagesByDate(messages);
 
