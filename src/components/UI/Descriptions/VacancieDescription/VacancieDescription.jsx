@@ -237,15 +237,23 @@ const VacancieDescription = () => {
             <span className={styles.smallBox__header__period}></span>
           </div>
           <div className={styles.smallBox__content}>
-            <div className={styles.smallBox__content__str}>
+            <div
+              className={` ${styles.smallBox__content__str} ${styles.smallBox__content__format_schedule}`}
+            >
               <p className={styles.smallBox__content__str__title}>график</p>
-              <p className={styles.smallBox__content__str__data}>
+              <p
+                className={` ${styles.smallBox__content__str__data} ${styles.smallBox__format_schedule}`}
+              >
                 {schedule(data.work_schedule)}
               </p>
             </div>
-            <div className={styles.smallBox__content__str}>
+            <div
+              className={` ${styles.smallBox__content__str} ${styles.smallBox__content__format_schedule}`}
+            >
               <p className={styles.smallBox__content__str__title}>формат</p>
-              <p className={styles.smallBox__content__str__data}>
+              <p
+                className={` ${styles.smallBox__content__str__data} ${styles.smallBox__format_schedule}`}
+              >
                 {format(data.work_format)}
               </p>
             </div>

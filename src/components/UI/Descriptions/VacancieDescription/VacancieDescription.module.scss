@@ -14,12 +14,14 @@
   background: $colorBackgroundForm;
   @include _screenMobile {
     width: 100%;
-    max-width: 360px;
+    max-width: 580px;
     height: fit-content;
     // padding: 0px 20px;
     display: flex;
     @include flex(column, flex-start, center);
     gap: 28px;
+    padding: 0px;
+    padding-top: 28px;
     border-radius: 10px;
   }
   .card__info {
@@ -438,6 +440,17 @@
               // gap: 16px;
               @include font(16px, $colorText, 400);
               line-height: 22.4px;
+            }
+          }
+        }
+        .smallBox__content__format_schedule {
+          @include _screenMobile {
+            display: grid;
+            grid-template-columns: 83px 1fr;
+
+            .smallBox__format_schedule {
+              text-align: left;
+              width: 100%;
             }
           }
         }
