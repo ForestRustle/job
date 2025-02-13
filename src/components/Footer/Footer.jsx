@@ -89,10 +89,10 @@ const Footer = () => {
           className={styles.footer_logo}
           onClick={() =>
             useCookie('user_mode') === 'applicant'
-              ? linkHrefVacancies
+              ? router.push(linkHrefVacancies)
               : useCookie('user_mode') === 'employer'
-              ? linkHrefResumes
-              : linkHrefVacancies
+              ? router.push(linkHrefResumes)
+              : router.push(linkHrefVacancies)
           }
         >
           {isMobile ? (
