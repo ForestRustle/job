@@ -103,7 +103,7 @@ const FirstEmployerModal = ({
       <div className={styles.modal}>
         <h2>Выберите вакансию</h2>
         <ul>
-          {vacanciesList.map((vacancy) => (
+          {vacanciesList.slice(0 , 5).map((vacancy) => ( // УБРАТЬ СЛАЙС
             <li key={vacancy.id}>
               <input
                 type="radio"
