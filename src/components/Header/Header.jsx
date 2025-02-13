@@ -252,7 +252,7 @@ const Header = () => {
         <div
           className={`${styles.notification} ${
             !modal.isLogModalOpen &&
-            !modal.isLogModalOpen &&
+            !modal.isSignModalOpen &&
             styles.notification_down
           }`}
         >
