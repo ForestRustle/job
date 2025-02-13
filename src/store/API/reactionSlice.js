@@ -88,7 +88,7 @@ export const postReaction = createAsyncThunk(
 //! patch reaction
 export const patchReaction = createAsyncThunk(
   'reaction/patchReaction',
-  async (id, thunkAPI) => {
+  async ({ id, data }, thunkAPI) => {
     if (!validateTokenSecurity()) {
       return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
     }
@@ -99,6 +99,7 @@ export const patchReaction = createAsyncThunk(
           'Content-Type': 'application/json',
           Authorization: `Bearer ${useCookie('access_token')}`,
         },
+        body: JSON.stringify(data),
       });
       console.log('Response status:', response.status);
 

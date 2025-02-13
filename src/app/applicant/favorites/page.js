@@ -50,7 +50,7 @@ export default function Favorites() {
       <div className={styles.container}>
         <aside className={styles.container__aside}>
           {isLoading ? (
-            [...Array(n)].map((index) => <VacansyCardSkeleton key={index} />)
+            [...Array(n)].map((_, index) => <VacansyCardSkeleton key={index} />)
           ) : (
             <>
               {vacanciesList.length > 0 ? (
@@ -72,23 +72,23 @@ export default function Favorites() {
           )}
         </aside>
         <div className={styles.container__descBox}>
-        {isLoading ? (
-          <VacancyDescriptionSkeleton />
-        ) : (
-          <>
-            {currentCardId ? (
-              <VacancieDescription />
-            ) : (
-              <div className={styles.container__content}>
-                <div className={styles.container__content__Box}>
-                  <p className={styles.container__content__Box__message}>
-                    Добавьте вакансию в избранное, чтобы не потерять контакты
-                  </p>
+          {isLoading ? (
+            <VacancyDescriptionSkeleton />
+          ) : (
+            <>
+              {currentCardId ? (
+                <VacancieDescription />
+              ) : (
+                <div className={styles.container__content}>
+                  <div className={styles.container__content__Box}>
+                    <p className={styles.container__content__Box__message}>
+                      Добавьте вакансию в избранное, чтобы не потерять контакты
+                    </p>
+                  </div>
                 </div>
-              </div>
-            )}
-          </>
-        )}
+              )}
+            </>
+          )}
         </div>
       </div>
     </main>

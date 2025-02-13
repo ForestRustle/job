@@ -35,39 +35,55 @@
 // };
 
 // export default Message;
-import styles from "./Message.module.scss";
-import { useSelector } from "react-redux";
+import styles from './Message.module.scss';
+import { useSelector } from 'react-redux';
 import {
   getEmployerData,
   getApplicantData,
-} from "@/store/API/accountUserSlice";
-import { useCookie } from "@/hooks/useCookie";
+} from '@/store/API/accountUserSlice';
+import { useCookie } from '@/hooks/useCookie';
+import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
+import { path } from '@/store/API/path';
 
 const Message = ({ message, isOwnMessage }) => {
+  const currentChat = useSelector((state) => state.userChats.currentChat);
+  const pathname = usePathname();
   const employerData = useSelector((state) => state.accountUser.employer);
   const applicantData = useSelector((state) => state.accountUser.applicant);
-  const userMode = useCookie("user_mode");
+  const userMode = useCookie('user_mode');
   const file = message.file;
   const getFileName = (fileUrl) => {
-    return fileUrl?.split("/").pop();
+    return fileUrl?.split('/').pop();
   };
+  const avatarApplicant = currentChat.applicant.photo
+    ? `${path}${currentChat.applicant.photo}`
+    : '/images/card/avatars_def/logo_def_company1.svg';
+  const avatarEmployer = currentChat.employer.logo
+    ? `${path}${currentChat.employer.logo}`
+    : '/images/card/avatars_def/logo_def_company2.svg';
+
   const getAvatar = () => {
-    if (isOwnMessage && userMode === "employer") {
-      return employerData?.logo || "";
+    // if (isOwnMessage && pathname.includes('employer')) {
+    //   currentChat.applicant;
+    // } else if (!isOwnMessage && pathname.includes('applicant')) {
+    //   return employerData?.logo || '';
+    // }
+    if (pathname.includes('applicant')) {
+      return isOwnMessage ? avatarApplicant : avatarEmployer;
+    }
+    if (pathname.includes('employer')) {
+      return isOwnMessage ? avatarEmployer : avatarApplicant;
     }
 
-    if (!isOwnMessage && userMode !== "employer") {
-      return employerData?.logo || "";
-    }
-
-    return "";
+    return '';
   };
 
   const avatar = getAvatar();
 
-  console.log("UserMode:", userMode);
-  console.log("isOwnMessage:", isOwnMessage);
-  console.log("Avatar:", avatar);
+  // console.log('UserMode:', userMode);
+  // console.log('isOwnMessage:', isOwnMessage);
+  // console.log('Avatar:', avatar);
 
   return (
     <div
@@ -75,7 +91,10 @@ const Message = ({ message, isOwnMessage }) => {
         isOwnMessage ? styles.myMessage : styles.otherMessage
       }`}
     >
-      <img src={avatar} alt="avatar" className={styles.avatar} />
+      <div className={styles.avatarContainer}>
+        <img src={avatar} alt="avatar" className={styles.avatar} />
+      </div>
+
       <div className={styles.messageContent}>
         <p>{message.text}</p>
         {file && (
@@ -93,9 +112,9 @@ const Message = ({ message, isOwnMessage }) => {
 
         <div className={styles.timeContainer}>
           <span className={styles.messageTime}>
-            {new Date(message.created_at).toLocaleTimeString("ru-RU", {
-              hour: "2-digit",
-              minute: "2-digit",
+            {new Date(message.created_at).toLocaleTimeString('ru-RU', {
+              hour: '2-digit',
+              minute: '2-digit',
             })}
           </span>
         </div>

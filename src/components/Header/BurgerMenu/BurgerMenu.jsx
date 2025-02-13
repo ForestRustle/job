@@ -15,6 +15,7 @@ import { useDispatch } from 'react-redux';
 import styles from './BurgerMenu.module.scss';
 import { switchToFalseKeys } from '@/store/API/autorizationAndRegistrationSlice';
 import { useRemoveAllCookies } from '@/hooks/useRemoveAllCookie';
+import { cleanAccountUser } from '@/store/API/accountUserSlice';
 
 const BurgerMenu = () => {
   const pathname = usePathname();
@@ -54,6 +55,7 @@ const BurgerMenu = () => {
       Cookies.remove('refresh_token');
       dispatch(disableAutorization());
       dispatch(switchToFalseKeys());
+      dispatch(cleanAccountUser());
       useRemoveAllCookies();
     }
     if (isEmployerAuthorizate) {

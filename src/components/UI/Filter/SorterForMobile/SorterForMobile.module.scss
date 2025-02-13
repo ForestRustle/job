@@ -1,0 +1,55 @@
+@import "@/variables";
+@import "@/template";
+
+
+  /* Стиль для контейнера с горизонтальной прокруткой */
+.tagScrollContainer {
+    display: flex;
+    overflow-x: auto; /* Включаем горизонтальную прокрутку */
+    gap: 12px; /* Отступ между тегами */
+    -webkit-overflow-scrolling: touch; /* Плавная прокрутка на iOS */
+    scroll-snap-type: x mandatory; /* Опционально: "прилипание" к тегам */
+    touch-action: pan-x; /* Разрешаем только горизонтальную прокрутку */
+  }
+  
+  /* Убираем стандартные скроллбары */
+  .tagScrollContainer::-webkit-scrollbar {
+    display: none; /* Скрываем полосу прокрутки */
+  }
+  
+  /* Делаем контейнер "невидимым" для кликов во время прокрутки */
+  .tagScrollContainer {
+    pointer-events: none; /* Предотвращаем нажатия */
+  }
+  
+  /* Возвращаем возможность клика на сами теги */
+  .tagScrollContainer .tagButton {
+    pointer-events: all; /* Разрешаем клики на кнопках */
+  }
+  
+
+  .tagButton {
+    display: flex;
+    align-items: center;
+    background: rgba(244, 247, 255, 1);
+    border: 0.5px solid rgba(92, 117, 206, 1);
+    cursor: pointer;
+    white-space: nowrap; /* Чтобы текст не переносился на новую строку */
+    max-height: 33px;
+    padding: 8px 0 8px 16px;
+    border-radius: 10px;
+    color: rgba(19, 19, 21, 1);
+    font-family: $font;
+    font-weight: 400;
+    font-size: 14px;
+  }
+  
+  .tagButton:hover {
+    background: rgba(244, 247, 255, 1);
+  }
+  
+  .closeIcon {
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+  }

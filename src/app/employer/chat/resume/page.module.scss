@@ -11,26 +11,20 @@
     padding: 0;
     margin: 0;
   }
-  .filter {
-    margin: 12px 0 32px 0;
+  .nav {
+    margin: 45.5px 0;
     display: flex;
-    @include flex(row, center, center);
+    @include flex(row, space-between, center);
     width: 100%;
     @include _screenMobile {
-      margin: 0px;
+      margin: 0;
+      padding: 4px 20px 8px 20px;
+      background-color: $colorBackground;
     }
   }
-  .new {
-    margin: 22px 0 32px 0;
-    @include font(20px, $colorText, 500);
-    line-height: 24px;
-    width: 100%;
-    @include _screenMobile {
-      margin: 36px 00px 0px 00px;
-      padding: 0 20px;
-      @include font(16px, $colorText, 500);
-      width: 360px;
-    }
+  .backBtn {
+    margin: 3px 0 10px 0;
+    align-self: start;
   }
   .container {
     display: grid;

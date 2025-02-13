@@ -14,7 +14,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import VacansyCardSkeleton from '@/components/UI/CardSkeletons/vacancyCardSkeletons';
 import VacancyDescriptionSkeleton from '@/components/UI/CardSkeletons/vacancyDescriptionSkeletons';
 import VacancieDescription from '@/components/UI/Descriptions/VacancieDescription/VacancieDescription';
-import { addBackLink } from '@/helpers/addBackLinkToNavigationSlice';
+
 import { linkHrefVacanciesFilter } from '@/Links';
 import { useCookie } from '@/hooks/useCookie';
 import { useRouter } from 'next/navigation';
@@ -109,26 +109,14 @@ export default function FilterVacancy() {
                         nameLink="Карточка вакансии"
                         customClassName="goBack_vacancies"
                       />
-                      {data.length > 0 ? (
-                        <VacancieDescription
-                          addBackLink={() =>
-                            addBackLink(
-                              linkHrefVacancies,
-                              'Поиск вакансий',
-                              'О компании/Вакансии компании'
-                            )
-                          }
-                        />
-                      ) : (
-                        ''
-                      )}
+                      {data.length > 0 ? <VacancieDescription /> : ''}
                     </>
                   )}
                 </div>
               ) : (
                 <aside className={styles.aside}>
                   {isLoading ? (
-                    [...Array(n)].map((index) => (
+                    [...Array(n)].map((_, index) => (
                       <VacansyCardSkeleton key={index} />
                     ))
                   ) : (
@@ -155,7 +143,7 @@ export default function FilterVacancy() {
               <>
                 <aside className={styles.aside}>
                   {isLoading ? (
-                    [...Array(n)].map((index) => (
+                    [...Array(n)].map((_, index) => (
                       <VacansyCardSkeleton key={index} />
                     ))
                   ) : (
@@ -178,21 +166,7 @@ export default function FilterVacancy() {
                   {isLoading ? (
                     <VacancyDescriptionSkeleton />
                   ) : (
-                    <>
-                      {data.length > 0 ? (
-                        <VacancieDescription
-                          addBackLink={() =>
-                            addBackLink(
-                              linkHrefVacancies,
-                              'Поиск вакансий',
-                              'О компании/Вакансии компании'
-                            )
-                          }
-                        />
-                      ) : (
-                        ''
-                      )}
-                    </>
+                    <>{data.length > 0 ? <VacancieDescription /> : ''}</>
                   )}
                 </div>
               </>
