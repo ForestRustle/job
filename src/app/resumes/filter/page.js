@@ -74,7 +74,7 @@ export default function FilterResume() {
           {isLoading ? (
             <div className={styles.container}>
               <aside className={styles.aside}>
-                {[...Array(n)].map((index) => (
+                {[...Array(n)].map((_, index) => (
                   <ResumeCardSkeleton key={index} />
                 ))}
               </aside>

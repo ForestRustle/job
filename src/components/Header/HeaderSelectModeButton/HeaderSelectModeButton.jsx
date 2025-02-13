@@ -1,3 +1,5 @@
+'use client';
+
 import { useCookie } from '@/hooks/useCookie';
 import { switchToFalseKeys } from '@/store/API/autorizationAndRegistrationSlice';
 import { disableAutorization } from '@/store/authorizationSlice';
@@ -8,9 +10,10 @@ import { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import styles from './HeaderSelectModeButton.module.scss';
 import { showModalLog } from '@/store/modalSlice';
-import ErrorSupport from '../ErrorSupport/ErrorSupport';
-import LoginNotification from '../LoginNotification/LoginNotification';
+import ErrorSupport from '../../UI/ErrorSupport/ErrorSupport';
+import LoginNotification from '../../UI/LoginNotification/LoginNotification';
 import { useRemoveAllCookies } from '@/hooks/useRemoveAllCookie';
+import { cleanAccountUser } from '@/store/API/accountUserSlice';
 
 function HeaderSelectModeButton({
   className,
@@ -67,6 +70,7 @@ function HeaderSelectModeButton({
       Cookies.remove('refresh_token');
       Cookies.remove('user_mode');
       useRemoveAllCookies();
+      dispatch(cleanAccountUser());
       dispatch(switchToFalseKeys());
     }
     if (selectedItem === modes[1].label) {
@@ -77,6 +81,7 @@ function HeaderSelectModeButton({
       Cookies.remove('refresh_token');
       Cookies.remove('user_mode');
       useRemoveAllCookies();
+      dispatch(cleanAccountUser());
       dispatch(switchToFalseKeys());
     }
   };
@@ -162,12 +167,6 @@ function HeaderSelectModeButton({
               : `${styles.select__arrow}`
           }
         ></div>
-      </div>
-      <div className={styles.notification}>
-        <LoginNotification
-          open={mode === 'Работодатель' && modal.isLogModalOpen}
-          title="Для просмотра резюме работодателю необходимо авторизоваться "
-        />
       </div>
     </>
   );

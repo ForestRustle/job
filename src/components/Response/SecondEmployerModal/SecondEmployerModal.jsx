@@ -1,12 +1,12 @@
-"use client";
+'use client';
 
-import { setIdVacancyForReaction, setLetter } from "@/store/applicantCardSlice";
-import usePreventScroll from "../../../hooks/usePreventScroll";
-import styles from "./SecondEmployerModal.module.scss";
-import { useDispatch, useSelector } from "react-redux";
-import { postReaction } from "@/store/API/reactionSlice";
-import { useState } from "react";
-import { postChatMessage } from "@/store/API/chatsSlice";
+import { setIdVacancyForReaction, setLetter } from '@/store/applicantCardSlice';
+import usePreventScroll from '../../../hooks/usePreventScroll';
+import styles from './SecondEmployerModal.module.scss';
+import { useDispatch, useSelector } from 'react-redux';
+import { postReaction } from '@/store/API/reactionSlice';
+import { useState } from 'react';
+import { postChatMessage } from '@/store/API/chatsSlice';
 
 const SecondEmployerModal = ({
   onClose,
@@ -23,7 +23,8 @@ const SecondEmployerModal = ({
     (state) => state.resumeCard.idVacancyForReaction
   );
   // console.log(vacancyId);
-  const [letter, setLetter] = useState("");
+  const applicantId = useSelector((state) => state.resume.resume.applicant);
+  const [letter, setLetter] = useState('');
   const userData = useSelector((state) => {
     return state.accountUser.employer;
   });
@@ -50,12 +51,18 @@ const SecondEmployerModal = ({
     dispatch(postReaction(dataReaction));
 
     // Комплектуем dataChat для создания чата
-    // let dataChat ={
-    //   // chat: id, // не обязательный параметр
-    //   receiver: applicantId,
-    //   text: letter,
-    // }
-    // dispatch(postChatMessage(dataChat));
+    let dataChat = {
+      chat: {
+        resume: resumeId,
+        vacancy: vacancyId,
+      },
+      receiver: applicantId,
+      text: letter,
+      was_read: false,
+    };
+    dispatch(
+      postChatMessage({ data: dataChat, formData: null, isFormData: null })
+    );
     onNext();
   };
 

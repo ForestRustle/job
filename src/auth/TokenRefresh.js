@@ -55,7 +55,7 @@ const TokenRefresh = () => {
 
       const timeUntilRefresh = accessTokenExpiration
         ? accessTokenExpiration.getTime() - Date.now() - 300000 //8639400000
-        : 1000;
+        : 3000;
 
       if (timeUntilRefresh > 0) {
         refreshTimerRef.current = setTimeout(refreshTokens, timeUntilRefresh);

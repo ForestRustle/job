@@ -87,9 +87,8 @@ const CreateVacancyPage = () => {
   useEffect(() => {
     dispatch(setStep(0));
     setCompanyInfoOpen(true);
+    dispatch(cleanForm());
   }, []);
-
-  dispatch(cleanForm());
 
   return (
     <main className={styles.main}>
