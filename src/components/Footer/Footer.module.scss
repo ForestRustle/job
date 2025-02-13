@@ -15,13 +15,7 @@
     padding: 40px 20px;
     gap: 26.75px;
   }
-  .line {
-    max-width: 1240px;
-    width: 100%;
-    height: 0.5px;
-    background-color: $colorBackgroundForm;
-    border: none;
-  }
+
   .footer_bottom {
     height: 54px;
     width: 100%;
@@ -86,6 +80,13 @@
         }
       }
     }
+  }
+  .line {
+    max-width: 1240px;
+    width: 100%;
+    height: 0px;
+    background-color: $colorBackgroundForm;
+    border-top: 0.5px solid $colorBackgroundForm;
   }
 }
 .footer_top {

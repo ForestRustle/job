@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import usePreventScroll from '../../hooks/usePreventScroll';
 import styles from './Modals.module.scss';
+import { linkHrefResumes } from '@/Links';
 
 const ModalCompanyInfo = ({ open, handleNext }) => {
   usePreventScroll(open);
@@ -18,7 +19,7 @@ const ModalCompanyInfo = ({ open, handleNext }) => {
           </p>
         </div>
         <div className={styles.modal_actions}>
-          <Link href="/" passHref className={`${styles.link}`}>
+          <Link href={linkHrefResumes} passHref className={`${styles.link}`}>
             <button
               className={`${styles.modal_dialog_button} ${styles.modal_back_btn}`}
             >

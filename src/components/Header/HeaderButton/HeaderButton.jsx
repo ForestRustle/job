@@ -5,28 +5,25 @@ import styles from './HeaderButton.module.scss';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
-const HeaderButton = ({ selectedMode, authorized }) => {
+const HeaderButton = ({ selectedMode, authorized, closeMobileMenu }) => {
   const dispatch = useDispatch();
 
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
-  
+
   useEffect(() => {
     const handleResize = () => setWindowWidth(window.innerWidth);
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  const resumeText = windowWidth <= 580 ? 'Мое резюме' : 'Резюме';
-
+  const resumeText = windowWidth <= 580 ? 'Мое Резюме' : 'Резюме';
 
   return selectedMode ? (
     <>
       {authorized ? (
         <Link href="/applicant/createResume" className={styles.link}>
-          <button className={styles.btn}>
-            <span className={styles.btn_resumeSpan}>
-              {resumeText}
-            </span>
+          <button className={styles.btn} onClick={closeMobileMenu}>
+            <span className={styles.btn_resumeSpan}>{resumeText}</span>
           </button>
         </Link>
       ) : (
@@ -39,7 +36,9 @@ const HeaderButton = ({ selectedMode, authorized }) => {
     <>
       {authorized ? (
         <Link href="/employer/createVacancy" className={styles.link}>
-          <button className={styles.btn}><span className={styles.btn_span}>Новая вакансия</span></button>
+          <button className={styles.btn} onClick={closeMobileMenu}>
+            <span className={styles.btn_span}>Новая вакансия</span>
+          </button>
         </Link>
       ) : (
         <button onClick={() => dispatch(showModalLog())} className={styles.btn}>

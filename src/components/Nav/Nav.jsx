@@ -7,6 +7,7 @@ import {
   linkHrefEmployerAccount,
   linkHrefAccountVacancy,
   linkHrefApplicantAboutEmployer,
+  linkHrefEmployerChat,
 } from '@/Links';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 import { useEffect } from 'react';
@@ -14,6 +15,7 @@ import { useEffect } from 'react';
 const Nav = ({
   page,
   isAboutCompany,
+  isAboutResume,
   isAboutCompanyVacancy,
   isEditVacancy,
   isVacancy,
@@ -26,7 +28,18 @@ const Nav = ({
 
   return (
     <nav className={styles.nav}>
-      {isMobileAccount ? (
+      {isMobile && isAboutResume ? (
+        <>
+          <Link className={`${styles.nav__item}`} href={linkHrefEmployerChat}>
+            {/* {navigation.title} */}
+            Чаты
+          </Link>
+          <span className={`${styles.nav__item} ${styles.graph}`}>
+            &nbsp;/&nbsp;
+          </span>
+          <div className={`${styles.nav__item} ${styles.page}`}>{page}</div>
+        </>
+      ) : isMobileAccount ? (
         <>
           <Link
             className={`${styles.nav__item} ${styles.noline}`}
@@ -158,6 +171,21 @@ const Nav = ({
               </span>
             </>
           )}
+
+          {isAboutResume && (
+            <>
+              <Link
+                className={`${styles.nav__item} `}
+                href={linkHrefEmployerChat}
+              >
+                Чат и отклики
+              </Link>
+              <span className={`${styles.nav__item} ${styles.graph}`}>
+                &nbsp;/&nbsp;
+              </span>
+            </>
+          )}
+
           {isEditVacancy && (
             <>
               <Link

@@ -1,51 +1,48 @@
-"use client";
-import SearchAndMenu from "@/components/Chat/SearchAndMenu/SearchAndMenu";
-import ChatWindow from "@/components/Chat/ChatWindow/ChatWindow";
-import Nav from "@/components/Nav/Nav";
-import styles from "./page.module.scss";
-import useResponsiveLayout from "@/hooks/useResponsiveLayout";
-import BackButton from "@/components/UI/BackButton/BackButton";
-
-
-
+'use client';
+import SearchAndMenu from '@/components/Chat/SearchAndMenu/SearchAndMenu';
+import ChatWindow from '@/components/Chat/ChatWindow/ChatWindow';
+import Nav from '@/components/Nav/Nav';
+import styles from './page.module.scss';
+import useResponsiveLayout from '@/hooks/useResponsiveLayout';
+import BackButton from '@/components/UI/BackButton/BackButton';
 
 export default function EmployerChat() {
-
   const { isAsideVisible, setAsideVisible, isMobile } = useResponsiveLayout();
   const goBack = () => {
     setAsideVisible(true);
   };
 
-
   return (
     <main className={styles.main}>
-      <nav className={styles.nav}>
-        <Nav page="Чат и отклики" />
-      </nav>
+      {!isMobile && (
+        <nav className={styles.nav}>
+          <Nav page="Чат и отклики" />
+        </nav>
+      )}
       <>
         {isMobile ? (
           !isAsideVisible ? (
             <div className={styles.container__content}>
-              <ChatWindow   
+              <ChatWindow
                 isMobile={isMobile}
                 isAsideVisible={isAsideVisible}
                 onGoBack={goBack}
               />
             </div>
+          ) : (
+            <div className={styles.container__aside}>
+              <SearchAndMenu onOptionClick={() => setAsideVisible(false)} />
+            </div>
+          )
         ) : (
-          <div className={styles.container__aside}>
-              <SearchAndMenu onOptionClick={() => setAsideVisible(false)}/>
-          </div>
-        )
-        ) : (
-        <div className={styles.container}>
-          <div className={styles.container__aside}>
+          <div className={styles.container}>
+            <div className={styles.container__aside}>
               <SearchAndMenu />
-          </div>
+            </div>
             <div className={styles.container__content}>
               <ChatWindow />
             </div>
-        </div>
+          </div>
         )}
       </>
     </main>
