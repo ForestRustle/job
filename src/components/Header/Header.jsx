@@ -22,6 +22,7 @@ import ModalLogIn from '../modals/ModalLogIn/ModalLogIn';
 import ModalSignUp from '../modals/ModalSignUp/ModalSignUp';
 import styles from './Header.module.scss';
 import { setCurrentId } from '@/store/favPageSlice';
+import LoginNotification from '../UI/LoginNotification/LoginNotification';
 
 const Header = () => {
   const dispatch = useDispatch();
@@ -126,124 +127,142 @@ const Header = () => {
   //   };
   // }, [selectWrapperRef]);
   return (
-    <header
-      className={`${headerClass} ${isBurgerOpen ? styles.header_menuOpen : ''}`}
-    >
-      <div className={styles.header__box}>
-        <Link href={mode ? linkHrefVacancies : linkHrefResumes}>
-          <div
-            className={`${styles.header__logowrap} ${
-              isBurgerOpen ? styles.header__logowrap_hidden : ''
-            }`}
-          >
-            <img
-              className={styles.header__logo}
-              onClick={() => hendleFavCleanId()}
-              src="/images/header/logo.svg"
-              alt="Logo"
-            />
-          </div>
-        </Link>
-        {/* HeaderSelectModeButton перемещен в мобильное меню */}
-        <div className={styles.desktop_mode_switcher}>
-          <HeaderSelectModeButton />
-        </div>
-        {!isBurgerOpen && (
-          <Link
-            href={mode ? linkHrefApplicantChat : linkHrefEmployerChat}
-            className={styles.mobile_chat_icon}
-          >
-            <button
-              className={
-                activeIcon.chat
-                  ? `${styles.btniconChat} ${styles.active}`
-                  : `${styles.btniconChat}`
-              }
+    <>
+      <header
+        className={`${headerClass} ${
+          isBurgerOpen ? styles.header_menuOpen : ''
+        }`}
+      >
+        <div className={styles.header__box}>
+          <Link href={mode ? linkHrefVacancies : linkHrefResumes}>
+            <div
+              className={`${styles.header__logowrap} ${
+                isBurgerOpen ? styles.header__logowrap_hidden : ''
+              }`}
             >
               <img
-                className={styles.btn__item}
-                src={
-                  activeIcon.chat
-                    ? '/images/header/chat_active.svg'
-                    : '/images/header/chat.svg'
-                }
-                alt="Chat"
+                className={styles.header__logo}
+                onClick={() => hendleFavCleanId()}
+                src="/images/header/logo.svg"
+                alt="Logo"
               />
-            </button>
+            </div>
           </Link>
+          {/* HeaderSelectModeButton перемещен в мобильное меню */}
+          <div className={styles.desktop_mode_switcher}>
+            <HeaderSelectModeButton />
+          </div>
+          {!isBurgerOpen && (
+            <Link
+              href={mode ? linkHrefApplicantChat : linkHrefEmployerChat}
+              className={styles.mobile_chat_icon}
+            >
+              <button
+                className={
+                  activeIcon.chat
+                    ? `${styles.btniconChat} ${styles.active}`
+                    : `${styles.btniconChat}`
+                }
+              >
+                <img
+                  className={styles.btn__item}
+                  src={
+                    activeIcon.chat
+                      ? '/images/header/chat_active.svg'
+                      : '/images/header/chat.svg'
+                  }
+                  alt="Chat"
+                />
+              </button>
+            </Link>
+          )}
+
+          <div
+            className={`${styles.burger} ${
+              isBurgerOpen ? styles.burger_active : ''
+            }`}
+            onClick={handleBurgerClick}
+          >
+            <div className={styles.span}>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+        </div>
+
+        {!isMobile && filter && (
+          <Filter forVacancy={vacancy} forResume={resume} />
         )}
 
         <div
-          className={`${styles.burger} ${
-            isBurgerOpen ? styles.burger_active : ''
+          // ref={selectWrapperRef}
+          className={`${styles.header__btns} ${
+            isBurgerOpen ? styles.header__btns_active : ''
           }`}
-          onClick={handleBurgerClick}
         >
-          <div className={styles.span}>
-            <span></span>
-            <span></span>
-            <span></span>
+          <div className={styles.mobile_mode_switcher}>
+            <HeaderSelectModeButton
+              isMobile={isMobile}
+              renderAsText={isBurgerOpen}
+            />
           </div>
-        </div>
-      </div>
+          {(button || isMobile) && (
+            <HeaderButton
+              selectedMode={mode}
+              authorized={authorization}
+              closeMobileMenu={() => setIsBurgerOpen(false)}
+            />
+          )}
 
-      {!isMobile && filter && (
-        <Filter forVacancy={vacancy} forResume={resume} />
+          {enterButton ? (
+            <Icons
+              selectedMode={mode}
+              isMobile={isMobile}
+              closeMobileMenu={() => setIsBurgerOpen(false)}
+            />
+          ) : (
+            <button
+              className={styles.header__authorized}
+              onClick={() => dispatch(showModalLog())}
+            >
+              Войти
+            </button>
+          )}
+
+          {authorization && useCookie('access_token') && (
+            <button
+              className={styles.header__logout}
+              onClick={() => {
+                Cookies.remove('access_token');
+                Cookies.remove('refresh_token');
+                Cookies.remove('user_mode');
+                dispatch(disableAutorization());
+              }}
+            >
+              Выйти
+            </button>
+          )}
+        </div>
+
+        <ModalLogIn open={modal.isLogModalOpen} />
+        <ModalSignUp open={modal.isSignModalOpen} />
+      </header>{' '}
+      {pathname.includes('resumes') && !useCookie('access_token') && (
+        <div
+          className={`${styles.notification} ${
+            !modal.isLogModalOpen &&
+            !modal.isLogModalOpen &&
+            styles.notification_down
+          }`}
+        >
+          <LoginNotification
+            open={true}
+            title="Для просмотра резюме работодателю необходимо авторизоваться "
+          />
+        </div>
       )}
-
-      <div
-        // ref={selectWrapperRef}
-        className={`${styles.header__btns} ${
-          isBurgerOpen ? styles.header__btns_active : ''
-        }`}
-      >
-        <div className={styles.mobile_mode_switcher}>
-          <HeaderSelectModeButton
-            isMobile={isMobile}
-            renderAsText={isBurgerOpen}
-          />
-        </div>
-        {(button || isMobile) && (
-          <HeaderButton
-            selectedMode={mode}
-            authorized={authorization}
-            closeMobileMenu={() => setIsBurgerOpen(false)}
-          />
-        )}
-
-        {enterButton ? (
-          <Icons
-            selectedMode={mode}
-            isMobile={isMobile}
-            closeMobileMenu={() => setIsBurgerOpen(false)}
-          />
-        ) : (
-          <button
-            className={styles.header__authorized}
-            onClick={() => dispatch(showModalLog())}
-          >
-            Войти
-          </button>
-        )}
-
-        {authorization && useCookie('access_token') && (
-          <button
-            className={styles.header__logout}
-            onClick={() => {
-              Cookies.remove('access_token');
-              Cookies.remove('refresh_token');
-              Cookies.remove('user_mode');
-              dispatch(disableAutorization());
-            }}
-          >
-            Выйти
-          </button>
-        )}
-      </div>
-
-      <ModalLogIn open={modal.isLogModalOpen} />
-      <ModalSignUp open={modal.isSignModalOpen} />
-    </header>
+    </>
   );
 };
 

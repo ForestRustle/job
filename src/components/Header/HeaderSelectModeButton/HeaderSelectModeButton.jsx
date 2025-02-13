@@ -168,12 +168,6 @@ function HeaderSelectModeButton({
           }
         ></div>
       </div>
-      <div className={styles.notification}>
-        <LoginNotification
-          open={mode === 'Работодатель' && modal.isLogModalOpen}
-          title="Для просмотра резюме работодателю необходимо авторизоваться "
-        />
-      </div>
     </>
   );
 }

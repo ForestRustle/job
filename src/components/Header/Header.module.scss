@@ -417,3 +417,17 @@
     }
   }
 }
+.notification {
+  z-index: 200000;
+  position: absolute;
+  right: 0;
+  top: 100px;
+  @include _screenMobile {
+    top: 24px;
+  }
+}
+.notification_down {
+  @include _screenMobile {
+    top: 76px;
+  }
+}
