@@ -4,14 +4,22 @@ import styles from "./ThirdEmployerModal.module.scss";
 
 const ThirdEmployerModal = ({ onClose }) => {
   usePreventScroll(true);
+
+  const isMobile = window.innerWidth <= 580;
+
   return (
     <div className={styles.modal_overlay}>
       <div className={styles.modal}>
         <h2>Приглашение отправлено</h2>
-        <p>Узнать о статусе приглашения можно в чате</p>
+        <p>
+        {window.innerWidth <= 580 
+          ? <>Узнать о статусе приглашения <br/> можно в чате</> 
+          : "Узнать о статусе приглашения можно в чате"}
+        </p>
         <div className={styles.modal_buttons}>
-          <button onClick={onClose} className={styles.button}>
-            Назад к резюме
+          <button onClick={onClose} 
+          className={isMobile ? styles.button_mobile : styles.button}>
+            {isMobile ? 'Вернуться в поиск' : 'Назад к резюме'}
           </button>
           <Link href="/applicant/chat" passHref>
             <button className={styles.button}>Перейти в чат</button>

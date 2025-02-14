@@ -66,6 +66,8 @@ const SecondEmployerModal = ({
     onNext();
   };
 
+  const isMobile = window.innerWidth <= 580;
+
   return (
     <div className={styles.modal_overlay}>
       <div className={styles.modal}>
@@ -82,7 +84,8 @@ const SecondEmployerModal = ({
           placeholder=""
         />
         <div className={styles.modal_buttons}>
-          <button onClick={hendlePrev} className={styles.button}>
+          <button onClick={hendlePrev} 
+          className={isMobile ? styles.button_mobile : styles.button}>
             Отмена
           </button>
           <button onClick={handleSubmit} className={styles.button}>
