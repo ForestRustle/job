@@ -1,7 +1,7 @@
 import { useUserId } from '@/hooks/useUserId';
 import { useDispatch, useSelector } from 'react-redux';
 import { useRef, useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import {
   getApplicantData,
   getEmployerData,
@@ -16,6 +16,7 @@ import { switchToFalseKeys } from '@/store/API/autorizationAndRegistrationSlice'
 
 const UserMode = () => {
   const router = useRouter();
+  const pathname = usePathname();
   const userData = useSelector((state) => {
     return state.accountUser;
   });
@@ -52,8 +53,11 @@ const UserMode = () => {
       });
       dispatch(switchToApplicant());
       dispatch(switchToAutorization());
-    }
-    if (userData.employer.user.email) {
+    } else if (
+      userData.employer.user.email &&
+      (!pathname.includes('aboutCompany') ||
+        !pathname.includes('companyVacancies'))
+    ) {
       Cookies.set('user_mode', 'employer', {
         expires: 7,
         secure: true,
@@ -61,7 +65,6 @@ const UserMode = () => {
       });
       dispatch(switchToEmployer());
       dispatch(switchToAutorization());
-      dispatch(getResumeList());
     }
   }, [userData.applicant.user.email, userData.employer.user.email, user_id]);
 
@@ -78,6 +81,7 @@ const UserMode = () => {
     }
     dispatch(getApplicantData(user_id));
     dispatch(getEmployerData(user_id));
+
     if (userData.applicant.user.email) {
       Cookies.set('user_mode', 'applicant', {
         expires: 7,
@@ -86,8 +90,11 @@ const UserMode = () => {
       });
       dispatch(switchToApplicant());
       dispatch(switchToAutorization());
-    }
-    if (userData.employer.user.email) {
+    } else if (
+      userData.employer.user.email &&
+      (!pathname.includes('aboutCompany') ||
+        !pathname.includes('companyVacancies'))
+    ) {
       Cookies.set('user_mode', 'employer', {
         expires: 7,
         secure: true,

@@ -21,6 +21,9 @@ const Nav = ({
   isVacancy,
   isMobileAccount,
 }) => {
+  const handleBack = () => {
+    window.history.back();
+  };
   const { isMobile } = useResponsiveLayout();
   const mode = useSelector(({ mode }) => mode);
   const navigation = useSelector(({ navigation }) => navigation.backPage);
@@ -30,7 +33,10 @@ const Nav = ({
     <nav className={styles.nav}>
       {isMobile && isAboutResume ? (
         <>
-          <Link className={`${styles.nav__item}`} href={linkHrefEmployerChat}>
+          <Link
+            className={`${styles.nav__item} ${styles.noline}`}
+            href={linkHrefEmployerChat}
+          >
             {/* {navigation.title} */}
             Чаты
           </Link>
@@ -57,7 +63,10 @@ const Nav = ({
       ) : // ! О компании
       isAboutCompany && isMobile && navigation.link.includes('chat') ? (
         <>
-          <Link className={`${styles.nav__item}`} href={navigation.link}>
+          <Link
+            className={`${styles.nav__item} ${styles.noline}`}
+            href={navigation.link}
+          >
             {/* {navigation.title} */}
             Чаты
           </Link>
@@ -70,10 +79,13 @@ const Nav = ({
         isMobile &&
         !navigation.link.includes('chat') ? null : isAboutCompany ? (
         <>
-          <Link className={`${styles.nav__item}`} href={navigation.link}>
-            {/* {navigation.title} */}
+          {/* <Link className={`${styles.nav__item}`} href={navigation.link}>
+            {/* {navigation.title} 
             Назад
-          </Link>
+                        </Link> */}
+          <button className={`${styles.nav__item}`} onClick={handleBack}>
+            Назад
+          </button>
           <span className={`${styles.nav__item} ${styles.graph}`}>
             &nbsp;/&nbsp;
           </span>
@@ -83,7 +95,10 @@ const Nav = ({
         isMobile &&
         navigation.link.includes('chat') ? (
         <>
-          <Link className={`${styles.nav__item}`} href={navigation.link}>
+          <Link
+            className={`${styles.nav__item} ${styles.noline}`}
+            href={navigation.link}
+          >
             {/* {navigation.title} */}
             Чаты
           </Link>
@@ -106,10 +121,13 @@ const Nav = ({
         isMobile &&
         !navigation.link.includes('chat') ? null : isAboutCompanyVacancy ? (
         <>
-          <Link className={`${styles.nav__item}`} href={navigation.link}>
-            {/* {navigation.title} */}
+          {/* <Link className={`${styles.nav__item}`} href={navigation.link}>
+            {/* {navigation.title} 
             Назад
-          </Link>
+                        </Link> */}
+          <button className={`${styles.nav__item}`} onClick={handleBack}>
+            Назад
+          </button>
           <span className={`${styles.nav__item} ${styles.graph}`}>
             &nbsp;/&nbsp;
           </span>

@@ -18,7 +18,7 @@ const EmployerCard = (props) => {
   const dispatch = useDispatch();
   const currentCardId = useSelector((state) => state.favPage.currentId);
   const data = props.item;
-  // console.log(data);
+  // console.log('000000   card', data);
   const id = data.id;
   const onOptionClick = props.onOptionClick;
 
@@ -52,7 +52,7 @@ const EmployerCard = (props) => {
           <img
             className={styles.card__header__logo__img}
             src={
-              data && data.employer.logo !== null
+              data && data.employer && data.employer.logo !== null
                 ? `${data.employer.logo}`
                 : '/images/card/avatars_def/logo_def_company1.svg'
             }

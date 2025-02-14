@@ -95,6 +95,10 @@
   @include _screenMobile {
     align-items: flex-end;
   }
+  .logoBtn {
+    background-color: transparent;
+    border: none;
+  }
   .header__box,
   .header__btns {
     display: flex;
