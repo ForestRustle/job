@@ -98,12 +98,14 @@ const FirstEmployerModal = ({
     dispatch(setIdVacancyForReaction(id));
   }
 
+  const isMobile = window.innerWidth <= 580;
+
   return (
     <div className={styles.modal_overlay}>
       <div className={styles.modal}>
         <h2>Выберите вакансию</h2>
         <ul>
-          {vacanciesList.slice(0 , 5).map((vacancy) => ( // УБРАТЬ СЛАЙС
+          {vacanciesList.map((vacancy) => (
             <li key={vacancy.id}>
               <input
                 type="radio"
@@ -116,15 +118,21 @@ const FirstEmployerModal = ({
               {vacancy.salary_from && vacancy.salary_to
                 ? `${vacancy.salary_from} - ${vacancy.salary_to} ₽`
                 : "Зарплата не указана"}
-              <Link href={`${linkHrefAccountVacancy}?vacancyId=${vacancy.id}`}>
-                Подробнее
-              </Link>
+                <Link href={`${linkHrefAccountVacancy}?vacancyId=${vacancy.id}`}>
+                  {isMobile ? 
+                    <img
+                    src="/images/card/chevron.svg"
+                    alt="arrow"
+                  />
+                  : 'Подробнее'}
+                </Link>
             </li>
           ))}
         </ul>
 
         <div className={styles.modal_buttons}>
-          <button onClick={onClose} className={styles.button}>
+          <button onClick={onClose} 
+          className={isMobile ? styles.button_mobile : styles.button}>
             Отмена
           </button>
           <button

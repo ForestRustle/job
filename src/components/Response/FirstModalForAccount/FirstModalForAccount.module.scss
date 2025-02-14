@@ -25,7 +25,7 @@
   width: 100%;
   @include _screenMobile {
     height: 100%;
-    margin-top: 160px;
+    margin-top: 180px;
     border-radius: 0px;
     padding-top: 134px;
     padding: 134px 20px 20px;
@@ -42,6 +42,8 @@
     margin-bottom: 28px;
     @include _screenMobile {
       font-size: 22px;
+      max-width: 320px;
+      align-self: center;
     }
   }
 
@@ -53,6 +55,9 @@
     margin-bottom: 20px;
     @include _screenMobile {
       font-size: 16px;
+      max-width: 320px;
+      align-self: center;
+
     }
   }
 
@@ -67,6 +72,10 @@
     border: none;
     resize: none;
     margin-bottom: 40px;
+    @include _screenMobile {
+      max-width: 320px;
+      align-self: center;
+    }
 
     &:focus {
       outline: none;
@@ -105,6 +114,10 @@
       border: 0.5px solid $colorButtonBorder;
       color: $colorText;
       background-color: $colorButtonLight;
+      @include _screenMobile {
+        border: none;
+        color: $colorLinkBtn;
+      }
     
       &:hover {
         background-color: $colorButtonLightHover;
@@ -121,6 +134,7 @@
       border: none;
       @include _screenMobile {
         width: 100%;
+        max-width: 320px;
       }
 
 
@@ -132,5 +146,13 @@
         background-color: $colorButtonDarkActive;
       }
     }
+  }
+  .button_mobile {
+    background-color: $colorButtonLight;
+    border: none;
+    font-size: 18px;
+    color: $colorLinkBtn;
+    text-decoration: underline;
+    line-height: 21.6px;
   }
 }
