@@ -12,6 +12,9 @@
   justify-content: center;
   align-items: center;
   z-index: 1000;
+  @include _screenMobile {
+    background-color: transparent;
+  }
 }
 
 .modal {
@@ -20,6 +23,15 @@
   padding: 60px;
   max-width: 604px;
   width: 100%;
+  @include _screenMobile {
+    height: 100%;
+    margin-top: 180px;
+    border-radius: 0px;
+    padding-top: 134px;
+    padding: 134px 20px 20px;
+    display: flex;
+    flex-direction: column;
+  }
 
   h2 {
     color: $colorText;
@@ -28,12 +40,21 @@
     font-weight: 500;
     text-align: center;
     margin-bottom: 28px;
+    @include _screenMobile {
+      font-size: 22px;
+      
+    }
   }
 
   ul {
     list-style-type: none;
     padding: 0;
     margin-bottom: 52px;
+    @include _screenMobile {
+      overflow-y: auto;
+      max-height: 320px;
+      margin-top: 30px;
+    }
 
     li {
       display: flex;
@@ -43,6 +64,10 @@
       font-family: $font;
       font-size: 16px;
       font-weight: 400;
+      @include _screenMobile {
+        font-size: 14px;
+        line-height: 16.8px;
+      }
 
       input[type="radio"] {
         margin-right: 10px;
@@ -65,6 +90,11 @@
     display: flex;
     justify-content: center;
     gap: clamp(12px, 2vw, 32px);
+    @include _screenMobile {
+      flex-direction: column-reverse;
+      align-items: center;
+    }
+
   }
 
   .button {
@@ -78,7 +108,12 @@
     height: 46px;
     text-transform: none;
     cursor: pointer;
-
+    @include _screenMobile {
+      width: 100%;
+      height: 52px;
+      max-width: 320px;
+    }
+    
     &:first-child {
       border: 0.5px solid $colorButtonBorder;
       color: $colorText;
@@ -110,5 +145,15 @@
         cursor: not-allowed;
       }
     }
+  }
+  .button_mobile {
+    background-color: white;
+    border: none;
+    font-size: 18px;
+    color: $colorLinkBtn;
+    text-decoration: underline;
+    line-height: 21.6px;
+    width: 63px;
+    height: 22px;
   }
 }

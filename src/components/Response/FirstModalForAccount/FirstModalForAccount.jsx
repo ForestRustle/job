@@ -58,6 +58,8 @@ const FirstModalForAccount = ({ onSubmit, onClose }) => {
     );
     onSubmit(coverLetter);
   };
+  
+  const isMobile = window.innerWidth <= 580;
 
   return (
     <div className={styles.modal_overlay}>
@@ -73,7 +75,10 @@ const FirstModalForAccount = ({ onSubmit, onClose }) => {
           placeholder=""
         />
         <div className={styles.modal_buttons}>
-          <button onClick={onClose}>Отмена</button>
+          <button onClick={onClose} 
+          className={isMobile ? styles.button_mobile : ''}>
+            Отмена
+          </button>
           <button onClick={handleSubmit}>Откликнуться</button>
         </div>
       </div>
