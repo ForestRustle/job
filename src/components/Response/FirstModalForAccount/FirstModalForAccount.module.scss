@@ -72,9 +72,12 @@
     border: none;
     resize: none;
     margin-bottom: 40px;
+    
     @include _screenMobile {
       max-width: 320px;
       align-self: center;
+      margin-bottom: 10px;
+
     }
 
     &:focus {
@@ -147,6 +150,7 @@
       }
     }
   }
+
   .button_mobile {
     background-color: $colorButtonLight;
     border: none;
@@ -154,5 +158,39 @@
     color: $colorLinkBtn;
     text-decoration: underline;
     line-height: 21.6px;
+  }
+
+  .textarea_container {
+    position: relative;
+    @include _screenMobile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      max-width: 320px;
+      width: 100%;
+      margin: 0 auto;
+    }
+  }
+
+  .letter_error {
+    color: $colorTextError;
+    margin-right: 85px;
+    font-size: 14px;
+    position: absolute;
+    top: calc(80% + 10px);
+    left: 10px;
+    opacity: 1;
+    transition: opacity 0.2s ease;
+    @include _screenMobile {
+      position: static;
+      margin-top: 10px;
+      margin-right: 95px;
+    }
+  }
+
+  .textarea_error, .textarea_error:focus {
+    border: 1px solid $colorTextError;
   }
 }
