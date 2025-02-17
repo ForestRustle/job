@@ -85,14 +85,14 @@ const Footer = () => {
   return (
     <footer className={styles.footer}>
       <div className={styles.footer_top}>
-        <Link
+        <button
           className={styles.footer_logo}
-          href={
+          onClick={() =>
             useCookie('user_mode') === 'applicant'
-              ? linkHrefVacancies
+              ? router.push(linkHrefVacancies)
               : useCookie('user_mode') === 'employer'
-              ? linkHrefResumes
-              : linkHrefVacancies
+              ? router.push(linkHrefResumes)
+              : router.push(linkHrefVacancies)
           }
         >
           {isMobile ? (
@@ -138,7 +138,7 @@ const Footer = () => {
               />
             </svg>
           )}
-        </Link>
+        </button>
         <div className={styles.button_box}>
           <div className={styles.button_links}>
             <div className={styles.link_wrap}>

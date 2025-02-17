@@ -1,0 +1,29 @@
+@import '@/variables';
+@import '@/template';
+
+.main {
+  margin: 0 100px 60px 100px;
+  display: flex;
+  @include flex(column, flex-start, flex-start);
+  @include _screenMobile {
+    width: 100%;
+    margin: 0;
+  }
+  .nav {
+    margin: 32px 0;
+    display: flex;
+    @include flex(row, space-between, center);
+    width: 100%;
+    @include _screenMobile {
+      margin: 4px 0 8px 20px;
+    }
+  }
+  .aboutEmployerFromChat {
+    width: 100%;
+    @include _screenMobile {
+      background-color: #fff;
+      width: 100%;
+      padding: 24px 20px 40px 20px;
+    }
+  }
+}

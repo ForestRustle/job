@@ -1,33 +1,165 @@
-@import "@/template";
-@import "@/variables";
+@import '@/template';
+@import '@/variables';
+
+.box {
+  width: 100%;
+  margin: 20px auto;
+  padding: 40px;
+  border-radius: 10px;
+  background-color: $colorBackgroundForm;
+  text-align: center;
+  line-height: 25.2px;
+  letter-spacing: 0%;
+  @include font(18px, $colorText, 400);
+  @include _screenMobile {
+    font-size: 16px;
+    line-height: 22.4px;
+    gap: 12px;
+    margin-top: 0px;
+  }
+}
+
 .grid {
   display: grid;
-  grid-template-columns: 392px 1fr;
+  grid-template-columns: minmax(100px, 392px) 1fr;
   width: 100%;
   gap: 32px;
+  @include _screenMobile {
+    display: flex;
+    @include flex(column, center, flex-start);
+    gap: 20px;
+    max-width: 100%;
+  }
+  .mobileLogo,
+  .backContainer {
+    display: none;
+    @include _screenMobile {
+      display: flex;
+      @include flex(row, flex-start, center);
+    }
+  }
+}
+
+.backContainer {
+  margin-bottom: 16px;
+  gap: 12px;
+  .backLink {
+    margin-left: 8px;
+    margin-right: 8px;
+  }
+  .titleCompany {
+    @include font(16px, $colorText, 500);
+    line-height: 19.2px;
+    letter-spacing: 0%;
+  }
+}
+
+.mobileLogo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  .logowrap {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    overflow: hidden;
+  }
+  p {
+    @include font(18px, $colorText, 400);
+    line-height: 21.6px;
+    letter-spacing: 0%;
+  }
 }
 
 .sidebar {
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 24px;
   height: 342px;
-}
-
-.sidebarContent {
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  background: $colorBackgroundForm;
-  border-radius: 10px;
+  @include _screenMobile {
+    gap: 16px;
+    height: fit-content;
+    margin-bottom: 4px;
+  }
+  .sidebarContent {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: $colorBackgroundForm;
+    border-radius: 10px;
+    @include _screenMobile {
+      gap: 8px;
+      padding: 16px;
+      box-shadow: -1px 1px 20px 0px #5c75ce26;
+    }
+    .heading {
+      @include font(16px, $colorText, 500);
+      line-height: 19.2px;
+      letter-spacing: 0%;
+      @include _screenMobile {
+        font-size: 14px;
+        line-height: 16.8px;
+      }
+    }
+    .paragraph2 {
+      font-weight: 400;
+      @include font(16px, $colorText, 400);
+      line-height: 19.2px;
+      letter-spacing: 0%;
+      @include _screenMobile {
+        font-size: 14px;
+        line-height: 16.8px;
+      }
+    }
+    .link {
+      @include font(16px, $colorLinkBtn, 400);
+      line-height: 19.2px;
+      border: none;
+      background-color: transparent;
+      text-decoration: underline;
+      text-align: left;
+      @include _screenMobile {
+        @include font(14px, $colorLinkBtn, 400);
+        line-height: 16.8px;
+      }
+      &:hover {
+        color: $colorLinkBtnHover;
+        cursor: pointer;
+      }
+      &:active {
+        color: $colorLinkBtnActive;
+      }
+      &:disabled {
+        color: $colorTextUnactive;
+        pointer-events: none;
+      }
+    }
+  }
 }
 
 .mainContent {
-  padding: 48px 40px;
+  height: fit-content;
+  padding: 48px 72px;
   background: $colorBackgroundForm;
   width: 100%;
+  min-width: 440px;
   border-radius: 10px;
+  @include _screenMobile {
+    padding: 0;
+    min-width: 0px;
+    border-radius: 0px;
+  }
+  .divider {
+    border: none;
+    border-top: 1px solid rgb(92, 117, 206);
+    width: 100%;
+    @include _screenMobile {
+      display: none;
+    }
+  }
 }
 
 .header {
@@ -36,11 +168,27 @@
   justify-content: space-between;
   margin-bottom: 20px;
   width: 100%;
+  @include _screenMobile {
+    display: none;
+  }
+  .title {
+    word-wrap: normal;
+    @include font(24px, $colorText, 500);
+    line-height: 28.8px;
+    letter-spacing: 0%;
+  }
   .logoContainer {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
+    .logowrap {
+      min-width: 36px;
+      max-width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      overflow: hidden;
+    }
     p {
       font-size: 20px;
       font-weight: 400;
@@ -53,120 +201,19 @@
   }
 }
 
-.title {
-  font-size: 24px;
-  font-weight: 500;
-  color: $colorText;
-}
-
-.heading {
-  font-size: 16px;
-  font-weight: 500;
-  color: #131315;
-}
-.paragraph2 {
-  font-size: 16px;
-  font-weight: 400;
-}
-.divider {
-  border: none;
-  border-top: 1px solid rgb(92, 117, 206);
+.description {
   width: 100%;
-}
-.paragraph {
-  font-weight: 400;
-  font-size: 18px;
-  color: #131315;
   margin-top: 24px;
-}
-.mobileLogo,
-.titleContainer {
-  display: none;
-}
-
-.link {
-  color: $colorTextChangeInfo;
-  text-decoration: underline;
-}
-.paragraph {
-  font-weight: 400;
-  font-size: 18px;
-  line-height: 1.4;
-}
-@media screen and (max-width: 580px) {
-  .grid {
-    grid-template-columns: 1fr;
-    gap: 0px;
-    max-width: 100%;
-  }
-  .header .logoContainer,
-  .divider,
-  .title {
-    display: none;
-  }
-  .titleContainer,
-  .titleCompany {
-    display: block;
-  }
-  .titleCompany {
+  display: flex;
+  @include flex(column, flex-start, flex-start);
+  gap: 8px;
+  line-height: 25.2px;
+  letter-spacing: 0%;
+  @include font(18px, $colorText, 400);
+  @include _screenMobile {
     font-size: 16px;
-    font-weight: 500;
-  }
-  .titleContainer {
-    display: flex;
-    align-items: center;
+    line-height: 22.4px;
     gap: 12px;
-    margin: 16px 0 30px 0;
-    width: 100%;
-  }
-  .mobileLogo {
-    display: block;
-    margin-bottom: 27px;
-    width: 100%;
-    .logoContainer {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      .logo {
-        width: 36px;
-        height: 36px;
-      }
-    }
-  }
-
-  .sidebarContent,
-  .mainContent {
-    width: 100%;
-    margin: 0 auto;
-    padding: 16px;
-  }
-  .mainContent {
-    background-color: transparent;
-  }
-  .sidebarContent {
-    box-shadow: -1px 1px 20px 0px rgba(92, 117, 206, 0.15);
-  }
-  .paragraph {
-    font-size: 16px;
-    font-weight: 400;
-    line-height: 1.4;
-    margin-top: 0;
-    padding: 0;
-  }
-  .heading,
-  .paragraph2 {
-    font-size: 14px;
-
-    line-height: 1.2;
-  }
-  .heading {
-    font-weight: 500;
-  }
-  .paragraph2 {
-    font-weight: 400;
-  }
-  .sidebar {
-    height: auto;
-    width: 100%;
+    margin-top: 0px;
   }
 }

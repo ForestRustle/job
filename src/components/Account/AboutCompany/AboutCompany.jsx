@@ -58,14 +58,13 @@ const AboutCompany = () => {
   });
   const [showErrors, setShowErrors] = useState(false);
 
-
   const [formData, setFormData] = useState({
     company_name: accountUserData.company_name || null,
     tux_number: accountUserData.tux_number || null,
     logo: accountUserData.logo || null,
     legal_address: accountUserData.legal_address || null,
     url: accountUserData.url || null,
-    description: useDivideIntoInputText(accountUserData.description) || null,
+    description: useDivideIntoInputText(accountUserData.description) || '',
     user: {
       email: accountUserData.user.email || null,
       phone: accountUserData.user.phone || null,
@@ -74,7 +73,10 @@ const AboutCompany = () => {
 
   useEffect(() => {
     if (accountUserData || formData.user.email === '') {
-      console.log("accountUserDataccountUserDataccountUserDataccountUserDat", accountUserData);
+      console.log(
+        'accountUserDataccountUserDataccountUserDataccountUserDat',
+        accountUserData
+      );
       setFormData({
         company_name: accountUserData.company_name,
         tux_number: accountUserData.tux_number,
