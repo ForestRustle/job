@@ -27,6 +27,8 @@ import parse from 'html-react-parser';
 import { parseText } from '@/hooks/useDivideIntoParagraphs';
 import { usePathname, useRouter } from 'next/navigation';
 import {
+  backPageEmployerAccountVacancy,
+  backPageFavoritesVacancy,
   backPageFilterVacancy,
   backPageSearchVacancy,
   updateNavToBackPage,
@@ -60,12 +62,20 @@ const VacancieDescription = () => {
   }, [currentCardId, dispatch, reactionList]);
 
   useEffect(() => {
-    if (!pathname.includes('chat') && !pathname.includes('filter')) {
-      dispatch(backPageSearchVacancy());
+    if (
+      pathname.includes('account') &&
+      pathname.includes('employer') &&
+      pathname.includes('vacancy')
+    ) {
+      dispatch(backPageEmployerAccountVacancy());
     } else if (pathname.includes('filter')) {
       dispatch(backPageFilterVacancy());
+    } else if (pathname.includes('favorites')) {
+      dispatch(backPageFavoritesVacancy());
+    } else {
+      dispatch(backPageSearchVacancy());
     }
-  }, []);
+  }, [pathname, dispatch]);
   // useEffect(() => {
   //   console.log('dispatch!');
   // }, [isRender]);

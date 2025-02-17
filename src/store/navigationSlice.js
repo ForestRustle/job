@@ -1,5 +1,7 @@
 import {
+  linkHrefAccountVacancy,
   linkHrefApplicantChat,
+  linkHrefApplicantFav,
   linkHrefCreateVacancy,
   linkHrefVacancies,
   linkHrefVacanciesFilter,
@@ -60,6 +62,20 @@ const navigationSlice = createSlice({
         currentPageTitle: 'О компании/Вакансии компании',
       };
     },
+    backPageEmployerAccountVacancy: (state, action) => {
+      state.backPage = {
+        link: linkHrefAccountVacancy,
+        title: 'Аккаунт/Вакансии компании/Вакансия',
+        currentPageTitle: 'О компании/Вакансии компании',
+      };
+    },
+    backPageFavoritesVacancy: (state, action) => {
+      state.backPage = {
+        link: linkHrefApplicantFav,
+        title: 'Избранное',
+        currentPageTitle: 'О компании/Вакансии компании',
+      };
+    },
   },
 });
 
@@ -68,6 +84,8 @@ export const {
   backPageApplicantChat,
   backPageFilterVacancy,
   backPageSearchVacancy,
+  backPageEmployerAccountVacancy,
+  backPageFavoritesVacancy
 } = navigationSlice.actions;
 
 export default navigationSlice.reducer;

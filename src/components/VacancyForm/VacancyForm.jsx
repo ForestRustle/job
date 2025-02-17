@@ -55,7 +55,7 @@ const VacancyForm = () => {
       phone,
     ].some((value) => !value);
     if (isMobile) {
-      if (!hasEmptyValues) {
+      if (!hasEmptyValues || openInfoVacancyFill) {
         dispatch(closeInfoVacancyModal());
       } else {
         dispatch(openInfoVacancyModal());

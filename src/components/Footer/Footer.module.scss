@@ -94,6 +94,10 @@
   width: 100%;
   display: flex;
   @include flex(row, space-between, flex-start);
+  .footer_logo {
+    border: none;
+    background-color: transparent;
+  }
   @include _screenMobile {
     height: auto;
     @include flex(column, flex-start, center);
