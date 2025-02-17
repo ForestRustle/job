@@ -47,18 +47,18 @@ export default function EmployerVacancy() {
         }
       }
 
-      await dispatch(getVacancyForApplicant(employerVacancies[0].id));
+      // await dispatch(getVacancyForApplicant(employerVacancies[0].id));
       setEmployerVacancies(fetchedVacancies);
       setLoading(false);
     };
     fetchVacancies();
   }, [dispatch, vacancy_ids]);
 
-  // useEffect(() => {
-  //   if (employerVacancies.length > 0) {
-  //     dispatch(getVacancyForApplicant(employerVacancies[0].id));
-  //   }
-  // }, [employerVacancies]);
+  useEffect(() => {
+    if (employerVacancies.length > 0) {
+      dispatch(getVacancyForApplicant(employerVacancies[0].id));
+    }
+  }, [employerVacancies]);
   //  ${!isAsideVisible && styles.isVisible
   return (
     <main className={styles.main}>
