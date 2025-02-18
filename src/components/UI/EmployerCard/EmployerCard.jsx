@@ -88,7 +88,7 @@ const EmployerCard = (props) => {
           />
           <p className={styles.card__data__title}>
             {data.city}
-            {data.remote_is_available ? ', можно удалённо' : ''}
+            {data.remote_is_available ? 'Vожно удалённо' : ''}
           </p>
         </div>
         <div className={styles.card__data__exp}>

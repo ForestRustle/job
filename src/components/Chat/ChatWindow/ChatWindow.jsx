@@ -140,8 +140,6 @@ const ChatWindow = ({ isMobile, isAsideVisible, onGoBack }) => {
         }
 
         const apiFormData = new FormData();
-
-        // Попробуем отправить как строковые значения
         apiFormData.append('chat.resume', currentChat.resume.toString());
         apiFormData.append('chat.vacancy', currentChat.vacancy.toString());
         // Альтернативный вариант - отправить как один JSON-строку

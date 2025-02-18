@@ -31,7 +31,7 @@ export default function EmployerVacancy() {
 
   const isLoading = useSelector((state) => state.vacancies.isLoading);
   const vacancy_ids = useSelector(
-    (state) => state.accountUser.employer.vacancy_ids
+    (state) => state.accountUser.aboutEmployer.vacancy_ids
   );
   const [employerVacancies, setEmployerVacancies] = useState([]);
   const [loading, setLoading] = useState(true);
