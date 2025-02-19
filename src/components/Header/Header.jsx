@@ -23,6 +23,7 @@ import ModalSignUp from '../modals/ModalSignUp/ModalSignUp';
 import styles from './Header.module.scss';
 import { setCurrentId } from '@/store/favPageSlice';
 import LoginNotification from '../UI/LoginNotification/LoginNotification';
+import { cleanAccountUser } from '@/store/API/accountUserSlice';
 
 const Header = () => {
   const dispatch = useDispatch();
@@ -237,6 +238,7 @@ const Header = () => {
                 Cookies.remove('access_token');
                 Cookies.remove('refresh_token');
                 Cookies.remove('user_mode');
+                dispatch(cleanAccountUser());
                 dispatch(disableAutorization());
               }}
             >

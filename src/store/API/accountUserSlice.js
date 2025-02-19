@@ -92,6 +92,44 @@ export const getEmployerData = createAsyncThunk(
     }
   }
 );
+export const getEmployerDataForApplicant = createAsyncThunk(
+  'accountUser/getEmployerDataForApplicant',
+  async (user_id, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
+    try {
+      const response = await fetch(`${path}/employer/${user_id}/`, {
+        headers: {
+          'Content-Type': 'application/json',
+          ...(useCookie('access_token')
+            ? { Authorization: `Bearer ${useCookie('access_token')}` }
+            : {}),
+        },
+      });
+      console.log('Response status:', response.status);
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        const errorObject = JSON.parse(errorText);
+        console.log('Error response:', errorObject);
+        return thunkAPI.rejectWithValue(errorObject);
+      }
+
+      const employerData = await response.json();
+      if (employerData.tux_number) {
+        employerData.tux_number = useFormateTaxNumber(employerData.tux_number);
+      }
+      if (employerData.user.phone) {
+        employerData.user.phone = useFormatePhone(employerData.user.phone);
+      }
+      return employerData;
+    } catch (error) {
+      console.error('Get data error:', error);
+      return thunkAPI.rejectWithValue({ message: error.message });
+    }
+  }
+);
 //! patch
 export const patchApplicantData = createAsyncThunk(
   'accountUser/patchApplicantData',
@@ -415,6 +453,19 @@ const initialState = {
     },
     vacancy_ids: [],
   },
+  aboutEmployer: {
+    company_name: null,
+    tux_number: null,
+    logo: null,
+    legal_address: null,
+    url: null,
+    description: null,
+    user: {
+      email: null,
+      phone: null,
+    },
+    vacancy_ids: [],
+  },
   isLoading: false,
   responseErrors: [],
 };
@@ -479,6 +530,20 @@ const accountUserSlice = createSlice({
       state.employer = action.payload;
     });
     builder.addCase(getEmployerData.rejected, (state, action) => {
+      state.responseErrors = [];
+      state.responseErrors.push(action.payload);
+      state.isLoading = false;
+      console.log('Fail to get user data');
+    });
+    builder.addCase(getEmployerDataForApplicant.pending, (state, action) => {
+      state.isLoading = true;
+    });
+    builder.addCase(getEmployerDataForApplicant.fulfilled, (state, action) => {
+      state.responseErrors = [];
+      state.isLoading = false;
+      state.aboutEmployer = action.payload;
+    });
+    builder.addCase(getEmployerDataForApplicant.rejected, (state, action) => {
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;

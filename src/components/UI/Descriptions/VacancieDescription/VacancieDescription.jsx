@@ -21,7 +21,10 @@ import {
   linkHrefVacancies,
   linkHrefVacanciesFilter,
 } from '@/Links';
-import { getEmployerData } from '@/store/API/accountUserSlice';
+import {
+  getEmployerData,
+  getEmployerDataForApplicant,
+} from '@/store/API/accountUserSlice';
 import Link from 'next/link';
 import parse from 'html-react-parser';
 import { parseText } from '@/hooks/useDivideIntoParagraphs';
@@ -105,7 +108,7 @@ const VacancieDescription = () => {
               className={styles.title__logo}
               onClick={(e) => {
                 e.preventDefault();
-                dispatch(getEmployerData(data.employer.user));
+                dispatch(getEmployerDataForApplicant(data.employer.user));
                 router.push(linkHrefApplicantAboutEmployer);
               }}
             >

@@ -8,7 +8,7 @@ import { parseText } from '@/hooks/useDivideIntoParagraphs';
 import LoadingSpinner from '../UI/LoadingSpinner/LoadingSpinner';
 
 const AboutEmployerFromChat = () => {
-  const employerData = useSelector((state) => state.accountUser.employer);
+  const employerData = useSelector((state) => state.accountUser.aboutEmployer);
   const isLoading = useSelector((state) => state.accountUser.isLoading);
   const navigation = useSelector(({ navigation }) => navigation.backPage);
   const router = useRouter();
