@@ -246,32 +246,36 @@
   }
 }
 
-
-
-
-
 /* Стили для фильтра зарплаты */
 .salaryFilter {
   display: flex;
   flex-direction: column;
+  max-width: 270px;
+  width: 100%;
 }
 
-.salaryFilter label {
-  margin-bottom: 8px;
+.inputContainer {
+  display: flex;
+  align-items: center;
+  position: relative;
+  gap: 12px;
+  background-color: rgba(244, 247, 255, 1);
+  width: 270px;
+  height: 46px;
+  padding: 13.5px 16px;
+  border-radius: 10px;
+  color: rgba(127, 127, 127, 1);
 }
 
 .salaryFilter input {
   background-color: rgba(244, 247, 255, 1);
-  width: 270px;
-  height: 46px;
-  padding: 8px 16px;
-  gap: 12px;
-  border-radius: 10px;
   font-size: 16px;
   font-weight: 400;
   line-height: 19.2px;
   text-align: left;
   border: none;
+  outline: none;
+  color: rgba(19, 19, 21, 1);
 }
 
 .applyButtonSal {

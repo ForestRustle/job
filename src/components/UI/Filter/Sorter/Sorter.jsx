@@ -540,62 +540,90 @@ const Sorter = (props) => {
                     onClick={(e) => e.stopPropagation()}
                   >
                     {filter === 'Зарплата' && (
-                      <div className={styles.salaryFilter}>
-                        <label>
-                          <input
-                            type="text"
-                            placeholder="от, ₽"
-                            value={selectedFilters.salaryFrom || ''}
-                            onChange={handleSalaryChange}
-                          />
-                        </label>
-                        <button
-                          onClick={() => {
-                            applyFilter('Зарплата', selectedFilters.salaryFrom);
-                            const salary = selectedFilters.salaryFrom.replace(
-                              ' ',
-                              ''
-                            );
-                            Boolean(selectedFilters.salaryFrom)
-                              ? dispatch(
-                                  updateFilterState({
-                                    page: 'filterParams',
-                                    key: 'salary_from',
-                                    data: salary,
-                                  })
-                                )
-                              : dispatch(
-                                  updateFilterState({
-                                    page: 'filterParams',
-                                    key: 'salary_from',
-                                    data: '',
-                                  })
-                                );
-                          }}
-                          className={styles.applyButtonSal}
-                        >
-                          Применить
-                        </button>
-                      </div>
+                        <div className={styles.salaryFilter}>
+                          <label className={styles.inputContainer}>
+                              {selectedFilters.salaryFrom ? 'от' : 'от, ₽'}
+                            <input
+                                type="text"
+                                value={selectedFilters.salaryFrom || ''}
+                                onChange={handleSalaryChange}
+                                placeholder=""
+                            />
+                          </label>
+                          <button
+                              onClick={() => {
+                                applyFilter('Зарплата', selectedFilters.salaryFrom);
+                                const salary = selectedFilters.salaryFrom.replace(' ', '');
+                                Boolean(selectedFilters.salaryFrom)
+                                    ? dispatch(updateFilterState({
+                                      page: 'filterParams',
+                                      key: 'salary_from',
+                                      data: salary
+                                    }))
+                                    : dispatch(updateFilterState({page: 'filterParams', key: 'salary_from', data: ''}));
+                              }}
+                              className={styles.applyButtonSal}
+                          >
+                            Применить
+                          </button>
+                        {/*</div>*/}
+                        {/*<div className={styles.salaryFilter}>*/}
+                        {/*  <label>*/}
+                        {/*    <input*/}
+                        {/*      type="text"*/}
+                        {/*      placeholder="от, ₽"*/}
+                        {/*      value={selectedFilters.salaryFrom || ''}*/}
+                        {/*      onChange={handleSalaryChange}*/}
+                        {/*    />*/}
+                        {/*  </label>*/}
+                        {/*  <button*/}
+                        {/*    onClick={() => {*/}
+                        {/*      applyFilter('Зарплата', selectedFilters.salaryFrom);*/}
+                        {/*      const salary = selectedFilters.salaryFrom.replace(*/}
+                        {/*        ' ',*/}
+                        {/*        ''*/}
+                        {/*      );*/}
+                        {/*      Boolean(selectedFilters.salaryFrom)*/}
+                        {/*        ? dispatch(*/}
+                        {/*            updateFilterState({*/}
+                        {/*              page: 'filterParams',*/}
+                        {/*              key: 'salary_from',*/}
+                        {/*              data: salary,*/}
+                        {/*            })*/}
+                        {/*          )*/}
+                        {/*        : dispatch(*/}
+                        {/*            updateFilterState({*/}
+                        {/*              page: 'filterParams',*/}
+                        {/*              key: 'salary_from',*/}
+                        {/*              data: '',*/}
+                        {/*            })*/}
+                        {/*          );*/}
+                        {/*    }}*/}
+                        {/*    className={styles.applyButtonSal}*/}
+                        {/*  >*/}
+                        {/*    Применить*/}
+                        {/*  </button>*/}
+                        {/*</div>*/}
+                        </div>
                     )}
                     {filter === 'Опыт' && (
-                      <div className={styles.experienceFilter}>
-                        <div className={styles.inputsContainer}>
-                          <label>
-                            <input
-                              type="number"
-                              placeholder="от"
-                              value={selectedFilters.experienceFrom || ''}
-                              onChange={(e) => {
-                                const value = parseInt(e.target.value, 10);
-                                if (value >= 0 && value <= 99) {
-                                  setSelectedFilters((prev) => ({
-                                    ...prev,
-                                    experienceFrom: value,
-                                  }));
-                                }
-                              }}
-                              className={styles.numberInput}
+                        <div className={styles.experienceFilter}>
+                          <div className={styles.inputsContainer}>
+                            <label>
+                              <input
+                                  type="number"
+                                  placeholder="от"
+                                  value={selectedFilters.experienceFrom || ''}
+                                  onChange={(e) => {
+                                    const value = parseInt(e.target.value, 10);
+                                    if (value >= 0 && value <= 99) {
+                                      setSelectedFilters((prev) => ({
+                                        ...prev,
+                                        experienceFrom: value,
+                                      }));
+                                    }
+                                  }}
+                                  className={styles.numberInput}
                               min="0"
                               max="99"
                             />
