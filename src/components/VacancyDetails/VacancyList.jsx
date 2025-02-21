@@ -5,7 +5,7 @@ import { setIsPatch } from "@/store/CompanyVacanciesSlice";
 import Link from "next/link";
 import { useDispatch } from "react-redux";
 
-const VacancyList = ({ vacancies, onVacancySelect, selectedVacancy }) => {
+const VacancyList = ({ vacancies, onVacancySelect, selectedVacancy, onOptionClick }) => {
   const dispatch = useDispatch();
   // const formatSalary = (from, to) => {
   //   if (from && to) {
@@ -43,6 +43,8 @@ const VacancyList = ({ vacancies, onVacancySelect, selectedVacancy }) => {
   const hendleRedact = (id, e) => {
     e.stopPropagation();
     dispatch(getVacancyForEmployer(id));
+    
+    
   };
   // Сортируем вакансии так, чтобы выбранная была первой
   const sortedVacancies = [...vacancies].sort((a, b) => {
@@ -73,7 +75,10 @@ const VacancyList = ({ vacancies, onVacancySelect, selectedVacancy }) => {
           className={`${styles.vacancyItem} ${
             selectedVacancy?.id === vacancy.id ? styles.active : ""
           }`}
-          onClick={() => onVacancySelect(vacancy)}
+          onClick={() => {
+            onVacancySelect(vacancy);
+            if (onOptionClick) onOptionClick();
+          }}
         >
           <h3 className={styles.vacancy_title}>{vacancy.position}</h3>
           <div className={styles.box}>
