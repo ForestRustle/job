@@ -66,8 +66,12 @@
           background: white;
           border-radius: 0.375rem;
           padding: 28px 32px;
+          box-sizing: border-box;
           margin-top: 0.5rem;
           box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .dropdownSelect {
+          padding: 16px 0;
         }
       }
     }
@@ -178,15 +182,11 @@
   }
 }
 
-
-
-
-
-
 // Чекбоксы 
 .checkboxFilter {
   display: flex;
   flex-direction: column;
+  width: 334px;
   gap: 8px;
   background-color: rgba(255, 255, 255, 1);
 
@@ -195,7 +195,7 @@
     align-items: center;
     cursor: pointer;
     position: relative;
-    padding: 12px 2px;
+    padding: 12px 32px;
     border-radius: 8px;
     transition: background-color 0.3s;
 
@@ -233,7 +233,7 @@
     }
 
     .checkboxText {
-      margin-left: 44px; 
+      margin-left: 32px;
       color: #131315; // $colorText
       font-size: 16px;
       font-weight: 400;
@@ -316,34 +316,47 @@
 .experienceFilter .inputsContainer {
   display: flex;
   flex-direction: row; 
-  gap: 10px; 
-  align-items: center; 
+  gap: 20px;
+  align-items: center;
 }
 
-.experienceFilter label {
+.labelContentExp {
   display: flex;
-  flex-direction: column;
-  width: 100%; 
+  align-items: center;
+  position: relative;
+  background-color: rgba(244, 247, 255, 1);
+  width: 125px;
+  height: 46px;
+  padding: 13.5px 16px;
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+.spanLabelExp {
+  position: absolute;
+  color: rgba(127, 127, 127, 1);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 19.2px;
 }
 
 .experienceFilter input {
   background-color: rgba(244, 247, 255, 1);
-  padding: 8px 16px;
-  gap: 12px;
-  border-radius: 10px;
   font-size: 16px;
   font-weight: 400;
   line-height: 19.2px;
   text-align: left;
   border: none;
-  height: 46px;
+  outline: none;
+  padding-left: 30px;
+  color: rgba(19, 19, 21, 1);
 }
 
 /* Стили для плейсхолдера */
-.experienceFilter .numberInput::placeholder {
-  color: rgba(127, 127, 127, 1); 
-  font-size: 16px; 
-}
+//.experienceFilter .numberInput::placeholder {
+//  color: rgba(127, 127, 127, 1);
+//  font-size: 16px;
+//}
 
 .applyButtonExp {
   background-color: rgba(92, 117, 206, 1);

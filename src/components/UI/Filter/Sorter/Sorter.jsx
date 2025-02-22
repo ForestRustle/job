@@ -535,256 +535,267 @@ const Sorter = (props) => {
                   {getFilterLabel(filter)}
                 </button>
                 {showFilter === filter && (
-                  <div
-                    className={styles.dropdown}
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    {filter === 'Зарплата' && (
-                        <div className={styles.salaryFilter}>
-                          <label className={styles.inputContainer}>
-                              {selectedFilters.salaryFrom ? 'от' : 'от, ₽'}
-                            <input
-                                type="text"
-                                value={selectedFilters.salaryFrom || ''}
-                                onChange={handleSalaryChange}
-                                placeholder=""
-                            />
-                          </label>
-                          <button
-                              onClick={() => {
-                                applyFilter('Зарплата', selectedFilters.salaryFrom);
-                                const salary = selectedFilters.salaryFrom.replace(' ', '');
-                                Boolean(selectedFilters.salaryFrom)
-                                    ? dispatch(updateFilterState({
-                                      page: 'filterParams',
-                                      key: 'salary_from',
-                                      data: salary
-                                    }))
-                                    : dispatch(updateFilterState({page: 'filterParams', key: 'salary_from', data: ''}));
-                              }}
-                              className={styles.applyButtonSal}
-                          >
-                            Применить
-                          </button>
-                        {/*</div>*/}
-                        {/*<div className={styles.salaryFilter}>*/}
-                        {/*  <label>*/}
-                        {/*    <input*/}
-                        {/*      type="text"*/}
-                        {/*      placeholder="от, ₽"*/}
-                        {/*      value={selectedFilters.salaryFrom || ''}*/}
-                        {/*      onChange={handleSalaryChange}*/}
-                        {/*    />*/}
-                        {/*  </label>*/}
-                        {/*  <button*/}
-                        {/*    onClick={() => {*/}
-                        {/*      applyFilter('Зарплата', selectedFilters.salaryFrom);*/}
-                        {/*      const salary = selectedFilters.salaryFrom.replace(*/}
-                        {/*        ' ',*/}
-                        {/*        ''*/}
-                        {/*      );*/}
-                        {/*      Boolean(selectedFilters.salaryFrom)*/}
-                        {/*        ? dispatch(*/}
-                        {/*            updateFilterState({*/}
-                        {/*              page: 'filterParams',*/}
-                        {/*              key: 'salary_from',*/}
-                        {/*              data: salary,*/}
-                        {/*            })*/}
-                        {/*          )*/}
-                        {/*        : dispatch(*/}
-                        {/*            updateFilterState({*/}
-                        {/*              page: 'filterParams',*/}
-                        {/*              key: 'salary_from',*/}
-                        {/*              data: '',*/}
-                        {/*            })*/}
-                        {/*          );*/}
-                        {/*    }}*/}
-                        {/*    className={styles.applyButtonSal}*/}
-                        {/*  >*/}
-                        {/*    Применить*/}
-                        {/*  </button>*/}
-                        {/*</div>*/}
-                        </div>
-                    )}
-                    {filter === 'Опыт' && (
-                        <div className={styles.experienceFilter}>
-                          <div className={styles.inputsContainer}>
-                            <label>
-                              <input
-                                  type="number"
-                                  placeholder="от"
-                                  value={selectedFilters.experienceFrom || ''}
-                                  onChange={(e) => {
-                                    const value = parseInt(e.target.value, 10);
-                                    if (value >= 0 && value <= 99) {
-                                      setSelectedFilters((prev) => ({
-                                        ...prev,
-                                        experienceFrom: value,
-                                      }));
-                                    }
+                    <>
+                      <div
+                          className={styles.dropdown}
+                          onClick={(e) => e.stopPropagation()}>
+                        {filter === 'Зарплата' && (
+                            <div className={styles.salaryFilter}>
+                              <label className={styles.inputContainer}>
+                                {selectedFilters.salaryFrom ? 'от' : 'от, ₽'}
+                                <input
+                                    type="text"
+                                    value={selectedFilters.salaryFrom || ''}
+                                    onChange={handleSalaryChange}
+                                    placeholder=""
+                                />
+                              </label>
+                              <button
+                                  onClick={() => {
+                                    applyFilter('Зарплата', selectedFilters.salaryFrom);
+                                    const salary = selectedFilters.salaryFrom.replace(' ', '');
+                                    Boolean(selectedFilters.salaryFrom)
+                                        ? dispatch(updateFilterState({
+                                          page: 'filterParams',
+                                          key: 'salary_from',
+                                          data: salary
+                                        }))
+                                        : dispatch(updateFilterState({
+                                          page: 'filterParams',
+                                          key: 'salary_from',
+                                          data: ''
+                                        }));
                                   }}
-                                  className={styles.numberInput}
-                              min="0"
-                              max="99"
-                            />
-                          </label>
-                          <label>
-                            <input
-                              type="number"
-                              placeholder="до, лет"
-                              value={selectedFilters.experienceTo || ''}
-                              onChange={(e) => {
-                                const value = parseInt(e.target.value, 10);
-                                if (value >= 0 && value <= 99) {
-                                  setSelectedFilters((prev) => ({
-                                    ...prev,
-                                    experienceTo: value,
-                                  }));
-                                }
-                              }}
-                              className={styles.numberInput}
-                              min="0"
-                              max="99"
-                            />
-                          </label>
-                        </div>
-                        <button
-                          onClick={() => {
-                            applyFilter('Опыт', {
-                              from: selectedFilters.experienceFrom,
-                              to: selectedFilters.experienceTo,
-                            });
-                            Boolean(selectedFilters.experienceTo)
-                              ? dispatch(
-                                  updateFilterExperienceState({
-                                    key: 'experience_to',
-                                    data: selectedFilters.experienceTo,
-                                  })
-                                )
-                              : dispatch(
-                                  updateFilterExperienceState({
-                                    key: 'experience_to',
-                                    data: '',
-                                  })
-                                );
-                            Boolean(selectedFilters.experienceFrom)
-                              ? dispatch(
-                                  updateFilterExperienceState({
-                                    key: 'experience_from',
-                                    data: selectedFilters.experienceFrom,
-                                  })
-                                )
-                              : dispatch(
-                                  updateFilterExperienceState({
-                                    key: 'experience_from',
-                                    data: '',
-                                  })
-                                );
-                          }}
-                          className={styles.applyButtonExp}
-                        >
-                          Применить
-                        </button>
-                      </div>
-                    )}
-                    {filter === 'Формат' && (
-                      <div className={styles.checkboxFilter}>
-                        {formatOptions.map((option) => (
-                          <label key={option} className={styles.checkboxLabel}>
-                            <input
-                              type="checkbox"
-                              checked={
-                                selectedFilters.format?.includes(option) ||
-                                false
-                              }
-                              onChange={() => {
-                                setSelectedFilters((prev) => ({
-                                  ...prev,
-                                  format: prev.format?.includes(option)
-                                    ? prev.format.filter(
-                                        (opt) => opt !== option
-                                      )
-                                    : [...(prev.format || []), option],
-                                }));
-                              }}
-                            />
-                            <span className={styles.checkboxText}>
+                                  className={styles.applyButtonSal}
+                              >Применить
+                              </button>
+                              {/*</div>*/}
+                              {/*<div className={styles.salaryFilter}>*/}
+                              {/*  <label>*/}
+                              {/*    <input*/}
+                              {/*      type="text"*/}
+                              {/*      placeholder="от, ₽"*/}
+                              {/*      value={selectedFilters.salaryFrom || ''}*/}
+                              {/*      onChange={handleSalaryChange}*/}
+                              {/*    />*/}
+                              {/*  </label>*/}
+                              {/*  <button*/}
+                              {/*    onClick={() => {*/}
+                              {/*      applyFilter('Зарплата', selectedFilters.salaryFrom);*/}
+                              {/*      const salary = selectedFilters.salaryFrom.replace(*/}
+                              {/*        ' ',*/}
+                              {/*        ''*/}
+                              {/*      );*/}
+                              {/*      Boolean(selectedFilters.salaryFrom)*/}
+                              {/*        ? dispatch(*/}
+                              {/*            updateFilterState({*/}
+                              {/*              page: 'filterParams',*/}
+                              {/*              key: 'salary_from',*/}
+                              {/*              data: salary,*/}
+                              {/*            })*/}
+                              {/*          )*/}
+                              {/*        : dispatch(*/}
+                              {/*            updateFilterState({*/}
+                              {/*              page: 'filterParams',*/}
+                              {/*              key: 'salary_from',*/}
+                              {/*              data: '',*/}
+                              {/*            })*/}
+                              {/*          );*/}
+                              {/*    }}*/}
+                              {/*    className={styles.applyButtonSal}*/}
+                              {/*  >*/}
+                              {/*    Применить*/}
+                              {/*  </button>*/}
+                              {/*</div>*/}
+                            </div>
+                        )}
+                        {filter === 'Опыт' && (
+                            <div className={styles.experienceFilter}>
+                              <div className={styles.inputsContainer}>
+                                <label className={styles.labelContentExp}>
+                              <span className={styles.spanLabelExp}>
+                                {selectedFilters.experienceFrom ? 'до' : 'до, лет'}
+                              </span>
+                                  <input
+                                      type="number"
+                                      placeholder=""
+                                      value={selectedFilters.experienceFrom || ''}
+                                      onChange={(e) => {
+                                        const value = parseInt(e.target.value, 10);
+                                        if (value >= 0 && value <= 99) {
+                                          setSelectedFilters((prev) => ({
+                                            ...prev,
+                                            experienceFrom: value,
+                                          }));
+                                        }
+                                      }}
+                                      min="0"
+                                      max="99"
+                                  />
+                                </label>
+                                <label className={styles.labelContentExp}>
+                            <span className={styles.spanLabelExp}>
+                            {selectedFilters.experienceTo ? 'до' : 'до, лет'}
+                            </span>
+                                  <input
+                                      type="number"
+                                      placeholder=""
+                                      value={selectedFilters.experienceTo || ''}
+                                      onChange={(e) => {
+                                        const value = parseInt(e.target.value, 10);
+                                        if (value >= 0 && value <= 99) {
+                                          setSelectedFilters((prev) => ({
+                                            ...prev,
+                                            experienceTo: value,
+                                          }));
+                                        }
+                                      }}
+                                      min="0"
+                                      max="99"
+                                  />
+                                </label>
+                              </div>
+                              <button
+                                  onClick={() => {
+                                    applyFilter('Опыт', {
+                                      from: selectedFilters.experienceFrom,
+                                      to: selectedFilters.experienceTo,
+                                    });
+                                    Boolean(selectedFilters.experienceTo)
+                                        ? dispatch(
+                                            updateFilterExperienceState({
+                                              key: 'experience_to',
+                                              data: selectedFilters.experienceTo,
+                                            })
+                                        )
+                                        : dispatch(
+                                            updateFilterExperienceState({
+                                              key: 'experience_to',
+                                              data: '',
+                                            })
+                                        );
+                                    Boolean(selectedFilters.experienceFrom)
+                                        ? dispatch(
+                                            updateFilterExperienceState({
+                                              key: 'experience_from',
+                                              data: selectedFilters.experienceFrom,
+                                            })
+                                        )
+                                        : dispatch(
+                                            updateFilterExperienceState({
+                                              key: 'experience_from',
+                                              data: '',
+                                            })
+                                        );
+                                  }}
+                                  className={styles.applyButtonExp}
+                              >
+                                Применить
+                              </button>
+                            </div>
+                        )}</div>
+                      <div
+                          className={styles.dropdown + ' ' + styles.dropdownSelect}
+                          onClick={(e) => e.stopPropagation()}>
+                        {filter === 'Формат' && (
+                            <div className={styles.checkboxFilter}>
+                              {formatOptions.map((option) => (
+                                  <label key={option} className={styles.checkboxLabel}>
+                                    <input
+                                        type="checkbox"
+                                        checked={
+                                            selectedFilters.format?.includes(option) ||
+                                            false
+                                        }
+                                        onChange={() => {
+                                          setSelectedFilters((prev) => ({
+                                            ...prev,
+                                            format: prev.format?.includes(option)
+                                                ? prev.format.filter(
+                                                    (opt) => opt !== option
+                                                )
+                                                : [...(prev.format || []), option],
+                                          }));
+                                        }}
+                                    />
+                                    <span className={styles.checkboxText}>
                               {option}
                             </span>
-                          </label>
-                        ))}
-                      </div>
-                    )}
-                    {filter === 'График' && (
-                      <div className={styles.checkboxFilter}>
-                        {scheduleOptions.map((option) => (
-                          <label key={option} className={styles.checkboxLabel}>
-                            <input
-                              type="checkbox"
-                              checked={
-                                selectedFilters.schedule?.includes(option) ||
-                                false
-                              }
-                              onChange={() => {
-                                setSelectedFilters((prev) => ({
-                                  ...prev,
-                                  schedule: prev.schedule?.includes(option)
-                                    ? prev.schedule.filter(
-                                        (opt) => opt !== option
-                                      )
-                                    : [...(prev.schedule || []), option],
-                                }));
-                              }}
-                            />
-                            <span className={styles.checkboxText}>
+                                  </label>
+                              ))}
+                            </div>
+                        )}
+                        {filter === 'График' && (
+                            <div className={styles.checkboxFilter}>
+                              {scheduleOptions.map((option) => (
+                                  <label key={option} className={styles.checkboxLabel}>
+                                    <input
+                                        type="checkbox"
+                                        checked={
+                                            selectedFilters.schedule?.includes(option) ||
+                                            false
+                                        }
+                                        onChange={() => {
+                                          setSelectedFilters((prev) => ({
+                                            ...prev,
+                                            schedule: prev.schedule?.includes(option)
+                                                ? prev.schedule.filter(
+                                                    (opt) => opt !== option
+                                                )
+                                                : [...(prev.schedule || []), option],
+                                          }));
+                                        }}
+                                    />
+                                    <span className={styles.checkboxText}>
                               {option}
                             </span>
-                          </label>
-                        ))}
-                      </div>
-                    )}
-                    {filter === 'Образование' && (
-                      <div className={styles.checkboxFilter}>
-                        {educationOptions.map((option) => (
-                          <label key={option} className={styles.checkboxLabel}>
-                            <input
-                              type="checkbox"
-                              checked={
-                                selectedFilters.education?.includes(option) ||
-                                false
-                              }
-                              onChange={() => {
-                                setSelectedFilters((prev) => ({
-                                  ...prev,
-                                  education: prev.education?.includes(option)
-                                    ? prev.education.filter(
-                                        (opt) => opt !== option
-                                      )
-                                    : [...(prev.education || []), option],
-                                }));
-                              }}
-                            />
-                            <span className={styles.checkboxText}>
+                                  </label>
+                              ))}
+                            </div>
+                        )}
+                        {filter === 'Образование' && (
+                            <div className={styles.checkboxFilter}>
+                              {educationOptions.map((option) => (
+                                  <label key={option} className={styles.checkboxLabel}>
+                                    <input
+                                        type="checkbox"
+                                        checked={
+                                            selectedFilters.education?.includes(option) ||
+                                            false
+                                        }
+                                        onChange={() => {
+                                          setSelectedFilters((prev) => ({
+                                            ...prev,
+                                            education: prev.education?.includes(option)
+                                                ? prev.education.filter(
+                                                    (opt) => opt !== option
+                                                )
+                                                : [...(prev.education || []), option],
+                                          }));
+                                        }}
+                                    />
+                                    <span className={styles.checkboxText}>
                               {option}
                             </span>
-                          </label>
-                        ))}
+                                  </label>
+                              ))}
+                            </div>
+                        )}
                       </div>
-                    )}
-                  </div>
+                    </>
                 )}
               </div>
             ))}
           </div>
 
           {Object.keys(selectedFilters).some((key) =>
-            Array.isArray(selectedFilters[key])
-              ? selectedFilters[key].length > 0
-              : !!selectedFilters[key]
+              Array.isArray(selectedFilters[key])
+                  ? selectedFilters[key].length > 0
+                  : !!selectedFilters[key]
           ) && (
-            <button onClick={clearFilters} className={styles.clearFilters}>
-              Сбросить фильтры
-            </button>
+              <button onClick={clearFilters} className={styles.clearFilters}>
+                Сбросить фильтры
+              </button>
           )}
         </div>
 
@@ -793,25 +804,25 @@ const Sorter = (props) => {
             <button onClick={toggleSortMenu} className={styles.sortButton}>
               {getSortLabel()}
               <img
-                src="/images/sorter/swap_vert.png"
-                alt="Sort Icon"
-                className={styles.sortIcon}
+                  src="/images/sorter/swap_vert.png"
+                  alt="Sort Icon"
+                  className={styles.sortIcon}
               />
             </button>
             {showSortMenu && (
-              <div className={styles.sortMenu}>
-                {sortingOptions.map((option) => (
-                  <button
-                    key={option.value}
-                    onClick={() => handleSort(option.value)}
-                    className={`${styles.sortOption} ${
-                      sortOption === option.value ? styles.active : ''
-                    }`}
-                  >
-                    {option.label}
-                  </button>
-                ))}
-              </div>
+                <div className={styles.sortMenu}>
+                  {sortingOptions.map((option) => (
+                      <button
+                          key={option.value}
+                          onClick={() => handleSort(option.value)}
+                          className={`${styles.sortOption} ${
+                              sortOption === option.value ? styles.active : ''
+                          }`}
+                      >
+                        {option.label}
+                      </button>
+                  ))}
+                </div>
             )}
           </div>
         </div>
