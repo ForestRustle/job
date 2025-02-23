@@ -40,6 +40,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import {
   getEmployerData,
   getApplicantData,
+  getEmployerDataForApplicant,
 } from '@/store/API/accountUserSlice';
 import { useCookie } from '@/hooks/useCookie';
 import { useUserId } from '@/hooks/useUserId';
@@ -129,7 +130,7 @@ const UserStatus = ({ isMobile, isAsideVisible, onGoBack }) => {
         {isApplicantChat && chatPartner && (
           <button
             onClick={() => {
-              dispatch(getEmployerData(currentChat.employer.uuid));
+              dispatch(getEmployerDataForApplicant(currentChat.employer.uuid));
               dispatch(backPageApplicantChat());
               router.push(linkHrefApplicantAboutEmployer);
             }}
