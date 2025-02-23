@@ -36,13 +36,6 @@ export default function ApplicantResumeFromChat() {
             </nav>
             <div className={styles.container}>
               <>
-                {/* <BackButton
-                    isMobile={isMobile}
-                    isAsideVisible={isAsideVisible}
-                    onGoBack={goBack}
-                    nameLink="Карточка резюме"
-                    customClassName="goBack_resumes"
-                  /> */}
                 <div className={styles.backBtn}>
                   <BackButton
                     isMobile={isMobile}

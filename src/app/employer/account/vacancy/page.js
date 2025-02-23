@@ -9,6 +9,8 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import styles from './page.module.scss';
+import useResponsiveLayout from '@/hooks/useResponsiveLayout';
+import BackButton from '@/components/UI/BackButton/BackButton';
 
 const VacancyPage = () => {
   const dispatch = useDispatch();
@@ -19,12 +21,30 @@ const VacancyPage = () => {
   ));
   const isPatch = useSelector((state) => state.companyVacancies.isPatch);
   const [selectedVacancy, setSelectedVacancy] = useState(null);
+
+  const { isMobile, isAsideVisible, setAsideVisible } = useResponsiveLayout();
+  
+  const goBack = () => {
+    setAsideVisible(true);
+  };
+
+  useEffect(() => {
+    const isMobile = window.matchMedia("(max-width: 580px)").matches;
+  
+    if (!isAsideVisible && isMobile) {
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+  }, [isAsideVisible]);
+  
   // // Выбираем первую карточку для отображения подробных данных при каждом обновлении списка вакансий
   //   useEffect(() => {
   //   if (vacanciesList.length > 0) {
   //     dispatch(getVacancyForEmployer(vacanciesList[0].id));
   //   }
   // }, [vacanciesList]);
+  
   useEffect(() => {
     dispatch(getVacanciesListForEmployer());
   }, [isPatch]);
@@ -41,20 +61,54 @@ const VacancyPage = () => {
           Редактировать
         </Link>
       </nav>
+      <>
+        {isMobile ? (
+          isAsideVisible ? (
+            <div className={styles.container}>
+              <aside>
+                
+                <VacancyList
+                  vacancies={vacanciesList}
+                  selectedVacancy={selectedVacancy}
+                  onVacancySelect={handleVacancySelect}
+                  onOptionClick={() => {
+                    setAsideVisible(false);
+                  }}
+                />
+              </aside>
+            </div>
+            ) : (
+              <div className={styles.container}>
+                <div className={styles.backBtn}>
+                  <BackButton
+                    isMobile={isMobile}
+                    isAsideVisible={isAsideVisible}
+                    onGoBack={goBack}
+                    nameLink="Карточка вакансии"
+                    customClassName="goBack_companyVacancies"
+                  />
+                </div>
+                <div>
+                  {selectedVacancy && <VacancyDetails vacancy={selectedVacancy} />}
+                </div>
+              </div>
+            )
+            ) : (
+              <div className={styles.container}>
+                <aside>
+                  <VacancyList
+                    vacancies={vacanciesList}
+                    selectedVacancy={selectedVacancy}
+                    onVacancySelect={handleVacancySelect}
+                  />
+                </aside>
 
-      <div className={styles.container}>
-        <aside>
-          <VacancyList
-            vacancies={vacanciesList}
-            selectedVacancy={selectedVacancy}
-            onVacancySelect={handleVacancySelect}
-          />
-        </aside>
-
-        <div>
-          {selectedVacancy && <VacancyDetails vacancy={selectedVacancy} />}
-        </div>
-      </div>
+                <div>
+                  {selectedVacancy && <VacancyDetails vacancy={selectedVacancy} />}
+                </div>
+              </div>
+            )}
+      </>
     </main>
   );
 };

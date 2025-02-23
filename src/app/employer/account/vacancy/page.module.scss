@@ -5,6 +5,9 @@
   margin: 0 100px 60px 100px;
   display: flex;
   @include flex(column, flex-start, flex-start);
+  @include _screenMobile {
+    margin: 0 20px 40px 20px;
+  }
   .nav {
     margin: 32px 0;
     display: flex;
@@ -33,5 +36,8 @@
     grid-template-columns: 31.61% 65.8%;
     gap: 32px;
     width: 100%;
+    @include _screenMobile {
+      display: block;
+    }
   }
 }

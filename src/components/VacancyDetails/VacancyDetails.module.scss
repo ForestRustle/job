@@ -1,8 +1,15 @@
+@import '@/variables';
+@import '@/template';
+
+
 .vacancyDetails {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   padding: 32px;
+  @include _screenMobile {
+    padding: 40px 0px 0px;
+  }
 
   .vacancyTitle {
     display: flex;
@@ -31,6 +38,10 @@
     color: #7f7f7f;
     gap: 3px;
     margin-bottom: 8px;
+    @include _screenMobile {
+      font-size: 16px;
+      line-height: 22.4px;
+    }
     img {
       width: 24px;
       height: 24px;
@@ -44,6 +55,10 @@
     font-size: 30px;
     font-weight: 500;
     margin-bottom: 20px;
+    @include _screenMobile {
+      font-size: 22px;
+      line-height: 26.4px;
+    }
   }
   .main_text {
     color: rgb(19, 19, 21);
@@ -51,6 +66,10 @@
     font-weight: 400;
     text-align: left;
     margin: 20px 0;
+    @include _screenMobile {
+      font-size: 16px;
+      margin: 10px 0;
+    }
   }
 
   .schedule_block {
@@ -126,6 +145,10 @@
       font-size: 18px;
       font-weight: 400;
 
+      @include _screenMobile {
+        font-size: 16px;
+      }
+
       &::before {
         content: "-";
         position: absolute;
@@ -140,6 +163,11 @@
     font-size: 18px;
     font-weight: 400;
     margin: 8px 0;
+    @include _screenMobile {
+      font-size: 16px;
+      line-height: 22.4px;
+      margin: 4px 0;
+    }
   }
   .like_button_container {
     display: flex;
