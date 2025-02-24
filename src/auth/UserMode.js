@@ -13,6 +13,7 @@ import Cookies from 'js-cookie';
 import { useCookie } from '@/hooks/useCookie';
 import { getResumeList } from '@/store/API/resumeSlice';
 import { switchToFalseKeys } from '@/store/API/autorizationAndRegistrationSlice';
+import { getChat } from '@/store/API/chatsSlice';
 
 const UserMode = () => {
   const router = useRouter();
@@ -66,6 +67,7 @@ const UserMode = () => {
       dispatch(switchToEmployer());
       dispatch(switchToAutorization());
     }
+    dispatch(getChat());
   }, [userData.applicant.user.email, userData.employer.user.email, user_id]);
 
   useEffect(() => {

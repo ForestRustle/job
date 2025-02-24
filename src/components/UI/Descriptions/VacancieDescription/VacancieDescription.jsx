@@ -36,6 +36,8 @@ import {
   backPageSearchVacancy,
   updateNavToBackPage,
 } from '@/store/navigationSlice';
+import { getChatMessages } from '@/store/API/chatsSlice';
+import { setCurrentChat } from '@/store/chatsSlice';
 
 const VacancieDescription = () => {
   const dispatch = useDispatch();
@@ -92,6 +94,23 @@ const VacancieDescription = () => {
       dispatch(postVacancyToApplicantFavorite(id));
       dispatch(setIsRender());
     }
+  };
+
+  // переход в чат
+  const currentChatsList = useSelector((state) => state.chats.chats);
+  const [currentChatId, setCurrentChatId] = useState(null);
+
+  useEffect(() => {
+    let chat = currentChatsList.filter((el) => el.vacancy === data.id);
+    if (chat[chat.length - 1]) {
+      dispatch(setCurrentChat(chat[chat.length - 1]));
+      console.log(chat, currentChatsList, data.id);
+      setCurrentChatId(chat[chat.length - 1].id);
+    }
+  }, [data.id]);
+
+  const handleChat = () => {
+    dispatch(getChatMessages(currentChatId));
   };
 
   const hendleReaction = (id) => {
@@ -197,14 +216,14 @@ const VacancieDescription = () => {
               <div className={styles.card__info__bottom__btnblock}>
                 <button
                   className={styles.card__info__bottom__btnblock__btn}
-                  // onClick={() => setCurrentChat(chat.id)}
+                  onClick={handleChat}
                 >
-                  <a
+                  <Link
                     className={styles.card__info__bottom__btnblock__btn}
                     href={linkHrefApplicantChat}
                   >
                     Перейти в чат
-                  </a>
+                  </Link>
                 </button>
                 <button
                   className={styles.card__info__bottom__btnblock__like}

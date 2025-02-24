@@ -186,14 +186,14 @@
         }
         .card__info__bottom__reaction__txt {
           width: 100%;
-          max-width: 230px;
+          // max-width: 230px;
           height: 19px;
           @include font(16px, $colorTextMessage, 500);
           line-height: 19.2px;
           text-align: left;
           @include _screenMobile {
             width: 100%;
-            max-width: 213px;
+            // max-width: 213px;
             height: 24px;
             font-size: 16px;
             line-height: 19.2px;
