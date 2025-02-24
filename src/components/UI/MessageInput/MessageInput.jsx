@@ -135,6 +135,8 @@ const MessageInput = ({ onSend }) => {
     'application/pdf',
     'image/jpeg',
     'image/jpg',
+    'image/png',
+    'image/x-png',
     'application/msword',
     'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
   ];
@@ -151,7 +153,7 @@ const MessageInput = ({ onSend }) => {
       }
 
       if (!allowedTypes.includes(selectedFile.type)) {
-        setError('Разрешены только файлы форматов PDF, JPG, DOC или DOCX');
+        setError('Разрешены только файлы форматов PDF, PNG, JPG, DOC или DOCX');
         return;
       }
 
@@ -283,7 +285,7 @@ const MessageInput = ({ onSend }) => {
         ref={fileInputRef}
         onChange={handleFileChange}
         className={styles.fileInput}
-        accept=".pdf,.jpg,.jpeg,.doc,.docx"
+        accept=".pdf,.jpg,.jpeg,.doc,.docx,.png"
         hidden
       />
     </div>

@@ -54,7 +54,7 @@ const Message = ({ message, isOwnMessage }) => {
   const userMode = useCookie('user_mode');
   const file = message.file;
   const getFileName = (fileUrl) => {
-    return fileUrl?.split('/').pop();
+    return decodeURIComponent(fileUrl?.split('/').pop());
   };
   const avatarApplicant = currentChat.applicant.photo
     ? `${path}${currentChat.applicant.photo}`
@@ -85,7 +85,7 @@ const Message = ({ message, isOwnMessage }) => {
   // console.log('isOwnMessage:', isOwnMessage);
   // console.log('Avatar:', avatar);
 
-  return (
+  return !file && !message.text ? null : (
     <div
       className={`${styles.message} ${
         isOwnMessage ? styles.myMessage : styles.otherMessage

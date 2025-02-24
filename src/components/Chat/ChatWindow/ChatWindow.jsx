@@ -130,12 +130,16 @@ const ChatWindow = ({ isMobile, isAsideVisible, onGoBack }) => {
           'application/pdf',
           'image/jpeg',
           'image/jpg',
+          'image/png',
+          'image/x-png',
           'application/msword',
           'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
         ];
 
         if (!allowedTypes.includes(file.type)) {
-          setError('Разрешены только файлы форматов PDF, JPG, DOC или DOCX');
+          setError(
+            'Разрешены только файлы форматов PDF, PNG, JPG, DOC или DOCX'
+          );
           return;
         }
 
