@@ -27,6 +27,11 @@ export default function SearchResume() {
     dispatch(getReactionList());
     // dispatch(getResumeDetailById(currentCardId));
   }, []);
+  useEffect(() => {
+    dispatch(getResumeList({}));
+    dispatch(getReactionList());
+    // dispatch(getResumeDetailById(currentCardId));
+  }, [useCookie('user_mode')]);
 
   const { isAsideVisible, setAsideVisible, isMobile } = useResponsiveLayout();
   const visibleMobileFilter = useSelector(
