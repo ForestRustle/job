@@ -10,6 +10,7 @@
   width: 100%;
   @include _screenMobile {
     align-items: center;
+    margin-top: 10px;
   }
   
   .vacancyItem {
