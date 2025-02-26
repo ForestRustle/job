@@ -8,7 +8,8 @@
   justify-content: flex-start;
   padding: 32px;
   @include _screenMobile {
-    padding: 40px 0px 0px;
+    padding: 50px 0px 0px;
+    margin: 0px 20px;
   }
 
   .vacancyTitle {

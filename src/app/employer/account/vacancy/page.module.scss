@@ -6,13 +6,17 @@
   display: flex;
   @include flex(column, flex-start, flex-start);
   @include _screenMobile {
-    margin: 0 20px 40px 20px;
+    //margin: 0 20px 40px 20px;
+    margin: 0;
   }
   .nav {
     margin: 32px 0;
     display: flex;
     @include flex(row, space-between, center);
     width: 100%;
+    @include _screenMobile {
+      margin: 32px 0px;
+    }
     .nav__btn {
       @include font(16px, $colorLinkBtn, 400);
       border: none;
@@ -38,6 +42,8 @@
     width: 100%;
     @include _screenMobile {
       display: block;
+      background-color: $colorBackgroundForm;
+      
     }
   }
 }
