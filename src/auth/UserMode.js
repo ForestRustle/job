@@ -67,7 +67,6 @@ const UserMode = () => {
       dispatch(switchToEmployer());
       dispatch(switchToAutorization());
     }
-    dispatch(getChat());
   }, [userData.applicant.user.email, userData.employer.user.email, user_id]);
 
   useEffect(() => {

@@ -19,7 +19,7 @@ import { setIdForReaction } from '@/store/favPageSlice';
 import { linkHrefEmployerChat } from '@/Links';
 import { parseText } from '@/hooks/useDivideIntoParagraphs';
 import Link from 'next/link';
-import { getChatMessages } from '@/store/API/chatsSlice';
+import { getChat, getChatMessages } from '@/store/API/chatsSlice';
 import { useRouter } from 'next/navigation';
 import { setCurrentChat } from '@/store/chatsSlice';
 
@@ -68,7 +68,11 @@ const ResumeDescription = () => {
       console.log(chat, currentChatsList, data.id);
       setCurrentChatId(chat[chat.length - 1].id);
     }
-  }, [data.id]);
+  }, [data.id, currentChatsList]);
+
+  useEffect(() => {
+    dispatch(getChat());
+  }, [isReaction]);
 
   const handleChat = () => {
     dispatch(getChatMessages(currentChatId));

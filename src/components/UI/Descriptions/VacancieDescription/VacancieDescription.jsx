@@ -36,7 +36,7 @@ import {
   backPageSearchVacancy,
   updateNavToBackPage,
 } from '@/store/navigationSlice';
-import { getChatMessages } from '@/store/API/chatsSlice';
+import { getChat, getChatMessages } from '@/store/API/chatsSlice';
 import { setCurrentChat } from '@/store/chatsSlice';
 
 const VacancieDescription = () => {
@@ -107,7 +107,11 @@ const VacancieDescription = () => {
       console.log(chat, currentChatsList, data.id);
       setCurrentChatId(chat[chat.length - 1].id);
     }
-  }, [data.id]);
+  }, [data.id, currentChatsList]);
+
+  useEffect(() => {
+    dispatch(getChat());
+  }, [isReaction]);
 
   const handleChat = () => {
     dispatch(getChatMessages(currentChatId));
