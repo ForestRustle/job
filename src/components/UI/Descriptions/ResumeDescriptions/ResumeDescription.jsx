@@ -18,9 +18,14 @@ import {
 import { setIdForReaction } from '@/store/favPageSlice';
 import { linkHrefEmployerChat } from '@/Links';
 import { parseText } from '@/hooks/useDivideIntoParagraphs';
+import Link from 'next/link';
+import { getChat, getChatMessages } from '@/store/API/chatsSlice';
+import { useRouter } from 'next/navigation';
+import { setCurrentChat } from '@/store/chatsSlice';
 
 const ResumeDescription = () => {
   const dispatch = useDispatch();
+  const router = useRouter();
   const [showResponseModalAccount, setShowResponseModalAccount] =
     useState(false);
   const reactionList = useSelector((state) => state.reaction.reactionList);
@@ -32,17 +37,47 @@ const ResumeDescription = () => {
   // });
   // const userResumeId = userData.resume_ids[0];
   const currentCardId = useSelector((state) => state.resumeCard.currentId);
+
   // const isReaction = Boolean(reactionList.find((el) => el.resume === data.id));
   //  const IsInvited = Boolean(reactionList.find(el => el.vacancy === userResumeId));
   const [isReaction, setIsReaction] = useState(
     Boolean(reactionList.find((el) => el.resume === data.id))
     // false
   );
+  const [isReactionByOtherSide, setIsReactionByOtherSide] = useState(
+    Boolean(
+      reactionList.find(
+        (el) => el.resume === data.id && el.reaction_to_vacancy === 0
+      )
+    )
+    // false
+  );
+
   useEffect(() => {
     // console.log(isReaction, 'карта', reactionList.length > 0);
     setIsReaction(Boolean(reactionList.find((el) => el.resume === data.id)));
   }, [currentCardId, dispatch, reactionList]);
 
+  // переход в чат
+  const currentChatsList = useSelector((state) => state.chats.chats);
+  const [currentChatId, setCurrentChatId] = useState(null);
+  useEffect(() => {
+    let chat = currentChatsList.filter((el) => el.resume === data.id);
+    if (chat[chat.length - 1]) {
+      dispatch(setCurrentChat(chat[chat.length - 1]));
+      console.log(chat, currentChatsList, data.id);
+      setCurrentChatId(chat[chat.length - 1].id);
+    }
+  }, [data.id, currentChatsList]);
+
+  useEffect(() => {
+    dispatch(getChat());
+  }, [isReaction]);
+
+  const handleChat = () => {
+    dispatch(getChatMessages(currentChatId));
+    router.push(linkHrefEmployerChat);
+  };
   //  Проверяем указан ли возраст и опыт и возврвщаем строку с ответом
   const ageString = `${data.age} ${getYearString(data.age)}`;
   const expString = data.total_exp ? data.total_exp : 'Нет опыта';
@@ -140,17 +175,22 @@ const ResumeDescription = () => {
                     />
                   </svg>
                   <p className={styles.card__info__bottom__reaction__txt}>
-                    Вы отправили приглашение
+                    {isReactionByOtherSide
+                      ? 'Кандидат уже откликнулся на вашу вакансию'
+                      : 'Вы отправили приглашение'}
                   </p>
                 </div>
                 <div className={styles.card__info__bottom__btnblock}>
-                  <button className={styles.card__info__bottom__btnblock__btn}>
-                    <a
+                  <button
+                    className={styles.card__info__bottom__btnblock__btn}
+                    onClick={handleChat}
+                  >
+                    {/* <span
                       className={styles.card__info__bottom__btnblock__btn}
-                      href={linkHrefEmployerChat}
-                    >
-                      Перейти в чат
-                    </a>
+                      // href={linkHrefEmployerChat}
+                    > */}
+                    Перейти в чат
+                    {/* </span> */}
                   </button>
                 </div>
               </>
