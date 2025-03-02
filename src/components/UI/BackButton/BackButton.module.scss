@@ -37,11 +37,20 @@
   color: $colorText;
   padding: 16px;
 }
+
 .goBack_vacancies {
   margin: 27px auto 15px 0px;
   padding-left: 10px;
 }
+
 .goBack_resumes {
   margin: 27px auto 30px 0px;
   padding-left: 10px;
+}
+
+.goBack_companyVacancies {
+  margin: 0px;
+  @include _screenMobile {
+    margin: 25px 20px 0px;;
+  }
 }

@@ -13,6 +13,7 @@ import Cookies from 'js-cookie';
 import { useCookie } from '@/hooks/useCookie';
 import { getResumeList } from '@/store/API/resumeSlice';
 import { switchToFalseKeys } from '@/store/API/autorizationAndRegistrationSlice';
+import { getChat } from '@/store/API/chatsSlice';
 
 const UserMode = () => {
   const router = useRouter();

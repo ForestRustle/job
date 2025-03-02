@@ -74,6 +74,10 @@
     align-items: center;
     margin-top: 5px;
     gap: 5px;
+    max-width: 430px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .fileName {

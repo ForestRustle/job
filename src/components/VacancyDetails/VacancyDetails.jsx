@@ -181,7 +181,7 @@ const VacancyDetails = ({ vacancy }) => {
 
       {vacancy.qualification_requirements && (
         <>
-         <div className={styles.section_header}>
+          <div className={styles.section_header}>
             <h3>Требования</h3>
           </div>
           <ul className={styles.ul_list}>
