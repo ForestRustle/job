@@ -10,9 +10,7 @@ const ModalPublishVacancy = ({ open, handleClose }) => {
   const dispatch = useDispatch();
   const { isMobule } = useResponsiveLayout();
   useEffect(() => {
-    console.log(open && !isMobule);
     if (open && !isMobule) {
-      console.log(open && !isMobule);
       document.body.style.overflow = 'hidden';
       document.body.style.position = 'fixed';
       document.body.style.width = '100%';

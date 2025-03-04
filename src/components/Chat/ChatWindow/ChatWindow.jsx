@@ -102,8 +102,6 @@ const ChatWindow = ({ isMobile, isAsideVisible, onGoBack }) => {
     const file = sendText.get('file');
     setError('');
 
-    console.log('=== Отправка сообщения ===');
-
     if (!file && !messageText) {
       return;
     }
@@ -159,7 +157,7 @@ const ChatWindow = ({ isMobile, isAsideVisible, onGoBack }) => {
 
         // Выведем содержимое FormData для проверки
         for (let pair of apiFormData.entries()) {
-          console.log(pair[0] + ': ' + pair[1]);
+          // console.log(pair[0] + ': ' + pair[1]);
         }
 
         response = await dispatch(
@@ -179,7 +177,7 @@ const ChatWindow = ({ isMobile, isAsideVisible, onGoBack }) => {
           receiver: receiverId,
         };
 
-        console.log('Отправляемые данные:', messageData);
+        // console.log('Отправляемые данные:', messageData);
 
         response = await dispatch(
           postChatMessage({
@@ -190,7 +188,7 @@ const ChatWindow = ({ isMobile, isAsideVisible, onGoBack }) => {
         ).unwrap();
       }
 
-      console.log('Успешная отправка:', response);
+      // console.log('Успешная отправка:', response);
       dispatch(getChatMessages(currentChat.id));
       dispatch(getChat());
     } catch (error) {

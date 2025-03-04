@@ -91,7 +91,6 @@ const Header = () => {
   }, [ACCESS_TOKEN]);
 
   const handleBurgerClick = () => {
-    console.log(isBurgerOpen);
     setIsBurgerOpen(!isBurgerOpen);
   };
   const [isMobile, setIsMobile] = useState(false);

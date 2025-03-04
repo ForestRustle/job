@@ -192,9 +192,9 @@ const MessageInput = ({ onSend }) => {
     e.target.style.height = 'auto';
     e.target.style.height = `${e.target.scrollHeight}px`;
   };
-  useEffect(() => {
-    console.log(message);
-  }, [message]);
+  // useEffect(() => {
+  //   console.log(message);
+  // }, [message]);
 
   const handleKeyPress = (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {
