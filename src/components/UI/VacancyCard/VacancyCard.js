@@ -17,7 +17,7 @@ import { formatNumWithSpaces } from '@/helpers/formatNumberInput';
 
 const VacancyCard = (props) => {
   const dispatch = useDispatch();
-  const modeStep = useSelector((state) => state.vacancies.modeStep);
+  // const modeStep = useSelector((state) => state.vacancies.modeStep);
   const item = props.item;
   const isActive = Boolean(item.is_active === true);
   const isModerated = Boolean(item.is_moderated === true);

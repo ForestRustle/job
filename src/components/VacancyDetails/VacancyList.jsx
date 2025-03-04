@@ -1,22 +1,21 @@
 import styles from "@/components/VacancyDetails/VacancyList.module.scss";
 import { linkHrefEditVacancy } from "@/Links";
-import { getVacancyForEmployer, patchVacancy } from "@/store/API/vacanciesSlice";
+import {
+  getVacancyForEmployer,
+  patchVacancy,
+} from "@/store/API/vacanciesSlice";
 import { setIsPatch } from "@/store/CompanyVacanciesSlice";
 import Link from "next/link";
 import { useDispatch } from "react-redux";
 
-const VacancyList = ({ vacancies, onVacancySelect, selectedVacancy, onOptionClick }) => {
+const VacancyList = ({
+  vacancies,
+  onVacancySelect,
+  selectedVacancy,
+  onOptionClick,
+}) => {
   const dispatch = useDispatch();
-  // const formatSalary = (from, to) => {
-  //   if (from && to) {
-  //     return `${from.toLocaleString()} - ${to.toLocaleString()} ₽`;
-  //   } else if (from) {
-  //     return `от ${from.toLocaleString()} ₽`;
-  //   } else if (to) {
-  //     return `до ${to.toLocaleString()} ₽`;
-  //   }
-  //   return "Зарплата не указана";
-  // };
+
   const handleArhivate = (item, e) => {
     e.stopPropagation();
     let id = item.id;
@@ -43,8 +42,6 @@ const VacancyList = ({ vacancies, onVacancySelect, selectedVacancy, onOptionClic
   const hendleRedact = (id, e) => {
     e.stopPropagation();
     dispatch(getVacancyForEmployer(id));
-    
-    
   };
   // Сортируем вакансии так, чтобы выбранная была первой
   const sortedVacancies = [...vacancies].sort((a, b) => {
@@ -82,16 +79,16 @@ const VacancyList = ({ vacancies, onVacancySelect, selectedVacancy, onOptionClic
         >
           <h3 className={styles.vacancy_title}>{vacancy.position}</h3>
           <div className={styles.box}>
-          <div className={styles.box__row}>
-            <img src="/images/vacancy/location.svg" alt="Location" />
-            <p className={styles.location}>
-              {vacancy.city || "Город не указан"}
-            </p>
-          </div>
-          <div className={styles.box__row}>
-            <img src="/images/vacancy/experience.svg" alt="Experience" />
-            <p className={styles.experience}>{exp(vacancy)}</p>
-          </div>
+            <div className={styles.box__row}>
+              <img src="/images/vacancy/location.svg" alt="Location" />
+              <p className={styles.location}>
+                {vacancy.city || "Город не указан"}
+              </p>
+            </div>
+            <div className={styles.box__row}>
+              <img src="/images/vacancy/experience.svg" alt="Experience" />
+              <p className={styles.experience}>{exp(vacancy)}</p>
+            </div>
           </div>
           <p className={styles.salary}>
             {vacancy.salary_from.toLocaleString()} ₽
@@ -104,16 +101,16 @@ const VacancyList = ({ vacancies, onVacancySelect, selectedVacancy, onOptionClic
               className={styles.icon}
               onClick={(e) => handleArhivate(vacancy, e)}
             />
-             <Link
-                  href={linkHrefEditVacancy}
-                  onClick={(e) => hendleRedact(vacancy.id, e)}
-                >
-            <img
-              src="/images/vacancy/edit.svg"
-              alt="Edit"
-              className={styles.icon}
-            />
-            </Link> 
+            <Link
+              href={linkHrefEditVacancy}
+              onClick={(e) => hendleRedact(vacancy.id, e)}
+            >
+              <img
+                src="/images/vacancy/edit.svg"
+                alt="Edit"
+                className={styles.icon}
+              />
+            </Link>
           </div>
         </div>
       ))}
