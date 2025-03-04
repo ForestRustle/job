@@ -19,10 +19,11 @@ import VacancyListSkeleton from "@/components/VacancyDetails/Skeletones/VacancyL
 
 const VacancyPage = () => {
   const dispatch = useDispatch();
-  const isLoading = false;
-  // true;
+  // const isLoading = true;
+  // false;
+
   // const n = 5;
-  // const isLoading = useSelector((state) => state.vacancies.isLoading);
+  const isLoading = useSelector((state) => state.vacancies.isLoading);
   const vacanciesList = useSelector((state) =>
     state.vacancies.vacanciesList.filter((item) => item.is_active === true)
   );
@@ -58,6 +59,7 @@ const VacancyPage = () => {
 
   const handleVacancySelect = (vacancy) => {
     setSelectedVacancy(vacancy);
+    // setAsideVisible(false);
   };
 
   return (
@@ -99,25 +101,19 @@ const VacancyPage = () => {
                 />
               </div>
               <div>
-                {isLoading ? (
-                  <VacancyDetailSkeleton />
-                ) : (
-                  selectedVacancy && (
-                    <VacancyDetails vacancy={selectedVacancy} />
-                  )
-                )}
-                {/* {selectedVacancy && (
+                {selectedVacancy && (
                   <VacancyDetails vacancy={selectedVacancy} />
-                )} */}
+                )}
               </div>
             </div>
           )
         ) : (
+          // desktop
           <div className={styles.container}>
             <aside>
-            {isLoading ? (
-                  <VacancyListSkeleton />
-                ) : (
+              {isLoading ? (
+                <VacancyListSkeleton />
+              ) : (
                 <VacancyList
                   vacancies={vacanciesList}
                   selectedVacancy={selectedVacancy}
@@ -132,7 +128,6 @@ const VacancyPage = () => {
               ) : (
                 selectedVacancy && <VacancyDetails vacancy={selectedVacancy} />
               )}
-              {/* {selectedVacancy && <VacancyDetails vacancy={selectedVacancy} />} */}
             </div>
           </div>
         )}

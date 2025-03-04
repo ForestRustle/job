@@ -3,7 +3,7 @@
 
 .card {
   width: 710px;
-  height: 840pxpx;
+  height: 840px;
   padding: 32px;
   display: flex;
   @include flex(column, flex-start, flex-start);
@@ -29,32 +29,6 @@
       display: flex;
       @include flex(column, flex-start, flex-start);
       gap: 32px;
-    }
-    .card__info__subtitle {
-      display: none;
-      @include _screenMobile {
-        width: 213px;
-        height: 32px;
-        display: flex;
-        @include flex(row, flex-start, center);
-        gap: 12px;
-      }
-      .card__info__subtitle__circle {
-        @include _screenMobile {
-          width: 32px;
-          height: 32px;
-          border-radius: 100px;
-          background: $colorSceletonItem;
-        }
-      }
-      .card__info__subtitle__txt {
-        @include _screenMobile {
-          width: 169px;
-          height: 18px;
-          border-radius: 100px;
-          background: $colorSceletonItem;
-        }
-      }
     }
     .card__info__title {
       width: 357px;
@@ -228,9 +202,9 @@
             border-radius: 100px;
             background: $colorSceletonItem;
             @include _screenMobile {
-               width: 320px;
-               height: 14px;
-             }
+              width: 320px;
+              height: 14px;
+            }
           }
           .smallBox__content__center__shortItem {
             width: 482px;
@@ -238,9 +212,9 @@
             border-radius: 100px;
             background: $colorSceletonItem;
             @include _screenMobile {
-               width: 267px;
-               height: 14px;
-             }
+              width: 267px;
+              height: 14px;
+            }
           }
         }
         .smallBox__content__left {

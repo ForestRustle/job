@@ -8,9 +8,9 @@
   height: fit-content;
   gap: 16px;
   @include _screenMobile {
-    width: 320;
+    width: 320px;
     align-items: center;
-    margin-top: 10px;
+    margin: 10px 20px 40px 20px;
   }
   .card {
     width: 498px;
@@ -61,7 +61,6 @@
       .card__content__bottom {
         width: 139px;
         height: 16px;
-        gap: 12px;
         border-radius: 100px;
         background: $colorSceletonItem;
         @include _screenMobile {
@@ -81,7 +80,7 @@
       }
     }
     .card__footer {
-      width: 344px;
+      width: 450px;
       height: 24px;
       display: flex;
       @include flex(row, space-between, center);
