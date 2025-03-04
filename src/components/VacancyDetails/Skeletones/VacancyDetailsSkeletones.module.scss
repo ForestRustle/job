@@ -12,7 +12,6 @@
   background-color: $colorBackgroundForm;
   @include _screenMobile {
     width: 360px;
-    // height: 782px;
     height: fit-content;
     padding: 0px 20px;
     gap: 28px;

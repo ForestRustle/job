@@ -1,6 +1,5 @@
-@import '@/variables';
-@import '@/template';
-
+@import "@/variables";
+@import "@/template";
 
 .vacancyList {
   display: flex;
@@ -12,7 +11,7 @@
     align-items: center;
     margin-top: 10px;
   }
-  
+
   .vacancyItem {
     display: flex;
     flex-direction: column;
@@ -20,6 +19,10 @@
     align-items: flex-start;
     gap: 20;
     padding: 24px;
+    width: 498;
+    height: 241;
+    gap: 20px;
+    border-width: 2px;
 
     position: relative;
 
@@ -49,7 +52,6 @@
   width: Fill (450px) px;
   height: Hug (56px) px;
   gap: 8px;
-
 
   .box__row {
     width: fit-content;

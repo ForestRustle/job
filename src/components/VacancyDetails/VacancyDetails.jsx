@@ -33,31 +33,34 @@ const VacancyDetails = ({ vacancy }) => {
       <div className={styles.vacancyTitle}>
         <h2>{vacancy.position}</h2>
         <div className={styles.location_container}>
-          <img src="/images/vacancy/location.svg" alt="Location"/>
+          <img src="/images/vacancy/location.svg" alt="Location" />
           <p className={styles.location}>{vacancy.city || "Город не указан"}</p>
         </div>
         <div className={styles.experience_container}>
           <img src="/images/vacancy/experience.svg" alt="Experience" />
           <p className={styles.experience}>
+            {" "}
+            Опыт работы:{" "}
             {formatExperience(vacancy.experience_from, vacancy.experience_to)}
           </p>
         </div>
 
         <p className={styles.time}>
           Опубликовано: {""}
-          {vacancy.activated_at === null
-            ? new Date(vacancy.created_at).toLocaleDateString("ru-RU", {
-                day: "numeric",
-                month: "long",
-                year: "numeric",
-              })
-            : new Date(vacancy.activated_at).toLocaleDateString("ru-RU", {
-              day: "numeric",
-              month: "long",
-              year: "numeric",
-            })
+          {
+            vacancy.activated_at === null
+              ? new Date(vacancy.created_at).toLocaleDateString("ru-RU", {
+                  day: "numeric",
+                  month: "long",
+                  year: "numeric",
+                })
+              : new Date(vacancy.activated_at).toLocaleDateString("ru-RU", {
+                  day: "numeric",
+                  month: "long",
+                  year: "numeric",
+                })
             // "Дата не указана"
-            }
+          }
         </p>
         {/* <div className={styles.like_button_container}>
           <button className={styles.respond_button} onClick={handleOpenModal}>
@@ -88,9 +91,10 @@ const VacancyDetails = ({ vacancy }) => {
           </div>
           <div className={styles.schedule_item}>
             <p className={styles.label}>Формат</p>
-            <p className={styles.value}>{format(vacancy.work_format) || "Не указан"}
+            <p className={styles.value}>
+              {format(vacancy.work_format) || "Не указан"}
               {/* {vacancy.work_format || "Не указан"} */}
-              </p>
+            </p>
           </div>
         </div>
       </div>

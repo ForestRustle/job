@@ -1,12 +1,16 @@
-@import '@/variables';
-@import '@/template';
-
+@import "@/variables";
+@import "@/template";
 
 .vacancyDetails {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   padding: 32px;
+  width: 710;
+  height: fit-content;
+  // gap: 32px;
+  border-radius: 10px;
+  background-color: $colorBackgroundForm;
   @include _screenMobile {
     padding: 50px 0px 0px;
     margin: 0px 20px;
