@@ -40,6 +40,7 @@
   .container {
     display: grid;
     grid-template-columns: 41.5% 58.5%;
+    //  31.61% 65.8%;
     gap: 32px;
     width: 100%;
     @include _screenMobile {
