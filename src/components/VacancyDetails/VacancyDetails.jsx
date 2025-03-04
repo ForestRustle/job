@@ -7,7 +7,7 @@ import { useSelector } from "react-redux";
 const VacancyDetails = ({ vacancy }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const currentVacancy = useSelector((state) => state.vacancies.vacancy);
- console.log(currentVacancy);
+  console.log(currentVacancy);
   if (!vacancy) return null;
   const handleOpenModal = () => {
     setIsModalOpen(true);
