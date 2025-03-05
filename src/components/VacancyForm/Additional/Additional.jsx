@@ -1,3 +1,4 @@
+'use client';
 import styles from './Additional.module.scss';
 import FormButton from '@/components/UI/Form/FormButton/FormButton';
 import FormLanguages from '@/components/UI/Form/FormLanguages/FormLanguages';

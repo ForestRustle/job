@@ -35,6 +35,7 @@
 // };
 
 // export default Message;
+'use client';
 import styles from './Message.module.scss';
 import { useSelector } from 'react-redux';
 import {

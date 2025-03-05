@@ -22,16 +22,19 @@ import { ContentEmptyBlock } from '@/components/UI/EmptyBlocks/ContentEmpty';
 
 export default function SearchResume() {
   const dispatch = useDispatch();
+  const employerData = useSelector((state) => state.accountUser.employer);
   useEffect(() => {
     dispatch(getResumeList({}));
     dispatch(getReactionList());
     // dispatch(getResumeDetailById(currentCardId));
   }, []);
   useEffect(() => {
-    dispatch(getResumeList({}));
-    dispatch(getReactionList());
-    // dispatch(getResumeDetailById(currentCardId));
-  }, [useCookie('user_mode')]);
+    if (employerData.user.email) {
+      dispatch(getResumeList({}));
+      dispatch(getReactionList());
+      // dispatch(getResumeDetailById(currentCardId));
+    }
+  }, [useCookie('user_mode'), employerData]);
 
   const { isAsideVisible, setAsideVisible, isMobile } = useResponsiveLayout();
   const visibleMobileFilter = useSelector(

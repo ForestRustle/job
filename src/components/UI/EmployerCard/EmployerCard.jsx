@@ -13,8 +13,6 @@ import {
   getYearString,
 } from '@/helpers/ageAndMonthCalculaiter';
 import { formatNumWithSpaces } from '@/helpers/formatNumberInput';
-import { showModalLog } from '@/store/modalSlice';
-import { useCookie } from '@/hooks/useCookie';
 
 const EmployerCard = (props) => {
   const dispatch = useDispatch();
@@ -67,11 +65,7 @@ const EmployerCard = (props) => {
         </div>
         <button
           className={styles.card__header__fav}
-          onClick={(e) =>
-            useCookie('access_token') && useCookie('user_mode') === 'applicant'
-              ? hendleLike(data.id, e)
-              : dispatch(showModalLog())
-          }
+          onClick={(e) => hendleLike(data.id, e)}
         >
           <img
             className={styles.card__header__fav}

@@ -38,8 +38,6 @@ import {
 } from '@/store/navigationSlice';
 import { getChat, getChatMessages } from '@/store/API/chatsSlice';
 import { setCurrentChat } from '@/store/chatsSlice';
-import { useCookie } from '@/hooks/useCookie';
-import { showModalLog } from '@/store/modalSlice';
 
 const VacancieDescription = () => {
   const dispatch = useDispatch();
@@ -249,46 +247,34 @@ const VacancieDescription = () => {
             </>
           ) : (
             <>
-              {useCookie('access_token') &&
-              useCookie('user_mode') === 'applicant' ? (
-                <div className={styles.card__info__bottom__btnblock}>
-                  <button
-                    className={styles.card__info__bottom__btnblock__btn}
-                    onClick={() => hendleReaction(data.id)}
-                  >
-                    Откликнуться
-                  </button>
-                  <button
-                    className={styles.card__info__bottom__btnblock__like}
-                    onClick={(e) => hendleLike(data.id, e)}
-                  >
-                    <img
-                      className={styles.card__info__bottom__btnblock__like__img}
-                      src={
-                        data.is_favorited
-                          ? '/images/card/hearts-fill.png'
-                          : '/images/card/heart.svg'
-                      }
-                      alt="like"
-                    />
-                  </button>
-                  {showResponseModalAccount && (
-                    <ResponseModalForAccount
-                      onClose={() => setShowResponseModalAccount(false)}
-                      id={data.id}
-                    />
-                  )}
-                </div>
-              ) : (
-                <div className={styles.card__info__bottom__btnblock}>
-                  <button
-                    className={styles.card__info__bottom__btnblock__btn}
-                    onClick={() => dispatch(showModalLog())}
-                  >
-                    Откликнуться
-                  </button>
-                </div>
-              )}
+              <div className={styles.card__info__bottom__btnblock}>
+                <button
+                  className={styles.card__info__bottom__btnblock__btn}
+                  onClick={() => hendleReaction(data.id)}
+                >
+                  Откликнуться
+                </button>
+                <button
+                  className={styles.card__info__bottom__btnblock__like}
+                  onClick={(e) => hendleLike(data.id, e)}
+                >
+                  <img
+                    className={styles.card__info__bottom__btnblock__like__img}
+                    src={
+                      data.is_favorited
+                        ? '/images/card/hearts-fill.png'
+                        : '/images/card/heart.svg'
+                    }
+                    alt="like"
+                  />
+                </button>
+                {showResponseModalAccount && (
+                  <ResponseModalForAccount
+                    onClose={() => setShowResponseModalAccount(false)}
+                    id={data.id}
+                  />
+                )}
+              </div>
             </>
           )}
           <p className={styles.card__info__bottom__period}></p>

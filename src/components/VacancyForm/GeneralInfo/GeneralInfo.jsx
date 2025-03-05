@@ -1,3 +1,4 @@
+'use client';
 import styles from './GeneralInfo.module.scss';
 import FormInput from '@/components/UI/Form/FormInput/FormInput';
 import FormCheckbox from '@/components/UI/Form/FormCheckbox/FormCheckbox';

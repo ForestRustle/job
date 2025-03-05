@@ -1,3 +1,4 @@
+'use client';
 import React, { useState, useEffect } from 'react';
 import FormButton from '@/components/UI/Form/FormButton/FormButton';
 import FormInput from '@/components/UI/Form/FormInput/FormInput';

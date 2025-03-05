@@ -1,3 +1,4 @@
+'use client';
 import { useEffect } from 'react';
 import styles from './ModalPublish.module.scss';
 import { linkHrefEmployerAccount, linkHrefResumes } from '@/Links';
