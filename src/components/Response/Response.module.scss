@@ -1,0 +1,14 @@
+@import '@/template';
+@import '@/variables';
+
+@include _screenMobile {
+  .footer {
+    z-index: 1000;
+    position: absolute;
+    top: 780px;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    width: 100%;
+  }
+}
