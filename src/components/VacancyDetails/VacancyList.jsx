@@ -1,22 +1,22 @@
 import styles from "@/components/VacancyDetails/VacancyList.module.scss";
+import { dateCreationFormat } from "@/helpers/dateCreationFormated";
 import { linkHrefEditVacancy } from "@/Links";
-import { getVacancyForEmployer, patchVacancy } from "@/store/API/vacanciesSlice";
+import {
+  getVacancyForEmployer,
+  patchVacancy,
+} from "@/store/API/vacanciesSlice";
 import { setIsPatch } from "@/store/CompanyVacanciesSlice";
 import Link from "next/link";
 import { useDispatch } from "react-redux";
 
-const VacancyList = ({ vacancies, onVacancySelect, selectedVacancy, onOptionClick }) => {
+const VacancyList = ({
+  vacancies,
+  onVacancySelect,
+  selectedVacancy,
+  onOptionClick,
+}) => {
   const dispatch = useDispatch();
-  // const formatSalary = (from, to) => {
-  //   if (from && to) {
-  //     return `${from.toLocaleString()} - ${to.toLocaleString()} ₽`;
-  //   } else if (from) {
-  //     return `от ${from.toLocaleString()} ₽`;
-  //   } else if (to) {
-  //     return `до ${to.toLocaleString()} ₽`;
-  //   }
-  //   return "Зарплата не указана";
-  // };
+
   const handleArhivate = (item, e) => {
     e.stopPropagation();
     let id = item.id;
@@ -40,11 +40,21 @@ const VacancyList = ({ vacancies, onVacancySelect, selectedVacancy, onOptionClic
     dispatch(setIsPatch());
   };
 
+  const publicationStatus = (vacancy) => {
+    let dateCreate = 0;
+    if (vacancy.activated_at === null) dateCreate = new Date(vacancy.created_at);
+    else dateCreate = new Date(vacancy.activated_at);
+    if (vacancy.is_active === true) return dateCreationFormat(dateCreate);
+  }
   const hendleRedact = (id, e) => {
     e.stopPropagation();
     dispatch(getVacancyForEmployer(id));
-    
-    
+  };
+
+  const hendleClickCard = (vacancy) => {
+    onVacancySelect(vacancy);
+    if (onOptionClick) onOptionClick();
+    dispatch(getVacancyForEmployer(vacancy.id));
   };
   // Сортируем вакансии так, чтобы выбранная была первой
   const sortedVacancies = [...vacancies].sort((a, b) => {
@@ -68,56 +78,63 @@ const VacancyList = ({ vacancies, onVacancySelect, selectedVacancy, onOptionClic
   };
 
   return (
-    <aside className={styles.vacancyList}>
+    <div className={styles.vacancyList}>
       {sortedVacancies.map((vacancy) => (
         <div
           key={vacancy.id}
-          className={`${styles.vacancyItem} ${
+          className={`${styles.vacancy} ${
             selectedVacancy?.id === vacancy.id ? styles.active : ""
           }`}
-          onClick={() => {
-            onVacancySelect(vacancy);
-            if (onOptionClick) onOptionClick();
-          }}
+          onClick={() => hendleClickCard(vacancy)}
         >
-          <h3 className={styles.vacancy_title}>{vacancy.position}</h3>
-          <div className={styles.box}>
-          <div className={styles.box__row}>
-            <img src="/images/vacancy/location.svg" alt="Location" />
-            <p className={styles.location}>
-              {vacancy.city || "Город не указан"}
-            </p>
+          <h3 className={styles.vacancy__title}>{vacancy.position}</h3>
+          <div className={styles.vacancy__box}>
+            <div className={styles.vacancy__box__row}>
+              <img
+                src="/images/vacancy/location.svg"
+                alt="Location"
+                className={styles.vacancy__box__row__img}
+              />
+              <p className={styles.vacancy__box__row__txt}>
+                {vacancy.city || "Город не указан"}
+              </p>
+            </div>
+            <div className={styles.vacancy__box__row}>
+              <img
+                src="/images/vacancy/experience.svg"
+                alt="Experience"
+                className={styles.vacancy__box__row__img}
+              />
+              <p className={styles.vacancy__box__row__txt}>{exp(vacancy)}</p>
+            </div>
           </div>
-          <div className={styles.box__row}>
-            <img src="/images/vacancy/experience.svg" alt="Experience" />
-            <p className={styles.experience}>{exp(vacancy)}</p>
-          </div>
-          </div>
-          <p className={styles.salary}>
+          <p className={styles.vacancy__salary}>
             {vacancy.salary_from.toLocaleString()} ₽
           </p>
-          <p className={styles.left_days}>Срок не указан</p>
-          <div className={styles.icons}>
-            <img
-              src="/images/vacancy/archive.svg"
-              alt="Archive"
-              className={styles.icon}
-              onClick={(e) => handleArhivate(vacancy, e)}
-            />
-             <Link
-                  href={linkHrefEditVacancy}
-                  onClick={(e) => hendleRedact(vacancy.id, e)}
-                >
-            <img
-              src="/images/vacancy/edit.svg"
-              alt="Edit"
-              className={styles.icon}
-            />
-            </Link> 
+          <div className={styles.vacancy__footer}>
+            <p className={styles.vacancy__footer__txt}>{publicationStatus(vacancy)} </p>
+            <div className={styles.vacancy__footer__icons}>
+              <img
+                src="/images/vacancy/archive.svg"
+                alt="Archive"
+                className={styles.vacancy__footer__icons__icon}
+                onClick={(e) => handleArhivate(vacancy, e)}
+              />
+              <Link
+                href={linkHrefEditVacancy}
+                onClick={(e) => hendleRedact(vacancy.id, e)}
+              >
+                <img
+                  src="/images/vacancy/edit.svg"
+                  alt="Edit"
+                  className={styles.vacancy__footer__icons__icon}
+                />
+              </Link>
+            </div>
           </div>
         </div>
       ))}
-    </aside>
+    </div>
   );
 };
 
