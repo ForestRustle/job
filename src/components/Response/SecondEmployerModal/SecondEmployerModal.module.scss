@@ -88,6 +88,7 @@
     @include _screenMobile {
       flex-direction: column-reverse;
       align-items: center;
+      gap: 0px;
     }
   }
 
@@ -147,5 +148,8 @@
     line-height: 21.6px;
     width: 63px;
     height: 22px;
+    @include _screenMobile {
+      margin-top: 23px;
+    }
   }
 }
