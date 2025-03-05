@@ -63,6 +63,7 @@ const Footer = () => {
       useCookie('user_mode') === 'applicant'
         ? router.push(linkHrefApplicantChat)
         : router.push(linkHrefEmployerChat);
+      dispatch(setPage(1));
     } else {
       dispatch(showModalLog);
       return;
