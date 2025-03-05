@@ -47,6 +47,7 @@ import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { path } from '@/store/API/path';
 import { useUserId } from '@/hooks/useUserId';
+import { parseText } from '@/hooks/useDivideIntoParagraphs';
 
 const Message = ({ message, isOwnMessage, employer, applicant }) => {
   const pathname = usePathname();
@@ -54,7 +55,7 @@ const Message = ({ message, isOwnMessage, employer, applicant }) => {
     (state) => state.chats.chatMessages[0].id
   );
   const coverLetterForEmpty = {
-    employerMessage: `Здравствуйте, ${applicant}! Рассмотрели ваше резюме и видим потенциал. Готовы обсудить нашу вакансию? Свяжитесь с нами для уточнения деталей. С уважением, ${employer}`,
+    employerMessage: `<p>Здравствуйте, ${applicant}!</p><p>Рассмотрели ваше резюме и видим потенциал. Готовы обсудить нашу вакансию? Свяжитесь с нами для уточнения деталей.</p><p>С уважением, ${employer}</p>`,
     applicantMessage: 'Отклик без сопроводительного письма',
   };
 
@@ -118,11 +119,11 @@ const Message = ({ message, isOwnMessage, employer, applicant }) => {
       </div>
 
       <div className={styles.messageContent}>
-        <p>
+        <div>
           {message.id === firstMessagefromChat && !message.text
-            ? firstMessage
-            : message.text}
-        </p>
+            ? parseText(firstMessage)
+            : parseText(message.text)}
+        </div>
         {file && (
           <div className={styles.attachedFiles}>
             <img

@@ -123,6 +123,7 @@
 import { useEffect, useRef, useState } from 'react';
 import styles from './MessageInput.module.scss';
 import { useSelector } from 'react-redux';
+import { useDivideIntoParagraphs } from '@/hooks/useDivideIntoParagraphs';
 
 const MessageInput = ({ onSend }) => {
   const [message, setMessage] = useState('');
@@ -171,7 +172,7 @@ const MessageInput = ({ onSend }) => {
   const handleSend = () => {
     if (message.trim() || file) {
       const formData = new FormData();
-      formData.append('text', message.trim());
+      formData.append('text', useDivideIntoParagraphs(message.trim()));
       if (file) {
         formData.append('file', file);
       }
@@ -202,6 +203,9 @@ const MessageInput = ({ onSend }) => {
       handleSend();
     }
   };
+  useEffect(() => {
+    console.log(message);
+  }, [message]);
 
   return (
     <div className={styles.containerForInput}>
@@ -250,7 +254,7 @@ const MessageInput = ({ onSend }) => {
             ref={textareaRef}
             value={message}
             onChange={handleTextareaChange}
-            onKeyPress={handleKeyPress}
+            // onKeyPress={handleKeyPress}
             placeholder="Введите сообщение"
             className={styles.textInput}
             rows={1}
