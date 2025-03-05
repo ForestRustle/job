@@ -68,8 +68,14 @@ const Header = () => {
 
     setHeaderClass(newHeaderClass);
 
-    pathname.includes('vacancies') ? setVacancy(true) : setVacancy(false);
-    pathname.includes('resumes') ? setResume(true) : setResume(false);
+    pathname.includes('vacancies') ||
+    pathname.includes('applicant') ||
+    pathname.includes('aboutCompany')
+      ? setVacancy(true)
+      : setVacancy(false);
+    pathname.includes('resumes') || pathname.includes('employer')
+      ? setResume(true)
+      : setResume(false);
 
     pathname.includes('createVacancy') ||
     pathname.includes('chat') ||

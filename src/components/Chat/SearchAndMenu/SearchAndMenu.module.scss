@@ -102,6 +102,9 @@
     height: 628px;
     display: flex;
     flex-direction: column;
+    overflow: hidden;
+    overflow-y: auto;
+
     gap: 12px;
     @include _screenMobile {
       width: 100%;

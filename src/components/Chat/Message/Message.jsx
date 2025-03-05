@@ -46,10 +46,29 @@ import { useCookie } from '@/hooks/useCookie';
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { path } from '@/store/API/path';
+import { useUserId } from '@/hooks/useUserId';
 
-const Message = ({ message, isOwnMessage }) => {
-  const currentChat = useSelector((state) => state.userChats.currentChat);
+const Message = ({ message, isOwnMessage, employer, applicant }) => {
   const pathname = usePathname();
+  const firstMessagefromChat = useSelector(
+    (state) => state.chats.chatMessages[0].id
+  );
+  const coverLetterForEmpty = {
+    employerMessage: `Здравствуйте, ${applicant}! Рассмотрели ваше резюме и видим потенциал. Готовы обсудить нашу вакансию? Свяжитесь с нами для уточнения деталей. С уважением, ${employer}`,
+    applicantMessage: 'Отклик без сопроводительного письма',
+  };
+
+  const isNotReceiver = useUserId('access_token') !== message.receiver;
+  const firstMessage = pathname.includes('applicant')
+    ? isNotReceiver
+      ? coverLetterForEmpty.applicantMessage
+      : coverLetterForEmpty.employerMessage
+    : isNotReceiver
+    ? coverLetterForEmpty.employerMessage
+    : coverLetterForEmpty.applicantMessage;
+
+  const currentChat = useSelector((state) => state.userChats.currentChat);
+
   const employerData = useSelector((state) => state.accountUser.employer);
   const applicantData = useSelector((state) => state.accountUser.applicant);
   const userMode = useCookie('user_mode');
@@ -86,7 +105,9 @@ const Message = ({ message, isOwnMessage }) => {
   // console.log('isOwnMessage:', isOwnMessage);
   // console.log('Avatar:', avatar);
 
-  return !file && !message.text ? null : (
+  return !file &&
+    !message.text &&
+    message.id !== firstMessagefromChat ? null : (
     <div
       className={`${styles.message} ${
         isOwnMessage ? styles.myMessage : styles.otherMessage
@@ -97,7 +118,11 @@ const Message = ({ message, isOwnMessage }) => {
       </div>
 
       <div className={styles.messageContent}>
-        <p>{message.text}</p>
+        <p>
+          {message.id === firstMessagefromChat && !message.text
+            ? firstMessage
+            : message.text}
+        </p>
         {file && (
           <div className={styles.attachedFiles}>
             <img

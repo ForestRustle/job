@@ -44,7 +44,7 @@ const SecondEmployerModal = ({
       resume: resumeId,
       vacancy: vacancyId,
       letter: letter,
-      reaction_to_resume: 2,
+      reaction_to_resume: 0,
       reaction_to_vacancy: null,
     };
     console.log(dataReaction);
@@ -84,8 +84,10 @@ const SecondEmployerModal = ({
           placeholder=""
         />
         <div className={styles.modal_buttons}>
-          <button onClick={hendlePrev} 
-          className={isMobile ? styles.button_mobile : styles.button}>
+          <button
+            onClick={hendlePrev}
+            className={isMobile ? styles.button_mobile : styles.button}
+          >
             Отмена
           </button>
           <button onClick={handleSubmit} className={styles.button}>
