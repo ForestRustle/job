@@ -24,6 +24,8 @@ import FilterForMobile from '@/components/UI/Filter/FilterForMobile/FilterForMob
 import FilterMobilePage from '@/components/UI/Filter/FilterMobilePage/FilterMobilePage';
 import { getReactionList } from '@/store/API/reactionSlice';
 import BackButton from '@/components/UI/BackButton/BackButton';
+import { AsideEmptyBlock } from '@/components/UI/EmptyBlocks/AsideEmty';
+import { ContentEmptyBlock } from '@/components/UI/EmptyBlocks/ContentEmpty';
 
 export default function FilterVacancy() {
   const dispatch = useDispatch();

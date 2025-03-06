@@ -20,6 +20,8 @@ import FilterForMobile from '@/components/UI/Filter/FilterForMobile/FilterForMob
 import FilterMobilePage from '@/components/UI/Filter/FilterMobilePage/FilterMobilePage';
 import BackButton from '@/components/UI/BackButton/BackButton';
 import Link from 'next/link';
+import { AsideEmptyBlock } from '@/components/UI/EmptyBlocks/AsideEmty';
+import { ContentEmptyBlock } from '@/components/UI/EmptyBlocks/ContentEmpty';
 
 export default function SearchVacancy() {
   // usePreventScroll(true);
