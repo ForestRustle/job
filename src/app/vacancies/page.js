@@ -79,7 +79,7 @@ export default function SearchVacancy() {
         <main className={styles.main}>
           <div className={styles.filter}>
             {isMobile ? (
-              <FilterForMobile forVacancy={true} />
+              isAsideVisible && <FilterForMobile forVacancy={true} />
             ) : (
               <Filter isBig={true} forVacancy={true} />
             )}
@@ -105,7 +105,7 @@ export default function SearchVacancy() {
                           <VacancieDescription />
                         </>
                       ) : (
-                        ''
+                        <ContentEmptyBlock />
                       )}
                     </>
                   )}
