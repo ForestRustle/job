@@ -23,6 +23,7 @@ import { useCookie } from '@/hooks/useCookie';
 export default function FilterResume() {
   const dispatch = useDispatch();
   const n = 5;
+  const employerData = useSelector((state) => state.accountUser.employer);
   const isLoading = useSelector((state) => state.resume.isLoading);
   const { isAsideVisible, setAsideVisible, isMobile } = useResponsiveLayout();
   const visibleMobileFilter = useSelector(
