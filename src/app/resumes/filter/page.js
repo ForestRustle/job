@@ -18,6 +18,7 @@ import VacansyCompanyCardSkeleton from '@/components/UI/VacancyCard/Skelertons/V
 import BackButton from '@/components/UI/BackButton/BackButton';
 import { AsideEmptyBlock } from '@/components/UI/EmptyBlocks/AsideEmty';
 import { ContentEmptyBlock } from '@/components/UI/EmptyBlocks/ContentEmpty';
+import { useCookie } from '@/hooks/useCookie';
 
 export default function FilterResume() {
   const dispatch = useDispatch();
