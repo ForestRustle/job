@@ -105,7 +105,12 @@ export default function SearchResume() {
                         nameLink="Карточка резюме"
                         customClassName="goBack_resumes"
                       />
-                      {data.length > 0 ? <ResumeDescription /> : ''}
+                      {/* {data.length > 0 ? <ResumeDescription /> : ''} */}
+                      {data.length > 0 ? (
+                        <ResumeDescription />
+                      ) : (
+                          <ContentEmptyBlock />
+                      )}
                     </>
                   )}
                 </div>
@@ -132,7 +137,9 @@ export default function SearchResume() {
                                 />
                               );
                             })
-                          : ''}
+                          :  
+                            <AsideEmptyBlock />
+                          }
                       </>
                     )}
                   </aside>
@@ -156,8 +163,7 @@ export default function SearchResume() {
                           return <ApplicantCard item={item} key={item.id} />;
                         })
                       ) : (
-                        <AsideEmptyBlock />
-                        // ""
+                          <AsideEmptyBlock />
                       )}
                     </>
                   )}
@@ -178,8 +184,7 @@ export default function SearchResume() {
                       {data.length > 0 ? (
                         <ResumeDescription />
                       ) : (
-                        <ContentEmptyBlock />
-                        // ""
+                          <ContentEmptyBlock />
                       )}
                     </>
                   )}
