@@ -1,8 +1,10 @@
 @import '@/template';
 @import '@/variables';
 
-@include _screenMobile {
-  .footer {
+.footer {
+  display: none;
+  @include _screenMobile {
+    display: block;
     z-index: 1000;
     position: absolute;
     top: 780px;
