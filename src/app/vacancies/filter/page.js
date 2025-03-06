@@ -103,18 +103,20 @@ export default function FilterVacancy() {
                       ))
                     ) : (
                       <>
-                        {data.length > 0
-                          ? data.map((item, index) => {
-                              return (
-                                <EmployerCard
-                                  key={item.id}
-                                  // index={index}
-                                  item={item}
-                                  onOptionClick={() => setAsideVisible(false)}
-                                />
-                              );
-                            })
-                          : ''}
+                        {data.length > 0 ? (
+                          data.map((item, index) => {
+                            return (
+                              <EmployerCard
+                                key={item.id}
+                                // index={index}
+                                item={item}
+                                onOptionClick={() => setAsideVisible(false)}
+                              />
+                            );
+                          })
+                        ) : (
+                          <AsideEmptyBlock />
+                        )}
                       </>
                     )}
                   </aside>
@@ -130,17 +132,19 @@ export default function FilterVacancy() {
                     ))
                   ) : (
                     <>
-                      {data.length > 0
-                        ? data.map((item, index) => {
-                            return (
-                              <EmployerCard
-                                key={item.id}
-                                // index={index}
-                                item={item}
-                              />
-                            );
-                          })
-                        : ''}
+                      {data.length > 0 ? (
+                        data.map((item, index) => {
+                          return (
+                            <EmployerCard
+                              key={item.id}
+                              // index={index}
+                              item={item}
+                            />
+                          );
+                        })
+                      ) : (
+                        <AsideEmptyBlock />
+                      )}
                     </>
                   )}
                 </aside>
