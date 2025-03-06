@@ -21,6 +21,7 @@ import FilterForMobile from '@/components/UI/Filter/FilterForMobile/FilterForMob
 import FilterMobilePage from '@/components/UI/Filter/FilterMobilePage/FilterMobilePage';
 import BackButton from '@/components/UI/BackButton/BackButton';
 import Link from 'next/link';
+import { setCurrentId } from '@/store/favPageSlice';
 
 export default function EmployerVacancy() {
   const dispatch = useDispatch();
@@ -35,6 +36,7 @@ export default function EmployerVacancy() {
   );
   const [employerVacancies, setEmployerVacancies] = useState([]);
   const [loading, setLoading] = useState(true);
+  const currentCardId = useSelector((state) => state.favPage.currentId);
 
   useEffect(() => {
     const fetchVacancies = async () => {
@@ -52,13 +54,15 @@ export default function EmployerVacancy() {
       setLoading(false);
     };
     fetchVacancies();
+
+    dispatch(setCurrentId(null));
   }, [dispatch, vacancy_ids]);
 
-  useEffect(() => {
-    if (employerVacancies.length > 0) {
-      dispatch(getVacancyForApplicant(employerVacancies[0].id));
-    }
-  }, [employerVacancies]);
+  // useEffect(() => {
+  //   if (employerVacancies.length > 0) {
+  //     dispatch(getVacancyForApplicant(employerVacancies[0].id));
+  //   }
+  // }, [employerVacancies]);
   //  ${!isAsideVisible && styles.isVisible
   return (
     <main className={styles.main}>
@@ -134,7 +138,21 @@ export default function EmployerVacancy() {
               {loading || isLoading ? (
                 <VacancyDescriptionSkeleton />
               ) : (
-                <VacancieDescription />
+                <>
+                  {employerVacancies.length > 0 && currentCardId !== null ? (
+                    <>
+                      <VacancieDescription />
+                    </>
+                  ) : (
+                    <div className={styles.content__empty}>
+                      <div className={styles.content__empty__message}>
+                        <p className={styles.content__empty__message__txt}>
+                          Выберите вакансию, чтобы увидеть больше деталей
+                        </p>
+                      </div>
+                    </div>
+                  )}
+                </>
               )}
             </div>
           </>

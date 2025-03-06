@@ -16,49 +16,36 @@ import FilterMobilePage from '@/components/UI/Filter/FilterMobilePage/FilterMobi
 import VacansyCardSkeleton from '@/components/UI/CardSkeletons/vacancyCardSkeletons';
 import VacansyCompanyCardSkeleton from '@/components/UI/VacancyCard/Skelertons/VacancyCompanyCardSkeletons';
 import BackButton from '@/components/UI/BackButton/BackButton';
+import { AsideEmptyBlock } from '@/components/UI/EmptyBlocks/AsideEmty';
+import { ContentEmptyBlock } from '@/components/UI/EmptyBlocks/ContentEmpty';
+import { useCookie } from '@/hooks/useCookie';
 
 export default function FilterResume() {
   const dispatch = useDispatch();
-  const { isAsideVisible, setAsideVisible, isMobile } = useResponsiveLayout();
-  // const [isMobile, setIsMobile] = useState(false);
+  const n = 5;
+  const employerData = useSelector((state) => state.accountUser.employer);
   const isLoading = useSelector((state) => state.resume.isLoading);
+  const { isAsideVisible, setAsideVisible, isMobile } = useResponsiveLayout();
   const visibleMobileFilter = useSelector(
     (state) => state.filter.visibleMobileFilter
   );
-  const n = 5;
-  // useEffect(() => {
-  //   const checkMobile = () => {
-  //     setIsMobile(window.innerWidth <= 580);
-  //   };
-  //   checkMobile();
-  //   window.addEventListener('resize', checkMobile);
-  //   return () => window.removeEventListener('resize', checkMobile);
-  // }, []);
+  const resumeList = useSelector((state) => state.resume.resumeList.results);
+  const idResume = useSelector((state) => state.resume.resume.id);
+  const data = resumeList.length > 0 ? resumeList : [];
+  const goBack = () => {
+    setAsideVisible(true);
+  };
 
   useEffect(() => {
     dispatch(getReactionList());
   }, []);
 
-  // !запрос первой карты
-  const resumeList = useSelector((state) => state.resume.resumeList.results);
-  const idResume = useSelector((state) => state.resume.resume.id);
   useEffect(() => {
-    if (
-      isLoading === false &&
-      resumeList.length > 0 &&
-      resumeList[0].id &&
-      resumeList[0].id !== idResume
-    ) {
-      const id = resumeList[0].id;
-      console.log(id);
-      dispatch(getResumeDetailById(id));
+    if (!(resumeList.length > 0) && employerData.user.email) {
+      dispatch(getResumeList({}));
+      dispatch(getReactionList());
     }
-  }, [resumeList]);
-
-  const data = resumeList.length > 0 ? resumeList : [];
-  const goBack = () => {
-    setAsideVisible(true);
-  };
+  }, [useCookie('user_mode'), employerData]);
 
   return (
     <>
@@ -67,29 +54,24 @@ export default function FilterResume() {
       ) : (
         <main className={styles.main}>
           <div className={styles.sorter}>
-            {isMobile && <FilterForMobile forVacancy={false} />}
-            <Sorter forResume={true} />
+            {isMobile && isAsideVisible && (
+              <FilterForMobile forVacancy={false} />
+            )}
+            {!isMobile ? (
+              <Sorter forResume={true} />
+            ) : (
+              isAsideVisible && <Sorter forResume={true} />
+            )}
           </div>
 
-          {isLoading ? (
-            <div className={styles.container}>
-              <aside className={styles.aside}>
-                {[...Array(n)].map((_, index) => (
-                  <ResumeCardSkeleton key={index} />
-                ))}
-              </aside>
-              <div className={styles.content}>
-                {/* // <ResumeDescription /> */}
-                <>{data.length > 0 ? <ResumeDescription /> : ''}</>
-              </div>
-            </div>
-          ) : (
-            <>
-              {isMobile ? (
-                !isAsideVisible ? (
-                  // Рендер для мобильного, когда aside не виден
-                  <div className={styles.container}>
-                    <div className={styles.content}>
+          {isMobile ? (
+            !isAsideVisible ? (
+              <div className={styles.container}>
+                <div className={styles.content}>
+                  {isLoading || !idResume ? (
+                    <ResumeDescriptionSkeleton />
+                  ) : (
+                    <>
                       <BackButton
                         isMobile={isMobile}
                         isAsideVisible={isAsideVisible}
@@ -97,72 +79,89 @@ export default function FilterResume() {
                         nameLink="Карточка резюме"
                         customClassName="goBack_resumes"
                       />
-                      {data.length > 0 ? <ResumeDescription /> : ''}
-                    </div>
-                  </div>
-                ) : (
-                  // Рендер для мобильного, когда aside виден
-                  <div className={styles.container}>
-                    <aside className={styles.aside}>
-                      <>
-                        {data.length > 0
-                          ? resumeList.map((item) => {
-                              return (
-                                <ApplicantCard
-                                  item={item}
-                                  key={item.id}
-                                  onOptionClick={() => setAsideVisible(false)}
-                                />
-                              );
-                            })
-                          : ''}
-                      </>
-                    </aside>
-                  </div>
-                )
-              ) : (
-                // Рендер для десктопа
+                      {data.length > 0 ? (
+                        <ResumeDescription />
+                      ) : (
+                        <ContentEmptyBlock />
+                      )}
+                    </>
+                  )}
+                </div>
+              </div>
+            ) : (
+              <>
                 <div className={styles.container}>
                   <aside className={styles.aside}>
-                    <>
-                      {data.length > 0
-                        ? resumeList.map((item) => {
-                            return <ApplicantCard item={item} key={item.id} />;
+                    {isLoading ? (
+                      [...Array(n)].map((_, index) => (
+                        <ResumeCardSkeleton key={index} />
+                      ))
+                    ) : (
+                      <>
+                        {data.length > 0 ? (
+                          resumeList.map((item) => {
+                            return (
+                              <ApplicantCard
+                                item={item}
+                                key={item.id}
+                                onOptionClick={() => setAsideVisible(false)}
+                              />
+                            );
                           })
-                        : ''}
-                    </>
+                        ) : (
+                          <AsideEmptyBlock />
+                        )}
+                      </>
+                    )}
                   </aside>
-                  <div className={styles.content}>
-                    {/* // <ResumeDescription /> */}
-                    <>{data.length > 0 ? <ResumeDescription /> : ''}</>
-                  </div>
                 </div>
-              )}
+              </>
+            )
+          ) : (
+            //ДЕСКТОП
+            <>
+              <div className={styles.container}>
+                <aside className={styles.aside}>
+                  {isLoading ? (
+                    [...Array(n)].map((_, index) => (
+                      <ResumeCardSkeleton key={index} />
+                    ))
+                  ) : (
+                    <>
+                      {data.length > 0 ? (
+                        resumeList.map((item) => {
+                          return <ApplicantCard item={item} key={item.id} />;
+                        })
+                      ) : (
+                        <AsideEmptyBlock />
+                      )}
+                    </>
+                  )}
+                </aside>
+                <div className={styles.content}>
+                  {isLoading ? (
+                    <ResumeDescriptionSkeleton />
+                  ) : !idResume && data.length !== 0 ? (
+                    <div className={styles.content__empty}>
+                      <div className={styles.content__empty__message}>
+                        <p className={styles.content__empty__message__txt}>
+                          Выберите резюме, чтобы увидеть больше деталей
+                        </p>
+                      </div>
+                    </div>
+                  ) : (
+                    <>
+                      {data.length > 0 ? (
+                        <ResumeDescription />
+                      ) : (
+                        <ContentEmptyBlock />
+                      )}
+                    </>
+                  )}
+                </div>
+              </div>
             </>
           )}
-          {/* <div className={styles.container}>
-            <aside className={styles.aside}>
-              {isLoading ? (
-                [...Array(n)].map((index) => <ResumeCardSkeleton key={index} />)
-              ) : (
-                <>
-                  {data.length > 0
-                    ? resumeList.map((item) => {
-                        return <ApplicantCard item={item} key={item.id} />;
-                      })
-                    : ''}
-                </>
-              )}
-            </aside>
-            <div className={styles.content}>
-              {isLoading ? (
-                <ResumeDescriptionSkeleton />
-              ) : (
-                // <ResumeDescription />
-                <>{data.length > 0 ? <ResumeDescription /> : ''}</>
-              )}
-            </div>
-          </div> */}
         </main>
       )}
     </>

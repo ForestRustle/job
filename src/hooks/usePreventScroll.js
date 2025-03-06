@@ -1,10 +1,13 @@
+'use client';
 import { useEffect } from 'react';
+import useResponsiveLayout from './useResponsiveLayout';
 
 const usePreventScroll = (open) => {
+  const { isMobule } = useResponsiveLayout();
   useEffect(() => {
     const originalStyle = window.getComputedStyle(document.body).overflow;
 
-    if (open) {
+    if (open && isMobule) {
       document.body.style.overflow = 'hidden';
       document.body.style.position = 'fixed';
       document.body.style.top = `-${window.scrollY}px`;

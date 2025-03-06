@@ -30,7 +30,7 @@ function FormSelect({
   }, [pathname]);
 
   const handleChange = (selectedItem, index) => {
-    console.log(selectedItem);
+    // console.log(selectedItem);
     setIsOpen(false);
     if (isNumber) {
       onChange(index + 1);

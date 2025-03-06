@@ -326,10 +326,6 @@ const Experience = () => {
     return true;
   };
 
-  useEffect(() => {
-    console.log(formData, errors);
-  }, [formData, errors]);
-
   return (
     <div className={styles.form__page3}>
       <div className={styles.formbox}>

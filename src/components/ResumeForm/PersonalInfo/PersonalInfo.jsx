@@ -8,7 +8,10 @@ import { regexLetterNumberSymbol } from '@/regex';
 import { errorMaxSymbols, errorMinSymbols, errorSymbol } from '@/error';
 import { postApplicantResume } from '@/store/API/resumeApiSlice';
 import { patchResume, updateResumeKey } from '@/store/API/resumeSlice';
-import { useDivideIntoInputText, useDivideIntoParagraphs } from '@/hooks/useDivideIntoParagraphs';
+import {
+  useDivideIntoInputText,
+  useDivideIntoParagraphs,
+} from '@/hooks/useDivideIntoParagraphs';
 
 const PersonalInfo = ({ about }) => {
   const dispatch = useDispatch();
@@ -70,12 +73,12 @@ const PersonalInfo = ({ about }) => {
   const handleNext = () => {
     if (errors.length === 0) {
       dispatch(
-        updateResumeKey({ key: 'about_self', data: formData.about_self})
+        updateResumeKey({ key: 'about_self', data: formData.about_self })
       );
       dispatch(
         patchResume({
           id_resume: formData.id,
-          data: { about_self: useDivideIntoParagraphs(formData.about_self)},
+          data: { about_self: useDivideIntoParagraphs(formData.about_self) },
         })
       );
       return true;
@@ -90,9 +93,6 @@ const PersonalInfo = ({ about }) => {
     dispatch(updateResumeKey({ key: 'about_self', data: formData.about_self }));
     return true;
   };
-  useEffect(() => {
-    console.log(formData);
-  }, [formData]);
   return (
     <div className={styles.aboutSection}>
       <h2 className={styles.title}>О себе</h2>

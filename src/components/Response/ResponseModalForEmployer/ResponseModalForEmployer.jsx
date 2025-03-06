@@ -1,22 +1,24 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import FirstEmployerModal from "../FirstEmployerModal/FirstEmployerModal";
-import SecondEmployerModal from "../SecondEmployerModal/SecondEmployerModal";
-import ThirdEmployerModal from "../ThirdEmployerModal/ThirdEmployerModal";
+import { useState } from 'react';
+import FirstEmployerModal from '../FirstEmployerModal/FirstEmployerModal';
+import SecondEmployerModal from '../SecondEmployerModal/SecondEmployerModal';
+import ThirdEmployerModal from '../ThirdEmployerModal/ThirdEmployerModal';
+import useResponsiveLayout from '@/hooks/useResponsiveLayout';
+import Footer from '@/components/Footer/Footer';
+import styles from '../Response.module.scss';
 
 const ResponseModalForEmployer = ({ onClose }) => {
   const [step, setStep] = useState(1);
   const [selectedVacancy, setSelectedVacancy] = useState(null);
-  const [message, setMessage] = useState("");
-
+  const [message, setMessage] = useState('');
+  const isMobile = useResponsiveLayout();
   const handleDetailsClick = (vacancyId) => {
-    console.log("Подробнее о вакансии с ID:", vacancyId);
+    console.log('Подробнее о вакансии с ID:', vacancyId);
   };
 
   const handleInviteClick = () => {
-
-    console.log("Приглашение отправлено с сообщением:", message);
+    console.log('Приглашение отправлено с сообщением:', message);
     setStep(3);
   };
 
@@ -48,6 +50,11 @@ const ResponseModalForEmployer = ({ onClose }) => {
       )}
 
       {step === 3 && <ThirdEmployerModal onClose={handleClose} />}
+      {isMobile && (
+        <div className={styles.footer}>
+          <Footer />
+        </div>
+      )}
     </>
   );
 };

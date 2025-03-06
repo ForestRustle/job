@@ -1,14 +1,17 @@
+'use client';
 import { useEffect } from 'react';
 import styles from './ModalPublish.module.scss';
 import { linkHrefEmployerAccount, linkHrefResumes } from '@/Links';
 import Link from 'next/link';
 import { setPage } from '@/store/pageSliceAccount';
 import { useDispatch } from 'react-redux';
+import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 
 const ModalPublishVacancy = ({ open, handleClose }) => {
   const dispatch = useDispatch();
+  const { isMobule } = useResponsiveLayout();
   useEffect(() => {
-    if (open) {
+    if (open && !isMobule) {
       document.body.style.overflow = 'hidden';
       document.body.style.position = 'fixed';
       document.body.style.width = '100%';

@@ -146,7 +146,6 @@ const ModalSignUp = ({ open }) => {
 
   // отслеживает ввод 4-хзначного верификационного кода
   useEffect(() => {
-    console.log(formData);
     if (formData.otp && formData.otp.length === 4) {
       dispatch(
         updateRegistrationData({

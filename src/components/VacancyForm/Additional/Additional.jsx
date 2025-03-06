@@ -1,3 +1,4 @@
+'use client';
 import styles from './Additional.module.scss';
 import FormButton from '@/components/UI/Form/FormButton/FormButton';
 import FormLanguages from '@/components/UI/Form/FormLanguages/FormLanguages';
@@ -111,9 +112,6 @@ const Additional = () => {
     }
   };
 
-  useEffect(() => {
-    console.log(formData);
-  }, [formData]);
   return (
     <div className={styles.rightBlock}>
       <div className={styles.rightBlock__education}>

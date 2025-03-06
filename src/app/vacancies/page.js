@@ -79,7 +79,7 @@ export default function SearchVacancy() {
         <main className={styles.main}>
           <div className={styles.filter}>
             {isMobile ? (
-              <FilterForMobile forVacancy={true} />
+              isAsideVisible && <FilterForMobile forVacancy={true} />
             ) : (
               <Filter isBig={true} forVacancy={true} />
             )}
@@ -105,7 +105,7 @@ export default function SearchVacancy() {
                           <VacancieDescription />
                         </>
                       ) : (
-                        ''
+                        <ContentEmptyBlock />
                       )}
                     </>
                   )}
@@ -120,18 +120,20 @@ export default function SearchVacancy() {
                       ))
                     ) : (
                       <>
-                        {data.length > 0
-                          ? data.map((item, index) => {
-                              return (
-                                <EmployerCard
-                                  key={item.id}
-                                  // index={index}
-                                  item={item}
-                                  onOptionClick={() => setAsideVisible(false)}
-                                />
-                              );
-                            })
-                          : ''}
+                        {data.length > 0 ? (
+                          data.map((item, index) => {
+                            return (
+                              <EmployerCard
+                                key={item.id}
+                                // index={index}
+                                item={item}
+                                onOptionClick={() => setAsideVisible(false)}
+                              />
+                            );
+                          })
+                        ) : (
+                          <AsideEmptyBlock />
+                        )}
                       </>
                     )}
                   </aside>
@@ -147,17 +149,19 @@ export default function SearchVacancy() {
                     ))
                   ) : (
                     <>
-                      {data.length > 0
-                        ? data.map((item, index) => {
-                            return (
-                              <EmployerCard
-                                key={item.id}
-                                // index={index}
-                                item={item}
-                              />
-                            );
-                          })
-                        : ''}
+                      {data.length > 0 ? (
+                        data.map((item, index) => {
+                          return (
+                            <EmployerCard
+                              key={item.id}
+                              // index={index}
+                              item={item}
+                            />
+                          );
+                        })
+                      ) : (
+                        <AsideEmptyBlock />
+                      )}
                     </>
                   )}
                 </aside>

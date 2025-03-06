@@ -1,3 +1,4 @@
+'use client';
 import styles from './GeneralInfo.module.scss';
 import FormInput from '@/components/UI/Form/FormInput/FormInput';
 import FormCheckbox from '@/components/UI/Form/FormCheckbox/FormCheckbox';
@@ -486,10 +487,6 @@ const GeneralInfo = ({ id_vacancy }) => {
       ? styles.errorInput
       : '';
   };
-
-  useEffect(() => {
-    console.log(formData);
-  }, [formData]);
 
   return (
     <div className={styles.form__page_0}>
