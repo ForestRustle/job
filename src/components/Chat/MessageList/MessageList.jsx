@@ -58,12 +58,6 @@ const MessageList = ({ messages, currentUserId }) => {
     disagree: false,
   });
 
-  const [reactionButton, setReactionButton] = useState(
-    pathname.includes('applicant')
-      ? currentReaction.reaction_to_vacancy !== null
-      : currentReaction.reaction_to_resume !== null
-  );
-
   const getReactionStatusChatFirst = () => {
     // отклик соискателя
     if (currentReaction.reaction_to_vacancy === 0) {
@@ -233,7 +227,6 @@ const MessageList = ({ messages, currentUserId }) => {
     dispatch(getChat());
   };
   const groupedMessages = groupMessagesByDate(messages);
-
   return (
     <div className={styles.chatBody} ref={chatBodyRef}>
       {Object.entries(groupedMessages).map(([date, dateMessages], index) => (
@@ -253,16 +246,27 @@ const MessageList = ({ messages, currentUserId }) => {
           {dateMessages.map((message) => (
             <Message
               key={message.id}
+              employer={currentChat.employer.company_name}
+              applicant={currentChat.applicant.first_name}
               message={message}
               isOwnMessage={message.receiver !== currentUserId}
             />
           ))}{' '}
-          {index === 0 && !reactionButton && (
+          {index === 0 &&
+            (pathname.includes('applicant')
+              ? currentReaction.reaction_to_vacancy === null
+              : currentReaction.reaction_to_resume === null) && (
+              <ReactionChatButton
+                onClickReset={onClickReset}
+                onClickAgree={onClickAgree}
+              />
+            )}{' '}
+          {/* {index === 0 && !reactionButtonApplicant && (
             <ReactionChatButton
               onClickReset={onClickReset}
               onClickAgree={onClickAgree}
             />
-          )}
+          )} */}
         </div>
       ))}
       <div className={styles.statusEnd}>

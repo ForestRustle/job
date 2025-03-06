@@ -187,10 +187,6 @@ const Profession = () => {
       : '';
   };
 
-  useEffect(() => {
-    console.log(formData, errors);
-  }, [formData, errors]);
-
   return (
     <div className={styles.form__page1}>
       <div className={styles.input}>

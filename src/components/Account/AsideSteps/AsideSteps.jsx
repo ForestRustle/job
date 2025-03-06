@@ -93,7 +93,6 @@ const AsideSteps = ({ onOptionClick, setCurrentStepTitle }) => {
     const supportStep = steps.find((step) => step.title === 'Поддержка');
     if (supportStep) {
       dispatch(setPage(supportStep.pageIndex));
-      console.log('setPage вызван с', supportStep.pageIndex);
       router.push(window.location.pathname);
     } else {
       console.error("Не найден шаг 'Поддержка' в массиве steps");

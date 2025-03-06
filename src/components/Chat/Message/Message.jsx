@@ -35,6 +35,7 @@
 // };
 
 // export default Message;
+'use client';
 import styles from './Message.module.scss';
 import { useSelector } from 'react-redux';
 import {
@@ -45,10 +46,30 @@ import { useCookie } from '@/hooks/useCookie';
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { path } from '@/store/API/path';
+import { useUserId } from '@/hooks/useUserId';
+import { parseText } from '@/hooks/useDivideIntoParagraphs';
 
-const Message = ({ message, isOwnMessage }) => {
-  const currentChat = useSelector((state) => state.userChats.currentChat);
+const Message = ({ message, isOwnMessage, employer, applicant }) => {
   const pathname = usePathname();
+  const firstMessagefromChat = useSelector(
+    (state) => state.chats.chatMessages[0].id
+  );
+  const coverLetterForEmpty = {
+    employerMessage: `<p>Здравствуйте, ${applicant}!</p><p>Рассмотрели ваше резюме и видим потенциал. Готовы обсудить нашу вакансию? Свяжитесь с нами для уточнения деталей.</p><p>С уважением, ${employer}</p>`,
+    applicantMessage: 'Отклик без сопроводительного письма',
+  };
+
+  const isNotReceiver = useUserId('access_token') !== message.receiver;
+  const firstMessage = pathname.includes('applicant')
+    ? isNotReceiver
+      ? coverLetterForEmpty.applicantMessage
+      : coverLetterForEmpty.employerMessage
+    : isNotReceiver
+    ? coverLetterForEmpty.employerMessage
+    : coverLetterForEmpty.applicantMessage;
+
+  const currentChat = useSelector((state) => state.userChats.currentChat);
+
   const employerData = useSelector((state) => state.accountUser.employer);
   const applicantData = useSelector((state) => state.accountUser.applicant);
   const userMode = useCookie('user_mode');
@@ -85,7 +106,9 @@ const Message = ({ message, isOwnMessage }) => {
   // console.log('isOwnMessage:', isOwnMessage);
   // console.log('Avatar:', avatar);
 
-  return !file && !message.text ? null : (
+  return !file &&
+    !message.text &&
+    message.id !== firstMessagefromChat ? null : (
     <div
       className={`${styles.message} ${
         isOwnMessage ? styles.myMessage : styles.otherMessage
@@ -96,7 +119,11 @@ const Message = ({ message, isOwnMessage }) => {
       </div>
 
       <div className={styles.messageContent}>
-        <p>{message.text}</p>
+        <div>
+          {message.id === firstMessagefromChat && !message.text
+            ? parseText(firstMessage)
+            : parseText(message.text)}
+        </div>
         {file && (
           <div className={styles.attachedFiles}>
             <img

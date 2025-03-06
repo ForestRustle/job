@@ -1,3 +1,4 @@
+'use client';
 import React, { useState, useEffect } from 'react';
 import FormButton from '@/components/UI/Form/FormButton/FormButton';
 import FormInput from '@/components/UI/Form/FormInput/FormInput';
@@ -368,10 +369,6 @@ const Additional = () => {
     }
     return true;
   };
-
-  useEffect(() => {
-    console.log(resumeStoreData, errors);
-  }, [resumeStoreData, errors]);
 
   return (
     <div className={styles.form__page4}>

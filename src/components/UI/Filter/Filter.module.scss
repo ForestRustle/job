@@ -1,5 +1,5 @@
-@import "@/variables";
-@import "@/template";
+@import '@/variables';
+@import '@/template';
 
 .filter {
   width: 100%;
@@ -220,6 +220,7 @@
 .windows_min {
   width: 100%;
   max-width: 438px;
+  z-index: 1500;
 }
 .errorInput {
   border-color: $colorInputBorderError !important;

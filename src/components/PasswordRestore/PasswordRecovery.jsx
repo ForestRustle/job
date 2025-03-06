@@ -245,7 +245,7 @@ const PasswordRecovery = ({ isOpen, onClose }) => {
   };
 
   const handlePasswordSave = (newPassword) => {
-    console.log(newPassword, restorePasswordData.user.email);
+    // console.log(newPassword, restorePasswordData.user.email);
     dispatch(
       postRestorePasswordComplete({
         email: restorePasswordData.user.email,
@@ -255,7 +255,7 @@ const PasswordRecovery = ({ isOpen, onClose }) => {
   };
 
   const handleResendCode = () => {
-    console.log(restorePasswordData.user.email);
+    // console.log(restorePasswordData.user.email);
     dispatch(postRestorePasswordResendCode(restorePasswordData.user.email));
   };
 

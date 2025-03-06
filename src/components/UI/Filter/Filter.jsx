@@ -20,6 +20,13 @@ import { useCookie } from '@/hooks/useCookie';
 import { useRouter, usePathname } from 'next/navigation';
 //  - props
 const Filter = ({ isBig, forResume, forVacancy }) => {
+  const pathname = usePathname();
+  // const forResume =
+  //   pathname.includes('resumes') || pathname.includes('employer');
+  // const forVacancy =
+  //   pathname.includes('vacancies') ||
+  //   pathname.includes('applicant') ||
+  //   pathname.includes('aboutCompany');
   // const pathname = usePathname();
   // const [forVacancy, setForVacancy] = useState(true);
   // const [forResume, setForResume] = useState(false);
