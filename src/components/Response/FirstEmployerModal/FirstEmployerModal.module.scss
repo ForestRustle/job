@@ -23,6 +23,8 @@
   padding: 60px;
   max-width: 604px;
   width: 100%;
+  max-height: 80vh;
+
   @include _screenMobile {
     height: 100%;
     margin-top: 180px;
@@ -42,7 +44,6 @@
     margin-bottom: 28px;
     @include _screenMobile {
       font-size: 22px;
-      
     }
   }
 
@@ -50,6 +51,9 @@
     list-style-type: none;
     padding: 0;
     margin-bottom: 52px;
+    flex-grow: 1;
+    max-height: calc(80vh - 260px);
+    overflow-y: auto;
     @include _screenMobile {
       overflow-y: auto;
       max-height: 320px;
@@ -95,7 +99,6 @@
       align-items: center;
       gap: 0px;
     }
-
   }
 
   .button {
@@ -114,7 +117,7 @@
       height: 52px;
       max-width: 320px;
     }
-    
+
     &:first-child {
       border: 0.5px solid $colorButtonBorder;
       color: $colorText;
