@@ -1,18 +1,24 @@
-@import '@/variables';
-@import '@/template';
+@import "@/variables";
+@import "@/template";
 
 .main {
   margin: 0 100px 60px 100px;
   display: flex;
   @include flex(column, flex-start, flex-start);
+  gap: 32px;
   @include _screenMobile {
-    margin: 0 20px 40px 20px;
+    //margin: 0 20px 40px 20px;
+    margin: 0;
+    gap: 0;
   }
   .nav {
     margin: 32px 0;
     display: flex;
     @include flex(row, space-between, center);
     width: 100%;
+    @include _screenMobile {
+      margin: 32px 0px;
+    }
     .nav__btn {
       @include font(16px, $colorLinkBtn, 400);
       border: none;
@@ -33,11 +39,19 @@
   }
   .container {
     display: grid;
-    grid-template-columns: 31.61% 65.8%;
+    grid-template-columns: 41.5% 58.5%;
+    //  31.61% 65.8%;
     gap: 32px;
     width: 100%;
     @include _screenMobile {
       display: block;
+      background-color: $colorBackgroundForm;
     }
+    // .asaid {
+    //   width: 498px;
+    //   height: fit-content;
+    //   @include flex(column, flex-start, flex-start);
+    //   gap: 16px;
+    // }
   }
 }

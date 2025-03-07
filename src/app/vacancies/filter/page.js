@@ -24,65 +24,36 @@ import FilterForMobile from '@/components/UI/Filter/FilterForMobile/FilterForMob
 import FilterMobilePage from '@/components/UI/Filter/FilterMobilePage/FilterMobilePage';
 import { getReactionList } from '@/store/API/reactionSlice';
 import BackButton from '@/components/UI/BackButton/BackButton';
+import { AsideEmptyBlock } from '@/components/UI/EmptyBlocks/AsideEmty';
+import { ContentEmptyBlock } from '@/components/UI/EmptyBlocks/ContentEmpty';
 
 export default function FilterVacancy() {
   const dispatch = useDispatch();
-  // const [isMobile, setIsMobile] = useState(false);
+  const n = 5;
   const { isAsideVisible, setAsideVisible, isMobile } = useResponsiveLayout();
   const visibleMobileFilter = useSelector(
     (state) => state.filter.visibleMobileFilter
   );
-  const [showResponseModal, setShowResponseModal] = useState(false);
-  const isRender = useSelector((state) => state.favPage.isRender);
   const isLoading = useSelector((state) => state.vacancies.isLoading);
-
   const currentCardId = useSelector((state) => state.favPage.currentId);
-  const n = 5;
-  const router = useRouter();
-  // useEffect(() => {
-  //   if (useCookie('user_mode') === 'employer' && useCookie('access_token')) {
-  //     router.push('/resumes');
-  //   }
-  // }, [useCookie('user_mode'), useCookie('access_token')]);
-  // useEffect(() => {
-  //   // Этот запрос для авторизованного пользователя
-  //   dispatch(getVacanciesListForApplicant());
-  //   // Этот запрос для НЕ авторизованного пользователя
-  //   // dispatch(getVacanciesList());
-  //   dispatch(getVacancyForApplicant(currentCardId));
-  // }, []);
+  const vacanciesList = useSelector((state) => state.vacancies.vacanciesList);
+  const data = vacanciesList.length > 0 ? vacanciesList : [];
+  const goBack = () => {
+    setAsideVisible(true);
+  };
+  useEffect(() => {
+    if (!(vacanciesList.length > 0)) {
+      // Получаем все реакции пользователя
+      dispatch(getReactionList());
+      // Получаем все вакансии
+      dispatch(getVacanciesListForApplicant());
+    }
+  }, []);
 
-  // useEffect(() => {
-  //   dispatch(getVacancyForApplicant(currentCardId));
-  // }, [currentCardId]);
-  // useEffect(() => {
-  //   const checkMobile = () => {
-  //     setIsMobile(window.innerWidth <= 580);
-  //   };
-  //   checkMobile();
-  //   window.addEventListener('resize', checkMobile);
-  //   return () => window.removeEventListener('resize', checkMobile);
-  // }, []);
   useEffect(() => {
     // Обновляем развёрнутые данные вакансии, при смене id
     dispatch(getVacancyForApplicant(currentCardId));
   }, [currentCardId]);
-  // !запрос первой карты
-  const list = useSelector((state) => state.vacancies.vacanciesList);
-  useEffect(() => {
-    if (list.length > 0) {
-      dispatch(getVacancyForApplicant(list[0].id));
-    }
-  }, [list]);
-
-  const vacanciesList = useSelector((state) => state.vacancies.vacanciesList);
-  console.log(vacanciesList);
-
-  const data = vacanciesList.length > 0 ? vacanciesList : [];
-
-  const goBack = () => {
-    setAsideVisible(true);
-  };
 
   return (
     <>
@@ -91,8 +62,14 @@ export default function FilterVacancy() {
       ) : (
         <main className={styles.main}>
           <div className={styles.sorter}>
-            {isMobile && <FilterForMobile forVacancy={true} />}
-            <Sorter forVacancy={true} />
+            {isMobile && isAsideVisible && (
+              <FilterForMobile forVacancy={true} />
+            )}
+            {!isMobile ? (
+              <Sorter forVacancy={true} />
+            ) : (
+              isAsideVisible && <Sorter forVacancy={true} />
+            )}
           </div>
           <div className={styles.container}>
             {isMobile ? (
@@ -102,44 +79,53 @@ export default function FilterVacancy() {
                     <VacancyDescriptionSkeleton />
                   ) : (
                     <>
-                      <BackButton
-                        isMobile={isMobile}
-                        isAsideVisible={isAsideVisible}
-                        onGoBack={goBack}
-                        nameLink="Карточка вакансии"
-                        customClassName="goBack_vacancies"
-                      />
-                      {data.length > 0 ? <VacancieDescription /> : ''}
+                      {data.length > 0 ? (
+                        <>
+                          <BackButton
+                            isMobile={isMobile}
+                            isAsideVisible={isAsideVisible}
+                            onGoBack={goBack}
+                            nameLink="Карточка вакансии"
+                            customClassName="goBack_vacancies"
+                          />
+                          <VacancieDescription />
+                        </>
+                      ) : (
+                        <ContentEmptyBlock />
+                      )}
                     </>
                   )}
                 </div>
               ) : (
-                <aside className={styles.aside}>
-                  {isLoading ? (
-                    [...Array(n)].map((_, index) => (
-                      <VacansyCardSkeleton key={index} />
-                    ))
-                  ) : (
-                    <>
-                      {data.length > 0
-                        ? data.map((item, index) => {
+                <>
+                  <aside className={styles.aside}>
+                    {isLoading ? (
+                      [...Array(n)].map((_, index) => (
+                        <VacansyCardSkeleton key={index} />
+                      ))
+                    ) : (
+                      <>
+                        {data.length > 0 ? (
+                          data.map((item, index) => {
                             return (
                               <EmployerCard
                                 key={item.id}
-                                index={index}
+                                // index={index}
                                 item={item}
                                 onOptionClick={() => setAsideVisible(false)}
                               />
                             );
                           })
-                        : ''}
-                    </>
-                  )}
-                </aside>
+                        ) : (
+                          <AsideEmptyBlock />
+                        )}
+                      </>
+                    )}
+                  </aside>
+                </>
               )
             ) : (
               //ДЕСКТОПНАЯ ВЕРСИЯ
-
               <>
                 <aside className={styles.aside}>
                   {isLoading ? (
@@ -148,32 +134,49 @@ export default function FilterVacancy() {
                     ))
                   ) : (
                     <>
-                      {data.length > 0
-                        ? data.map((item, index) => {
-                            return (
-                              <EmployerCard
-                                key={item.id}
-                                index={index}
-                                item={item}
-                              />
-                            );
-                          })
-                        : ''}
+                      {data.length > 0 ? (
+                        data.map((item, index) => {
+                          return (
+                            <EmployerCard
+                              key={item.id}
+                              // index={index}
+                              item={item}
+                            />
+                          );
+                        })
+                      ) : (
+                        <AsideEmptyBlock />
+                      )}
                     </>
                   )}
                 </aside>
+
                 <div className={styles.content}>
                   {isLoading ? (
                     <VacancyDescriptionSkeleton />
                   ) : (
-                    <>{data.length > 0 ? <VacancieDescription /> : ''}</>
+                    <>
+                      {data.length > 0 && currentCardId !== null ? (
+                        <>
+                          <VacancieDescription />
+                        </>
+                      ) : (
+                        <div className={styles.content__empty}>
+                          <div className={styles.content__empty__message}>
+                            <p className={styles.content__empty__message__txt}>
+                              Выберите вакансию, чтобы увидеть больше деталей
+                            </p>
+                          </div>
+                        </div>
+                      )}
+                    </>
                   )}
                 </div>
               </>
             )}
           </div>
         </main>
-      )}{' '}
+      )}
     </>
   );
 }

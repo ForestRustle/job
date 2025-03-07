@@ -1,3 +1,4 @@
+'use client';
 import React from 'react';
 import Link from 'next/link';
 import styles from './BackButton.module.scss';
@@ -8,14 +9,18 @@ const BackButton = ({
   currentSection,
   linkToBack,
   nameLink,
-  customClassName
+  customClassName,
 }) => {
   if (!isMobile) {
     return null;
   }
-  
+
   return (
-    <div className={customClassName ? styles[customClassName] : styles.backButtonWrapper}>
+    <div
+      className={
+        customClassName ? styles[customClassName] : styles.backButtonWrapper
+      }
+    >
       {linkToBack ? (
         <Link href={linkToBack} className={styles.link_linkToBack}>
           <svg
@@ -57,7 +62,9 @@ const BackButton = ({
               strokeLinecap="round"
             />
           </svg>
-          <span className={styles.span_currentSection}>{currentSection ? currentSection : nameLink}</span>
+          <span className={styles.span_currentSection}>
+            {currentSection ? currentSection : nameLink}
+          </span>
         </button>
       )}
     </div>

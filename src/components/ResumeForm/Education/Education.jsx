@@ -107,7 +107,7 @@ const Education = () => {
     const { name, value } = e.target;
     const updatedErrors = errors.filter((error) => !error.id.startsWith(name));
     setErrors(updatedErrors);
-    console.log(value, index, name);
+    // console.log(value, index, name);
     let updatedValue = value.replace(/\s{2,}/g, ' ').trim();
     if (
       ['faculty', 'profession', 'institute_name'].includes(name) &&
@@ -131,7 +131,7 @@ const Education = () => {
   };
 
   const handleYearChange = (value, index) => {
-    console.log(value);
+    // console.log(value);
     const updatedErrors = errors.filter(
       (error) => !error.id.startsWith('education_end_year')
     );
@@ -285,7 +285,7 @@ const Education = () => {
     const isValid = validateForm();
     // return true;
     if (isValid) {
-      console.log('Valid', isValid);
+      // console.log('Valid', isValid);
       resumeStoreData.education.forEach((item, index) => {
         let fetchData = {
           education_level: item.education_level,
@@ -313,10 +313,6 @@ const Education = () => {
     }
     return true;
   };
-
-  useEffect(() => {
-    console.log(formData);
-  }, [formData]);
 
   return (
     <div className={styles.form__page4}>

@@ -50,4 +50,7 @@
 
 .goBack_companyVacancies {
   margin: 0px;
+  @include _screenMobile {
+    margin: 25px 20px 0px;;
+  }
 }

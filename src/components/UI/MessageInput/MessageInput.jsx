@@ -123,6 +123,7 @@
 import { useEffect, useRef, useState } from 'react';
 import styles from './MessageInput.module.scss';
 import { useSelector } from 'react-redux';
+import { useDivideIntoParagraphs } from '@/hooks/useDivideIntoParagraphs';
 
 const MessageInput = ({ onSend }) => {
   const [message, setMessage] = useState('');
@@ -135,6 +136,8 @@ const MessageInput = ({ onSend }) => {
     'application/pdf',
     'image/jpeg',
     'image/jpg',
+    'image/png',
+    'image/x-png',
     'application/msword',
     'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
   ];
@@ -151,7 +154,7 @@ const MessageInput = ({ onSend }) => {
       }
 
       if (!allowedTypes.includes(selectedFile.type)) {
-        setError('Разрешены только файлы форматов PDF, JPG, DOC или DOCX');
+        setError('Разрешены только файлы форматов PDF, PNG, JPG, DOC или DOCX');
         return;
       }
 
@@ -169,7 +172,7 @@ const MessageInput = ({ onSend }) => {
   const handleSend = () => {
     if (message.trim() || file) {
       const formData = new FormData();
-      formData.append('text', message.trim());
+      formData.append('text', useDivideIntoParagraphs(message.trim()));
       if (file) {
         formData.append('file', file);
       }
@@ -190,9 +193,9 @@ const MessageInput = ({ onSend }) => {
     e.target.style.height = 'auto';
     e.target.style.height = `${e.target.scrollHeight}px`;
   };
-  useEffect(() => {
-    console.log(message);
-  }, [message]);
+  // useEffect(() => {
+  //   console.log(message);
+  // }, [message]);
 
   const handleKeyPress = (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {
@@ -200,6 +203,9 @@ const MessageInput = ({ onSend }) => {
       handleSend();
     }
   };
+  useEffect(() => {
+    console.log(message);
+  }, [message]);
 
   return (
     <div className={styles.containerForInput}>
@@ -248,7 +254,7 @@ const MessageInput = ({ onSend }) => {
             ref={textareaRef}
             value={message}
             onChange={handleTextareaChange}
-            onKeyPress={handleKeyPress}
+            // onKeyPress={handleKeyPress}
             placeholder="Введите сообщение"
             className={styles.textInput}
             rows={1}
@@ -283,7 +289,7 @@ const MessageInput = ({ onSend }) => {
         ref={fileInputRef}
         onChange={handleFileChange}
         className={styles.fileInput}
-        accept=".pdf,.jpg,.jpeg,.doc,.docx"
+        accept=".pdf,.jpg,.jpeg,.doc,.docx,.png"
         hidden
       />
     </div>

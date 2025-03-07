@@ -1,18 +1,15 @@
 'use client';
-import ResponseModalForAccount from '@/components/Response/ResponseModalForAccount/ResponseModalForAccount';
 import Filter from '@/components/UI/Filter/Filter';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import styles from './page.module.scss';
 import ApplicantCard from '@/components/UI/ApplicantCard/ApplicantCard';
 import ResumeDescription from '@/components/UI/Descriptions/ResumeDescriptions/ResumeDescription';
 import { useDispatch, useSelector } from 'react-redux';
 import { getResumeDetailById, getResumeList } from '@/store/API/resumeSlice';
-import { setCurrentId } from '@/store/applicantCardSlice';
 import ResumeCardSkeleton from '@/components/UI/CardSkeletons/resumeCardSkeletons';
 import ResumeDescriptionSkeleton from '@/components/UI/CardSkeletons/resumeDescriptionSkeletons';
 import { getReactionList } from '@/store/API/reactionSlice';
 import { useCookie } from '@/hooks/useCookie';
-import { useRouter } from 'next/navigation';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 import FilterForMobile from '@/components/UI/Filter/FilterForMobile/FilterForMobile';
 import FilterMobilePage from '@/components/UI/Filter/FilterMobilePage/FilterMobilePage';
@@ -22,53 +19,34 @@ import { ContentEmptyBlock } from '@/components/UI/EmptyBlocks/ContentEmpty';
 
 export default function SearchResume() {
   const dispatch = useDispatch();
+  const n = 5;
+  const isLoading = useSelector((state) => state.resume.isLoading);
+  const employerData = useSelector((state) => state.accountUser.employer);
+  const { isAsideVisible, setAsideVisible, isMobile } = useResponsiveLayout();
+  const visibleMobileFilter = useSelector(
+    (state) => state.filter.visibleMobileFilter
+  );
+  const resumeList = useSelector((state) => state.resume.resumeList.results);
+  const idResume = useSelector((state) => state.resume.resume.id);
+  const data = resumeList.length > 0 ? resumeList : [];
+  const goBack = () => {
+    setAsideVisible(true);
+  };
   useEffect(() => {
     dispatch(getResumeList({}));
     dispatch(getReactionList());
     // dispatch(getResumeDetailById(currentCardId));
   }, []);
 
-  const { isAsideVisible, setAsideVisible, isMobile } = useResponsiveLayout();
-  const visibleMobileFilter = useSelector(
-    (state) => state.filter.visibleMobileFilter
-  );
-  // let psrsms = {
-  //   salary: "",
-  //   schedule: "",
-  //   work_format: "",
-  //   education: "",
-  //   job_title: "",
-  //   city: "",
-  //   experience_from: "",
-  //   experience_to: "",
-  //   no_experience: "",
-  // };
-  const isLoading = useSelector((state) => state.resume.isLoading);
+  useEffect(() => {
+    if (employerData.user.email) {
+      dispatch(getResumeList({}));
+      dispatch(getReactionList());
+      // dispatch(getResumeDetailById(currentCardId));
+    }
+  }, [useCookie('user_mode'), employerData]);
+
   const currentCardId = useSelector((state) => state.resumeCard.currentId);
-
-  const n = 5;
-  const router = useRouter();
-  // useEffect(() => {
-  //   if (!useCookie('access_token') || useCookie('user_mode') === 'applicant') {
-  //     router.push('/vacancies');
-  //   }
-  // }, [useCookie('user_mode'), useCookie('access_token')]);
-
-  const resumeList = useSelector((state) => state.resume.resumeList.results);
-  const idResume = useSelector((state) => state.resume.resume.id);
-  // !запрос первой карты
-  // useEffect(() => {
-  //   if (resumeList.length > 0 && !idResume && resumeList[0].id) {
-  //     const id = resumeList[0].id;
-  //     console.log(id);
-  //     dispatch(getResumeDetailById(id));
-  //   }
-  // }, [resumeList, idResume]);
-
-  const data = resumeList.length > 0 ? resumeList : [];
-  const goBack = () => {
-    setAsideVisible(true);
-  };
 
   return (
     <>
@@ -78,20 +56,19 @@ export default function SearchResume() {
         <main className={styles.main}>
           <div className={styles.filter}>
             {isMobile ? (
-              <FilterForMobile forVacancy={false} />
+              isAsideVisible && <FilterForMobile forVacancy={false} />
             ) : (
               <Filter isBig={true} forResume={true} />
             )}
           </div>
-
-          {isMobile ? (
-            !isAsideVisible ? (
-              <div className={styles.container}>
+          {!isMobile && <div className={styles.new}>Новые резюме</div>}
+          <div className={styles.container}>
+            {isMobile ? (
+              !isAsideVisible ? (
                 <div className={styles.content}>
                   {isLoading || !idResume ? (
                     <ResumeDescriptionSkeleton />
                   ) : (
-                    // <ResumeDescription />
                     <>
                       <BackButton
                         isMobile={isMobile}
@@ -100,15 +77,16 @@ export default function SearchResume() {
                         nameLink="Карточка резюме"
                         customClassName="goBack_resumes"
                       />
-                      {data.length > 0 ? <ResumeDescription /> : ''}
+                      {data.length > 0 ? (
+                        <ResumeDescription />
+                      ) : (
+                        <ContentEmptyBlock />
+                      )}
                     </>
                   )}
                 </div>
-              </div>
-            ) : (
-              <>
-                {/* <div className={styles.new}>Новые резюме</div> */}
-                <div className={styles.container}>
+              ) : (
+                <>
                   <aside className={styles.aside}>
                     {isLoading ? (
                       [...Array(n)].map((_, index) => (
@@ -117,28 +95,27 @@ export default function SearchResume() {
                     ) : (
                       <>
                         <div className={styles.new}>Новые резюме</div>
-                        {data.length > 0
-                          ? resumeList.map((item) => {
-                              return (
-                                <ApplicantCard
-                                  item={item}
-                                  key={item.id}
-                                  onOptionClick={() => setAsideVisible(false)}
-                                />
-                              );
-                            })
-                          : ''}
+                        {data.length > 0 ? (
+                          resumeList.map((item) => {
+                            return (
+                              <ApplicantCard
+                                item={item}
+                                key={item.id}
+                                onOptionClick={() => setAsideVisible(false)}
+                              />
+                            );
+                          })
+                        ) : (
+                          <AsideEmptyBlock />
+                        )}
                       </>
                     )}
                   </aside>
-                </div>
-              </>
-            )
-          ) : (
-            //ДЕСКТОП
-            <>
-              <div className={styles.new}>Новые резюме</div>
-              <div className={styles.container}>
+                </>
+              )
+            ) : (
+              //ДЕСКТОП
+              <>
                 <aside className={styles.aside}>
                   {isLoading ? (
                     [...Array(n)].map((_, index) => (
@@ -152,7 +129,6 @@ export default function SearchResume() {
                         })
                       ) : (
                         <AsideEmptyBlock />
-                        // ""
                       )}
                     </>
                   )}
@@ -174,14 +150,13 @@ export default function SearchResume() {
                         <ResumeDescription />
                       ) : (
                         <ContentEmptyBlock />
-                        // ""
                       )}
                     </>
                   )}
                 </div>
-              </div>
-            </>
-          )}
+              </>
+            )}
+          </div>
         </main>
       )}
     </>

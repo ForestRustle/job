@@ -14,7 +14,6 @@ const FirstModalForAccount = ({ onSubmit, onClose }) => {
   usePreventScroll(true);
   const [coverLetter, setCoverLetter] = useState("");
   const [error, setError] = useState("");
-
   const vacansyId = useSelector((state) => state.favPage.idForReaction);
   const reaction = useSelector((state) => state.reaction.reaction);
   const employerId = useSelector(
@@ -108,7 +107,7 @@ const FirstModalForAccount = ({ onSubmit, onClose }) => {
             onClick={handleCancel}
             className={isMobile ? styles.button_mobile : ""}
           >
-            Отмена
+            {isMobile ? "Вернуться в поиск" : "Отмена"}
           </button>
           <button onClick={handleSubmit} disabled={!!error}>
             Откликнуться

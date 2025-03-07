@@ -1,3 +1,4 @@
+'use client';
 import React, { useState, useEffect } from 'react';
 import styles from './Security.module.scss';
 import FormPassword from '@/components/UI/Form/FormPassword/FormPassword';

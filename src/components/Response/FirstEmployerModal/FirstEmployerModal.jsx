@@ -60,6 +60,7 @@
 // };
 
 // export default FirstEmployerModal;
+"use client";
 import { linkHrefAccountVacancy } from "@/Links";
 import { getVacanciesListForEmployer } from "@/store/API/vacanciesSlice";
 import Link from "next/link";
@@ -99,9 +100,7 @@ const FirstEmployerModal = ({
   };
   const handleClose = () => {
     setSelectedVacancy(null);
-
     dispatch(setIdVacancyForReaction(null));
-
     onClose();
   };
   const isMobile = window.innerWidth <= 580;
