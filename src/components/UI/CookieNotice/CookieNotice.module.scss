@@ -1,5 +1,5 @@
-@import '@/template';
-@import '@/variables';
+@import "@/template";
+@import "@/variables";
 
 .cookieBar {
   position: fixed;
@@ -28,6 +28,7 @@
   padding: 20px;
   max-width: 1240px;
   width: 100%;
+
   display: flex;
   @include flex(row, space-between, center);
   gap: 22px;

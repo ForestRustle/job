@@ -96,8 +96,14 @@ const FirstEmployerModal = ({
   const hendleChange = (id) => {
     setSelectedVacancy(id);
     dispatch(setIdVacancyForReaction(id));
-  }
+  };
+  const handleClose = () => {
+    setSelectedVacancy(null);
 
+    dispatch(setIdVacancyForReaction(null));
+
+    onClose();
+  };
   const isMobile = window.innerWidth <= 580;
 
   return (
@@ -118,21 +124,22 @@ const FirstEmployerModal = ({
               {vacancy.salary_from && vacancy.salary_to
                 ? `${vacancy.salary_from} - ${vacancy.salary_to} ₽`
                 : "Зарплата не указана"}
-                <Link href={`${linkHrefAccountVacancy}?vacancyId=${vacancy.id}`}>
-                  {isMobile ? 
-                    <img
-                    src="/images/card/chevron.svg"
-                    alt="arrow"
-                  />
-                  : 'Подробнее'}
-                </Link>
+              <Link href={`${linkHrefAccountVacancy}?vacancyId=${vacancy.id}`}>
+                {isMobile ? (
+                  <img src="/images/card/chevron.svg" alt="arrow" />
+                ) : (
+                  "Подробнее"
+                )}
+              </Link>
             </li>
           ))}
         </ul>
 
         <div className={styles.modal_buttons}>
-          <button onClick={onClose} 
-          className={isMobile ? styles.button_mobile : styles.button}>
+          <button
+            onClick={handleClose}
+            className={isMobile ? styles.button_mobile : styles.button}
+          >
             Отмена
           </button>
           <button

@@ -1,19 +1,19 @@
-import { useEffect, useState } from 'react';
-import usePreventScroll from '../../../hooks/usePreventScroll';
-import styles from './FirstModalForAccount.module.scss';
-import { useDispatch, useSelector } from 'react-redux';
-import { postReaction } from '@/store/API/reactionSlice';
-import { postChatMessage } from '@/store/API/chatsSlice';
-import { useUserId } from '@/hooks/useUserId';
-import { setIdForReaction } from '@/store/favPageSlice';
-import { errorMaxSymbols } from '@/error';
-import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
+import { useEffect, useState } from "react";
+import usePreventScroll from "../../../hooks/usePreventScroll";
+import styles from "./FirstModalForAccount.module.scss";
+import { useDispatch, useSelector } from "react-redux";
+import { postReaction } from "@/store/API/reactionSlice";
+import { postChatMessage } from "@/store/API/chatsSlice";
+import { useUserId } from "@/hooks/useUserId";
+import { setIdForReaction } from "@/store/favPageSlice";
+import { errorMaxSymbols } from "@/error";
+import ErrorMessage from "@/components/UI/ErrorMessage/ErrorMessage";
 
 const FirstModalForAccount = ({ onSubmit, onClose }) => {
   const dispatch = useDispatch();
   usePreventScroll(true);
-  const [coverLetter, setCoverLetter] = useState('');
-  const [error, setError] = useState('');
+  const [coverLetter, setCoverLetter] = useState("");
+  const [error, setError] = useState("");
 
   const vacansyId = useSelector((state) => state.favPage.idForReaction);
   const reaction = useSelector((state) => state.reaction.reaction);
@@ -31,9 +31,9 @@ const FirstModalForAccount = ({ onSubmit, onClose }) => {
   // console.log(chat);
   const isMobile = window.innerWidth <= 580;
 
-  const handleCancel = (onClose) => {
-    onClose;
+  const handleCancel = () => {
     dispatch(setIdForReaction(null));
+    onClose();
   };
   const handleSubmit = () => {
     // Комплектуем dataReaction для отправки реакции
@@ -65,19 +65,19 @@ const FirstModalForAccount = ({ onSubmit, onClose }) => {
   };
 
   const validateCoverLetter = (text) => {
-    const textWithoutSpaces = text.replace(/\s/g, '');
-    if (!text) return '';
+    const textWithoutSpaces = text.replace(/\s/g, "");
+    if (!text) return "";
     if (textWithoutSpaces.length > 1000) {
       setError(errorMaxSymbols(1000));
     } else {
-      setError('');
+      setError("");
     }
   };
 
   const handleCoverLetterChange = (e) => {
     const text = e.target.value;
     setCoverLetter(text);
-    if (!error || text.replace(/\s/g, '').length <= 1000) {
+    if (!error || text.replace(/\s/g, "").length <= 1000) {
       validateCoverLetter(text);
     }
   };
@@ -99,16 +99,20 @@ const FirstModalForAccount = ({ onSubmit, onClose }) => {
             value={coverLetter}
             onChange={handleCoverLetterChange}
             placeholder=""
-            className={error ? styles.textarea_error : ''}
+            className={error ? styles.textarea_error : ""}
           />
-          {error && <p className={styles.letter_error}>{error || ' '}</p>}
+          {error && <p className={styles.letter_error}>{error || " "}</p>}
         </div>
         <div className={styles.modal_buttons}>
-          <button onClick={onClose} 
-          className={isMobile ? styles.button_mobile : ''}>
+          <button
+            onClick={handleCancel}
+            className={isMobile ? styles.button_mobile : ""}
+          >
             Отмена
           </button>
-          <button onClick={handleSubmit} disabled={!!error}>Откликнуться</button>
+          <button onClick={handleSubmit} disabled={!!error}>
+            Откликнуться
+          </button>
         </div>
       </div>
     </div>
