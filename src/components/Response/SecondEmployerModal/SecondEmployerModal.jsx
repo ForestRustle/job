@@ -5,8 +5,9 @@ import usePreventScroll from "../../../hooks/usePreventScroll";
 import styles from "./SecondEmployerModal.module.scss";
 import { useDispatch, useSelector } from "react-redux";
 import { postReaction } from "@/store/API/reactionSlice";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { postChatMessage } from "@/store/API/chatsSlice";
+import { errorMaxSymbols } from "@/error";
 
 const SecondEmployerModal = ({
   onClose,
@@ -34,19 +35,28 @@ const SecondEmployerModal = ({
     setIdVacancyForReaction(null);
     onPrev();
   };
-
-  const hendleMessage = (e) => {
-    const text = e.target.value;
-    if (text.length > 1000) {
-      setError("Сообщение не должно превышать 1000 символов");
+  const validateMessage = (text) => {
+    const textWithoutSpaces = text.replace(/\s/g, "");
+    if (!text) return "";
+    if (textWithoutSpaces.length > 1000) {
+      setError(errorMaxSymbols(1000));
     } else {
       setError("");
     }
+  };
+  const hendleMessage = (e) => {
+    const text = e.target.value;
     setMessage(text);
     setLetter(text);
+    if (!error || text.replace(/\s/g, "").length <= 1000) {
+      validateMessage(text);
+    }
   };
+  useEffect(() => {
+    validateMessage(message);
+  }, [message]);
   const handleSubmit = () => {
-    if (message.length > 1000) {
+    if (error || !message.trim()) {
       return;
     }
     // Комплектуем dataReaction для отправки реакции
@@ -86,15 +96,17 @@ const SecondEmployerModal = ({
           Добавьте сопроводительное сообщение, чтобы сделать приглашение более
           привлекательным
         </p>
-        <textarea
-          value={message}
-          onChange={(e) => {
-            hendleMessage(e);
-          }}
-          placeholder=""
-          maxLength={1000}
-        />
-        {error && <p className={styles.error_message}>{error}</p>}
+        <div className={styles.textarea_container}>
+          <textarea
+            value={message}
+            onChange={(e) => {
+              hendleMessage(e);
+            }}
+            placeholder=""
+            className={error ? styles.textarea_error : ""}
+          />
+          {error && <p className={styles.error_message}>{error}</p>}
+        </div>
         <div className={styles.modal_buttons}>
           <button
             onClick={hendlePrev}
