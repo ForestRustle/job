@@ -18,7 +18,7 @@ import { getVacanciesListForEmployer } from "@/store/API/vacanciesSlice";
 import VacansyCompanyCardSkeleton from "@/components/UI/VacancyCard/Skelertons/VacancyCompanyCardSkeletons";
 import VacancyCard from "@/components/UI/VacancyCard/VacancyCard.js";
 
-const CompanyVacancies = () => {
+const CompanyVacancies = (isMobile) => {
   const dispatch = useDispatch();
   // Получаем из store modeStep - название активной вкладки
   const modeStep = useSelector((state) => state.companyVacancies.modeStep);
@@ -107,7 +107,7 @@ const CompanyVacancies = () => {
               } ${styles.container__buttons__button}`}
               onClick={() => handleChangeMode(button)}
             >
-              {button}
+              {button === "Все вакансии" && isMobile === true ? "Все" : button}
             </div>
           );
         })}
