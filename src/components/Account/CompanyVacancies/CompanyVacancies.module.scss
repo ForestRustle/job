@@ -44,7 +44,7 @@
     }
     .container__buttons__button {
       width: fit-content;
-      min-width: 100px;
+      min-width: auto;
       height: 46px;
       align-content: center;
       padding: 8px 16px 8px 16px;
@@ -121,6 +121,9 @@
       line-height: 19.2px;
       text-align: center;
       padding-bottom: 32px;
+      @include _screenMobile {
+        width: 360px;
+      }
     }
     .container__content__addBlock {
       width: 392px;

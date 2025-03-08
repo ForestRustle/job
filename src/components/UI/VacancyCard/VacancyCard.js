@@ -9,11 +9,11 @@ import {
   deleteVacancy,
   getVacancyForEmployer,
   patchVacancy,
-} from '@/store/API/vacanciesSlice';
-import {  linkHrefAccountVacancy,linkHrefEditVacancy } from '@/Links';
-import { setIsPatch } from '@/store/CompanyVacanciesSlice';
-import Link from 'next/link';
-import { formatNumWithSpaces } from '@/helpers/formatNumberInput';
+} from "@/store/API/vacanciesSlice";
+import { linkHrefAccountVacancy, linkHrefEditVacancy } from "@/Links";
+import Link from "next/link";
+import { formatNumWithSpaces } from "@/helpers/formatNumberInput";
+import { setIsPatch } from "@/store/CompanyVacanciesSlice";
 
 const VacancyCard = (props) => {
   const dispatch = useDispatch();
@@ -96,13 +96,14 @@ const VacancyCard = (props) => {
   };
   const handleDelete = (id) => {
     dispatch(deleteVacancy(id));
+    // Запускаем получение нового листа вакансий с бэка
     dispatch(setIsPatch());
     setIsDelCard(false);
   };
   const hendlelink = (id, e) => {
     e.stopPropagation();
     dispatch(getVacancyForEmployer(id));
-  }
+  };
 
   return (
     <>
@@ -129,99 +130,102 @@ const VacancyCard = (props) => {
             </button>
           </div>
         </div>
-      ) : (<Link href={item.is_active? linkHrefAccountVacancy : "#"} className={styles.link}>
-        <div className={styles.card}
-        onClick={(e) => hendlelink(item.id, e)}>
-          <h2
-            className={`${styles.card__title} ${
-              !isActive ? styles.card__archive : ""
-            }`}
-          >
-            {item.position}
-          </h2>
-          <div className={styles.card__content}>
-            <div className={styles.data}>
-              <img
-                className={styles.data__img}
-                src="/images/card/location.svg"
-                alt="location"
-              />
-              <p className={styles.data__title}>
-              {item.remote_is_available ? "Можно удалённо" : `${item.city}`}
-              {/* ${item.address} */}
-              </p>
-            </div>
-            <div className={styles.data}>
-              <img
-                className={styles.data__img}
-                src="/images/card/experience.svg"
-                alt="experience"
-              />
-              <p className={styles.data__title}>
-                {item.no_experience
-                  ? "Можно без опыта"
-                  : `${item.experience_from}-${
-                      item.experience_to
-                    } ${years()}`}
-              </p>
-            </div>
-          </div>
-          <p
-            className={`${styles.card__salary} ${
-              !isActive ? styles.card__archive : ""
-            }`}
-          >
-            {formatNumWithSpaces(item.salary_from)} ₽
-            {/*  {item.salary_from.toLocaleString()} ₽ */}
-          </p>
-          <div className={styles.card__options}>
-            <p
-              className={
-                isActive
-                  ? styles.card__options__days
-                  : `${styles.card__options__days} ${styles.card__options__archive}`
-              }
+      ) : (
+        <Link
+          href={item.is_active ? linkHrefAccountVacancy : "#"}
+          className={styles.link}
+        >
+          <div className={styles.card} onClick={(e) => hendlelink(item.id, e)}>
+            <h2
+              className={`${styles.card__title} ${
+                !isActive ? styles.card__archive : ""
+              }`}
             >
-              {publicationStatus(item)}
+              {item.position}
+            </h2>
+            <div className={styles.card__content}>
+              <div className={styles.data}>
+                <img
+                  className={styles.data__img}
+                  src="/images/card/location.svg"
+                  alt="location"
+                />
+                <p className={styles.data__title}>
+                  {item.remote_is_available ? "Можно удалённо" : `${item.city}`}
+                  {/* ${item.address} */}
+                </p>
+              </div>
+              <div className={styles.data}>
+                <img
+                  className={styles.data__img}
+                  src="/images/card/experience.svg"
+                  alt="experience"
+                />
+                <p className={styles.data__title}>
+                  {item.no_experience
+                    ? "Можно без опыта"
+                    : `${item.experience_from}-${
+                        item.experience_to
+                      } ${years()}`}
+                </p>
+              </div>
+            </div>
+            <p
+              className={`${styles.card__salary} ${
+                !isActive ? styles.card__archive : ""
+              }`}
+            >
+              {formatNumWithSpaces(item.salary_from)} ₽
+              {/*  {item.salary_from.toLocaleString()} ₽ */}
             </p>
+            <div className={styles.card__options}>
+              <p
+                className={
+                  isActive
+                    ? styles.card__options__days
+                    : `${styles.card__options__days} ${styles.card__options__archive}`
+                }
+              >
+                {publicationStatus(item)}
+              </p>
 
-            {isActive || isModerated ? (
-              <div className={styles.card__options__icons}>
-                <img
-                  src="/images/card/archive.svg"
-                  alt="archive"
-                  className={styles.card__options__icons__img}
-                  onClick={(e) => handleArhivate(item, e)}
-                />
-                <Link
-                  href={linkHrefEditVacancy}
-                  onClick={(e) => hendleRedact(item.id, e)}
-                >
+              {isActive || isModerated ? (
+                <div className={styles.card__options__icons}>
                   <img
-                    src="/images/card/redact.svg"
-                    alt="redact"
+                    src="/images/card/archive.svg"
+                    alt="archive"
                     className={styles.card__options__icons__img}
+                    onClick={(e) => handleArhivate(item, e)}
                   />
-                </Link>
-              </div>
-            ) : (
-              <div className={styles.card__options__icons}>
-                <img
-                  src="/images/card/restore_trash.svg"
-                  alt="archive"
-                  className={styles.card__options__icons__img}
-                  onClick={(e) => handleActivate(item, e)}
-                />
-                <img
-                  src="/images/card/trash.svg"
-                  alt="delete"
-                  className={styles.card__options__icons__img}
-                  onClick={(e) => openDeleteModal(e)}
-                />
-              </div>
-            )}
+                  <Link
+                    href={linkHrefEditVacancy}
+                    onClick={(e) => hendleRedact(item.id, e)}
+                  >
+                    <img
+                      src="/images/card/redact.svg"
+                      alt="redact"
+                      className={styles.card__options__icons__img}
+                    />
+                  </Link>
+                </div>
+              ) : (
+                <div className={styles.card__options__icons}>
+                  <img
+                    src="/images/card/restore_trash.svg"
+                    alt="archive"
+                    className={styles.card__options__icons__img}
+                    onClick={(e) => handleActivate(item, e)}
+                  />
+                  <img
+                    src="/images/card/trash.svg"
+                    alt="delete"
+                    className={styles.card__options__icons__img}
+                    onClick={(e) => openDeleteModal(e)}
+                  />
+                </div>
+              )}
+            </div>
           </div>
-        </div>
         </Link>
       )}
     </>

@@ -41,12 +41,7 @@ export default function SearchVacancy() {
     setAsideVisible(true);
   };
 
-  const router = useRouter();
-  // useEffect(() => {
-  //   if (useCookie('user_mode') === 'employer' && useCookie('access_token')) {
-  //     router.push('/resumes');
-  //   }
-  // }, [useCookie('user_mode'), useCookie('access_token')]);
+  // const router = useRouter();
 
   useEffect(() => {
     // Получаем все реакции пользователя
@@ -57,19 +52,14 @@ export default function SearchVacancy() {
     // dispatch(getVacancyForApplicant(currentCardId));
   }, []);
 
+  
+
   useEffect(() => {
     // Обновляем развёрнутые данные вакансии, при смене id
     dispatch(getVacancyForApplicant(currentCardId));
   }, [currentCardId]);
 
-  // !запрос первой карты
-  const list = useSelector((state) => state.vacancies.vacanciesList);
-  // useEffect(() => {
-  //   if (list.length > 0) {
-  //     dispatch(getVacancyForApplicant(list[0].id));
-  //   }
-  // }, [list]);
-
+  // Получаем все вакансии
   const vacanciesList = useSelector((state) => state.vacancies.vacanciesList);
   const data = vacanciesList.length > 0 ? vacanciesList : [];
 

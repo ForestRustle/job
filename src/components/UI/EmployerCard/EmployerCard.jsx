@@ -23,8 +23,6 @@ const EmployerCard = (props) => {
   const onOptionClick = props.onOptionClick;
 
   const hendleClick = (id) => {
-    // e.stopPropagation();
-    // dispatch(setCurrentIndex(index));
     dispatch(setCurrentId(id));
     if (onOptionClick) onOptionClick();
   };
