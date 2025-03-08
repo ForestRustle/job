@@ -188,10 +188,6 @@ const VacancieDescription = () => {
           {isReaction ? (
             <>
               <div className={styles.card__info__bottom__reaction}>
-                {/* <img
-                  className={styles.card__info__bottom__reaction__icon}
-                  src="/images/card/info.svg"
-                /> */}
                 <svg
                   width="24"
                   height="24"
