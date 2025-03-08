@@ -1,23 +1,24 @@
-'use client';
-import EmployerCard from '@/components/UI/EmployerCard/EmployerCard';
-import styles from './page.module.scss';
-import Nav from '@/components/Nav/Nav';
-import VacancieDescription from '@/components/UI/Descriptions/VacancieDescription/VacancieDescription';
-import { useDispatch, useSelector } from 'react-redux';
-import { useEffect, useState } from 'react';
+"use client";
+import EmployerCard from "@/components/UI/EmployerCard/EmployerCard";
+import styles from "./page.module.scss";
+import Nav from "@/components/Nav/Nav";
+import VacancieDescription from "@/components/UI/Descriptions/VacancieDescription/VacancieDescription";
+import { useDispatch, useSelector } from "react-redux";
+import { useEffect, useState } from "react";
 import {
   getVacanciesListForApplicant,
   getVacancyForApplicant,
-} from '@/store/API/vacanciesSlice';
-import VacansyCardSkeleton from '@/components/UI/CardSkeletons/vacancyCardSkeletons';
-import VacancyDescriptionSkeleton from '@/components/UI/CardSkeletons/vacancyDescriptionSkeletons';
+} from "@/store/API/vacanciesSlice";
+import VacansyCardSkeleton from "@/components/UI/CardSkeletons/vacancyCardSkeletons";
+import VacancyDescriptionSkeleton from "@/components/UI/CardSkeletons/vacancyDescriptionSkeletons";
 
 export default function Favorites() {
   const dispatch = useDispatch();
   const vacanciesList = useSelector((state) => state.vacancies.vacanciesList);
   const currentCardId = useSelector((state) => state.favPage.currentId);
   const isLoading = useSelector((state) => state.vacancies.isLoading);
-  // const isLoading = true;
+  const isRender = useSelector((state) => state.favPage.isRender);
+  // n - количество отображаемых скелетонов
   const n = 5;
 
   useEffect(() => {
@@ -26,21 +27,13 @@ export default function Favorites() {
   }, []);
 
   useEffect(() => {
+    dispatch(getVacanciesListForApplicant({ is_favorited: true }));
+    dispatch(getVacancyForApplicant(currentCardId));
+  }, [isRender]);
+
+  useEffect(() => {
     dispatch(getVacancyForApplicant(currentCardId));
   }, [currentCardId]);
-
-  // !запрос первой карты
-  const list = useSelector((state) => state.vacancies.vacanciesList);
-  // useEffect(() => {
-  //   if (list.length > 0) {
-  //     const favoriteVacancies = list.filter(
-  //       (vacancy) => vacancy.is_favorited === true
-  //     );
-  //     dispatch(getVacancyForApplicant(favoriteVacancies[0].id));
-  //   }
-  // }, [list]);
-
-  const data = vacanciesList.length > 0 ? vacanciesList : [];
 
   return (
     <main className={styles.main}>

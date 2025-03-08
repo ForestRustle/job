@@ -1,43 +1,43 @@
-'use client';
+"use client";
 
-import React, { useEffect, useState } from 'react';
-import { useSelector, useDispatch } from 'react-redux';
-import styles from './VacancieDescription.module.scss';
-import ResponseModalForAccount from '@/components/Response/ResponseModalForAccount/ResponseModalForAccount';
-import { format, schedule } from '@/helpers/formatAndScheduleCalculater';
+import React, { useEffect, useState } from "react";
+import { useSelector, useDispatch } from "react-redux";
+import styles from "./VacancieDescription.module.scss";
+import ResponseModalForAccount from "@/components/Response/ResponseModalForAccount/ResponseModalForAccount";
+import { format, schedule } from "@/helpers/formatAndScheduleCalculater";
 import {
   dayOfPublication,
   getYearString,
-} from '@/helpers/ageAndMonthCalculaiter';
+} from "@/helpers/ageAndMonthCalculaiter";
 import {
   deleteVacancyFromApplicantFavorite,
   postVacancyToApplicantFavorite,
-} from '@/store/API/vacanciesSlice';
-import { setIdForReaction, setIsRender } from '@/store/favPageSlice';
-import { useFindVacancyIdtoReaction } from '@/hooks/useFindVacancyIdtoReaction';
+} from "@/store/API/vacanciesSlice";
+import { setIdForReaction, setIsRender} from "@/store/favPageSlice";
+import { useFindVacancyIdtoReaction } from "@/hooks/useFindVacancyIdtoReaction";
 import {
   linkHrefApplicantAboutEmployer,
   linkHrefApplicantChat,
   linkHrefVacancies,
   linkHrefVacanciesFilter,
-} from '@/Links';
+} from "@/Links";
 import {
   getEmployerData,
   getEmployerDataForApplicant,
-} from '@/store/API/accountUserSlice';
-import Link from 'next/link';
-import parse from 'html-react-parser';
-import { parseText } from '@/hooks/useDivideIntoParagraphs';
-import { usePathname, useRouter } from 'next/navigation';
+} from "@/store/API/accountUserSlice";
+import Link from "next/link";
+import parse from "html-react-parser";
+import { parseText } from "@/hooks/useDivideIntoParagraphs";
+import { usePathname, useRouter } from "next/navigation";
 import {
   backPageEmployerAccountVacancy,
   backPageFavoritesVacancy,
   backPageFilterVacancy,
   backPageSearchVacancy,
   updateNavToBackPage,
-} from '@/store/navigationSlice';
-import { getChat, getChatMessages } from '@/store/API/chatsSlice';
-import { setCurrentChat } from '@/store/chatsSlice';
+} from "@/store/navigationSlice";
+import { getChat, getChatMessages } from "@/store/API/chatsSlice";
+import { setCurrentChat } from "@/store/chatsSlice";
 
 const VacancieDescription = () => {
   const dispatch = useDispatch();
@@ -52,12 +52,8 @@ const VacancieDescription = () => {
   const currentCardId = useSelector((state) => state.favPage.currentId);
   const reactionList = useSelector((state) => state.reaction.reactionList);
   const data = currentVacancy;
-  // const userResumeId = userData.resume_ids[0];
-  // console.log(userResumeId);
-  // const currentReaction = reactionList.find((el) => el.vacancy === data.id);
   const [isReaction, setIsReaction] = useState(
     Boolean(reactionList.find((el) => el.vacancy === data.id))
-    // false
   );
   useEffect(() => {
     console.log(currentVacancy);
@@ -68,28 +64,26 @@ const VacancieDescription = () => {
 
   useEffect(() => {
     if (
-      pathname.includes('account') &&
-      pathname.includes('employer') &&
-      pathname.includes('vacancy')
+      pathname.includes("account") &&
+      pathname.includes("employer") &&
+      pathname.includes("vacancy")
     ) {
       dispatch(backPageEmployerAccountVacancy());
-    } else if (pathname.includes('filter')) {
+    } else if (pathname.includes("filter")) {
       dispatch(backPageFilterVacancy());
-    } else if (pathname.includes('favorites')) {
+    } else if (pathname.includes("favorites")) {
       dispatch(backPageFavoritesVacancy());
     } else {
       dispatch(backPageSearchVacancy());
     }
   }, [pathname, dispatch]);
-  // useEffect(() => {
-  //   console.log('dispatch!');
-  // }, [isRender]);
 
   const hendleLike = (id, e) => {
     e.stopPropagation();
     if (data.is_favorited === true) {
       dispatch(deleteVacancyFromApplicantFavorite(id));
       setIsRender();
+      dispatch(setIsRender());
     } else {
       dispatch(postVacancyToApplicantFavorite(id));
       dispatch(setIsRender());
@@ -142,7 +136,7 @@ const VacancieDescription = () => {
                   data.employer.logo !== null &&
                   data.employer.logo !== undefined
                     ? `${data.employer.logo}`
-                    : '/images/card/avatars_def/logo_def_company1.svg'
+                    : "/images/card/avatars_def/logo_def_company1.svg"
                 }
                 alt="logo"
               />
@@ -177,9 +171,9 @@ const VacancieDescription = () => {
                 alt="experience"
               />
               <p className={styles.extra__box__title}>
-                Опыт работы:{' '}
+                Опыт работы:{" "}
                 {data.no_experience
-                  ? 'нет опыта'
+                  ? "нет опыта"
                   : `${data.experience_from}-${
                       data.experience_to
                     } ${getYearString(data.experience_to)}`}
@@ -237,8 +231,8 @@ const VacancieDescription = () => {
                     className={styles.card__info__bottom__btnblock__like__img}
                     src={
                       data.is_favorited
-                        ? '/images/card/hearts-fill.png'
-                        : '/images/card/heart.svg'
+                        ? "/images/card/hearts-fill.png"
+                        : "/images/card/heart.svg"
                     }
                     alt="like"
                   />
@@ -262,8 +256,8 @@ const VacancieDescription = () => {
                     className={styles.card__info__bottom__btnblock__like__img}
                     src={
                       data.is_favorited
-                        ? '/images/card/hearts-fill.png'
-                        : '/images/card/heart.svg'
+                        ? "/images/card/hearts-fill.png"
+                        : "/images/card/heart.svg"
                     }
                     alt="like"
                   />
