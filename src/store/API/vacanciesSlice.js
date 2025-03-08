@@ -404,6 +404,40 @@ export const deleteAllVacancies = createAsyncThunk(
     }
   }
 );
+
+//! delete all archived
+export const deleteAllArchivedVacancies = createAsyncThunk(
+  'vacancy/deleteAllArchivedVacancies',
+  async (_, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
+
+    try {
+      const response = await fetch(`${path}/vacancies/employer/delete_all_archived/`, {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${useCookie('access_token')}`,
+        },
+      });
+      console.log('Response status:', response.status);
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        const errorObject = JSON.parse(errorText);
+        console.log('Error response:', errorObject);
+        return thunkAPI.rejectWithValue(errorObject);
+      }
+
+      console.log('All archived vacancies was deleted');
+      return;
+    } catch (error) {
+      console.error('Get data error:', error);
+      return thunkAPI.rejectWithValue({ message: error.message });
+    }
+  }
+);
 export const deleteVacancy = createAsyncThunk(
   'vacancy/deleteVacancy',
   async (id_vacancy, thunkAPI) => {
@@ -698,7 +732,7 @@ const vacanciesSlice = createSlice({
       state.isLoading = false;
       console.log('Fail to putVacancy');
     });
-    //!Delete
+    //!Delete 
     builder.addCase(deleteAllVacancies.pending, (state, action) => {
       //    state.isLoading = true;
     });
@@ -713,6 +747,22 @@ const vacanciesSlice = createSlice({
       state.isLoading = false;
       console.log('Fail to get user data');
     });
+
+    builder.addCase(deleteAllArchivedVacancies.pending, (state, action) => {
+       state.isLoading = true;
+    });
+    builder.addCase(deleteAllArchivedVacancies.fulfilled, (state, action) => {
+      state.responseErrors = [];
+      state.isLoading = false;
+      // state.vacanciesList = action.payload;
+    });
+    builder.addCase(deleteAllArchivedVacancies.rejected, (state, action) => {
+      state.responseErrors = [];
+      state.responseErrors.push(action.payload);
+      state.isLoading = false;
+      console.log('Fail to get user data');
+    });
+
     builder.addCase(deleteVacancy.pending, (state, action) => {
       //    state.isLoading = true;
     });

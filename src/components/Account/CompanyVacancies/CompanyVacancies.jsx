@@ -9,12 +9,13 @@ import {
   setAllVacancies,
   setArchivedVacancies,
   setCurrentVacancies,
+  setIsPatch,
   setModeratedVacancies,
   setModeStep,
 } from "@/store/CompanyVacanciesSlice";
 import ModalDelVacancy from "@/components/modals/ModalDelVacancy/ModalDelVacancy";
 import { linkHrefCreateVacancy } from "@/Links";
-import { getVacanciesListForEmployer } from "@/store/API/vacanciesSlice";
+import { deleteAllArchivedVacancies, getVacanciesListForEmployer } from "@/store/API/vacanciesSlice";
 import VacansyCompanyCardSkeleton from "@/components/UI/VacancyCard/Skelertons/VacancyCompanyCardSkeletons";
 import VacancyCard from "@/components/UI/VacancyCard/VacancyCard.js";
 
@@ -76,9 +77,10 @@ const CompanyVacancies = (isMobile) => {
     dispatch(setModeStep(mode));
   };
   const hendelDelete = () => {
-    // dispatch(deleteAllVacancies())
-    dispatch(setArchivedVacancies([]));
-    dispatch(setCurrentVacancies());
+    // Удаляем все архивные вакансии с сервера
+    dispatch(deleteAllArchivedVacancies());
+    // Запускаем получение нового листа вакансий с бэка
+    dispatch(setIsPatch());
     setIsOpen(false);
   };
   const hendleCloseModal = () => {
