@@ -26,11 +26,18 @@
   max-height: 80vh;
 
   @include _screenMobile {
+    // height: 100%;
+    // margin-top: 180px;
+    // border-radius: 0px;
+    // padding-top: 134px;
+    // padding: 134px 20px 20px;
+    // display: flex;
+    // flex-direction: column;
+
     height: 100%;
-    margin-top: 180px;
     border-radius: 0px;
     padding-top: 134px;
-    padding: 134px 20px 20px;
+    margin-top: 0px;
     display: flex;
     flex-direction: column;
   }
