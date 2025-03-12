@@ -179,11 +179,11 @@ const Icons = ({ selectedMode, isMobile = false, closeMobileMenu }) => {
       dispatch(toggleIsBurgerMenuOpen());
     }
   };
-
+  const isAuthorization = Boolean(useSelector((state) => state.accountUser.applicant.user.email));
   return (
     <div className={styles.iconbox}>
       {isMobile ? (
-        // порядок для мобильной версии: Чаты - Избранное - Аккаунт
+        // порядок для мобильной версии: Чаты - Избранное - Аккаунт  {isAuthorization ?  : ""}
         <>
           <Link
             href={selectedMode ? linkHrefApplicantChat : linkHrefEmployerChat}
