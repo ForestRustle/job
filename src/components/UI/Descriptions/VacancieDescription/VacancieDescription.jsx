@@ -48,6 +48,7 @@ const VacancieDescription = () => {
   const userData = useSelector((state) => {
     return state.accountUser.applicant;
   });
+  const isAuthorization = Boolean(useSelector((state) => state.accountUser.applicant.user.email));
   const currentVacancy = useSelector((state) => state.vacancies.vacancy);
   const currentCardId = useSelector((state) => state.favPage.currentId);
   const reactionList = useSelector((state) => state.reaction.reactionList);
@@ -184,7 +185,7 @@ const VacancieDescription = () => {
             </p>
           </div>
         </div>
-        <div className={styles.card__info__bottom}>
+        {isAuthorization ?  <div className={styles.card__info__bottom}>
           {isReaction ? (
             <>
               <div className={styles.card__info__bottom__reaction}>
@@ -267,8 +268,8 @@ const VacancieDescription = () => {
               </div>
             </>
           )}
-          <p className={styles.card__info__bottom__period}></p>
-        </div>
+        </div> : ""}
+        <p className={styles.card__info__period}></p>
       </div>
 
       <div className={styles.card__description}>

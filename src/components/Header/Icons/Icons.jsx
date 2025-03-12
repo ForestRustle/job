@@ -179,11 +179,10 @@ const Icons = ({ selectedMode, isMobile = false, closeMobileMenu }) => {
       dispatch(toggleIsBurgerMenuOpen());
     }
   };
-
   return (
     <div className={styles.iconbox}>
       {isMobile ? (
-        // порядок для мобильной версии: Чаты - Избранное - Аккаунт
+        // порядок для мобильной версии: Чаты - Избранное - Аккаунт 
         <>
           <Link
             href={selectedMode ? linkHrefApplicantChat : linkHrefEmployerChat}
