@@ -280,6 +280,10 @@ const Sorter = (props) => {
 
   useEffect(() => {
     const handleClickOutside = (event) => {
+      if (event.target.closest('input[type="checkbox"]')) {
+        return; 
+      }
+
       if (
         !sortMenuRef.current?.contains(event.target) &&
         !filterRefs.current.some((ref) => ref.current?.contains(event.target))
@@ -288,7 +292,7 @@ const Sorter = (props) => {
         setShowSortMenu(false);
       }
     };
-
+  
     document.addEventListener('mousedown', handleClickOutside);
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
@@ -296,7 +300,7 @@ const Sorter = (props) => {
   }, []);
 
   useEffect(() => {
-    console.log(selectedFilters);
+
     if (selectedFilters.format) {
       const selected = selectedOptions(formatOptions, selectedFilters.format);
       selected.length > 0
@@ -407,6 +411,7 @@ const Sorter = (props) => {
   useEffect(() => {
     let params = {};
 
+
     if (filterData.profession) {
       forVacancy
         ? (params.position = filterData.profession)
@@ -498,6 +503,7 @@ const Sorter = (props) => {
     filterData.education,
     filterData.salary_from,
   ]);
+
 
   const { isMobile } = useResponsiveLayout();
   return isMobile ? (

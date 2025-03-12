@@ -95,8 +95,8 @@ const SorterForMobile = () => {
     });
   }
 
-// Добавление образования
-if (filterData.education) {
+  // Добавление образования
+  if (filterData.education) {
     const educationIndex = typeof filterData.education === 'string' || typeof filterData.education === 'number'
       ? parseInt(filterData.education, 10)
       : filterData.education;
