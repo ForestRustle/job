@@ -15,7 +15,7 @@ import {
 } from "@/store/CompanyVacanciesSlice";
 import ModalDelVacancy from "@/components/modals/ModalDelVacancy/ModalDelVacancy";
 import { linkHrefCreateVacancy } from "@/Links";
-import { deleteAllArchivedVacancies, getVacanciesListForEmployer } from "@/store/API/vacanciesSlice";
+import { cleanForm, deleteAllArchivedVacancies, getVacanciesListForEmployer } from "@/store/API/vacanciesSlice";
 import VacansyCompanyCardSkeleton from "@/components/UI/VacancyCard/Skelertons/VacancyCompanyCardSkeletons";
 import VacancyCard from "@/components/UI/VacancyCard/VacancyCard.js";
 
@@ -60,10 +60,6 @@ const CompanyVacancies = (isMobile) => {
     dispatch(setCurrentVacancies());
   }, [vacanciesList]);
 
-  // useEffect(() => {
-  //   console.log(modeStep);
-  // },[modeStep])
-  
   //Получаем из store нужный массив вакансий
   const currentVacancies = useSelector(
     (state) => state.companyVacancies.currentVacancies
@@ -86,7 +82,6 @@ const CompanyVacancies = (isMobile) => {
   const hendleCloseModal = () => {
     setIsOpen(false);
   };
-
   return (
     <div className={styles.container}>
       {isOpen ? (
@@ -104,9 +99,9 @@ const CompanyVacancies = (isMobile) => {
           return (
             <div
               key={index}
-              className={` ${
-                modeStep === button ? styles.button__active : ""
-              } ${styles.container__buttons__button}`}
+              className={`${styles.container__buttons__button} ${
+                modeStep === button ? styles.container__buttons__button_active : ""
+              }`}
               onClick={() => handleChangeMode(button)}
             >
               {button === "Все вакансии" && isMobile === true ? "Все" : button}
@@ -155,6 +150,7 @@ const CompanyVacancies = (isMobile) => {
                       src="/images/card/plus.png"
                       alt="add vacancy"
                       className={styles.addBlock__button}
+                      onClick={() => dispatch(cleanForm())}
                     />
                   </Link>
                 </div>

@@ -19,10 +19,6 @@ import VacancyListSkeleton from "@/components/VacancyDetails/Skeletones/VacancyL
 
 const VacancyPage = () => {
   const dispatch = useDispatch();
-  // const isLoading = true;
-  // false;
-
-  // const n = 5;
   const isLoading = useSelector((state) => state.vacancies.isLoading);
   const vacanciesList = useSelector((state) =>
     state.vacancies.vacanciesList.filter((item) => item.is_active === true)

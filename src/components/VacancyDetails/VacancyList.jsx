@@ -83,7 +83,7 @@ const VacancyList = ({
         <div
           key={vacancy.id}
           className={`${styles.vacancy} ${
-            selectedVacancy?.id === vacancy.id ? styles.active : ""
+            selectedVacancy?.id === vacancy.id ? styles.vacancy_active : ""
           }`}
           onClick={() => hendleClickCard(vacancy)}
         >

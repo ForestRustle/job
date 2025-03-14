@@ -14,9 +14,11 @@ import { linkHrefAccountVacancy, linkHrefEditVacancy } from "@/Links";
 import Link from "next/link";
 import { formatNumWithSpaces } from "@/helpers/formatNumberInput";
 import { setIsPatch } from "@/store/CompanyVacanciesSlice";
+import { useRouter } from 'next/navigation';
 
 const VacancyCard = (props) => {
   const dispatch = useDispatch();
+  const router = useRouter();
   // const modeStep = useSelector((state) => state.vacancies.modeStep);
   const item = props.item;
   const isActive = Boolean(item.is_active === true);
@@ -103,6 +105,7 @@ const VacancyCard = (props) => {
   const hendlelink = (id, e) => {
     e.stopPropagation();
     dispatch(getVacancyForEmployer(id));
+    router.push(linkHrefAccountVacancy);
   };
 
   return (
@@ -131,10 +134,10 @@ const VacancyCard = (props) => {
           </div>
         </div>
       ) : (
-        <Link
-          href={item.is_active ? linkHrefAccountVacancy : "#"}
-          className={styles.link}
-        >
+        // <Link
+        //   href={item.is_active ? linkHrefAccountVacancy : "#"}
+        //   className={styles.link}
+        // >
           <div className={styles.card} onClick={(e) => hendlelink(item.id, e)}>
             <h2
               className={`${styles.card__title} ${
@@ -226,7 +229,7 @@ const VacancyCard = (props) => {
               )}
             </div>
           </div>
-        </Link>
+        // </Link>
       )}
     </>
   );
