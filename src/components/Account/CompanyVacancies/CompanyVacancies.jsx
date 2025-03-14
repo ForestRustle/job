@@ -15,7 +15,7 @@ import {
 } from "@/store/CompanyVacanciesSlice";
 import ModalDelVacancy from "@/components/modals/ModalDelVacancy/ModalDelVacancy";
 import { linkHrefCreateVacancy } from "@/Links";
-import { deleteAllArchivedVacancies, getVacanciesListForEmployer } from "@/store/API/vacanciesSlice";
+import { cleanForm, deleteAllArchivedVacancies, getVacanciesListForEmployer } from "@/store/API/vacanciesSlice";
 import VacansyCompanyCardSkeleton from "@/components/UI/VacancyCard/Skelertons/VacancyCompanyCardSkeletons";
 import VacancyCard from "@/components/UI/VacancyCard/VacancyCard.js";
 
@@ -82,7 +82,6 @@ const CompanyVacancies = (isMobile) => {
   const hendleCloseModal = () => {
     setIsOpen(false);
   };
-
   return (
     <div className={styles.container}>
       {isOpen ? (
@@ -151,7 +150,7 @@ const CompanyVacancies = (isMobile) => {
                       src="/images/card/plus.png"
                       alt="add vacancy"
                       className={styles.addBlock__button}
-                      // onClick={()=> dispatch()}
+                      onClick={() => dispatch(cleanForm())}
                     />
                   </Link>
                 </div>
