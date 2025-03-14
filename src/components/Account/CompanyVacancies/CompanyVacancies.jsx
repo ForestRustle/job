@@ -60,10 +60,6 @@ const CompanyVacancies = (isMobile) => {
     dispatch(setCurrentVacancies());
   }, [vacanciesList]);
 
-  // useEffect(() => {
-  //   console.log(modeStep);
-  // },[modeStep])
-  
   //Получаем из store нужный массив вакансий
   const currentVacancies = useSelector(
     (state) => state.companyVacancies.currentVacancies
@@ -104,9 +100,9 @@ const CompanyVacancies = (isMobile) => {
           return (
             <div
               key={index}
-              className={` ${
-                modeStep === button ? styles.button__active : ""
-              } ${styles.container__buttons__button}`}
+              className={`${styles.container__buttons__button} ${
+                modeStep === button ? styles.container__buttons__button_active : ""
+              }`}
               onClick={() => handleChangeMode(button)}
             >
               {button === "Все вакансии" && isMobile === true ? "Все" : button}
@@ -155,6 +151,7 @@ const CompanyVacancies = (isMobile) => {
                       src="/images/card/plus.png"
                       alt="add vacancy"
                       className={styles.addBlock__button}
+                      // onClick={()=> dispatch()}
                     />
                   </Link>
                 </div>
