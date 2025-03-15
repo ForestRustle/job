@@ -30,8 +30,13 @@ export default function FilterResume() {
     (state) => state.filter.visibleMobileFilter
   );
   const resumeList = useSelector((state) => state.resume.resumeList.results);
+
+  const sortedResumes = useSelector((state) => state.sort.resumes);
+  const displayResumes = sortedResumes.length > 0 ? sortedResumes : resumeList;
+
   const idResume = useSelector((state) => state.resume.resume.id);
   const data = resumeList.length > 0 ? resumeList : [];
+  
   const goBack = () => {
     setAsideVisible(true);
   };
@@ -129,7 +134,7 @@ export default function FilterResume() {
                   ) : (
                     <>
                       {data.length > 0 ? (
-                        resumeList.map((item) => {
+                        displayResumes.map((item) => {
                           return <ApplicantCard item={item} key={item.id} />;
                         })
                       ) : (
