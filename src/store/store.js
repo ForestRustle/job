@@ -37,6 +37,9 @@ import reactionsSlice from "./API/reactionSlice";
 import filterSlice from "./filterSlice";
 import navigationSlice from "./navigationSlice";
 import chatsAndMessagesReducer from "@/store/API/chatsSlice";
+import sortReducer from "./sortSlice";
+
+
 
 export const store = configureStore({
   reducer: {
@@ -76,6 +79,8 @@ export const store = configureStore({
     resume: resumeSlice,
     chats: chatsAndMessagesSlice,
     reaction: reactionsSlice,
+    //СОРТИРОВКА
+    sort: sortReducer,
 
     resumeCard: applicantCardSlice,
     filter: filterSlice,

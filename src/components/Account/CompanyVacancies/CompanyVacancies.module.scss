@@ -81,7 +81,12 @@
         background-color: $colorIconBackground;
       }
     }
+    .container__buttons__button_active {
+      border-color: $colorIconBackground;
+      background-color: $colorIconBackground;
+    }
   }
+
   .container__delBtn {
     width: 243px;
     height: 19px;

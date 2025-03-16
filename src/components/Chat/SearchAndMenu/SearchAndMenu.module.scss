@@ -104,12 +104,13 @@
     flex-direction: column;
     overflow: hidden;
     overflow-y: auto;
-
+    
     gap: 12px;
     @include _screenMobile {
       width: 100%;
       max-width: 580px;
       height: 673px;
+      padding-bottom: 32px;
       gap: 16px;
     }
     .container__chats__message {
