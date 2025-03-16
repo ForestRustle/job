@@ -75,7 +75,7 @@ export default function Favorites() {
                 <div className={styles.container__content}>
                   <div className={styles.container__content__Box}>
                     <p className={styles.container__content__Box__message}>
-                      Добавьте вакансию в избранное, чтобы не потерять контакты
+                    Выберите вакансию, чтобы увидеть больше деталей
                     </p>
                   </div>
                 </div>

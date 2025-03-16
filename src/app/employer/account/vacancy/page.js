@@ -122,7 +122,17 @@ const VacancyPage = () => {
               {isLoading ? (
                 <VacancyDetailSkeleton />
               ) : (
-                selectedVacancy && <VacancyDetails vacancy={selectedVacancy} />
+                (selectedVacancy && (
+                  <VacancyDetails vacancy={selectedVacancy} />
+                )) || (
+                  <div className={styles.empty}>
+                    <div className={styles.empty__message}>
+                      <p className={styles.empty__message__txt}>
+                        Выберите вакансию, чтобы увидеть больше деталей
+                      </p>
+                    </div>
+                  </div>
+                )
               )}
             </div>
           </div>
