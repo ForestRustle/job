@@ -12,6 +12,10 @@ import { usePathname } from 'next/navigation';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 import SorterForMobile from '@/components/UI/Filter/SorterForMobile/SorterForMobile';
 
+import { updateSortCriteria, setSortedVacancies, setSortedResumes } from "@/store/sortSlice";
+
+
+
 const getDeclension = (count, isVacancy) => {
   if (isVacancy) {
     if (count % 10 === 1 && count % 100 !== 11) return `${count} вакансия`;
@@ -216,14 +220,66 @@ const Sorter = (props) => {
     setShowSortMenu(!showSortMenu);
   };
 
-  const handleSort = (value) => {
-    setSortOption(value);
-    setShowSortMenu(false);
+
+
+  const parseExperience = (experience) => {
+    if (!experience || experience.toLowerCase() === "нет опыта" || experience === null) {
+      return 0;
+    }
+  
+    const years = experience.match(/(\d+)\s*(года|лет?)/)?.[1] || 0;
+    const months = experience.match(/(\d+)\s*месяц/)?.[1] || 0;
+  
+    return Number(years) + Number(months) / 12;
+  };
+  
+  const parseSalary = (item) => {
+    if ("salary" in item) return item.salary ? Number(item.salary) : 0;
+    if ("salary_from" in item && "salary_to" in item) {
+      return (Number(item.salary_from) + Number(item.salary_to)) / 2 || Number(item.salary_from) || Number(item.salary_to) || 0;
+    }
+    return 0;
   };
 
+  const sortData = (data, value) => {
+    if (!Array.isArray(data)) {
+      console.error("Expected data to be an array, but got:", data);
+      return [];
+    }
+
+    let newData = [...data];
+    switch (value) {
+      case "date":
+        return newData.sort((a, b) => new Date(b.date) - new Date(a.date));
+      case "salaryDesc":
+        return newData.sort((a, b) => parseSalary(b) - parseSalary(a));
+      case "salaryAsc":
+        return newData.sort((a, b) => parseSalary(a) - parseSalary(b));
+      case "experienceDesc":
+        return newData.sort((a, b) => parseExperience(b.total_exp)- parseExperience(a.total_exp));
+      case "experienceAsc":
+        return newData.sort((a, b) => parseExperience(a.total_exp) - parseExperience(b.total_exp));
+      default:
+        return newData;
+    }
+  };
+  useEffect(() => {
+    const sortedResumes = sortData(resumes, sortOption);
+    if (Array.isArray(sortedResumes)) dispatch(setSortedResumes(sortedResumes));
+  
+    const sortedVacancies = sortData(vacancies, sortOption);
+    if (Array.isArray(sortedVacancies)) dispatch(setSortedVacancies(sortedVacancies));
+  }, [sortOption, resumes, vacancies, dispatch]);
+
+  const handleSort = (value) => {
+    setSortOption(value);
+    dispatch(updateSortCriteria(value));
+  };
+  
   const getSortLabel = () => {
     return 'Сортировка';
   };
+
 
   const applyFilter = (filter, value) => {
     setSelectedFilters((prev) => ({ ...prev, [filter]: value }));
@@ -278,12 +334,35 @@ const Sorter = (props) => {
     }
   };
 
+  // useEffect(() => {
+  //   const handleClickOutside = (event) => {
+  //     if (event.target.closest('input[type="checkbox"]')) {
+  //       return; 
+  //     }
+
+  //     if (
+  //       !sortMenuRef.current?.contains(event.target) &&
+  //       !filterRefs.current.some((ref) => ref.current?.contains(event.target))
+  //     ) {
+  //       setShowFilter(null);
+  //       setShowSortMenu(false);
+  //     }
+  //   };
+  
+  //   document.addEventListener('mousedown', handleClickOutside);
+  //   return () => {
+  //     document.removeEventListener('mousedown', handleClickOutside);
+  //   };
+  // }, []);
   useEffect(() => {
     const handleClickOutside = (event) => {
-      if (event.target.closest('input[type="checkbox"]')) {
+      if (
+        event.target.closest('input[type="checkbox"]') || 
+        event.target.closest('label')
+      ) {
         return; 
       }
-
+  
       if (
         !sortMenuRef.current?.contains(event.target) &&
         !filterRefs.current.some((ref) => ref.current?.contains(event.target))
@@ -300,7 +379,6 @@ const Sorter = (props) => {
   }, []);
 
   useEffect(() => {
-
     if (selectedFilters.format) {
       const selected = selectedOptions(formatOptions, selectedFilters.format);
       selected.length > 0
@@ -815,6 +893,7 @@ const Sorter = (props) => {
                   className={styles.sortIcon}
               />
             </button>
+          
             {showSortMenu && (
                 <div className={styles.sortMenu}>
                   {sortingOptions.map((option) => (

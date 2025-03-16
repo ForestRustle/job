@@ -37,6 +37,8 @@ export default function FilterVacancy() {
   const isLoading = useSelector((state) => state.vacancies.isLoading);
   const currentCardId = useSelector((state) => state.favPage.currentId);
   const vacanciesList = useSelector((state) => state.vacancies.vacanciesList);
+  const sortedVacancies = useSelector(state => state.sort.vacancies);
+
   const data = vacanciesList.length > 0 ? vacanciesList : [];
   const goBack = () => {
     setAsideVisible(true);
@@ -135,7 +137,7 @@ export default function FilterVacancy() {
                   ) : (
                     <>
                       {data.length > 0 ? (
-                        data.map((item, index) => {
+                        sortedVacancies.map((item, index) => {
                           return (
                             <EmployerCard
                               key={item.id}
