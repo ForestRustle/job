@@ -80,7 +80,7 @@
         // @include _screenMobile {}
         .content__empty__message {
           width: 630px;
-          height: 43px;
+          height: fit-content;
           border-bottom: 1px solid $colorInputBorderActive;
           .content__empty__message__txt {
             width: 630px;
