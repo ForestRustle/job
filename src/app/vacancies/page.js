@@ -62,7 +62,7 @@ export default function SearchVacancy() {
   // Получаем все вакансии
   const vacanciesList = useSelector((state) => state.vacancies.vacanciesList);
   const data = vacanciesList.length > 0 ? vacanciesList : [];
-
+  const isAuthorization = Boolean(useSelector((state) => state.accountUser.applicant.user.email));
   return (
     <>
       {visibleMobileFilter ? (
@@ -173,6 +173,9 @@ export default function SearchVacancy() {
                             <p className={styles.content__empty__message__txt}>
                               Выберите вакансию, чтобы увидеть больше деталей
                             </p>
+                            {isAuthorization && <p className={styles.content__empty__message__txt}>
+                            Добавьте вакансию в избранное, чтобы не потерять контакты
+                            </p>}
                           </div>
                         </div>
                       )}
