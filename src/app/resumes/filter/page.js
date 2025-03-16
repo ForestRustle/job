@@ -40,12 +40,12 @@ export default function FilterResume() {
     dispatch(getReactionList());
   }, []);
 
-  useEffect(() => {
-    if (!(resumeList.length > 0) && employerData.user.email) {
-      dispatch(getResumeList({}));
-      dispatch(getReactionList());
-    }
-  }, [useCookie('user_mode'), employerData]);
+  // useEffect(() => {
+  //   if (!(resumeList.length > 0) && employerData.user.email) {
+  //     dispatch(getResumeList({}));
+  //     dispatch(getReactionList());
+  //   }
+  // }, [useCookie('user_mode'), employerData]);
 
   return (
     <>
