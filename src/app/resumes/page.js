@@ -38,13 +38,13 @@ export default function SearchResume() {
     // dispatch(getResumeDetailById(currentCardId));
   }, []);
 
-  useEffect(() => {
-    if (employerData.user.email) {
-      dispatch(getResumeList({}));
-      dispatch(getReactionList());
-      // dispatch(getResumeDetailById(currentCardId));
-    }
-  }, [useCookie('user_mode'), employerData]);
+  // useEffect(() => {
+  //   if (employerData.user.email) {
+  //     dispatch(getResumeList({}));
+  //     dispatch(getReactionList());
+  //     // dispatch(getResumeDetailById(currentCardId));
+  //   }
+  // }, [useCookie('user_mode'), employerData]);
 
   const currentCardId = useSelector((state) => state.resumeCard.currentId);
 
