@@ -3,6 +3,7 @@ import { useState } from "react";
 import ResponseModalForAccount from "../Response/ResponseModalForAccount/ResponseModalForAccount";
 import { format, schedule } from "@/helpers/formatAndScheduleCalculater";
 import { useSelector } from "react-redux";
+import { parseText } from "@/hooks/useDivideIntoParagraphs";
 
 const VacancyDetails = ({ vacancy }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -62,18 +63,10 @@ const VacancyDetails = ({ vacancy }) => {
             // "Дата не указана"
           }
         </p>
-        {/* <div className={styles.like_button_container}>
-          <button className={styles.respond_button} onClick={handleOpenModal}>
-            Откликнуться
-          </button>
-          <button className={styles.like_button}>
-            <img src="/images/vacancy/heartLike.svg" alt="Like" />
-          </button>
-        </div> */}
       </div>
       <hr className={styles.linie} />
       <p className={styles.main_text}>
-        {vacancy.description || "Описание отсутствует"}
+        {parseText(vacancy.description) || "Описание отсутствует"}
       </p>
 
       <div className={styles.schedule_block}>
@@ -86,14 +79,12 @@ const VacancyDetails = ({ vacancy }) => {
             <p className={styles.label}>График</p>
             <p className={styles.value}>
               {schedule(vacancy.work_schedule) || "Не указан"}
-              {/* {vacancy.work_schedule || "Не указан"} */}
             </p>
           </div>
           <div className={styles.schedule_item}>
             <p className={styles.label}>Формат</p>
             <p className={styles.value}>
               {format(vacancy.work_format) || "Не указан"}
-              {/* {vacancy.work_format || "Не указан"} */}
             </p>
           </div>
         </div>
@@ -104,13 +95,7 @@ const VacancyDetails = ({ vacancy }) => {
           <div className={styles.section_header}>
             <h3>Требования</h3>
           </div>
-          <ul className={styles.ul_list}>
-            {vacancy.qualification_requirements
-              .split("\n")
-              .map((req, index) => (
-                <li key={index}>{req.trim()}</li>
-              ))}
-          </ul>
+          {parseText(vacancy.qualification_requirements)}
         </>
       )}
 
@@ -119,11 +104,12 @@ const VacancyDetails = ({ vacancy }) => {
           <div className={styles.section_header}>
             <h3>Обязанности</h3>
           </div>
-          <ul className={styles.ul_list}>
+          {parseText(vacancy.responsibilities)}
+          {/* <ul className={styles.ul_list}>
             {vacancy.responsibilities.split("\n").map((resp, index) => (
-              <li key={index}>{resp.trim()}</li>
+              <li key={index}>{parseText(resp.trim())}</li>
             ))}
-          </ul>
+          </ul> */}
         </>
       )}
 
@@ -132,11 +118,12 @@ const VacancyDetails = ({ vacancy }) => {
           <div className={styles.section_header}>
             <h3>Условия</h3>
           </div>
-          <ul className={styles.ul_list}>
+          {parseText(vacancy.conditions)}
+          {/* <ul className={styles.ul_list}>
             {vacancy.conditions.split("\n").map((cond, index) => (
-              <li key={index}>{cond.trim()}</li>
+              <li key={index}>{parseText(cond.trim())}</li>
             ))}
-          </ul>
+          </ul> */}
         </>
       )}
       {isModalOpen && <ResponseModalForAccount onClose={handleCloseModal} />}
