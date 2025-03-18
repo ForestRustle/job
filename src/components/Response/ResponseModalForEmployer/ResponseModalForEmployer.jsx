@@ -29,32 +29,31 @@ const ResponseModalForEmployer = ({ onClose }) => {
 
   return (
     <>
-      {step === 1 && (
-        <FirstEmployerModal
-          onClose={handleClose}
-          onNext={() => setStep(2)}
-          selectedVacancy={selectedVacancy}
-          setSelectedVacancy={setSelectedVacancy}
-          onDetailsClick={handleDetailsClick}
-        />
-      )}
+      <div className={styles.modal_fullscreen}>
+        <div className={styles.modal_content}>
+          {step === 1 && (
+            <FirstEmployerModal
+              onClose={handleClose}
+              onNext={() => setStep(2)}
+              selectedVacancy={selectedVacancy}
+              setSelectedVacancy={setSelectedVacancy}
+              onDetailsClick={handleDetailsClick}
+            />
+          )}
 
-      {step === 2 && (
-        <SecondEmployerModal
-          onClose={handleClose}
-          onPrev={() => setStep(1)}
-          onNext={handleInviteClick}
-          message={message}
-          setMessage={setMessage}
-        />
-      )}
+          {step === 2 && (
+            <SecondEmployerModal
+              onClose={handleClose}
+              onPrev={() => setStep(1)}
+              onNext={handleInviteClick}
+              message={message}
+              setMessage={setMessage}
+            />
+          )}
 
-      {step === 3 && <ThirdEmployerModal onClose={handleClose} />}
-      {isMobile && (
-        <div className={styles.footer}>
-          <Footer />
+          {step === 3 && <ThirdEmployerModal onClose={handleClose} />}
         </div>
-      )}
+      </div>
     </>
   );
 };

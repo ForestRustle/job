@@ -1,4 +1,4 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
   allCards: [],
@@ -9,10 +9,10 @@ const initialState = {
 };
 
 const favPageSlice = createSlice({
-  name: 'favPageSlice',
+  name: "favPageSlice",
   initialState,
   reducers: {
-   setAllCards: (state, action) => {
+    setAllCards: (state, action) => {
       state.allCards = action.payload;
     },
     setCurrentId: (state, action) => {
@@ -30,6 +30,12 @@ const favPageSlice = createSlice({
   },
 });
 
-export const { setCurrentId, setAllCards, setCurrentIndex, setIsRender, setIdForReaction} = favPageSlice.actions;
+export const {
+  setCurrentId,
+  setAllCards,
+  setCurrentIndex,
+  setIsRender,
+  setIdForReaction,
+} = favPageSlice.actions;
 
 export default favPageSlice.reducer;

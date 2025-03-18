@@ -25,7 +25,7 @@
   width: 100%;
   @include _screenMobile {
     height: 100%;
-    margin-top: 180px;    
+    margin-top: 180px;
     border-radius: 0px;
     padding-top: 134px;
     padding: 134px 20px 20px;
@@ -138,6 +138,19 @@
       }
     }
   }
+  .textarea_container {
+    position: relative;
+    @include _screenMobile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      max-width: 320px;
+      width: 100%;
+      margin: 0 auto;
+    }
+  }
 
   .button_mobile {
     background-color: white;
@@ -151,5 +164,24 @@
     @include _screenMobile {
       margin-top: 23px;
     }
+  }
+  .error_message {
+    color: $colorTextError;
+    margin-right: 85px;
+    font-size: 14px;
+    position: absolute;
+    top: calc(80% + 10px);
+    left: 10px;
+    opacity: 1;
+    transition: opacity 0.2s ease;
+    @include _screenMobile {
+      position: static;
+      margin-top: 10px;
+      margin-right: 95px;
+    }
+  }
+  .textarea_error,
+  .textarea_error:focus {
+    border: 1px solid $colorTextError;
   }
 }
