@@ -22,16 +22,16 @@ const ResponseModalForAccount = ({ onClose }) => {
 
   return (
     <>
-      {step === 1 && (
-        <FirstModalForAccount onSubmit={handleSubmit} onClose={handleClose} />
-      )}
+    <div className={styles.modal_fullscreen}>
+      <div className={styles.modal_content}>
+        {step === 1 && (
+          <FirstModalForAccount onSubmit={handleSubmit} onClose={handleClose} />
+        )}
 
-      {step === 2 && <SecondModalForAccount onClose={handleClose} />}
-      {isMobile && (
-        <div className={styles.footer}>
-          <Footer />
-        </div>
-      )}
+        {step === 2 && <SecondModalForAccount onClose={handleClose} />}
+
+      </div>
+    </div>
     </>
   );
 };

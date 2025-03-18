@@ -1,27 +1,27 @@
-'use client';
+"use client";
 
-import React, { useEffect, useState } from 'react';
-import { useSelector, useDispatch } from 'react-redux';
-import styles from './ResumeDescription.module.scss';
-import ResponseModalForEmployer from '@/components/Response/ResponseModalForEmployer/ResponseModalForEmployer';
-import { getYearString, monthConvert } from '@/helpers/ageAndMonthCalculaiter';
+import React, { useEffect, useState } from "react";
+import { useSelector, useDispatch } from "react-redux";
+import styles from "./ResumeDescription.module.scss";
+import ResponseModalForEmployer from "@/components/Response/ResponseModalForEmployer/ResponseModalForEmployer";
+import { getYearString, monthConvert } from "@/helpers/ageAndMonthCalculaiter";
 import {
   expPeriodToString,
   format,
   schedule,
-} from '@/helpers/formatAndScheduleCalculater';
+} from "@/helpers/formatAndScheduleCalculater";
 import {
   educationLevel,
   languageLevel,
   languageName,
-} from '@/helpers/educationAndLanguageCalculater';
-import { setIdForReaction } from '@/store/favPageSlice';
-import { linkHrefEmployerChat } from '@/Links';
-import { parseText } from '@/hooks/useDivideIntoParagraphs';
-import Link from 'next/link';
-import { getChat, getChatMessages } from '@/store/API/chatsSlice';
-import { useRouter } from 'next/navigation';
-import { setCurrentChat } from '@/store/chatsSlice';
+} from "@/helpers/educationAndLanguageCalculater";
+import { setIdForReaction } from "@/store/favPageSlice";
+import { linkHrefEmployerChat } from "@/Links";
+import { parseText } from "@/hooks/useDivideIntoParagraphs";
+import Link from "next/link";
+import { getChat, getChatMessages } from "@/store/API/chatsSlice";
+import { useRouter } from "next/navigation";
+import { setCurrentChat } from "@/store/chatsSlice";
 
 const ResumeDescription = () => {
   const dispatch = useDispatch();
@@ -53,10 +53,29 @@ const ResumeDescription = () => {
     // false
   );
 
+  // useEffect(() => {
+  //   // console.log(isReaction, 'карта', reactionList.length > 0);
+  //   setIsReaction(Boolean(reactionList.find((el) => el.resume === data.id)));
+  // }, [currentCardId, dispatch, reactionList]);
+  // Обновляем isReaction только после закрытия модалки
   useEffect(() => {
-    // console.log(isReaction, 'карта', reactionList.length > 0);
-    setIsReaction(Boolean(reactionList.find((el) => el.resume === data.id)));
-  }, [currentCardId, dispatch, reactionList]);
+    if (!showResponseModalAccount) {
+      console.log("Обновление isReaction, reactionList:", reactionList);
+      setIsReaction(Boolean(reactionList.find((el) => el.resume === data.id)));
+    }
+  }, [currentCardId, reactionList, showResponseModalAccount, data.id]);
+  // Вызываем getChat только после закрытия модалки
+  useEffect(() => {
+    if (!showResponseModalAccount) {
+      console.log("Вызов getChat");
+      dispatch(getChat());
+    }
+  }, [isReaction, showResponseModalAccount, dispatch]);
+
+  // Отладка состояния модалки
+  useEffect(() => {
+    console.log("showResponseModalAccount:", showResponseModalAccount);
+  }, [showResponseModalAccount]);
 
   // переход в чат
   const currentChatsList = useSelector((state) => state.chats.chats);
@@ -70,9 +89,9 @@ const ResumeDescription = () => {
     }
   }, [data.id, currentChatsList]);
 
-  useEffect(() => {
-    dispatch(getChat());
-  }, [isReaction]);
+  // useEffect(() => {
+  //   dispatch(getChat());
+  // }, [isReaction]);
 
   const handleChat = () => {
     dispatch(getChatMessages(currentChatId));
@@ -80,11 +99,11 @@ const ResumeDescription = () => {
   };
   //  Проверяем указан ли возраст и опыт и возврвщаем строку с ответом
   const ageString = `${data.age} ${getYearString(data.age)}`;
-  const expString = data.total_exp ? data.total_exp : 'Нет опыта';
+  const expString = data.total_exp ? data.total_exp : "Нет опыта";
 
   // Проверяем выбран ли формат работы и возврвщаем строку с ответом
   const workFormat = () => {
-    if (!data.work_format) return 'любой формат';
+    if (!data.work_format) return "любой формат";
     else return format(data.work_format);
     // if (!data || !data.work_format || data.work_format.length <= 0) {
     //   return 'любой формат';
@@ -95,7 +114,7 @@ const ResumeDescription = () => {
 
   // Проверяем выбран ли график работы и возвращаем строку с ответом
   const workSchedule = () => {
-    if (!data.schedule) return 'любой график';
+    if (!data.schedule) return "любой график";
     else return schedule(data.schedule);
   };
 
@@ -110,7 +129,7 @@ const ResumeDescription = () => {
   const isPrtfolio = () => {
     if (data.portfolio.length <= 0) return false;
     else {
-      if (data.portfolio[0].portfolio_description === '') return false;
+      if (data.portfolio[0].portfolio_description === "") return false;
       else return true;
     }
   };
@@ -129,7 +148,7 @@ const ResumeDescription = () => {
               data.photo !== null
                 ? `${data.photo}`
                 : // : (data.sex === "FEMALE" ? '/images/card/avatars_def/ava_def_woman.svg'
-                  '/images/card/avatars_def/logo_def_company2.svg'
+                  "/images/card/avatars_def/logo_def_company2.svg"
               // )
             }
             alt="avatar"
@@ -176,8 +195,8 @@ const ResumeDescription = () => {
                   </svg>
                   <p className={styles.card__info__bottom__reaction__txt}>
                     {isReactionByOtherSide
-                      ? 'Кандидат уже откликнулся на вашу вакансию'
-                      : 'Вы отправили приглашение'}
+                      ? "Кандидат уже откликнулся на вашу вакансию"
+                      : "Вы отправили приглашение"}
                   </p>
                 </div>
                 <div className={styles.card__info__bottom__btnblock}>
@@ -265,7 +284,7 @@ const ResumeDescription = () => {
                           {item.profession}
                         </p>
                       </div>
-                      {item.responsibility !== '' ? (
+                      {item.responsibility !== "" ? (
                         <div className={styles.smallBox__content__exp__main}>
                           <p
                             className={
@@ -281,9 +300,9 @@ const ResumeDescription = () => {
                           </div>
                         </div>
                       ) : (
-                        ''
+                        ""
                       )}
-                      {item.achievements !== '' ? (
+                      {item.achievements !== "" ? (
                         <div className={styles.smallBox__content__exp__main}>
                           <p
                             className={
@@ -299,7 +318,7 @@ const ResumeDescription = () => {
                           </div>
                         </div>
                       ) : (
-                        ''
+                        ""
                       )}
                     </div>
                   </div>
@@ -308,7 +327,7 @@ const ResumeDescription = () => {
             })}
           </div>
         ) : (
-          ''
+          ""
         )}
         {isTraining() ? (
           <div className={styles.smallBox}>
@@ -348,7 +367,7 @@ const ResumeDescription = () => {
             })}
           </div>
         ) : (
-          ''
+          ""
         )}
         {data.education.length > 0 ? (
           <div className={styles.smallBox}>
@@ -370,7 +389,7 @@ const ResumeDescription = () => {
                             {item.institute_name}
                           </p>
                         ) : (
-                          ''
+                          ""
                         )}
                         <p className={styles.smallBox__content__exp__txt}>
                           {educationLevel(item.education_level)}
@@ -392,7 +411,7 @@ const ResumeDescription = () => {
                           </p>
                         </div>
                       ) : (
-                        ''
+                        ""
                       )}
                       {item.education_level !== 4 ? (
                         <div className={styles.smallBox__content__exp__main}>
@@ -410,7 +429,7 @@ const ResumeDescription = () => {
                           </p>
                         </div>
                       ) : (
-                        ''
+                        ""
                       )}
                     </div>
                   </div>
@@ -419,7 +438,7 @@ const ResumeDescription = () => {
             })}
           </div>
         ) : (
-          ''
+          ""
         )}
         {data.language.length > 0 ? (
           <div className={styles.smallBox}>
@@ -449,7 +468,7 @@ const ResumeDescription = () => {
             })}
           </div>
         ) : (
-          ''
+          ""
         )}
         {isPrtfolio() ? (
           <div className={styles.smallBox}>
@@ -486,7 +505,7 @@ const ResumeDescription = () => {
             })}
           </div>
         ) : (
-          ''
+          ""
         )}
         {data.about_self && data.about_self.length > 0 ? (
           <div className={styles.smallBox}>
@@ -501,7 +520,7 @@ const ResumeDescription = () => {
             </div>
           </div>
         ) : (
-          ''
+          ""
         )}
       </div>
       {/* <button onClick={() => setShowResponseModalAccount(true)}>
