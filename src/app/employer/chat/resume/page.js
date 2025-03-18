@@ -12,8 +12,16 @@ import { AsideEmptyBlock } from '@/components/UI/EmptyBlocks/AsideEmty';
 import { ContentEmptyBlock } from '@/components/UI/EmptyBlocks/ContentEmpty';
 import Nav from '@/components/Nav/Nav';
 import { linkHrefEmployerChat } from '@/Links';
+import { useCookie } from '@/hooks/useCookie';
+import { getResumeDetailById } from '@/store/API/resumeSlice';
+import { useEffect } from 'react';
 
 export default function ApplicantResumeFromChat() {
+  const dispatch = useDispatch();
+  useEffect(() => {
+    const idResumeCookie = useCookie('resume_from_chat_for_employer');
+    dispatch(getResumeDetailById(idResumeCookie));
+  }, []);
   const { isAsideVisible, setAsideVisible, isMobile } = useResponsiveLayout();
   const isLoading = useSelector((state) => state.resume.isLoading);
   const router = useRouter();
@@ -57,7 +65,7 @@ export default function ApplicantResumeFromChat() {
             </nav>
             <div className={styles.container}>
               <aside className={styles.aside}>
-                {isLoading ? (
+                {isLoading || !idResume ? (
                   [...Array(n)].map((_, index) => (
                     <ResumeCardSkeleton key={index} />
                   ))
@@ -72,7 +80,7 @@ export default function ApplicantResumeFromChat() {
                 )}
               </aside>
               <div className={styles.content}>
-                {isLoading ? (
+                {isLoading || !idResume ? (
                   <ResumeDescriptionSkeleton />
                 ) : !idResume && data.length !== 0 ? (
                   <div className={styles.content__empty}>

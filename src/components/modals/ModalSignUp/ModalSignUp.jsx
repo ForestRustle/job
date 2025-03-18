@@ -1020,8 +1020,7 @@ const ModalSignUp = ({ open }) => {
               {showedPage.applicant ? (
                 <button
                   className={`${styles.btn} `}
-                  onClick={(e) => {
-                    e.preventDefault();
+                  onClick={() => {
                     dispatch(hideModalSign());
                     setFormData({ mode: storeData.mode.mode || null });
                     setShowedPage((prev) => ({
@@ -1037,8 +1036,7 @@ const ModalSignUp = ({ open }) => {
               ) : (
                 <button
                   className={`${styles.btn} `}
-                  onClick={(e) => {
-                    e.preventDefault();
+                  onClick={() => {
                     dispatch(hideModalSign());
                     setFormData({ mode: storeData.mode.mode || null });
                     setShowedPage((prev) => ({

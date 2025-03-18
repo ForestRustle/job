@@ -43,14 +43,14 @@ export default function FilterVacancy() {
   const goBack = () => {
     setAsideVisible(true);
   };
-  useEffect(() => {
-    if (!(vacanciesList.length > 0)) {
-      // Получаем все реакции пользователя
-      dispatch(getReactionList());
-      // Получаем все вакансии
-      dispatch(getVacanciesListForApplicant());
-    }
-  }, []);
+  // useEffect(() => {
+  //   if (!(vacanciesList.length > 0)) {
+  //     // Получаем все реакции пользователя
+  //     dispatch(getReactionList());
+  //     // Получаем все вакансии
+  //     dispatch(getVacanciesListForApplicant());
+  //   }
+  // }, []);
 
   useEffect(() => {
     // Обновляем развёрнутые данные вакансии, при смене id
