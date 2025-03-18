@@ -61,6 +61,7 @@ import {
 import { getResumeDetailById } from '@/store/API/resumeSlice';
 import { path } from '@/store/API/path';
 import { backPageApplicantChat } from '@/store/navigationSlice';
+import Cookies from 'js-cookie';
 
 const UserStatus = ({ isMobile, isAsideVisible, onGoBack }) => {
   const dispatch = useDispatch();
@@ -142,7 +143,13 @@ const UserStatus = ({ isMobile, isAsideVisible, onGoBack }) => {
         {!isApplicantChat && chatPartner && (
           <button
             onClick={() => {
-              dispatch(getResumeDetailById(currentChat.resume));
+              // dispatch(getResumeDetailById(currentChat.resume));
+              //для записи резюме чата
+              Cookies.set('resume_from_chat_for_employer', currentChat.resume, {
+                expires: 7,
+                secure: true,
+                sameSite: 'strict',
+              });
               router.push(linkHrefEmployerChatResume);
             }}
             className={styles.link}
