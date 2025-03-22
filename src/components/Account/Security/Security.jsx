@@ -148,6 +148,7 @@ const Security = () => {
                 biggerErrorText={true}
                 onChange={(e) => setNewPassword(e.target.value)}
                 className={styles.input}
+                noValidate={true}
               />
             </div>
             {errors.length > 0 && (

@@ -18,6 +18,7 @@ function FormPassword({
   biggerErrorText,
   forEnter,
   disabled, // Новый пропс disabled
+  noValidate = false,
 }) {
   const [inputValue, setInputValue] = useState(value || '');
   const [errors, setErrors] = useState([]);
@@ -43,7 +44,7 @@ function FormPassword({
     }
 
     setInputValue(newValue);
-    validatePassword(newValue);
+    !noValidate && validatePassword(newValue);
 
     if (typeof onChange === 'function') {
       onChange({
