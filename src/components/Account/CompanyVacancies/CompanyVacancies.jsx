@@ -84,83 +84,85 @@ const CompanyVacancies = (isMobile) => {
   };
   return (
     <div className={styles.container}>
-      {isOpen ? (
-        <ModalDelVacancy
-          open={isOpen}
-          hendelDelete={hendelDelete}
-          hendleCloseModal={hendleCloseModal}
-        />
-      ) : (
-        ""
-      )}
-      <div className={styles.container__buttons}>
-        {buttonsList.map((button, index) => {
-          // console.log(modeStep);
-          return (
-            <div
-              key={index}
-              className={`${styles.container__buttons__button} ${
-                modeStep === button ? styles.container__buttons__button_active : ""
-              }`}
-              onClick={() => handleChangeMode(button)}
-            >
-              {button === "Все вакансии" && isMobile === true ? "Все" : button}
-            </div>
-          );
-        })}
-      </div>
-      {modeStep === "Архивные" ? (
-        <p
-          className={`${styles.container__delBtn} ${
-            currentVacancies.length === 0 ? styles.container__hidden : ""
-          }`}
-          onClick={() => setIsOpen(true)}
-        >
-          Удалить все архивные вакансии
-        </p>
-      ) : (
-        ""
-      )}
-      <div className={styles.container__content}>
-        {!currentVacancies || currentVacancies.length === 0 ? (
-          <p className={styles.container__content__message}>Нет вакансий</p>
+      <div className={styles.container_vacancies}>
+        {isOpen ? (
+          <ModalDelVacancy
+            open={isOpen}
+            hendelDelete={hendelDelete}
+            hendleCloseModal={hendleCloseModal}
+          />
         ) : (
-          <>
-            {isLoading ? (
-              [...Array(n)].map((item, index) => (
-                <VacansyCompanyCardSkeleton key={index} />
-              ))
-            ) : (
-              <>
-                <div
-                  className={
-                    modeStep === "Все вакансии" || modeStep === "Активные"
-                      ? styles.container__content__addBlock
-                      : styles.container__hidden
-                  }
-                >
-                  <p className={styles.addBlock__title}>
-                    Добавить новую вакансию
-                  </p>
-                  <Link
-                    className={styles.addBlock__button}
-                    href={linkHrefCreateVacancy}
-                  >
-                    <img
-                      src="/images/card/plus.png"
-                      alt="add vacancy"
-                      className={styles.addBlock__button}
-                      onClick={() => dispatch(cleanForm())}
-                    />
-                  </Link>
-                </div>
-                {currentVacancies.map((item) => {
-                  return <VacancyCard key={item.id} item={item} />;
-                })}
-              </>
-            )}
-          </>
+          ""
         )}
+        <div className={styles.container__buttons}>
+          {buttonsList.map((button, index) => {
+            // console.log(modeStep);
+            return (
+              <div
+                key={index}
+                className={`${styles.container__buttons__button} ${
+                  modeStep === button ? styles.container__buttons__button_active : ""
+                }`}
+                onClick={() => handleChangeMode(button)}
+              >
+                {button === "Все вакансии" && isMobile === true ? "Все" : button}
+              </div>
+            );
+          })}
+        </div>
+        {modeStep === "Архивные" ? (
+          <p
+            className={`${styles.container__delBtn} ${
+              currentVacancies.length === 0 ? styles.container__hidden : ""
+            }`}
+            onClick={() => setIsOpen(true)}
+          >
+            Удалить все архивные вакансии
+          </p>
+        ) : (
+          ""
+        )}
+        <div className={styles.container__content}>
+          {!currentVacancies || currentVacancies.length === 0 ? (
+            <p className={styles.container__content__message}>Нет вакансий</p>
+          ) : (
+            <>
+              {isLoading ? (
+                [...Array(n)].map((item, index) => (
+                  <VacansyCompanyCardSkeleton key={index} />
+                ))
+              ) : (
+                <>
+                  <div
+                    className={
+                      modeStep === "Все вакансии" || modeStep === "Активные"
+                        ? styles.container__content__addBlock
+                        : styles.container__hidden
+                    }
+                  >
+                    <p className={styles.addBlock__title}>
+                      Добавить новую вакансию
+                    </p>
+                    <Link
+                      className={styles.addBlock__button}
+                      href={linkHrefCreateVacancy}
+                    >
+                      <img
+                        src="/images/card/plus.png"
+                        alt="add vacancy"
+                        className={styles.addBlock__button}
+                        onClick={() => dispatch(cleanForm())}
+                      />
+                    </Link>
+                  </div>
+                  {currentVacancies.map((item) => {
+                    return <VacancyCard key={item.id} item={item} />;
+                  })}
+                </>
+              )}
+            </>
+          )}
+        </div>
       </div>
     </div>
   );
