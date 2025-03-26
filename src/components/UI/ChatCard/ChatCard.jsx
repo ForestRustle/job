@@ -27,6 +27,7 @@ import { useCookie } from '@/hooks/useCookie';
 import { usePathname } from 'next/navigation';
 import ReactionChatStatus from '../ReactionChatStatus/ReactionChatStatus';
 import { reactionTexts } from '@/reactionsTexts';
+import { parseText } from '@/hooks/useDivideIntoParagraphs';
 
 const ChatCard = (props) => {
   const dispatch = useDispatch();
@@ -264,7 +265,7 @@ const ChatCard = (props) => {
         </div>
         <div className={styles.chat__content__middle}>
           <p className={styles.chat__content__middle__message}>
-            {!chat.last_message.text ? 'Файл' : chat.last_message.text}
+            {!chat.last_message.text ? 'Файл' : parseText(chat.last_message.text)}
           </p>
           {!chat.last_message.was_read && (
             <p className={styles.chat__content__middle__net}></p>
