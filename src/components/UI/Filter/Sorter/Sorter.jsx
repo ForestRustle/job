@@ -782,23 +782,25 @@ const Sorter = (props) => {
                       )}
                       {filter === 'Образование' && (
                         <div className={styles.checkboxFilter}>
-                          {educationOptions.map((option) => (
-                            <label key={option} className={styles.checkboxLabel}>
-                              <input
-                                type="checkbox"
-                                checked={
-                                  selectedFilters.education?.includes(option) ||
-                                  false
-                                }
-                                onChange={() => {
-                                  setSelectedFilters((prev) => ({
-                                    ...prev,
-                                    education: prev.education?.includes(option)
-                                      ? [option] // Only one option can be selected for education
-                                      : [option],
-                                  }));
-                                }}
-                              />
+                              {educationOptions.map((option) => (
+                                  <label key={option} className={styles.checkboxLabel}>
+                                    <input
+                                        type="checkbox"
+                                        checked={
+                                            selectedFilters.education?.includes(option) ||
+                                            false
+                                        }
+                                        onChange={() => {
+                                          setSelectedFilters((prev) => ({
+                                            ...prev,
+                                            education: prev.education?.includes(option)
+                                                ? prev.education.filter(
+                                                    (opt) => opt !== option
+                                                )
+                                                : [...(prev.education || []), option],
+                                          }));
+                                        }}
+                                    />
                               <span className={styles.checkboxText}>
                                 {option}
                               </span>
