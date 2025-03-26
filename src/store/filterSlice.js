@@ -18,6 +18,9 @@ const initialState = {
     },
     // в параметры при поиске записать
     // - под salary_from для вакансий
+
+
+    
     // - под salary для резюме
     salary_from: '',
     work_format: [],
