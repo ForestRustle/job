@@ -1,21 +1,14 @@
-'use client';
-import React, { useState, useEffect, useRef } from 'react';
-import styles from './Sorter.module.scss';
-import { useDispatch, useSelector } from 'react-redux';
-import {
-  updateFilterState,
-  updateFilterExperienceState,
-} from '@/store/filterSlice';
-import { getVacanciesListForApplicant } from '@/store/API/vacanciesSlice';
-import { getResumeList } from '@/store/API/resumeSlice';
-import { usePathname } from 'next/navigation';
-import useResponsiveLayout from '@/hooks/useResponsiveLayout';
-import SorterForMobile from '@/components/UI/Filter/SorterForMobile/SorterForMobile';
-import {
-  updateSortCriteria,
-  setSortedVacancies,
-  setSortedResumes,
-} from "@/store/sortSlice";
+"use client";
+import React, { useState, useEffect, useRef } from "react";
+import styles from "./Sorter.module.scss";
+import { useDispatch, useSelector } from "react-redux";
+import {updateFilterState,updateFilterExperienceState,} from "@/store/filterSlice";
+import { getVacanciesListForApplicant } from "@/store/API/vacanciesSlice";
+import { getResumeList } from "@/store/API/resumeSlice";
+import { usePathname } from "next/navigation";
+import useResponsiveLayout from "@/hooks/useResponsiveLayout";
+import SorterForMobile from "@/components/UI/Filter/SorterForMobile/SorterForMobile";
+import {updateSortCriteria,setSortedVacancies,setSortedResumes,} from "@/store/sortSlice";
 
 // Функция для склонения слова "вакансия" по числам
 const getDeclension = (count, isVacancy) => {
@@ -31,9 +24,9 @@ const getDeclension = (count, isVacancy) => {
 
 // Форматирование отображения опыта работы
 const showExperience = (from, to, no_experience = false) => {
-  no_experience ? 'Без опыта' : '';
+  no_experience ? "Без опыта" : "";
   if (!from && !to && !no_experience) {
-    return '';
+    return "";
   }
   // до ...
   if (to && !from && Number(to) === 1) {
@@ -54,9 +47,9 @@ const showExperience = (from, to, no_experience = false) => {
     return `От ${from} до ${to} лет`;
   }
   if (no_experience) {
-    return 'Без опыта';
+    return "Без опыта";
   }
-  return '';
+  return "";
 };
 
 // Преобразование выбранных опций в массив ID
@@ -72,11 +65,11 @@ const Sorter = (props) => {
   const pathname = usePathname();
   const [forVacancy, setForVacancy] = useState(false);
   const [forResume, setForResume] = useState(false);
-  
+
   // Определение типа страницы (вакансии или резюме)
   useEffect(() => {
-    pathname.includes('vacancies') ? setForVacancy(true) : setForVacancy(false);
-    pathname.includes('resumes') ? setForResume(true) : setForResume(false);
+    pathname.includes("vacancies") ? setForVacancy(true) : setForVacancy(false);
+    pathname.includes("resumes") ? setForResume(true) : setForResume(false);
   }, [pathname]);
 
   const filterData = useSelector((state) => state.filter.filterParams);
@@ -101,63 +94,65 @@ const Sorter = (props) => {
 
   // Настройки фильтров в зависимости от типа страницы
   const filters = forResume
-    ? ['Зарплата', 'График', 'Формат', 'Образование']
-    : ['Зарплата', 'Опыт', 'Формат'];
+    ? ["Зарплата", "График", "Формат", "Образование"]
+    : ["Зарплата", "Опыт", "Формат"];
 
   // Варианты сортировки для разных страниц
   const sortingOptions = forResume
     ? [
-        { label: 'По дате', value: 'date' },
-        { label: 'По убыванию зарплаты', value: 'salaryDesc' },
-        { label: 'По возрастанию зарплаты', value: 'salaryAsc' },
-        { label: 'По убыванию опыта', value: 'experienceDesc' },
-        { label: 'По возрастанию опыта', value: 'experienceAsc' },
+        { label: "По дате", value: "date" },
+        { label: "По убыванию зарплаты", value: "salaryDesc" },
+        { label: "По возрастанию зарплаты", value: "salaryAsc" },
+        { label: "По убыванию опыта", value: "experienceDesc" },
+        { label: "По возрастанию опыта", value: "experienceAsc" },
       ]
     : [
-        { label: 'По дате', value: 'date' },
-        { label: 'По убыванию зарплаты', value: 'salaryDesc' },
-        { label: 'По возрастанию зарплаты', value: 'salaryAsc' },
+        { label: "По дате", value: "date" },
+        { label: "По убыванию зарплаты", value: "salaryDesc" },
+        { label: "По возрастанию зарплаты", value: "salaryAsc" },
       ];
 
   // Опции для фильтров
   const scheduleOptions = [
-    'Полный день',
-    'Гибкий график',
-    'Удаленная работа',
-    'Сменный график',
-    'Вахта',
+    "Полный день",
+    "Гибкий график",
+    "Удаленная работа",
+    "Сменный график",
+    "Вахта",
   ];
 
   const formatOptions = [
-    'Полная занятость',
-    'Частичная занятость',
-    'Стажировка',
-    'Проектная работа',
+    "Полная занятость",
+    "Частичная занятость",
+    "Стажировка",
+    "Проектная работа",
   ];
 
   const educationOptions = [
-    'Среднее',
-    'Средне специальное',
-    'Высшее',
-    'Не требуется',
+    "Среднее",
+    "Средне специальное",
+    "Высшее",
+    "Не требуется",
   ];
 
   // Состояние компонента
   const [selectedFilters, setSelectedFilters] = useState({
-    salaryFrom: filterData.salary_from || '',
-    experienceFrom: filterData.experience?.experience_from || '',
-    experienceTo: filterData.experience?.experience_to || '',
-    format: filterData.work_format 
-      ? filterData.work_format.map(id => formatOptions[parseInt(id) - 1]).filter(Boolean)
+    salaryFrom: filterData.salary_from || "",
+    experienceFrom: filterData.experience?.experience_from || "",
+    experienceTo: filterData.experience?.experience_to || "",
+    format: filterData.work_format
+      ? filterData.work_format
+          .map((id) => formatOptions[parseInt(id) - 1])
+          .filter(Boolean)
       : [],
-    schedule: filterData.schedule 
-      ? filterData.schedule.map(id => scheduleOptions[parseInt(id) - 1]).filter(Boolean)
+    schedule: filterData.schedule
+      ? filterData.schedule
+          .map((id) => scheduleOptions[parseInt(id) - 1])
+          .filter(Boolean)
       : [],
-    education: filterData.education 
-      ? [filterData.education]
-      : [],
+    education: filterData.education ? [filterData.education] : [],
   });
-  
+
   const [showFilter, setShowFilter] = useState(null);
   const [showSortMenu, setShowSortMenu] = useState(false);
 
@@ -167,11 +162,11 @@ const Sorter = (props) => {
   // Получение подписи для фильтра
   const getFilterLabel = (filter) => {
     switch (filter) {
-      case 'Зарплата':
+      case "Зарплата":
         return selectedFilters.salaryFrom
           ? `от ${selectedFilters.salaryFrom}`
           : filter;
-      case 'Опыт':
+      case "Опыт":
         if (selectedFilters.experienceFrom || selectedFilters.experienceTo) {
           return showExperience(
             selectedFilters.experienceFrom,
@@ -180,9 +175,9 @@ const Sorter = (props) => {
           );
         }
         return filter;
-      case 'Формат':
-      case 'График':
-      case 'Образование':
+      case "Формат":
+      case "График":
+      case "Образование":
         return filter;
       default:
         return filter;
@@ -192,23 +187,23 @@ const Sorter = (props) => {
   // Проверка активности фильтра
   const isFilterActive = (filter) => {
     switch (filter) {
-      case 'Зарплата':
+      case "Зарплата":
         return !!selectedFilters.salaryFrom;
-      case 'Опыт':
+      case "Опыт":
         return (
           !!selectedFilters.experienceFrom || !!selectedFilters.experienceTo
         );
-      case 'Формат':
+      case "Формат":
         return (
           Array.isArray(selectedFilters.format) &&
           selectedFilters.format.length > 0
         );
-      case 'График':
+      case "График":
         return (
           Array.isArray(selectedFilters.schedule) &&
           selectedFilters.schedule.length > 0
         );
-      case 'Образование':
+      case "Образование":
         return (
           Array.isArray(selectedFilters.education) &&
           selectedFilters.education.length > 0
@@ -220,13 +215,13 @@ const Sorter = (props) => {
 
   // Форматирование зарплаты
   const formatSalary = (value) => {
-    const rawValue = value.replace(/\D/g, '');
-    return rawValue.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    const rawValue = value.replace(/\D/g, "");
+    return rawValue.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
   };
 
   // Обработчики изменений
   const handleSalaryChange = (e) => {
-    let value = e.target.value.replace(/\D/g, '');
+    let value = e.target.value.replace(/\D/g, "");
 
     if (value.length > 6) {
       value = value.slice(0, 6);
@@ -250,21 +245,30 @@ const Sorter = (props) => {
 
   // Парсинг опыта работы
   const parseExperience = (experience) => {
-    if (!experience || experience.toLowerCase() === "нет опыта" || experience === null) {
+    if (
+      !experience ||
+      experience.toLowerCase() === "нет опыта" ||
+      experience === null
+    ) {
       return 0;
     }
-  
+
     const years = experience.match(/(\d+)\s*(года|лет?)/)?.[1] || 0;
     const months = experience.match(/(\d+)\s*месяц/)?.[1] || 0;
-  
+
     return Number(years) + Number(months) / 12;
   };
-  
+
   // Парсинг зарплаты
   const parseSalary = (item) => {
     if ("salary" in item) return item.salary ? Number(item.salary) : 0;
     if ("salary_from" in item && "salary_to" in item) {
-      return (Number(item.salary_from) + Number(item.salary_to)) / 2 || Number(item.salary_from) || Number(item.salary_to) || 0;
+      return (
+        (Number(item.salary_from) + Number(item.salary_to)) / 2 ||
+        Number(item.salary_from) ||
+        Number(item.salary_to) ||
+        0
+      );
     }
     return 0;
   };
@@ -285,9 +289,13 @@ const Sorter = (props) => {
       case "salaryAsc":
         return newData.sort((a, b) => parseSalary(a) - parseSalary(b));
       case "experienceDesc":
-        return newData.sort((a, b) => parseExperience(b.total_exp)- parseExperience(a.total_exp));
+        return newData.sort(
+          (a, b) => parseExperience(b.total_exp) - parseExperience(a.total_exp)
+        );
       case "experienceAsc":
-        return newData.sort((a, b) => parseExperience(a.total_exp) - parseExperience(b.total_exp));
+        return newData.sort(
+          (a, b) => parseExperience(a.total_exp) - parseExperience(b.total_exp)
+        );
       default:
         return newData;
     }
@@ -297,18 +305,19 @@ const Sorter = (props) => {
   useEffect(() => {
     const sortedResumes = sortData(resumes, sortOption);
     if (Array.isArray(sortedResumes)) dispatch(setSortedResumes(sortedResumes));
-  
+
     const sortedVacancies = sortData(vacancies, sortOption);
-    if (Array.isArray(sortedVacancies)) dispatch(setSortedVacancies(sortedVacancies));
+    if (Array.isArray(sortedVacancies))
+      dispatch(setSortedVacancies(sortedVacancies));
   }, [sortOption, resumes, vacancies, dispatch]);
 
   // Обработчик изменения сортировки
   const handleSort = (value) => {
     dispatch(updateSortCriteria(value));
   };
-  
+
   const getSortLabel = () => {
-    return 'Сортировка';
+    return "Сортировка";
   };
 
   // Применение фильтра
@@ -320,53 +329,53 @@ const Sorter = (props) => {
   // Сброс фильтров
   const clearFilters = () => {
     setSelectedFilters({
-      salaryFrom: '',
-      experienceFrom: '',
-      experienceTo: '',
+      salaryFrom: "",
+      experienceFrom: "",
+      experienceTo: "",
       format: [],
       schedule: [],
       education: [],
     });
-    dispatch(updateSortCriteria('date'));
+    dispatch(updateSortCriteria("date"));
     dispatch(
       updateFilterState({
-        page: 'filterParams',
-        key: 'work_format',
+        page: "filterParams",
+        key: "work_format",
         data: [],
       })
     );
     dispatch(
       updateFilterState({
-        page: 'filterParams',
-        key: 'salary_from',
-        data: '',
+        page: "filterParams",
+        key: "salary_from",
+        data: "",
       })
     );
     if (forVacancy) {
       dispatch(
         updateFilterExperienceState({
-          key: 'experience_to',
-          data: '',
+          key: "experience_to",
+          data: "",
         })
       );
       dispatch(
         updateFilterExperienceState({
-          key: 'experience_from',
-          data: '',
+          key: "experience_from",
+          data: "",
         })
       );
     } else {
       dispatch(
         updateFilterState({
-          page: 'filterParams',
-          key: 'education',
-          data: '',
+          page: "filterParams",
+          key: "education",
+          data: "",
         })
       );
       dispatch(
         updateFilterState({
-          page: 'filterParams',
-          key: 'schedule',
+          page: "filterParams",
+          key: "schedule",
           data: [],
         })
       );
@@ -377,12 +386,12 @@ const Sorter = (props) => {
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (
-        event.target.closest('input[type="checkbox"]') || 
-        event.target.closest('label')
+        event.target.closest('input[type="checkbox"]') ||
+        event.target.closest("label")
       ) {
-        return; 
+        return;
       }
-  
+
       if (
         !sortMenuRef.current?.contains(event.target) &&
         !filterRefs.current.some((ref) => ref.current?.contains(event.target))
@@ -391,10 +400,10 @@ const Sorter = (props) => {
         setShowSortMenu(false);
       }
     };
-  
-    document.addEventListener('mousedown', handleClickOutside);
+
+    document.addEventListener("mousedown", handleClickOutside);
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
 
@@ -405,15 +414,15 @@ const Sorter = (props) => {
       selected.length > 0
         ? dispatch(
             updateFilterState({
-              page: 'filterParams',
-              key: 'work_format',
+              page: "filterParams",
+              key: "work_format",
               data: selected,
             })
           )
         : dispatch(
             updateFilterState({
-              page: 'filterParams',
-              key: 'work_format',
+              page: "filterParams",
+              key: "work_format",
               data: [],
             })
           );
@@ -426,15 +435,15 @@ const Sorter = (props) => {
       selected.length > 0
         ? dispatch(
             updateFilterState({
-              page: 'filterParams',
-              key: 'schedule',
+              page: "filterParams",
+              key: "schedule",
               data: selected,
             })
           )
         : dispatch(
             updateFilterState({
-              page: 'filterParams',
-              key: 'schedule',
+              page: "filterParams",
+              key: "schedule",
               data: [],
             })
           );
@@ -442,22 +451,22 @@ const Sorter = (props) => {
     if (selectedFilters.salaryFrom) {
       dispatch(
         updateFilterState({
-          page: 'filterParams',
-          key: 'salary_from',
-          data: selectedFilters.salaryFrom.replace(/\s/g, ''),
+          page: "filterParams",
+          key: "salary_from",
+          data: selectedFilters.salaryFrom.replace(/\s/g, ""),
         })
       );
     }
     if (selectedFilters.experienceFrom || selectedFilters.experienceTo) {
       dispatch(
         updateFilterExperienceState({
-          key: 'experience_from',
+          key: "experience_from",
           data: selectedFilters.experienceFrom,
         })
       );
       dispatch(
         updateFilterExperienceState({
-          key: 'experience_to',
+          key: "experience_to",
           data: selectedFilters.experienceTo,
         })
       );
@@ -465,8 +474,8 @@ const Sorter = (props) => {
     if (selectedFilters.education && selectedFilters.education.length > 0) {
       dispatch(
         updateFilterState({
-          page: 'filterParams',
-          key: 'education',
+          page: "filterParams",
+          key: "education",
           data: selectedFilters.education[0],
         })
       );
@@ -482,7 +491,7 @@ const Sorter = (props) => {
         ? (params.position = filterData.profession)
         : (params.job_title = filterData.profession);
     }
-    if (filterData.city && filterData.city !== 'Любой город') {
+    if (filterData.city && filterData.city !== "Любой город") {
       params.city = filterData.city;
     }
     if (filterData.schedule && filterData.schedule.length > 0) {
@@ -520,7 +529,7 @@ const Sorter = (props) => {
     filterData.experience?.experience_to,
     filterData.work_format,
     forVacancy,
-    dispatch
+    dispatch,
   ]);
 
   // Загрузка данных при изменении фильтров для резюме
@@ -532,7 +541,7 @@ const Sorter = (props) => {
         ? (params.position = filterData.profession)
         : (params.job_title = filterData.profession);
     }
-    if (filterData.city && filterData.city !== 'Любой город') {
+    if (filterData.city && filterData.city !== "Любой город") {
       params.city = filterData.city;
     }
     if (filterData.schedule && filterData.schedule.length > 0) {
@@ -570,16 +579,16 @@ const Sorter = (props) => {
     filterData.education,
     filterData.salary_from,
     forVacancy,
-    dispatch
+    dispatch,
   ]);
 
   const { isMobile } = useResponsiveLayout();
-  
+
   // Рендер мобильной версии
   if (isMobile) {
     return (
-      <SorterForMobile 
-        {...props} 
+      <SorterForMobile
+        {...props}
         count={count}
         sortOption={sortOption}
         handleSort={handleSort}
@@ -610,7 +619,7 @@ const Sorter = (props) => {
                 <button
                   onClick={() => toggleFilter(filter)}
                   className={`${styles.filterButton} ${
-                    isFilterActive(filter) ? styles.active : ''
+                    isFilterActive(filter) ? styles.active : ""
                   }`}
                 >
                   {getFilterLabel(filter)}
@@ -621,26 +630,34 @@ const Sorter = (props) => {
                       className={styles.dropdown}
                       onClick={(e) => e.stopPropagation()}
                     >
-                      {filter === 'Зарплата' && (
+                      {filter === "Зарплата" && (
                         <div className={styles.salaryFilter}>
                           <label className={styles.inputContainer}>
-                            {selectedFilters.salaryFrom ? 'от' : 'от, ₽'}
+                            {selectedFilters.salaryFrom ? "от" : "от, ₽"}
                             <input
                               type="text"
-                              value={selectedFilters.salaryFrom || ''}
+                              value={selectedFilters.salaryFrom || ""}
                               onChange={handleSalaryChange}
                               placeholder=""
                             />
                           </label>
                           <button
                             onClick={() => {
-                              applyFilter('Зарплата', selectedFilters.salaryFrom);
-                              const salary = selectedFilters.salaryFrom.replace(/\s/g, '');
-                              dispatch(updateFilterState({
-                                page: 'filterParams',
-                                key: 'salary_from',
-                                data: salary || ''
-                              }));
+                              applyFilter(
+                                "Зарплата",
+                                selectedFilters.salaryFrom
+                              );
+                              const salary = selectedFilters.salaryFrom.replace(
+                                /\s/g,
+                                ""
+                              );
+                              dispatch(
+                                updateFilterState({
+                                  page: "filterParams",
+                                  key: "salary_from",
+                                  data: salary || "",
+                                })
+                              );
                             }}
                             className={styles.applyButtonSal}
                           >
@@ -648,17 +665,19 @@ const Sorter = (props) => {
                           </button>
                         </div>
                       )}
-                      {filter === 'Опыт' && (
+                      {filter === "Опыт" && (
                         <div className={styles.experienceFilter}>
                           <div className={styles.inputsContainer}>
                             <label className={styles.labelContentExp}>
                               <span className={styles.spanLabelExp}>
-                                {selectedFilters.experienceFrom ? 'от' : 'от, лет'}
+                                {selectedFilters.experienceFrom
+                                  ? "от"
+                                  : "от, лет"}
                               </span>
                               <input
                                 type="number"
                                 placeholder=""
-                                value={selectedFilters.experienceFrom || ''}
+                                value={selectedFilters.experienceFrom || ""}
                                 onChange={(e) => {
                                   const value = parseInt(e.target.value, 10);
                                   if (value >= 0 && value <= 99) {
@@ -674,12 +693,14 @@ const Sorter = (props) => {
                             </label>
                             <label className={styles.labelContentExp}>
                               <span className={styles.spanLabelExp}>
-                                {selectedFilters.experienceTo ? 'до' : 'до, лет'}
+                                {selectedFilters.experienceTo
+                                  ? "до"
+                                  : "до, лет"}
                               </span>
                               <input
                                 type="number"
                                 placeholder=""
-                                value={selectedFilters.experienceTo || ''}
+                                value={selectedFilters.experienceTo || ""}
                                 onChange={(e) => {
                                   const value = parseInt(e.target.value, 10);
                                   if (value >= 0 && value <= 99) {
@@ -696,20 +717,20 @@ const Sorter = (props) => {
                           </div>
                           <button
                             onClick={() => {
-                              applyFilter('experience', {
+                              applyFilter("experience", {
                                 from: selectedFilters.experienceFrom,
                                 to: selectedFilters.experienceTo,
                               });
                               dispatch(
                                 updateFilterExperienceState({
-                                  key: 'experience_from',
-                                  data: selectedFilters.experienceFrom || '',
+                                  key: "experience_from",
+                                  data: selectedFilters.experienceFrom || "",
                                 })
                               );
                               dispatch(
                                 updateFilterExperienceState({
-                                  key: 'experience_to',
-                                  data: selectedFilters.experienceTo || '',
+                                  key: "experience_to",
+                                  data: selectedFilters.experienceTo || "",
                                 })
                               );
                             }}
@@ -721,13 +742,16 @@ const Sorter = (props) => {
                       )}
                     </div>
                     <div
-                      className={styles.dropdown + ' ' + styles.dropdownSelect}
+                      className={styles.dropdown + " " + styles.dropdownSelect}
                       onClick={(e) => e.stopPropagation()}
                     >
-                      {filter === 'Формат' && (
+                      {filter === "Формат" && (
                         <div className={styles.checkboxFilter}>
                           {formatOptions.map((option) => (
-                            <label key={option} className={styles.checkboxLabel}>
+                            <label
+                              key={option}
+                              className={styles.checkboxLabel}
+                            >
                               <input
                                 type="checkbox"
                                 checked={
@@ -752,10 +776,13 @@ const Sorter = (props) => {
                           ))}
                         </div>
                       )}
-                      {filter === 'График' && (
+                      {filter === "График" && (
                         <div className={styles.checkboxFilter}>
                           {scheduleOptions.map((option) => (
-                            <label key={option} className={styles.checkboxLabel}>
+                            <label
+                              key={option}
+                              className={styles.checkboxLabel}
+                            >
                               <input
                                 type="checkbox"
                                 checked={
@@ -780,27 +807,30 @@ const Sorter = (props) => {
                           ))}
                         </div>
                       )}
-                      {filter === 'Образование' && (
+                      {filter === "Образование" && (
                         <div className={styles.checkboxFilter}>
-                              {educationOptions.map((option) => (
-                                  <label key={option} className={styles.checkboxLabel}>
-                                    <input
-                                        type="checkbox"
-                                        checked={
-                                            selectedFilters.education?.includes(option) ||
-                                            false
-                                        }
-                                        onChange={() => {
-                                          setSelectedFilters((prev) => ({
-                                            ...prev,
-                                            education: prev.education?.includes(option)
-                                                ? prev.education.filter(
-                                                    (opt) => opt !== option
-                                                )
-                                                : [...(prev.education || []), option],
-                                          }));
-                                        }}
-                                    />
+                          {educationOptions.map((option) => (
+                            <label
+                              key={option}
+                              className={styles.checkboxLabel}
+                            >
+                              <input
+                                type="checkbox"
+                                checked={
+                                  selectedFilters.education?.includes(option) ||
+                                  false
+                                }
+                                onChange={() => {
+                                  setSelectedFilters((prev) => ({
+                                    ...prev,
+                                    education: prev.education?.includes(option)
+                                      ? prev.education.filter(
+                                          (opt) => opt !== option
+                                        )
+                                      : [...(prev.education || []), option],
+                                  }));
+                                }}
+                              />
                               <span className={styles.checkboxText}>
                                 {option}
                               </span>
@@ -836,7 +866,7 @@ const Sorter = (props) => {
                 className={styles.sortIcon}
               />
             </button>
-          
+
             {showSortMenu && (
               <div className={styles.sortMenu}>
                 {sortingOptions.map((option) => (
@@ -844,7 +874,7 @@ const Sorter = (props) => {
                     key={option.value}
                     onClick={() => handleSort(option.value)}
                     className={`${styles.sortOption} ${
-                      sortOption === option.value ? styles.active : ''
+                      sortOption === option.value ? styles.active : ""
                     }`}
                   >
                     {option.label}
