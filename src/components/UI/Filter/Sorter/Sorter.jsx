@@ -634,7 +634,7 @@ const Sorter = (props) => {
                           </label>
                           <button
                             onClick={() => {
-                              applyFilter('salaryFrom', selectedFilters.salaryFrom);
+                              applyFilter('Зарплата', selectedFilters.salaryFrom);
                               const salary = selectedFilters.salaryFrom.replace(/\s/g, '');
                               dispatch(updateFilterState({
                                 page: 'filterParams',
