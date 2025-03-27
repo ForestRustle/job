@@ -8,54 +8,76 @@
   @include _screenMobile {
     margin: 0;
   }
-  .nav {
-    margin: 32px 0;
-    display: flex;
-    @include flex(row, space-between, center);
-    width: 100%;
-    @include _screenMobile {
-      margin: 32px 0 7px 0;
-      padding: 0 20px;
-    }
+  
+}
+.nav {
+  margin: 32px 0;
+  display: flex;
+  @include flex(row, space-between, center);
+  width: 100%;
+  @include _screenMobile {
+    margin: 32px 0 7px 0;
+    padding: 0 20px;
   }
-  .navBtns {
-    display: flex;
-    width: 100%;
-    max-width: 360px;
-    @include flex(row, space-between, center);
-    .navBtns__add {
-      display: none;
+}
+.navBtns {
+  display: flex;
+  width: 100%;
+  max-width: 360px;
+  @include flex(row, space-between, center);
+  .navBtns__add {
+    display: none;
+    @include _screenMobile {
+      display: flex;
+      // @include flex(row, space-between, center);
+      // all: unset;
+      width: 156px;
+      height: 35px;
+      padding: 12px 24px;
+      border-radius: 10px;
+    }
+    .navBtns__add__link {
       @include _screenMobile {
-        display: flex;
-        // @include flex(row, space-between, center);
-        // all: unset;
-        width: 156px;
-        height: 35px;
-        padding: 12px 24px;
-        border-radius: 10px;
-      }
-      .navBtns__add__link {
-        @include _screenMobile {
-          width: 108px;
-          height: 17px;
-          @include font(14px, $colorText, 400);
-          line-height: 16.8px;
-          text-align: center;
-          text-decoration: none;
-        }
+        width: 108px;
+        height: 17px;
+        @include font(14px, $colorText, 400);
+        line-height: 16.8px;
+        text-align: center;
+        text-decoration: none;
       }
     }
   }
-  .container {
-    display: grid;
-    grid-template-columns: 31.61% 65.8%;
-    gap: 32px;
+}
+.container {
+  display: grid;
+  grid-template-columns: 31.61% 65.8%;
+  gap: 32px;
+  width: 100%;
+  @include _screenMobile {
+    background-color: $colorBackgroundForm;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 5px 20px 40px 20px;
+  }
+}
+
+.container_page {
+  display: grid;
+  grid-template-columns: 31.61% 65.8%;
+  gap: 32px;
+  width: 100%;
+  @include _screenMobile {
+    background-color: $colorBackgroundForm;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.container_vacancies {
+
+  @include _screenMobile {
+    padding: 5px 20px 40px 20px;
+    max-width: 360px;
     width: 100%;
-    @include _screenMobile {
-      background-color: $colorBackgroundForm;
-      grid-template-columns: 1fr;
-      gap: 16px;
-      padding: 5px 20px 40px 20px;
-    }
   }
 }

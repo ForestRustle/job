@@ -3,15 +3,27 @@
 
 
   /* Стиль для контейнера с горизонтальной прокруткой */
+/* Стиль для контейнера с горизонтальной прокруткой */
 .tagScrollContainer {
-    display: flex;
-    overflow-x: auto; /* Включаем горизонтальную прокрутку */
-    gap: 12px; /* Отступ между тегами */
-    -webkit-overflow-scrolling: touch; /* Плавная прокрутка на iOS */
-    scroll-snap-type: x mandatory; /* Опционально: "прилипание" к тегам */
-    touch-action: pan-x; /* Разрешаем только горизонтальную прокрутку */
+  display: flex;
+  overflow-x: auto; /* Включаем горизонтальную прокрутку */
+  gap: 12px; /* Отступ между тегами */
+  -webkit-overflow-scrolling: touch; /* Плавная прокрутка на iOS */
+  scroll-snap-type: x mandatory; /* Опционально: "прилипание" к тегам */
+  touch-action: pan-x; /* Разрешаем только горизонтальную прокрутку */
+
+
+
+  // Стили ТОЛЬКО для мобильных (<= 580px)
+  @include _screenMobile {
+    width: 100vw; // На всю ширину экрана
+    margin-left: -16px; // Компенсируем padding родителя
+    padding-left: 16px; // Чтобы контент не прилипал к краю
+    padding-right: 16px;
+
   }
   
+}
   /* Убираем стандартные скроллбары */
   .tagScrollContainer::-webkit-scrollbar {
     display: none; /* Скрываем полосу прокрутки */
