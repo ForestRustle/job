@@ -70,7 +70,9 @@ const CreateVacancyPage = () => {
     ].some((value) => !value);
     if (!hasEmptyValues) {
       setCompanyInfoOpen(false);
-    } else {
+    }
+
+    else {
       setCompanyInfoOpen(true);
     }
   }, [accountUserData]);
@@ -85,6 +87,7 @@ const CreateVacancyPage = () => {
   };
 
   useEffect(() => {
+
     dispatch(setStep(0));
     setCompanyInfoOpen(true);
     dispatch(cleanForm());
@@ -124,6 +127,7 @@ const CreateVacancyPage = () => {
           handleNext={handleCompanyInfoClose}
         />
       )}
+      
       <ModalFillCompanyInfo
         open={isFillInfoOpen}
         handleClose={() => setFillInfoOpen(false)}
