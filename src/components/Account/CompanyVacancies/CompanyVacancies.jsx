@@ -36,7 +36,6 @@ const CompanyVacancies = (isMobile) => {
     dispatch(setModeStep("Все вакансии"));
     //Получаем массив вакансий из бэка и сохраняем в store 
     dispatch(getVacanciesListForEmployer([]));
-    
   }, []);
   useEffect(() => {
     //Получаем массив вакансий из бэка и сохраняем в store
@@ -56,6 +55,11 @@ const CompanyVacancies = (isMobile) => {
     let moderatedVacancies = vacanciesList.filter(
       (item) => item.is_moderated === true
     );
+    console.log("moderatedVacancies:", moderatedVacancies)
+    console.log("archivedVacancies:", archivedVacancies)
+    console.log("activeVacancies:", activeVacancies)
+    console.log("vacanciesList:", vacanciesList)
+
     dispatch(setModeratedVacancies(moderatedVacancies));
     dispatch(setCurrentVacancies());
   }, [vacanciesList]);

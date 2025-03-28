@@ -241,6 +241,13 @@ const ChatCard = (props) => {
     getReactionStatusChat();
   }, [currentReaction]);
 
+  const cutText = (text) => {
+    if (text.length > 27) {
+      return text.slice(0, 23) + '...';
+    }
+    return text;
+  }
+
   return (
     <div
       className={`${styles.chat} ${
@@ -258,7 +265,7 @@ const ChatCard = (props) => {
         <div className={styles.chat__content__title}>
           <h3 className={styles.chat__content__title__header}>
             {isApplicant
-              ? chat.employer.company_name
+              ? cutText(chat.employer.company_name)
               : `${chat.applicant.first_name} ${chat.applicant.last_name}`}
           </h3>
           <p className={styles.chat__content__title__time}>{lastMessageTime}</p>
