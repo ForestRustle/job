@@ -162,6 +162,7 @@
             margin: 3px;
             box-shadow: 0 0 0 1.5px $colorCheckboxBorder;
             border-radius: 50%;
+            cursor: pointer;
 
             &::before {
               content: '';
