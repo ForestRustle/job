@@ -61,10 +61,31 @@ const filterSlice = createSlice({
   name: 'filter',
   initialState,
   reducers: {
+    // updateFilterState: (state, action) => {
+    //   const { page, key, data } = action.payload;
+    //   if (state[`${page}`][`${key}`] !== undefined) {
+    //     state[`${page}`][`${key}`] = data;
+    //   }
+    // },
     updateFilterState: (state, action) => {
       const { page, key, data } = action.payload;
-      if (state[`${page}`][`${key}`] !== undefined) {
-        state[`${page}`][`${key}`] = data;
+      const keys = key.split('.');
+      let current = state[page];
+      
+      for (let i = 0; i < keys.length - 1; i++) {
+        if (current[keys[i]] === undefined) return;
+        current = current[keys[i]];
+      }
+      
+      if (current[keys[keys.length - 1]] !== undefined) {
+        current[keys[keys.length - 1]] = data;
+      }
+    },
+
+    updateFilterExperienceState: (state, action) => {
+      const { key, data } = action.payload;
+      if (state.filterParams.experience[`${key}`] !== undefined) {
+        state.filterParams.experience[`${key}`] = data;
       }
     },
     updateFilterExperienceState: (state, action) => {
