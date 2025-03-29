@@ -156,12 +156,11 @@
 						width: 18px;
 						height: 18px;
 						display: flex;
-						flex-shrink: 0;
-						margin: 3px;
 						justify-content: center;
 						align-items: center;
-						// border: 1.5px solid rgba(96, 110, 128, 1);
-						box-shadow: 0 0 0 1.5px rgba(96, 110, 128, 1);
+						flex-shrink: 0;
+						margin: 3px;
+						box-shadow: 0 0 0 1.5px $colorCheckboxBorder;
 						border-radius: 50%;
 
 						&::before {
@@ -170,7 +169,7 @@
 							width: 10px;
 							height: 10px;
 							border-radius: 50%;
-							background-color: rgba(92, 117, 206, 1);
+							background-color: $colorMark;
 							border-radius: 50%;
 							box-sizing: border-box;
 						}
@@ -180,7 +179,7 @@
 						}
 
 						&:checked {
-							box-shadow: 0 0 0 1.5px rgba(92, 117, 206, 1);
+							box-shadow: 0 0 0 1.5px $colorCheckboxBorderActive;
 						}
 					}
 				}
