@@ -90,7 +90,6 @@
     }
   }
 
-
   // Секция справа, сортировка
   .rightSection {
     position: relative;
@@ -110,12 +109,12 @@
         font-weight: 400;
         font-size: 16px;
         line-height: 19.2px;
-    
+
         &:hover {
           background-color: #f3f4f6;
         }
       }
-    
+
       .sortMenu {
         position: absolute;
         top: 100%;
@@ -149,40 +148,39 @@
           &:hover {
             background-color: #f3f4f6;
           }
-    
-          &::before {
-            content: '';
-            display: inline-block;
-            width: 24px;
-            height: 24px;
-            padding: 3px;
-            box-sizing: border-box;
-            object-fit: cover;
-            border: 1.5px solid rgba(96, 110, 128, 1);
-            border-radius: 50%;
-            background: none;
-            flex-shrink: 0;
-          }
-    
-          &::after {
-            content: '';
-            display: none;
-            position: absolute;
-            top: 50%;
-            left: 14.7%;
-            transform: translate(-50%, -50%);
-            width: 10px;
-            height: 10px;
-            background-color: rgba(92, 117, 206, 1); 
-            border-radius: 50%;
-          }
 
-          &.active {
-            &::after {
-              display: block; 
-            }
+          input[type='radio'] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: none;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+            margin: 3px;
+            box-shadow: 0 0 0 1.5px $colorCheckboxBorder;
+            border-radius: 50%;
+            cursor: pointer;
+
             &::before {
-              border: 1.5px solid rgba(92, 117, 206, 1);
+              content: '';
+              display: none;
+              width: 10px;
+              height: 10px;
+              border-radius: 50%;
+              background-color: $colorMark;
+              border-radius: 50%;
+              box-sizing: border-box;
+            }
+
+            &:checked::before {
+              display: block;
+            }
+
+            &:checked {
+              box-shadow: 0 0 0 1.5px $colorCheckboxBorderActive;
             }
           }
         }
@@ -191,7 +189,7 @@
   }
 }
 
-// Чекбоксы 
+// Чекбоксы
 .checkboxFilter {
   display: flex;
   flex-direction: column;
@@ -315,16 +313,15 @@
   background-color: rgba(71, 86, 161, 1);
 }
 
-
 /* Стили для фильтра опыта */
 .experienceFilter {
   display: flex;
-  flex-direction: column; 
+  flex-direction: column;
 }
 
 .experienceFilter .inputsContainer {
   display: flex;
-  flex-direction: row; 
+  flex-direction: row;
   gap: 20px;
   align-items: center;
 }
