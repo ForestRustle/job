@@ -32,8 +32,7 @@ import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import FormText from '@/components/UI/Form/FormText/FormText';
-import { linkHrefEmployerAccount } from '@/Links';
-import { updateNavToBackPage } from '@/store/navigationSlice';
+
 import {
   useDivideIntoInputText,
   useDivideIntoParagraphs,
@@ -42,9 +41,7 @@ import {
 const AboutCompany = () => {
   const dispatch = useDispatch();
   const accountUserData = useSelector((state) => state.accountUser.employer);
-  // useEffect(() => {
-  //   dispatch(getEmployerData(useUserId('access_token')));
-  // }, [dispatch]);
+
   const [showNotification, setShowNotification] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [errors, setErrors] = useState({
@@ -258,7 +255,6 @@ const AboutCompany = () => {
       );
     }
   };
-
 
   return (
     <div className={styles.modalContent}>
