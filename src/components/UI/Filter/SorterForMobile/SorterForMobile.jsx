@@ -91,24 +91,24 @@ const SorterForMobile = () => {
     'Высшее', 
     'Не требуется',
   ];
-
+// Формирование списка тегов
   const getFilterTags = () => {
     const tags = [];
-
+// Добавление профессии/должности
     if (filterData.profession) {
       tags.push({ 
         label: `${filterData.profession}`,
         type: 'profession'
       });
     }
-
+// Добавление города/региона
     if (filterData.city && filterData.city !== 'Любой город') {
       tags.push({ 
         label: `${filterData.city}`,
         type: 'city'
       });
     }
-
+// Добавление графика работы
     if (filterData.schedule.length > 0) {
       filterData.schedule.forEach((index) => {
         const scheduleLabel = scheduleOptions[index - 1];
@@ -121,7 +121,7 @@ const SorterForMobile = () => {
         }
       });
     }
-
+// Добавление опыта работы
     const experienceLabel = showExperience(
       filterData.experience.experience_from,
       filterData.experience.experience_to,
@@ -133,14 +133,14 @@ const SorterForMobile = () => {
         type: 'experience'
       });
     }
-
+// Добавление зарплаты
     if (filterData.salary_from) {
       tags.push({ 
         label: `от ${filterData.salary_from} ₽`,
         type: 'salary'
       });
     }
-
+// Добавление формата работы (отдельные теги)
     if (filterData.work_format.length > 0) {
       filterData.work_format.forEach((index) => {
         const formatLabel = formatOptions[index - 1];
@@ -153,7 +153,7 @@ const SorterForMobile = () => {
         }
       });
     }
-
+// Добавление образования
     if (filterData.education) {
       const educationIndex = typeof filterData.education === 'string' || typeof filterData.education === 'number'
         ? parseInt(filterData.education, 10)
@@ -175,9 +175,13 @@ const SorterForMobile = () => {
 
   const tags = getFilterTags();
 
+  const handleScroll = (event) => {
+    const container = event.target; 
+  };
+
   return isMobile ? (
-    <div className={styles.sorterForMobile}>
-      <div className={styles.tagScrollContainer}>
+    <div className={styles.sorterForMobile} >
+      <div className={styles.tagScrollContainer} onScroll={handleScroll}>
         {tags.map((tag, index) => (
           <button
             key={index}

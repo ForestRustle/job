@@ -140,24 +140,11 @@ const Profession = () => {
       });
     }
     // зарплата
-    if (formData.salary !== null) {
-      if (formData.salary !== '') {
-        if (!regexSalary.test(formData.salary)) {
-          newErrors.push({
-            id: 'salary',
-            text: errorSymbol,
-          });
-        }
-        if (
-          parseInt(formData.salary) > 2147483647 ||
-          formData.salary.length > 10
-        ) {
-          newErrors.push({
-            id: 'salary',
-            text: errorMaxSymbols(10),
-          });
-        }
-      }
+       // Валидация зарплаты
+    if (formData.salary && !regexSalary.test(formData.salary)) {
+      newErrors.push({ id: 'salary', text: errorSymbol });
+    } else if (parseInt(formData.salary) > 2147483647) {
+      newErrors.push({ id: 'salary', text: errorMaxSymbols(10) });
     }
 
     setErrors(newErrors);
@@ -187,6 +174,7 @@ const Profession = () => {
       : '';
   };
 
+
   return (
     <div className={styles.form__page1}>
       <div className={styles.input}>
@@ -209,22 +197,19 @@ const Profession = () => {
         </div>
         <div className={styles.inputWrapper}>
           <FormInput
-            limit="от"
-            id="salary"
-            label="Заработная плата"
-            type="number"
-            pattern={regexSalary}
+            type="textsalary"
             inputName="salary"
             value={formData.salary}
             onChange={handleInputChange}
+            label="Зарплата"
+            placeholder="Введите сумму"
             className={getErrorClass('salary')}
           />
-          {errors.find((error) => error.id === 'salary') && (
-            <ErrorMessage
-              text={errors.find((error) => error.id === 'salary').text}
-            />
+          {errors.find(e => e.id === 'salary') && (
+            <ErrorMessage text={errors.find(e => e.id === 'salary').text} />
           )}
         </div>
+
         <div className={styles.checkbox}>
           <FormCheckbox
             label="График работы"
