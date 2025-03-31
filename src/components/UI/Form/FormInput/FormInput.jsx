@@ -136,9 +136,12 @@ function FormInput({
 
       let formattedValue = '';
       if (inputValue.length > 0) formattedValue += `${inputValue.slice(0, 2)}`;
-      if (inputValue.length >= 3) formattedValue += ` ${inputValue.slice(2, 4)}`;
-      if (inputValue.length >= 5) formattedValue += ` ${inputValue.slice(4, 10)}`;
-      if (inputValue.length >= 11) formattedValue += ` (${inputValue.slice(10, 12)}`;
+      if (inputValue.length >= 3)
+        formattedValue += ` ${inputValue.slice(2, 4)}`;
+      if (inputValue.length >= 5)
+        formattedValue += ` ${inputValue.slice(4, 10)}`;
+      if (inputValue.length >= 11)
+        formattedValue += ` (${inputValue.slice(10, 12)}`;
       if (inputValue.length >= 12) formattedValue += `)`;
 
       newValue = formattedValue;
@@ -228,7 +231,7 @@ function FormInput({
     onBlur: handleBlur,
     maxLength: type === 'tel' ? 18 : undefined,
     onKeyDown: handleKeyDown,
-    inputMode: (type === 'number' || type === 'textsalary') ? 'numeric' : undefined,
+    inputMode: (type === 'number' || type === 'textsalary')
   };
 
   useEffect(() => {
@@ -280,6 +283,8 @@ function FormInput({
             onKeyPress={(type === 'number' || type === 'textsalary') ? handleKeyPress : undefined}
             onPaste={(type === 'number' || type === 'textsalary') ? handlePaste : undefined}
             onInput={(type === 'number' || type === 'textsalary') ? handleInput : undefined}
+            inputMode={type === 'number' ? 'numeric' : undefined}
+            pattern={type === 'number' ? '[0-9]*' : undefined}
             className={`${inputProps.className} ${styles.inputCustom} ${
               forFilter && inputName.includes('experience') && styles.experience
             } ${
@@ -304,6 +309,8 @@ function FormInput({
             onKeyPress={(type === 'number' || type === 'textsalary') ? handleKeyPress : undefined}
             onPaste={(type === 'number' || type === 'textsalary') ? handlePaste : undefined}
             onInput={(type === 'number' || type === 'textsalary') ? handleInput : undefined}
+            inputMode={type === 'number' ? 'numeric' : undefined}
+            pattern={type === 'number' ? '[0-9]*' : undefined}
             className={`${inputProps.className} ${
               forModalSign && styles.inputModal
             }`}

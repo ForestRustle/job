@@ -200,8 +200,9 @@ const Profession = () => {
             type="textsalary"
             inputName="salary"
             value={formData.salary}
+            pattern={regexSalary}
             onChange={handleInputChange}
-            label="Зарплата"
+            label="Заработная плата"
             placeholder="Введите сумму"
             className={getErrorClass('salary')}
           />
