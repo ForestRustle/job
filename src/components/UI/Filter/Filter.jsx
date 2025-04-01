@@ -616,6 +616,7 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
                 onSelect={handleExperienceSelect}
               />
             )}
+            
           </div>
         ) : null}
       </div>
