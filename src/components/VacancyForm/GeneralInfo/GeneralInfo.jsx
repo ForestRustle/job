@@ -524,7 +524,7 @@ const GeneralInfo = ({ id_vacancy }) => {
               <FormInput
                 limit="от"
                 id="salary_from"
-                type="number"
+                type="textsalary"
                 inputName="salary_from"
                 value={formData.salary_from}
                 onChange={handleInputChange}
@@ -536,7 +536,7 @@ const GeneralInfo = ({ id_vacancy }) => {
               <FormInput
                 // limit="до"
                 id="salary"
-                type="number"
+                type="textsalary"
                 inputName="salary_to"
                 placeholder="до, &#x20bd;"
                 // placeholder=", &#x20bd;"

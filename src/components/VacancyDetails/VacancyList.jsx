@@ -7,6 +7,7 @@ import {
 } from "@/store/API/vacanciesSlice";
 import { setIsPatch } from "@/store/CompanyVacanciesSlice";
 import Link from "next/link";
+import { useState } from "react";
 import { useDispatch } from "react-redux";
 
 const VacancyList = ({
@@ -76,6 +77,7 @@ const VacancyList = ({
       )}`;
     }
   };
+
 
   return (
     <div className={styles.vacancyList}>

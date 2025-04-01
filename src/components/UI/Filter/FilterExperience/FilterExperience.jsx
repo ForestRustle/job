@@ -284,6 +284,7 @@ const FilterExperience = ({ currentExperience, onSelect }) => {
         onChange={(value) => handleCheckboxChange('no_experience', value)}
         selectedValues={checkboxValue.no_experience}
       />
+      
     </div>
   );
 };

@@ -1,8 +1,9 @@
-// добавление пробелов в числах 
+// //добавление пробелов в числах 
 export const formatNumWithSpaces = (num) => {
     if (typeof num !== "number") return num;
     return num.toLocaleString("en-US").replace(/,/g, " ");
 };
+//
 
 // функция для обратного преобразования
 export const removeNumSpaces = (str) => {

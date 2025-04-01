@@ -105,6 +105,7 @@ const FilterForMobile = ({ forVacancy, forResume }) => {
                 forVacancy ? linkHrefVacanciesFilter : linkHrefResumesFilter
               }
               onClick={handleSearch}
+              
             >
               <img
                 src={
@@ -116,7 +117,7 @@ const FilterForMobile = ({ forVacancy, forResume }) => {
               />
             </Link>
           </button>
-
+          
           {formData.profession.length > 0 ? (
             <button
               className={styles.cleanInput}
@@ -158,6 +159,7 @@ const FilterForMobile = ({ forVacancy, forResume }) => {
               onSelect={handleProfessionSelect}
             />
           </div>
+          
         )}
       </div>
       <button
@@ -169,6 +171,7 @@ const FilterForMobile = ({ forVacancy, forResume }) => {
       >
         <img src="/images/search/filter.svg" alt="Filter" />
       </button>
+      
     </div>
   );
 };

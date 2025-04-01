@@ -8,7 +8,7 @@ import { parseText } from "@/hooks/useDivideIntoParagraphs";
 const VacancyDetails = ({ vacancy }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const currentVacancy = useSelector((state) => state.vacancies.vacancy);
-  console.log(currentVacancy);
+  //console.log(currentVacancy);
   if (!vacancy) return null;
   const handleOpenModal = () => {
     setIsModalOpen(true);
@@ -28,7 +28,7 @@ const VacancyDetails = ({ vacancy }) => {
     }
     return "Опыт не указан";
   };
-  console.log(vacancy);
+
   return (
     <section className={styles.vacancyDetails}>
       <div className={styles.vacancyTitle}>
@@ -95,7 +95,9 @@ const VacancyDetails = ({ vacancy }) => {
           <div className={styles.section_header}>
             <h3>Требования</h3>
           </div>
-          {parseText(vacancy.qualification_requirements)}
+          <div className={styles.section_text}>
+            {parseText(vacancy.qualification_requirements)}
+          </div>
         </>
       )}
 
@@ -104,7 +106,9 @@ const VacancyDetails = ({ vacancy }) => {
           <div className={styles.section_header}>
             <h3>Обязанности</h3>
           </div>
-          {parseText(vacancy.responsibilities)}
+          <div className={styles.section_text}>
+            {parseText(vacancy.responsibilities)}
+          </div>
           {/* <ul className={styles.ul_list}>
             {vacancy.responsibilities.split("\n").map((resp, index) => (
               <li key={index}>{parseText(resp.trim())}</li>
@@ -118,7 +122,9 @@ const VacancyDetails = ({ vacancy }) => {
           <div className={styles.section_header}>
             <h3>Условия</h3>
           </div>
-          {parseText(vacancy.conditions)}
+          <div className={styles.section_text}>
+            {parseText(vacancy.conditions)}
+          </div>
           {/* <ul className={styles.ul_list}>
             {vacancy.conditions.split("\n").map((cond, index) => (
               <li key={index}>{parseText(cond.trim())}</li>

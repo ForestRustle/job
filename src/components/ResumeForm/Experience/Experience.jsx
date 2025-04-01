@@ -15,13 +15,12 @@ import {
   patchResumeExperience,
   postResumeExperience,
 } from '@/store/API/resumeSlice';
-import { useDivideIntoInputText, useDivideIntoParagraphs } from '@/hooks/useDivideIntoParagraphs';
+import { useDivideIntoParagraphs } from '@/hooks/useDivideIntoParagraphs';
 
 const Experience = () => {
   const dispatch = useDispatch();
 
   const resumeStoreData = useSelector((state) => state.resume.resume);
-  // const resumeStoreData = useSelector((state) => state.resumeData.page3);
 
   const [formData, setFormData] = useState({
     id: resumeStoreData.id || null,
@@ -42,14 +41,7 @@ const Experience = () => {
       },
     ],
   });
-  // bp-pf 'njuj yt hf,jnftn ьфз
-  // useEffect(() => {
-  //   setFormData((prevFormData) => ({
-  //     ...prevFormData,
-  //     experience: resumeStoreData.experience,
-  //   }));
-  // }, [resumeStoreData]);
-  // const workPlace = useSelector(({ workPlace }) => workPlace);
+
   const [disabled, setDisabled] = useState(false);
   const [errors, setErrors] = useState([]);
   const [periodErrors, setPeriodErrors] = useState({
@@ -122,7 +114,6 @@ const Experience = () => {
     dispatch(addExperience());
   };
   const handleDeleteWorkPlace = (count, id) => {
-    // dispatch(deleteWorkPlace(count));
     dispatch(deleteExperience(count));
     if (id !== null && id !== '') {
       dispatch(deleteResumeExperience(id));
@@ -293,7 +284,7 @@ const Experience = () => {
     // return true;
     const isValid = validateForm();
     if (isValid) {
-      resumeStoreData.experience.forEach((item, index) => {
+      resumeStoreData.experience.forEach((item) => {
         let fetchData = {
           responsibility: useDivideIntoParagraphs(item.responsibility),
           achievements: useDivideIntoParagraphs(item.achievements),
@@ -344,43 +335,16 @@ const Experience = () => {
           )}
         </div>
 
-        {/* {workPlace.workCounts.map((item, index) => (
-          <WorkPlaceItem
-            key={index}
-            count={index}
-            disabled={disabled}
-            multiply={workPlace.multiply}
-            formData={formData}
-            setFormData={setFormData}
-            errors={errors}
-            setErrors={setErrors}
-            periodErrors={periodErrors}
-            setPeriodErrors={setPeriodErrors}
-          />
-        ))} */}
-        {formData.experience.map((item, index) => (
+        {formData.experience.map((_, index) => (
           <WorkPlaceItem
             key={index}
             count={index}
             disabled={disabled}
             multiply={formData.experience.length > 1}
-            // formData={formData}
-            // setFormData={setFormData}
             errors={errors}
             setErrors={setErrors}
             periodErrors={periodErrors}
             setPeriodErrors={setPeriodErrors}
-            // id={item.id}
-            // responsibility={item.responsibility}
-            // achievements={item.achievements}
-            // start_month={item.start_month}
-            // start_year={item.start_year}
-            // end_month={item.end_month}
-            // end_year={item.end_year}
-            // to_date={item.to_date}
-            // company_name={item.company_name}
-            // profession={item.profession}
-            // resume={formData.id}
             handleDelete={handleDeleteWorkPlace}
           />
         ))}

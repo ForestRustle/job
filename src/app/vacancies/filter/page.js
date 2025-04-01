@@ -105,9 +105,11 @@ export default function FilterVacancy() {
                       [...Array(n)].map((_, index) => (
                         <VacansyCardSkeleton key={index} />
                       ))
+                      
                     ) : (
                       <>
                         {data.length > 0 ? (
+                          
                           data.map((item, index) => {
                             return (
                               <EmployerCard
@@ -116,6 +118,7 @@ export default function FilterVacancy() {
                                 item={item}
                                 onOptionClick={() => setAsideVisible(false)}
                               />
+                              
                             );
                           })
                         ) : (

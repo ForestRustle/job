@@ -9,21 +9,32 @@ import {
   getVacancyForEmployer,
 } from "@/store/API/vacanciesSlice";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useEffect, useMemo, useState } from "react";
+import { shallowEqual, useDispatch, useSelector } from "react-redux";
 import styles from "./page.module.scss";
 import useResponsiveLayout from "@/hooks/useResponsiveLayout";
 import BackButton from "@/components/UI/BackButton/BackButton";
 import VacancyDetailSkeleton from "@/components/VacancyDetails/Skeletones/VacancyDetailsSkeletones";
 import VacancyListSkeleton from "@/components/VacancyDetails/Skeletones/VacancyListSkeletones";
 
+
 const VacancyPage = () => {
   const dispatch = useDispatch();
+  // const isLoading = useSelector((state) => state.vacancies.isLoading);
+  // const vacanciesList = useSelector((state) =>
+  //   state.vacancies.vacanciesList.filter((item) => item.is_active === true)
+  // );
+
   const isLoading = useSelector((state) => state.vacancies.isLoading);
-  const vacanciesList = useSelector((state) =>
-    state.vacancies.vacanciesList.filter((item) => item.is_active === true)
-  );
   const isPatch = useSelector((state) => state.companyVacancies.isPatch);
+  const vacanciesList = useSelector((state) => state.vacancies.vacanciesList, shallowEqual);
+
+  const filteredVacancies = useMemo(() => {
+    return vacanciesList.filter((item) => item.is_active === true);
+  }, [vacanciesList]);
+    
+  // const isPatch = useSelector((state) => state.companyVacancies.isPatch);
+
   const [selectedVacancy, setSelectedVacancy] = useState(null);
 
   const { isMobile, isAsideVisible, setAsideVisible } = useResponsiveLayout();
@@ -53,10 +64,24 @@ const VacancyPage = () => {
     dispatch(getVacanciesListForEmployer());
   }, [isPatch]);
 
+
   const handleVacancySelect = (vacancy) => {
-    setSelectedVacancy(vacancy);
-    // setAsideVisible(false);
+    if (vacancy.id !== selectedVacancy?.id) {
+      setSelectedVacancy(vacancy);
+      localStorage.setItem("selectedVacancyId", vacancy.id);
+    }
   };
+  useEffect(() => {
+    const id = localStorage.getItem("selectedVacancyId");
+  
+    if (id && vacanciesList.length > 0) {
+      // Ищем вакансию по id из localStorage
+      const vacancy = vacanciesList.find((v) => v.id.toString() === id);
+      if (vacancy && vacancy.id !== selectedVacancy?.id) {
+        setSelectedVacancy(vacancy); 
+      }
+    }
+  }, [vacanciesList, selectedVacancy?.id]);
 
   return (
     <main className={styles.main}>

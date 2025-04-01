@@ -220,7 +220,8 @@
 .windows_min {
   width: 100%;
   max-width: 438px;
-  z-index: 150;
+  //тут был стиль
+
 }
 .errorInput {
   border-color: $colorInputBorderError !important;
