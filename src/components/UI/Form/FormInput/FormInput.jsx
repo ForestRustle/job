@@ -33,7 +33,7 @@ function FormInput({
   const handleKeyPress = (e) => {
     if (
       !/[0-9]/.test(e.key) &&
-      e.key !== 'Backspace' &&
+      e.key !== 'Backspace' && 
       e.key !== 'Delete' &&
       e.key !== 'ArrowLeft' &&
       e.key !== 'ArrowRight'
@@ -67,7 +67,6 @@ function FormInput({
         newValue = newValue.replace(/\s{2,}/g, ' ');
       }
     } else {
-      const trimmedValue = newValue.trim();
       if (trimmedValue === '') {
         newValue = newValue.trim();
       }
@@ -75,6 +74,7 @@ function FormInput({
         newValue = newValue.slice(1);
       }
     }
+
     if (type === 'number') {
       if (newValue.length > 0 && !/[0-9]/.test(newValue[newValue.length - 1])) {
         newValue = newValue.slice(0, -1);
@@ -95,12 +95,13 @@ function FormInput({
       }
     }
 
-    if (trimmedValue === '') {
-      newValue = newValue.trim();
+    // Обработка для типа textsalary
+    if (type === 'textsalary') {
+      const nums = newValue.replace(/\D/g, '');
+      // Форматирование с пробелами 
+      newValue = nums === '' ? '' : nums.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
     }
-    if (newValue.startsWith(' ')) {
-      newValue = newValue.slice(1);
-    }
+
     if (type === 'text') {
       if (newValue.length > 0) {
         newValue = newValue.replace(/\s{2,}/g, ' ');
@@ -153,7 +154,7 @@ function FormInput({
       onChange({
         target: {
           name: inputName,
-          value: newValue,
+          value: type === 'textsalary' ? newValue.replace(/\s/g, '') : newValue,
         },
       });
     }
@@ -188,6 +189,7 @@ function FormInput({
       e.preventDefault();
     }
   };
+
   const handleKeyDown = (e) => {
     if (e.key === 'Enter') {
       e.preventDefault();
@@ -208,13 +210,13 @@ function FormInput({
   const inputProps = {
     className: isClean
       ? `${styles.input} ${styles.padding} ${className} ${
-          type === 'number' && styles.number_input
+          (type === 'number' || type === 'textsalary') && styles.number_input
         }`
       : `${styles.input} ${className} ${
-          type === 'number' && styles.number_input
+          (type === 'number' || type === 'textsalary') && styles.number_input
         }`,
     id,
-    type: type === 'tel' ? 'tel' : type,
+    type: type === 'tel' ? 'tel' : type === 'textsalary' ? 'text' : type,
     name: inputName,
     max,
     min,
@@ -229,7 +231,9 @@ function FormInput({
     onBlur: handleBlur,
     maxLength: type === 'tel' ? 18 : undefined,
     onKeyDown: handleKeyDown,
+    inputMode: (type === 'number' || type === 'textsalary')
   };
+
   useEffect(() => {
     if (disabled && inputName !== 'email' && inputName !== 'tux_number') {
       setInputValue('');
@@ -276,9 +280,9 @@ function FormInput({
         <div className={styles.container}>
           <input
             {...inputProps}
-            onKeyPress={type === 'number' ? handleKeyPress : undefined}
-            onPaste={type === 'number' ? handlePaste : undefined}
-            onInput={type === 'number' ? handleInput : undefined}
+            onKeyPress={(type === 'number' || type === 'textsalary') ? handleKeyPress : undefined}
+            onPaste={(type === 'number' || type === 'textsalary') ? handlePaste : undefined}
+            onInput={(type === 'number' || type === 'textsalary') ? handleInput : undefined}
             inputMode={type === 'number' ? 'numeric' : undefined}
             pattern={type === 'number' ? '[0-9]*' : undefined}
             className={`${inputProps.className} ${styles.inputCustom} ${
@@ -302,12 +306,12 @@ function FormInput({
         <div className={styles.container}>
           <input
             {...inputProps}
-            onKeyPress={type === 'number' ? handleKeyPress : undefined}
-            onPaste={type === 'number' ? handlePaste : undefined}
-            onInput={type === 'number' ? handleInput : undefined}
+            onKeyPress={(type === 'number' || type === 'textsalary') ? handleKeyPress : undefined}
+            onPaste={(type === 'number' || type === 'textsalary') ? handlePaste : undefined}
+            onInput={(type === 'number' || type === 'textsalary') ? handleInput : undefined}
             inputMode={type === 'number' ? 'numeric' : undefined}
             pattern={type === 'number' ? '[0-9]*' : undefined}
-            className={`${inputProps.className}  ${
+            className={`${inputProps.className} ${
               forModalSign && styles.inputModal
             }`}
           />

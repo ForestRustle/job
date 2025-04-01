@@ -54,6 +54,7 @@
     font-family: $font;
     font-weight: 400;
     font-size: 14px;
+    margin-top: 20px;
   }
   
   .tagButton:hover {
@@ -65,3 +66,26 @@
     height: 32px;
     cursor: pointer;
   }
+.resultsHeader {
+  justify-content: space-between;
+  align-items: center;
+  display: flex;
+  width: 320px;
+  height: 40px;
+}
+.resultsCount {
+  width: 240px;
+  height: 19px;
+}
+.count {
+  font-weight: 500;
+    font-size: 16px;
+}
+.sortControl {
+  display: flex;
+  width: 64px;
+  height: 40px;
+  justify-content: center;
+  align-items: center;
+}
+

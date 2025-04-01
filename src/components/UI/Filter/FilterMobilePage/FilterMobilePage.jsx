@@ -346,6 +346,7 @@ const FilterMobilePage = () => {
       </div>
 
       <div className={styles.filterContent}>
+     
         <div className={styles.sectionWrap}>
           <FilterSectionMobile
             label={forVacancy ? 'Профессия' : 'Должность сотрудника'}
@@ -454,7 +455,7 @@ const FilterMobilePage = () => {
             <FormInput
               limit={filterFormData.salary_from.length > 0 ? 'от' : 'от, ₽'}
               id="salary_from"
-              type="number"
+              type="textsalary"
               forFilter={true}
               pattern={regexSalary}
               inputName="salary_from"
