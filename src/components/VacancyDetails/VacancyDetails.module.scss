@@ -6,7 +6,7 @@
   flex-direction: column;
   justify-content: flex-start;
   padding: 32px;
-  width: 710;
+  // width: 710px;
   height: fit-content;
   border-radius: 10px;
   background-color: $colorBackgroundForm;
@@ -52,6 +52,7 @@
     }
     p {
       margin: 0 4px;
+      word-wrap: break-word;
     }
   }
   h2 {
@@ -70,6 +71,7 @@
     font-weight: 400;
     text-align: left;
     margin: 20px 0;
+    word-break: break-all;
     @include _screenMobile {
       font-size: 16px;
       margin: 10px 0;
@@ -90,6 +92,10 @@
       font-size: 20px;
       font-weight: 600;
       white-space: nowrap;
+    }
+
+    div {
+      word-break: break-all;
     }
 
     &::after {
@@ -191,4 +197,8 @@
     padding: 11px;
     cursor: pointer;
   }
+}
+
+.section_text {
+  word-break: break-all;
 }
