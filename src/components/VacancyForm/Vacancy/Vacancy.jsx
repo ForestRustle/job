@@ -5,12 +5,9 @@ import { useEffect } from 'react';
 import FormButton from '@/components/UI/Form/FormButton/FormButton';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 import styles from './Vacancy.module.scss';
-import { regexLetterNumberSymbol, regexProfessionEducationWork } from '@/regex';
+import { regexLetterNumberSymbol } from '@/regex';
 import { errorMaxSymbols, errorMinSymbols, errorSymbol } from '@/error';
-import {
-  getVacancyForEmployer,
-  updateVacancyKey,
-} from '@/store/API/vacanciesSlice';
+import { updateVacancyKey } from '@/store/API/vacanciesSlice';
 import {
   useDivideIntoInputText,
   useDivideIntoParagraphs,
@@ -18,10 +15,7 @@ import {
 
 const Vacancy = ({ id_vacancy }) => {
   const dispatch = useDispatch();
-  // useEffect(() => {
-  //   dispatch(getVacancyForEmployer(id_vacancy));
-  // }, [dispatch]);
-  // const vacancyData = useSelector((state) => state.vacancyData.page1);
+
   const vacancyData = useSelector((state) => state.vacancies.vacancy);
   const [errors, setErrors] = useState([]);
   // Локальное состояние для полей ввода
