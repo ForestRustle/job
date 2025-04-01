@@ -17,6 +17,8 @@ import {
   setSortedResumes,
 } from '@/store/sortSlice';
 
+
+
 // Функция для склонения слова "вакансия" по числам
 const getDeclension = (count, isVacancy) => {
   if (isVacancy) {
