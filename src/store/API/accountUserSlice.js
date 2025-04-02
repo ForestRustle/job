@@ -260,67 +260,7 @@ export const patchEmployerData = createAsyncThunk(
     }
   }
 );
-// export const patchEmployerData = createAsyncThunk(
-//   'accountUser/patchEmployerData',
-//   async ({ user_id, data }, thunkAPI) => {
-//     try {
-//       const unformattedTaxNumber = useUnformateTaxNumber(data.tux_number);
-//       const sendData =
-//         data.logo === null
-//           ? {
-//               company_name: data.company_name,
-//               tux_number: unformattedTaxNumber,
-//               legal_address: data.legal_address,
-//               logo: data.logo,
-//               url: data.url,
-//               description: data.description,
-//               user: {
-//                 email: data.user.email,
-//                 phone: data.user.phone,
-//               },
-//             }
-//           : {
-//               company_name: data.company_name,
-//               tux_number: unformattedTaxNumber,
-//               legal_address: data.legal_address,
-//               url: data.url,
-//               description: data.description,
-//               user: {
-//                 email: data.user.email,
-//                 phone: data.user.phone,
-//               },
-//             };
-//       const response = await fetch(`${path}/employer/${user_id}/`, {
-//         method: 'PATCH',
-//         headers: {
-//           'Content-Type': 'application/json',
-//           Authorization: `Bearer ${useCookie('access_token')}`,
-//         },
-//         body: JSON.stringify(sendData),
-//       });
-//       console.log('Response status:', response.status);
 
-//       if (!response.ok) {
-//         const errorText = await response.text();
-//         const errorObject = JSON.parse(errorText);
-//         console.log('Error response:', errorObject);
-//         return thunkAPI.rejectWithValue(errorObject);
-//       }
-//       const employerData = await response.json();
-//       if (employerData.tux_number) {
-//         employerData.tux_number = useFormateTaxNumber(employerData.tux_number);
-//       }
-//       if (employerData.user.phone) {
-//         employerData.user.phone = useFormatePhone(employerData.user.phone);
-//       }
-//       console.log(response, employerData);
-//       return employerData;
-//     } catch (error) {
-//       console.error('Get data error:', error);
-//       return thunkAPI.rejectWithValue({ message: error.message });
-//     }
-//   }
-// );
 export const patchEmployerLogo = createAsyncThunk(
   'accountUser/patchEmployerLogo',
   async ({ user_id, data }, thunkAPI) => {
