@@ -32,6 +32,7 @@ export default function SearchResume() {
   const goBack = () => {
     setAsideVisible(true);
   };
+  console.log("SEARCH RESUME")
   useEffect(() => {
     dispatch(getResumeList({}));
     dispatch(getReactionList());
@@ -45,6 +46,8 @@ export default function SearchResume() {
   //     // dispatch(getResumeDetailById(currentCardId));
   //   }
   // }, [useCookie('user_mode'), employerData]);
+
+  console.log("RESUME LIST", resumeList)
 
   const currentCardId = useSelector((state) => state.resumeCard.currentId);
 

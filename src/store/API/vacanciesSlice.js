@@ -125,6 +125,7 @@ export const getVacancyForApplicant = createAsyncThunk(
     if (!validateTokenSecurity()) {
       return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
     }
+    
 
     try {
       const response = await fetch(

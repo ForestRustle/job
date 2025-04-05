@@ -27,7 +27,7 @@ export const errorUserAge = `Вам меньше 16 лет`;
 export const errorChoice = `Значение не выбрано`;
 export const errorUrlFormat = `Введите ссылку в формате URL`;
 export const errorTaxNumberFormat =
-  'Некорретно введен налоговый номер (10-12 цифр)';
+  'Некорректно введен налоговый номер (10-12 цифр)';
 export const errorMaxSalary = (amount) => {
   return `Максимальное значение поля ${amount}`;
 };
