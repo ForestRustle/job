@@ -20,6 +20,9 @@ export default function ApplicantAccount() {
     dispatch(getApplicantData(useUserId('access_token')));
   }, [dispatch]);
 
+
+
+
   const { isAsideVisible, setAsideVisible, isMobile } = useResponsiveLayout();
   const [currentStepTitle, setCurrentStepTitle] = useState('');
 

@@ -111,7 +111,7 @@ const VacancyList = ({
             </div>
           </div>
           <p className={styles.vacancy__salary}>
-            {vacancy.salary_from.toLocaleString()} ₽
+            {vacancy.salary_from ? vacancy.salary_from.toLocaleString() : "ЗП не указана"} ₽
           </p>
           <div className={styles.vacancy__footer}>
             <p className={styles.vacancy__footer__txt}>{publicationStatus(vacancy)} </p>

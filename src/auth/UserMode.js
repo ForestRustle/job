@@ -24,6 +24,8 @@ const UserMode = () => {
   const keys = useSelector((state) => {
     return state.autorizationAndRegistration.keys;
   });
+
+  console.log("UserMode" )
   const dispatch = useDispatch();
 
   const [user_id, setUserId] = useState(useUserId('access_token'));
@@ -77,9 +79,9 @@ const UserMode = () => {
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    if (!user_id) {
-      return;
-    }
+
+    if (!user_id || !userData.applicant.user.email) return; 
+    
     dispatch(getApplicantData(user_id));
     dispatch(getEmployerData(user_id));
 

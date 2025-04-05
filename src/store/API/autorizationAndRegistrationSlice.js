@@ -40,7 +40,7 @@ export const postEmployerData = createAsyncThunk(
   async (data, thunkAPI) => {
     try {
       const unformattedTaxNumber = useUnformateTaxNumber(data.tux_number);
-      console.log(data, unformattedTaxNumber);
+      console.log("DATA", data, unformattedTaxNumber);
       const response = await fetch(`${path}/registration/employer/`, {
         method: 'POST',
         headers: {
