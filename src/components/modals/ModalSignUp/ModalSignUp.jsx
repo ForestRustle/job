@@ -158,28 +158,46 @@ const ModalSignUp = ({ open }) => {
 
 
 
-  // const [prevEmail, setPrevEmail] = useState(""); // для отслеживания изменений
 
-  // const [sentFields, setSentFields] = useState({
-  //   tux_number: false,
-  //   email: false,
+  // const [sentFields, setSentFields] = useState(() => {
+  //   const stored = localStorage.getItem('sentFields');
+  //   return stored ? JSON.parse(stored) : { tux_number: false, email: false };
   // });
   
-  // const [prevTuxNumber, setPrevTuxNumber] = useState('');
-  // const [prevEmail, setPrevEmail] = useState('');
+  // const [prevEmail, setPrevEmail] = useState(() => {
+  //   return localStorage.getItem('prevEmail') || '';
+  // });
+  
+  // const [prevTuxNumber, setPrevTuxNumber] = useState(() => {
+  //   return localStorage.getItem('prevTuxNumber') || '';
+  // });
 
-  const [sentFields, setSentFields] = useState(() => {
-    const stored = localStorage.getItem('sentFields');
-    return stored ? JSON.parse(stored) : { tux_number: false, email: false };
-  });
-  
-  const [prevEmail, setPrevEmail] = useState(() => {
-    return localStorage.getItem('prevEmail') || '';
-  });
-  
-  const [prevTuxNumber, setPrevTuxNumber] = useState(() => {
-    return localStorage.getItem('prevTuxNumber') || '';
-  });
+  const [sentFields, setSentFields] = useState({ tux_number: false, email: false });
+  const [prevEmail, setPrevEmail] = useState('');
+  const [prevTuxNumber, setPrevTuxNumber] = useState('');
+
+  useEffect(() => {
+    try {
+      const storedFields = localStorage.getItem('sentFields');
+      const storedEmail = localStorage.getItem('prevEmail');
+      const storedTux = localStorage.getItem('prevTuxNumber');
+
+      if (storedFields) {
+        setSentFields(JSON.parse(storedFields));
+      }
+
+      if (storedEmail) {
+        setPrevEmail(storedEmail);
+      }
+
+      if (storedTux) {
+        setPrevTuxNumber(storedTux);
+      }
+    } catch (error) {
+      console.error('Ошибка при чтении из localStorage:', error);
+    }
+  }, []);
+
   const onClickNext = (e) => {
     e.preventDefault();
   
