@@ -42,9 +42,7 @@ const GeneralInfo = ({ id_vacancy }) => {
     'Вахта',
   ];
   const dispatch = useDispatch();
-  // useEffect(() => {
-  //   dispatch(getVacancyForEmployer(id_vacancy));
-  // }, [dispatch]);
+  
   const [showNotification, setShowNotification] = useState(false);
   const lastDeletedAddress = useSelector(
     (state) => state.addresses.lastDeletedAddress
@@ -55,6 +53,20 @@ const GeneralInfo = ({ id_vacancy }) => {
       vacancyData.remote_is_available === true ? ['Можно удалённо'] : [],
     no_experience: vacancyData.no_experience === true ? ['Без опыта'] : [],
   });
+  
+  // Функция для форматирования числа с пробелами
+  const formatSalary = (value) => {
+    if (value === null || value === undefined) return null;
+    const numStr = String(value);
+    return numStr.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  };
+
+  // Функция для преобразования отформатированной строки в число
+  const parseSalary = (value) => {
+    if (!value) return null;
+    return parseInt(value.replace(/\s/g, ''), 10);
+  };
+
   const [formData, setFormData] = useState({
     id: vacancyData.id || null,
     position: vacancyData.position || null,
@@ -62,13 +74,14 @@ const GeneralInfo = ({ id_vacancy }) => {
     work_format: vacancyData.work_format || [],
     address: vacancyData.address || null,
     city: vacancyData.city || null,
-    experience_from: vacancyData.experience_from || null, //integer
-    experience_to: vacancyData.experience_to || null, //integer
-    salary_from: vacancyData.salary_from || null, //integer
-    salary_to: vacancyData.salary_to || null, //integer
+    experience_from: vacancyData.experience_from || null, 
+    experience_to: vacancyData.experience_to || null, 
+    salary_from: vacancyData.salary_from ? formatSalary(vacancyData.salary_from) : null,
+    salary_to: vacancyData.salary_to ? formatSalary(vacancyData.salary_to) : null,
     remote_is_available: vacancyData.remote_is_available || false,
     no_experience: vacancyData.no_experience || false,
   });
+
   const [errors, setErrors] = useState([]);
   const [disabledCity, setDisabledCity] = useState(
     vacancyData.remote_is_available !== false ? true : false
@@ -89,6 +102,7 @@ const GeneralInfo = ({ id_vacancy }) => {
       }, 1000);
     }
   };
+
   const handleCheckboxChange = (name, response) => {
     const updatedErrors = errors.filter((error) => error.id !== name);
     setErrors(updatedErrors);
@@ -133,13 +147,7 @@ const GeneralInfo = ({ id_vacancy }) => {
         };
       }
     });
-    // if (name === 'remote_is_available' && checkBox) {
-    //   setFormData((prevFormData) => ({
-    //     ...prevFormData,
-    //     city: null,
-    //     address: null,
-    //   }));
-    // }
+
     if (name === 'no_experience' && checkBox) {
       setFormData((prevFormData) => ({
         ...prevFormData,
@@ -203,6 +211,8 @@ const GeneralInfo = ({ id_vacancy }) => {
     ) {
       updatedValue = value.trim();
     }
+    
+    // Для полей зарплаты сохраняем отформатированное значение
     setFormData((prevFormData) => ({
       ...prevFormData,
       [name]: updatedValue,
@@ -243,24 +253,23 @@ const GeneralInfo = ({ id_vacancy }) => {
 
     // зарплата
     if (formData.salary_from !== null && formData.salary_from !== '') {
-      if (formData.salary_from.length > 10) {
+      const salaryFromNum = parseSalary(formData.salary_from);
+      
+      if (formData.salary_from.length > 13) { // Учитываем пробелы в максимальной длине
         newErrors.push({
           id: 'salary_from',
-
           text: errorMaxSymbols(10) + ' в поле "от"',
         });
       }
-      if (!regexSalary.test(formData.salary_from)) {
+      if (!regexSalary.test(formData.salary_from.replace(/\s/g, ''))) {
         newErrors.push({
           id: 'salary_from',
-
           text: errorSymbol + ' в поле "от"',
         });
       }
-      if (parseInt(formData.salary_from) > 2147483647) {
+      if (salaryFromNum > 2147483647) {
         newErrors.push({
           id: 'salary_from',
-
           text: errorMaxSalary(2147483647) + ' в поле "от"',
         });
       }
@@ -269,34 +278,36 @@ const GeneralInfo = ({ id_vacancy }) => {
       formData.salary_to !== null &&
       String(formData.salary_to).trim() !== ''
     ) {
-      if (formData.salary_to.length > 10) {
+      const salaryToNum = parseSalary(formData.salary_to);
+      
+      if (formData.salary_to.length > 13) {
         newErrors.push({
           id: 'salary_to',
-          // id: 'salary',
           text: errorMaxSymbols(10) + ' в поле "до"',
         });
       }
-      if (!regexSalary.test(formData.salary_to)) {
+      if (!regexSalary.test(formData.salary_to.replace(/\s/g, ''))) {
         newErrors.push({
           id: 'salary_to',
-          // id: 'salary',
           text: errorSymbol + ' в поле "до"',
         });
       }
-      if (parseInt(formData.salary_to) > 2147483647) {
+      if (salaryToNum > 2147483647) {
         newErrors.push({
           id: 'salary_to',
-          // id: 'salary',
           text: errorMaxSalary(2147483647) + ' в поле "до"',
         });
       }
     }
     if (formData.salary_from !== null && formData.salary_to !== null) {
+      const salaryFromNum = parseSalary(formData.salary_from);
+      const salaryToNum = parseSalary(formData.salary_to);
+      
       if (
         String(formData.salary_from).trim() !== '' &&
         String(formData.salary_to).trim() !== ''
       ) {
-        if (parseInt(formData.salary_to) - parseInt(formData.salary_from) < 0) {
+        if (salaryToNum - salaryFromNum < 0) {
           newErrors.push({
             id: 'salary',
             text: errorDifference,
@@ -446,42 +457,50 @@ const GeneralInfo = ({ id_vacancy }) => {
     const isValid = validateForm();
 
     if (isValid) {
-      dispatch(updateVacancyKey({ key: 'position', data: formData.position }));
+      // Преобразуем отформатированные зарплаты обратно в числа перед отправкой
+      const dataToSend = {
+        ...formData,
+        salary_from: formData.salary_from ? parseSalary(formData.salary_from) : null,
+        salary_to: formData.salary_to ? parseSalary(formData.salary_to) : null
+      };
+
+      dispatch(updateVacancyKey({ key: 'position', data: dataToSend.position }));
       dispatch(
-        updateVacancyKey({ key: 'work_schedule', data: formData.work_schedule })
+        updateVacancyKey({ key: 'work_schedule', data: dataToSend.work_schedule })
       );
       dispatch(
-        updateVacancyKey({ key: 'work_format', data: formData.work_format })
+        updateVacancyKey({ key: 'work_format', data: dataToSend.work_format })
       );
-      dispatch(updateVacancyKey({ key: 'address', data: formData.address }));
-      dispatch(updateVacancyKey({ key: 'city', data: formData.city }));
+      dispatch(updateVacancyKey({ key: 'address', data: dataToSend.address }));
+      dispatch(updateVacancyKey({ key: 'city', data: dataToSend.city }));
       dispatch(
         updateVacancyKey({
           key: 'experience_from',
-          data: formData.experience_from,
+          data: dataToSend.experience_from,
         })
       );
       dispatch(
-        updateVacancyKey({ key: 'experience_to', data: formData.experience_to })
+        updateVacancyKey({ key: 'experience_to', data: dataToSend.experience_to })
       );
       dispatch(
-        updateVacancyKey({ key: 'salary_from', data: formData.salary_from })
+        updateVacancyKey({ key: 'salary_from', data: dataToSend.salary_from })
       );
       dispatch(
-        updateVacancyKey({ key: 'salary_to', data: formData.salary_to })
+        updateVacancyKey({ key: 'salary_to', data: dataToSend.salary_to })
       );
       dispatch(
         updateVacancyKey({
           key: 'remote_is_available',
-          data: formData.remote_is_available,
+          data: dataToSend.remote_is_available,
         })
       );
       dispatch(
-        updateVacancyKey({ key: 'no_experience', data: formData.no_experience })
+        updateVacancyKey({ key: 'no_experience', data: dataToSend.no_experience })
       );
     }
     return isValid;
   };
+
   const getErrorClass = (fieldId) => {
     return errors.some((error) => error.id === fieldId)
       ? styles.errorInput
@@ -534,12 +553,10 @@ const GeneralInfo = ({ id_vacancy }) => {
                 pattern={regexSalary}
               />
               <FormInput
-                // limit="до"
                 id="salary"
                 type="textsalary"
                 inputName="salary_to"
                 placeholder="до, &#x20bd;"
-                // placeholder=", &#x20bd;"
                 value={formData.salary_to}
                 pattern={regexSalary}
                 onChange={handleInputChange}
@@ -630,7 +647,6 @@ const GeneralInfo = ({ id_vacancy }) => {
             </label>
             <div className={styles.box}>
               <FormInput
-                // limit="от"
                 id="experience"
                 type="number"
                 inputName="experience_from"
@@ -644,7 +660,6 @@ const GeneralInfo = ({ id_vacancy }) => {
                 }
               />
               <FormInput
-                // limit="до"
                 id="experience"
                 type="number"
                 inputName="experience_to"
@@ -703,7 +718,7 @@ const GeneralInfo = ({ id_vacancy }) => {
             className={getErrorClass('work_format')}
           />
         </div>
-      </div>{' '}
+      </div>
       <FormButton themeBack="none" onClickNext={handleNext} />
     </div>
   );

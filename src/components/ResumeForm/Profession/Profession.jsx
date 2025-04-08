@@ -66,7 +66,9 @@ const Profession = () => {
   const [formData, setFormData] = useState({
     id: resumeStoreData.id || null,
     job_title: resumeStoreData.job_title || null,
-    salary: resumeStoreData.salary || null,
+    salary: resumeStoreData.salary 
+      ? resumeStoreData.salary.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
+      : null,
     schedule: resumeStoreData.schedule || [],
     work_format: resumeStoreData.work_format || [],
   });
@@ -86,7 +88,10 @@ const Profession = () => {
       }
     }
     if (name === 'salary') {
-      updatedValue = value.trim();
+      // Удаляем все пробелы для хранения числового значения
+      const numericValue = value.replace(/\s/g, '');
+      // Форматируем с пробелами для отображения
+      updatedValue = formatNumWithSpaces(numericValue);
     }
     setFormData((prevFormData) => ({
       ...prevFormData,
@@ -140,17 +145,18 @@ const Profession = () => {
       });
     }
     // зарплата
-       // Валидация зарплаты
-    if (formData.salary && !regexSalary.test(formData.salary)) {
-      newErrors.push({ id: 'salary', text: errorSymbol });
-    } else if (parseInt(formData.salary) > 2147483647) {
-      newErrors.push({ id: 'salary', text: errorMaxSymbols(10) });
-    }
-
-    setErrors(newErrors);
-
-    return newErrors.length === 0;
-  };
+       if (formData.salary) {
+        const salaryWithoutSpaces = formData.salary.replace(/\s/g, '');
+        if (!regexSalary.test(salaryWithoutSpaces)) {
+          newErrors.push({ id: 'salary', text: errorSymbol });
+        } else if (parseInt(salaryWithoutSpaces) > 2147483647) {
+          newErrors.push({ id: 'salary', text: errorMaxSymbols(10) });
+        }
+      }
+    
+      setErrors(newErrors);
+      return newErrors.length === 0;
+    };
 
   const handleNext = (e) => {
     if (e && e.preventDefault) {
@@ -158,12 +164,13 @@ const Profession = () => {
     }
     const isValid = validateForm();
     if (isValid) {
+      // Удаляем пробелы из salary перед сохранением
+      const salaryWithoutSpaces = formData.salary ? formData.salary.replace(/\s/g, '') : null;
+      
       dispatch(updateResumeKey({ key: 'job_title', data: formData.job_title }));
-      dispatch(updateResumeKey({ key: 'salary', data: formData.salary }));
+      dispatch(updateResumeKey({ key: 'salary', data: salaryWithoutSpaces }));
       dispatch(updateResumeKey({ key: 'schedule', data: formData.schedule }));
-      dispatch(
-        updateResumeKey({ key: 'work_format', data: formData.work_format })
-      );
+      dispatch(updateResumeKey({ key: 'work_format', data: formData.work_format }));
     }
     return isValid;
   };
