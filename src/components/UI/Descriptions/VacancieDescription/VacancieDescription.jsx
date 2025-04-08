@@ -48,19 +48,21 @@ const VacancieDescription = () => {
   const userData = useSelector((state) => {
     return state.accountUser.applicant;
   });
-  const isAuthorization = Boolean(useSelector((state) => state.accountUser.applicant.user.email));
+  const isAuthorization = Boolean(useSelector((state) => state.accountUser.applicant?.user?.email));
   const currentVacancy = useSelector((state) => state.vacancies.vacancy);
   const currentCardId = useSelector((state) => state.favPage.currentId);
   const reactionList = useSelector((state) => state.reaction.reactionList);
-  const data = currentVacancy;
+  const data = currentVacancy || {};
   const [isReaction, setIsReaction] = useState(
-    Boolean(reactionList.find((el) => el.vacancy === data.id))
+    Boolean(reactionList?.find((el) => el.vacancy === data?.id))
   );
+  
   useEffect(() => {
     console.log(currentVacancy);
   }, [currentCardId]);
+  
   useEffect(() => {
-    setIsReaction(Boolean(reactionList.find((el) => el.vacancy === data.id)));
+    setIsReaction(Boolean(reactionList?.find((el) => el.vacancy === data?.id)));
   }, [currentCardId, dispatch, reactionList]);
 
   useEffect(() => {
@@ -81,7 +83,7 @@ const VacancieDescription = () => {
 
   const hendleLike = (id, e) => {
     e.stopPropagation();
-    if (data.is_favorited === true) {
+    if (data?.is_favorited === true) {
       dispatch(deleteVacancyFromApplicantFavorite(id));
       setIsRender();
       dispatch(setIsRender());
@@ -96,13 +98,13 @@ const VacancieDescription = () => {
   const [currentChatId, setCurrentChatId] = useState(null);
 
   useEffect(() => {
-    let chat = currentChatsList.filter((el) => el.vacancy === data.id);
-    if (chat[chat.length - 1]) {
+    let chat = currentChatsList?.filter((el) => el.vacancy === data?.id);
+    if (chat?.[chat.length - 1]) {
       dispatch(setCurrentChat(chat[chat.length - 1]));
-      console.log(chat, currentChatsList, data.id);
+      console.log(chat, currentChatsList, data?.id);
       setCurrentChatId(chat[chat.length - 1].id);
     }
-  }, [data.id, currentChatsList]);
+  }, [data?.id, currentChatsList]);
 
   useEffect(() => {
     dispatch(getChat());
@@ -116,26 +118,27 @@ const VacancieDescription = () => {
     setShowResponseModalAccount(true);
     dispatch(setIdForReaction(id));
   };
+  
   return (
     <div className={styles.card}>
       <div className={styles.card__info}>
         <div className={styles.card__info__head}>
           <div className={styles.title}>
-            <h3 className={styles.title__position}>{data.position}</h3>
+            <h3 className={styles.title__position}>{data?.position}</h3>
             <button
               className={styles.title__logo}
               onClick={(e) => {
                 e.preventDefault();
-                dispatch(getEmployerDataForApplicant(data.employer.user));
-                router.push(linkHrefApplicantAboutEmployer);
+                if (data?.employer?.user) {
+                  dispatch(getEmployerDataForApplicant(data.employer.user));
+                  router.push(linkHrefApplicantAboutEmployer);
+                }
               }}
             >
               <img
                 className={styles.title__logo__img}
                 src={
-                  data &&
-                  data.employer.logo !== null &&
-                  data.employer.logo !== undefined
+                  data?.employer?.logo
                     ? `${data.employer.logo}`
                     : "/images/card/avatars_def/logo_def_company1.svg"
                 }
@@ -143,7 +146,7 @@ const VacancieDescription = () => {
               />
 
               <p className={styles.title__logo__company}>
-                {data.employer.company_name}
+                {data?.employer?.company_name || "Компания"}
               </p>
               <img
                 className={styles.title__logo__chevron}
@@ -160,9 +163,9 @@ const VacancieDescription = () => {
                 alt="location"
               />
               <p className={styles.extra__box__title}>
-                {data.remote_is_available
+                {data?.remote_is_available
                   ? `Можно удаленно`
-                  : `${data.city}, ${data.address}`}
+                  : `${data?.city || ""}, ${data?.address || ""}`}
               </p>
             </div>
             <div className={styles.extra__box}>
@@ -173,15 +176,15 @@ const VacancieDescription = () => {
               />
               <p className={styles.extra__box__title}>
                 Опыт работы:{" "}
-                {data.no_experience
+                {data?.no_experience
                   ? "нет опыта"
-                  : `${data.experience_from}-${
-                      data.experience_to
-                    } ${getYearString(data.experience_to)}`}
+                  : `${data?.experience_from || 0}-${
+                      data?.experience_to || 0
+                    } ${getYearString(data?.experience_to || 0)}`}
               </p>
             </div>
             <p className={styles.extra__box}>
-              {dayOfPublication(data.created_at)}
+              {dayOfPublication(data?.created_at)}
             </p>
           </div>
         </div>
@@ -222,12 +225,12 @@ const VacancieDescription = () => {
                 </button>
                 <button
                   className={styles.card__info__bottom__btnblock__like}
-                  onClick={(e) => hendleLike(data.id, e)}
+                  onClick={(e) => hendleLike(data?.id, e)}
                 >
                   <img
                     className={styles.card__info__bottom__btnblock__like__img}
                     src={
-                      data.is_favorited
+                      data?.is_favorited
                         ? "/images/card/hearts-fill.png"
                         : "/images/card/heart.svg"
                     }
@@ -241,18 +244,18 @@ const VacancieDescription = () => {
               <div className={styles.card__info__bottom__btnblock}>
                 <button
                   className={styles.card__info__bottom__btnblock__btn}
-                  onClick={() => hendleReaction(data.id)}
+                  onClick={() => hendleReaction(data?.id)}
                 >
                   Откликнуться
                 </button>
                 <button
                   className={styles.card__info__bottom__btnblock__like}
-                  onClick={(e) => hendleLike(data.id, e)}
+                  onClick={(e) => hendleLike(data?.id, e)}
                 >
                   <img
                     className={styles.card__info__bottom__btnblock__like__img}
                     src={
-                      data.is_favorited
+                      data?.is_favorited
                         ? "/images/card/hearts-fill.png"
                         : "/images/card/heart.svg"
                     }
@@ -262,7 +265,7 @@ const VacancieDescription = () => {
                 {showResponseModalAccount && (
                   <ResponseModalForAccount
                     onClose={() => setShowResponseModalAccount(false)}
-                    id={data.id}
+                    id={data?.id}
                   />
                 )}
               </div>
@@ -274,7 +277,7 @@ const VacancieDescription = () => {
 
       <div className={styles.card__description}>
         <div className={styles.card__description__info}>
-          {parseText(data.description)}
+          {parseText(data?.description)}
         </div>
         <div className={styles.smallBox}>
           <div className={styles.smallBox__header}>
@@ -289,7 +292,7 @@ const VacancieDescription = () => {
               <p
                 className={` ${styles.smallBox__content__str__data} ${styles.smallBox__format_schedule}`}
               >
-                {schedule(data.work_schedule)}
+                {schedule(data?.work_schedule)}
               </p>
             </div>
             <div
@@ -299,7 +302,7 @@ const VacancieDescription = () => {
               <p
                 className={` ${styles.smallBox__content__str__data} ${styles.smallBox__format_schedule}`}
               >
-                {format(data.work_format)}
+                {format(data?.work_format)}
               </p>
             </div>
           </div>
@@ -310,7 +313,7 @@ const VacancieDescription = () => {
             <span className={styles.bigBox__header__period}></span>
           </div>
           <div className={styles.bigBox__content}>
-            {parseText(data.qualification_requirements)}
+            {parseText(data?.qualification_requirements)}
           </div>
         </div>
         <div className={styles.bigBox}>
@@ -319,7 +322,7 @@ const VacancieDescription = () => {
             <span className={styles.bigBox__header__period}></span>
           </div>
           <div className={styles.bigBox__content}>
-            {parseText(data.responsibilities)}
+            {parseText(data?.responsibilities)}
           </div>
         </div>
         <div className={styles.bigBox}>
@@ -328,7 +331,7 @@ const VacancieDescription = () => {
             <span className={styles.bigBox__header__period}></span>
           </div>
           <div className={styles.bigBox__content}>
-            {parseText(data.conditions)}
+            {parseText(data?.conditions)}
           </div>
         </div>
       </div>

@@ -436,7 +436,7 @@
           .smallBox__content__str__data {
             width: 100%;
             max-width: 490px;
-            height: 25px;
+            // height: 25px;
             @include font(18px, $colorText, 400);
             line-height: 25.2px;
             text-align: left;
