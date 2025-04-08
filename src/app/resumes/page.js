@@ -5,11 +5,10 @@ import styles from './page.module.scss';
 import ApplicantCard from '@/components/UI/ApplicantCard/ApplicantCard';
 import ResumeDescription from '@/components/UI/Descriptions/ResumeDescriptions/ResumeDescription';
 import { useDispatch, useSelector } from 'react-redux';
-import { getResumeDetailById, getResumeList } from '@/store/API/resumeSlice';
+import { getResumeList } from '@/store/API/resumeSlice';
 import ResumeCardSkeleton from '@/components/UI/CardSkeletons/resumeCardSkeletons';
 import ResumeDescriptionSkeleton from '@/components/UI/CardSkeletons/resumeDescriptionSkeletons';
 import { getReactionList } from '@/store/API/reactionSlice';
-import { useCookie } from '@/hooks/useCookie';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 import FilterForMobile from '@/components/UI/Filter/FilterForMobile/FilterForMobile';
 import FilterMobilePage from '@/components/UI/Filter/FilterMobilePage/FilterMobilePage';
@@ -21,7 +20,6 @@ export default function SearchResume() {
   const dispatch = useDispatch();
   const n = 5;
   const isLoading = useSelector((state) => state.resume.isLoading);
-  const employerData = useSelector((state) => state.accountUser.employer);
   const { isAsideVisible, setAsideVisible, isMobile } = useResponsiveLayout();
   const visibleMobileFilter = useSelector(
     (state) => state.filter.visibleMobileFilter
@@ -32,24 +30,11 @@ export default function SearchResume() {
   const goBack = () => {
     setAsideVisible(true);
   };
-  console.log("SEARCH RESUME")
+  console.log('SEARCH RESUME');
   useEffect(() => {
     dispatch(getResumeList({}));
     dispatch(getReactionList());
-    // dispatch(getResumeDetailById(currentCardId));
   }, []);
-
-  // useEffect(() => {
-  //   if (employerData.user.email) {
-  //     dispatch(getResumeList({}));
-  //     dispatch(getReactionList());
-  //     // dispatch(getResumeDetailById(currentCardId));
-  //   }
-  // }, [useCookie('user_mode'), employerData]);
-
-  console.log("RESUME LIST", resumeList)
-
-  const currentCardId = useSelector((state) => state.resumeCard.currentId);
 
   return (
     <>
