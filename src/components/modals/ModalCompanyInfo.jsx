@@ -23,14 +23,14 @@ const ModalCompanyInfo = ({ open, handleNext }) => {
             <button
               className={`${styles.modal_dialog_button} ${styles.modal_back_btn}`}
             >
-              <span className={styles.first_letter}>Н</span>а главную
+              На главную
             </button>
           </Link>
           <button
             onClick={handleNext}
             className={`${styles.modal_dialog_button} ${styles.modal_next_btn}`}
           >
-            <span className={styles.first_letter}>З</span>аполнить
+            Заполнить
           </button>
         </div>
       </div>

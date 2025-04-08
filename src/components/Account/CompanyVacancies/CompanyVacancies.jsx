@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { useSelector, useDispatch } from "react-redux";
+import React, { useEffect, useMemo, useState } from "react";
+import { useSelector, useDispatch, shallowEqual } from "react-redux";
 import styles from "./CompanyVacancies.module.scss";
 import Link from "next/link";
 import {
@@ -22,15 +22,30 @@ import VacancyCard from "@/components/UI/VacancyCard/VacancyCard.js";
 const CompanyVacancies = (isMobile) => {
   const dispatch = useDispatch();
   // Получаем из store modeStep - название активной вкладки
-  const modeStep = useSelector((state) => state.companyVacancies.modeStep);
-  const isPatch = useSelector((state) => state.companyVacancies.isPatch);
-  const vacanciesList = useSelector((state) => state.vacancies.vacanciesList);
+  // const modeStep = useSelector((state) => state.companyVacancies.modeStep);
+  // const isPatch = useSelector((state) => state.companyVacancies.isPatch);
+  // const vacanciesList = useSelector((state) => state.vacancies.vacanciesList);
+
   const buttonsList = ["Все вакансии", "Активные", "Архивные", "На модерации"];
   const n = 5;
+
   // Стэйт для открытия/закрытия модального окна удаления всех архивных вакансий
   const [isOpen, setIsOpen] = useState(false);
+
   // Стэйт для отображения скелетонов
-  const isLoading = useSelector((state) => state.vacancies.isLoading);
+  // const isLoading = useSelector((state) => state.vacancies.isLoading);
+
+  const selectedState = useSelector((state) => ({
+    modeStep: state.companyVacancies.modeStep,
+    isPatch: state.companyVacancies.isPatch,
+    vacanciesList: state.vacancies.vacanciesList,
+    isLoading: state.vacancies.isLoading,
+    currentVacancies: state.companyVacancies.currentVacancies,
+  }), shallowEqual);
+  
+  const memoizedState = useMemo(() => selectedState, [selectedState]);
+  
+  const { modeStep, isPatch, vacanciesList, isLoading, currentVacancies } = memoizedState;
 
   useEffect(() => {
     dispatch(setModeStep("Все вакансии"));
@@ -55,19 +70,11 @@ const CompanyVacancies = (isMobile) => {
     let moderatedVacancies = vacanciesList.filter(
       (item) => item.is_moderated === true
     );
-    console.log("moderatedVacancies:", moderatedVacancies)
-    console.log("archivedVacancies:", archivedVacancies)
-    console.log("activeVacancies:", activeVacancies)
-    console.log("vacanciesList:", vacanciesList)
+
 
     dispatch(setModeratedVacancies(moderatedVacancies));
     dispatch(setCurrentVacancies());
   }, [vacanciesList]);
-
-  //Получаем из store нужный массив вакансий
-  const currentVacancies = useSelector(
-    (state) => state.companyVacancies.currentVacancies
-  );
 
   useEffect(() => {
     dispatch(setCurrentVacancies());
@@ -86,6 +93,7 @@ const CompanyVacancies = (isMobile) => {
   const hendleCloseModal = () => {
     setIsOpen(false);
   };
+
   return (
     <div className={styles.container}>
       <div className={styles.container_vacancies}>
@@ -160,7 +168,7 @@ const CompanyVacancies = (isMobile) => {
                     </Link>
                   </div>
                   {currentVacancies.map((item) => {
-                    return <VacancyCard key={item.id} item={item} />;
+                    return <VacancyCard key={item.id} item={item}/>;
                   })}
                 </>
               )}

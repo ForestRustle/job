@@ -43,6 +43,7 @@ import {
 const Additional = () => {
   const dispatch = useDispatch();
   const resumeStoreData = useSelector((state) => state.resume.resume);
+
   // const resumeStoreData = useSelector((state) => state.resumeStoreData);
 
   const birthDate = useSelector((state) => state.resume.resume.birthDate);

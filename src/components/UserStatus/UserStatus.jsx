@@ -33,32 +33,22 @@
 
 // // export default UserStatus;
 'use client';
-import Link from 'next/link';
 import styles from './UserStatus.module.scss';
 import { useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import {
-  getEmployerData,
-  getApplicantData,
-  getEmployerDataForApplicant,
-} from '@/store/API/accountUserSlice';
+import { getEmployerDataForApplicant } from '@/store/API/accountUserSlice';
 import { useCookie } from '@/hooks/useCookie';
-import { useUserId } from '@/hooks/useUserId';
 import {
   linkHrefApplicantAboutEmployer,
   linkHrefApplicantAboutEmployersVacancies,
-  linkHrefApplicantAccount,
-  linkHrefApplicantChat,
   linkHrefEmployerChatResume,
 } from '@/Links';
 import BackButton from '../UI/BackButton/BackButton';
 import { usePathname, useRouter } from 'next/navigation';
 import {
-  getVacanciesListForEmployer,
   getVacancyForApplicant,
   getVacancyForEmployer,
 } from '@/store/API/vacanciesSlice';
-import { getResumeDetailById } from '@/store/API/resumeSlice';
 import { path } from '@/store/API/path';
 import { backPageApplicantChat } from '@/store/navigationSlice';
 import Cookies from 'js-cookie';
@@ -68,11 +58,9 @@ const UserStatus = ({ isMobile, isAsideVisible, onGoBack }) => {
   const router = useRouter();
   const pathname = usePathname();
   const currentChat = useSelector((state) => state.userChats.currentChat);
-  const currentUserId = useUserId('access_token');
   const vacancyData = useSelector((state) => state.vacancies.vacancy);
   const employerData = useSelector((state) => state.accountUser.employer);
   const applicantData = useSelector((state) => state.accountUser.applicant);
-  const isLoading = useSelector((state) => state.accountUser.isLoading);
   const userMode = useCookie('user_mode');
 
   const chatPartner = userMode === 'employer' ? applicantData : employerData;

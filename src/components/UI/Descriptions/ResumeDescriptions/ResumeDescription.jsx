@@ -66,7 +66,7 @@ const ResumeDescription = () => {
   // Вызываем getChat только после закрытия модалки
   useEffect(() => {
     if (!showResponseModalAccount) {
-      console.log("Вызов getChat");
+      // console.log("Вызов getChat");
       dispatch(getChat());
     }
   }, [isReaction, showResponseModalAccount, dispatch]);

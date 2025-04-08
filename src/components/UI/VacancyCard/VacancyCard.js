@@ -41,6 +41,7 @@ const VacancyCard = (props) => {
     if (item.experience_to <= 4) return "года";
     if (item.experience_to >= 5) return "лет";
   };
+
   const handleArhivate = (item, e) => {
     e.stopPropagation();
     let id = item.id;
@@ -63,6 +64,7 @@ const VacancyCard = (props) => {
     dispatch(patchVacancy({ id, data }));
     dispatch(setIsPatch());
   };
+
   const handleActivate = (item, e) => {
     e.stopPropagation();
     let data = {
@@ -85,28 +87,37 @@ const VacancyCard = (props) => {
     dispatch(patchVacancy({ id, data }));
     dispatch(setIsPatch());
   };
+
   const openDeleteModal = (e) => {
     e.stopPropagation();
     setIsDelCard(true);
   };
+
   const closeDeleteModal = () => {
     setIsDelCard(false);
   };
+
   const hendleRedact = (id, e) => {
     e.stopPropagation();
     dispatch(getVacancyForEmployer(id));
   };
+
   const handleDelete = (id) => {
     dispatch(deleteVacancy(id));
     // Запускаем получение нового листа вакансий с бэка
     dispatch(setIsPatch());
     setIsDelCard(false);
   };
+
+
+
   const hendlelink = (id, e) => {
     e.stopPropagation();
     dispatch(getVacancyForEmployer(id));
+    localStorage.setItem("selectedVacancyId", id);
     router.push(linkHrefAccountVacancy);
   };
+
 
   return (
     <>

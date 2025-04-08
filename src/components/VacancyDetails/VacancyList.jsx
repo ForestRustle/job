@@ -7,6 +7,7 @@ import {
 } from "@/store/API/vacanciesSlice";
 import { setIsPatch } from "@/store/CompanyVacanciesSlice";
 import Link from "next/link";
+import { useState } from "react";
 import { useDispatch } from "react-redux";
 
 const VacancyList = ({
@@ -77,6 +78,7 @@ const VacancyList = ({
     }
   };
 
+
   return (
     <div className={styles.vacancyList}>
       {sortedVacancies.map((vacancy) => (
@@ -109,7 +111,7 @@ const VacancyList = ({
             </div>
           </div>
           <p className={styles.vacancy__salary}>
-            {vacancy.salary_from.toLocaleString()} ₽
+            {vacancy.salary_from ? vacancy.salary_from.toLocaleString() : "ЗП не указана"} ₽
           </p>
           <div className={styles.vacancy__footer}>
             <p className={styles.vacancy__footer__txt}>{publicationStatus(vacancy)} </p>

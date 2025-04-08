@@ -80,7 +80,7 @@ function FormText({
         disabled={disabled}
         placeholder={placeholder}
         onChange={onChange}
-        value={value}
+        value={value ?? ""}
         onBlur={onBlur}
         onFocus={onFocus}
         onKeyDown={handleKeyDown}

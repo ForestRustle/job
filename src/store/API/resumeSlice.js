@@ -2,6 +2,10 @@ import { useCookie } from '@/hooks/useCookie';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { path } from './path';
 import { validateTokenSecurity } from '@/auth/TokenSecurity';
+import {
+  useDivideIntoInputText,
+  useDivideIntoParagraphs,
+} from '@/hooks/useDivideIntoParagraphs';
 
 //! PHOTO
 export const patchResumePhoto = createAsyncThunk(
@@ -67,7 +71,6 @@ export const getResumeDetailById = createAsyncThunk(
       }
 
       const responseJson = await response.json();
-      console.log(response, responseJson);
       return responseJson;
     } catch (error) {
       console.error('Get data error:', error);
@@ -118,7 +121,7 @@ export const getResumeList = createAsyncThunk(
       }
 
       const responseJson = await response.json();
-      console.log(response, responseJson);
+      console.log("Resume list", response, responseJson);
       return responseJson;
     } catch (error) {
       console.error('Get data error:', error);
@@ -1597,7 +1600,20 @@ const resumeSlice = createSlice({
     });
     builder.addCase(getResumeDetailById.fulfilled, (state, action) => {
       state.responseErrors = [];
-      state.resume = action.payload;
+      state.resume = {
+        ...action.payload,
+        experience: action.payload.experience.map((exp) => ({
+          ...exp,
+          responsibility: useDivideIntoInputText(exp.responsibility),
+          achievements: useDivideIntoInputText(exp.achievements),
+        })),
+        portfolio: action.payload.portfolio.map((portfolio) => ({
+          ...portfolio,
+          portfolio_description: useDivideIntoInputText(
+            portfolio.portfolio_description
+          ),
+        })),
+      };
       state.isLoading = false;
     });
     builder.addCase(getResumeDetailById.rejected, (state, action) => {
