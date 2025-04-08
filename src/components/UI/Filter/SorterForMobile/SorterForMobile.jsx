@@ -1,22 +1,46 @@
 'use client';
 import styles from './SorterForMobile.module.scss';
-import { useState, useEffect } from "react";
+import { useState, useEffect,useRef } from "react";
 import { useSelector, useDispatch } from 'react-redux';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 import { updateFilterState } from '@/store/filterSlice';
 import { usePathname } from 'next/navigation';
+import { updateSortCriteria, setSortedVacancies, setSortedResumes } from '@/store/sortSlice';
+import { getVacanciesListForApplicant } from '@/store/API/vacanciesSlice';
+import { getResumeList } from '@/store/API/resumeSlice';
 
 const SorterForMobile = () => {
   const { isMobile } = useResponsiveLayout();
   const filterData = useSelector((state) => state.filter.filterParams);
   const vacancies = useSelector((state) => state.vacancies.vacanciesList);
   const resumes = useSelector((state) => state.resume.resumeList.results);
+  const sortOption = useSelector((state) => state.sort.sortCriteria);
   const pathname = usePathname();
   const dispatch = useDispatch();
   
   const [forVacancy, setForVacancy] = useState(false);
   const [forResume, setForResume] = useState(false);
   const [count, setCount] = useState(0);
+  const [showSortMenu, setShowSortMenu] = useState(false);
+
+  // Варианты сортировки для разных страниц
+  const sortingOptions = forResume
+  ? [
+    { label: 'По дате', value: 'date' },
+    { label: 'По убыванию зарплаты', value: 'salaryDesc' },
+    { label: 'По возрастанию зарплаты', value: 'salaryAsc' },
+    { label: 'По убыванию опыта', value: 'experienceDesc' },
+    { label: 'По возрастанию опыта', value: 'experienceAsc' },
+  ]
+: [
+    { label: 'По дате', value: 'date' },
+    { label: 'По убыванию зарплаты', value: 'salaryDesc' },
+    { label: 'По возрастанию зарплаты', value: 'salaryAsc' },
+  ];
+
+
+  const sortMenuRef = useRef(null);
+
 
   // Определение типа страницы (вакансии или резюме)
   useEffect(() => {
@@ -34,6 +58,84 @@ const SorterForMobile = () => {
       setCount(resumes?.length || 0);
     }
   }, [vacancies, resumes, forVacancy, forResume]);
+
+  // Парсинг опыта работы
+  const parseExperience = (experience) => {
+    if (!experience || experience.toLowerCase() === 'нет опыта' || experience === null) {
+      return 0;
+    }
+
+    const years = experience.match(/(\d+)\s*(года|лет?)/)?.[1] || 0;
+    const months = experience.match(/(\d+)\s*месяц/)?.[1] || 0;
+
+    return Number(years) + Number(months) / 12;
+  };
+
+  // Парсинг зарплаты
+  const parseSalary = (item) => {
+    if ('salary' in item) return item.salary ? Number(item.salary) : 0;
+    if ('salary_from' in item && 'salary_to' in item) {
+      return (
+        (Number(item.salary_from) + Number(item.salary_to)) / 2 ||
+        Number(item.salary_from) ||
+        Number(item.salary_to) ||
+        0
+      );
+    }
+    return 0;
+  };
+
+  // Функция сортировки данных
+  const sortData = (data, value) => {
+    if (!Array.isArray(data)) {
+      console.error('Expected data to be an array, but got:', data);
+      return [];
+    }
+
+    let newData = [...data];
+    switch (value) {
+      case 'date':
+        return newData.sort((a, b) => new Date(b.date) - new Date(a.date));
+      case 'salaryDesc':
+        return newData.sort((a, b) => parseSalary(b) - parseSalary(a));
+      case 'salaryAsc':
+        return newData.sort((a, b) => parseSalary(a) - parseSalary(b));
+      case 'experienceDesc':
+        return newData.sort(
+          (a, b) => parseExperience(b.total_exp) - parseExperience(a.total_exp)
+        );
+      case 'experienceAsc':
+        return newData.sort(
+          (a, b) => parseExperience(a.total_exp) - parseExperience(b.total_exp)
+        );
+      default:
+        return newData;
+    }
+  };
+
+  // Применение сортировки при изменении критерия
+  useEffect(() => {
+    const sortedResumes = sortData(resumes, sortOption);
+    if (Array.isArray(sortedResumes)) dispatch(setSortedResumes(sortedResumes));
+
+    const sortedVacancies = sortData(vacancies, sortOption);
+    if (Array.isArray(sortedVacancies))
+      dispatch(setSortedVacancies(sortedVacancies));
+  }, [sortOption, resumes, vacancies, dispatch]);
+
+  // Обработчик изменения сортировки
+  const handleSort = (value) => {
+    dispatch(updateSortCriteria(value));
+    setShowSortMenu(false);
+  };
+
+  // const getSortLabel = () => {
+  //   const option = sortingOptions.find(opt => opt.value === sortOption);
+  //   return option ? option.label : '';
+  // };
+  const toggleSortMenu = () => {
+    setShowSortMenu(!showSortMenu);
+  };
 
   // Функция для удаления фильтра
   const removeFilter = (filterType, value) => {
@@ -106,6 +208,10 @@ const SorterForMobile = () => {
     return '';
   };
 
+  const formatSalary = (num) => {
+    return num ? num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") : num;
+  };
+  
   const scheduleOptions = [
     'Полный день',
     'Гибкий график',
@@ -173,7 +279,7 @@ const SorterForMobile = () => {
     
     if (filterData.salary_from) {
       tags.push({ 
-        label: `от ${filterData.salary_from} ₽`,
+        label: `от ${formatSalary(filterData.salary_from)} ₽`,
         type: 'salary'
       });
     }
@@ -216,18 +322,92 @@ const SorterForMobile = () => {
     const container = event.target; 
   };
 
+  // Загрузка данных при изменении фильтров для вакансий
+  useEffect(() => {
+    if (!forVacancy) return;
+
+    let params = {};
+    
+    if (filterData.profession) params.position = filterData.profession;
+    if (filterData.city && filterData.city !== 'Любой город') params.city = filterData.city;
+    if (filterData.schedule?.length > 0) params.work_schedule = filterData.schedule;
+    if (filterData.experience?.experience_from) params.experience_from = filterData.experience.experience_from;
+    if (filterData.experience?.experience_to) params.experience_to = filterData.experience.experience_to;
+    if (filterData.experience?.no_experience) params.no_experience = filterData.experience.no_experience;
+    if (filterData.salary_from) params.salary_from = filterData.salary_from;
+    if (filterData.work_format?.length > 0) params.work_format = filterData.work_format;
+    if (filterData.education) params.education = filterData.education;
+
+    dispatch(getVacanciesListForApplicant(params));
+  }, [
+    filterData.salary_from,
+    filterData.experience?.experience_from,
+    filterData.experience?.experience_to,
+    filterData.work_format,
+    forVacancy,
+    dispatch,
+  ]);
+
+  // Загрузка данных при изменении фильтров для резюме
+  useEffect(() => {
+    if (forVacancy) return;
+
+    let params = {};
+    
+    if (filterData.profession) params.job_title = filterData.profession;
+    if (filterData.city && filterData.city !== 'Любой город') params.city = filterData.city;
+    if (filterData.schedule?.length > 0) params.schedule = filterData.schedule;
+    if (filterData.experience?.experience_from) params.experience_from = filterData.experience.experience_from;
+    if (filterData.experience?.experience_to) params.experience_to = filterData.experience.experience_to;
+    if (filterData.experience?.no_experience) params.no_experience = filterData.experience.no_experience;
+    if (filterData.salary_from) params.salary = filterData.salary_from;
+    if (filterData.work_format?.length > 0) params.work_format = filterData.work_format;
+    if (filterData.education) params.education = filterData.education;
+
+    dispatch(getResumeList(params));
+  }, [
+    filterData.work_format,
+    filterData.schedule,
+    filterData.education,
+    filterData.salary_from,
+    forVacancy,
+    dispatch,
+  ]);
+
   return isMobile ? (
-    <div className={styles.sorterForMobile}>
+    <div className={styles.sorterForMobile}  ref={sortMenuRef}>
       <div className={styles.resultsHeader}>
         <div className={styles.resultsCount}>
-          <div>
           <span className={styles.count}>{getDeclension(count, forVacancy)}</span>
-          </div>
         </div>
         <div className={styles.sortControl}>
-            <img src="/images/sorter/swap_vert.png" alt="" />
-          </div>
+          <button onClick={toggleSortMenu} className={styles.sortButton}>
+            <img src="/images/sorter/swap_vert.png" alt="Sort" />
+          </button>
+        </div>
       </div>
+  
+      {showSortMenu && (
+        <div className={styles.sortMenu}>
+          {sortingOptions.map((option) => (
+            <div 
+              key={option.value} 
+              className={styles.sortOption}
+             
+            >
+              <input
+                type="radio"
+                value={option.value}
+                checked={sortOption === option.value}
+                onChange={() => {}}
+                onClick={() => handleSort(option.value)}
+              />
+              <label onClick={() => handleSort(option.value)}>{option.label}</label>
+            </div>
+          ))}
+        </div>
+      )}
+  
       <div className={styles.tagScrollContainer} onScroll={handleScroll}>
         {tags.map((tag, index) => (
           <button
@@ -250,6 +430,5 @@ const SorterForMobile = () => {
       </div>
     </div>
   ) : null;
-};
-
+}
 export default SorterForMobile;

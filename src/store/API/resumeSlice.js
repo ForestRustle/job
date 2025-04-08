@@ -121,7 +121,7 @@ export const getResumeList = createAsyncThunk(
       }
 
       const responseJson = await response.json();
-      console.log(response, responseJson);
+      console.log("Resume list", response, responseJson);
       return responseJson;
     } catch (error) {
       console.error('Get data error:', error);

@@ -3,32 +3,23 @@
 import { getResumeDetailById } from '@/store/API/resumeSlice';
 import styles from './ApplicantCard.module.scss';
 import { useDispatch, useSelector } from 'react-redux';
-import {
-  calcExp,
-  getAge,
-  getExpPeriod,
-  getMonthString,
-  getYearString,
-} from '@/helpers/ageAndMonthCalculaiter';
-import { format, schedule } from '@/helpers/formatAndScheduleCalculater';
-import { setCurrentId } from '@/store/applicantCardSlice';
+import { getYearString } from '@/helpers/ageAndMonthCalculaiter';
+
 import { formatNumWithSpaces } from '@/helpers/formatNumberInput';
 
 const ApplicantCard = (props) => {
   const dispatch = useDispatch();
   const data = props.item;
   const onOptionClick = props.onOptionClick;
-  // console.log(data);
   const expString = data.total_exp ? data.total_exp : 'Нет опыта';
   const ageString = `${data.age} ${getYearString(data.age)}`;
   const currentCardId = useSelector((state) => state.resumeCard.currentId);
   const idResume = useSelector((state) => state.resume.resume.id);
-  // console.log(currentCardId);
   const handleClick = () => {
     dispatch(getResumeDetailById(data.id));
-    if (onOptionClick) onOptionClick()
-  }
-  
+    if (onOptionClick) onOptionClick();
+  };
+
   return (
     <div
       className={`${styles.card} ${
@@ -78,7 +69,9 @@ const ApplicantCard = (props) => {
         </div>
       </div>
       <h2 className={styles.card__salary}>
-        {formatNumWithSpaces(data.salary) ? `${formatNumWithSpaces(data.salary)} ₽` : 'оплата по договоренности, ₽'}
+        {formatNumWithSpaces(data.salary)
+          ? `${formatNumWithSpaces(data.salary)} ₽`
+          : 'оплата по договоренности, ₽'}
       </h2>
     </div>
   );
