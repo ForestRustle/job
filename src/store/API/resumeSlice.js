@@ -111,6 +111,7 @@ export const getResumeList = createAsyncThunk(
             : {}),
         },
       });
+      console.log("ReSPONSE:", response)
       console.log('Response status:', response.status);
 
       if (!response.ok) {
@@ -129,6 +130,8 @@ export const getResumeList = createAsyncThunk(
     }
   }
 );
+
+
 
 //! post
 export const postResumeEducation = createAsyncThunk(

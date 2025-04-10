@@ -30,7 +30,7 @@ const ThirdEmployerModal = ({ onClose }) => {
           >
             {isMobile ? "Вернуться в поиск" : "Назад к резюме"}
           </button>
-          <Link href="/applicant/chat" passHref>
+          <Link href="/employer/chat" passHref>
             <button className={styles.button}>Перейти в чат</button>
           </Link>
         </div>
