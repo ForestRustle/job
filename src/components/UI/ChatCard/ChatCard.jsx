@@ -242,11 +242,15 @@ const ChatCard = (props) => {
   }, [currentReaction]);
 
   const cutText = (text) => {
-    if (text.length > 27) {
-      return text.slice(0, 23) + '...';
+    const isMobile = window.innerWidth <= 580; 
+    const maxLength = isMobile ? 15 : 27; 
+
+    if (text.length > maxLength) {
+        return text.slice(0, maxLength - 3) + '...'; 
     }
     return text;
-  }
+};
+
 
   return (
     <div
@@ -266,7 +270,8 @@ const ChatCard = (props) => {
           <h3 className={styles.chat__content__title__header}>
             {isApplicant
               ? cutText(chat.employer.company_name)
-              : `${chat.applicant.first_name} ${chat.applicant.last_name}`}
+              : `${chat.applicant.first_name} ${cutText(chat.applicant.last_name)}`
+}
           </h3>
           <p className={styles.chat__content__title__time}>{lastMessageTime}</p>
         </div>
