@@ -20,7 +20,9 @@ const SorterForMobile = () => {
   
   const [forVacancy, setForVacancy] = useState(false);
   const [forResume, setForResume] = useState(false);
-  const [count, setCount] = useState(0);
+ const [count, setCount] = useState(
+    forVacancy ? vacancies.length : resumes.length
+  );
   const [showSortMenu, setShowSortMenu] = useState(false);
 
   // Варианты сортировки для разных страниц
@@ -52,12 +54,14 @@ const SorterForMobile = () => {
 
   // Обновление счетчика при изменении данных
   useEffect(() => {
-    if (forVacancy) {
-      setCount(vacancies?.length || 0);
-    } else if (forResume) {
-      setCount(resumes?.length || 0);
-    }
-  }, [vacancies, resumes, forVacancy, forResume]);
+     if (forVacancy) {
+       setCount(vacancies.length);
+     }
+     if (forResume) {
+       setCount(resumes.length);
+     }
+   }, [vacancies, resumes, forVacancy, forResume]);
+  
 
   // Парсинг опыта работы
   const parseExperience = (experience) => {
@@ -73,55 +77,55 @@ const SorterForMobile = () => {
 
   // Парсинг зарплаты
   const parseSalary = (item) => {
-    if ('salary' in item) return item.salary ? Number(item.salary) : 0;
-    if ('salary_from' in item && 'salary_to' in item) {
-      return (
-        (Number(item.salary_from) + Number(item.salary_to)) / 2 ||
-        Number(item.salary_from) ||
-        Number(item.salary_to) ||
-        0
-      );
+    // Если есть прямое поле salary
+    if (item.salary !== undefined) {
+      return Number(item.salary) || 0;
     }
+    
+    // Если есть salary_from и/или salary_to
+    if (item.salary_from !== undefined || item.salary_to !== undefined) {
+      const from = Number(item.salary_from) || 0;
+      const to = Number(item.salary_to) || 0;
+      return (from + to) / 2 || from || to || 0;
+    }
+    
+    // Если нет данных о зарплате
     return 0;
   };
 
   // Функция сортировки данных
   const sortData = (data, value) => {
-    if (!Array.isArray(data)) {
-      console.error('Expected data to be an array, but got:', data);
-      return [];
-    }
-
-    let newData = [...data];
-    switch (value) {
-      case 'date':
-        return newData.sort((a, b) => new Date(b.date) - new Date(a.date));
-      case 'salaryDesc':
-        return newData.sort((a, b) => parseSalary(b) - parseSalary(a));
-      case 'salaryAsc':
-        return newData.sort((a, b) => parseSalary(a) - parseSalary(b));
-      case 'experienceDesc':
-        return newData.sort(
-          (a, b) => parseExperience(b.total_exp) - parseExperience(a.total_exp)
-        );
-      case 'experienceAsc':
-        return newData.sort(
-          (a, b) => parseExperience(a.total_exp) - parseExperience(b.total_exp)
-        );
-      default:
-        return newData;
-    }
+    if (!Array.isArray(data)) return [];
+    
+    return [...data].sort((a, b) => {
+      switch (value) {
+        case 'date':
+          return (new Date(b.date || 0) - new Date(a.date || 0));
+        case 'salaryDesc':
+          return (parseSalary(b) - parseSalary(a));
+        case 'salaryAsc':
+          return (parseSalary(a) - parseSalary(b));
+        case 'experienceDesc':
+          return (parseExperience(b.total_exp || '') - parseExperience(a.total_exp || ''));
+        case 'experienceAsc':
+          return (parseExperience(a.total_exp || '') - parseExperience(b.total_exp || ''));
+        default:
+          return 0;
+      }
+    });
   };
 
-  // Применение сортировки при изменении критерия
   useEffect(() => {
+    console.log('Applying sort:', sortOption);
     const sortedResumes = sortData(resumes, sortOption);
-    if (Array.isArray(sortedResumes)) dispatch(setSortedResumes(sortedResumes));
-
+    console.log('Sorted resumes:', sortedResumes);
+    dispatch(setSortedResumes(sortedResumes));
+  
     const sortedVacancies = sortData(vacancies, sortOption);
-    if (Array.isArray(sortedVacancies))
-      dispatch(setSortedVacancies(sortedVacancies));
-  }, [sortOption, resumes, vacancies, dispatch]);
+    console.log('Sorted vacancies:', sortedVacancies);
+    dispatch(setSortedVacancies(sortedVacancies));
+  }, [sortOption]);
+
 
   // Обработчик изменения сортировки
   const handleSort = (value) => {
@@ -322,63 +326,63 @@ const SorterForMobile = () => {
     const container = event.target; 
   };
 
-  // Загрузка данных при изменении фильтров для вакансий
-  useEffect(() => {
-    if (!forVacancy) return;
+  // // Загрузка данных при изменении фильтров для вакансий
+  // useEffect(() => {
+  //   if (!forVacancy) return;
 
-    let params = {};
+  //   let params = {};
     
-    if (filterData.profession) params.position = filterData.profession;
-    if (filterData.city && filterData.city !== 'Любой город') params.city = filterData.city;
-    if (filterData.schedule?.length > 0) params.work_schedule = filterData.schedule;
-    if (filterData.experience?.experience_from) params.experience_from = filterData.experience.experience_from;
-    if (filterData.experience?.experience_to) params.experience_to = filterData.experience.experience_to;
-    if (filterData.experience?.no_experience) params.no_experience = filterData.experience.no_experience;
-    if (filterData.salary_from) params.salary_from = filterData.salary_from;
-    if (filterData.work_format?.length > 0) params.work_format = filterData.work_format;
-    if (filterData.education) params.education = filterData.education;
+  //   if (filterData.profession) params.position = filterData.profession;
+  //   if (filterData.city && filterData.city !== 'Любой город') params.city = filterData.city;
+  //   if (filterData.schedule?.length > 0) params.work_schedule = filterData.schedule;
+  //   if (filterData.experience?.experience_from) params.experience_from = filterData.experience.experience_from;
+  //   if (filterData.experience?.experience_to) params.experience_to = filterData.experience.experience_to;
+  //   if (filterData.experience?.no_experience) params.no_experience = filterData.experience.no_experience;
+  //   if (filterData.salary_from) params.salary_from = filterData.salary_from;
+  //   if (filterData.work_format?.length > 0) params.work_format = filterData.work_format;
+  //   if (filterData.education) params.education = filterData.education;
 
-    dispatch(getVacanciesListForApplicant(params));
-  }, [
-    filterData.salary_from,
-    filterData.experience?.experience_from,
-    filterData.experience?.experience_to,
-    filterData.work_format,
-    forVacancy,
-    dispatch,
-  ]);
+  //   dispatch(getVacanciesListForApplicant(params));
+  // }, [
+  //   filterData.salary_from,
+  //   filterData.experience?.experience_from,
+  //   filterData.experience?.experience_to,
+  //   filterData.work_format,
+  //   forVacancy,
+  //   dispatch,
+  // ]);
 
-  // Загрузка данных при изменении фильтров для резюме
-  useEffect(() => {
-    if (forVacancy) return;
+  // // Загрузка данных при изменении фильтров для резюме
+  // useEffect(() => {
+  //   if (forVacancy) return;
 
-    let params = {};
+  //   let params = {};
     
-    if (filterData.profession) params.job_title = filterData.profession;
-    if (filterData.city && filterData.city !== 'Любой город') params.city = filterData.city;
-    if (filterData.schedule?.length > 0) params.schedule = filterData.schedule;
-    if (filterData.experience?.experience_from) params.experience_from = filterData.experience.experience_from;
-    if (filterData.experience?.experience_to) params.experience_to = filterData.experience.experience_to;
-    if (filterData.experience?.no_experience) params.no_experience = filterData.experience.no_experience;
-    if (filterData.salary_from) params.salary = filterData.salary_from;
-    if (filterData.work_format?.length > 0) params.work_format = filterData.work_format;
-    if (filterData.education) params.education = filterData.education;
+  //   if (filterData.profession) params.job_title = filterData.profession;
+  //   if (filterData.city && filterData.city !== 'Любой город') params.city = filterData.city;
+  //   if (filterData.schedule?.length > 0) params.schedule = filterData.schedule;
+  //   if (filterData.experience?.experience_from) params.experience_from = filterData.experience.experience_from;
+  //   if (filterData.experience?.experience_to) params.experience_to = filterData.experience.experience_to;
+  //   if (filterData.experience?.no_experience) params.no_experience = filterData.experience.no_experience;
+  //   if (filterData.salary_from) params.salary = filterData.salary_from;
+  //   if (filterData.work_format?.length > 0) params.work_format = filterData.work_format;
+  //   if (filterData.education) params.education = filterData.education;
 
-    dispatch(getResumeList(params));
-  }, [
-    filterData.work_format,
-    filterData.schedule,
-    filterData.education,
-    filterData.salary_from,
-    forVacancy,
-    dispatch,
-  ]);
+  //   dispatch(getResumeList(params));
+  // }, [
+  //   filterData.work_format,
+  //   filterData.schedule,
+  //   filterData.education,
+  //   filterData.salary_from,
+  //   forVacancy,
+  //   dispatch,
+  // ]);
 
   return isMobile ? (
     <div className={styles.sorterForMobile}  ref={sortMenuRef}>
       <div className={styles.resultsHeader}>
         <div className={styles.resultsCount}>
-          <span className={styles.count}>{getDeclension(count, forVacancy)}</span>
+          <span className={styles.count}>Найдено {getDeclension(count, forVacancy)}</span>
         </div>
         <div className={styles.sortControl}>
           <button onClick={toggleSortMenu} className={styles.sortButton}>
