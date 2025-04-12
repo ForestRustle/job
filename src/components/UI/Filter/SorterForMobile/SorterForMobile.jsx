@@ -126,7 +126,6 @@ const SorterForMobile = () => {
     dispatch(setSortedVacancies(sortedVacancies));
   }, [sortOption]);
 
-
   // Обработчик изменения сортировки
   const handleSort = (value) => {
     dispatch(updateSortCriteria(value));
