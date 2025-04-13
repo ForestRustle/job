@@ -108,8 +108,9 @@ const FirstEmployerModal = ({
   return (
     <div className={styles.modal_overlay}>
       <div className={styles.modal}>
-        <h2>Выберите вакансию</h2>
-        <ul>
+        <div className={styles.modal_container}>
+          <h2>Выберите вакансию</h2>
+          <ul>
           {vacanciesList.map((vacancy) => (
             <li key={vacancy.id}>
               <input
@@ -132,22 +133,23 @@ const FirstEmployerModal = ({
               </Link>
             </li>
           ))}
-        </ul>
+          </ul>
 
-        <div className={styles.modal_buttons}>
-          <button
-            onClick={handleClose}
-            className={isMobile ? styles.button_mobile : styles.button}
-          >
+          <div className={styles.modal_buttons}>
+            <button
+              onClick={handleClose}
+              className={isMobile ? styles.button_mobile : styles.button}
+            >
             Отмена
-          </button>
-          <button
-            disabled={!selectedVacancy}
-            onClick={onNext}
-            className={styles.button}
-          >
-            Продолжить
-          </button>
+            </button>
+            <button
+              disabled={!selectedVacancy}
+              onClick={onNext}
+              className={styles.button}
+            >
+              Продолжить
+            </button>
+          </div>
         </div>
       </div>
     </div>
