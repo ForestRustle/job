@@ -56,7 +56,7 @@ export default function FilterVacancy() {
     // Обновляем развёрнутые данные вакансии, при смене id
     dispatch(getVacancyForApplicant(currentCardId));
   }, [currentCardId]);
-
+  
   return (
     <>
       {visibleMobileFilter ? (
