@@ -1,6 +1,7 @@
 'use client';
 import styles from './page.module.scss';
 import Sorter from '@/components/UI/Filter/Sorter/Sorter';
+import SorterForMobile from '@/components/UI/Filter/SorterForMobile/SorterForMobile';
 import { useEffect, useState } from 'react';
 import ApplicantCard from '@/components/UI/ApplicantCard/ApplicantCard';
 import ResumeDescription from '@/components/UI/Descriptions/ResumeDescriptions/ResumeDescription';
