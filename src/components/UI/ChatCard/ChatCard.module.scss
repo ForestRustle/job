@@ -54,18 +54,29 @@
       height: 65px;
     }
     .chat__content__title {
-      display: flex;
-      width: 100%;
-      max-width: 272px;
-      gap: 12px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 272px;
+        display: flex;
+        width: 100%;
+        gap: 12px;
       @include _screenMobile {
         width: 100%;
         max-width: 100%;
         gap: 4px;
+        max-width: 100%; /* Увеличьте ширину для мобильных */
+        gap: 4px;
+        font-size: 14px;
+        line-height: 16.8px;
+  
       }
       .chat__content__title__header {
+        white-space: nowrap; 
+        overflow: hidden;    
+        text-overflow: ellipsis; 
         width: 100%;
-        max-width: 100%;
+        max-width:272px;
         @include font(16px, $colorText, 500);
         line-height: 19.2px;
         letter-spacing: 0%;
