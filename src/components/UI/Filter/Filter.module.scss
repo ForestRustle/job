@@ -65,6 +65,7 @@
   display: flex;
   @include flex(column, flex-start, center);
   gap: 0;
+  z-index: 10;
 }
 .filterSearch {
   padding: 0px 12px 0px 0px;
