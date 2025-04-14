@@ -48,12 +48,13 @@
     }
     .aside {
       width: 498px;
-      height: 1365px;
+      height: 1265px;
       display: flex;
       flex-direction: column;
       gap: 12px;
       overflow-x: hidden;
-      overflow-y: scroll;
+      overflow-y: auto;
+            
       @include _screenMobile {
         width: 100%;
         height: fit-content;

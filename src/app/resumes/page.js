@@ -1,6 +1,6 @@
 'use client';
 import Filter from '@/components/UI/Filter/Filter';
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import styles from './page.module.scss';
 import ApplicantCard from '@/components/UI/ApplicantCard/ApplicantCard';
 import ResumeDescription from '@/components/UI/Descriptions/ResumeDescriptions/ResumeDescription';
@@ -33,8 +33,18 @@ export default function SearchResume() {
   const goBack = () => {
     setAsideVisible(true);
   };
+  // const asideRef = useRef(null);
+  // const prevScrollBottom = useRef(0);
+
+  // const [currentPage, setCurrentPage] = useState(1);
+  // const [isFetching, setIsFetching] = useState(false);
+  // const [isAutoloading, setIsAutoloading] = useState(false);
+
+
   useEffect(() => {
-    dispatch(getResumeList({}));
+    // dispatch(getResumeList({}));
+    dispatch(getResumeList({ page: currentPage }));
+
     dispatch(getReactionList());
     // dispatch(getResumeDetailById(currentCardId));
   }, []);
@@ -46,6 +56,98 @@ export default function SearchResume() {
       // dispatch(getResumeDetailById(currentCardId));
     }
   }, [useCookie('user_mode'), employerData]);
+
+  // useEffect(() => {
+  //   const aside = asideRef.current;
+  //   if (!aside) return;
+  
+  //   const handleScroll = () => {
+  //     if (aside.scrollTop + aside.clientHeight >= aside.scrollHeight - 100 && !isFetching) {
+  //       prevScrollBottom.current = aside.scrollHeight - aside.scrollTop;
+  //       setIsFetching(true);
+  //       setIsAutoloading(true);
+  //     }
+  //   };
+  
+  //   aside.addEventListener('scroll', handleScroll);
+  //   return () => aside.removeEventListener('scroll', handleScroll);
+  // }, [isFetching]);
+
+
+  // useEffect(() => {
+  //   if (!isFetching) return;
+  
+  //   dispatch(getResumeList({ page: currentPage + 1 }))
+  //     .unwrap()
+  //     .then(() => {
+  //       setCurrentPage(prev => prev + 1);
+  //     })
+  //     .finally(() => setIsFetching(false));
+  
+  // }, [isFetching]);
+
+
+  // useEffect(() => {
+  //   const aside = asideRef.current;
+  //   if (!aside || !isAutoloading) return;
+  
+  //   requestAnimationFrame(() => {
+  //     aside.scrollTop = aside.scrollHeight - prevScrollBottom.current;
+  //     setIsAutoloading(false);
+  //   });
+  // }, [resumeList.length, isAutoloading]);
+
+
+  const asideRef = useRef(null);
+  const prevScrollBottom = useRef(0);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [isFetching, setIsFetching] = useState(false);
+  const [isAutoloading, setIsAutoloading] = useState(false);
+  
+  useEffect(() => {
+    const aside = asideRef.current;
+    if (!aside) return;
+  
+    const handleScroll = () => {
+      if (aside.scrollTop + aside.clientHeight >= aside.scrollHeight - 100 && !isFetching) {
+        // сохраняем расстояние до низа только если это автоподгрузка
+        prevScrollBottom.current = aside.scrollHeight - aside.scrollTop;
+        setIsAutoloading(true);
+        setIsFetching(true);
+      }
+    };
+  
+    aside.addEventListener('scroll', handleScroll);
+    return () => aside.removeEventListener('scroll', handleScroll);
+  }, [isFetching]);
+  
+  useEffect(() => {
+    if (!isFetching) return;
+  
+    dispatch(getResumeList({ page: currentPage + 1 }))
+      .unwrap()
+      .then(() => {
+        setCurrentPage(prev => prev + 1);
+      })
+      .finally(() => setIsFetching(false));
+  }, [isFetching]);
+  
+  const updatedAt = useSelector((state) => state.resume.updatedAt);
+
+  useEffect(() => {
+    const aside = asideRef.current;
+    if (!aside) return;
+  
+    if (isAutoloading) {
+      requestAnimationFrame(() => {
+        aside.scrollTop = aside.scrollHeight - prevScrollBottom.current;
+        setIsAutoloading(false);
+      });
+    }
+  }, [updatedAt, isAutoloading]);
+  
+
+
 
   const currentCardId = useSelector((state) => state.resumeCard.currentId);
 
@@ -117,7 +219,7 @@ export default function SearchResume() {
             ) : (
               //ДЕСКТОП
               <>
-                <aside className={styles.aside}>
+                <aside className={styles.aside} ref={asideRef}>
                   {isLoading ? (
                     [...Array(n)].map((_, index) => (
                       <ResumeCardSkeleton key={index} />

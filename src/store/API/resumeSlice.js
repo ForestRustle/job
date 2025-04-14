@@ -111,7 +111,6 @@ export const getResumeList = createAsyncThunk(
             : {}),
         },
       });
-      console.log("ReSPONSE:", response)
       console.log('Response status:', response.status);
 
       if (!response.ok) {
@@ -130,8 +129,6 @@ export const getResumeList = createAsyncThunk(
     }
   }
 );
-
-
 
 //! post
 export const postResumeEducation = createAsyncThunk(
@@ -1631,8 +1628,14 @@ const resumeSlice = createSlice({
     });
     builder.addCase(getResumeList.fulfilled, (state, action) => {
       state.responseErrors = [];
-      state.resumeList = action.payload;
+      // state.resumeList = action.payload;
+      if (action.meta.arg.page && action.meta.arg.page > 1) {
+        state.resumeList.results = [...state.resumeList.results, ...action.payload.results];
+      } else {
+        state.resumeList = action.payload;
+      }
       state.isLoading = false;
+      state.updatedAt = Date.now();
     });
     builder.addCase(getResumeList.rejected, (state, action) => {
       state.responseErrors = [];
