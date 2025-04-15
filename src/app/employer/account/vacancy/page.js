@@ -100,7 +100,7 @@ const VacancyPage = () => {
                   <VacancyListSkeleton />
                 ) : (
                   <VacancyList
-                    vacancies={filteredVacancies}
+                    vacancies={vacanciesList}
                     selectedVacancy={selectedVacancy}
                     onVacancySelect={handleVacancySelect}
                     onOptionClick={() => {
@@ -136,7 +136,7 @@ const VacancyPage = () => {
                 <VacancyListSkeleton />
               ) : (
                 <VacancyList
-                  vacancies={filteredVacancies}
+                  vacancies={vacanciesList}
                   selectedVacancy={selectedVacancy}
                   onVacancySelect={handleVacancySelect}
                 />

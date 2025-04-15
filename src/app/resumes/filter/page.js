@@ -109,7 +109,7 @@ export default function FilterResume() {
                     ) : (
                       <>
                         {data.length > 0 ? (
-                          resumeList.map((item) => {
+                          displayResumes.map((item) => {
                             return (
                               <ApplicantCard
                                 item={item}

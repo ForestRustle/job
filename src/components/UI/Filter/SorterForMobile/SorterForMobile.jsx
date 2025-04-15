@@ -20,7 +20,7 @@ const SorterForMobile = () => {
   
   const [forVacancy, setForVacancy] = useState(false);
   const [forResume, setForResume] = useState(false);
- const [count, setCount] = useState(
+  const [count, setCount] = useState(
     forVacancy ? vacancies.length : resumes.length
   );
   const [showSortMenu, setShowSortMenu] = useState(false);
@@ -54,13 +54,13 @@ const SorterForMobile = () => {
 
   // Обновление счетчика при изменении данных
   useEffect(() => {
-     if (forVacancy) {
-       setCount(vacancies.length);
-     }
-     if (forResume) {
-       setCount(resumes.length);
-     }
-   }, [vacancies, resumes, forVacancy, forResume]);
+      if (forVacancy) {
+        setCount(vacancies.length);
+      }
+      if (forResume) {
+        setCount(resumes.length);
+      }
+  }, [vacancies, resumes, forVacancy, forResume]);
   
 
   // Парсинг опыта работы
@@ -396,7 +396,6 @@ const SorterForMobile = () => {
             <div 
               key={option.value} 
               className={styles.sortOption}
-             
             >
               <input
                 type="radio"
