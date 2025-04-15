@@ -56,6 +56,29 @@
         text-align: left;
       }
     }
+    .vacancy_archieved {
+      width: 344px;
+      // height: 58px;
+      max-height: 58px;
+      @include font(24px, $colorTextUnactive, 500);
+      line-height: 28.8px;
+      display: -webkit-box;
+      line-clamp: 2;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      @include _screenMobile {
+        width: 280px;
+        height: 26px;
+        max-height: 58px;
+        white-space: nowrap;
+        display: inline;
+        font-size: 22px;
+        line-height: 26.4px;
+        text-align: left;
+      }
+    }
     .vacancy__box {
       width: 450px;
       height: 56px;
@@ -97,6 +120,19 @@
       width: 450px;
       height: 24px;
       @include font(20px, $colorText, 500);
+      line-height: 24px;
+      letter-spacing: 0%;
+      @include _screenMobile {
+        width: 280px;
+        height: 22px;
+        font-size: 18px;
+        line-height: 21.6px;
+      }
+    }
+    .vacancy_salary_archieved {
+      width: 450px;
+      height: 24px;
+      @include font(20px, $colorTextUnactive, 500);
       line-height: 24px;
       letter-spacing: 0%;
       @include _screenMobile {

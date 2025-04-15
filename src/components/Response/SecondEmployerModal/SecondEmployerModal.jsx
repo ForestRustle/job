@@ -56,9 +56,7 @@ const SecondEmployerModal = ({
     validateMessage(message);
   }, [message]);
   const handleSubmit = () => {
-    if (error || !message.trim()) {
-      return;
-    }
+    if (error) return;
     // Комплектуем dataReaction для отправки реакции
     const dataReaction = {
       resume: resumeId,

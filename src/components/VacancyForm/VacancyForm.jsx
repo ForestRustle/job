@@ -60,7 +60,7 @@ const VacancyForm = () => {
       } else {
         dispatch(openInfoVacancyModal());
       }
-    }, 3000);
+    }, 1500);
 
     return () => {
       clearTimeout(timeotId);

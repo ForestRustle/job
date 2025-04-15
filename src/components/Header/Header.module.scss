@@ -172,6 +172,7 @@
 .createVacancy {
   & > div:nth-child(2) {
     transform: translateX(-21.2%);
+    z-index: 1;
     @include _screenMobile {
       transform: none;
     }

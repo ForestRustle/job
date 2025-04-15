@@ -11,7 +11,10 @@ export default function EmployerChat() {
   const goBack = () => {
     setAsideVisible(true);
   };
-
+  const cutText = (text) => {
+    if (text.length > 27) {
+      return text.slice(0, 23) + '...'; // Обрезаем текст до 23 символов и добавляем "..."
+    }}
   return (
     <main className={styles.main}>
       {!isMobile && (

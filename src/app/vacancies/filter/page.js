@@ -56,7 +56,7 @@ export default function FilterVacancy() {
     // Обновляем развёрнутые данные вакансии, при смене id
     dispatch(getVacancyForApplicant(currentCardId));
   }, [currentCardId]);
-
+  
   return (
     <>
       {visibleMobileFilter ? (
@@ -110,7 +110,7 @@ export default function FilterVacancy() {
                       <>
                         {data.length > 0 ? (
                           
-                          data.map((item, index) => {
+                          sortedVacancies.map((item, index) => {
                             return (
                               <EmployerCard
                                 key={item.id}

@@ -78,6 +78,8 @@ const VacancyList = ({
     }
   };
 
+  console.log(vacancies)
+
 
   return (
     <div className={styles.vacancyList}>
@@ -89,7 +91,7 @@ const VacancyList = ({
           }`}
           onClick={() => hendleClickCard(vacancy)}
         >
-          <h3 className={styles.vacancy__title}>{vacancy.position}</h3>
+          <h3 className={`${vacancy.is_archieved === true ? styles.vacancy_archieved : styles.vacancy__title}`}>{vacancy.position}</h3>
           <div className={styles.vacancy__box}>
             <div className={styles.vacancy__box__row}>
               <img
@@ -110,7 +112,7 @@ const VacancyList = ({
               <p className={styles.vacancy__box__row__txt}>{exp(vacancy)}</p>
             </div>
           </div>
-          <p className={styles.vacancy__salary}>
+          <p className={`${vacancy.is_archieved === true ? styles.vacancy_salary_archieved : styles.vacancy__salary}`}>
             {vacancy.salary_from ? vacancy.salary_from.toLocaleString() : "ЗП не указана"} ₽
           </p>
           <div className={styles.vacancy__footer}>
