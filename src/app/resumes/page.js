@@ -1,14 +1,15 @@
 'use client';
 import Filter from '@/components/UI/Filter/Filter';
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import styles from './page.module.scss';
 import ApplicantCard from '@/components/UI/ApplicantCard/ApplicantCard';
 import ResumeDescription from '@/components/UI/Descriptions/ResumeDescriptions/ResumeDescription';
 import { useDispatch, useSelector } from 'react-redux';
-import { getResumeList } from '@/store/API/resumeSlice';
+import { getResumeDetailById, getResumeList } from '@/store/API/resumeSlice';
 import ResumeCardSkeleton from '@/components/UI/CardSkeletons/resumeCardSkeletons';
 import ResumeDescriptionSkeleton from '@/components/UI/CardSkeletons/resumeDescriptionSkeletons';
 import { getReactionList } from '@/store/API/reactionSlice';
+import { useCookie } from '@/hooks/useCookie';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 import FilterForMobile from '@/components/UI/Filter/FilterForMobile/FilterForMobile';
 import FilterMobilePage from '@/components/UI/Filter/FilterMobilePage/FilterMobilePage';
@@ -20,21 +21,127 @@ export default function SearchResume() {
   const dispatch = useDispatch();
   const n = 5;
   const isLoading = useSelector((state) => state.resume.isLoading);
+  const employerData = useSelector((state) => state.accountUser.employer);
   const { isAsideVisible, setAsideVisible, isMobile } = useResponsiveLayout();
   const visibleMobileFilter = useSelector(
     (state) => state.filter.visibleMobileFilter
   );
   const resumeList = useSelector((state) => state.resume.resumeList.results);
+  console.log("RESUME LIST", resumeList)
   const idResume = useSelector((state) => state.resume.resume.id);
   const data = resumeList.length > 0 ? resumeList : [];
   const goBack = () => {
     setAsideVisible(true);
   };
-  console.log('SEARCH RESUME');
+  // const asideRef = useRef(null);
+  // const prevScrollBottom = useRef(0);
+
+  // const [currentPage, setCurrentPage] = useState(1);
+  // const [isFetching, setIsFetching] = useState(false);
+  // const [isAutoloading, setIsAutoloading] = useState(false);
+
+
   useEffect(() => {
-    dispatch(getResumeList({}));
+    // dispatch(getResumeList({}));
+    dispatch(getResumeList({ page: currentPage }));
+
     dispatch(getReactionList());
+    // dispatch(getResumeDetailById(currentCardId));
   }, []);
+
+  useEffect(() => {
+    if (employerData.user.email) {
+      dispatch(getResumeList({}));
+      dispatch(getReactionList());
+      // dispatch(getResumeDetailById(currentCardId));
+    }
+  }, [useCookie('user_mode'), employerData]);
+
+
+
+  const [totalCount, setTotalCount] = useState(0);
+  const pageSize = 5;
+  const [currentPage, setCurrentPage] = useState(1);
+  const [isFetching, setIsFetching] = useState(false);
+  const [isLoadingFirstPage, setIsLoadingFirstPage] = useState(true);
+  const asideRef = useRef(null);
+
+  // Подсчет страниц
+  const totalPages = Math.ceil(totalCount / pageSize);
+
+  // Скролл для автоподгрузки
+  useEffect(() => {
+    const aside = asideRef.current;
+    if (!aside) return;
+
+    const handleScroll = () => {
+      if (
+        aside.scrollTop + aside.clientHeight >= aside.scrollHeight - 100 &&
+        !isFetching &&
+        currentPage <= totalPages
+      ) {
+        setIsFetching(true);
+      }
+    };
+
+    aside.addEventListener('scroll', handleScroll);
+    return () => aside.removeEventListener('scroll', handleScroll);
+  }, [isFetching, currentPage, totalPages]);
+
+  useEffect(() => {
+    const target = isMobile ? window : asideRef.current;
+    if (!target) return;
+  
+    const handleScroll = () => {
+      const scrollTop = isMobile ? window.scrollY : target.scrollTop;
+      const scrollHeight = isMobile ? document.body.scrollHeight : target.scrollHeight;
+      const clientHeight = isMobile ? window.innerHeight : target.clientHeight;
+  
+      if (scrollTop + clientHeight >= scrollHeight - 100 && !isFetching && currentPage <= totalPages) {
+        setIsFetching(true);
+      }
+    };
+  
+    target.addEventListener('scroll', handleScroll);
+    return () => target.removeEventListener('scroll', handleScroll);
+  }, [isFetching, currentPage, totalPages, isMobile]);
+
+  // Загрузка первой страницы
+  useEffect(() => {
+    if (currentPage !== 1) return;
+
+    setIsLoadingFirstPage(true);
+    dispatch(getResumeList({ page: 1 }))
+      .unwrap()
+      .then((data) => {
+        setTotalCount(data.count);   // Сохраняем общее количество резюме
+        setCurrentPage(2);           // Готовимся к следующей странице
+      })
+      .finally(() => {
+        setIsLoadingFirstPage(false);
+        setIsFetching(false);
+      });
+  }, [dispatch]);
+
+  // Загрузка следующих страниц при скролле
+  useEffect(() => {
+    if (!isFetching) return;
+    if (currentPage > totalPages) {
+      setIsFetching(false);
+      return;
+    }
+
+    dispatch(getResumeList({ page: currentPage }))
+      .unwrap()
+      .then(() => {
+        setCurrentPage(prev => prev + 1);
+      })
+      .finally(() => setIsFetching(false));
+  }, [isFetching, currentPage, totalPages, dispatch]);
+
+
+
+  const currentCardId = useSelector((state) => state.resumeCard.currentId);
 
   return (
     <>
@@ -75,7 +182,7 @@ export default function SearchResume() {
                 </div>
               ) : (
                 <>
-                  <aside className={styles.aside}>
+                  <aside className={styles.aside} ref={asideRef}>
                     {isLoading ? (
                       [...Array(n)].map((_, index) => (
                         <ResumeCardSkeleton key={index} />
@@ -104,12 +211,14 @@ export default function SearchResume() {
             ) : (
               //ДЕСКТОП
               <>
-                <aside className={styles.aside}>
-                  {isLoading ? (
+                <aside className={styles.aside} ref={asideRef}>
+                  {isLoadingFirstPage ? (
                     [...Array(n)].map((_, index) => (
                       <ResumeCardSkeleton key={index} />
                     ))
                   ) : (
+
+                    
                     <>
                       {data.length > 0 ? (
                         resumeList.map((item) => {
