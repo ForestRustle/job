@@ -1471,6 +1471,9 @@ const resumeSlice = createSlice({
         state[`${key}`] = data;
       }
     },
+    setResumeList: (state, action) => {
+      state.resumeList = action.payload;
+    },
     addLanguage(state) {
       state.resume.language.push({
         id: null, //integer
@@ -1630,9 +1633,11 @@ const resumeSlice = createSlice({
       state.responseErrors = [];
       // state.resumeList = action.payload;
       if (action.meta.arg.page && action.meta.arg.page > 1) {
-        state.resumeList.results = [...state.resumeList.results, ...action.payload.results];
+        const existingIds = new Set(state.resumeList.results.map(item => item.id));
+        const newItems = action.payload.results.filter(item => !existingIds.has(item.id));
+        state.resumeList.results = [...state.resumeList.results, ...newItems];
       } else {
-        state.resumeList = action.payload;
+        state.resumeList.results = action.payload.results;
       }
       state.isLoading = false;
       state.updatedAt = Date.now();
@@ -2003,6 +2008,7 @@ export const {
   addEducation,
   updateEducation,
   deleteEducation,
+  setResumeList
 } = resumeSlice.actions;
 
 export default resumeSlice.reducer;

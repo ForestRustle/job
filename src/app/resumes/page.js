@@ -57,95 +57,87 @@ export default function SearchResume() {
     }
   }, [useCookie('user_mode'), employerData]);
 
-  // useEffect(() => {
-  //   const aside = asideRef.current;
-  //   if (!aside) return;
-  
-  //   const handleScroll = () => {
-  //     if (aside.scrollTop + aside.clientHeight >= aside.scrollHeight - 100 && !isFetching) {
-  //       prevScrollBottom.current = aside.scrollHeight - aside.scrollTop;
-  //       setIsFetching(true);
-  //       setIsAutoloading(true);
-  //     }
-  //   };
-  
-  //   aside.addEventListener('scroll', handleScroll);
-  //   return () => aside.removeEventListener('scroll', handleScroll);
-  // }, [isFetching]);
 
 
-  // useEffect(() => {
-  //   if (!isFetching) return;
-  
-  //   dispatch(getResumeList({ page: currentPage + 1 }))
-  //     .unwrap()
-  //     .then(() => {
-  //       setCurrentPage(prev => prev + 1);
-  //     })
-  //     .finally(() => setIsFetching(false));
-  
-  // }, [isFetching]);
-
-
-  // useEffect(() => {
-  //   const aside = asideRef.current;
-  //   if (!aside || !isAutoloading) return;
-  
-  //   requestAnimationFrame(() => {
-  //     aside.scrollTop = aside.scrollHeight - prevScrollBottom.current;
-  //     setIsAutoloading(false);
-  //   });
-  // }, [resumeList.length, isAutoloading]);
-
-
-  const asideRef = useRef(null);
-  const prevScrollBottom = useRef(0);
+  const [totalCount, setTotalCount] = useState(0);
+  const pageSize = 5;
   const [currentPage, setCurrentPage] = useState(1);
   const [isFetching, setIsFetching] = useState(false);
-  const [isAutoloading, setIsAutoloading] = useState(false);
-  
+  const [isLoadingFirstPage, setIsLoadingFirstPage] = useState(true);
+  const asideRef = useRef(null);
+
+  // Подсчет страниц
+  const totalPages = Math.ceil(totalCount / pageSize);
+
+  // Скролл для автоподгрузки
   useEffect(() => {
     const aside = asideRef.current;
     if (!aside) return;
+
+    const handleScroll = () => {
+      if (
+        aside.scrollTop + aside.clientHeight >= aside.scrollHeight - 100 &&
+        !isFetching &&
+        currentPage <= totalPages
+      ) {
+        setIsFetching(true);
+      }
+    };
+
+    aside.addEventListener('scroll', handleScroll);
+    return () => aside.removeEventListener('scroll', handleScroll);
+  }, [isFetching, currentPage, totalPages]);
+
+  useEffect(() => {
+    const target = isMobile ? window : asideRef.current;
+    if (!target) return;
   
     const handleScroll = () => {
-      if (aside.scrollTop + aside.clientHeight >= aside.scrollHeight - 100 && !isFetching) {
-        // сохраняем расстояние до низа только если это автоподгрузка
-        prevScrollBottom.current = aside.scrollHeight - aside.scrollTop;
-        setIsAutoloading(true);
+      const scrollTop = isMobile ? window.scrollY : target.scrollTop;
+      const scrollHeight = isMobile ? document.body.scrollHeight : target.scrollHeight;
+      const clientHeight = isMobile ? window.innerHeight : target.clientHeight;
+  
+      if (scrollTop + clientHeight >= scrollHeight - 100 && !isFetching && currentPage <= totalPages) {
         setIsFetching(true);
       }
     };
   
-    aside.addEventListener('scroll', handleScroll);
-    return () => aside.removeEventListener('scroll', handleScroll);
-  }, [isFetching]);
-  
+    target.addEventListener('scroll', handleScroll);
+    return () => target.removeEventListener('scroll', handleScroll);
+  }, [isFetching, currentPage, totalPages, isMobile]);
+
+  // Загрузка первой страницы
+  useEffect(() => {
+    if (currentPage !== 1) return;
+
+    setIsLoadingFirstPage(true);
+    dispatch(getResumeList({ page: 1 }))
+      .unwrap()
+      .then((data) => {
+        setTotalCount(data.count);   // Сохраняем общее количество резюме
+        setCurrentPage(2);           // Готовимся к следующей странице
+      })
+      .finally(() => {
+        setIsLoadingFirstPage(false);
+        setIsFetching(false);
+      });
+  }, [dispatch]);
+
+  // Загрузка следующих страниц при скролле
   useEffect(() => {
     if (!isFetching) return;
-  
-    dispatch(getResumeList({ page: currentPage + 1 }))
+    if (currentPage > totalPages) {
+      setIsFetching(false);
+      return;
+    }
+
+    dispatch(getResumeList({ page: currentPage }))
       .unwrap()
       .then(() => {
         setCurrentPage(prev => prev + 1);
       })
       .finally(() => setIsFetching(false));
-  }, [isFetching]);
-  
-  const updatedAt = useSelector((state) => state.resume.updatedAt);
-
-  useEffect(() => {
-    const aside = asideRef.current;
-    if (!aside) return;
-  
-    if (isAutoloading) {
-      requestAnimationFrame(() => {
-        aside.scrollTop = aside.scrollHeight - prevScrollBottom.current;
-        setIsAutoloading(false);
-      });
-    }
-  }, [updatedAt, isAutoloading]);
-  
+  }, [isFetching, currentPage, totalPages, dispatch]);
 
 
 
@@ -190,7 +182,7 @@ export default function SearchResume() {
                 </div>
               ) : (
                 <>
-                  <aside className={styles.aside}>
+                  <aside className={styles.aside} ref={asideRef}>
                     {isLoading ? (
                       [...Array(n)].map((_, index) => (
                         <ResumeCardSkeleton key={index} />
@@ -220,11 +212,13 @@ export default function SearchResume() {
               //ДЕСКТОП
               <>
                 <aside className={styles.aside} ref={asideRef}>
-                  {isLoading ? (
+                  {isLoadingFirstPage ? (
                     [...Array(n)].map((_, index) => (
                       <ResumeCardSkeleton key={index} />
                     ))
                   ) : (
+
+                    
                     <>
                       {data.length > 0 ? (
                         resumeList.map((item) => {
