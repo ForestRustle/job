@@ -64,7 +64,7 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
   };
   const [filterDataForVacancy, setFilterDataForVacancy] = useState({
     profession: filterData.profession || '',
-    salary: filterData.salary || '',
+    salary: filterData.salary || '', 
     region: filterData.city || '',
     schedule: filterData.schedule || [],
   });
