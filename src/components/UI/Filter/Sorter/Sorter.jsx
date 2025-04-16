@@ -17,8 +17,6 @@ import {
   setSortedResumes,
 } from '@/store/sortSlice';
 
-
-
 // Функция для склонения слова "вакансия" по числам
 const getDeclension = (count, isVacancy) => {
   if (isVacancy) {
@@ -99,7 +97,7 @@ const Sorter = (props) => {
     if (forResume) {
       setCount(resumes.length);
     }
-  }, [vacancies, resumes, forVacancy, forResume]); // [vacancies, resumes, dispatch])
+  }, [vacancies, resumes, forVacancy, forResume]);
 
   // Настройки фильтров в зависимости от типа страницы
   const filters = forResume
@@ -162,10 +160,6 @@ const Sorter = (props) => {
     education: filterData.education ? [filterData.education] : [],
   });
 
-
-
-
-
   const [showFilter, setShowFilter] = useState(null);
   const [showSortMenu, setShowSortMenu] = useState(false);
 
@@ -173,7 +167,6 @@ const Sorter = (props) => {
   const sortMenuRef = useRef(null);
 
   // Получение подписи для фильтра
-  
   const getFilterLabel = (filter) => {
     switch (filter) {
       case 'Зарплата':
@@ -396,223 +389,84 @@ const Sorter = (props) => {
     }
   };
 
-  
-  
-  // const clearFilters = () => {
-  //   setSelectedFilters({});
-  //   setSortOption('date');
-  //   dispatch(
-  //     updateFilterState({
-  //       page: 'filterParams',
-  //       key: 'work_format',
-  //       data: [],
-  //     })
-  //   );
-  //   dispatch(
-  //     updateFilterState({
-  //       page: 'filterParams',
-  //       key: 'salary_from',
-  //       data: '',
-  //     })
-  //   );
-  //   if (forVacancy) {
-  //     dispatch(
-  //       updateFilterExperienceState({
-  //         key: 'experience_to',
-  //         data: '',
-  //       })
-  //     );
-  //     dispatch(
-  //       updateFilterExperienceState({
-  //         key: 'experience_from',
-  //         data: '',
-  //       })
-  //     );
-  //   } else {
-  //     dispatch(
-  //       updateFilterState({
-  //         page: 'filterParams',
-  //         key: 'education',
-  //         data: '',
-  //       })
-  //     );
-  //     dispatch(
-  //       updateFilterState({
-  //         page: 'filterParams',
-  //         key: 'schedule',
-  //         data: [],
-  //       })
-  //     );
-  //   }
-  // };
-
-  
-
-
-  // Закрытие фильтров при клике вне
-  useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (
-        event.target.closest('input[type="checkbox"]') ||
-        event.target.closest('label')
-      ) {
-        return;
-      }
-
-      if (
-        !sortMenuRef.current?.contains(event.target) &&
-        !filterRefs.current.some((ref) => ref.current?.contains(event.target))
-      ) {
-        setShowFilter(null);
-        setShowSortMenu(false);
-      }
-    };
-
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-    };
-  }, []);
-
   // Обновление фильтров в Redux
-  // useEffect(() => {
-  //   if (selectedFilters.format) {
-  //     const selected = selectedOptions(formatOptions, selectedFilters.format);
-  //     selected.length > 0
-  //       ? dispatch(
-  //           updateFilterState({
-  //             page: 'filterParams',
-  //             key: 'work_format',
-  //             data: selected,
-  //           })
-  //         )
-  //       : dispatch(
-  //           updateFilterState({
-  //             page: 'filterParams',
-  //             key: 'work_format',
-  //             data: [],
-  //           })
-  //         );
-  //   }
-  //   if (selectedFilters.schedule) {
-  //     const selected = selectedOptions(
-  //       scheduleOptions,
-  //       selectedFilters.schedule
-  //     );
-  //     selected.length > 0
-  //       ? dispatch(
-  //           updateFilterState({
-  //             page: 'filterParams',
-  //             key: 'schedule',
-  //             data: selected,
-  //           })
-  //         )
-  //       : dispatch(
-  //           updateFilterState({
-  //             page: 'filterParams',
-  //             key: 'schedule',
-  //             data: [], // ''
-  //           })
-  //         );
-  //   }
-  //   if (selectedFilters.salaryFrom) {
-  //     dispatch(
-  //       updateFilterState({
-  //         page: 'filterParams',
-  //         key: 'salary_from',
-  //         data: selectedFilters.salaryFrom.replace(/\s/g, ''),
-  //       })
-  //     );
-  //   }
-  //   if (selectedFilters.experienceFrom || selectedFilters.experienceTo) {
-  //     dispatch(
-  //       updateFilterExperienceState({
-  //         key: 'experience_from',
-  //         data: selectedFilters.experienceFrom,
-  //       })
-  //     );
-  //     dispatch(
-  //       updateFilterExperienceState({
-  //         key: 'experience_to',
-  //         data: selectedFilters.experienceTo,
-  //       })
-  //     );
-  //   }
-  //   if (selectedFilters.education && selectedFilters.education.length > 0) {
-  //     dispatch(
-  //       updateFilterState({
-  //         page: 'filterParams',
-  //         key: 'education',
-  //         data: selectedFilters.education[0],
-  //       })
-  //     );
-  //   }
-  // }, [selectedFilters]);
-
-
-
   useEffect(() => {
-        if (selectedFilters.format) {
-          const selected = selectedOptions(formatOptions, selectedFilters.format);
-          selected.length > 0
-            ? dispatch(
-                updateFilterState({
-                  page: 'filterParams',
-                  key: 'work_format',
-                  data: selected,
-                })
-              )
-            : dispatch(
-                updateFilterState({
-                  page: 'filterParams',
-                  key: 'work_format',
-                  data: '',
-                })
-              );
-        }
-        if (selectedFilters.schedule) {
-          const selected = selectedOptions(
-            scheduleOptions,
-            selectedFilters.schedule
+    if (selectedFilters.format) {
+      const selected = selectedOptions(formatOptions, selectedFilters.format);
+      selected.length > 0
+        ? dispatch(
+            updateFilterState({
+              page: 'filterParams',
+              key: 'work_format',
+              data: selected,
+            })
+          )
+        : dispatch(
+            updateFilterState({
+              page: 'filterParams',
+              key: 'work_format',
+              data: [],
+            })
           );
-          selected.length > 0
-            ? dispatch(
-                updateFilterState({
-                  page: 'filterParams',
-                  key: 'schedule',
-                  data: selected,
-                })
-              )
-            : dispatch(
-                updateFilterState({
-                  page: 'filterParams',
-                  key: 'schedule',
-                  data: '',
-                })
-              );
-        }
-        if (selectedFilters.education) {
-          const selected = selectedOptions(
-            educationOptions,
-            selectedFilters.education
+    }
+    if (selectedFilters.schedule) {
+      const selected = selectedOptions(
+        scheduleOptions,
+        selectedFilters.schedule
+      );
+      selected.length > 0
+        ? dispatch(
+            updateFilterState({
+              page: 'filterParams',
+              key: 'schedule',
+              data: selected,
+            })
+          )
+        : dispatch(
+            updateFilterState({
+              page: 'filterParams',
+              key: 'schedule',
+              data: [],
+            })
           );
-          selected.length > 0
-            ? dispatch(
-                updateFilterState({
-                  page: 'filterParams',
-                  key: 'education',
-                  data: selected,
-                })
-              )
-            : dispatch(
-                updateFilterState({
-                  page: 'filterParams',
-                  key: 'education',
-                  data: '',
-                })
-              );
-        }
-      }, [selectedFilters]);
+    }
+    if (selectedFilters.salaryFrom) {
+      dispatch(
+        updateFilterState({
+          page: 'filterParams',
+          key: 'salary_from',
+          data: selectedFilters.salaryFrom.replace(/\s/g, ''),
+        })
+      );
+    }
+    if (selectedFilters.experienceFrom || selectedFilters.experienceTo) {
+      dispatch(
+        updateFilterExperienceState({
+          key: 'experience_from',
+          data: selectedFilters.experienceFrom,
+        })
+      );
+      dispatch(
+        updateFilterExperienceState({
+          key: 'experience_to',
+          data: selectedFilters.experienceTo,
+        })
+      );
+    }
+    if (selectedFilters.education && selectedFilters.education.length > 0) {
+      const selected = selectedOptions(
+        educationOptions,
+        selectedFilters.education
+      );
+      dispatch(
+        updateFilterState({
+          page: 'filterParams',
+          key: 'education',
+          data: selected.length > 0 ? selected[0] : '',
+        })
+      );
+    }
+  }, [selectedFilters]);
 
   // Загрузка данных при изменении фильтров для вакансий
   useEffect(() => {
@@ -776,7 +630,7 @@ const Sorter = (props) => {
                           <button
                             onClick={() => {
                               applyFilter(
-                                'Зарплата',
+                                'salaryFrom',
                                 selectedFilters.salaryFrom
                               );
                               const salary = selectedFilters.salaryFrom.replace(
@@ -849,10 +703,8 @@ const Sorter = (props) => {
                           </div>
                           <button
                             onClick={() => {
-                              applyFilter('experience', {
-                                from: selectedFilters.experienceFrom,
-                                to: selectedFilters.experienceTo,
-                              });
+                              applyFilter('experienceFrom', selectedFilters.experienceFrom);
+                              applyFilter('experienceTo', selectedFilters.experienceTo);
                               dispatch(
                                 updateFilterExperienceState({
                                   key: 'experience_from',
@@ -942,34 +794,43 @@ const Sorter = (props) => {
                       {filter === 'Образование' && (
                         <div className={styles.checkboxFilter}>
                           {educationOptions.map((option) => (
-                              <label key={option} className={styles.checkboxLabel}>
-                                <input
-                                    type="checkbox"
-                                    checked={
-                                        selectedFilters.education?.includes(option) ||
-                                        false
-                                    }
-                                    onChange={() => {
-                                      setSelectedFilters((prev) => ({
-                                        ...prev,
-                                        education: prev.education?.includes(option)
-                                            ? prev.education.filter(
-                                                (opt) => opt !== option
-                                            )
-                                            : [...(prev.education || []), option],
-                                      }));
-                                    }}
-                                />
-                                <span className={styles.checkboxText}>
-                          {option}
-                        </span>
-                              </label>
+                            <label
+                              key={option}
+                              className={styles.checkboxLabel}
+                            >
+                              <input
+                                type="checkbox"
+                                checked={
+                                  selectedFilters.education?.includes(option) ||
+                                  false
+                                }
+                                onChange={() => {
+                                  const newEducation = selectedFilters.education?.includes(option)
+                                    ? selectedFilters.education.filter(opt => opt !== option)
+                                    : [...(selectedFilters.education || []), option];
+                                  
+                                  setSelectedFilters(prev => ({
+                                    ...prev,
+                                    education: newEducation
+                                  }));
+                                  setShowFilter(null);
+                                  const selected = selectedOptions(educationOptions, newEducation);
+                                  dispatch(
+                                    updateFilterState({
+                                      page: 'filterParams',
+                                      key: 'education',
+                                      data: selected.length > 0 ? selected[0] : '',
+                                    })
+                                  );
+                                }}
+                              />
+                              <span className={styles.checkboxText}>
+                                {option}
+                              </span>
+                            </label>
                           ))}
                         </div>
                       )}
-
-
-
                     </div>
                   </>
                 )}
@@ -1000,7 +861,7 @@ const Sorter = (props) => {
             </button>
 
             {showSortMenu && (
-              <div onCha className={styles.sortMenu}>
+              <div className={styles.sortMenu}>
                 {sortingOptions.map((option) => (
                   <label className={styles.sortOption} key={option.value}>
                     <input
