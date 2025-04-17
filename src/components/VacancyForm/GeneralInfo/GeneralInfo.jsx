@@ -556,7 +556,8 @@ const GeneralInfo = ({ id_vacancy }) => {
                 id="salary"
                 type="textsalary"
                 inputName="salary_to"
-                placeholder="до, &#x20bd;"
+                limit ="до"
+                placeholder=", &#x20bd;"
                 value={formData.salary_to}
                 pattern={regexSalary}
                 onChange={handleInputChange}
@@ -650,7 +651,8 @@ const GeneralInfo = ({ id_vacancy }) => {
                 id="experience"
                 type="number"
                 inputName="experience_from"
-                placeholder="от, лет"
+                limit ="от"
+                placeholder= ", лет"
                 disabled={disabledExperience}
                 value={formData.experience_from}
                 onChange={handleInputChange}
@@ -664,7 +666,8 @@ const GeneralInfo = ({ id_vacancy }) => {
                 type="number"
                 inputName="experience_to"
                 disabled={disabledExperience}
-                placeholder="до, лет"
+                limit ="до"
+                placeholder= ", лет"
                 value={formData.experience_to}
                 onChange={handleInputChange}
                 className={
