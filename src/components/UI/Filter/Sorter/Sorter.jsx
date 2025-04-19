@@ -798,47 +798,48 @@ const Sorter = (props) => {
                         </div>
                       )}
                       {filter === "Образование" && (
-  <div className={styles.checkboxFilter}>
-    {educationOptions.map((option) => (
-      <label key={option} className={styles.checkboxLabel}>
-        <input
-          type="checkbox"
-          checked={
-            selectedFilters.education?.includes(option) ||
-            false
-          }
-          onChange={() => {
-            // Сбрасываем все предыдущие выборы и устанавливаем только текущий вариант
-            const newEducation = [option];
-            
-            setSelectedFilters((prev) => ({
-              ...prev,
-              education: newEducation,
-            }));
+                        <div className={styles.checkboxFilter}>
+                          {educationOptions.map((option) => (
+                            <label
+                              key={option}
+                              className={styles.checkboxLabel}
+                            >
+                              <input
+                                type="checkbox"
+                                checked={
+                                  selectedFilters.education?.includes(option) ||
+                                  false
+                                }
+                                onChange={() => {
+                                  const newEducation = [option];
 
-            const selected = selectedOptions(
-              educationOptions,
-              newEducation
-            );
-            dispatch(
-              updateFilterState({
-                page: "filterParams",
-                key: "education",
-                data: selected.length > 0 ? selected[0] : "",
-              })
-            );
-            
-            // Закрываем дропдаун после выбора
-            setShowFilter(null);
-          }}
-        />
-        <span className={styles.checkboxText}>
-          {option}
-        </span>
-      </label>
-    ))}
-  </div>
-)}
+                                  setSelectedFilters((prev) => ({
+                                    ...prev,
+                                    education: newEducation,
+                                  }));
+
+                                  const selected = selectedOptions(
+                                    educationOptions,
+                                    newEducation
+                                  );
+                                  dispatch(
+                                    updateFilterState({
+                                      page: "filterParams",
+                                      key: "education",
+                                      data:
+                                        selected.length > 0 ? selected[0] : "",
+                                    })
+                                  );
+                                  setShowFilter(null);
+                                }}
+                              />
+                              <span className={styles.checkboxText}>
+                                {option}
+                              </span>
+                            </label>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   </>
                 )}
