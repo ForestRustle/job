@@ -24,7 +24,7 @@ const initialState = {
     // - под salary для резюме
     salary_from: '',
     work_format: [],
-    education: '',
+    education: [],
   },
   // searchPage: {
   //   position: '',

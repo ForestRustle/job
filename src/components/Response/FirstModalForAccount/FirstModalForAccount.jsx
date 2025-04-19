@@ -31,6 +31,7 @@ const FirstModalForAccount = ({ onSubmit, onClose }) => {
   const isMobile = window.innerWidth <= 580;
 
   const handleCancel = () => {
+    console.log("handleCancel вызывается");
     dispatch(setIdForReaction(null));
     onClose();
   };
