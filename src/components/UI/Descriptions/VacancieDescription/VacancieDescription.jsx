@@ -35,6 +35,8 @@ const VacancieDescription = () => {
   const [showResponseModalAccount, setShowResponseModalAccount] =
     useState(false);
 
+
+
   // const isAuthorization = Boolean(
   //   useSelector((state) => state.accountUser.applicant.user.email)
   // );
@@ -100,10 +102,13 @@ const VacancieDescription = () => {
   }, [isReaction]);
 
   const handleChat = () => {
+    console.log("Handle chat")
     dispatch(getChatMessages(currentChatId));
   };
 
   const hendleReaction = (id) => {
+    console.log("Handle reaction")
+
     setShowResponseModalAccount(true);
     dispatch(setIdForReaction(id));
   };
@@ -251,15 +256,18 @@ const VacancieDescription = () => {
                       alt="like"
                     />
                   </button>
-                  {showResponseModalAccount && (
-                    <ResponseModalForAccount
-                      onClose={() => setShowResponseModalAccount(false)}
-                      id={data.id}
-                    />
-                  )}
+                  
                 </div>
               </>
             )}
+              {showResponseModalAccount && (
+                <ResponseModalForAccount
+                  onClose={() => {
+                    setShowResponseModalAccount(false);
+                  }}
+                  id={data.id}
+                />
+              )}
           </div>
         ) : (
           ''
