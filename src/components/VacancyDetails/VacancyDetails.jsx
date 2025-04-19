@@ -120,7 +120,7 @@ const VacancyDetails = ({ vacancy }) => {
       {vacancy.conditions && (
         <>
           <div className={styles.section_header}>
-            <h3>Условия АВЫАВЫАЫВА</h3>
+            <h3>Условия</h3>
           </div>
           <div className={styles.section_text}>
             {parseText(vacancy.conditions)}
