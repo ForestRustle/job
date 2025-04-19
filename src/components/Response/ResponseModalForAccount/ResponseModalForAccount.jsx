@@ -9,7 +9,6 @@ import styles from '../Response.module.scss';
 const ResponseModalForAccount = ({ onClose }) => {
   const [step, setStep] = useState(1);
   const [coverLetter, setCoverLetter] = useState('');
-  const isMobile = useResponsiveLayout();
   const handleSubmit = (letter) => {
     setCoverLetter(letter);
     setStep(2);
@@ -29,7 +28,6 @@ const ResponseModalForAccount = ({ onClose }) => {
         )}
 
         {step === 2 && <SecondModalForAccount onClose={handleClose} />}
-
       </div>
     </div>
     </>

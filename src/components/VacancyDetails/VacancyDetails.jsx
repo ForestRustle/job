@@ -132,7 +132,8 @@ const VacancyDetails = ({ vacancy }) => {
           </ul> */}
         </>
       )}
-      {isModalOpen && <ResponseModalForAccount onClose={handleCloseModal} />}
+      {/* (не удалять) {isModalOpen && <ResponseModalForAccount onClose={handleCloseModal} />} */}
+      
     </section>
   );
 };
