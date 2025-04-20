@@ -55,6 +55,7 @@ const AboutCompany = () => {
   });
   const [showErrors, setShowErrors] = useState(false);
 
+
   const [formData, setFormData] = useState({
     company_name: accountUserData.company_name || null,
     tux_number: accountUserData.tux_number || null,

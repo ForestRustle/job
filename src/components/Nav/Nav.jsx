@@ -8,6 +8,8 @@ import {
   linkHrefAccountVacancy,
   linkHrefApplicantAboutEmployer,
   linkHrefEmployerChat,
+  linkHrefVacancies,
+  linkHrefApplicantFav,
 } from '@/Links';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 import { useEffect } from 'react';
@@ -20,6 +22,8 @@ const Nav = ({
   isEditVacancy,
   isVacancy,
   isMobileAccount,
+  isFavorite,
+  onFavoritesClick
 }) => {
   const handleBack = () => {
     window.history.back();
@@ -31,7 +35,22 @@ const Nav = ({
 
   return (
     <nav className={styles.nav}>
-      {isMobile && isAboutResume ? (
+      {isFavorite ? (
+        <>
+          <Link
+            className={`${styles.nav__item} ${styles.noline}`}
+            href={linkHrefApplicantFav}
+            onClick={onFavoritesClick}
+          >
+            Избранное
+          </Link>
+          <span className={`${styles.nav__item} ${styles.graph}`}>
+            &nbsp;/&nbsp;
+          </span>
+          <div className={`${styles.nav__item} ${styles.page}`}>{page}</div>
+        </>
+      ) :
+      isMobile && isAboutResume ? (
         <>
           <Link
             className={`${styles.nav__item} ${styles.noline}`}
@@ -244,7 +263,9 @@ const Nav = ({
           )}
           <div className={`${styles.nav__item} ${styles.page}`}>{page}</div>
         </>
+
       )}
+      
     </nav>
   );
 };

@@ -16,6 +16,8 @@ import FilterMobilePage from '@/components/UI/Filter/FilterMobilePage/FilterMobi
 import BackButton from '@/components/UI/BackButton/BackButton';
 import { AsideEmptyBlock } from '@/components/UI/EmptyBlocks/AsideEmty';
 import { ContentEmptyBlock } from '@/components/UI/EmptyBlocks/ContentEmpty';
+import { getEmployerData } from '@/store/API/accountUserSlice';
+import { useUserId } from '@/hooks/useUserId';
 
 export default function SearchResume() {
   const dispatch = useDispatch();
@@ -40,6 +42,9 @@ export default function SearchResume() {
   // const [isFetching, setIsFetching] = useState(false);
   // const [isAutoloading, setIsAutoloading] = useState(false);
 
+  useEffect(() => {
+    dispatch(getEmployerData(useUserId('access_token')));
+  }, [dispatch]);
 
   useEffect(() => {
     // dispatch(getResumeList({}));
