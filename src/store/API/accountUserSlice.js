@@ -78,6 +78,7 @@ export const getEmployerData = createAsyncThunk(
       if (employerData.user.phone) {
         employerData.user.phone = useFormatePhone(employerData.user.phone);
       }
+      console.log('Received data:', employerData);
       console.log(response, employerData);
       Cookies.remove('user_mode');
       Cookies.set('user_mode', 'employer', {

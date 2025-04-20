@@ -38,39 +38,76 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
   const dispatch = useDispatch();
 
   const accountUserData = useSelector((state) => state.accountUser.employer);
+
+  const token = useUserId('access_token');
+
+
   useEffect(() => {
+    console.log('Account data:', accountUserData);
     dispatch(getEmployerData(useUserId('access_token')));
   }, [dispatch]);
 
+
+  // const [formData, setFormData] = useState({
+  //   company_name: accountUserData.company_name || null,
+  //   tux_number: accountUserData.tux_number || null,
+  //   logo: accountUserData.logo || null,
+  //   legal_address: accountUserData.legal_address || null,
+  //   url: accountUserData.url || null,
+  //   description: accountUserData.description || '',
+  //   user: {
+  //     email: accountUserData.user.email || null,
+  //     phone: accountUserData.user.phone || null,
+  //   },
+  // });
+
+
   const [formData, setFormData] = useState({
-    company_name: accountUserData.company_name || null,
-    tux_number: accountUserData.tux_number || null,
+    company_name: accountUserData.company_name || '',
+    tux_number: accountUserData.tux_number || '',
     logo: accountUserData.logo || null,
-    legal_address: accountUserData.legal_address || null,
-    url: accountUserData.url || null,
+    legal_address: accountUserData.legal_address || '',
+    url: accountUserData.url || '',
     description: accountUserData.description || '',
     user: {
-      email: accountUserData.user.email || null,
-      phone: accountUserData.user.phone || null,
+      email: accountUserData.user.email || '',
+      phone: accountUserData.user.phone || '',
     },
   });
 
+  // useEffect(() => {
+  //   if (accountUserData || formData.user.email === '') {
+  //     setFormData({
+  //       company_name: accountUserData.company_name,
+  //       tux_number: accountUserData.tux_number,
+  //       logo: accountUserData.logo,
+  //       legal_address: accountUserData.legal_address,
+  //       url: accountUserData.url,
+  //       description: accountUserData.description,
+  //       user: {
+  //         email: accountUserData.user.email,
+  //         phone: accountUserData.user.phone,
+  //       },
+  //     });
+  //   }
+  // }, [accountUserData, formData.user.email]);
+  
   useEffect(() => {
-    if (accountUserData || formData.user.email === '') {
+    if (accountUserData && accountUserData.user) {
       setFormData({
-        company_name: accountUserData.company_name,
-        tux_number: accountUserData.tux_number,
-        logo: accountUserData.logo,
-        legal_address: accountUserData.legal_address,
-        url: accountUserData.url,
-        description: accountUserData.description,
+        company_name: accountUserData.company_name || '',
+        tux_number: accountUserData.tux_number || '',
+        logo: accountUserData.logo || null,
+        legal_address: accountUserData.legal_address || '',
+        url: accountUserData.url || '',
+        description: accountUserData.description || '',
         user: {
-          email: accountUserData.user.email,
-          phone: accountUserData.user.phone,
+          email: accountUserData.user.email || '',
+          phone: accountUserData.user.phone || '',
         },
       });
     }
-  }, [accountUserData, formData.user.email]);
+  }, [accountUserData]);
 
   const [showErrors, setShowErrors] = useState(false);
   const [errors, setErrors] = useState({
@@ -211,35 +248,59 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
     return Object.values(newErrors).some((error) => error !== '');
   };
 
+  // const handleFormSubmit = (e) => {
+  //   e.preventDefault();
+  //   setShowErrors(true);
+  //   if (validateForm()) {
+  //     return;
+  //   } else {
+  //     dispatch(
+  //       patchEmployerData({
+  //         user_id: useUserId('access_token'),
+  //         data: formData,
+  //         logo: formData.logo,
+  //       })
+  //     );
+  //     // if (typeof formData.logo === 'object') {
+  //     //   dispatch(
+  //     //     patchEmployerLogo({
+  //     //       user_id: useUserId('access_token'),
+  //     //       data: formData.logo,
+  //     //     })
+  //     //   );
+  //     // }
+  //     dispatch(
+  //       updateAccountUser({
+  //         user: 'employer',
+  //         data: formData,
+  //       })
+  //     );
+  //   }
+
+  //   handleNext();
+  // };
+
+
   const handleFormSubmit = (e) => {
     e.preventDefault();
+    const hasErrors = validateForm();
     setShowErrors(true);
-    if (validateForm()) {
+    if (hasErrors) {
       return;
-    } else {
-      dispatch(
-        patchEmployerData({
-          user_id: useUserId('access_token'),
-          data: formData,
-          logo: formData.logo,
-        })
-      );
-      // if (typeof formData.logo === 'object') {
-      //   dispatch(
-      //     patchEmployerLogo({
-      //       user_id: useUserId('access_token'),
-      //       data: formData.logo,
-      //     })
-      //   );
-      // }
-      dispatch(
-        updateAccountUser({
-          user: 'employer',
-          data: formData,
-        })
-      );
     }
-
+    dispatch(
+      patchEmployerData({
+        user_id: useUserId('access_token'),
+        data: formData,
+        logo: formData.logo,
+      })
+    );
+    dispatch(
+      updateAccountUser({
+        user: 'employer',
+        data: formData,
+      })
+    );
     handleNext();
   };
 

@@ -5,33 +5,50 @@
   margin: 0 100px 60px 100px;
   display: flex;
   @include flex(column, flex-start, flex-start);
+  // @include _screenMobile {
+  //   width: 360px;
+  //   height: fit-content;
+  //   // height: 1497px;
+  //   padding: 0;
+  //   margin: 0;
+  //   display: flex;
+  //   @include flex(column, flex-start, center);
+  //   gap: 40px;
+  //   background: $colorBackgroundForm;
+  // }
   @include _screenMobile {
-    width: 360px;
     height: fit-content;
-    // height: 1497px;
     padding: 0;
     margin: 0;
-    display: flex;
-    @include flex(column, flex-start, center);
-    gap: 40px;
-    background: $colorBackgroundForm;
   }
   .nav {
     margin: 32px 0;
     display: flex;
     @include flex(row, space-between, center);
     width: 100%;
+    @include _screenMobile {
+      margin: 4px 0 8px 20px;
+      margin-left: 0;
+      width: 270px;
+      justify-content: center;
+    }
   }
   .container {
     display: grid;
     grid-template-columns: 40.16% 57.26%;
     gap: 32px;
     width: 100%;
-    width: 1240px;
+    // width: 1240px;
     height: fit-content;
     // height: 1,365px;
     @include _screenMobile {
-      width: 360px;
+      height: fit-content;
+      display: flex;
+      @include flex(column, flex-start, center);
+      background: $colorBackgroundForm;
+      padding: 0 20px 40px 20px;
+      margin: 0;
+      gap: 0px;
     }
     .container__aside {
       width: 498px;
@@ -41,12 +58,17 @@
       flex-direction: column;
       gap: 24px;
       @include _screenMobile {
-        width: 360px;
-        height: 803px;
-        display: flex;
+        // width: 360px;
+        // height: 803px;
+        // display: flex;
+        // @include flex(column, flex-start, center);
+        // gap: 24px;
+        // // display: none;
+
+        height: fit-content;
         @include flex(column, flex-start, center);
         gap: 24px;
-        // display: none;
+        width: 360px;
       }
       .container__aside__message {
         width: 498px;
@@ -62,11 +84,6 @@
           line-height: 19.2px;
           text-align: left;
         }
-      }
-    }
-    .container__descBox {
-      @include _screenMobile {
-        display: none;
       }
     }
     .container__content {
@@ -108,4 +125,8 @@
       }
     }
   }
+}
+
+.backBtn_container {
+  width: 320px;
 }
