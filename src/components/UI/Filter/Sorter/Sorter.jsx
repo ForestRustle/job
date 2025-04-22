@@ -157,7 +157,13 @@ const Sorter = (props) => {
           .map((id) => scheduleOptions[parseInt(id) - 1])
           .filter(Boolean)
       : [],
-    education: filterData.education ? [filterData.education] : [],
+    education: filterData.education
+      ? Array.isArray(filterData.education)
+        ? filterData.education
+            .map((id) => educationOptions[parseInt(id) - 1])
+            .filter(Boolean)
+        : [educationOptions[parseInt(filterData.education) - 1]].filter(Boolean)
+      : [],
   });
 
   const [showFilter, setShowFilter] = useState(null);
@@ -331,6 +337,17 @@ const Sorter = (props) => {
   const applyFilter = (filter, value) => {
     setSelectedFilters((prev) => ({ ...prev, [filter]: value }));
     setShowFilter(null);
+
+    if (filter === "education") {
+      const selected = selectedOptions(educationOptions, value);
+      dispatch(
+        updateFilterState({
+          page: "filterParams",
+          key: "education",
+          data: selected,
+        })
+      );
+    }
   };
 
   // Сброс фильтров
@@ -388,6 +405,36 @@ const Sorter = (props) => {
       );
     }
   };
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      const isCheckboxClick = event.target.matches(
+        'input[type="checkbox"], label'
+      );
+
+      if (
+        showFilter &&
+        !isCheckboxClick &&
+        !filterRefs.current.some(
+          (ref) => ref.current && ref.current.contains(event.target)
+        )
+      ) {
+        setShowFilter(null);
+      }
+
+      if (
+        showSortMenu &&
+        sortMenuRef.current &&
+        !sortMenuRef.current.contains(event.target)
+      ) {
+        setShowSortMenu(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [showFilter, showSortMenu]);
 
   // Обновление фильтров в Redux
   useEffect(() => {
@@ -463,6 +510,14 @@ const Sorter = (props) => {
           page: "filterParams",
           key: "education",
           data: selected,
+        })
+      );
+    } else {
+      dispatch(
+        updateFilterState({
+          page: "filterParams",
+          key: "education",
+          data: [],
         })
       );
     }
@@ -811,7 +866,15 @@ const Sorter = (props) => {
                                   false
                                 }
                                 onChange={() => {
-                                  const newEducation = [option];
+                                  const newEducation =
+                                    selectedFilters.education?.includes(option)
+                                      ? selectedFilters.education.filter(
+                                          (opt) => opt !== option
+                                        )
+                                      : [
+                                          ...(selectedFilters.education || []),
+                                          option,
+                                        ];
 
                                   setSelectedFilters((prev) => ({
                                     ...prev,
@@ -826,11 +889,9 @@ const Sorter = (props) => {
                                     updateFilterState({
                                       page: "filterParams",
                                       key: "education",
-                                      data:
-                                        selected.length > 0 ? selected[0] : "",
+                                      data: selected,
                                     })
                                   );
-                                  setShowFilter(null);
                                 }}
                               />
                               <span className={styles.checkboxText}>
