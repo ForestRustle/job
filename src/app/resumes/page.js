@@ -140,8 +140,17 @@ export default function SearchResume() {
       .unwrap()
       .then(() => {
         setCurrentPage(prev => prev + 1);
+
+        if (asideRef.current) {
+          asideRef.current.scrollTo({
+            top: asideRef.current.scrollHeight,
+            behavior: 'smooth',
+          });
+        }
       })
-      .finally(() => setIsFetching(false));
+      .finally(() => {
+        setIsFetching(false);
+      });
   }, [isFetching, currentPage, totalPages, dispatch]);
 
 
@@ -188,7 +197,8 @@ export default function SearchResume() {
               ) : (
                 <>
                   <aside className={styles.aside} ref={asideRef}>
-                    {isLoading ? (
+
+                    {isFetching && isLoading ? (
                       [...Array(n)].map((_, index) => (
                         <ResumeCardSkeleton key={index} />
                       ))
