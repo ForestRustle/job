@@ -157,7 +157,13 @@ const Sorter = (props) => {
           .map((id) => scheduleOptions[parseInt(id) - 1])
           .filter(Boolean)
       : [],
-    education: filterData.education ? [filterData.education] : [],
+    education: filterData.education
+      ? Array.isArray(filterData.education)
+        ? filterData.education
+            .map((id) => educationOptions[parseInt(id) - 1])
+            .filter(Boolean)
+        : [educationOptions[parseInt(filterData.education) - 1]].filter(Boolean)
+      : [],
   });
 
   const [showFilter, setShowFilter] = useState(null);
@@ -331,6 +337,17 @@ const Sorter = (props) => {
   const applyFilter = (filter, value) => {
     setSelectedFilters((prev) => ({ ...prev, [filter]: value }));
     setShowFilter(null);
+
+    if (filter === "education") {
+      const selected = selectedOptions(educationOptions, value);
+      dispatch(
+        updateFilterState({
+          page: "filterParams",
+          key: "education",
+          data: selected,
+        })
+      );
+    }
   };
 
   // Сброс фильтров
@@ -388,6 +405,36 @@ const Sorter = (props) => {
       );
     }
   };
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      const isCheckboxClick = event.target.matches(
+        'input[type="checkbox"], label'
+      );
+
+      if (
+        showFilter &&
+        !isCheckboxClick &&
+        !filterRefs.current.some(
+          (ref) => ref.current && ref.current.contains(event.target)
+        )
+      ) {
+        setShowFilter(null);
+      }
+
+      if (
+        showSortMenu &&
+        sortMenuRef.current &&
+        !sortMenuRef.current.contains(event.target)
+      ) {
+        setShowSortMenu(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [showFilter, showSortMenu]);
 
   // Обновление фильтров в Redux
   useEffect(() => {
@@ -463,6 +510,14 @@ const Sorter = (props) => {
           page: "filterParams",
           key: "education",
           data: selected,
+        })
+      );
+    } else {
+      dispatch(
+        updateFilterState({
+          page: "filterParams",
+          key: "education",
+          data: [],
         })
       );
     }
@@ -656,20 +711,18 @@ const Sorter = (props) => {
                           <div className={styles.inputsContainer}>
                             <label className={styles.labelContentExp}>
                               <span className={styles.spanLabelExp}>
-                                {selectedFilters.experienceFrom
-                                  ? "от"
-                                  : "от, лет"}
+                                {selectedFilters.experienceFrom ? "от" : "от, лет"}
                               </span>
                               <input
                                 type="number"
                                 placeholder=""
-                                value={selectedFilters.experienceFrom || ""}
+                                value={selectedFilters.experienceFrom ?? ""}
                                 onChange={(e) => {
-                                  const value = parseInt(e.target.value, 10);
-                                  if (value >= 0 && value <= 99) {
+                                  const value = e.target.value;
+                                  if (value === "" || (/^\d+$/.test(value) && +value >= 0 && +value <= 99)) {
                                     setSelectedFilters((prev) => ({
                                       ...prev,
-                                      experienceFrom: value,
+                                      experienceFrom: value
                                     }));
                                   }
                                 }}
@@ -679,20 +732,18 @@ const Sorter = (props) => {
                             </label>
                             <label className={styles.labelContentExp}>
                               <span className={styles.spanLabelExp}>
-                                {selectedFilters.experienceTo
-                                  ? "до"
-                                  : "до, лет"}
+                                {selectedFilters.experienceTo ? "до" : "до, лет"}
                               </span>
                               <input
                                 type="number"
                                 placeholder=""
-                                value={selectedFilters.experienceTo || ""}
+                                value={selectedFilters.experienceTo ?? ""}
                                 onChange={(e) => {
-                                  const value = parseInt(e.target.value, 10);
-                                  if (value >= 0 && value <= 99) {
+                                  const value = e.target.value;
+                                  if (value === "" || (/^\d+$/.test(value) && +value >= 0 && +value <= 99)) {
                                     setSelectedFilters((prev) => ({
                                       ...prev,
-                                      experienceTo: value,
+                                      experienceTo: value
                                     }));
                                   }
                                 }}
@@ -705,22 +756,22 @@ const Sorter = (props) => {
                             onClick={() => {
                               applyFilter(
                                 "experienceFrom",
-                                selectedFilters.experienceFrom
+                                selectedFilters.experienceFrom !== "" ? parseInt(selectedFilters.experienceFrom, 10) : null
                               );
                               applyFilter(
                                 "experienceTo",
-                                selectedFilters.experienceTo
+                                selectedFilters.experienceTo !== "" ? parseInt(selectedFilters.experienceTo, 10) : null
                               );
                               dispatch(
                                 updateFilterExperienceState({
                                   key: "experience_from",
-                                  data: selectedFilters.experienceFrom || "",
+                                  data: selectedFilters.experienceFrom !== "" ? parseInt(selectedFilters.experienceFrom, 10) : ""
                                 })
                               );
                               dispatch(
                                 updateFilterExperienceState({
                                   key: "experience_to",
-                                  data: selectedFilters.experienceTo || "",
+                                  data: selectedFilters.experienceTo !== "" ? parseInt(selectedFilters.experienceTo, 10) : ""
                                 })
                               );
                             }}
@@ -730,6 +781,7 @@ const Sorter = (props) => {
                           </button>
                         </div>
                       )}
+
                     </div>
                     <div
                       className={styles.dropdown + " " + styles.dropdownSelect}
@@ -811,7 +863,15 @@ const Sorter = (props) => {
                                   false
                                 }
                                 onChange={() => {
-                                  const newEducation = [option];
+                                  const newEducation =
+                                    selectedFilters.education?.includes(option)
+                                      ? selectedFilters.education.filter(
+                                          (opt) => opt !== option
+                                        )
+                                      : [
+                                          ...(selectedFilters.education || []),
+                                          option,
+                                        ];
 
                                   setSelectedFilters((prev) => ({
                                     ...prev,
@@ -826,11 +886,9 @@ const Sorter = (props) => {
                                     updateFilterState({
                                       page: "filterParams",
                                       key: "education",
-                                      data:
-                                        selected.length > 0 ? selected[0] : "",
+                                      data: selected,
                                     })
                                   );
-                                  setShowFilter(null);
                                 }}
                               />
                               <span className={styles.checkboxText}>
