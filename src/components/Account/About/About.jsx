@@ -125,8 +125,6 @@ const About = () => {
 	const validateForm = () => {
 		let newErrors = {};
 
-		console.log("Validating form, phone value:", formData.user.phone);
-
 		if (!formData.first_name) {
 			newErrors.first_name = errorEmpty;
 		} else if (!regexNameSurname.test(formData.first_name)) {
@@ -188,34 +186,15 @@ const About = () => {
 
 		const formattedPhone = useFormatePhone(formData.user.phone);
 
-		console.log("Phone after formatting:", formattedPhone);
-		console.log("Phone formatted length:", formattedPhone.length);
-		console.log("regexPhone pattern:", regexPhone);
-		console.log("regexPhone test result:", regexPhone.test(formattedPhone));
-
 		if (!formData.user.phone) {
-			console.log("Phone is empty");
 			newErrors.phone = errorEmpty;
 		} else if (formattedPhone.length < 18) {
-			console.log("Formatted phone length < 18:", formattedPhone.length);
 			newErrors.phone = errorMinSymbols(11);
 		} else if (formattedPhone.length > 18) {
-			console.log("Formatted phone length > 18:", formattedPhone.length);
 			newErrors.phone = errorMaxSymbols(11);
 		} else if (!regexPhone.test(formattedPhone)) {
-			console.log("Regex test failed for formatted phone");
 			newErrors.phone = errorPhoneFormat;
 		}
-
-		// if (!formData.user.phone) {
-		// 	newErrors.phone = errorEmpty;
-		// } else if (formData.user.phone.length < 18) {
-		// 	newErrors.phone = errorMinSymbols(11);
-		// } else if (formData.user.phone.length > 18) {
-		// 	newErrors.phone = errorMinSymbols(11);
-		// } else if (!regexPhone.test(formData.user.phone)) {
-		// 	newErrors.phone = errorPhoneFormat;
-		// }
 
 		setErrors(newErrors);
 		return Object.keys(newErrors).length === 0;
@@ -223,8 +202,6 @@ const About = () => {
 
 	const handleSubmit = async (e) => {
 		e.preventDefault();
-
-		console.log("Submit form, phone value:", formData.user.phone);
 
 		if (validateForm()) {
 			setIsSaving(true);
