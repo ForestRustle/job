@@ -21,6 +21,7 @@ function FormInput({
   isCleanedInput,
   onChange,
   className,
+  forModalSign,
 }) {
   const [inputValue, setInputValue] = useState(value || '');
   const [isClean, setIsClean] = useState(false);
@@ -29,8 +30,26 @@ function FormInput({
   const handleInputChange = (e) => {
     let newValue = e.target.value;
     const trimmedValue = newValue.trim();
+
+    if (type === 'email' || inputName === 'email') {
+      newValue = newValue.trim();
+      if (newValue.length > 0) {
+        newValue = newValue.replace(/\s{2,}/g, ' ');
+      }
+    } else {
+      const trimmedValue = newValue.trim();
+      if (trimmedValue === '') {
+        newValue = newValue.trim();
+      }
+      if (newValue.startsWith(' ')) {
+        newValue = newValue.slice(1);
+      }
+    }
     if (trimmedValue === '') {
       newValue = newValue.trim();
+    }
+    if (newValue.startsWith(' ')) {
+      newValue = newValue.slice(1);
     }
     if (type === 'text') {
       if (newValue.length > 0) {
@@ -38,6 +57,12 @@ function FormInput({
         newValue = newValue[0].toUpperCase() + newValue.slice(1);
       }
     }
+    if (type === 'url') {
+      if (newValue.length > 0) {
+        newValue = newValue.replace(/\s{2,}/g, ' ');
+      }
+    }
+
     if (type === 'tel') {
       const phonePattern = '+7 (777) 777 77 77';
       const inputValue = newValue.replace(/\D/g, '');
@@ -52,6 +77,21 @@ function FormInput({
           break;
         }
       }
+
+      newValue = formattedValue;
+    }
+    if (inputName === 'tux_number') {
+      const inputValue = newValue.replace(/\D/g, '');
+
+      let formattedValue = '';
+      if (inputValue.length > 0) formattedValue += `${inputValue.slice(0, 2)}`;
+      if (inputValue.length >= 3)
+        formattedValue += ` ${inputValue.slice(2, 4)}`;
+      if (inputValue.length >= 5)
+        formattedValue += ` ${inputValue.slice(4, 10)}`;
+      if (inputValue.length >= 11)
+        formattedValue += ` (${inputValue.slice(10, 12)}`;
+      if (inputValue.length >= 12) formattedValue += `)`;
 
       newValue = formattedValue;
     }
@@ -78,14 +118,32 @@ function FormInput({
 
   const handleBlur = () => {
     setIsFocused(false);
-    if (inputName === 'tel' && inputValue === '+7 (') {
+
+    const trimmedValue = inputValue.trimEnd();
+    setInputValue(trimmedValue);
+
+    if (inputName === 'tel' && trimmedValue === '+7 (') {
       setInputValue('');
+    }
+
+    if (typeof onChange === 'function' && trimmedValue !== inputValue) {
+      onChange({ target: { name: inputName, value: trimmedValue } });
     }
   };
 
+  const handleKeyDownTax = (e) => {
+    if (e.key === 'Backspace' && e.target.value.endsWith(')')) {
+      const newValue = e.target.value.slice(0, -1);
+      setInputValue(newValue);
+      e.preventDefault();
+    }
+  };
   const handleKeyDown = (e) => {
     if (e.key === 'Enter') {
       e.preventDefault();
+    }
+    if (inputName === 'tux_number') {
+      handleKeyDownTax(e);
     }
   };
 
@@ -129,7 +187,11 @@ function FormInput({
         <label
           htmlFor={id}
           className={
-            disabled ? `${styles.label} ${styles.disabled}` : styles.label
+            disabled
+              ? `${styles.label} ${styles.disabled} ${
+                  forModalSign && styles.labelModal
+                }`
+              : `${styles.label} ${forModalSign && styles.labelModal}`
           }
         >
           {label}
@@ -139,7 +201,9 @@ function FormInput({
         <div className={styles.container}>
           <input
             {...inputProps}
-            className={`${inputProps.className} ${styles.inputCustom} `}
+            className={`${inputProps.className} ${styles.inputCustom}  ${
+              forModalSign && styles.inputModal
+            }`}
           />
           <span className={styles.customPlaceholder}>{limit}</span>
           {isClean && (
@@ -154,7 +218,12 @@ function FormInput({
         </div>
       ) : (
         <div className={styles.container}>
-          <input {...inputProps} />
+          <input
+            {...inputProps}
+            className={`${inputProps.className}  ${
+              forModalSign && styles.inputModal
+            }`}
+          />
           {isClean && (
             <button onClick={clean} className={styles.clean}>
               <img src="/images/form/clean-input.svg" alt="clean" />

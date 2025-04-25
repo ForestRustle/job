@@ -1,33 +1,39 @@
+'use client';
+
 import React, { useState } from 'react';
 import usePreventScroll from '../../../hooks/usePreventScroll';
-import FormCheckbox from '../../UI/Form/FormCheckbox/FormCheckbox'; 
+import FormCheckbox from '../../UI/Form/FormCheckbox/FormCheckbox';
+import { useUserId } from '../../../hooks/useUserId';
+import { useSelector } from 'react-redux';
 import styles from './ModalDeleteAccount.module.scss';
 
-const ModalDeleteAccount = ({ open, handleClose, handleNext }) => {
+const ModalDeleteAccount = ({ open, handleClose, handleNext, goToSupport }) => {
   usePreventScroll(open);
 
   const [currentPassword, setCurrentPassword] = useState('');
   const [isConfirmed, setIsConfirmed] = useState(false);
   const [showNewPassword, setShowNewPassword] = useState(false);
-  const [error, setError] = useState(''); 
-  const correctPassword = 'testPassword123'; 
+  const [error, setError] = useState('');
+
+  const userId = useUserId('access_token');
+  const accessToken = localStorage.getItem('access_token') || document.cookie.match(/access_token=([^;]+)/)?.[1];
+
+  const mode = useSelector(state => state.mode);
 
   const handleModalClose = () => {
-    setShowNewPassword(false); 
-    setCurrentPassword(''); 
-    setError(''); 
-    handleClose(); 
+    setShowNewPassword(false);
+    setCurrentPassword('');
+    setError('');
+    handleClose();
   };
-
-  if (!open) return null;
 
   const handlePasswordChange = (event) => {
     setCurrentPassword(event.target.value);
-    setError(''); 
+    setError('');
   };
 
   const handleCheckboxChange = (event) => {
-    setIsConfirmed(event.target.checked); 
+    setIsConfirmed(event.target.checked);
   };
 
   const toggleNewPasswordVisibility = () => {
@@ -36,15 +42,74 @@ const ModalDeleteAccount = ({ open, handleClose, handleNext }) => {
 
   const isDeleteButtonEnabled = currentPassword !== '' && isConfirmed;
 
-  const handleDeleteAccount = () => {
-    if (currentPassword === correctPassword) {
-      setError('');
-      handleModalClose(); 
-      handleNext(); 
-    } else {
-      setError('Пароль не подходит. Пожалуйста, попробуйте снова.'); 
+  const deleteAccount = async () => {
+    if (!userId) {
+      setError('Ошибка: Идентификатор пользователя не установлен.');
+      return;
+    }
+
+    if (!accessToken) {
+      setError('Ошибка: Токен авторизации отсутствует.');
+      return;
+    }
+
+    const userType = mode === true ? 'applicant' : 'employer';
+    console.log('Determined userType:', userType);
+
+    const baseUrl = 'https://api.test.job.akatosphere.ru';
+    const deleteUrl = `${baseUrl}/${userType}/${userId}/delete/`;
+
+    const requestBody = {
+      password: currentPassword,
+      is_confirm: isConfirmed,
+    };
+
+    try {
+      const response = await fetch(deleteUrl, {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${accessToken}`,
+        },
+        body: JSON.stringify(requestBody),
+      });
+
+      if (response.status === 204) {
+        setError('');
+        handleModalClose();
+        handleNext();
+      } else {
+        let errorMessage = 'Ошибка при удалении аккаунта. Проверьте данные.';
+        const responseText = await response.text();
+        try {
+          const errorData = JSON.parse(responseText);
+          errorMessage = errorData.detail || errorData.message || errorMessage;
+        } catch (e) {
+          errorMessage = responseText || errorMessage;
+        }
+        setError(errorMessage);
+      }
+    } catch (error) {
+      console.error('Network error:', error);
+      setError(`Ошибка сети: ${error.message}`);
     }
   };
+
+  const handleDeleteAccount = () => {
+    if (currentPassword) {
+      deleteAccount();
+    } else {
+      setError('Неверный пароль');
+    }
+  };
+
+  const handleSupportClick = (e) => {
+    e.preventDefault();
+    handleModalClose();
+    goToSupport();
+  };
+
+  if (!open) return null;
 
   return (
     <div className={styles.modal_overlay}>
@@ -52,7 +117,7 @@ const ModalDeleteAccount = ({ open, handleClose, handleNext }) => {
         <h2 className={styles.modal_title}>Удалить аккаунт</h2>
         <div className={styles.modal_content}>
           <p className={styles.modal_content_text}>
-            Вы можете решить Ваш вопрос через <a href="">поддержку</a>
+            Вы можете решить Ваш вопрос через <a href="" onClick={handleSupportClick}>поддержку</a>
           </p>
 
           <div className={styles.modal_input_group}>
@@ -67,7 +132,7 @@ const ModalDeleteAccount = ({ open, handleClose, handleNext }) => {
                 autoComplete="new-password"
               />
               <img
-                src="/images/form/visibility_off.svg"
+                src={showNewPassword ? '/images/form/visibility_on.svg' : '/images/form/visibility_off.svg'}
                 alt="toggle visibility"
                 className={styles.icon}
                 onClick={toggleNewPasswordVisibility}
@@ -107,4 +172,3 @@ const ModalDeleteAccount = ({ open, handleClose, handleNext }) => {
 };
 
 export default ModalDeleteAccount;
-

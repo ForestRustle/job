@@ -1,29 +1,45 @@
-'use client';
-import { configureStore } from '@reduxjs/toolkit';
-import modeSlice from './modeSlice';
-import authorizationSlice from './authorizationSlice';
-import pageSlice from './pageSlice';
-import progressSlice from './progressSlice';
-import modalSlice from './modalSlice';
-import aboutSlice from './aboutSlice';
-import formSlice from './formSlice';
-import workPlaceSlice from './workPlaceSlice';
-import educationPlaceSlice from './educationPlaceSlice';
-import formDataSlice from './formDataSlice';
-import calendarSlice from './calendarSlice';
-import resumeDataSlice from './resumeDataSlice';
-import vacancyDataReducer from './vacancyDataSlice';
-import addressSlice from './addressSlice';
-import accountApplicantDataSlice from './accountApplicantDataSlice';
-import pageReducer from './pageSliceAccount';
-import headerSlice from './headerSlice';
-import accountEmployerDataSlice from './accountEmployerDataSlice';
-import CompanyVacanciesSlice from './CompanyVacanciesSlice';
+"use client";
+import { configureStore } from "@reduxjs/toolkit";
+
+import accountUserSlice from "./API/accountUserSlice";
+import autorizationAndRegistrationSlice from "./API/autorizationAndRegistrationSlice";
+import restorePasswordSlice from "./API/restorePasswordSlice";
+import resumeApiSlice from "./API/resumeApiSlice";
+import resumeSlice from "./API/resumeSlice";
+import vacanciesSlice from "./API/vacanciesSlice";
+import CompanyVacanciesSlice from "./CompanyVacanciesSlice";
+import aboutSlice from "./aboutSlice";
+import accountApplicantDataSlice from "./accountApplicantDataSlice";
+import accountEmployerDataSlice from "./accountEmployerDataSlice";
+import addressSlice from "./addressSlice";
+import applicantCardSlice from "./applicantCardSlice";
+import authorizationSlice from "./authorizationSlice";
+import calendarSlice from "./calendarSlice";
+import UserChatsSlice from "./chatsSlice";
+import cityAndRegionSlice from "./cityAndRegionSlice";
+import educationPlaceSlice from "./educationPlaceSlice";
+import favPageSlice from "./favPageSlice";
+import formDataSlice from "./formDataSlice";
+import formSlice from "./formSlice";
+import headerSlice from "./headerSlice";
+import languageSlice from "./languageSlice";
+import modalSlice from "./modalSlice";
+import modeSlice from "./modeSlice";
+import pageSlice from "./pageSlice";
+import pageReducer from "./pageSliceAccount";
+import progressSlice from "./progressSlice";
+import registrationSlice from "./registrationSlice";
+import resumeDataSlice from "./resumeDataSlice";
+import vacancyDataReducer from "./vacancyDataSlice";
+import workPlaceSlice from "./workPlaceSlice";
+import chatsAndMessagesSlice from "./API/chatsSlice";
+import reactionsSlice from "./API/reactionSlice"
 
 export const store = configureStore({
   reducer: {
     mode: modeSlice,
     authorization: authorizationSlice,
+    restorePassword: restorePasswordSlice,
     page: pageSlice,
     progress: progressSlice,
     modal: modalSlice,
@@ -41,8 +57,26 @@ export const store = configureStore({
     // page: pageReducer,
     header: headerSlice,
     pageSave: pageReducer,
-    vacancies: CompanyVacanciesSlice,
+    companyVacancies: CompanyVacanciesSlice,
+    citiesAndRegions: cityAndRegionSlice,
+
+    favPage: favPageSlice,
+    userChats: UserChatsSlice,
+
+    registration: registrationSlice,
+    autorizationAndRegistration: autorizationAndRegistrationSlice,
+    accountUser: accountUserSlice,
+
+    // resumeApi: resumeApiSlice,
+    vacancies: vacanciesSlice,
+    language: languageSlice,
+    resume: resumeSlice,
+    chats: chatsAndMessagesSlice,
+    reactions: reactionsSlice,
+
+    resumeCard: applicantCardSlice,
   },
+
   devTools: true,
 });
 

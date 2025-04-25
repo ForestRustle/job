@@ -8,6 +8,7 @@ function FormRadio({
   idRadio,
   onChange,
   selectedValue,
+  forModalSign,
 }) {
   return (
     <div className={styles.container}>
@@ -17,13 +18,19 @@ function FormRadio({
           className={styles.input}
           name={nameRadio}
           type="radio"
-          checked={selectedValue === value}
+          checked={String(selectedValue) === String(value)}
           value={value}
           id={idRadio}
         />
-        <label className={styles.label} htmlFor={idRadio}></label>
+        <label
+          className={`${styles.label} ${forModalSign && styles.modal}`}
+          htmlFor={idRadio}
+        ></label>
       </div>
-      <label className={styles.label} htmlFor={idRadio}>
+      <label
+        className={`${styles.label} ${forModalSign && styles.modal}`}
+        htmlFor={idRadio}
+      >
         {label}
       </label>
     </div>

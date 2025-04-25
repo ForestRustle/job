@@ -37,15 +37,15 @@ function Period({
   ];
 
   const [selectedStartMonth, setSelectedStartMonth] = useState(
-    value?.startMonth || ''
+    value?.start_month || ''
   );
   const [selectedStartYear, setSelectedStartYear] = useState(
-    value?.startYear || ''
+    value?.start_year || ''
   );
   const [selectedEndMonth, setSelectedEndMonth] = useState(
-    value?.endMonth || ''
+    value?.end_month || ''
   );
-  const [selectedEndYear, setSelectedEndYear] = useState(value?.endYear || '');
+  const [selectedEndYear, setSelectedEndYear] = useState(value?.end_year || '');
 
   useEffect(() => {
     validateAndUpdatePeriod();
@@ -60,33 +60,32 @@ function Period({
   const handleStartMonthChange = (selectedValue) => {
     setSelectedStartMonth(selectedValue);
     if (periodErrors.startMonth) {
-      setPeriodErrors((prev) => ({ ...prev, startMonth: false }));
+      setPeriodErrors((prev) => ({ ...prev, start_month: false }));
     }
   };
 
   const handleStartYearChange = (selectedValue) => {
     setSelectedStartYear(selectedValue);
     if (periodErrors.startYear) {
-      setPeriodErrors((prev) => ({ ...prev, startYear: false }));
+      setPeriodErrors((prev) => ({ ...prev, start_year: false }));
     }
   };
 
   const handleEndMonthChange = (selectedValue) => {
     setSelectedEndMonth(selectedValue);
     if (periodErrors.endMonth) {
-      setPeriodErrors((prev) => ({ ...prev, endMonth: false }));
+      setPeriodErrors((prev) => ({ ...prev, end_month: false }));
     }
   };
 
   const handleEndYearChange = (selectedValue) => {
     setSelectedEndYear(selectedValue);
     if (periodErrors.endYear) {
-      setPeriodErrors((prev) => ({ ...prev, endYear: false }));
+      setPeriodErrors((prev) => ({ ...prev, end_year: false }));
     }
   };
 
   const validateAndUpdatePeriod = () => {
-    console.log(1);
     const startDate =
       selectedStartYear === ''
         ? ''
@@ -119,12 +118,12 @@ function Period({
     }
 
     onChange({
-      startMonth: selectedStartMonth,
-      startYear: selectedStartYear,
-      endMonth: disabledTime ? '' : selectedEndMonth || '',
-      endYear: disabledTime ? '' : selectedEndYear || '',
-      startDate: startDate ? startDate.toISOString() : '',
-      endDate: endDate ? endDate.toISOString() : '',
+      start_month: selectedStartMonth,
+      start_year: selectedStartYear,
+      end_month: disabledTime ? '' : selectedEndMonth || '',
+      end_year: disabledTime ? '' : selectedEndYear || '',
+      // startDate: startDate ? startDate.toISOString() : '',
+      // endDate: endDate ? endDate.toISOString() : '',
     });
   };
   return (
@@ -135,6 +134,7 @@ function Period({
           array={months}
           disabled={disabled}
           onChange={handleStartMonthChange}
+          isNumber={true}
           value={selectedStartMonth}
           // className={`${
           //   periodErrors.startMonth === 'startMonth' ? className : null
@@ -159,6 +159,7 @@ function Period({
           disabled={disabled || disabledTime}
           onChange={handleEndMonthChange}
           value={selectedEndMonth}
+          isNumber={true}
           // className={className}
           className={`${periodErrors.endMonth ? styles.errorInput : ''}`}
         />

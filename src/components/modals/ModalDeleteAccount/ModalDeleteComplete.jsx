@@ -3,33 +3,32 @@ import Link from 'next/link';
 import usePreventScroll from '../../../hooks/usePreventScroll';
 import styles from './ModalDeleteComplete.module.scss';
 
-const ModalDeleteComplete = ({ open, handleClose, handleNext }) => {
+const ModalDeleteComplete = ({ open, handleClose, handleNext, handleSkip }) => {
   usePreventScroll(open);
 
-  const [reason, setReason] = useState(''); 
+  const [reason, setReason] = useState('');
   const overlayRef = useRef(null);
-  
+
   const handleModalClose = () => {
-    setReason(''); 
-    handleClose(); 
+    setReason('');
+    handleClose();
   };
 
   if (!open) return null;
 
   const handleOverlayClick = (event) => {
     if (overlayRef.current && event.target === overlayRef.current) {
-      handleModalClose(); // Use the new close handler
+      handleModalClose();
     }
   };
 
   const handleReasonChange = (event) => {
-    setReason(event.target.value); 
+    setReason(event.target.value);
   };
 
   const handleSendReason = () => {
-    alert(`Reason sent: ${reason}`); 
-    handleModalClose(); 
-    handleNext(); 
+    handleModalClose();
+    handleNext();
   };
 
   return (
@@ -47,25 +46,24 @@ const ModalDeleteComplete = ({ open, handleClose, handleNext }) => {
               value={reason}
               onChange={handleReasonChange}
               className={styles.modal_input}
-              placeholder="Введите вашу причину здесь..."
               rows="4"
             />
           </div>
         </div>
 
         <div className={styles.modal_actions}>
-          <Link href="/" passHref>
-            <button
-              className={`${styles.modal_dialog_button} ${styles.modal_back_btn}`}
-              onClick={handleModalClose}
-            >
-              <span className={styles.first_letter}>Пропустить</span>
-            </button>
-          </Link>
+          <button
+            className={`${styles.modal_dialog_button} ${styles.modal_back_btn}`}
+            onClick={() => {
+              handleSkip(); // Open goodbye modal
+              handleModalClose(); // Close the current modal
+            }}
+          >
+            <span className={styles.first_letter}>Пропустить</span>
+          </button>
           <button
             onClick={handleSendReason}
-            className={`${styles.modal_dialog_button} ${styles.modal_next_btn} ${!reason ? styles.disabled_button : ''}`}
-            disabled={!reason}
+            className={`${styles.modal_dialog_button} ${styles.modal_next_btn}`}
           >
             <span className={styles.first_letter}>Отправить</span>
           </button>
@@ -76,3 +74,5 @@ const ModalDeleteComplete = ({ open, handleClose, handleNext }) => {
 };
 
 export default ModalDeleteComplete;
+
+

@@ -1,10 +1,24 @@
 'use client';
 import Link from 'next/link';
-import { useSelector } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
+import { setPage } from '@/store/pageSliceAccount';
 import styles from './Nav.module.scss';
+import {
+  linkHrefEmployerAccount,
+  linkHrefApplicantChat,
+  linkHrefAccountVacancy,
+  linkHrefApplicantAboutEmployer,
+} from '@/Links';
 
-const Nav = ({ page, isChatAboutCompany, isChatAboutVacancy }) => {
+const Nav = ({
+  page,
+  isChatAboutCompany,
+  isChatAboutVacancy,
+  isEditVacancy,
+  isVacancy,
+}) => {
   const mode = useSelector(({ mode }) => mode);
+  const dispatch = useDispatch();
   return (
     <nav className={styles.nav}>
       <Link
@@ -19,20 +33,11 @@ const Nav = ({ page, isChatAboutCompany, isChatAboutVacancy }) => {
       {isChatAboutCompany && (
         <>
           <Link
-            className={`${styles.nav__item} ${styles.main}  ${styles.noline}`}
-            href={mode ? '/vacancies' : '/resumes'}
-          >
-            Поиск
-          </Link>
-          <span className={`${styles.nav__item} ${styles.graph}`}>
-            &nbsp;/&nbsp;
-          </span>
-          <Link
             className={`${styles.nav__item} ${styles.main} ${styles.noline}`}
             // нужно вставить ссылку на страницу с выбранной вакансией и нужно придумать как ее передать
-            href={'/applicant/chat/vacancy'}
+            href={linkHrefApplicantChat}
           >
-            Вакансия
+            Чат и отклики
           </Link>
           <span className={`${styles.nav__item} ${styles.graph}`}>
             &nbsp;/&nbsp;
@@ -43,10 +48,87 @@ const Nav = ({ page, isChatAboutCompany, isChatAboutVacancy }) => {
       {isChatAboutVacancy && (
         <>
           <Link
-            className={`${styles.nav__item} ${styles.main}  ${styles.noline}`}
-            href={mode ? '/vacancies' : '/resumes'}
+            className={`${styles.nav__item} ${styles.main} ${styles.noline}`}
+            // нужно вставить ссылку на страницу с выбранной вакансией и нужно придумать как ее передать
+            href={linkHrefApplicantChat}
           >
-            Поиск
+            Чат и отклики
+          </Link>
+          <span className={`${styles.nav__item} ${styles.graph}`}>
+            &nbsp;/&nbsp;
+          </span>
+          <Link
+            className={`${styles.nav__item} ${styles.main} ${styles.noline}`}
+            // нужно вставить ссылку на страницу с выбранной вакансией и нужно придумать как ее передать
+            href={linkHrefApplicantAboutEmployer}
+          >
+            О компании
+          </Link>
+          <span className={`${styles.nav__item} ${styles.graph}`}>
+            &nbsp;/&nbsp;
+          </span>
+        </>
+      )}
+      {isVacancy && (
+        <>
+          <Link
+            className={`${styles.nav__item} ${styles.main} ${styles.noline}`}
+            // нужно вставить ссылку на страницу с выбранной вакансией и нужно придумать как ее передать
+            href={linkHrefEmployerAccount}
+          >
+            Аккаунт
+          </Link>
+          <span className={`${styles.nav__item} ${styles.graph}`}>
+            &nbsp;/&nbsp;
+          </span>
+          <Link
+            className={`${styles.nav__item} ${styles.main} ${styles.noline}`}
+            href={linkHrefEmployerAccount}
+            onClick={(e) => {
+              e.preventDefault();
+              dispatch(setPage(1));
+              window.location.href = linkHrefEmployerAccount;
+            }}
+          >
+            Вакансии компании
+          </Link>
+          <span className={`${styles.nav__item} ${styles.graph}`}>
+            &nbsp;/&nbsp;
+          </span>
+        </>
+      )}
+      {isEditVacancy && (
+        <>
+          <Link
+            className={`${styles.nav__item} ${styles.main} ${styles.noline}`}
+            // нужно вставить ссылку на страницу с выбранной вакансией и нужно придумать как ее передать
+            href={linkHrefEmployerAccount}
+          >
+            Аккаунт
+          </Link>
+          <span className={`${styles.nav__item} ${styles.graph}`}>
+            &nbsp;/&nbsp;
+          </span>
+          <Link
+            className={`${styles.nav__item} ${styles.main} ${styles.noline}`}
+            href={linkHrefEmployerAccount}
+            onClick={(e) => {
+              e.preventDefault();
+              dispatch(setPage(1));
+              window.location.href = linkHrefEmployerAccount;
+            }}
+          >
+            Вакансии компании
+          </Link>
+          <span className={`${styles.nav__item} ${styles.graph}`}>
+            &nbsp;/&nbsp;
+          </span>
+          <Link
+            className={`${styles.nav__item} ${styles.main} ${styles.noline}`}
+            // нужно вставить ссылку на страницу с выбранной вакансией и нужно придумать как ее передать
+            href={linkHrefAccountVacancy}
+          >
+            Вакансия
           </Link>
           <span className={`${styles.nav__item} ${styles.graph}`}>
             &nbsp;/&nbsp;

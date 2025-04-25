@@ -1,5 +1,8 @@
 import { createSlice } from '@reduxjs/toolkit';
 
+//! mode===true - applicant
+//! mode===false - employer
+
 export const modeSlice = createSlice({
   name: 'mode',
   initialState: true,
@@ -8,10 +11,16 @@ export const modeSlice = createSlice({
       return !state;
     },
     switchToApplicant: (state) => {
-      return true;
+      if (state === false) {
+        return true;
+      }
+      return state;
     },
     switchToEmployer: (state) => {
-      return false;
+      if (state === true) {
+        return false;
+      }
+      return state;
     },
   },
 });

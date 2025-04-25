@@ -8,63 +8,72 @@ import { useSelector, useDispatch } from 'react-redux';
 import { addAddress, deleteLastDeletedAddress } from '@/store/addressSlice';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 import Notification from '@/components/UI/Notification/Notification';
-import { updatePage } from '@/store/vacancyDataSlice';
 import {
-  regexEmail,
   regexText,
-  regexNameSurname,
   regexCity,
-  regexPhone,
   regexSalary,
-  regexProfessionEducationWork,
+  regexLetterNumberSymbol,
 } from '@/regex';
 import {
-  errorEmpty,
   errorExperienceRange,
-  errorFileFormat,
-  errorFileSize,
-  errorPhoneFormat,
-  errorEmailFormat,
   errorMaxSalary,
   errorMaxSymbols,
-  errorUserAge,
-  errorMinSymbols,
-  errorEndYear,
-  errorChoice,
-  errorEducationLevel,
-  errorUrlFormat,
-  errorTaxNumberFormat,
   errorDifference,
   errorSymbol,
 } from '@/error';
+import {
+  getVacancyForEmployer,
+  updateVacancyKey,
+} from '@/store/API/vacanciesSlice';
 
-const GeneralInfo = () => {
+const GeneralInfo = ({ id_vacancy }) => {
+  const workFormat = [
+    'Полная занятость',
+    'Частичная занятость',
+    'Стажировка',
+    'Проектная работа',
+  ];
+  const workSchedule = [
+    'Полный день',
+    'Гибкий график',
+    'Удалённая работа',
+    'Сменный график',
+    'Вахта',
+  ];
   const dispatch = useDispatch();
-
+  // useEffect(() => {
+  //   dispatch(getVacancyForEmployer(id_vacancy));
+  // }, [dispatch]);
   const [showNotification, setShowNotification] = useState(false);
   const lastDeletedAddress = useSelector(
     (state) => state.addresses.lastDeletedAddress
   );
-  const storeData = useSelector((state) => state.vacancyData.page0);
+  const vacancyData = useSelector((state) => state.vacancies.vacancy);
+  const [checkboxValue, setCheckboxValue] = useState({
+    remote_is_available:
+      vacancyData.remote_is_available === true ? ['Можно удалённо'] : [],
+    no_experience: vacancyData.no_experience === true ? ['Без опыта'] : [],
+  });
   const [formData, setFormData] = useState({
-    profession: storeData.profession || '',
-    salaryMin: storeData.salaryMin || '',
-    salaryMax: storeData.salaryMax || '',
-    city: storeData.city || '',
-    checkedAddress: storeData.checkedAddress || '',
-    remoteWork: storeData.remoteWork || [],
-    experienceMin: storeData.experienceMin || '',
-    experienceMax: storeData.experienceMax || '',
-    noExperience: storeData.noExperience || [],
-    format: storeData.format || [],
-    schedule: storeData.schedule || [],
+    id: vacancyData.id || null,
+    position: vacancyData.position || null,
+    work_schedule: vacancyData.work_schedule || [],
+    work_format: vacancyData.work_format || [],
+    address: vacancyData.address || null,
+    city: vacancyData.city || null,
+    experience_from: vacancyData.experience_from || null, //integer
+    experience_to: vacancyData.experience_to || null, //integer
+    salary_from: vacancyData.salary_from || null, //integer
+    salary_to: vacancyData.salary_to || null, //integer
+    remote_is_available: vacancyData.remote_is_available || false,
+    no_experience: vacancyData.no_experience || false,
   });
   const [errors, setErrors] = useState([]);
   const [disabledCity, setDisabledCity] = useState(
-    storeData.remoteWork.length !== 0 ? true : false
+    vacancyData.remote_is_available !== false ? true : false
   );
   const [disabledExperience, setDisabledExperience] = useState(
-    storeData.noExperience.length !== 0 ? true : false
+    vacancyData.no_experience !== false ? true : false
   );
 
   useEffect(() => {
@@ -82,30 +91,54 @@ const GeneralInfo = () => {
   const handleCheckboxChange = (name, response) => {
     const updatedErrors = errors.filter((error) => error.id !== name);
     setErrors(updatedErrors);
-    if (name === 'remoteWork') {
+    if (name === 'remote_is_available') {
       setDisabledCity(!disabledCity);
       const updatedErrors = errors.filter(
         (error) => error.id !== 'city' && error.id !== 'address'
       );
       setErrors(updatedErrors);
     }
-    if (name === 'noExperience') {
+    if (name === 'no_experience') {
       setDisabledExperience(!disabledExperience);
-      const updatedErrors = errors.filter((error) => error.id !== 'experience');
+      const updatedErrors = errors.filter(
+        (error) =>
+          error.id !== 'experience' &&
+          error.id !== 'experience_from' &&
+          error.id !== 'experience_to'
+      );
       setErrors(updatedErrors);
     }
 
     const value = response.target.value;
+    const checkBox = response.target.checked;
     setFormData((prevFormData) => {
       const currentValues = Array.isArray(prevFormData[name])
         ? prevFormData[name]
         : [];
+      const updatedValues = currentValues.includes(Number(value))
+        ? currentValues.filter((item) => item !== Number(value))
+        : [...currentValues, Number(value)];
+      const sortedValues = updatedValues.sort((a, b) => a - b);
+
+      if (name === 'remote_is_available' || name === 'no_experience') {
+        return {
+          ...prevFormData,
+          [name]: checkBox,
+        };
+      } else {
+        return {
+          ...prevFormData,
+          [name]: sortedValues,
+        };
+      }
+    });
+    setCheckboxValue((prev) => {
+      const currentValues = Array.isArray(prev[name]) ? prev[name] : [];
       const updatedValues = currentValues.includes(value)
         ? currentValues.filter((item) => item !== value)
         : [...currentValues, value];
-
       return {
-        ...prevFormData,
+        ...prev,
         [name]: updatedValues,
       };
     });
@@ -116,19 +149,19 @@ const GeneralInfo = () => {
 
     const idsToRemove = [];
 
-    if (name === 'salaryMin' || name === 'salaryMax') {
+    if (name === 'salary_from' || name === 'salary_to') {
       idsToRemove.push(
         'salary',
-        name === 'salaryMin' ? 'salaryMin' : 'salaryMax'
+        name === 'salary_from' ? 'salary_from' : 'salary_to'
       );
     } else {
       idsToRemove.push(name);
     }
 
-    if (name === 'experienceMin' || name === 'experienceMax') {
+    if (name === 'experience_from' || name === 'experience_to') {
       idsToRemove.push(
         'experience',
-        name === 'experienceMin' ? 'experienceMin' : 'experienceMax'
+        name === 'experience_from' ? 'experience_from' : 'experience_to'
       );
     } else {
       idsToRemove.push(name);
@@ -141,17 +174,17 @@ const GeneralInfo = () => {
     setErrors(updatedErrors);
 
     let updatedValue = value;
-    if (name === 'profession' || name === 'city') {
+    if (name === 'position' || name === 'city') {
       updatedValue = value.replace(/\s{2,}/g, ' ').replace(/^\s+|\s+$/g, '');
       if (updatedValue.length > 0) {
         updatedValue = updatedValue[0].toUpperCase() + updatedValue.slice(1);
       }
     }
     if (
-      name === 'salaryMin' ||
-      name === 'salaryMax' ||
-      name === 'experienceMin' ||
-      name === 'experienceMax'
+      name === 'salary_from' ||
+      name === 'salary_to' ||
+      name === 'experience_from' ||
+      name === 'experience_to'
     ) {
       updatedValue = value.trim();
     }
@@ -165,86 +198,103 @@ const GeneralInfo = () => {
     let newErrors = [];
 
     // Профессия
-    if (formData.profession.trim() === '') {
+    if (!formData.position || formData.position === null) {
       newErrors.push({
-        id: 'profession',
+        id: 'position',
         text: '',
       });
     } else if (
-      !regexProfessionEducationWork.test(formData.profession) ||
-      !regexText.test(formData.profession)
+      formData.position.length > 0 &&
+      formData.position.trim() === ''
     ) {
       newErrors.push({
-        id: 'profession',
+        id: 'position',
+        text: '',
+      });
+    } else if (
+      !regexLetterNumberSymbol.test(formData.position) ||
+      !regexText.test(formData.position)
+    ) {
+      newErrors.push({
+        id: 'position',
         text: errorSymbol,
       });
-    }
-    if (formData.profession.length > 100) {
+    } else if (formData.position.length > 100) {
       newErrors.push({
-        id: 'profession',
+        id: 'position',
         text: errorMaxSymbols(100),
       });
     }
 
     // зарплата
-    if (formData.salaryMin.trim() !== '') {
-      if (formData.salaryMin.length > 10) {
+    if (formData.salary_from !== null && formData.salary_from !== '') {
+      if (formData.salary_from.length > 10) {
         newErrors.push({
-          id: 'salaryMin',
-          // id: 'salary',
+          id: 'salary_from',
+
           text: errorMaxSymbols(10) + ' в поле "от"',
         });
       }
-      if (!regexSalary.test(formData.salaryMin)) {
+      if (!regexSalary.test(formData.salary_from)) {
         newErrors.push({
-          id: 'salaryMin',
-          // id: 'salary',
+          id: 'salary_from',
+
           text: errorSymbol + ' в поле "от"',
         });
       }
-      if (parseInt(formData.salaryMin) > 2147483647) {
+      if (parseInt(formData.salary_from) > 2147483647) {
         newErrors.push({
-          id: 'salaryMin',
-          // id: 'salary',
+          id: 'salary_from',
+
           text: errorMaxSalary(2147483647) + ' в поле "от"',
         });
       }
     }
-    if (formData.salaryMax.trim() !== '') {
-      if (formData.salaryMax.length > 10) {
+    if (formData.salary_to !== null && formData.salary_to.trim() !== '') {
+      if (formData.salary_to.length > 10) {
         newErrors.push({
-          id: 'salaryMax',
+          id: 'salary_to',
           // id: 'salary',
           text: errorMaxSymbols(10) + ' в поле "до"',
         });
       }
-      if (!regexSalary.test(formData.salaryMax)) {
+      if (!regexSalary.test(formData.salary_to)) {
         newErrors.push({
-          id: 'salaryMax',
+          id: 'salary_to',
           // id: 'salary',
           text: errorSymbol + ' в поле "до"',
         });
       }
-      if (parseInt(formData.salaryMax) > 2147483647) {
+      if (parseInt(formData.salary_to) > 2147483647) {
         newErrors.push({
-          id: 'salaryMax',
+          id: 'salary_to',
           // id: 'salary',
           text: errorMaxSalary(2147483647) + ' в поле "до"',
         });
       }
     }
-    if (formData.salaryMin.trim() !== '' && formData.salaryMax.trim() !== '') {
-      if (parseInt(formData.salaryMax) - parseInt(formData.salaryMin) < 0) {
-        newErrors.push({
-          id: 'salary',
-          text: errorDifference,
-        });
+    if (formData.salary_from !== null && formData.salary_to !== null) {
+      if (
+        formData.salary_from.trim() !== '' &&
+        formData.salary_to.trim() !== ''
+      ) {
+        if (parseInt(formData.salary_to) - parseInt(formData.salary_from) < 0) {
+          newErrors.push({
+            id: 'salary',
+            text: errorDifference,
+          });
+        }
       }
     }
 
     // город
     if (!disabledCity) {
-      if (formData.city.trim() === '') {
+      if (formData.city === null) {
+        newErrors.push({
+          id: 'city',
+          text: '',
+        });
+      } else if (formData.city.trim() === '') {
         newErrors.push({
           id: 'city',
           text: '',
@@ -257,8 +307,7 @@ const GeneralInfo = () => {
           id: 'city',
           text: errorSymbol,
         });
-      }
-      if (formData.city.length > 50) {
+      } else if (formData.city.length > 50) {
         newErrors.push({
           id: 'city',
           text: errorMaxSymbols(50),
@@ -266,21 +315,25 @@ const GeneralInfo = () => {
       }
 
       // адрес
-      if (formData.checkedAddress.trim() === '') {
+      if (formData.address === null) {
+        newErrors.push({
+          id: 'address',
+          text: '',
+        });
+      } else if (formData.address.trim() === '') {
         newErrors.push({
           id: 'address',
           text: '',
         });
       } else if (
-        !regexProfessionEducationWork.test(formData.checkedAddress) ||
-        !regexText.test(formData.checkedAddress)
+        !regexLetterNumberSymbol.test(formData.address) ||
+        !regexText.test(formData.address)
       ) {
         newErrors.push({
           id: 'address',
           text: errorSymbol,
         });
-      }
-      if (formData.checkedAddress.length > 100) {
+      } else if (formData.address.length > 100) {
         newErrors.push({
           id: 'address',
           text: errorMaxSymbols(100),
@@ -291,59 +344,73 @@ const GeneralInfo = () => {
     // опыт
     if (!disabledExperience) {
       if (
-        formData.experienceMin.trim() === '' ||
-        formData.experienceMax.trim() === ''
+        formData.experience_from === null ||
+        formData.experience_to === null
       ) {
         newErrors.push({
           id: 'experience',
           text: '',
         });
       } else if (
-        !regexSalary.test(formData.experienceMin) ||
-        !regexSalary.test(formData.experienceMax)
+        formData.experience_from.trim() === '' ||
+        formData.experience_to.trim() === ''
       ) {
-        if (!regexSalary.test(formData.experienceMin)) {
+        newErrors.push({
+          id: 'experience',
+          text: '',
+        });
+      } else if (
+        !regexSalary.test(formData.experience_from) ||
+        !regexSalary.test(formData.experience_to)
+      ) {
+        if (!regexSalary.test(formData.experience_from)) {
           newErrors.push({
-            id: 'experienceMin',
+            id: 'experience_from',
             text: errorSymbol + ' в поле "от"',
           });
-        } else if (!regexSalary.test(formData.experienceMax)) {
+        } else if (!regexSalary.test(formData.experience_to)) {
           newErrors.push({
-            id: 'experienceMax',
+            id: 'experience_to',
             text: errorSymbol + ' в поле "до"',
           });
         }
       }
       if (
-        parseInt(formData.experienceMin) < 1 ||
-        parseInt(formData.experienceMin) > 5
+        parseInt(formData.experience_from) < 1 ||
+        parseInt(formData.experience_from) > 5
       ) {
         newErrors.push({
-          id: 'experienceMin',
+          id: 'experience_from',
           text: errorExperienceRange(1, 5, '"от"'),
         });
       }
       if (
-        parseInt(formData.experienceMax) < 1 ||
-        parseInt(formData.experienceMax) > 10
+        parseInt(formData.experience_to) < 1 ||
+        parseInt(formData.experience_to) > 10
       ) {
         newErrors.push({
-          id: 'experienceMax',
+          id: 'experience_to',
           text: errorExperienceRange(1, 10, '"до"'),
         });
       }
       if (
-        formData.experienceMin.trim() !== '' &&
-        formData.experienceMax.trim() !== ''
+        formData.experience_from !== null &&
+        formData.experience_to !== null
       ) {
         if (
-          parseInt(formData.experienceMax) - parseInt(formData.experienceMin) <
-          0
+          formData.experience_from.trim() !== '' &&
+          formData.experience_to.trim() !== ''
         ) {
-          newErrors.push({
-            id: 'experience',
-            text: errorDifference,
-          });
+          if (
+            parseInt(formData.experience_to) -
+              parseInt(formData.experience_from) <
+            0
+          ) {
+            newErrors.push({
+              id: 'experience',
+              text: errorDifference,
+            });
+          }
         }
       }
     }
@@ -352,29 +419,51 @@ const GeneralInfo = () => {
 
     return newErrors.length === 0;
   };
+
   const handleNext = (e) => {
     if (e && e.preventDefault) {
       e.preventDefault();
     }
 
     const isValid = validateForm();
-    // const isValid = true;
 
     if (isValid) {
-      dispatch(updatePage({ pageIndex: 0, data: formData }));
+      dispatch(updateVacancyKey({ key: 'position', data: formData.position }));
+      dispatch(
+        updateVacancyKey({ key: 'work_schedule', data: formData.work_schedule })
+      );
+      dispatch(
+        updateVacancyKey({ key: 'work_format', data: formData.work_format })
+      );
+      dispatch(updateVacancyKey({ key: 'address', data: formData.address }));
+      dispatch(updateVacancyKey({ key: 'city', data: formData.city }));
+      dispatch(
+        updateVacancyKey({
+          key: 'experience_from',
+          data: formData.experience_from,
+        })
+      );
+      dispatch(
+        updateVacancyKey({ key: 'experience_to', data: formData.experience_to })
+      );
+      dispatch(
+        updateVacancyKey({ key: 'salary_from', data: formData.salary_from })
+      );
+      dispatch(
+        updateVacancyKey({ key: 'salary_to', data: formData.salary_to })
+      );
+      dispatch(
+        updateVacancyKey({
+          key: 'remote_is_available',
+          data: formData.remote_is_available,
+        })
+      );
+      dispatch(
+        updateVacancyKey({ key: 'no_experience', data: formData.no_experience })
+      );
     }
     return isValid;
   };
-
-  const handleBack = (e) => {
-    if (e && e.preventDefault) {
-      e.preventDefault();
-    }
-    dispatch(updatePage({ pageIndex: 0, data: formData }));
-
-    return true;
-  };
-
   const getErrorClass = (fieldId) => {
     return errors.some((error) => error.id === fieldId)
       ? styles.errorInput
@@ -400,17 +489,17 @@ const GeneralInfo = () => {
       <div className={styles.form}>
         <div className={styles.inputWrapper}>
           <FormInput
-            id="profession"
+            id="position"
             label="Профессия"
             type="text"
-            inputName="profession"
-            value={formData.profession}
+            inputName="position"
+            value={formData.position}
             onChange={handleInputChange}
-            className={getErrorClass('profession')}
+            className={getErrorClass('position')}
           />
-          {errors.find((error) => error.id === 'profession') && (
+          {errors.find((error) => error.id === 'position') && (
             <ErrorMessage
-              text={errors.find((error) => error.id === 'profession').text}
+              text={errors.find((error) => error.id === 'position').text}
             />
           )}
         </div>
@@ -420,62 +509,40 @@ const GeneralInfo = () => {
             <div className={styles.box}>
               <FormInput
                 limit="от"
-                id="salaryMin"
+                id="salary_from"
                 type="number"
-                inputName="salaryMin"
-                value={formData.salaryMin}
+                inputName="salary_from"
+                value={formData.salary_from}
                 onChange={handleInputChange}
                 className={
-                  getErrorClass('salary') || getErrorClass('salaryMin')
+                  getErrorClass('salary') || getErrorClass('salary_from')
                 }
                 pattern={regexSalary}
               />
               <FormInput
                 // limit="до"
                 id="salary"
-                type="salaryMax"
-                inputName="salaryMax"
+                type="number"
+                inputName="salary_to"
                 placeholder="до, &#x20bd;"
                 // placeholder=", &#x20bd;"
-                value={formData.salaryMax}
+                value={formData.salary_to}
                 pattern={regexSalary}
                 onChange={handleInputChange}
                 className={
-                  getErrorClass('salary') || getErrorClass('salaryMax')
+                  getErrorClass('salary') || getErrorClass('salary_to')
                 }
               />
             </div>
           </div>
-
-          {/* {errors.find((error) => error.id === 'salaryMin') &&
-          errors.find((error) => error.id === 'salaryMax') &&
-          errors.find((error) => error.id === 'salaryMin').text ===
-            errors.find((error) => error.id === 'salaryMax').text ? (
+          {errors.find((error) => error.id === 'salary_from') && (
             <ErrorMessage
-              text={errors.find((error) => error.id === 'salaryMin').text}
-            />
-          ) : (
-            <>
-              {errors.find((error) => error.id === 'salaryMin') && (
-                <ErrorMessage
-                  text={errors.find((error) => error.id === 'salaryMin').text}
-                />
-              )}
-              {errors.find((error) => error.id === 'salaryMax') && (
-                <ErrorMessage
-                  text={errors.find((error) => error.id === 'salaryMax').text}
-                />
-              )}
-            </>
-          )} */}
-          {errors.find((error) => error.id === 'salaryMin') && (
-            <ErrorMessage
-              text={errors.find((error) => error.id === 'salaryMin').text}
+              text={errors.find((error) => error.id === 'salary_from').text}
             />
           )}
-          {errors.find((error) => error.id === 'salaryMax') && (
+          {errors.find((error) => error.id === 'salary_to') && (
             <ErrorMessage
-              text={errors.find((error) => error.id === 'salaryMax').text}
+              text={errors.find((error) => error.id === 'salary_to').text}
             />
           )}
           {errors.find((error) => error.id === 'salary') && (
@@ -504,18 +571,20 @@ const GeneralInfo = () => {
           </div>
           <FormCheckbox
             array={['Можно удалённо']}
-            nameCheckbox="remoteWork"
-            id="remoteWork"
-            selectedValues={formData.remoteWork}
-            onChange={(value) => handleCheckboxChange('remoteWork', value)}
-            className={getErrorClass('remoteWork')}
+            nameCheckbox="remote_is_available"
+            id="remote_is_available"
+            selectedValues={checkboxValue.remote_is_available}
+            onChange={(value) =>
+              handleCheckboxChange('remote_is_available', value)
+            }
+            className={getErrorClass('remote_is_available')}
           />
         </div>
         <div className={styles.inputWrapper}>
           <FormAddress
             disabled={disabledCity}
             id="address"
-            selectedInfo={formData.checkedAddress}
+            selectedInfo={formData.address}
             className={getErrorClass('address')}
             onChange={(value) => {
               const updatedErrors = errors.filter(
@@ -524,7 +593,7 @@ const GeneralInfo = () => {
               setErrors(updatedErrors);
               setFormData((prevFormData) => ({
                 ...prevFormData,
-                checkedAddress: value,
+                address: value,
               }));
             }}
           />
@@ -550,37 +619,40 @@ const GeneralInfo = () => {
                 // limit="от"
                 id="experience"
                 type="number"
-                inputName="experienceMin"
+                inputName="experience_from"
                 placeholder="от, лет"
                 disabled={disabledExperience}
-                value={formData.experienceMin}
+                value={formData.experience_from}
                 onChange={handleInputChange}
                 className={
-                  getErrorClass('experience') || getErrorClass('experienceMin')
+                  getErrorClass('experience') ||
+                  getErrorClass('experience_from')
                 }
               />
               <FormInput
                 // limit="до"
                 id="experience"
                 type="number"
-                inputName="experienceMax"
+                inputName="experience_to"
                 disabled={disabledExperience}
                 placeholder="до, лет"
-                value={formData.experienceMax}
+                value={formData.experience_to}
                 onChange={handleInputChange}
                 className={
-                  getErrorClass('experience') || getErrorClass('experienceMax')
+                  getErrorClass('experience') || getErrorClass('experience_to')
                 }
               />
             </div>
-            {errors.find((error) => error.id === 'experienceMin') && (
+            {errors.find((error) => error.id === 'experience_from') && (
               <ErrorMessage
-                text={errors.find((error) => error.id === 'experienceMin').text}
+                text={
+                  errors.find((error) => error.id === 'experience_from').text
+                }
               />
             )}
-            {errors.find((error) => error.id === 'experienceMax') && (
+            {errors.find((error) => error.id === 'experience_to') && (
               <ErrorMessage
-                text={errors.find((error) => error.id === 'experienceMax').text}
+                text={errors.find((error) => error.id === 'experience_to').text}
               />
             )}
             {errors.find((error) => error.id === 'experience') && (
@@ -591,49 +663,34 @@ const GeneralInfo = () => {
           </div>
           <FormCheckbox
             array={['Без опыта']}
-            nameCheckbox="noExperience"
+            nameCheckbox="no_experience"
             id="experience"
-            onChange={(value) => handleCheckboxChange('noExperience', value)}
-            selectedValues={formData.noExperience}
+            onChange={(value) => handleCheckboxChange('no_experience', value)}
+            selectedValues={checkboxValue.no_experience}
           />
         </div>
         <div className={styles.checkbox}>
           <FormCheckbox
             label="График работы"
-            array={[
-              'Полный день',
-              'Гибкий график',
-              'Удалённая работа',
-              'Сменный график',
-              'Вахта',
-            ]}
-            nameCheckbox="schedule"
-            id="schedule"
-            selectedValues={formData.schedule}
-            onChange={(value) => handleCheckboxChange('schedule', value)}
-            className={getErrorClass('schedule')}
+            array={workSchedule}
+            nameCheckbox="work_schedule"
+            id="work_schedule"
+            selectedValues={formData.work_schedule}
+            onChange={(value) => handleCheckboxChange('work_schedule', value)}
+            className={getErrorClass('work_schedule')}
           />
           <FormCheckbox
             label="Формат работы"
-            array={[
-              'Полная занятость',
-              'Частичная занятость',
-              'Стажировка',
-              'Проектная работа',
-            ]}
-            nameCheckbox="format"
-            id="format"
-            selectedValues={formData.format}
-            onChange={(value) => handleCheckboxChange('format', value)}
-            className={getErrorClass('format')}
+            array={workFormat}
+            nameCheckbox="work_format"
+            id="work_format"
+            selectedValues={formData.work_format}
+            onChange={(value) => handleCheckboxChange('work_format', value)}
+            className={getErrorClass('work_format')}
           />
         </div>
       </div>{' '}
-      <FormButton
-        themeBack="none"
-        onClickNext={handleNext}
-        onClickBack={handleBack}
-      />
+      <FormButton themeBack="none" onClickNext={handleNext} />
     </div>
   );
 };

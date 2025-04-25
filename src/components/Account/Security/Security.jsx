@@ -15,9 +15,8 @@ const Security = () => {
   const [currentPasswordFocused, setCurrentPasswordFocused] = useState(false);
   const [newPasswordFocused, setNewPasswordFocused] = useState(false);
 
-  // Предположим, что у нас есть функция для получения сохраненного пароля
   const getSavedPassword = () => {
-    return 'testPassword123'; // Пример сохраненного пароля
+    return 'testPassword123';
   };
 
   const handleChangePasswordClick = () => {
@@ -67,7 +66,7 @@ const Security = () => {
     }
 
     setIsSaving(true);
-    await new Promise((resolve) => setTimeout(resolve, 1000)); // Имитация асинхронного сохранения
+    await new Promise((resolve) => setTimeout(resolve, 1000));
     setIsSaving(false);
     setShowNotification(true);
     setCurrentPassword('');
@@ -76,12 +75,18 @@ const Security = () => {
     setErrors([]);
   };
 
-  const toggleCurrentPasswordVisibility = () => {
+  const toggleCurrentPasswordVisibility = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
     setShowCurrentPassword(!showCurrentPassword);
+    document.getElementById('currentPassword').focus();
   };
 
-  const toggleNewPasswordVisibility = () => {
+  const toggleNewPasswordVisibility = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
     setShowNewPassword(!showNewPassword);
+    document.getElementById('newPassword').focus();
   };
 
   return (
@@ -97,27 +102,28 @@ const Security = () => {
       <div className={styles.formGroup}>
         <label className={styles.label}>Текущий пароль</label>
         <div className={styles.inputContainer}>
-        <input
-          id="currentPassword"
-          type={showCurrentPassword ? 'text' : 'password'}
-          value={currentPassword}
-          onChange={handleCurrentPasswordChange}
-          onFocus={() => setCurrentPasswordFocused(true)}
-          onBlur={() => setCurrentPasswordFocused(false)}
-          placeholder="********"
-          className={styles.input}
-          readOnly={!isChangingPassword} 
-          disabled={!isChangingPassword} 
-        />
+          <input
+            id="currentPassword"
+            type={showCurrentPassword ? 'text' : 'password'}
+            value={currentPassword}
+            onChange={handleCurrentPasswordChange}
+            onFocus={() => setCurrentPasswordFocused(true)}
+            onBlur={() => setCurrentPasswordFocused(false)}
+            placeholder={isChangingPassword ? '' : '●●●●●●●●'}
+            className={styles.input}
+            readOnly={!isChangingPassword}
+            disabled={!isChangingPassword}
+          />
           {currentPasswordFocused && (
             <>
               <img
-                src="/images/form/visibility_off.svg"
+                src={showCurrentPassword ? '/images/form/visibility_on.svg' : '/images/form/visibility_off.svg'}
                 alt="toggle visibility"
                 className={styles.icon}
+                onMouseDown={(e) => e.preventDefault()}
                 onClick={toggleCurrentPasswordVisibility}
               />
-              <Tooltip 
+              <Tooltip
                 text="Введите ваш текущий пароль"
                 size="large"
                 tooltipStyle={styles.customTooltip}
@@ -126,7 +132,6 @@ const Security = () => {
               />
             </>
           )}
-
           {!isChangingPassword && (
             <button className={styles.changePasswordButton} onClick={handleChangePasswordClick}>
               Изменить пароль
@@ -146,18 +151,18 @@ const Security = () => {
                   onChange={handleNewPasswordChange}
                   onFocus={() => setNewPasswordFocused(true)}
                   onBlur={() => setNewPasswordFocused(false)}
-                  placeholder="Введите новый пароль"
                   className={`${styles.input} ${errors.length > 0 ? styles.errorBorder : ''}`}
                 />
                 {newPasswordFocused && (
                   <>
                     <img
-                      src="/images/form/visibility_off.svg"
+                      src={showNewPassword ? '/images/form/visibility_on.svg' : '/images/form/visibility_off.svg'}
                       alt="toggle visibility"
                       className={styles.icon}
+                      onMouseDown={(e) => e.preventDefault()}
                       onClick={toggleNewPasswordVisibility}
                     />
-                    <Tooltip 
+                    <Tooltip
                       text={
                         <ul>
                           <li>Минимум 8 символов</li>
@@ -175,19 +180,19 @@ const Security = () => {
             </div>
 
             {errors.length > 0 && (
-  <div className={styles.errorMessage}>
-    <div className={styles.errorIcon}>
-      <span role="img" aria-label="error"><img src="" alt="" /></span>
-    </div>
-    <div className={styles.errorText}>
-      <ul>
-        {errors.map((error, index) => (
-          <li key={index}>{error}</li>
-        ))}
-      </ul>
-    </div>
-  </div>
-)}
+              <div className={styles.errorMessage}>
+                <div className={styles.errorIcon}>
+                  <span role="img" aria-label="error"><img src="" alt="" /></span>
+                </div>
+                <div className={styles.errorText}>
+                  <ul>
+                    {errors.map((error, index) => (
+                      <li key={index}>{error}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            )}
 
             <button
               className={styles.saveButton}
