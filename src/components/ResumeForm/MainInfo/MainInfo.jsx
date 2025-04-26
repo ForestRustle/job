@@ -595,9 +595,6 @@ const MainInfo = () => {
     return true;
   };
 
-  useEffect(() => {
-    console.log(formData);
-  }, [formData]);
 
   return (
     <div className={styles.form__page2}>

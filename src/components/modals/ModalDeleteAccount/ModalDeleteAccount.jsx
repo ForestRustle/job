@@ -54,7 +54,6 @@ const ModalDeleteAccount = ({ open, handleClose, handleNext, goToSupport }) => {
     }
 
     const userType = mode === true ? 'applicant' : 'employer';
-    console.log('Determined userType:', userType);
 
     const baseUrl = 'https://api.test.job.akatosphere.ru';
     const deleteUrl = `${baseUrl}/${userType}/${userId}/delete/`;

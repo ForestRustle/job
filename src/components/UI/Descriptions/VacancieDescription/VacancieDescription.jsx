@@ -25,10 +25,6 @@ const VacancieDescription = () => {
   // const data = currentCardIndex ? list[currentCardIndex] : list[0];
   const data = list.length > 0 ? list[currentCardIndex] : {};
 
-  useEffect(() => {
-    console.log("dispatch!");
-  }, [isRender]);
-  console.log(data);
 
   // const dataDescript = dispatch(getVacancyForApplicant(list[currentCardIndex].id));
   // console.log(dataDescript);

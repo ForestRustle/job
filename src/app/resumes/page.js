@@ -21,7 +21,6 @@ export default function SearchResume() {
   async function getData(id) {
     await dispatch(getResumeDetailById(id))
       .then((res) => {
-        console.log(res);
         dispatch(setCurrentResume(res.payload));
       })
       .finally(() => dispatch(setIsLoading(false)));

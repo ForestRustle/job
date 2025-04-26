@@ -16,7 +16,6 @@ const AsideSteps = () => {
   const isAuthorized = useSelector((state) => state.authorization); // Получаем как булево значение
   const router = useRouter();
 
-  console.log("Authorization status:", isAuthorized); // Проверка авторизации в консоли
 
   const [isDeleteModalOpen, setDeleteModalOpen] = useState(false);
   const [isCompleteModalOpen, setCompleteModalOpen] = useState(false);

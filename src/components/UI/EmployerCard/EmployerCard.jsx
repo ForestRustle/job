@@ -18,18 +18,16 @@ const EmployerCard = (props) => {
   const data = props.item;
   const index = props.index;
 
-  useEffect(() => {
-    console.log("dispatch!");
-  }, [isRender]);
+
 
   const hendleClick = (index, id, e) => {
-   e.stopPropagation();
+    e.stopPropagation();
     dispatch(setCurrentIndex(index));
     dispatch(setCurrentId(id));
   };
 
   const hendleLike = (id, e) => {
-   e.stopPropagation();
+    e.stopPropagation();
     if (data.is_favorited === true) {
       dispatch(deleteVacancyFromApplicantFavorite(id));
       setIsRender();

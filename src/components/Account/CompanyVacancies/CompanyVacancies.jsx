@@ -32,7 +32,6 @@ const CompanyVacancies = () => {
   const [isload, setIsLoad] = useState(true);
   // Получаем из store modeStep - название активной вкладки
   const modeStep = useSelector((state) => state.companyVacancies.modeStep);
-  // console.log(modeStep);
 
   // async function getVacansiesCompany(vacanciesList) {
   //   //Получаем массив вакансий из бэка и сохраняем в store
@@ -62,13 +61,13 @@ const CompanyVacancies = () => {
     //Получаем массив вакансий из бэка и сохраняем в store
     dispatch(getVacanciesListForEmployer([])).then(() => setIsLoad(false))
     dispatch(setAllVacancies(vacanciesList));
-    console.log(isload);
+
     //Фильтруем массив вакансий и сохраняем в store получившиеся массивы
     let activeVacancies = vacanciesList.filter(
       (item) => item.is_active === true
     );
     dispatch(setActiveVacancies(activeVacancies));
-    console.log(isload);
+
     let archivedVacancies = vacanciesList.filter(
       (item) => item.is_archived === true
     );
@@ -83,7 +82,6 @@ const CompanyVacancies = () => {
   const currentVacancies = useSelector(
     (state) => state.companyVacancies.currentVacancies
   );
-  console.log(currentVacancies);
 
   const buttonsList = ["Все вакансии", "Активные", "Архивные", "На модерации"];
   useEffect(() => {

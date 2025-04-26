@@ -10,7 +10,6 @@ const FirstModalForAccount = ({ onSubmit, onClose }) => {
   usePreventScroll(true);
   const [coverLetter, setCoverLetter] = useState("");
   const chat = useSelector(state => state.chats.chat);
-  console.log(chat);
 
   const handleSubmit = () => {
     dispatch(postReaction());

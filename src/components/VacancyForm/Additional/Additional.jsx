@@ -88,9 +88,7 @@ const Additional = ({ id_vacancy }) => {
     }
   };
 
-  useEffect(() => {
-    console.log(formData);
-  }, [formData]);
+
   return (
     <div className={styles.rightBlock}>
       <div className={styles.rightBlock__education}>

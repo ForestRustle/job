@@ -240,9 +240,6 @@ const AboutCompany = () => {
     }
   };
 
-  useEffect(() => {
-    console.log(formData, typeof formData.logo);
-  }, [formData]);
 
   return (
     <div className={styles.modalContent}>

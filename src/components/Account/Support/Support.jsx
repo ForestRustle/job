@@ -58,7 +58,6 @@ const Support = () => {
       return;
     }
     if (!validTypes.includes(file.type)) {
-      console.log(Boolean(validTypes.includes(file.type)));
       setIsFileAdd(false);
       setShowAlertError(true);
       return;

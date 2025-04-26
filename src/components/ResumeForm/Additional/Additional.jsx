@@ -363,9 +363,6 @@ const Additional = () => {
     return true;
   };
 
-  useEffect(() => {
-    console.log(resumeStoreData, errors);
-  }, [resumeStoreData, errors]);
 
   return (
     <div className={styles.form__page4}>

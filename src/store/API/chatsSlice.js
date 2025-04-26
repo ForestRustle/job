@@ -13,17 +13,17 @@ export const getChat = createAsyncThunk("chat/getChat", async (thunkAPI) => {
         Authorization: `Bearer ${useCookie("access_token")}`,
       },
     });
-    console.log("Response status:", response.status);
+    
 
     if (!response.ok) {
       const errorText = await response.text();
       const errorObject = JSON.parse(errorText);
-      console.log("Error response:", errorObject);
+      
       return thunkAPI.rejectWithValue(errorObject);
     }
 
     const responseJson = await response.json();
-    console.log(response, responseJson);
+    
     return responseJson;
   } catch (error) {
     console.error("Get data error:", error);
@@ -49,17 +49,17 @@ export const postChatMessage = createAsyncThunk(
         },
         body: JSON.stringify(data),
       });
-      console.log("Response status:", response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log("Error response:", errorObject);
+        
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const responseJson = await response.json();
-      console.log(response, responseJson);
+      
       return responseJson;
     } catch (error) {
       console.error("Get data error:", error);
@@ -83,16 +83,16 @@ export const deleteChatMessage = createAsyncThunk(
           },
         }
       );
-      console.log("Response status:", response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log("Error response:", errorObject);
+        
         return thunkAPI.rejectWithValue(errorObject);
       }
 
-      console.log("Chat Message was deleted");
+      
       return;
     } catch (error) {
       console.error("Get data error:", error);
@@ -111,17 +111,17 @@ export const getChatMessages = createAsyncThunk(
           Authorization: `Bearer ${useCookie("access_token")}`,
         },
       });
-      console.log("Response status:", response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log("Error response:", errorObject);
+        
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const responseJson = await response.json();
-      console.log(response, responseJson);
+      
       return responseJson;
     } catch (error) {
       console.error("Get data error:", error);
@@ -148,42 +148,42 @@ const chatsAndMessagesSlice = createSlice({
     //! get chat
     builder.addCase(getChat.fulfilled, (state, action) => {
       state.responseErrors = [];
-      console.log("Get Chat");
+      
     });
     builder.addCase(getChat.rejected, (state, action) => {
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
-      console.log("Fetch error to getChat", action.payload);
+      
     });
     //! post Chat Message
     builder.addCase(postChatMessage.fulfilled, (state, action) => {
       state.responseErrors = [];
-      console.log("Post Chat Message");
+      
     });
     builder.addCase(postChatMessage.rejected, (state, action) => {
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
-      console.log("Fetch error to post Chat Message", action.payload);
+      
     });
     //! delete Chat Message
     builder.addCase(deleteChatMessage.fulfilled, (state, action) => {
       state.responseErrors = [];
-      console.log("delete Chat Message");
+      
     });
     builder.addCase(deleteChatMessage.rejected, (state, action) => {
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
-      console.log("Fetch error to delete Chat Message", action.payload);
+      
     });
     //! get Chat Messages
     builder.addCase(getChatMessages.fulfilled, (state, action) => {
       state.responseErrors = [];
-      console.log("Get Chat Messages");
+      
     });
     builder.addCase(getChatMessages.rejected, (state, action) => {
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
-      console.log("Fetch error to get Chat Messages", action.payload);
+      
     });
   },
 });

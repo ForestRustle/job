@@ -254,10 +254,6 @@ const WorkPlaceItem = ({
       : '';
   };
 
-  useEffect(() => {
-    console.log(expirienceData);
-  }, [expirienceData]);
-
   return (
     <div id="workplace" className={styles.workperiod}>
       <div className={styles.period}>

@@ -15,17 +15,17 @@ export const getReaction = createAsyncThunk(
           Authorization: `Bearer ${useCookie("access_token")}`,
         },
       });
-      console.log("Response status:", response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log("Error response:", errorObject);
+        
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const responseJson = await response.json();
-      console.log(response, responseJson);
+      
       return responseJson;
     } catch (error) {
       console.error("Get data error:", error);
@@ -46,17 +46,17 @@ export const postReaction = createAsyncThunk(
           Authorization: `Bearer ${useCookie("access_token")}`,
         },
       });
-      console.log("Response status:", response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log("Error response:", errorObject);
+        
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const responseJson = await response.json();
-      console.log(response, responseJson);
+      
       return responseJson;
     } catch (error) {
       console.error("Get data error:", error);
@@ -77,16 +77,16 @@ export const patchReaction = createAsyncThunk(
           Authorization: `Bearer ${useCookie("access_token")}`,
         },
       });
-      console.log("Response status:", response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log("Error response:", errorObject);
+        
         return thunkAPI.rejectWithValue(errorObject);
       }
 
-      console.log("Patch Reaction");
+      
       return;
     } catch (error) {
       console.error("Get data error:", error);
@@ -105,17 +105,17 @@ export const getReactionById = createAsyncThunk(
           Authorization: `Bearer ${useCookie("access_token")}`,
         },
       });
-      console.log("Response status:", response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log("Error response:", errorObject);
+        
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const responseJson = await response.json();
-      console.log(response, responseJson);
+      
       return responseJson;
     } catch (error) {
       console.error("Get data error:", error);
@@ -140,42 +140,42 @@ const reactionsSlice = createSlice({
     //! get reaction
     builder.addCase(getReaction.fulfilled, (state, action) => {
       state.responseErrors = [];
-      console.log("Get Reaction");
+      
     });
     builder.addCase(getReaction.rejected, (state, action) => {
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
-      console.log("Fetch error to get Reaction", action.payload);
+      
     });
     //! post reaction
     builder.addCase(postReaction.fulfilled, (state, action) => {
       state.responseErrors = [];
-      console.log("Post Reaction");
+      
     });
     builder.addCase(postReaction.rejected, (state, action) => {
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
-      console.log("Fetch error to post Reaction", action.payload);
+      
     });
     //! patch reaction
     builder.addCase(patchReaction.fulfilled, (state, action) => {
       state.responseErrors = [];
-      console.log("Patch Reaction");
+      
     });
     builder.addCase(patchReaction.rejected, (state, action) => {
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
-      console.log("Fetch error to patch Reaction", action.payload);
+      
     });
     //! get reaction by id
     builder.addCase(getReactionById.fulfilled, (state, action) => {
       state.responseErrors = [];
-      console.log("Get Reaction By Id");
+      
     });
     builder.addCase(getReactionById.rejected, (state, action) => {
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
-      console.log("Fetch error to get Reaction By Id", action.payload);
+      
     });
   },
 });

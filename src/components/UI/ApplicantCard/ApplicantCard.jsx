@@ -16,10 +16,10 @@ const ApplicantCard = (props) => {
    // const data = useSelector((state) => state.resume.resume);
    const data = useSelector((state) => state.resumeCard.currentResume);
    // const data = props.item;
-   console.log(data);
+
    //Высчитываем возраст соискателя на сегодняшний день
    const userAge = Number(getAge(data.birth_date));
- 
+
    // Получаем года и месяцы опыта с округлением в меньшую сторону(в том числе отрицательные значения)
    let expYears = Number(getExpPeriod(data.experience[0].start_year, data.experience[0].end_year));
    let expMonths = Number(getExpPeriod(data.experience[0].start_month, data.experience[0].end_month));

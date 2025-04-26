@@ -18,17 +18,14 @@ export const patchResumePhoto = createAsyncThunk(
         },
         body: formData,
       });
-      console.log('Response status:', response.status);
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response:', errorObject);
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const responseJson = await response.json();
-      console.log(response, responseJson);
       return responseJson;
     } catch (error) {
       console.error('Get data error:', error);
@@ -48,17 +45,14 @@ export const getResumeDetailById = createAsyncThunk(
           // Authorization: `Bearer ${useCookie('access_token')}`,
         },
       });
-      console.log('Response status:', response.status);
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response:', errorObject);
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const responseJson = await response.json();
-      console.log(response, responseJson);
       return responseJson;
     } catch (error) {
       console.error('Get data error:', error);
@@ -90,17 +84,14 @@ export const getResumeList = createAsyncThunk(
           Authorization: `Bearer ${useCookie('access_token')}`,
         },
       });
-      console.log('Response status:', response.status);
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response:', errorObject);
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const responseJson = await response.json();
-      console.log(response, responseJson);
       return responseJson;
     } catch (error) {
       console.error('Get data error:', error);
@@ -122,17 +113,14 @@ export const postResumeEducation = createAsyncThunk(
         },
         body: JSON.stringify(data),
       });
-      console.log('Response status:', response.status);
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response:', errorObject);
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const responseJson = await response.json();
-      console.log(response, responseJson);
       return responseJson;
     } catch (error) {
       console.error('Get data error:', error);
@@ -153,17 +141,14 @@ export const postResumeExperience = createAsyncThunk(
         },
         body: JSON.stringify(data),
       });
-      console.log('Response status:', response.status);
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response:', errorObject);
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const responseJson = await response.json();
-      console.log(response, responseJson);
       return responseJson;
     } catch (error) {
       console.error('Get data error:', error);
@@ -184,17 +169,14 @@ export const postResumeLanguage = createAsyncThunk(
         },
         body: JSON.stringify(data),
       });
-      console.log('Response status:', response.status);
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response:', errorObject);
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const responseJson = await response.json();
-      console.log(response, responseJson);
       return responseJson;
     } catch (error) {
       console.error('Get data error:', error);
@@ -215,17 +197,17 @@ export const postResumeLanguage = createAsyncThunk(
 //         },
 //         body: JSON.stringify(data),
 //       });
-//       console.log('Response status:', response.status);
+//       
 
 //       if (!response.ok) {
 //         const errorText = await response.text();
 //         const errorObject = JSON.parse(errorText);
-//         console.log('Error response:', errorObject);
+//         
 //         return thunkAPI.rejectWithValue(errorObject);
 //       }
 
 //       const responseJson = await response.json();
-//       console.log(response, responseJson);
+//       
 //       return responseJson;
 //     } catch (error) {
 //       console.error('Get data error:', error);
@@ -247,17 +229,17 @@ export const postResumePortfolio = createAsyncThunk(
         body: JSON.stringify(data),
       });
 
-      console.log('Response status for data:', response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response for data:', errorObject);
+        
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const responseJson = await response.json();
-      console.log('Response data:', responseJson);
+      
 
       // Если файл есть, отправляем его во втором запросе
       if (file) {
@@ -275,17 +257,17 @@ export const postResumePortfolio = createAsyncThunk(
           }
         );
 
-        console.log('Response status for file:', fileResponse.status);
+        
 
         if (!fileResponse.ok) {
           const errorText = await fileResponse.text();
           const errorObject = JSON.parse(errorText);
-          console.log('Error response for file:', errorObject);
+          
           return thunkAPI.rejectWithValue(errorObject);
         }
 
         const finalResponse = await fileResponse.json();
-        console.log('File uploaded:', finalResponse);
+        
         return finalResponse;
       }
 
@@ -338,12 +320,12 @@ export const postResume = createAsyncThunk(
       if (!jsonResponse.ok) {
         const errorText = await jsonResponse.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response:', errorObject);
+        
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const resumeData = await jsonResponse.json();
-      console.log('Resume created:', resumeData);
+      
 
       if (photo) {
         const photoFormData = new FormData();
@@ -363,12 +345,12 @@ export const postResume = createAsyncThunk(
         if (!photoResponse.ok) {
           const errorText = await photoResponse.text();
           const errorObject = JSON.parse(errorText);
-          console.log('Photo upload error:', errorObject);
+          
           return thunkAPI.rejectWithValue(errorObject);
         }
 
         const finalResponse = await photoResponse.json();
-        console.log('Photo uploaded:', finalResponse);
+        
         return finalResponse;
       }
 
@@ -393,17 +375,17 @@ export const postResumeTraining = createAsyncThunk(
         body: JSON.stringify(data),
       });
 
-      console.log('Response status for data:', response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response for data:', errorObject);
+        
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const responseJson = await response.json();
-      console.log('Response data:', responseJson);
+      
 
       // Если файл есть, отправляем его во втором запросе
       if (file) {
@@ -421,17 +403,17 @@ export const postResumeTraining = createAsyncThunk(
           }
         );
 
-        console.log('Response status for file:', fileResponse.status);
+        
 
         if (!fileResponse.ok) {
           const errorText = await fileResponse.text();
           const errorObject = JSON.parse(errorText);
-          console.log('Error response for file:', errorObject);
+          
           return thunkAPI.rejectWithValue(errorObject);
         }
 
         const finalResponse = await fileResponse.json();
-        console.log('File uploaded:', finalResponse);
+        
         return finalResponse;
       }
 
@@ -455,17 +437,17 @@ export const postResumeTraining = createAsyncThunk(
 //         },
 //         body: JSON.stringify(data),
 //       });
-//       console.log('Response status:', response.status);
+//       
 
 //       if (!response.ok) {
 //         const errorText = await response.text();
 //         const errorObject = JSON.parse(errorText);
-//         console.log('Error response:', errorObject);
+//         
 //         return thunkAPI.rejectWithValue(errorObject);
 //       }
 
 //       const responseJson = await response.json();
-//       console.log(response, responseJson);
+//       
 //       return responseJson;
 //     } catch (error) {
 //       console.error('Get data error:', error);
@@ -487,17 +469,17 @@ export const patchResumeDetailById = createAsyncThunk(
         },
         body: JSON.stringify(data),
       });
-      console.log('Response status:', response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response:', errorObject);
+        
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const responseJson = await response.json();
-      console.log(response, responseJson);
+      
       return responseJson;
     } catch (error) {
       console.error('Get data error:', error);
@@ -517,17 +499,17 @@ export const patchResumeEducation = createAsyncThunk(
         },
         body: JSON.stringify(data),
       });
-      console.log('Response status:', response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response:', errorObject);
+        
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const responseJson = await response.json();
-      console.log(response, responseJson);
+      
       return responseJson;
     } catch (error) {
       console.error('Get data error:', error);
@@ -547,17 +529,17 @@ export const patchResumeExperience = createAsyncThunk(
         },
         body: JSON.stringify(data),
       });
-      console.log('Response status:', response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response:', errorObject);
+        
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const responseJson = await response.json();
-      console.log(response, responseJson);
+      
       return responseJson;
     } catch (error) {
       console.error('Get data error:', error);
@@ -577,17 +559,17 @@ export const patchResumeLanguage = createAsyncThunk(
         },
         body: JSON.stringify(data),
       });
-      console.log('Response status:', response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response:', errorObject);
+        
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const responseJson = await response.json();
-      console.log(response, responseJson);
+      
       return responseJson;
     } catch (error) {
       console.error('Get data error:', error);
@@ -607,17 +589,17 @@ export const patchResumeLanguage = createAsyncThunk(
 //         },
 //         body: JSON.stringify(data),
 //       });
-//       console.log('Response status:', response.status);
+//       
 
 //       if (!response.ok) {
 //         const errorText = await response.text();
 //         const errorObject = JSON.parse(errorText);
-//         console.log('Error response:', errorObject);
+//         
 //         return thunkAPI.rejectWithValue(errorObject);
 //       }
 
 //       const responseJson = await response.json();
-//       console.log(response, responseJson);
+//       
 //       return responseJson;
 //     } catch (error) {
 //       console.error('Get data error:', error);
@@ -652,17 +634,17 @@ export const patchResumePortfolio = createAsyncThunk(
         body: JSON.stringify(sendData),
       });
 
-      console.log('Response status for data:', response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response for data:', errorObject);
+        
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const responseJson = await response.json();
-      console.log('Response data:', responseJson);
+      
 
       // Если файл есть, отправляем его во втором запросе
       if (file) {
@@ -680,17 +662,17 @@ export const patchResumePortfolio = createAsyncThunk(
           }
         );
 
-        console.log('Response status for file:', fileResponse.status);
+        
 
         if (!fileResponse.ok) {
           const errorText = await fileResponse.text();
           const errorObject = JSON.parse(errorText);
-          console.log('Error response for file:', errorObject);
+          
           return thunkAPI.rejectWithValue(errorObject);
         }
 
         const finalResponse = await fileResponse.json();
-        console.log('File uploaded:', finalResponse);
+        
         return finalResponse;
       }
 
@@ -743,12 +725,12 @@ export const patchResume = createAsyncThunk(
       if (!jsonResponse.ok) {
         const errorText = await jsonResponse.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response:', errorObject);
+        
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       let responseJson = await jsonResponse.json();
-      console.log('Resume updated:', responseJson);
+      
 
       // Second request with photo if provided
       if (photo) {
@@ -769,12 +751,12 @@ export const patchResume = createAsyncThunk(
         if (!photoResponse.ok) {
           const errorText = await photoResponse.text();
           const errorObject = JSON.parse(errorText);
-          console.log('Photo upload error:', errorObject);
+          
           return thunkAPI.rejectWithValue(errorObject);
         }
 
         responseJson = await photoResponse.json();
-        console.log('Photo uploaded:', responseJson);
+        
       }
 
       return responseJson;
@@ -787,7 +769,7 @@ export const patchResume = createAsyncThunk(
 // export const patchResume = createAsyncThunk(
 //   'resume/patchResume',
 //   async ({ id_resume, data }, thunkAPI) => {
-//     console.log(data, id_resume);
+//     
 //     try {
 //       const response = await fetch(`${path}/resume/resume/${id_resume}/`, {
 //         method: 'PATCH',
@@ -797,17 +779,17 @@ export const patchResume = createAsyncThunk(
 //         },
 //         body: JSON.stringify(data),
 //       });
-//       console.log('Response status:', response.status);
+//       
 
 //       if (!response.ok) {
 //         const errorText = await response.text();
 //         const errorObject = JSON.parse(errorText);
-//         console.log('Error response:', errorObject);
+//         
 //         return thunkAPI.rejectWithValue(errorObject);
 //       }
 
 //       const responseJson = await response.json();
-//       console.log(response, responseJson);
+//       
 //       return responseJson;
 //     } catch (error) {
 //       console.error('Get data error:', error);
@@ -827,17 +809,17 @@ export const patchResume = createAsyncThunk(
 //         },
 //         body: JSON.stringify(data),
 //       });
-//       console.log('Response status:', response.status);
+//       
 
 //       if (!response.ok) {
 //         const errorText = await response.text();
 //         const errorObject = JSON.parse(errorText);
-//         console.log('Error response:', errorObject);
+//         
 //         return thunkAPI.rejectWithValue(errorObject);
 //       }
 
 //       const responseJson = await response.json();
-//       console.log(response, responseJson);
+//       
 //       return responseJson;
 //     } catch (error) {
 //       console.error('Get data error:', error);
@@ -876,17 +858,17 @@ export const patchResumeTraining = createAsyncThunk(
         body: JSON.stringify(data),
       });
 
-      console.log('Response status for data:', response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response for data:', errorObject);
+        
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const responseJson = await response.json();
-      console.log('Response data:', responseJson);
+      
 
       // Если файл есть, отправляем его во втором запросе
       if (file) {
@@ -904,17 +886,17 @@ export const patchResumeTraining = createAsyncThunk(
           }
         );
 
-        console.log('Response status for file:', fileResponse.status);
+        
 
         if (!fileResponse.ok) {
           const errorText = await fileResponse.text();
           const errorObject = JSON.parse(errorText);
-          console.log('Error response for file:', errorObject);
+          
           return thunkAPI.rejectWithValue(errorObject);
         }
 
         const finalResponse = await fileResponse.json();
-        console.log('File uploaded:', finalResponse);
+        
         return finalResponse;
       }
 
@@ -939,17 +921,17 @@ export const putResumeDetailById = createAsyncThunk(
         },
         body: JSON.stringify(data),
       });
-      console.log('Response status:', response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response:', errorObject);
+        
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const responseJson = await response.json();
-      console.log(response, responseJson);
+      
       return responseJson;
     } catch (error) {
       console.error('Get data error:', error);
@@ -969,17 +951,17 @@ export const putResumeEducation = createAsyncThunk(
         },
         body: JSON.stringify(data),
       });
-      console.log('Response status:', response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response:', errorObject);
+        
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const responseJson = await response.json();
-      console.log(response, responseJson);
+      
       return responseJson;
     } catch (error) {
       console.error('Get data error:', error);
@@ -999,17 +981,17 @@ export const putResumeExperience = createAsyncThunk(
         },
         body: JSON.stringify(data),
       });
-      console.log('Response status:', response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response:', errorObject);
+        
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const responseJson = await response.json();
-      console.log(response, responseJson);
+      
       return responseJson;
     } catch (error) {
       console.error('Get data error:', error);
@@ -1029,17 +1011,17 @@ export const putResumeLanguage = createAsyncThunk(
         },
         body: JSON.stringify(data),
       });
-      console.log('Response status:', response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response:', errorObject);
+        
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const responseJson = await response.json();
-      console.log(response, responseJson);
+      
       return responseJson;
     } catch (error) {
       console.error('Get data error:', error);
@@ -1059,17 +1041,17 @@ export const putResumePortfolio = createAsyncThunk(
         },
         body: JSON.stringify(data),
       });
-      console.log('Response status:', response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response:', errorObject);
+        
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const responseJson = await response.json();
-      console.log(response, responseJson);
+      
       return responseJson;
     } catch (error) {
       console.error('Get data error:', error);
@@ -1089,17 +1071,17 @@ export const putResume = createAsyncThunk(
         },
         body: JSON.stringify(data),
       });
-      console.log('Response status:', response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response:', errorObject);
+        
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const responseJson = await response.json();
-      console.log(response, responseJson);
+      
       return responseJson;
     } catch (error) {
       console.error('Get data error:', error);
@@ -1119,17 +1101,17 @@ export const putResumeTrainiing = createAsyncThunk(
         },
         body: JSON.stringify(data),
       });
-      console.log('Response status:', response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response:', errorObject);
+        
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const responseJson = await response.json();
-      console.log(response, responseJson);
+      
       return responseJson;
     } catch (error) {
       console.error('Get data error:', error);
@@ -1154,16 +1136,16 @@ export const deleteResumeEducation = createAsyncThunk(
           },
         }
       );
-      console.log('Response status:', response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response:', errorObject);
+        
         return thunkAPI.rejectWithValue(errorObject);
       }
 
-      console.log('deleteResumeEducation was deleted');
+      
       return;
     } catch (error) {
       console.error('Get data error:', error);
@@ -1185,16 +1167,16 @@ export const deleteResumeExperience = createAsyncThunk(
           },
         }
       );
-      console.log('Response status:', response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response:', errorObject);
+        
         return thunkAPI.rejectWithValue(errorObject);
       }
 
-      console.log('deleteResumeExperience was deleted');
+      
       return;
     } catch (error) {
       console.error('Get data error:', error);
@@ -1216,16 +1198,16 @@ export const deleteResumeLanguage = createAsyncThunk(
           },
         }
       );
-      console.log('Response status:', response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response:', errorObject);
+        
         return thunkAPI.rejectWithValue(errorObject);
       }
 
-      console.log('deleteResumeLanguage was deleted');
+      
       return;
     } catch (error) {
       console.error('Get data error:', error);
@@ -1247,16 +1229,16 @@ export const deleteResumePortfolio = createAsyncThunk(
           },
         }
       );
-      console.log('Response status:', response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response:', errorObject);
+        
         return thunkAPI.rejectWithValue(errorObject);
       }
 
-      console.log('deleteResumePortfolio was deleted');
+      
       return;
     } catch (error) {
       console.error('Get data error:', error);
@@ -1278,16 +1260,16 @@ export const deleteResumeTraining = createAsyncThunk(
           },
         }
       );
-      console.log('Response status:', response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response:', errorObject);
+        
         return thunkAPI.rejectWithValue(errorObject);
       }
 
-      console.log('deleteResumeTraining was deleted');
+      
       return;
     } catch (error) {
       console.error('Get data error:', error);
@@ -1511,7 +1493,7 @@ const resumeSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      console.log('Fail to patchResumePhoto');
+      
     });
 
     //!get
@@ -1528,7 +1510,7 @@ const resumeSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      console.log('Fail to get user data');
+      
     });
     //getResumeList
     builder.addCase(getResumeList.pending, (state, action) => {
@@ -1543,43 +1525,23 @@ const resumeSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      console.log('Fail to get user data');
+      
     });
     //! post
     //postResumeEducation
     builder.addCase(postResumeEducation.fulfilled, (state, action) => {
       state.responseErrors = [];
-      console.log('Post postResumeEducation data');
+      
     });
     builder.addCase(postResumeEducation.rejected, (state, action) => {
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
-      console.log('Fetch error to postResumeEducation', action.payload);
+      
     });
-    //postResumeExperience
-    builder.addCase(postResumeExperience.fulfilled, (state, action) => {
-      console.log('Post postResumeExperience data');
-    });
-    builder.addCase(postResumeExperience.rejected, (state, action) => {
-      console.log('Fetch error to postResumeExperience', action.payload);
-    });
-    //postResumeLanguage
-    builder.addCase(postResumeLanguage.fulfilled, (state, action) => {
-      console.log('Post postResumeLanguage data');
-    });
-    builder.addCase(postResumeLanguage.rejected, (state, action) => {
-      console.log('Fetch error to postResumeLanguage', action.payload);
-    });
-    //postResumePortfolio
-    builder.addCase(postResumePortfolio.fulfilled, (state, action) => {
-      console.log('Post postResumePortfolio data');
-    });
-    builder.addCase(postResumePortfolio.rejected, (state, action) => {
-      console.log('Fetch error to postResumePortfolio', action.payload);
-    });
+    
     //postResume
     builder.addCase(postResume.fulfilled, (state, action) => {
-      console.log('Post postResume data');
+      
       if (action.payload) {
         state.resume = {
           ...state.resume,
@@ -1587,16 +1549,7 @@ const resumeSlice = createSlice({
         };
       }
     });
-    builder.addCase(postResume.rejected, (state, action) => {
-      console.log('Fetch error to postResume', action.payload);
-    });
-    //postResumeTraining
-    builder.addCase(postResumeTraining.fulfilled, (state, action) => {
-      console.log('Post postResumeTraining data');
-    });
-    builder.addCase(postResumeTraining.rejected, (state, action) => {
-      console.log('Fetch error to postResumeTraining', action.payload);
-    });
+    
     //!patch
     //patchResumeDetailById
     builder.addCase(patchResumeDetailById.pending, (state, action) => {
@@ -1611,7 +1564,7 @@ const resumeSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      console.log('Fail to patchResumeDetailById');
+      
     });
     //patchResumeEducation
     builder.addCase(patchResumeEducation.pending, (state, action) => {
@@ -1626,7 +1579,7 @@ const resumeSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      console.log('Fail to patchResumeEducation');
+      
     });
     //patchResumeExperience
     builder.addCase(patchResumeExperience.pending, (state, action) => {
@@ -1641,7 +1594,7 @@ const resumeSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      console.log('Fail to patchResumeExperience');
+      
     });
     //patchResumeLanguage
     builder.addCase(patchResumeLanguage.pending, (state, action) => {
@@ -1656,7 +1609,7 @@ const resumeSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      console.log('Fail to patchResumeLanguage');
+      
     });
     //patchResumePortfolio
     builder.addCase(patchResumePortfolio.pending, (state, action) => {
@@ -1671,7 +1624,7 @@ const resumeSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      console.log('Fail to patchResumePortfolio');
+      
     });
     //patchResume
     builder.addCase(patchResume.pending, (state, action) => {
@@ -1686,7 +1639,7 @@ const resumeSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      console.log('Fail to patchResume');
+      
     });
     //patchResumeTraining
     builder.addCase(patchResumeTraining.pending, (state, action) => {
@@ -1700,7 +1653,7 @@ const resumeSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      console.log('Fail to patchResumeTraining');
+      
     });
     //!put
     //putResumeDetailById
@@ -1716,7 +1669,7 @@ const resumeSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      console.log('Fail to putResumeDetailById');
+      
     });
     //putResumeEducation
     builder.addCase(putResumeEducation.pending, (state, action) => {
@@ -1731,7 +1684,7 @@ const resumeSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      console.log('Fail to putResumeEducation');
+      
     });
     //putResumeExperience
     builder.addCase(putResumeExperience.pending, (state, action) => {
@@ -1746,7 +1699,7 @@ const resumeSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      console.log('Fail to putResumeExperience');
+      
     });
     //putResumeLanguage
     builder.addCase(putResumeLanguage.pending, (state, action) => {
@@ -1761,7 +1714,7 @@ const resumeSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      console.log('Fail to putResumeLanguage');
+      
     });
     //putResumePortfolio
     builder.addCase(putResumePortfolio.pending, (state, action) => {
@@ -1776,7 +1729,7 @@ const resumeSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      console.log('Fail to putResumePortfolio');
+      
     });
     //putResume
     builder.addCase(putResume.pending, (state, action) => {
@@ -1790,7 +1743,7 @@ const resumeSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      console.log('Fail to putResume');
+      
     });
     //putResumeTrainiing
     builder.addCase(putResumeTrainiing.pending, (state, action) => {
@@ -1804,7 +1757,7 @@ const resumeSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      console.log('Fail to putResumeTrainiing');
+      
     });
     //!Delete
     //deleteResumeEducation
@@ -1820,7 +1773,7 @@ const resumeSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      console.log('Fail to get user data');
+      
     });
     //deleteResumeExperience
     builder.addCase(deleteResumeExperience.pending, (state, action) => {
@@ -1835,7 +1788,7 @@ const resumeSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      console.log('Fail to get user data');
+      
     });
     //deleteResumeLanguage
     builder.addCase(deleteResumeLanguage.pending, (state, action) => {
@@ -1850,7 +1803,7 @@ const resumeSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      console.log('Fail to get user data');
+      
     });
     //deleteResumePortfolio
     builder.addCase(deleteResumePortfolio.pending, (state, action) => {
@@ -1865,7 +1818,6 @@ const resumeSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      console.log('Fail to get user data');
     });
     //deleteResumeTraining
     builder.addCase(deleteResumeTraining.pending, (state, action) => {
@@ -1880,7 +1832,6 @@ const resumeSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      console.log('Fail to get user data');
     });
   },
 });

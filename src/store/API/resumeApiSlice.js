@@ -17,16 +17,16 @@ const ACCESS_TOKEN = useCookie("access_token");
 //         },
 //         body: JSON.stringify(applicantDetail),
 //       });
-//       console.log("Response status:", response.status);
+//       
 
 //       if (!response.ok) {
 //         const errorText = await response.text();
-//         console.log("Error response:", errorText);
+//         
 //         throw new Error(`HTTP error! status: ${response.status}`);
 //       }
 
 //       const applicantDetail = await response.json();
-//       console.log(response, applicantDetail);
+//       
 //       return applicantDetail;
 //     } catch (error) {
 //       console.error("Get detail error:", error);
@@ -56,16 +56,16 @@ const ACCESS_TOKEN = useCookie("access_token");
 //         }),
 //       });
 
-//       console.log("Response status:", response.status);
+//       
 
 //       if (!response.ok) {
 //         const errorText = await response.text();
-//         console.log("Error response:", errorText);
+//         
 //         throw new Error(`HTTP error! status: ${response.status}`);
 //       }
 
 //       const responseApplicantEducation = await response.json();
-//       console.log(response, responseApplicantEducation);
+//       
 //       return responseApplicantEducation;
 //     } catch (error) {
 //       console.error("Registration error:", error);
@@ -99,16 +99,16 @@ const ACCESS_TOKEN = useCookie("access_token");
 //         }),
 //       });
 
-//       console.log("Response status:", response.status);
+//       
 
 //       if (!response.ok) {
 //         const errorText = await response.text();
-//         console.log("Error response:", errorText);
+//         
 //         throw new Error(`HTTP error! status: ${response.status}`);
 //       }
 
 //       const responseApplicantExperience = await response.json();
-//       console.log(response, responseApplicantExperience);
+//       
 //       return responseApplicantExperience;
 //     } catch (error) {
 //       console.error("Registration error:", error);
@@ -156,16 +156,16 @@ export const postApplicantResume = createAsyncThunk(
         }),
       });
 
-      console.log("Response status:", response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
-        console.log("Error response:", errorText);
+        
         throw new Error(`HTTP error! status: ${response.status}`);
       }
 
       const responseApplicantResume = await response.json();
-      console.log(response, responseApplicantResume);
+      
       return responseApplicantResume;
     } catch (error) {
       console.error("Registration error:", error);
@@ -175,25 +175,25 @@ export const postApplicantResume = createAsyncThunk(
 );
 
 const initialState = {
-   postApplicantResume: {
+    postApplicantResume: {
       ResumeCreate: {
-         id: null,
-         schedule: [],
-         work_format: [],
-         about_self: '',
-         job_title: '', 
-         salary: null, 
-         sex: '', 
-         city: '', 
-         remote_is_available: false,
-         birth_date: '',
-         only_year: false,
-         no_experience: false,
-         date_of_creation: '',
-         applicant: '',
-         photo: '',
-       },
-   },
+          id: null,
+          schedule: [],
+          work_format: [],
+          about_self: '',
+          job_title: '', 
+          salary: null, 
+          sex: '', 
+          city: '', 
+          remote_is_available: false,
+          birth_date: '',
+          only_year: false,
+          no_experience: false,
+          date_of_creation: '',
+          applicant: '',
+          photo: '',
+      },
+    },
   education: {
     education_level: null,
     institute_name: "",
@@ -281,17 +281,17 @@ const resumeApiSlice = createSlice({
   extraReducers: (builder) => {
    //  //! post applicant Detail
    //  builder.addCase(postApplicantDetail.fulfilled, (state, action) => {
-   //    console.log("Post Applicant Detail");
+   //    
    //  });
    //  builder.addCase(postApplicantDetail.rejected, (state, action) => {
-   //    console.log("Fetch error to Post Applicant Detail", action.payload);
+   //    
    //  });
     //! post applicant Resume
     builder.addCase(postApplicantResume.fulfilled, (state, action) => {
-      console.log("Post Applicant Resume");
+      
     });
     builder.addCase(postApplicantResume.rejected, (state, action) => {
-      console.log("Fetch error to Post Applicant Resume", action.payload);
+      
     });
   },
 });

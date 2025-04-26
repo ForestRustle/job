@@ -22,7 +22,6 @@ export default function Favorites() {
   }, []);
 
   const vacanciesList = useSelector((state) => state.vacancies.vacanciesList);
-  console.log(vacanciesList);
 
   const currentCardId = useSelector((state) => state.favPage.currentId);
   // const dataItem = currentCardId? vacanciesData.filter(el => el.index === currentCardId) : []; //для поиска через id и передать в компонент!

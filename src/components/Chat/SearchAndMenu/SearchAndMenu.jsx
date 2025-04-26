@@ -40,9 +40,6 @@ const SearchAndMenu = () => {
   const currentChat = useSelector(state => state.userChats.currentChat);
   const inputValue = useSelector(state => state.userChats.inputValue);
   
-  useEffect(() => {
-    console.log(currentChatsList);
-  }, [dispatch])
 
 
   const hendleSelectChat = (id) => {
@@ -54,7 +51,7 @@ const SearchAndMenu = () => {
       el.applicant?.toLowerCase().includes(inputValue.toLowerCase()) 
       || el.employer?.toLowerCase().includes(inputValue.toLowerCase())
     );
-    console.log(newChatsList);
+
     dispatch(setCurrentChatsList(newChatsList));
     // dispatch(setAllChats(newChatsList));
   }

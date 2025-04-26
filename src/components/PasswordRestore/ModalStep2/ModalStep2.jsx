@@ -150,7 +150,6 @@ const ModalStep2 = ({
   email,
   restorePasswordData,
 }) => {
-  console.log("Полученный email:", email);
   const [disabled, setDisabled] = useState(false);
   const [sendMoreTime, setSendMoreTime] = useState("Отправить снова");
   const [seconds, setSeconds] = useState(60);

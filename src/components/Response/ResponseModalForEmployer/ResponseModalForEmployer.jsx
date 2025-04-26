@@ -8,12 +8,7 @@ const ResponseModalForEmployer = ({ onClose }) => {
   const [selectedVacancy, setSelectedVacancy] = useState(null);
   const [message, setMessage] = useState("");
 
-  const handleDetailsClick = (vacancyId) => {
-    console.log("Подробнее о вакансии с ID:", vacancyId);
-  };
-
   const handleInviteClick = () => {
-    console.log("Приглашение отправлено с сообщением:", message);
     setStep(3);
   };
 

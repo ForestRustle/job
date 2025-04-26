@@ -22,13 +22,10 @@ export default function SearchVacancy() {
   }, []);
 
   const vacanciesList = useSelector((state) => state.vacancies.vacanciesList);
-  console.log(vacanciesList);
+
 
   const data = vacanciesList.length > 0? vacanciesList : [];
-    
-  useEffect(() => {
-    console.log(vacanciesList);
- }, [isRender]);
+
 
   return (
     <main className={styles.main}>

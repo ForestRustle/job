@@ -8,12 +8,7 @@ const TokenRefresh = () => {
   const REFRESH_TOKEN = useCookie('refresh_token');
   const ACCESS_TOKEN_TIME = useCookieExpirationTime('access_token');
   const REFRESH_TOKEN_TIME = useCookieExpirationTime('refresh_token');
-  console.log(
-    'ACCESS_TOKEN ' + ACCESS_TOKEN,
-    'ACCESS_TOKEN_TIME ' + ACCESS_TOKEN_TIME,
-    'REFRESH_TOKEN ' + REFRESH_TOKEN,
-    'REFRESH_TOKEN_TIME ' + REFRESH_TOKEN_TIME
-  );
+  
   const dispatch = useDispatch();
   const refreshTimerRef = useRef(null);
   const refreshTokens = async () => {
@@ -45,7 +40,6 @@ const TokenRefresh = () => {
       const timeUntilRefresh = ACCESS_TOKEN_TIME
         ? new Date(ACCESS_TOKEN_TIME).getTime() - Date.now() - 10 * 60 * 1000
         : 4.5 * 24 * 60 * 60 * 1000; // 4.5 дня
-      console.log('Time until refresh ' + timeUntilRefresh);
       if (timeUntilRefresh > 0) {
         refreshTimerRef.current = setTimeout(refreshTokens, timeUntilRefresh);
       } else {

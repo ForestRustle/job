@@ -164,10 +164,6 @@ const Vacancy = ({ id_vacancy }) => {
       : '';
   };
 
-  useEffect(() => {
-    console.log(formData);
-  }, [formData]);
-
   return (
     <div className={styles.vacancyForm}>
       <div className={styles.formWrap}>
