@@ -21,17 +21,26 @@ import {
 import { postAutorizationData } from '@/store/API/autorizationAndRegistrationSlice';
 import { useCookie } from '@/hooks/useCookie';
 import ErrorBackendMessage from '@/components/UI/ErrorBackendMessage/ErrorBackendMessage';
+import { useRouter, usePathname } from 'next/navigation';
+import {
+  getApplicantData,
+  getEmployerData,
+} from '@/store/API/accountUserSlice';
+import { useUserId } from '@/hooks/useUserId';
+import { linkHrefResumes, linkHrefVacancies } from '@/Links';
+import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 
 const ModalLogIn = ({ open }) => {
   usePreventScroll(open);
+  const router = useRouter();
+  const pathname = usePathname();
   const [showPasswordRecovery, setShowPasswordRecovery] = useState(false);
+  const { isMobile } = useResponsiveLayout();
 
   const responseErrors = useSelector(
     ({ autorizationAndRegistration }) =>
       autorizationAndRegistration.responseErrors
   );
-
-  const ACCESS_TOKEN = useCookie('access_token');
 
   const [submit, setSubmit] = useState(false);
   const dispatch = useDispatch();
@@ -50,13 +59,12 @@ const ModalLogIn = ({ open }) => {
   // }
 
   useEffect(() => {
-    if (ACCESS_TOKEN) {
+    if (useCookie('access_token')) {
       dispatch(switchToAutorization());
       dispatch(hideModalLog());
-
       setSubmit(false);
     }
-  }, [ACCESS_TOKEN, submit]);
+  }, [useCookie('access_token'), submit]);
   //! ошибки сервера
   useEffect(() => {
     if (responseErrors.length > 0) {
@@ -198,7 +206,31 @@ const ModalLogIn = ({ open }) => {
           if (!response.error) {
             dispatch(switchToAutorization());
             dispatch(hideModalLog());
+            dispatch(getApplicantData(useUserId('access_token')))
+              .then((applicantResponse) => {
+                if (!applicantResponse.error) {
+                  if (!pathname.includes('vacancies')) {
+                    router.push(linkHrefVacancies);
+                  }
+                }
+              })
+              .catch((error) => {
+                // router.push(linkHrefVacancies);
+                console.log(error);
+              });
           }
+          dispatch(getEmployerData(useUserId('access_token')))
+            .then((employerResponse) => {
+              if (!employerResponse.error) {
+                if (!pathname.includes('resumes')) {
+                  router.push(linkHrefResumes);
+                }
+              }
+            })
+            .catch((error) => {
+              // router.push(linkHrefVacancies);
+              console.log(error);
+            });
         })
         .catch((error) => {
           const errorMessage = error.message || 'An error occurred';
@@ -214,6 +246,13 @@ const ModalLogIn = ({ open }) => {
     setSubmit(true);
   };
 
+  const handleKeyPress = (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      handleSubmit(e);
+    }
+  };
+
   return (
     <div className={styles.modal_overlay}>
       <div className={styles.modal_info}>
@@ -222,19 +261,28 @@ const ModalLogIn = ({ open }) => {
             className={styles.modal_backimgwrap}
             onClick={(e) => {
               e.preventDefault();
+              router.push('/vacancies');
               dispatch(hideModalLog());
             }}
           >
             <img
               className={styles.modal_backimg}
-              src="/images/modals/back.svg"
+              src={
+                isMobile
+                  ? '/images/modals/back-mobile.svg'
+                  : '/images/modals/back.svg'
+              }
               alt="Back"
             />
           </button>
           <h2 className={styles.modal_title}>Вход</h2>
         </div>
         <div className={styles.modal_wrap}>
-          <form className={styles.modal_content} onSubmit={handleSubmit}>
+          <form
+            className={styles.modal_content}
+            onSubmit={handleSubmit}
+            onKeyDown={handleKeyPress}
+          >
             {errors.find((error) => error.id === 'detail') && (
               <ErrorBackendMessage
                 text={errors.find((error) => error.id === 'detail').text}

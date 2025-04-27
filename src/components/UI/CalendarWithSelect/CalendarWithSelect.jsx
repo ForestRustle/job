@@ -1,3 +1,4 @@
+'use client';
 import { useDispatch, useSelector } from 'react-redux';
 import './CalendarWithSelect.scss';
 import {
@@ -81,8 +82,29 @@ const CalendarWithSelect = () => {
       )
     );
   };
+  const handleMonthChange = (month) => {
+    setCurrentMonth(month);
+    const newDate = new Date(selectedDate);
+    newDate.setMonth(month);
+    handleDateChange(newDate);
+    month.length > 1
+      ? dispatch(setMonth(String(month + 1)))
+      : dispatch(setMonth(String(month + 1).padStart(2, '0')));
+    setIsOpen(false);
+  };
+
+  const handleYearChange = (year) => {
+    setCurrentYear(year);
+    const newDate = new Date(selectedDate);
+    newDate.setFullYear(year);
+    handleDateChange(newDate);
+    dispatch(setYear(newDate.getFullYear()));
+    setIsOpenYear(false);
+  };
 
   const handleDateClick = (date) => {
+    handleMonthChange(date.getMonth());
+    handleYearChange(date.getFullYear());
     setSelectedDate(date);
     let day = date.getDate();
     const dateString = new Date(
@@ -107,30 +129,10 @@ const CalendarWithSelect = () => {
       dispatch(setMonth(month));
       dispatch(setYear(date.getFullYear()));
       dispatch(setDateStringDoc(`${day}.${month}.${date.getFullYear()}`));
+
       dispatch(hideCalendar());
     }
   };
-
-  const handleMonthChange = (month) => {
-    setCurrentMonth(month);
-    const newDate = new Date(selectedDate);
-    newDate.setMonth(month);
-    handleDateChange(newDate);
-    month.length > 1
-      ? dispatch(setMonth(String(month + 1)))
-      : dispatch(setMonth(String(month + 1).padStart(2, '0')));
-    setIsOpen(false);
-  };
-
-  const handleYearChange = (year) => {
-    setCurrentYear(year);
-    const newDate = new Date(selectedDate);
-    newDate.setFullYear(year);
-    handleDateChange(newDate);
-    dispatch(setYear(newDate.getFullYear()));
-    setIsOpenYear(false);
-  };
-
   const renderCalendar = () => {
     const firstDay = new Date(currentYear, currentMonth, 1).getDay() || 7;
     const lastDate = new Date(currentYear, currentMonth + 1, 0).getDate();
@@ -204,7 +206,7 @@ const CalendarWithSelect = () => {
                 {years.map((year, index) => (
                   <div
                     key={index}
-                    className="option"
+                    className={`option year_option`}
                     onClick={() => handleYearChange(year)}
                   >
                     {year}

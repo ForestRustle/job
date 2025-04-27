@@ -1,0 +1,107 @@
+@import '@/template';
+@import '@/variables';
+.message {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  &.myMessage {
+    flex-direction: row-reverse;
+  }
+
+  &.otherMessage {
+    flex-direction: row;
+  }
+
+  .messageContent {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 50px;
+    max-width: 430px;
+    height: auto;
+    width: fit-content;
+    word-wrap: break-word;
+    padding: 16px 12px;
+    border-radius: 10px;
+    background-color: $colorInput;
+    @include font(16px, $colorText, 400);
+    line-height: 22.4px;
+    text-underline-position: from-font;
+    text-decoration-skip-ink: none;
+    @include _screenMobile {
+      font-size: 14px;
+      line-height: 19.6px;
+      letter-spacing: 0%;
+      padding: 12px;
+    }
+    .timeContainer {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
+    .messageTime {
+      @include font(16px, $colorTextUnactive, 400);
+      line-height: 22.4px;
+      text-align: center;
+      @include _screenMobile {
+        font-size: 14px;
+        line-height: 19.6px;
+        letter-spacing: 0%;
+      }
+    }
+  }
+
+  .avatarContainer {
+    min-width: 56px;
+    max-width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    .avatar {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+  }
+
+  .attachedFiles {
+    display: flex;
+    align-items: center;
+    margin-top: 5px;
+    gap: 5px;
+    max-width: 430px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .fileName {
+    margin-left: 5px;
+  }
+  .fileName {
+    @include font(16px, $colorText, 400);
+    line-height: 22.4px;
+    @include _screenMobile {
+      font-size: 14px;
+      line-height: 19.6px;
+      letter-spacing: 0%;
+    }
+    text-decoration: none;
+    cursor: pointer;
+  }
+}
+@media screen and (max-width: 580px) {
+  .messageContent {
+    word-break: break-word;
+    max-width: 252px;
+    font-size: 14px;
+    .messageTime {
+      font-size: 14px;
+    }
+  }
+}

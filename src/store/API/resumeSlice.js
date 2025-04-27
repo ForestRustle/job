@@ -1,11 +1,19 @@
 import { useCookie } from '@/hooks/useCookie';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { path } from './path';
+import { validateTokenSecurity } from '@/auth/TokenSecurity';
+import {
+  useDivideIntoInputText,
+  useDivideIntoParagraphs,
+} from '@/hooks/useDivideIntoParagraphs';
 
 //! PHOTO
 export const patchResumePhoto = createAsyncThunk(
   'resume/patchResumePhoto',
   async ({ id_resume, data }, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const formData = new FormData();
       formData.append('photo', data);
@@ -38,11 +46,16 @@ export const patchResumePhoto = createAsyncThunk(
 export const getResumeDetailById = createAsyncThunk(
   'resume/getResumeDetailById',
   async (id_resume, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(`${path}/resume/detail/${id_resume}/`, {
         headers: {
           'Content-Type': 'application/json',
-          // Authorization: `Bearer ${useCookie('access_token')}`,
+          ...(useCookie('access_token')
+            ? { Authorization: `Bearer ${useCookie('access_token')}` }
+            : {}),
         },
       });
 
@@ -63,25 +76,34 @@ export const getResumeDetailById = createAsyncThunk(
 
 export const getResumeList = createAsyncThunk(
   'resume/getResumeList',
-  async (data, thunkAPI) => {
+  async (params, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
-      const queryParams = new URLSearchParams({
-        salary: data.salary,
-        schedule: data.schedule,
-        work_format: data.work_format,
-        education: data.education,
-        job_title: data.job_title,
-        city: data.city,
-        experience_from: data.experience_from,
-        experience_to: data.experience_to,
-        no_experience: data.no_experience,
-        page: data.page,
-        page_size: data.page_size,
-      }).toString();
-      const response = await fetch(`${path}/resume/list/?${queryParams}`, {
+      let query;
+      if (params !== undefined) {
+        const searchParams = new URLSearchParams();
+
+        Object.entries(params).forEach(([key, value]) => {
+          if (Array.isArray(value)) {
+            value.forEach((item) => {
+              searchParams.append(key, item);
+            });
+          } else {
+            searchParams.append(key, value);
+          }
+        });
+
+        query = searchParams.toString();
+      }
+      // const query = new URLSearchParams(params).toString();
+      const response = await fetch(`${path}/resume/list/?${query}`, {
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${useCookie('access_token')}`,
+          ...(useCookie('access_token')
+            ? { Authorization: `Bearer ${useCookie('access_token')}` }
+            : {}),
         },
       });
 
@@ -92,6 +114,7 @@ export const getResumeList = createAsyncThunk(
       }
 
       const responseJson = await response.json();
+      console.log("Resume list", response, responseJson);
       return responseJson;
     } catch (error) {
       console.error('Get data error:', error);
@@ -104,12 +127,17 @@ export const getResumeList = createAsyncThunk(
 export const postResumeEducation = createAsyncThunk(
   'resume/postResumeEducation',
   async (data, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(`${path}/resume/education/`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${useCookie('access_token')}`,
+          ...(useCookie('access_token')
+            ? { Authorization: `Bearer ${useCookie('access_token')}` }
+            : {}),
         },
         body: JSON.stringify(data),
       });
@@ -132,6 +160,9 @@ export const postResumeEducation = createAsyncThunk(
 export const postResumeExperience = createAsyncThunk(
   'resume/postResumeExperience',
   async (data, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(`${path}/resume/experience/`, {
         method: 'POST',
@@ -160,6 +191,9 @@ export const postResumeExperience = createAsyncThunk(
 export const postResumeLanguage = createAsyncThunk(
   'resume/postResumeLanguage',
   async (data, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(`${path}/resume/language/`, {
         method: 'POST',
@@ -218,6 +252,9 @@ export const postResumeLanguage = createAsyncThunk(
 export const postResumePortfolio = createAsyncThunk(
   'resume/postResumePortfolio',
   async ({ data, file }, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       // Первый запрос для отправки данных
       const response = await fetch(`${path}/resume/portfolio/`, {
@@ -282,6 +319,9 @@ export const postResumePortfolio = createAsyncThunk(
 export const postResume = createAsyncThunk(
   'resume/postResume',
   async ({ data, photo }, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     const sendData =
       data.photo === null
         ? {
@@ -327,7 +367,7 @@ export const postResume = createAsyncThunk(
       const resumeData = await jsonResponse.json();
       
 
-      if (photo) {
+      if (photo !== null) {
         const photoFormData = new FormData();
         photoFormData.append('photo', photo); // Исправлено с formData на photo
 
@@ -364,6 +404,9 @@ export const postResume = createAsyncThunk(
 export const postResumeTraining = createAsyncThunk(
   'resume/postResumeTraining',
   async ({ data, file }, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       // Первый запрос для отправки данных
       const response = await fetch(`${path}/resume/training/`, {
@@ -460,6 +503,9 @@ export const postResumeTraining = createAsyncThunk(
 export const patchResumeDetailById = createAsyncThunk(
   'resume/patchResumeDetailById',
   async ({ id_resume, data }, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(`${path}/resume/detail/${id_resume}/`, {
         method: 'PATCH',
@@ -490,6 +536,9 @@ export const patchResumeDetailById = createAsyncThunk(
 export const patchResumeEducation = createAsyncThunk(
   'resume/patchResumeEducation',
   async ({ id_resume, data }, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(`${path}/resume/education/${id_resume}/`, {
         method: 'PATCH',
@@ -520,6 +569,9 @@ export const patchResumeEducation = createAsyncThunk(
 export const patchResumeExperience = createAsyncThunk(
   'resume/patchResumeExperience',
   async ({ id_resume, data }, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(`${path}/resume/experience/${id_resume}/`, {
         method: 'PATCH',
@@ -550,6 +602,9 @@ export const patchResumeExperience = createAsyncThunk(
 export const patchResumeLanguage = createAsyncThunk(
   'resume/patchResumeLanguage',
   async ({ id_resume, data }, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(`${path}/resume/language/${id_resume}/`, {
         method: 'PATCH',
@@ -610,6 +665,9 @@ export const patchResumeLanguage = createAsyncThunk(
 export const patchResumePortfolio = createAsyncThunk(
   'resume/patchResumePortfolio',
   async ({ id_resume, data, file }, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     const sendData =
       data.portfolio_file === null
         ? {
@@ -686,31 +744,10 @@ export const patchResumePortfolio = createAsyncThunk(
 export const patchResume = createAsyncThunk(
   'resume/patchResume',
   async ({ id_resume, data, photo }, thunkAPI) => {
-    const sendData =
-      data.photo === null
-        ? {
-            job_title: data.job_title,
-            salary: data.salary,
-            schedule: data.schedule,
-            work_format: data.work_format,
-            photo: data.photo,
-            sex: data.sex,
-            birth_date: data.birth_date,
-            only_year: data.only_year,
-            city: data.city,
-            remote_is_available: data.remote_is_available,
-          }
-        : {
-            job_title: data.job_title,
-            salary: data.salary,
-            schedule: data.schedule,
-            work_format: data.work_format,
-            sex: data.sex,
-            birth_date: data.birth_date,
-            only_year: data.only_year,
-            city: data.city,
-            remote_is_available: data.remote_is_available,
-          };
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
+    const sendData = data;
     try {
       // First request with JSON data
       const jsonResponse = await fetch(`${path}/resume/resume/${id_resume}/`, {
@@ -830,6 +867,9 @@ export const patchResume = createAsyncThunk(
 export const patchResumeTraining = createAsyncThunk(
   'resume/patchResumeTraining',
   async ({ id_resume, data, file }, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     const sendData =
       file === null
         ? {
@@ -912,6 +952,9 @@ export const patchResumeTraining = createAsyncThunk(
 export const putResumeDetailById = createAsyncThunk(
   'resume/putResumeDetailById',
   async ({ id_resume, data }, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(`${path}/resume/detail/${id_resume}/`, {
         method: 'PUT',
@@ -942,6 +985,9 @@ export const putResumeDetailById = createAsyncThunk(
 export const putResumeEducation = createAsyncThunk(
   'resume/putResumeEducation',
   async ({ id_resume, data }, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(`${path}/resume/education/${id_resume}/`, {
         method: 'PUT',
@@ -972,6 +1018,9 @@ export const putResumeEducation = createAsyncThunk(
 export const putResumeExperience = createAsyncThunk(
   'resume/putResumeExperience',
   async ({ id_resume, data }, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(`${path}/resume/experience/${id_resume}/`, {
         method: 'PUT',
@@ -1002,6 +1051,9 @@ export const putResumeExperience = createAsyncThunk(
 export const putResumeLanguage = createAsyncThunk(
   'resume/putResumeLanguage',
   async ({ id_resume, data }, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(`${path}/resume/language/${id_resume}/`, {
         method: 'PUT',
@@ -1032,6 +1084,9 @@ export const putResumeLanguage = createAsyncThunk(
 export const putResumePortfolio = createAsyncThunk(
   'resume/putResumePortfolio',
   async ({ id_resume, data }, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(`${path}/resume/portfolio/${id_resume}/`, {
         method: 'PUT',
@@ -1062,6 +1117,9 @@ export const putResumePortfolio = createAsyncThunk(
 export const putResume = createAsyncThunk(
   'resume/putResume',
   async ({ id_resume, data }, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(`${path}/resume/resume/${id_resume}/`, {
         method: 'PUT',
@@ -1092,6 +1150,9 @@ export const putResume = createAsyncThunk(
 export const putResumeTrainiing = createAsyncThunk(
   'resume/putResumeTrainiing',
   async ({ id_resume, data }, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(`${path}/resume/training/${id_resume}/`, {
         method: 'PUT',
@@ -1125,6 +1186,9 @@ export const putResumeTrainiing = createAsyncThunk(
 export const deleteResumeEducation = createAsyncThunk(
   'resume/deleteResumeEducation',
   async (id_education, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(
         `${path}/resume/education/delete/${id_education}/`,
@@ -1156,6 +1220,9 @@ export const deleteResumeEducation = createAsyncThunk(
 export const deleteResumeExperience = createAsyncThunk(
   'resume/deleteResumeExperience',
   async (id_experience, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(
         `${path}/resume/experience/delete/${id_experience}/`,
@@ -1187,6 +1254,9 @@ export const deleteResumeExperience = createAsyncThunk(
 export const deleteResumeLanguage = createAsyncThunk(
   'resume/deleteResumeLanguage',
   async (id_language, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(
         `${path}/resume/language/delete/${id_language}/`,
@@ -1218,6 +1288,9 @@ export const deleteResumeLanguage = createAsyncThunk(
 export const deleteResumePortfolio = createAsyncThunk(
   'resume/deleteResumePortfolio',
   async (id_portfolio, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(
         `${path}/resume/portfolio/delete/${id_portfolio}/`,
@@ -1249,6 +1322,9 @@ export const deleteResumePortfolio = createAsyncThunk(
 export const deleteResumeTraining = createAsyncThunk(
   'resume/deleteResumeTraining',
   async (id_training, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
     try {
       const response = await fetch(
         `${path}/resume/training/delete/${id_training}/`,
@@ -1357,7 +1433,12 @@ const resumeSlice = createSlice({
       about_self: null,
       date_of_creation: null,
     },
-    resumeList: [],
+    resumeList: {
+      count: null,
+      next: null,
+      previous: null,
+      results: [],
+    },
     responseErrors: [],
     isLoading: false,
   },
@@ -1373,6 +1454,9 @@ const resumeSlice = createSlice({
       if (state[`${key}`] !== undefined) {
         state[`${key}`] = data;
       }
+    },
+    setResumeList: (state, action) => {
+      state.resumeList = action.payload;
     },
     addLanguage(state) {
       state.resume.language.push({
@@ -1482,7 +1566,7 @@ const resumeSlice = createSlice({
     //! PHOTO
     //patchResumePhoto
     builder.addCase(patchResumePhoto.pending, (state, action) => {
-      state.isLoading = true;
+      //    state.isLoading = true;
     });
     builder.addCase(patchResumePhoto.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1503,8 +1587,21 @@ const resumeSlice = createSlice({
     });
     builder.addCase(getResumeDetailById.fulfilled, (state, action) => {
       state.responseErrors = [];
+      state.resume = {
+        ...action.payload,
+        experience: action.payload.experience.map((exp) => ({
+          ...exp,
+          responsibility: useDivideIntoInputText(exp.responsibility),
+          achievements: useDivideIntoInputText(exp.achievements),
+        })),
+        portfolio: action.payload.portfolio.map((portfolio) => ({
+          ...portfolio,
+          portfolio_description: useDivideIntoInputText(
+            portfolio.portfolio_description
+          ),
+        })),
+      };
       state.isLoading = false;
-      state.resume = action.payload;
     });
     builder.addCase(getResumeDetailById.rejected, (state, action) => {
       state.responseErrors = [];
@@ -1518,8 +1615,16 @@ const resumeSlice = createSlice({
     });
     builder.addCase(getResumeList.fulfilled, (state, action) => {
       state.responseErrors = [];
+      // state.resumeList = action.payload;
+      if (action.meta.arg.page && action.meta.arg.page > 1) {
+        const existingIds = new Set(state.resumeList.results.map(item => item.id));
+        const newItems = action.payload.results.filter(item => !existingIds.has(item.id));
+        state.resumeList.results = [...state.resumeList.results, ...newItems];
+      } else {
+        state.resumeList.results = action.payload.results;
+      }
       state.isLoading = false;
-      state.resumeList = action.payload;
+      state.updatedAt = Date.now();
     });
     builder.addCase(getResumeList.rejected, (state, action) => {
       state.responseErrors = [];
@@ -1553,7 +1658,7 @@ const resumeSlice = createSlice({
     //!patch
     //patchResumeDetailById
     builder.addCase(patchResumeDetailById.pending, (state, action) => {
-      state.isLoading = true;
+      // state.isLoading = true;
     });
     builder.addCase(patchResumeDetailById.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1568,7 +1673,7 @@ const resumeSlice = createSlice({
     });
     //patchResumeEducation
     builder.addCase(patchResumeEducation.pending, (state, action) => {
-      state.isLoading = true;
+      // state.isLoading = true;
     });
     builder.addCase(patchResumeEducation.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1583,7 +1688,7 @@ const resumeSlice = createSlice({
     });
     //patchResumeExperience
     builder.addCase(patchResumeExperience.pending, (state, action) => {
-      state.isLoading = true;
+      // state.isLoading = true;
     });
     builder.addCase(patchResumeExperience.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1598,7 +1703,7 @@ const resumeSlice = createSlice({
     });
     //patchResumeLanguage
     builder.addCase(patchResumeLanguage.pending, (state, action) => {
-      state.isLoading = true;
+      // state.isLoading = true;
     });
     builder.addCase(patchResumeLanguage.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1613,7 +1718,7 @@ const resumeSlice = createSlice({
     });
     //patchResumePortfolio
     builder.addCase(patchResumePortfolio.pending, (state, action) => {
-      state.isLoading = true;
+      // state.isLoading = true;
     });
     builder.addCase(patchResumePortfolio.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1628,7 +1733,7 @@ const resumeSlice = createSlice({
     });
     //patchResume
     builder.addCase(patchResume.pending, (state, action) => {
-      state.isLoading = true;
+      // state.isLoading = true;
     });
     builder.addCase(patchResume.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1643,7 +1748,7 @@ const resumeSlice = createSlice({
     });
     //patchResumeTraining
     builder.addCase(patchResumeTraining.pending, (state, action) => {
-      state.isLoading = true;
+      // state.isLoading = true;
     });
     builder.addCase(patchResumeTraining.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1658,7 +1763,7 @@ const resumeSlice = createSlice({
     //!put
     //putResumeDetailById
     builder.addCase(putResumeDetailById.pending, (state, action) => {
-      state.isLoading = true;
+      //    state.isLoading = true;
     });
     builder.addCase(putResumeDetailById.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1673,7 +1778,7 @@ const resumeSlice = createSlice({
     });
     //putResumeEducation
     builder.addCase(putResumeEducation.pending, (state, action) => {
-      state.isLoading = true;
+      //    state.isLoading = true;
     });
     builder.addCase(putResumeEducation.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1688,7 +1793,7 @@ const resumeSlice = createSlice({
     });
     //putResumeExperience
     builder.addCase(putResumeExperience.pending, (state, action) => {
-      state.isLoading = true;
+      //    state.isLoading = true;
     });
     builder.addCase(putResumeExperience.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1703,7 +1808,7 @@ const resumeSlice = createSlice({
     });
     //putResumeLanguage
     builder.addCase(putResumeLanguage.pending, (state, action) => {
-      state.isLoading = true;
+      //    state.isLoading = true;
     });
     builder.addCase(putResumeLanguage.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1718,7 +1823,7 @@ const resumeSlice = createSlice({
     });
     //putResumePortfolio
     builder.addCase(putResumePortfolio.pending, (state, action) => {
-      state.isLoading = true;
+      //    state.isLoading = true;
     });
     builder.addCase(putResumePortfolio.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1733,7 +1838,7 @@ const resumeSlice = createSlice({
     });
     //putResume
     builder.addCase(putResume.pending, (state, action) => {
-      state.isLoading = true;
+      //    state.isLoading = true;
     });
     builder.addCase(putResume.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1747,7 +1852,7 @@ const resumeSlice = createSlice({
     });
     //putResumeTrainiing
     builder.addCase(putResumeTrainiing.pending, (state, action) => {
-      state.isLoading = true;
+      //    state.isLoading = true;
     });
     builder.addCase(putResumeTrainiing.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1762,7 +1867,7 @@ const resumeSlice = createSlice({
     //!Delete
     //deleteResumeEducation
     builder.addCase(deleteResumeEducation.pending, (state, action) => {
-      state.isLoading = true;
+      //    state.isLoading = true;
     });
     builder.addCase(deleteResumeEducation.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1777,7 +1882,7 @@ const resumeSlice = createSlice({
     });
     //deleteResumeExperience
     builder.addCase(deleteResumeExperience.pending, (state, action) => {
-      state.isLoading = true;
+      //    state.isLoading = true;
     });
     builder.addCase(deleteResumeExperience.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1792,7 +1897,7 @@ const resumeSlice = createSlice({
     });
     //deleteResumeLanguage
     builder.addCase(deleteResumeLanguage.pending, (state, action) => {
-      state.isLoading = true;
+      //    state.isLoading = true;
     });
     builder.addCase(deleteResumeLanguage.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1807,7 +1912,7 @@ const resumeSlice = createSlice({
     });
     //deleteResumePortfolio
     builder.addCase(deleteResumePortfolio.pending, (state, action) => {
-      state.isLoading = true;
+      //    state.isLoading = true;
     });
     builder.addCase(deleteResumePortfolio.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1821,7 +1926,7 @@ const resumeSlice = createSlice({
     });
     //deleteResumeTraining
     builder.addCase(deleteResumeTraining.pending, (state, action) => {
-      state.isLoading = true;
+      //    state.isLoading = true;
     });
     builder.addCase(deleteResumeTraining.fulfilled, (state, action) => {
       state.responseErrors = [];
@@ -1856,6 +1961,7 @@ export const {
   addEducation,
   updateEducation,
   deleteEducation,
+  setResumeList
 } = resumeSlice.actions;
 
 export default resumeSlice.reducer;

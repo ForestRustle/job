@@ -1,189 +1,144 @@
-// // import styles from "./VacancyList.module.scss";
+import styles from "@/components/VacancyDetails/VacancyList.module.scss";
+import { dateCreationFormat } from "@/helpers/dateCreationFormated";
+import { linkHrefEditVacancy } from "@/Links";
+import {
+  getVacancyForEmployer,
+  patchVacancy,
+} from "@/store/API/vacanciesSlice";
+import { setIsPatch } from "@/store/CompanyVacanciesSlice";
+import Link from "next/link";
+import { useState } from "react";
+import { useDispatch } from "react-redux";
 
-// // const VacancyList = ({ vacancies, onVacancySelect, selectedVacancyId }) => {
-// //   return (
-// //     <aside className={styles.vacancyList}>
-// //       {vacancies.map((vacancy) => (
-// //         <div
-// //           key={vacancy.id}
-// //           className={`${styles.vacancyItem} ${
-// //             vacancy.id === selectedVacancyId ? styles.active : ""
-// //           }`}
-// //           onClick={() => onVacancySelect(vacancy)}
-// //         >
-// //           <h3 className={styles.vacancy_title}>{vacancy.title}</h3>
-// //           <div className={styles.location_container}>
-// //             <img src="/images/vacancy/location.svg" alt="Location" />
-// //             <p className={styles.location}>{vacancy.location}</p>
-// //           </div>
-// //           <div className={styles.experience_container}>
-// //             <img src="/images/vacancy/experience.svg" alt="Experience" />
-// //             <p className={styles.experience}>{vacancy.experience}</p>
-// //           </div>
+const VacancyList = ({
+  vacancies,
+  onVacancySelect,
+  selectedVacancy,
+  onOptionClick,
+}) => {
+  const dispatch = useDispatch();
 
-// //           <p className={styles.salary}>{vacancy.salary}</p>
-// //           <p className={styles.left_days}>Осталось {vacancy.daysLeft} дней</p>
-// //           <div className={styles.icons}>
-// //             <img
-// //               src="/images/vacancy/archive.svg"
-// //               alt="Archive"
-// //               className={styles.icon}
-// //             />
-// //             <img
-// //               src="/images/vacancy/edit.svg"
-// //               alt="Edit"
-// //               className={styles.icon}
-// //             />
-// //           </div>
-// //         </div>
-// //       ))}
-// //     </aside>
-// //   );
-// // };
-
-// // export default VacancyList;
-// import styles from "./VacancyList.module.scss";
-
-// const VacancyList = ({ vacancies, onVacancySelect, selectedVacancy }) => {
-//   const formatSalary = (from, to) => {
-//     if (from && to) {
-//       return `${from.toLocaleString()} - ${to.toLocaleString()} ₽`;
-//     } else if (from) {
-//       return `от ${from.toLocaleString()} ₽`;
-//     } else if (to) {
-//       return `до ${to.toLocaleString()} ₽`;
-//     }
-//     return "Зарплата не указана";
-//   };
-
-//   return (
-//     <aside className={styles.vacancyList}>
-//       {vacancies.map((vacancy) => (
-//         <div
-//           key={vacancy.id}
-//           className={`${styles.vacancyItem} ${
-//             selectedVacancy?.id === vacancy.id ? styles.active : ""
-//           }`}
-//           onClick={() => onVacancySelect(vacancy)}
-//         >
-//           <h3 className={styles.vacancy_title}>{vacancy.position}</h3>
-//           <div className={styles.location_container}>
-//             <img src="/images/vacancy/location.svg" alt="Location" />
-//             <p className={styles.location}>
-//               {vacancy.city || "Город не указан"}
-//             </p>
-//           </div>
-//           <div className={styles.experience_container}>
-//             <img src="/images/vacancy/experience.svg" alt="Experience" />
-//             <p className={styles.experience}>
-//               {vacancy.experience || "Опыт не указан"}
-//             </p>
-//           </div>
-
-//           <p className={styles.salary}>
-//             {formatSalary(vacancy.salary_from, vacancy.salary_to)}
-//           </p>
-//           <p className={styles.left_days}>
-//             {vacancy.expires_at
-//               ? `Осталось ${Math.ceil(
-//                   (new Date(vacancy.expires_at) - new Date()) /
-//                     (1000 * 60 * 60 * 24)
-//                 )} дней`
-//               : "Срок не указан"}
-//           </p>
-//           <div className={styles.icons}>
-//             <img
-//               src="/images/vacancy/archive.svg"
-//               alt="Archive"
-//               className={styles.icon}
-//             />
-//             <img
-//               src="/images/vacancy/edit.svg"
-//               alt="Edit"
-//               className={styles.icon}
-//             />
-//           </div>
-//         </div>
-//       ))}
-//     </aside>
-//   );
-// };
-
-// export default VacancyList;
-import styles from "./VacancyList.module.scss";
-
-const VacancyList = ({ vacancies, onVacancySelect, selectedVacancy }) => {
-  const formatSalary = (from, to) => {
-    if (from && to) {
-      return `${from.toLocaleString()} - ${to.toLocaleString()} ₽`;
-    } else if (from) {
-      return `от ${from.toLocaleString()} ₽`;
-    } else if (to) {
-      return `до ${to.toLocaleString()} ₽`;
-    }
-    return "Зарплата не указана";
-  };
-  const formatExperience = (from, to) => {
-    if (from && to) {
-      return `${from} - ${to} лет`;
-    } else if (from) {
-      return `от ${from} лет`;
-    } else if (to) {
-      return `до ${to} лет`;
-    }
-    return "Опыт не указан";
+  const handleArhivate = (item, e) => {
+    e.stopPropagation();
+    let id = item.id;
+    let data = {
+      position: item.position,
+      description: item.description,
+      qualification_requirements: item.qualification_requirements,
+      responsibilities: item.responsibilities,
+      address: item.address,
+      city: item.city,
+      conditions: item.conditions,
+      education_level: item.education_level,
+      experience_from: item.experience_from,
+      experience_to: item.experience_to,
+      is_active: false,
+      is_archieved: true,
+      // is_moderated: false,
+      no_experience: item.no_experience,
+    };
+    dispatch(patchVacancy({ id, data }));
+    dispatch(setIsPatch());
   };
 
+  const publicationStatus = (vacancy) => {
+    let dateCreate = 0;
+    if (vacancy.activated_at === null) dateCreate = new Date(vacancy.created_at);
+    else dateCreate = new Date(vacancy.activated_at);
+    if (vacancy.is_active === true) return dateCreationFormat(dateCreate);
+  }
+  const hendleRedact = (id, e) => {
+    e.stopPropagation();
+    dispatch(getVacancyForEmployer(id));
+  };
+
+  const hendleClickCard = (vacancy) => {
+    onVacancySelect(vacancy);
+    if (onOptionClick) onOptionClick();
+    dispatch(getVacancyForEmployer(vacancy.id));
+  };
   // Сортируем вакансии так, чтобы выбранная была первой
   const sortedVacancies = [...vacancies].sort((a, b) => {
     if (a.id === selectedVacancy?.id) return -1;
     if (b.id === selectedVacancy?.id) return 1;
     return 0;
   });
+  const exp = (vacancy) => {
+    if (vacancy.no_experience) return "Можно без опыта";
+    else if (vacancy.experience_to > 20) return "Более 20 лет";
+    else {
+      const years = () => {
+        if (vacancy.experience_to == 1) return "год";
+        if (vacancy.experience_to <= 4) return "года";
+        if (vacancy.experience_to >= 5) return "лет";
+      };
+      return `${vacancy.experience_from} - ${vacancy.experience_to} ${years(
+        vacancy.experience_to
+      )}`;
+    }
+  };
+
+  console.log(vacancies)
+
 
   return (
-    <aside className={styles.vacancyList}>
+    <div className={styles.vacancyList}>
       {sortedVacancies.map((vacancy) => (
         <div
           key={vacancy.id}
-          className={`${styles.vacancyItem} ${
-            selectedVacancy?.id === vacancy.id ? styles.active : ""
+          className={`${styles.vacancy} ${
+            selectedVacancy?.id === vacancy.id ? styles.vacancy_active : ""
           }`}
-          onClick={() => onVacancySelect(vacancy)}
+          onClick={() => hendleClickCard(vacancy)}
         >
-          <h3 className={styles.vacancy_title}>{vacancy.position}</h3>
-          <div className={styles.location_container}>
-            <img src="/images/vacancy/location.svg" alt="Location" />
-            <p className={styles.location}>
-              {vacancy.city || "Город не указан"}
-            </p>
+          <h3 className={`${vacancy.is_archieved === true ? styles.vacancy_archieved : styles.vacancy__title}`}>{vacancy.position}</h3>
+          <div className={styles.vacancy__box}>
+            <div className={styles.vacancy__box__row}>
+              <img
+                src="/images/vacancy/location.svg"
+                alt="Location"
+                className={styles.vacancy__box__row__img}
+              />
+              <p className={styles.vacancy__box__row__txt}>
+                {vacancy.city || "Город не указан"}
+              </p>
+            </div>
+            <div className={styles.vacancy__box__row}>
+              <img
+                src="/images/vacancy/experience.svg"
+                alt="Experience"
+                className={styles.vacancy__box__row__img}
+              />
+              <p className={styles.vacancy__box__row__txt}>{exp(vacancy)}</p>
+            </div>
           </div>
-          <div className={styles.experience_container}>
-            <img src="/images/vacancy/experience.svg" alt="Experience" />
-            <p className={styles.experience}>
-              {formatExperience(vacancy.experience_from, vacancy.experience_to)}
-            </p>
-          </div>
-
-          <p className={styles.salary}>
-            {formatSalary(vacancy.salary_from, vacancy.salary_to)}
+          <p className={`${vacancy.is_archieved === true ? styles.vacancy_salary_archieved : styles.vacancy__salary}`}>
+            {vacancy.salary_from ? vacancy.salary_from.toLocaleString() : "ЗП не указана"} ₽
           </p>
-          <p className={styles.left_days}>Срок не указан</p>
-          <div className={styles.icons}>
-            <img
-              src="/images/vacancy/archive.svg"
-              alt="Archive"
-              className={styles.icon}
-            />
-            <img
-              src="/images/vacancy/edit.svg"
-              alt="Edit"
-              className={styles.icon}
-            />
+          <div className={styles.vacancy__footer}>
+            <p className={styles.vacancy__footer__txt}>{publicationStatus(vacancy)} </p>
+            <div className={styles.vacancy__footer__icons}>
+              <img
+                src="/images/vacancy/archive.svg"
+                alt="Archive"
+                className={styles.vacancy__footer__icons__icon}
+                onClick={(e) => handleArhivate(vacancy, e)}
+              />
+              <Link
+                href={linkHrefEditVacancy}
+                onClick={(e) => hendleRedact(vacancy.id, e)}
+              >
+                <img
+                  src="/images/vacancy/edit.svg"
+                  alt="Edit"
+                  className={styles.vacancy__footer__icons__icon}
+                />
+              </Link>
+            </div>
           </div>
         </div>
       ))}
-    </aside>
+    </div>
   );
 };
 

@@ -1,46 +1,47 @@
 'use client';
-import { useState, useRef, useEffect } from 'react';
-import { useSelector, useDispatch } from 'react-redux';
-import FormAddress from '@/components/UI/Form/FormAddress/FormAddress';
-import FormInput from '@/components/UI/Form/FormInput/FormInput';
-import FormAvatar from '@/components/UI/Form/FormAvatar/FormAvatar';
-import styles from './AboutCompany.module.scss';
+import styles from '@/components/Account/AboutCompany/AboutCompany.module.scss';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
+import FormAddress from '@/components/UI/Form/FormAddress/FormAddress';
+import FormAvatar from '@/components/UI/Form/FormAvatar/FormAvatar';
+import FormInput from '@/components/UI/Form/FormInput/FormInput';
 import Notification from '@/components/UI/Notification/Notification';
-import { useUserId } from '@/hooks/useUserId';
 import {
-  regexEmail,
-  regexTaxNum,
-  regexPhone,
-  regexUrl,
-  regexProfessionEducationWork,
-} from '@/regex';
-import {
+  errorEmailFormat,
   errorEmpty,
   errorMaxSymbols,
   errorMinSymbols,
-  errorSymbol,
   errorPhoneFormat,
-  errorUrlFormat,
-  errorEmailFormat,
+  errorSymbol,
   errorTaxNumberFormat,
+  errorUrlFormat,
 } from '@/error';
+import { useUserId } from '@/hooks/useUserId';
+import {
+  regexEmail,
+  regexPhone,
+  regexProfessionEducationWork,
+  regexTaxNum,
+  regexUrl,
+} from '@/regex';
 import {
   getEmployerData,
   patchEmployerData,
-  patchEmployerLogo,
   updateAccountUser,
 } from '@/store/API/accountUserSlice';
+import { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
 import FormText from '@/components/UI/Form/FormText/FormText';
 
+import {
+  useDivideIntoInputText,
+  useDivideIntoParagraphs,
+} from '@/hooks/useDivideIntoParagraphs';
+
 const AboutCompany = () => {
   const dispatch = useDispatch();
-
   const accountUserData = useSelector((state) => state.accountUser.employer);
-  useEffect(() => {
-    dispatch(getEmployerData(useUserId('access_token')));
-  }, [dispatch]);
+
   const [showNotification, setShowNotification] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [errors, setErrors] = useState({
@@ -54,13 +55,14 @@ const AboutCompany = () => {
   });
   const [showErrors, setShowErrors] = useState(false);
 
+
   const [formData, setFormData] = useState({
     company_name: accountUserData.company_name || null,
     tux_number: accountUserData.tux_number || null,
     logo: accountUserData.logo || null,
     legal_address: accountUserData.legal_address || null,
     url: accountUserData.url || null,
-    description: accountUserData.description || null,
+    description: useDivideIntoInputText(accountUserData.description) || '',
     user: {
       email: accountUserData.user.email || null,
       phone: accountUserData.user.phone || null,
@@ -69,13 +71,17 @@ const AboutCompany = () => {
 
   useEffect(() => {
     if (accountUserData || formData.user.email === '') {
+      console.log(
+        'accountUserDataccountUserDataccountUserDataccountUserDat',
+        accountUserData
+      );
       setFormData({
         company_name: accountUserData.company_name,
         tux_number: accountUserData.tux_number,
         logo: accountUserData.logo,
         legal_address: accountUserData.legal_address,
         url: accountUserData.url,
-        description: accountUserData.description,
+        description: useDivideIntoInputText(accountUserData.description),
         user: {
           email: accountUserData.user.email,
           phone: accountUserData.user.phone,
@@ -219,7 +225,18 @@ const AboutCompany = () => {
       dispatch(
         patchEmployerData({
           user_id: useUserId('access_token'),
-          data: formData,
+          data: {
+            company_name: formData.company_name,
+            tux_number: formData.tux_number,
+            logo: formData.logo,
+            legal_address: formData.legal_address,
+            url: formData.url,
+            description: useDivideIntoParagraphs(formData.description.trim()),
+            user: {
+              email: formData.user.email,
+              phone: formData.user.phone,
+            },
+          },
           logo: formData.logo,
         })
       );
@@ -282,18 +299,19 @@ const AboutCompany = () => {
               )}
             </div>
             <div className={styles.formGroup}>
-              <label className={styles.formLabel}>
-                Налоговый номер компании
-              </label>
-              <input
+              <FormInput
                 className={`${styles.formInput} ${
-                  showErrors && errors.tux_number ? styles.errorBorder : ''
+                  showErrors && errors.url ? styles.errorBorder : ''
                 }`}
+                id="tux_number"
+                label="Налоговый номер компании"
+                type="text"
+                disabled={true}
+                inputName="tux_number"
                 value={formData.tux_number}
                 onChange={handleChange}
-                name="tux_number"
-                disabled
               />
+
               {showErrors && errors.tux_number && (
                 <ErrorMessage
                   text={
@@ -399,7 +417,8 @@ const AboutCompany = () => {
                 onChange={handleChange}
                 rows={7}
                 name="description"
-                value={formData.description}
+                value={useDivideIntoInputText(formData.description)}
+                // value={formData.description}
                 id="description"
                 label="Описание компании"
                 inputName="description"

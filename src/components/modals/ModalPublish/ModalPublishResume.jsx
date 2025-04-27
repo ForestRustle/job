@@ -1,9 +1,14 @@
+'use client';
 import { useEffect } from 'react';
 import styles from './ModalPublish.module.scss';
+import Link from 'next/link';
+import { linkHrefVacancies } from '@/Links';
+import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 
 const ModalPublishResume = ({ open, handleClose }) => {
+  const { isMobule } = useResponsiveLayout();
   useEffect(() => {
-    if (open) {
+    if (open && !isMobule) {
       document.body.style.overflow = 'hidden';
       document.body.style.position = 'fixed';
       document.body.style.width = '100%';
@@ -34,12 +39,17 @@ const ModalPublishResume = ({ open, handleClose }) => {
           </p>
         </div>
         <div className={styles.modalDialogActions}>
-          <button
+          <Link
+            href={linkHrefVacancies}
+            onClick={() => {
+              handleClose();
+            }}
             className={`${styles.modalDialogButton} ${styles.backButton}`}
           >
             <span className={styles.firstLetter}>Н</span>а главную
-          </button>
+          </Link>
           <button
+            onClick={handleClose}
             className={`${styles.modalDialogButton} ${styles.resumeButton}`}
           >
             <span className={styles.firstLetter}>С</span>мотреть резюме

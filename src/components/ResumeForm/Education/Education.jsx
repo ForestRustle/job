@@ -67,10 +67,13 @@ const Education = () => {
     years.push(i);
   }
   useEffect(() => {
-    resumeStoreData.education.length > 0 &&
-    resumeStoreData.education[0].education_level === '4'
-      ? setDisabled(true)
-      : setDisabled(false);
+    if (resumeStoreData.education.length > 0) {
+      resumeStoreData.education.forEach((item, index) => {
+        item.education_level === '4' || item.education_level === '1'
+          ? setDisabled(true)
+          : setDisabled(false);
+      });
+    }
   }, [resumeStoreData.education]);
 
   const handleAddEducationPlace = (e) => {
@@ -104,7 +107,7 @@ const Education = () => {
     const { name, value } = e.target;
     const updatedErrors = errors.filter((error) => !error.id.startsWith(name));
     setErrors(updatedErrors);
-    
+
     let updatedValue = value.replace(/\s{2,}/g, ' ').trim();
     if (
       ['faculty', 'profession', 'institute_name'].includes(name) &&
@@ -184,7 +187,11 @@ const Education = () => {
         setErrorStyle(styles.errorColor);
       }
 
-      if (education.education_level && education.education_level !== '4') {
+      if (
+        // education.education_level &&
+        education.education_level !== '4' &&
+        education.education_level !== '1'
+      ) {
         if (!education.institute_name) {
           newErrors.push({
             id: `institute_name-${index}`,
@@ -278,6 +285,7 @@ const Education = () => {
     const isValid = validateForm();
     // return true;
     if (isValid) {
+      // console.log('Valid', isValid);
       resumeStoreData.education.forEach((item, index) => {
         let fetchData = {
           education_level: item.education_level,

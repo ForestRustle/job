@@ -27,7 +27,8 @@ const FormAvatar = ({
     reader.readAsDataURL(file);
   };
   const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/bmp'];
-  const handleDeleteImage = () => {
+  const handleDeleteImage = (e) => {
+    e.preventDefault();
     setImageUrl(null);
     document
       .getElementById('uploadedImage')
@@ -120,7 +121,10 @@ const FormAvatar = ({
           ) : (
             imageError && (
               <button
-                onClick={() => document.getElementById('fileInput').click()}
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.getElementById('fileInput').click();
+                }}
                 className={styles.deleteButton}
               >
                 Заменить
@@ -196,7 +200,10 @@ const FormAvatar = ({
           ) : (
             imageError && (
               <button
-                onClick={() => document.getElementById('fileInput').click()}
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.getElementById('fileInput').click();
+                }}
                 className={styles.deleteButton}
               >
                 Заменить

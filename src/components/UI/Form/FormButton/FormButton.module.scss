@@ -1,23 +1,40 @@
-@import "@/template";
-@import "@/variables";
+@import '@/template';
+@import '@/variables';
 
 .formBtn {
   width: 100%;
-  display: grid;
-  grid-template-columns: 94px 1fr 94px;
+  // display: grid;
+  // grid-template-columns: 94px 1fr minmax(0px, 94px);
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  gap: 12px;
+  @include _screenMobile {
+    // grid-template-columns: 1fr 12px minmax(0px, 1fr);
+  }
   .btn {
+    max-width: 94px;
     padding: 12px 24px;
     @include font(16px, $colorTextLight, 400);
     line-height: 19.2px;
     align-items: center;
     border: 0.5px solid $colorButtonBorder;
     border-radius: 10px;
+    @include _screenMobile {
+      @include font(14px, $colorTextLight, 400);
+      line-height: 16.8px;
+    }
     &:hover {
       cursor: pointer;
     }
+    @include _screenMobile {
+      max-width: 100%;
+      width: 100%;
+      height: 46px;
+    }
   }
   .back {
-    grid-area: 1/1/2/2;
+    // grid-area: 1/1/2/2;
     background-color: $colorButtonLight;
     color: $colorText;
     &:hover {
@@ -30,8 +47,9 @@
     }
   }
   .next {
-    grid-area: 1/3/2/4;
+    // grid-area: 1/3/2/4;
     background-color: $colorButtonDark;
+
     &:hover {
       background-color: $colorButtonDarkHover;
       transition: background-color 0.3s ease;
@@ -40,8 +58,14 @@
       background-color: $colorButtonDarkActive;
     }
   }
+  .mobileBtn {
+    @include _screenMobile {
+      // grid-area: 1/1/2/4;
+    }
+  }
   .publish {
-    grid-area: 1/4/2/6; /* placed in the new column */
+    // grid-area: 1/4/2/6; /* placed in the new column */
+    max-width: 155px;
     background-color: $colorButtonDark;
     &:hover {
       background-color: $colorButtonDarkHover;
@@ -49,6 +73,10 @@
     }
     &:active {
       background-color: $colorButtonDarkActive;
+    }
+    @include _screenMobile {
+      max-width: 100%;
+      width: 100%;
     }
   }
 }

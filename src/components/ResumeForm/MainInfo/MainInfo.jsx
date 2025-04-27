@@ -37,6 +37,7 @@ import {
   patchResumePhoto,
 } from '@/store/API/resumeSlice';
 import { useUserId } from '@/hooks/useUserId';
+import { useFormatePhone } from '@/hooks/useFormatePhone';
 
 const MainInfo = () => {
   const dispatch = useDispatch();
@@ -66,7 +67,7 @@ const MainInfo = () => {
     city: resumeStoreData.city || null,
     remote_is_available: resumeStoreData.remote_is_available || false,
     email: accountUserData.user.email || null,
-    phone: accountUserData.user.phone || null,
+    phone: useFormatePhone(accountUserData.user.phone) || null,
   });
   // состояние для ошибок
   const [errors, setErrors] = useState([]);
@@ -505,7 +506,7 @@ const MainInfo = () => {
       salary: resumeStoreData.salary,
       schedule: resumeStoreData.schedule,
       work_format: resumeStoreData.work_format,
-      photo: formData.photo,
+      // photo: formData.photo,
       sex: formData.sex,
       birth_date: formData.birth_date,
       only_year: formData.only_year,
@@ -595,7 +596,6 @@ const MainInfo = () => {
     return true;
   };
 
-
   return (
     <div className={styles.form__page2}>
       <div className={styles.box}>
@@ -653,9 +653,9 @@ const MainInfo = () => {
               labelFirst="Женский"
               labelSecond="Мужской"
               valueFirst="FEMALE"
-              valueSecond="male"
+              valueSecond="MALE"
               nameRadio="sex"
-              idFirst="female"
+              idFirst="FEMALE"
               idSecond="MALE"
               // добавить и изменить для реакции на изменения FormRadioButton (между этими комментариями)
               selectedValue={formData.sex}

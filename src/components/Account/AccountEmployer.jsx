@@ -9,8 +9,9 @@ import Security from './Security/Security';
 import Support from './Support/Support';
 import AboutCompany from './AboutCompany/AboutCompany';
 import CompanyVacancies from './CompanyVacancies/CompanyVacancies';
+import BackButton from '../UI/BackButton/BackButton';
 
-const Account = () => {
+const Account = (isMobile) => {
   const page = useSelector((state) => state.pageSave); // находится в pageSliceAccount
   const mode = useSelector(({ mode }) => mode);
 
@@ -20,8 +21,8 @@ const Account = () => {
   return (
     <form className={`${styles.form} ${page === 1 && styles.vacancypage}`}>
       {page === 0 && <AboutCompany />}
-      {page === 1 && <CompanyVacancies />}
-      {page === 2 && <Notifications />}
+      {page === 1 && <CompanyVacancies isMobile={isMobile}/>}
+      {/* {page === 2 && <Notifications />} */}
       {page === 3 && <Security />}
       {page === 4 && <Support />}
     </form>

@@ -1,9 +1,17 @@
+'use client';
 import { useEffect } from 'react';
 import styles from './ModalPublish.module.scss';
+import { linkHrefEmployerAccount, linkHrefResumes } from '@/Links';
+import Link from 'next/link';
+import { setPage } from '@/store/pageSliceAccount';
+import { useDispatch } from 'react-redux';
+import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 
 const ModalPublishVacancy = ({ open, handleClose }) => {
+  const dispatch = useDispatch();
+  const { isMobile } = useResponsiveLayout();
   useEffect(() => {
-    if (open) {
+    if (open && !isMobile) {
       document.body.style.overflow = 'hidden';
       document.body.style.position = 'fixed';
       document.body.style.width = '100%';
@@ -34,16 +42,25 @@ const ModalPublishVacancy = ({ open, handleClose }) => {
           </p>
         </div>
         <div className={styles.modalDialogActions}>
-          <button
+          <Link
+            href={linkHrefResumes}
             className={`${styles.modalDialogButton} ${styles.backButton}`}
+            onClick={() => {
+              handleClose();
+            }}
           >
             <span className={styles.firstLetter}>Н</span>а главную
-          </button>
-          <button
+          </Link>
+          <Link
+            href={linkHrefEmployerAccount}
+            onClick={() => {
+              dispatch(setPage(1));
+              handleClose();
+            }}
             className={`${styles.modalDialogButton} ${styles.resumeButton}`}
           >
             <span className={styles.firstLetter}>В</span>акансии компании
-          </button>
+          </Link>
         </div>
       </div>
     </div>

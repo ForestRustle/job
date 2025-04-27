@@ -33,7 +33,13 @@ import resumeDataSlice from "./resumeDataSlice";
 import vacancyDataReducer from "./vacancyDataSlice";
 import workPlaceSlice from "./workPlaceSlice";
 import chatsAndMessagesSlice from "./API/chatsSlice";
-import reactionsSlice from "./API/reactionSlice"
+import reactionsSlice from "./API/reactionSlice";
+import filterSlice from "./filterSlice";
+import navigationSlice from "./navigationSlice";
+import chatsAndMessagesReducer from "@/store/API/chatsSlice";
+import sortReducer from "./sortSlice";
+
+
 
 export const store = configureStore({
   reducer: {
@@ -72,9 +78,14 @@ export const store = configureStore({
     language: languageSlice,
     resume: resumeSlice,
     chats: chatsAndMessagesSlice,
-    reactions: reactionsSlice,
+    reaction: reactionsSlice,
+    //СОРТИРОВКА
+    sort: sortReducer,
 
     resumeCard: applicantCardSlice,
+    filter: filterSlice,
+    navigation: navigationSlice,
+    chatsAndMessages: chatsAndMessagesReducer,
   },
 
   devTools: true,

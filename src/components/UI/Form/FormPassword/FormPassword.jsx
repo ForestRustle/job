@@ -1,6 +1,6 @@
 'use client';
-import SuccessMessage from '@/components/UI/SuccessMessage/SuccessMessage';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
+import SuccessMessage from '@/components/UI/SuccessMessage/SuccessMessage';
 import Tooltip from '@/components/UI/Tooltip/Tooltip';
 import { useState } from 'react';
 import styles from './FormPassword.module.scss';
@@ -17,12 +17,14 @@ function FormPassword({
   forModalSign,
   biggerErrorText,
   forEnter,
+  disabled, // Новый пропс disabled
+  noValidate = false,
 }) {
   const [inputValue, setInputValue] = useState(value || '');
   const [errors, setErrors] = useState([]);
   const [showPassword, setShowPassword] = useState(false);
   const [hiddenInput, setHiddenInput] = useState('');
-  const [successMessages, setSuccessMessages] = useState([]); // Добавляем состояние для успешных сообщений
+  const [successMessages, setSuccessMessages] = useState([]);
 
   const togglePasswordVisibility = () => {
     setShowPassword(!showPassword);
@@ -42,7 +44,7 @@ function FormPassword({
     }
 
     setInputValue(newValue);
-    validatePassword(newValue); // Вызываем валидацию при изменении значения
+    !noValidate && validatePassword(newValue);
 
     if (typeof onChange === 'function') {
       onChange({
@@ -56,8 +58,7 @@ function FormPassword({
 
   const validatePassword = (password) => {
     const validationErrors = [];
-    const success = []; // Добавляем массив для успешных условий
-    //! Условтия все нужны!! нельзя удалять!
+    const success = [];
     if (password.length >= 8) {
       success.push('Минимум 8 символов');
     } else {
@@ -79,7 +80,12 @@ function FormPassword({
 
     setErrors(validationErrors);
     setSuccessMessages(success);
-    onError(validationErrors);
+
+    // Проверка на существование onError
+    if (typeof onError === 'function') {
+      onError(validationErrors); // Вызываем только если onError передан как функция
+    }
+
     return validationErrors.length === 0;
   };
 
@@ -107,6 +113,7 @@ function FormPassword({
             className={`${styles.input} ${
               errors.length > 0 ? styles.errorBorder : ''
             } ${className} ${forModalSign && styles.inputModal}`}
+            disabled={disabled} // Передаем пропс disabled
           />
 
           {inputValue.length > 0 && (
@@ -153,8 +160,10 @@ function FormPassword({
         )}
         {!forEnter && successMessages.length > 0 && errors.length === 0 && (
           <div className={styles.success_wrap}>
-            <SuccessMessage messages={successMessages} />{' '}
-            {/* Отображаем успешные сообщения, если все условия выполнены */}
+            <SuccessMessage
+              messages={successMessages}
+              biggerText={biggerErrorText}
+            />
           </div>
         )}
       </div>

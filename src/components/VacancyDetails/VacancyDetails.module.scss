@@ -1,8 +1,19 @@
+@import "@/variables";
+@import "@/template";
+
 .vacancyDetails {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   padding: 32px;
+  // width: 710px;
+  height: fit-content;
+  border-radius: 10px;
+  background-color: $colorBackgroundForm;
+  @include _screenMobile {
+    padding: 50px 0px 32px;
+    margin: 0px 20px;
+  }
 
   .vacancyTitle {
     display: flex;
@@ -16,6 +27,10 @@
     margin: 20px 0;
     width: 100%;
   }
+  // .icon {
+  //   width: 24px;
+  //   height: 24px;
+  // }
   .experience_container,
   .location_container {
     display: flex;
@@ -27,12 +42,17 @@
     color: #7f7f7f;
     gap: 3px;
     margin-bottom: 8px;
+    @include _screenMobile {
+      font-size: 16px;
+      line-height: 22.4px;
+    }
     img {
-      width: 15px;
-      height: 19px;
+      width: 24px;
+      height: 24px;
     }
     p {
       margin: 0 4px;
+      word-wrap: break-word;
     }
   }
   h2 {
@@ -40,6 +60,10 @@
     font-size: 30px;
     font-weight: 500;
     margin-bottom: 20px;
+    @include _screenMobile {
+      font-size: 22px;
+      line-height: 26.4px;
+    }
   }
   .main_text {
     color: rgb(19, 19, 21);
@@ -47,20 +71,15 @@
     font-weight: 400;
     text-align: left;
     margin: 20px 0;
+    word-break: break-all;
+    @include _screenMobile {
+      font-size: 16px;
+      margin: 10px 0;
+    }
   }
 
   .schedule_block {
     position: relative;
-
-    &::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      left: 30%;
-      right: 0;
-      height: 0.5px;
-      background-color: rgb(92, 117, 206);
-    }
   }
 
   .section_header {
@@ -73,6 +92,10 @@
       font-size: 20px;
       font-weight: 600;
       white-space: nowrap;
+    }
+
+    div {
+      word-break: break-all;
     }
 
     &::after {
@@ -122,6 +145,10 @@
       font-size: 18px;
       font-weight: 400;
 
+      @include _screenMobile {
+        font-size: 16px;
+      }
+
       &::before {
         content: "-";
         position: absolute;
@@ -136,6 +163,11 @@
     font-size: 18px;
     font-weight: 400;
     margin: 8px 0;
+    @include _screenMobile {
+      font-size: 16px;
+      line-height: 22.4px;
+      margin: 4px 0;
+    }
   }
   .like_button_container {
     display: flex;
@@ -165,4 +197,8 @@
     padding: 11px;
     cursor: pointer;
   }
+}
+
+.section_text {
+  word-break: break-all;
 }

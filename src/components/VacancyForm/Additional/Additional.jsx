@@ -1,13 +1,25 @@
+'use client';
 import styles from './Additional.module.scss';
 import FormButton from '@/components/UI/Form/FormButton/FormButton';
 import FormLanguages from '@/components/UI/Form/FormLanguages/FormLanguages';
 import FormRadio from '@/components/UI/Form/FormRadio/FormRadio';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { postVacancy, updateVacancyKey } from '@/store/API/vacanciesSlice';
+import {
+  patchVacancy,
+  postVacancy,
+  updateVacancyKey,
+} from '@/store/API/vacanciesSlice';
+import { useRouter } from 'next/navigation';
+import { linkHrefEmployerAccount } from '@/Links';
+import { setStep } from '@/store/progressSlice';
 
-const Additional = ({ id_vacancy }) => {
+const Additional = () => {
   const dispatch = useDispatch();
+  const router = useRouter();
+  const userData = useSelector((state) => {
+    return state.accountUser.employer;
+  });
   // useEffect(() => {
   //   dispatch(getVacancyForEmployer(id_vacancy));
   // }, [dispatch]);
@@ -28,6 +40,12 @@ const Additional = ({ id_vacancy }) => {
   const [isRadioSelected, setRadioSelected] = useState(false);
   const [errRadio, setErrRadio] = useState(false);
   const levels = ['Среднее', 'Среднее специальное', 'Высшее', 'Не требуется'];
+
+  useEffect(() => {
+    if (Boolean(formData.education_level)) {
+      setRadioSelected(true);
+    }
+  }, [formData.education_level]);
 
   const handleRadioChange = (response) => {
     const updatedValue = Number(response.target.value);
@@ -80,7 +98,13 @@ const Additional = ({ id_vacancy }) => {
         })
       );
       dispatch(updateVacancyKey({ key: 'language', data: formData.language }));
-      dispatch(postVacancy(postData));
+      if (vacancyData.id && userData.vacancy_ids.includes(vacancyData.id)) {
+        dispatch(patchVacancy({ id: vacancyData.id, data: postData }));
+        router.push(linkHrefEmployerAccount);
+        dispatch(setStep(1));
+      } else {
+        dispatch(postVacancy(postData));
+      }
       return true;
     } else {
       setErrRadio(true);
@@ -88,7 +112,10 @@ const Additional = ({ id_vacancy }) => {
     }
   };
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> origin/test
   return (
     <div className={styles.rightBlock}>
       <div className={styles.rightBlock__education}>

@@ -12,6 +12,9 @@
   justify-content: center;
   align-items: center;
   z-index: 1000;
+  @include _screenMobile {
+    background-color: transparent;
+  }
 }
 
 .modal {
@@ -21,6 +24,14 @@
   max-width: 604px;
   width: 100%;
   text-align: center;
+  @include _screenMobile {
+    height: 100%;
+    border-radius: 0px;
+    padding-top: 134px;
+    padding: 134px 20px 20px;
+    display: flex;
+    flex-direction: column;
+  }
 
   h2 {
     color: $colorText;
@@ -28,21 +39,35 @@
     font-size: 30px;
     font-weight: 500;
     margin-bottom: 28px;
+    @include _screenMobile {
+      font-size: 22px;
+    }
   }
 
   p {
-    color: #222222;
+    color: $colorText;
     font-family: $font;
     font-size: 20px;
     font-weight: 400;
     margin-bottom: 52px;
+    @include _screenMobile {
+      font-size: 16px;
+      line-height: 19.2px;
+      width: 320px;
+      align-self: center;
+    }
   }
 
   .modal_buttons {
     display: flex;
     justify-content: center;
     gap: clamp(12px, 2vw, 32px);
+    @include _screenMobile {
+      flex-direction: column-reverse;
+      align-items: center;
+    }
   }
+
   .modal_buttons a {
     text-decoration: none;
   }
@@ -59,6 +84,9 @@
     text-transform: none;
     cursor: pointer;
     text-decoration: none;
+    @include _screenMobile {
+      height: 52px;
+    }
 
     &:first-child {
       border: 0.5px solid $colorButtonBorder;
@@ -72,6 +100,7 @@
       &:active {
         background-color: #e7edff;
       }
+      
     }
 
     &:last-child {
@@ -87,5 +116,22 @@
         background-color: $colorButtonDarkActive;
       }
     }
+  }
+  .modal_buttons a, .modal_buttons a button{
+    @include _screenMobile {
+      width: 100%;
+      max-width: 320px;
+    }
+  }
+
+  .button_mobile {
+    background-color: white;
+    border: none;
+    font-size: 18px;
+    color: $colorLinkBtn;
+    text-decoration: underline;
+    line-height: 21.6px;
+    width: 157px;
+    height: 22px;
   }
 }

@@ -14,7 +14,7 @@
 
 // медиа миксин для экранов
 @mixin _screenMobile {
-  @media screen and (max-width: 360px) {
+  @media screen and (max-width: 580px) {
     @content;
   }
 }

@@ -9,6 +9,7 @@ import Security from './Security/Security';
 import Support from './Support/Support';
 import AboutCompany from './AboutCompany/AboutCompany';
 import CompanyVacancies from './CompanyVacancies/CompanyVacancies';
+import BackButton from '../UI/BackButton/BackButton';
 
 const Account = () => {
   const page = useSelector((state) => state.pageSave); // находится в pageSliceAccount
@@ -20,7 +21,7 @@ const Account = () => {
   return (
     <form className={styles.form}>
       {page === 0 && <About />}
-      {page === 1 && <Notifications />}
+      {/* {page === 1 && <Notifications />} */}
       {page === 2 && <Security />}
       {page === 3 && <Support />}
     </form>

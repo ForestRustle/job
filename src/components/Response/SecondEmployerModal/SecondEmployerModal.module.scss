@@ -12,6 +12,9 @@
   justify-content: center;
   align-items: center;
   z-index: 1000;
+  @include _screenMobile {
+    background-color: transparent;
+  }
 }
 
 .modal {
@@ -20,6 +23,14 @@
   padding: 60px;
   max-width: 604px;
   width: 100%;
+  @include _screenMobile {
+    height: 100%;
+    border-radius: 0px;
+    padding-top: 134px;
+    padding: 134px 20px 20px;
+    display: flex;
+    flex-direction: column;
+  }
 
   h2 {
     color: $colorText;
@@ -28,14 +39,23 @@
     font-weight: 500;
     text-align: center;
     margin-bottom: 28px;
+    @include _screenMobile {
+      font-size: 22px;
+      line-height: 26.4px;
+    }
   }
 
   p {
-    color: #222222;
+    color: $colorText;
     font-family: $font;
     font-size: 20px;
     text-align: center;
     margin-bottom: 20px;
+    @include _screenMobile {
+      font-size: 16px;
+      width: 320px;
+      align-self: center;
+    }
   }
 
   textarea {
@@ -49,6 +69,10 @@
     border: none;
     resize: none;
     margin-bottom: 40px;
+    @include _screenMobile {
+      max-width: 320px;
+      align-self: center;
+    }
 
     &:focus {
       outline: none;
@@ -60,6 +84,11 @@
     display: flex;
     justify-content: center;
     gap: clamp(12px, 2vw, 32px);
+    @include _screenMobile {
+      flex-direction: column-reverse;
+      align-items: center;
+      gap: 0px;
+    }
   }
 
   .button {
@@ -74,6 +103,11 @@
     padding: 12px 24px;
     text-transform: none;
     cursor: pointer;
+    @include _screenMobile {
+      width: 100%;
+      height: 52px;
+      max-width: 320px;
+    }
 
     &:first-child {
       border: 0.5px solid $colorButtonBorder;
@@ -102,5 +136,51 @@
         background-color: $colorButtonDarkActive;
       }
     }
+  }
+  .textarea_container {
+    position: relative;
+    @include _screenMobile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      max-width: 320px;
+      width: 100%;
+      margin: 0 auto;
+    }
+  }
+
+  .button_mobile {
+    background-color: white;
+    border: none;
+    font-size: 18px;
+    color: $colorLinkBtn;
+    text-decoration: underline;
+    line-height: 21.6px;
+    width: 63px;
+    height: 22px;
+    @include _screenMobile {
+      margin-top: 23px;
+    }
+  }
+  .error_message {
+    color: $colorTextError;
+    margin-right: 85px;
+    font-size: 14px;
+    position: absolute;
+    top: calc(80% + 10px);
+    left: 10px;
+    opacity: 1;
+    transition: opacity 0.2s ease;
+    @include _screenMobile {
+      position: static;
+      margin-top: 10px;
+      margin-right: 95px;
+    }
+  }
+  .textarea_error,
+  .textarea_error:focus {
+    border: 1px solid $colorTextError;
   }
 }

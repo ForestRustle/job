@@ -1,17 +1,9 @@
 "use client";
-
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import styles from "./ResumeDescription.module.scss";
 import ResponseModalForEmployer from "@/components/Response/ResponseModalForEmployer/ResponseModalForEmployer";
-import {
-  calcExp,
-  getAge,
-  getExpPeriod,
-  getMonthString,
-  getYearString,
-  monthConvert,
-} from "@/helpers/ageAndMonthCalculaiter";
+import { getYearString, monthConvert } from "@/helpers/ageAndMonthCalculaiter";
 import {
   expPeriodToString,
   format,
@@ -22,59 +14,146 @@ import {
   languageLevel,
   languageName,
 } from "@/helpers/educationAndLanguageCalculater";
+import { setIdForReaction } from "@/store/favPageSlice";
+import { linkHrefEmployerChat } from "@/Links";
+import { parseText } from "@/hooks/useDivideIntoParagraphs";
+import Link from "next/link";
+import { getChat, getChatMessages } from "@/store/API/chatsSlice";
+import { useRouter } from "next/navigation";
+import { setCurrentChat } from "@/store/chatsSlice";
 
 const ResumeDescription = () => {
+  const dispatch = useDispatch();
+  const router = useRouter();
   const [showResponseModalAccount, setShowResponseModalAccount] =
     useState(false);
+  const reactionList = useSelector((state) => state.reaction.reactionList);
+  // console.log(reactionList);
+  const data = useSelector((state) => state.resume.resume);
+  console.log('DATA RESUME:', data)
+  // console.log(data);
+  // const userData = useSelector((state) => {
+  //   return state.accountUser.applicant;
+  // });
+  // const userResumeId = userData.resume_ids[0];
+  const currentCardId = useSelector((state) => state.resumeCard.currentId);
 
-  // const data = useSelector((state) => state.resume.resume);
-  const data = useSelector((state) => state.resumeCard.currentResume);
-  // Для отображения начальных данных опыта на карточке используем первый из указанных в массиве объектов с опытом(или высчитать все и сложить?!)
-  const experience = data.experience[0];
-
-  //Высчитываем возраст соискателя на сегодняшний день
-  const userAge = Number(getAge(data.birth_date));
-
-  // Получаем года и месяцы опыта с округлением в меньшую сторону(в том числе отрицательные значения)
-  let expYears = Number(
-    getExpPeriod(experience.start_year, experience.end_year)
+  // const isReaction = Boolean(reactionList.find((el) => el.resume === data.id));
+  //  const IsInvited = Boolean(reactionList.find(el => el.vacancy === userResumeId));
+  const [isReaction, setIsReaction] = useState(
+    Boolean(reactionList.find((el) => el.resume === data.id))
+    // false
   );
-  let expMonths = Number(
-    getExpPeriod(experience.start_month, experience.end_month)
+  const [isReactionByOtherSide, setIsReactionByOtherSide] = useState(
+    Boolean(
+      reactionList.find(
+        (el) => el.resume === data.id && el.reaction_to_vacancy === 0
+      )
+    )
+    // false
   );
 
-  //Создаём валидные строки для отображения возраста и опыта
-  let currentExpYear =
-    calcExp(expYears, expMonths)[0] +
-    " " +
-    getYearString(calcExp(expYears, expMonths)[0]);
-  let currentExpMonth =
-    calcExp(expYears, expMonths)[1] + " " + getMonthString(expMonths);
-  const expString = `${currentExpYear} ${currentExpMonth}`;
-  const ageString = `${userAge} ${getYearString(userAge)}`;
+  // useEffect(() => {
+  //   // console.log(isReaction, 'карта', reactionList.length > 0);
+  //   setIsReaction(Boolean(reactionList.find((el) => el.resume === data.id)));
+  // }, [currentCardId, dispatch, reactionList]);
+  // Обновляем isReaction только после закрытия модалки
+  useEffect(() => {
+    if (!showResponseModalAccount) {
+      console.log("Обновление isReaction, reactionList:", reactionList);
+      setIsReaction(Boolean(reactionList.find((el) => el.resume === data.id)));
+    }
+  }, [currentCardId, reactionList, showResponseModalAccount, data.id]);
+  // Вызываем getChat только после закрытия модалки
+  useEffect(() => {
+    if (!showResponseModalAccount) {
+      // console.log("Вызов getChat");
+      dispatch(getChat());
+    }
+  }, [isReaction, showResponseModalAccount, dispatch]);
+
+  // Отладка состояния модалки
+  useEffect(() => {
+    console.log("showResponseModalAccount:", showResponseModalAccount);
+  }, [showResponseModalAccount]);
+
+  // переход в чат
+  const currentChatsList = useSelector((state) => state.chats.chats);
+  const [currentChatId, setCurrentChatId] = useState(null);
+  useEffect(() => {
+    let chat = currentChatsList.filter((el) => el.resume === data.id);
+    if (chat[chat.length - 1]) {
+      dispatch(setCurrentChat(chat[chat.length - 1]));
+      console.log(chat, currentChatsList, data.id);
+      setCurrentChatId(chat[chat.length - 1].id);
+    }
+  }, [data.id, currentChatsList]);
+
+  // useEffect(() => {
+  //   dispatch(getChat());
+  // }, [isReaction]);
+
+  const handleChat = () => {
+    dispatch(getChatMessages(currentChatId));
+    router.push(linkHrefEmployerChat);
+  };
+  //  Проверяем указан ли возраст и опыт и возврвщаем строку с ответом
+  const ageString = `${data.age} ${getYearString(data.age)}`;
+  const expString = data.total_exp ? data.total_exp : "Нет опыта";
 
   // Проверяем выбран ли формат работы и возврвщаем строку с ответом
   const workFormat = () => {
-    if (data.work_format.length <= 0) return "любой формат";
-    else return format(data.work_format).join(", ");
+    if (!data.work_format) return "любой формат";
+    else return format(data.work_format);
+    // if (!data || !data.work_format || data.work_format.length <= 0) {
+    //   return 'любой формат';
+    // } else {
+    //   return format(data.work_format);
+    // }
   };
 
-  // Проверяем выбран ли график работы и возврвщаем строку с ответом
+  // Проверяем выбран ли график работы и возвращаем строку с ответом
   const workSchedule = () => {
-    if (data.schedule.length <= 0) return "любой график";
-    else return schedule(data.schedule).join(", ");
+    if (!data.schedule) return "любой график";
+    else return schedule(data.schedule);
   };
-  // console.log(data.photo);
+
+  const isTraining = () => {
+    if (data.training.length <= 0) return false;
+    else {
+      if (data.training[0].profession === null) return false;
+      else return true;
+    }
+  };
+
+  const isPrtfolio = () => {
+    if (data.portfolio.length <= 0) return false;
+    else {
+      if (data.portfolio[0].portfolio_description === "") return false;
+      else return true;
+    }
+  };
+
+  const hendleReaction = (id) => {
+    setShowResponseModalAccount(true);
+    dispatch(setIdForReaction(id));
+  };
   return (
     <div className={styles.card}>
       <div className={styles.card__info}>
-        <img
-          className={styles.card__info__img}
-          // src={data.length > 0? `${data.photo}` : "/images/card/avatar_def/avatar_def_woman"}
-          // src={`${data.photo}`}
-          src="/images/card/avatars_def/ava_def_woman.svg"
-          alt="avatar"
-        />
+        <div className={styles.card__img_wrap}>
+          <img
+            className={styles.card__info__img}
+            src={
+              data.photo !== null
+                ? `${data.photo}`
+                : // : (data.sex === "FEMALE" ? '/images/card/avatars_def/ava_def_woman.svg'
+                  "/images/card/avatars_def/logo_def_company2.svg"
+              // )
+            }
+            alt="avatar"
+          />
+        </div>
         <div className={styles.card__info__data}>
           <div className={styles.head}>
             <div className={styles.head__title}>
@@ -91,11 +170,65 @@ const ResumeDescription = () => {
                 Опыт работы: {expString}
               </p>
             </div>
-            <button className={styles.card__info__btn} onClick={() => setShowResponseModalAccount(true)}>Пригласить</button>
-            {showResponseModalAccount && (
-               <ResponseModalForEmployer
-                  onClose={() => setShowResponseModalAccount(false)}
-               />
+          </div>
+          <div className={styles.card__info__bottom}>
+            {isReaction ? (
+              <>
+                <div className={styles.card__info__bottom__reaction}>
+                  {/* <img
+                    className={styles.card__info__bottom__reaction__icon}
+                    src="/images/card/info.svg"
+                  /> */}
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      clipRule="evenodd"
+                      d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22ZM12 24C18.6274 24 24 18.6274 24 12C24 5.37258 18.6274 0 12 0C5.37258 0 0 5.37258 0 12C0 18.6274 5.37258 24 12 24ZM10.6666 10.6663C10.6666 9.92996 11.2636 9.33301 12 9.33301C12.7363 9.33301 13.3333 9.92996 13.3333 10.6663V17.333C13.3333 18.0694 12.7363 18.6663 12 18.6663C11.2636 18.6663 10.6666 18.0694 10.6666 17.333V10.6663ZM12.0833 8.16687C12.8657 8.16687 13.5 7.5326 13.5 6.75018C13.5 5.96777 12.8657 5.3335 12.0833 5.3335C11.3009 5.3335 10.6666 5.96777 10.6666 6.75018C10.6666 7.5326 11.3009 8.16687 12.0833 8.16687Z"
+                      fill="#606E80"
+                    />
+                  </svg>
+                  <p className={styles.card__info__bottom__reaction__txt}>
+                    {isReactionByOtherSide
+                      ? "Кандидат уже откликнулся на вашу вакансию"
+                      : "Вы отправили приглашение"}
+                  </p>
+                </div>
+                <div className={styles.card__info__bottom__btnblock}>
+                  <button
+                    className={styles.card__info__bottom__btnblock__btn}
+                    onClick={handleChat}
+                  >
+                    {/* <span
+                      className={styles.card__info__bottom__btnblock__btn}
+                      // href={linkHrefEmployerChat}
+                    > */}
+                    Перейти в чат
+                    {/* </span> */}
+                  </button>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className={styles.card__info__bottom__btnblock}>
+                  <button
+                    className={styles.card__info__bottom__btnblock__btn}
+                    onClick={() => hendleReaction(data.id)}
+                  >
+                    Пригласить
+                  </button>
+                  {showResponseModalAccount && (
+                    <ResponseModalForEmployer
+                      onClose={() => setShowResponseModalAccount(false)}
+                    />
+                  )}
+                </div>
+              </>
             )}
           </div>
         </div>
@@ -107,208 +240,288 @@ const ResumeDescription = () => {
             <span className={styles.smallBox__header__period}></span>
           </div>
           <div className={styles.smallBox__content}>
-            <div className={styles.smallBox__content__str}>
+            <div
+              className={` ${styles.smallBox__content__str} ${styles.smallBox__content__format_schedule}`}
+            >
               <p className={styles.smallBox__content__str__title}>график</p>
-              <p className={styles.smallBox__content__str__data}>
+              <p
+                className={` ${styles.smallBox__content__str__data} ${styles.smallBox__format_schedule}`}
+              >
                 {workSchedule()}
               </p>
             </div>
-            <div className={styles.smallBox__content__str}>
+            <div
+              className={` ${styles.smallBox__content__str} ${styles.smallBox__content__format_schedule}`}
+            >
               <p className={styles.smallBox__content__str__title}>формат</p>
-              <p className={styles.smallBox__content__str__data}>
+              <p
+                className={` ${styles.smallBox__content__str__data} ${styles.smallBox__format_schedule}`}
+              >
                 {workFormat()}
               </p>
             </div>
           </div>
         </div>
-        <div className={styles.smallBox}>
-          <div className={styles.smallBox__header}>
-            <h2 className={styles.smallBox__header__title}>Опыт работы</h2>
-            <span className={styles.smallBox__header__period}></span>
-          </div>
-          {data.experience.map((item) => {
-            return (
-              <div className={styles.smallBox__content} key={item.id}>
-                <div className={styles.smallBox__content__str}>
-                  <p className={styles.smallBox__content__str__title}>
-                    {expPeriodToString(item, monthConvert)}
-                  </p>
-                  <div className={styles.smallBox__content__exp}>
-                    <div className={styles.smallBox__content__exp__header}>
-                      <p className={styles.smallBox__content__exp__title}>
-                        {item.company_name}
-                      </p>
-                      <p className={styles.smallBox__content__exp__txt}>
-                        {item.profession}
-                      </p>
+        {data.experience.length > 0 ? (
+          <div className={styles.smallBox}>
+            <div className={styles.smallBox__header}>
+              <h2 className={styles.smallBox__header__title}>Опыт работы</h2>
+              <span className={styles.smallBox__header__period}></span>
+            </div>
+            {data.experience.map((item) => {
+              return (
+                <div className={styles.smallBox__content} key={item.id}>
+                  <div className={styles.smallBox__content__str}>
+                    <p className={styles.smallBox__content__str__title}>
+                      {expPeriodToString(item, monthConvert)}
+                    </p>
+                    <div className={styles.smallBox__content__exp}>
+                      <div className={styles.smallBox__content__exp__header}>
+                        <p className={styles.smallBox__content__exp__title}>
+                          {item.company_name}
+                        </p>
+                        <p className={styles.smallBox__content__exp__txt}>
+                          {item.profession}
+                        </p>
+                      </div>
+                      {item.responsibility !== "" ? (
+                        <div className={styles.smallBox__content__exp__main}>
+                          <p
+                            className={
+                              styles.smallBox__content__exp__main__title
+                            }
+                          >
+                            Обязанности
+                          </p>
+                          <div
+                            className={styles.smallBox__content__exp__main__txt}
+                          >
+                            {parseText(item.responsibility)}
+                          </div>
+                        </div>
+                      ) : (
+                        ""
+                      )}
+                      {item.achievements !== "" ? (
+                        <div className={styles.smallBox__content__exp__main}>
+                          <p
+                            className={
+                              styles.smallBox__content__exp__main__title
+                            }
+                          >
+                            Достижения
+                          </p>
+                          <div
+                            className={styles.smallBox__content__exp__main__txt}
+                          >
+                            {parseText(item.achievements)}
+                          </div>
+                        </div>
+                      ) : (
+                        ""
+                      )}
                     </div>
-                    {item.responsibility !== "" ? (
-                      <div className={styles.smallBox__content__exp__main}>
-                        <p
-                          className={styles.smallBox__content__exp__main__title}
-                        >
-                          Обязанности
-                        </p>
-                        <p className={styles.smallBox__content__exp__main__txt}>
-                          {item.responsibility}
-                        </p>
-                      </div>
-                    ) : (
-                      ""
-                    )}
-                    {item.achievements !== "" ? (
-                      <div className={styles.smallBox__content__exp__main}>
-                        <p
-                          className={styles.smallBox__content__exp__main__title}
-                        >
-                          Достижения
-                        </p>
-                        <p className={styles.smallBox__content__}>
-                          {item.achievements}
-                        </p>
-                      </div>
-                    ) : (
-                      ""
-                    )}
                   </div>
                 </div>
-              </div>
-            );
-          })}
-        </div>
-        <div className={styles.smallBox}>
-          <div className={styles.smallBox__header}>
-            <h2 className={styles.smallBox__header__title}>Курсы</h2>
-            <span className={styles.smallBox__header__period}></span>
+              );
+            })}
           </div>
-          {data.training.map((item) => {
-            return (
-              <div className={styles.smallBox__content} key={item.id}>
-                <div className={styles.smallBox__content__str}>
-                  <p className={styles.smallBox__content__str__title}>
-                    {item.training_end_year}
-                  </p>
-                  <div className={styles.smallBox__content__exp}>
-                    <div className={styles.smallBox__content__exp__header}>
-                      <p className={styles.smallBox__content__exp__title}>
-                        {item.institute_name}
-                      </p>
-                      <p className={styles.smallBox__content__exp__txt}>
-                        {item.profession}
-                      </p>
+        ) : (
+          ""
+        )}
+        {isTraining() ? (
+          <div className={styles.smallBox}>
+            <div className={styles.smallBox__header}>
+              <h2 className={styles.smallBox__header__title}>Курсы</h2>
+              <span className={styles.smallBox__header__period}></span>
+            </div>
+            {data.training.map((item) => {
+              return (
+                <div className={styles.smallBox__content} key={item.id}>
+                  <div className={styles.smallBox__content__str}>
+                    <p className={styles.smallBox__content__str__title}>
+                      {item.training_end_year}
+                    </p>
+                    <div className={styles.smallBox__content__exp}>
+                      <div className={styles.smallBox__content__exp__header}>
+                        <p className={styles.smallBox__content__exp__title}>
+                          {item.institute_name}
+                        </p>
+                        <p className={styles.smallBox__content__exp__txt}>
+                          {item.profession}
+                        </p>
+                      </div>
+                      {item.certificate !== null && (
+                        <a
+                          className={styles.smallBox__link}
+                          // href="#"
+                          href={item.certificate}
+                        >
+                          Посмотреть сертификат
+                        </a>
+                      )}
                     </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        ) : (
+          ""
+        )}
+        {data.education.length > 0 ? (
+          <div className={styles.smallBox}>
+            <div className={styles.smallBox__header}>
+              <h2 className={styles.smallBox__header__title}>Образование</h2>
+              <span className={styles.smallBox__header__period}></span>
+            </div>
+            {data.education.map((item) => {
+              return (
+                <div className={styles.smallBox__content} key={item.id}>
+                  <div className={styles.smallBox__content__str}>
+                    <p className={styles.smallBox__content__str__title}>
+                      {item.education_end_year}
+                    </p>
+                    <div className={styles.smallBox__content__exp}>
+                      <div className={styles.smallBox__content__exp__header}>
+                        {item.education_level !== 4 ? (
+                          <p className={styles.smallBox__content__exp__title}>
+                            {item.institute_name}
+                          </p>
+                        ) : (
+                          ""
+                        )}
+                        <p className={styles.smallBox__content__exp__txt}>
+                          {educationLevel(item.education_level)}
+                        </p>
+                      </div>
+                      {item.education_level !== 4 ? (
+                        <div className={styles.smallBox__content__exp__main}>
+                          <p
+                            className={
+                              styles.smallBox__content__exp__main__title
+                            }
+                          >
+                            Факультет
+                          </p>
+                          <p
+                            className={styles.smallBox__content__exp__main__txt}
+                          >
+                            {item.faculty}
+                          </p>
+                        </div>
+                      ) : (
+                        ""
+                      )}
+                      {item.education_level !== 4 ? (
+                        <div className={styles.smallBox__content__exp__main}>
+                          <p
+                            className={
+                              styles.smallBox__content__exp__main__title
+                            }
+                          >
+                            Специальность
+                          </p>
+                          <p
+                            className={styles.smallBox__content__exp__main__txt}
+                          >
+                            {item.profession}
+                          </p>
+                        </div>
+                      ) : (
+                        ""
+                      )}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        ) : (
+          ""
+        )}
+        {data.language.length > 0 ? (
+          <div className={styles.smallBox}>
+            <div className={styles.smallBox__header}>
+              <h2 className={styles.smallBox__header__title}>
+                Владение языками
+              </h2>
+              <span className={styles.smallBox__header__period}></span>
+            </div>
+            {data.language.map((item) => {
+              return (
+                <div className={styles.smallBox__content} key={item.id}>
+                  <div className={styles.smallBox__content__str}>
+                    <div className={styles.smallBox__content__exp}>
+                      <div className={styles.smallBox__content__exp__header}>
+                        <p className={styles.smallBox__content__exp__title}>
+                          {languageName(item.language)}
+                        </p>
+                        <p className={styles.smallBox__content__exp__txt}>
+                          {languageLevel(item.language_level)}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        ) : (
+          ""
+        )}
+        {isPrtfolio() ? (
+          <div className={styles.smallBox}>
+            <div className={styles.smallBox__header}>
+              <h2 className={styles.smallBox__header__title}>Портфолио</h2>
+              <span className={styles.smallBox__header__period}></span>
+            </div>
+            {data.portfolio.map((item) => {
+              return (
+                <div className={styles.smallBox__container} key={item.id}>
+                  <div className={styles.smallBox__container__txt}>
+                    {parseText(item.portfolio_description)}
+                  </div>
+                  {item.portfolio_link && (
                     <a
                       className={styles.smallBox__link}
-                      href="#"
-                      //  href={item.certificate}
+                      // href="#"
+                      href={item.portfolio_link}
                     >
-                      Посмотреть сертификат
+                      Ссылка на портфолио
                     </a>
-                  </div>
+                  )}
+                  {item.portfolio_file && (
+                    <a
+                      className={styles.smallBox__link}
+                      // href="#"
+                      href={item.portfolio_file}
+                    >
+                      Ссылка на портфолио
+                    </a>
+                  )}
                 </div>
+              );
+            })}
+          </div>
+        ) : (
+          ""
+        )}
+        {data.about_self && data.about_self.length > 0 ? (
+          <div className={styles.smallBox}>
+            <div className={styles.smallBox__header}>
+              <h2 className={styles.smallBox__header__title}>О себе</h2>
+              <span className={styles.smallBox__header__period}></span>
+            </div>
+            <div className={styles.smallBox__container}>
+              <div className={styles.smallBox__container__txt}>
+                {parseText(data.about_self)}
               </div>
-            );
-          })}
-        </div>
-        <div className={styles.smallBox}>
-          <div className={styles.smallBox__header}>
-            <h2 className={styles.smallBox__header__title}>Образование</h2>
-            <span className={styles.smallBox__header__period}></span>
+            </div>
           </div>
-          {data.education.map((item) => {
-            return (
-              <div className={styles.smallBox__content} key={item.id}>
-                <div className={styles.smallBox__content__str}>
-                  <p className={styles.smallBox__content__str__title}>
-                    {item.education_end_year}
-                  </p>
-                  <div className={styles.smallBox__content__exp}>
-                    <div className={styles.smallBox__content__exp__header}>
-                      <p className={styles.smallBox__content__exp__title}>
-                        {item.institute_name}
-                      </p>
-                      <p className={styles.smallBox__content__exp__txt}>
-                        {educationLevel(item.education_level)}
-                      </p>
-                    </div>
-                    <div className={styles.smallBox__content__exp__main}>
-                      <p className={styles.smallBox__content__exp__main__title}>
-                        Факультет
-                      </p>
-                      <p className={styles.smallBox__content__exp__main__txt}>
-                        {item.faculty}
-                      </p>
-                    </div>
-                    <div className={styles.smallBox__content__exp__main}>
-                      <p className={styles.smallBox__content__exp__main__title}>
-                        Специальность
-                      </p>
-                      <p className={styles.smallBox__content__exp__main__txt}>
-                        {item.profession}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-        <div className={styles.smallBox}>
-          <div className={styles.smallBox__header}>
-            <h2 className={styles.smallBox__header__title}>Владение языками</h2>
-            <span className={styles.smallBox__header__period}></span>
-          </div>
-          {data.language.map((item) => {
-            return (
-              <div className={styles.smallBox__content} key={item.id}>
-                <div className={styles.smallBox__content__str}>
-                  <div className={styles.smallBox__content__exp}>
-                    <div className={styles.smallBox__content__exp__header}>
-                      <p className={styles.smallBox__content__exp__title}>
-                        {languageName(item.language)}
-                      </p>
-                      <p className={styles.smallBox__content__exp__txt}>
-                        {languageLevel(item.language_level)}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-        <div className={styles.smallBox}>
-          <div className={styles.smallBox__header}>
-            <h2 className={styles.smallBox__header__title}>Портфолио</h2>
-            <span className={styles.smallBox__header__period}></span>
-          </div>
-          {data.portfolio.map((item) => {
-            return (
-              <div className={styles.smallBox__container} key={item.id}>
-                <p className={styles.smallBox__container__txt}>
-                  {item.portfolio_description}
-                </p>
-                <a
-                  className={styles.smallBox__link}
-                  href="#"
-                  //  href={item.portfolio_link}
-                  //  href={item.portfolio_file}
-                >
-                  Ссылка на портфолио
-                </a>
-              </div>
-            );
-          })}
-        </div>
-        <div className={styles.smallBox}>
-          <div className={styles.smallBox__header}>
-            <h2 className={styles.smallBox__header__title}>О себе</h2>
-            <span className={styles.smallBox__header__period}></span>
-          </div>
-          <div className={styles.smallBox__container}>
-            <p className={styles.smallBox__container__txt}>{data.about_self}</p>
-          </div>
-        </div>
+        ) : (
+          ""
+        )}
       </div>
       {/* <button onClick={() => setShowResponseModalAccount(true)}>
                SearchResume

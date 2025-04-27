@@ -1,0 +1,57 @@
+'use client';
+import Nav from '@/components/Nav/Nav';
+import ProgressBarV from '@/components/VacancyForm/ProgressBar/ProgressBarV';
+import VacancyForm from '@/components/VacancyForm/VacancyForm';
+import { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+
+import { cleanForm } from '@/store/API/vacanciesSlice';
+import styles from './page.module.scss';
+import BackButton from '@/components/UI/BackButton/BackButton';
+import { linkHrefResumes } from '@/Links';
+import { setStep } from '@/store/progressSlice';
+
+const CreateVacancyPage = () => {
+  const dispatch = useDispatch();
+
+  const openPublish = useSelector((state) => state.form.openPublish);
+  const openInfoVacancy = useSelector((state) => state.form.openInfoVacancy);
+  const openInfoVacancyFill = useSelector(
+    (state) => state.form.openInfoVacancyFill
+  );
+
+  useEffect(() => {
+    dispatch(setStep(0));
+    dispatch(cleanForm());
+  }, []);
+
+  return (
+    <main className={styles.main}>
+      <nav className={styles.nav}>
+        <Nav page="Создание вакансии" />
+      </nav>
+      {!openPublish && !openInfoVacancy && !openInfoVacancyFill && (
+        <div className={styles.back}>
+          <BackButton
+            nameLink={'Создание вакансии'}
+            linkToBack={linkHrefResumes}
+            isMobile={true}
+          />
+        </div>
+      )}
+
+      <div className={styles.container}>
+        <aside>
+          <div className={styles.sidebarContainer}>
+            {!openPublish && !openInfoVacancy && !openInfoVacancyFill && (
+              <ProgressBarV />
+            )}
+          </div>
+        </aside>
+        <VacancyForm />
+      </div>
+    </main>
+  );
+};
+
+export default CreateVacancyPage;

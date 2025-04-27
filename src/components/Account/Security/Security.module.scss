@@ -1,50 +1,63 @@
 @import '@/variables';
 @import '@/template';
 
-.form {
-  background-color: $colorBackgroundForm;
-  padding: 48px 40px;
-  border-radius: 10px;
-}
-
-
-
-// .container {
-//   // Добавьте стили для контейнера, если нужно
+// .form {
+//   background-color: $colorBackgroundForm;
+//   padding: 48px 40px;
+//   border-radius: 10px;
 // }
-
-.currentPassword {
-  font-family: $font; // Используем вашу переменную шрифта
-  font-size: 20px; // Пример размера шрифта
-  margin-bottom: 16px; // Отступ снизу
+.container {
+  width: 100%;
+  @include _screenMobile {
+    min-height: 594.75px;
+  }
 }
-
 .formGroup {
   display: flex;
   flex-direction: column;
-  gap: 10px; // Расстояние между элементами
-}
+  gap: 8px;
+  width: 100%;
 
-.label {
-  color: #0a0a0a; // Цвет текста
-  font-family: $font; // Шрифт
-  font-size: 16px; // Размер шрифта
-  font-weight: 400; // Нормальное начертание
+  .label {
+    width: 100%;
+    color: #0a0a0a;
+    font-family: $font;
+    font-size: 16px;
+    font-weight: 400;
+    @include _screenMobile {
+      font-size: 14px;
+      line-height: 16.8px;
+      margin-top: 20px;
+    }
+  }
+  .inputContainer {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    gap: 12px;
+    max-width: 536px;
+    width: 100%;
+    @include _screenMobile {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 8px;
+    }
+  }
 }
 
 .input {
-  color: rgb(19, 19, 21); // Цвет текста
-  font-family: $font; // Шрифт
-  font-size: 16px; // Размер шрифта
-  font-weight: 400; // Нормальное начертание
-  border: 1px solid transparent; /* Установите прозрачную границу */
-  outline: none; // Убираем обводку
-  width: 100%; // Полная ширина
-  border-radius: 10px; // Скругление углов
-  background-color: rgb(244, 247, 255); // Цвет фона
-  max-width: 392px; // Максимальная ширина
-  height: 46px; // Высота
-  padding: 8px 16px; // Внутренние отступы
+  color: rgb(19, 19, 21);
+  font-family: $font;
+  font-size: 16px;
+  font-weight: 400;
+  border: 1px solid transparent;
+  outline: none;
+  width: 100%;
+  border-radius: 10px;
+  background-color: rgb(244, 247, 255);
+  max-width: 392px;
+  height: 46px;
+  padding: 8px 16px;
   box-sizing: border-box;
 
   &.placeholder {
@@ -52,314 +65,100 @@
   }
 
   &.error {
-    border-color: rgb(213, 39, 39); 
+    border-color: rgb(213, 39, 39);
   }
-
 
   &:focus {
     border: 1px solid #2f2cf7;
   }
-}
 
-
-
-.errorMessage {
-  display: flex; // Флекс-контейнер
-  align-items: center; // Центрируем по вертикали
-  margin-top: 4px; // Отступ сверху
-
-  .errorIcon {
-    width: 16px; // Ширина иконки ошибки
-    height: 16px; // Высота иконки ошибки
-    margin-right: 8px; // Отступ справа
-  }
-
-  .errorText {
-    color: rgb(213, 39, 39); // Цвет текста ошибки
-    font-family: $font; // Шрифт
-    font-size: 14px; // Размер шрифта
+  &:disabled {
+    background-color: #e0e0e0; /* серый фон */
+    cursor: not-allowed; /* курсор "запрещено" */
+    color: #888; /* более светлый цвет текста */
   }
 }
-
-
-.saveButton{
-    position: relative;  
-    padding: 12px 24px;
-    margin-left: 600px;
-    width: 127px;
-    height: 46px;
-    gap: 12px;
-    background-color: $colorButtonDark;
-    color: $colorTextLight;
-    font-family: $font;
-    font-size: 16px;
-    line-height: 19.2px;
-    align-items: center;
-    border: 0.5px solid $colorButtonBorder;
-    border-radius: 10px;
-    border: none;
-    cursor: pointer;
-    &:hover {
-      background-color: $colorButtonDarkHover;
-    }
-  
-    &:active {
-      background-color: $colorButtonDarkActive;
-    }
-}
-
-// .currentPassword {
-//   font-family: $font; // Используем вашу переменную шрифта
-//   font-size: 20px; // Пример размера шрифта
-//   margin-bottom: 16px; // Отступ снизу
-// }
-
-// .formGroup {
-//   display: flex;
-//   flex-direction: column;
-//   gap: 8px; // Расстояние между элементами
-//   padding: 0.5rem 1rem;
-// }
-
-// .label {
-//   color: $colorTextUnactive; // Цвет текста
-//   font-family: $font; // Шрифт
-//   font-size: 16px; // Размер шрифта
-//   font-weight: 400; // Нормальное начертание
-// }
-
-// .inputContainer {
-//   display: flex; // Флекс-контейнер для выравнивания поля ввода и ссылки
-//   align-items: center; // Центрируем по вертикали
-// }
-
-// .input {
-//   color: rgb(19, 19, 21); // Цвет текста
-//   font-family: $font; // Шрифт
-//   font-size: 16px; // Размер шрифта
-//   font-weight: 400; // Нормальное начертание
-//   border: none; // Убираем рамку
-//   outline: none; // Убираем обводку
-//   width: 100%; // Полная ширина
-//   border-radius: 10px; // Скругление углов
-//   background-color: rgb(244, 247, 255); // Цвет фона
-//   max-width: 392px; // Максимальная ширина
-//   height: 46px; // Высота
-//   padding: 8px 16px; // Внутренние отступы
-
-//   &.error {
-//     border-color: rgb(213, 39, 39); // Цвет рамки при ошибке
-//   }
-// }
-
-.changePasswordLink { // Отступ слева
-  text-decoration: underline; // Подчёркивание
-  color: #0a0a0a; // Используйте переменную цвета для ссылки
-  font-size: 14px; // Размер шрифта
-  cursor: pointer; // Указатель курсора при наведении
-  border: none;
-  background: transparent;
-
-
-
-
-  &:hover {
-    color: #2f2cf7; // Цвет при наведении, если определён
-  }
-}
-
-// .errorMessage {
-//   display: flex; // Флекс-контейнер
-//   align-items: center; // Центрируем по вертикали
-//   margin-top: 4px; // Отступ сверху
-
-//   .errorIcon {
-//     width: 16px; // Ширина иконки ошибки
-//     height: 16px; // Высота иконки ошибки
-//     margin-right: 8px; // Отступ справа
-//   }
-
-//   .errorText {
-//     color: rgb(213, 39, 39); // Цвет текста ошибки
-//     font-family: $font; // Шрифт
-//     font-size: 14px; // Размер шрифта
-//   }
-// }
-
-
-// Security.module.scss
-
-.container {
-  display: flex;
-  flex-direction: column;
-}
-
-.formGroup {
-  margin-bottom: 20px;
-}
-
-.inputContainer {
-  position: relative; // Для того чтобы иконки позиционировались внутри поля ввода
-}
-
-.input {
+.boxBtn {
   width: 100%;
-  padding-right: 40px; // Оставляем место для иконок
-}
-
-.icon {
-  position: absolute;
-  right: 10px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 20px;
-  height: 20px;
-  cursor: pointer; // Указываем, что на иконки можно кликать
-}
-
-.error {
-  border-color: red;
-}
-
-.errorMessage {
-  color: red;
-  margin-top: 5px;
-}
-
-.saveButton {
-  margin-top: 10px;
-}
-
-.changePasswordLink {
-  color: blue;
-  cursor: pointer;
-  margin-top: 10px;
-  display: block;
-}
-
-
-// Security.module.scss
-
-.container {
   display: flex;
-  flex-direction: column;
+  @include flex(row, flex-end, flex);
+  margin-top: 24px;
+  @include _screenMobile {
+    @include flex(row, flex-start, flex);
+    margin-top: 20px;
+  }
 }
-
-.formGroup {
-  margin-bottom: 20px;
-}
-
-.inputContainer {
-  position: relative; // Для позиционирования иконок внутри поля ввода
-}
-
-.input {
-  width: 100%;
-  padding-right: 50px; // Оставляем место для иконок
-}
-
-.icon {
-  position: absolute;
-  left: 316px; // Расположение иконок
-  top: 50%;
-  transform: translateY(-50%);
-  width: 24px; // Размер иконок
-  height: 24px; // Размер иконок
-  cursor: pointer; // Указываем, что на иконки можно кликать
-}
-
-
-.error {
-  border-color: red;
-}
-
-.errorMessage {
-  color: red;
-  margin-top: 5px;
-}
-
 .saveButton {
-  margin-top: 10px;
-}
-
-.changePasswordLink {
-  color: blue;
-  cursor: pointer;
-  margin-top: 10px;
-  display: block;
-}
-
-
-.customTooltip {
-background-color: #0a0a0a;
-}
-.customTextTooltip {
-  font-size: 14px;
-  font-weight: 400;
+  position: relative;
+  padding: 12px 24px;
+  width: 127px;
+  height: 46px;
+  gap: 12px;
+  background-color: $colorButtonDark;
+  color: $colorTextLight;
+  font-family: $font;
+  font-size: 16px;
   line-height: 19.2px;
-  text-align: left;
-}
-.customImgTooltip {
-  position: absolute;
-  left: 355px;
-  margin-top: -45px;
-}
+  font-weight: 400;
+  align-items: center;
+  border: 0.5px solid $colorButtonBorder;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  @include _screenMobile {
+    width: 100%;
+    font-size: 14px;
+    line-height: 16.8px;
+  }
+  &:hover {
+    background-color: $colorButtonDarkHover;
+  }
 
-
-.customTooltip ul {
-  padding-left: 8px; 
-}
-
-
-.buttonContainer {
-  display: flex;
-  align-items: center; 
+  &:active {
+    background-color: $colorButtonDarkActive;
+  }
 }
 
 .changePasswordButton {
-  margin-left: 10px; 
+  margin-bottom: 16px;
   background-color: transparent;
   border: none;
-  color: #007bff;
+  text-align: left;
+  color: $colorLinkBtn;
+  font-family: $font;
+  font-size: 16px;
+  line-height: 19.2px;
   cursor: pointer;
   text-decoration: underline;
+  white-space: nowrap;
+  &:hover {
+    color: $colorLinkBtnHover;
+  }
+  &:active {
+    color: $colorLinkBtnActive;
+  }
+  @include _screenMobile {
+    font-size: 14px;
+    line-height: 16.8px;
+  }
+}
+
+.input::placeholder {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 24px;
+  text-align: left;
+  text-decoration-skip-ink: none;
+  color: rgba(19, 19, 21, 1);
 }
 
 .notification {
   z-index: 20;
   position: absolute;
-  top: 128px;
-  right: 13vw;
-}
-
-
-
-
-.errorText ul {
-  list-style: none; 
-  padding: 0;
-}
-
-.errorText ul li {
-  position: relative;
-  margin-bottom: 8px;
-}
-
-.errorText ul li::before {
-  content: ''; 
-  position: absolute;
-  left: -20px;
-  top: 4px;
-  width: 10px;
-  height: 10px;
-  background-image: url('/images/form/state-error.svg'); 
-  background-size: cover; 
-}
-
-
-.input::placeholder {
-  color: rgba(19, 19, 21, 1);
-  opacity: 1; 
-font-size: 9.5px;
-text-align: left;
+  top: 125px;
+  right: 0;
+  @include _screenMobile {
+    top: 24px;
+    right: 0;
+  }
 }

@@ -36,38 +36,42 @@ import {
 
 const FilterExperience = ({ currentExperience, onSelect }) => {
   const [errors, setErrors] = useState([]);
-
+  const [checkboxValue, setCheckboxValue] = useState({
+    no_experience:
+      currentExperience.no_experience === true ? ['Без опыта'] : [],
+  });
   const [formData, setFormData] = useState({
-    experienceMin: currentExperience.experienceMin || '',
-    experienceMax: currentExperience.experienceMax || '',
-    noExperience: currentExperience.noExperience || [],
+    experience_from: currentExperience.experience_from || '',
+    experience_to: currentExperience.experience_to || '',
+    no_experience: currentExperience.no_experience || false,
   });
   // const [formData, setFormData] = useState({
-  //   experienceMin: '',
-  //   experienceMax: '',
-  //   noExperience: [],
+  //   experience_from: '',
+  //   experience_to: '',
+  //   no_experience: [],
   // });
 
   const [disabledExperience, setDisabledExperience] = useState(
-    formData.noExperience.length !== 0 ? true : false
+    currentExperience.no_experience
   );
 
   const handleCheckboxChange = (name, response) => {
     const updatedErrors = errors.filter((error) => error.id !== name);
     setErrors(updatedErrors);
 
-    if (name === 'noExperience') {
+    if (name === 'no_experience') {
       setDisabledExperience(!disabledExperience);
       const updatedErrors = errors.filter(
         (error) =>
           error.id !== 'experience' &&
-          error.id !== 'experienceMin' &&
-          error.id !== 'experienceMax'
+          error.id !== 'experience_from' &&
+          error.id !== 'experience_to'
       );
       setErrors(updatedErrors);
     }
 
     const value = response.target.value;
+    const checkBox = response.target.checked;
     setFormData((prevFormData) => {
       const currentValues = Array.isArray(prevFormData[name])
         ? prevFormData[name]
@@ -76,15 +80,25 @@ const FilterExperience = ({ currentExperience, onSelect }) => {
         ? currentValues.filter((item) => item !== value)
         : [...currentValues, value];
 
-      if (value === 'Без опыта') {
+      if (checkBox) {
         return {
-          experienceMin: '',
-          experienceMax: '',
-          noExperience: updatedValues,
+          experience_from: '',
+          experience_to: '',
+          no_experience: checkBox,
         };
       }
       return {
         ...prevFormData,
+        [name]: checkBox,
+      };
+    });
+    setCheckboxValue((prev) => {
+      const currentValues = Array.isArray(prev[name]) ? prev[name] : [];
+      const updatedValues = currentValues.includes(value)
+        ? currentValues.filter((item) => item !== value)
+        : [...currentValues, value];
+      return {
+        ...prev,
         [name]: updatedValues,
       };
     });
@@ -92,13 +106,27 @@ const FilterExperience = ({ currentExperience, onSelect }) => {
 
   const handleInputChange = (e) => {
     let { name, value } = e.target;
-
+    const validExperiences = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+    console.log(value, validExperiences.includes(value));
     const idsToRemove = [];
 
-    if (name === 'experienceMin' || name === 'experienceMax') {
+    if (name === 'experience_from' || name === 'experience_to') {
+      if (value.startsWith('-') || value.startsWith('+')) {
+        value = value.slice(1);
+      }
+      if (value.endsWith('-') || value.endsWith('+')) {
+        value = value.slice(0, -1);
+      }
+      if (
+        !validExperiences.includes(Number(value)) ||
+        value.includes('-') ||
+        value.includes('+')
+      ) {
+        value = '';
+      }
       idsToRemove.push(
         'experience',
-        name === 'experienceMin' ? 'experienceMin' : 'experienceMax'
+        name === 'experience_from' ? 'experience_from' : 'experience_to'
       );
     } else {
       idsToRemove.push(name);
@@ -122,34 +150,35 @@ const FilterExperience = ({ currentExperience, onSelect }) => {
     let newErrors = [];
 
     if (!disabledExperience) {
-      if (formData.experienceMin.trim() !== '') {
+      if (String(formData.experience_from).trim() !== '') {
         if (
-          parseInt(formData.experienceMin) < 1 ||
-          parseInt(formData.experienceMin) > 5
+          parseInt(formData.experience_from) < 1 ||
+          parseInt(formData.experience_from) > 5
         ) {
           newErrors.push({
-            id: 'experienceMin',
+            id: 'experience_from',
             text: errorExperienceRange(1, 5, '"от"'),
           });
         }
       }
-      if (formData.experienceMax.trim() !== '') {
+      if (String(formData.experience_to).trim() !== '') {
         if (
-          parseInt(formData.experienceMax) < 1 ||
-          parseInt(formData.experienceMax) > 10
+          parseInt(formData.experience_to) < 1 ||
+          parseInt(formData.experience_to) > 10
         ) {
           newErrors.push({
-            id: 'experienceMax',
+            id: 'experience_to',
             text: errorExperienceRange(1, 10, '"до"'),
           });
         }
       }
       if (
-        formData.experienceMin.trim() !== '' &&
-        formData.experienceMax.trim() !== ''
+        String(formData.experience_from).trim() !== '' &&
+        String(formData.experience_to).trim() !== ''
       ) {
         if (
-          parseInt(formData.experienceMax) - parseInt(formData.experienceMin) <
+          parseInt(formData.experience_to) -
+            parseInt(formData.experience_from) <
           0
         ) {
           newErrors.push({
@@ -159,20 +188,20 @@ const FilterExperience = ({ currentExperience, onSelect }) => {
         }
       }
       if (
-        formData.experienceMin !== '' &&
-        !regexSalary.test(formData.experienceMin)
+        formData.experience_from !== '' &&
+        !regexSalary.test(formData.experience_from)
       ) {
         newErrors.push({
-          id: 'experienceMin',
+          id: 'experience_from',
           text: errorSymbol + ' в поле "от"',
         });
       }
       if (
-        formData.experienceMax !== '' &&
-        !regexSalary.test(formData.experienceMax)
+        formData.experience_to !== '' &&
+        !regexSalary.test(formData.experience_to)
       ) {
         newErrors.push({
-          id: 'experienceMax',
+          id: 'experience_to',
           text: errorSymbol + ' в поле "до"',
         });
       }
@@ -192,6 +221,7 @@ const FilterExperience = ({ currentExperience, onSelect }) => {
   useEffect(() => {
     validateForm();
     onSelect(formData);
+    console.log(formData);
   }, [formData]);
 
   return (
@@ -199,44 +229,46 @@ const FilterExperience = ({ currentExperience, onSelect }) => {
       <div className={styles.inputWrapper}>
         <div className={styles.box}>
           <FormInput
-            // limit="от"
+            limit="от, лет"
             id="experience"
             type="number"
-            inputName="experienceMin"
-            placeholder="от, лет"
-            value={formData.experienceMin}
+            inputName="experience_from"
+            // placeholder="от, лет"
+            value={formData.experience_from}
             disabled={disabledExperience}
             onChange={handleInputChange}
+            forFilter={true}
             min={1}
             max={5}
             className={
-              getErrorClass('experience') || getErrorClass('experienceMin')
+              getErrorClass('experience') || getErrorClass('experience_from')
             }
           />
           <FormInput
-            // limit="до"
+            limit="до, лет"
             id="experience"
             type="number"
-            inputName="experienceMax"
-            placeholder="до, лет"
+            inputName="experience_to"
+            // placeholder="до, лет"
             min={1}
             max={10}
-            value={formData.experienceMax}
+            forFilter={true}
+            value={formData.experience_to}
             disabled={disabledExperience}
             onChange={handleInputChange}
             className={
-              getErrorClass('experience') || getErrorClass('experienceMax')
+              getErrorClass('experience') || getErrorClass('experience_to')
             }
           />
         </div>
-        {errors.find((error) => error.id === 'experienceMin') && (
+        {errors.find((error) => error.id === 'experience_from') && (
           <ErrorMessage
-            text={errors.find((error) => error.id === 'experienceMin').text}
+            text={errors.find((error) => error.id === 'experience_from').text}
           />
         )}
-        {errors.find((error) => error.id === 'experienceMax') && (
+        {errors.find((error) => error.id === 'experience_to') && (
           <ErrorMessage
-            text={errors.find((error) => error.id === 'experienceMax').text}
+            text={errors.find((error) => error.id === 'experience_to').text}
           />
         )}
         {errors.find((error) => error.id === 'experience') && (
@@ -247,11 +279,12 @@ const FilterExperience = ({ currentExperience, onSelect }) => {
       </div>
       <FormCheckbox
         array={['Без опыта']}
-        nameCheckbox="noExperience"
+        nameCheckbox="no_experience"
         id="experience"
-        onChange={(value) => handleCheckboxChange('noExperience', value)}
-        selectedValues={formData.noExperience}
+        onChange={(value) => handleCheckboxChange('no_experience', value)}
+        selectedValues={checkboxValue.no_experience}
       />
+      
     </div>
   );
 };

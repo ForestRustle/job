@@ -1,6 +1,7 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { useUnformateTaxNumber } from '@/hooks/useUnformateTaxNumber';
 import { path } from './path';
+import { validateTokenSecurityBeforeSet } from '@/auth/TokenSecurity';
 
 export const postApplicantData = createAsyncThunk(
   'autorizationAndRegistration/postApplicantData',
@@ -39,7 +40,7 @@ export const postEmployerData = createAsyncThunk(
   async (data, thunkAPI) => {
     try {
       const unformattedTaxNumber = useUnformateTaxNumber(data.tux_number);
-      
+
       const response = await fetch(`${path}/registration/employer/`, {
         method: 'POST',
         headers: {
@@ -156,9 +157,13 @@ export const postAutorizationData = createAsyncThunk(
       }
 
       const responseAutorizationData = await response.json();
-      document.cookie = `access_token=${responseAutorizationData.access}; path=/; secure; samesite=strict; max-age=432000`; // 5 дней
-      document.cookie = `refresh_token=${responseAutorizationData.refresh}; path=/; secure; samesite=strict; max-age=86400`; // 1 день
-      
+      if (validateTokenSecurityBeforeSet(responseAutorizationData.access)) {
+        document.cookie = `access_token=${responseAutorizationData.access}; path=/; secure; samesite=strict; max-age=86400`; // 1 дней
+      }
+      if (validateTokenSecurityBeforeSet(responseAutorizationData.refresh)) {
+        document.cookie = `refresh_token=${responseAutorizationData.refresh}; path=/; secure; samesite=strict; max-age=172800`; // 2 день
+      }
+      console.log(response, responseAutorizationData);
       return responseAutorizationData;
     } catch (error) {
       console.error('Registration error:', error);
@@ -171,7 +176,7 @@ export const postAutorizationRefreshData = createAsyncThunk(
   'autorizationAndRegistration/postAutorizationRefreshData',
   async (autorizationData, thunkAPI) => {
     try {
-      const response = await fetch(`${path}/login/`, {
+      const response = await fetch(`${path}/login/refresh/`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -188,9 +193,10 @@ export const postAutorizationRefreshData = createAsyncThunk(
       }
 
       const responseAutorizationData = await response.json();
-      
-      document.cookie = `access_token=${responseAutorizationData.access}; path=/; secure; samesite=strict; max-age=432000`; // 5 дней
-      document.cookie = `refresh_token=${responseAutorizationData.refresh}; path=/; secure; samesite=strict; max-age=86400`; // 1 день
+      console.log(response, responseAutorizationData);
+      if (validateTokenSecurityBeforeSet(responseAutorizationData.access)) {
+        document.cookie = `access_token=${responseAutorizationData.access}; path=/; secure; samesite=strict; max-age=86400`; // 1 дней
+      }
       return responseAutorizationData;
     } catch (error) {
       console.error('Registration error:', error);

@@ -2,6 +2,7 @@
 import { regexPhone } from '@/regex';
 import styles from './FormInput.module.scss';
 import { useState, useEffect } from 'react';
+import { useSelector } from 'react-redux';
 
 function FormInput({
   value,
@@ -13,7 +14,7 @@ function FormInput({
   pattern,
   size,
   accept,
-  maxLength,
+  forFilter,
   min,
   max,
   placeholder,
@@ -23,9 +24,38 @@ function FormInput({
   className,
   forModalSign,
 }) {
+  const filterData = useSelector((state) => state.filter.filterParams);
+
   const [inputValue, setInputValue] = useState(value || '');
-  const [isClean, setIsClean] = useState(false);
+  const [isClean, setIsClean] = useState(isCleanedInput && Boolean(value));
   const [isFocused, setIsFocused] = useState(false);
+
+  const handleKeyPress = (e) => {
+    if (
+      !/[0-9]/.test(e.key) &&
+      e.key !== 'Backspace' && 
+      e.key !== 'Delete' &&
+      e.key !== 'ArrowLeft' &&
+      e.key !== 'ArrowRight'
+    ) {
+      e.preventDefault();
+    }
+  };
+
+  const handlePaste = (e) => {
+    e.preventDefault();
+    const pastedText = e.clipboardData.getData('text');
+    const numbersOnly = pastedText.replace(/[^0-9]/g, '');
+    const input = e.target;
+    input.value = numbersOnly;
+  };
+
+  const handleInput = (e) => {
+    e.target.value = e.target.value.replace(/[^0-9]/g, '');
+    if (inputProps.onChange) {
+      inputProps.onChange(e);
+    }
+  };
 
   const handleInputChange = (e) => {
     let newValue = e.target.value;
@@ -37,7 +67,6 @@ function FormInput({
         newValue = newValue.replace(/\s{2,}/g, ' ');
       }
     } else {
-      const trimmedValue = newValue.trim();
       if (trimmedValue === '') {
         newValue = newValue.trim();
       }
@@ -45,12 +74,34 @@ function FormInput({
         newValue = newValue.slice(1);
       }
     }
-    if (trimmedValue === '') {
-      newValue = newValue.trim();
+
+    if (type === 'number') {
+      if (newValue.length > 0 && !/[0-9]/.test(newValue[newValue.length - 1])) {
+        newValue = newValue.slice(0, -1);
+      }
+      newValue = newValue.replace(/[^0-9]/g, '');
+      if (newValue.startsWith('-') || newValue.startsWith('+')) {
+        newValue = newValue.slice(1);
+      }
+      if (newValue.endsWith('-') || newValue.endsWith('+')) {
+        newValue = newValue.slice(0, -1);
+      }
+
+      if (inputName.includes('experience')) {
+        const validExperiences = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+        if (!validExperiences.includes(Number(newValue))) {
+          newValue = '';
+        }
+      }
     }
-    if (newValue.startsWith(' ')) {
-      newValue = newValue.slice(1);
+
+    // Обработка для типа textsalary
+    if (type === 'textsalary') {
+      const nums = newValue.replace(/\D/g, '');
+      // Форматирование с пробелами 
+      newValue = nums === '' ? '' : nums.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
     }
+
     if (type === 'text') {
       if (newValue.length > 0) {
         newValue = newValue.replace(/\s{2,}/g, ' ');
@@ -103,7 +154,7 @@ function FormInput({
       onChange({
         target: {
           name: inputName,
-          value: newValue,
+          value: type === 'textsalary' ? newValue.replace(/\s/g, '') : newValue,
         },
       });
     }
@@ -138,6 +189,7 @@ function FormInput({
       e.preventDefault();
     }
   };
+
   const handleKeyDown = (e) => {
     if (e.key === 'Enter') {
       e.preventDefault();
@@ -158,13 +210,13 @@ function FormInput({
   const inputProps = {
     className: isClean
       ? `${styles.input} ${styles.padding} ${className} ${
-          type === 'number' && styles.number_input
+          (type === 'number' || type === 'textsalary') && styles.number_input
         }`
       : `${styles.input} ${className} ${
-          type === 'number' && styles.number_input
+          (type === 'number' || type === 'textsalary') && styles.number_input
         }`,
     id,
-    type: type === 'tel' ? 'tel' : type,
+    type: type === 'tel' ? 'tel' : type === 'textsalary' ? 'text' : type,
     name: inputName,
     max,
     min,
@@ -179,7 +231,34 @@ function FormInput({
     onBlur: handleBlur,
     maxLength: type === 'tel' ? 18 : undefined,
     onKeyDown: handleKeyDown,
+    inputMode: (type === 'number' || type === 'textsalary')
   };
+
+  useEffect(() => {
+    if (disabled && inputName !== 'email' && inputName !== 'tux_number') {
+      setInputValue('');
+    }
+  }, [disabled]);
+
+  useEffect(() => {
+    if (forFilter) {
+      if (
+        inputName === 'experience_to' &&
+        filterData.experience.experience_to === ''
+      ) {
+        setInputValue('');
+      }
+      if (
+        inputName === 'experience_from' &&
+        filterData.experience.experience_from === ''
+      ) {
+        setInputValue('');
+      }
+      if (inputName === 'salary_from' && filterData.salary_from === '') {
+        setInputValue('');
+      }
+    }
+  }, [filterData]);
 
   return (
     <div className={styles.box}>
@@ -187,7 +266,7 @@ function FormInput({
         <label
           htmlFor={id}
           className={
-            disabled
+            disabled && inputValue.length === 0
               ? `${styles.label} ${styles.disabled} ${
                   forModalSign && styles.labelModal
                 }`
@@ -201,9 +280,16 @@ function FormInput({
         <div className={styles.container}>
           <input
             {...inputProps}
-            className={`${inputProps.className} ${styles.inputCustom}  ${
-              forModalSign && styles.inputModal
-            }`}
+            onKeyPress={(type === 'number' || type === 'textsalary') ? handleKeyPress : undefined}
+            onPaste={(type === 'number' || type === 'textsalary') ? handlePaste : undefined}
+            onInput={(type === 'number' || type === 'textsalary') ? handleInput : undefined}
+            inputMode={type === 'number' ? 'numeric' : undefined}
+            pattern={type === 'number' ? '[0-9]*' : undefined}
+            className={`${inputProps.className} ${styles.inputCustom} ${
+              forFilter && inputName.includes('experience') && styles.experience
+            } ${
+              forFilter && filterData.salary_from.length === 0 && styles.salary
+            } ${forModalSign && styles.inputModal}`}
           />
           <span className={styles.customPlaceholder}>{limit}</span>
           {isClean && (
@@ -220,7 +306,12 @@ function FormInput({
         <div className={styles.container}>
           <input
             {...inputProps}
-            className={`${inputProps.className}  ${
+            onKeyPress={(type === 'number' || type === 'textsalary') ? handleKeyPress : undefined}
+            onPaste={(type === 'number' || type === 'textsalary') ? handlePaste : undefined}
+            onInput={(type === 'number' || type === 'textsalary') ? handleInput : undefined}
+            inputMode={type === 'number' ? 'numeric' : undefined}
+            pattern={type === 'number' ? '[0-9]*' : undefined}
+            className={`${inputProps.className} ${
               forModalSign && styles.inputModal
             }`}
           />

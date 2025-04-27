@@ -5,6 +5,9 @@
   display: flex;
   @include flex(column, flex-start, flex-start);
   gap: 8px;
+  @include _screenMobile {
+    font-size: 14px;
+  }
   .button {
     margin-left: 17px;
     @include font(16px, $colorLinkBtn, 400);
@@ -22,6 +25,11 @@
       color: $colorTextUnactive;
       pointer-events: none;
     }
+    @include _screenMobile {
+      @include font(14px, $colorLinkBtn, 400);
+      padding: 0px;
+      margin-left: 0;
+    }
   }
   .cancel_button {
     margin-left: 17px;
@@ -34,6 +42,11 @@
     width: 100%;
     display: flex;
     @include flex(row, flex-start, center);
+
+    @include _screenMobile {
+      flex-direction: column;
+      align-items: flex-start;
+    }
   }
 
   .select__wrapper {
@@ -58,6 +71,9 @@
       border: 0.5px solid $colorInput;
       border-radius: 10px;
       @include font(16px, $colorText, 400);
+      @include _screenMobile {
+        @include font(14px, $colorText, 400);
+      }
       line-height: 30px;
       text-align: left;
       appearance: none;
@@ -123,6 +139,9 @@
   border-radius: 10px;
   box-shadow: -1px 1px 20px 0px $borderBlurActive;
   z-index: 10;
+  @include _screenMobile {
+    padding: 20px 5px;
+  }
   .option {
     padding: 0 16px;
     width: 100%;
@@ -143,6 +162,9 @@
       background-color: $colorCheckboxActive;
       cursor: pointer;
     }
+    @include _screenMobile {
+      @include font(14px, $colorText, 400);
+    }
 
     .deletebtn {
       display: flex;
@@ -160,6 +182,9 @@
       white-space: normal;
       overflow-wrap: break-word;
       word-wrap: break-word;
+      @include _screenMobile {
+        @include font(14px, $colorText, 400);
+      }
     }
   }
 }
@@ -174,4 +199,36 @@
 }
 .errorBorder {
   border-color: $colorInputBorderError !important;
+}
+@media (max-width: 580px) {
+  .addressBlock {
+    max-width: 320px;
+    .address__selectbox {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .button {
+      margin-left: 0;
+    }
+
+    .input__wrap {
+      display: grid;
+      grid-template: 46px 17px / 63px 1fr;
+      grid-column-gap: 16px;
+      grid-row-gap: 8px;
+      .cancel_button {
+        grid-area: 2/1/3/2;
+      }
+      .save_button {
+        grid-area: 2/2/3/3;
+        text-align: left;
+      }
+      > div:nth-child(1) {
+        grid-area: 1/1/2/3;
+        width: 100%;
+      }
+    }
+  }
 }

@@ -16,6 +16,7 @@ import {
   linkHrefResumesFilter,
   linkHrefVacancies,
   linkHrefVacanciesFilter,
+  linkHrefEmployerChatResume,
 } from '@/Links';
 
 const NavForDev = () => {
@@ -29,33 +30,30 @@ const NavForDev = () => {
           <Link href={linkHrefApplicantAccount}>Личный кабинет соискателя</Link>
         </li>
         <li>
-          <Link href={linkHrefApplicantFav}>Favs</Link>
-        </li>
-        <li>
           <Link href={linkHrefApplicantChat}>Chat applicant</Link>
         </li>
         <li>
-          <Link href={linkHrefApplicantAboutEmployersVacancies}>
-            Вакансии из чата
-          </Link>
-        </li>
-        <li>
-          <Link href={linkHrefApplicantAboutEmployer}>O компании из чата</Link>
-        </li>
-
-        <li>
           <Link href={linkHrefVacancies}>Поиск вакансий</Link>
         </li>
-
         <li>
           <Link href={linkHrefVacanciesFilter}>Фильтр вакансий</Link>
+        </li>
+        <li>
+          <Link href={linkHrefApplicantFav}>Favs</Link>
+        </li>
+        <li>
+          <Link href={linkHrefApplicantAboutEmployer}>O компании</Link>
+        </li>
+        <li>
+          <Link href={linkHrefApplicantAboutEmployersVacancies}>
+            Вакансии конкретной компании
+          </Link>
         </li>
       </ol>
       <ol>
         <li>
           <Link href={linkHrefCreateVacancy}>Создать вакансию</Link>
         </li>
-
         <li>
           <Link href={linkHrefEmployerAccount}>
             Личный кабинет работодателя
@@ -64,20 +62,20 @@ const NavForDev = () => {
         <li>
           <Link href={linkHrefEmployerChat}>Chat employer</Link>
         </li>
-
         <li>
           <Link href={linkHrefResumes}>Поиск резюме</Link>
         </li>
-
         <li>
           <Link href={linkHrefResumesFilter}>Фильтр резюме</Link>
         </li>
         <li>
           <Link href={linkHrefAccountVacancy}>Вакансия в аккаунте</Link>
         </li>
-
         <li>
           <Link href={linkHrefEditVacancy}>Редактирование вакансии</Link>
+        </li>
+        <li>
+          <Link href={linkHrefEmployerChatResume}>Резюме из чата</Link>
         </li>
       </ol>
     </nav>

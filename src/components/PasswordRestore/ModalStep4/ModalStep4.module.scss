@@ -1,5 +1,5 @@
-@import "@/template";
-@import "@/variables";
+@import '@/template';
+@import '@/variables';
 
 .secondary_button {
   margin-top: 4px;
@@ -9,6 +9,10 @@
   border: none;
   text-decoration: underline;
   background-color: transparent;
+  @include _screenMobile {
+    font-size: 18px;
+    line-height: 21.6px;
+  }
   &:hover {
     color: $colorLinkBtnHover;
     cursor: pointer;

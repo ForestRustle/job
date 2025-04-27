@@ -1,45 +1,62 @@
 import { useCookie } from '@/hooks/useCookie';
 import { useCookieExpirationTime } from '@/hooks/useCookieExpirationTime';
-import { useDispatch } from 'react-redux';
-import { useRef, useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { useRef, useEffect, useState } from 'react';
+import { postAutorizationRefreshData } from '@/store/API/autorizationAndRegistrationSlice';
 
 const TokenRefresh = () => {
-  const ACCESS_TOKEN = useCookie('access_token');
-  const REFRESH_TOKEN = useCookie('refresh_token');
-  const ACCESS_TOKEN_TIME = useCookieExpirationTime('access_token');
-  const REFRESH_TOKEN_TIME = useCookieExpirationTime('refresh_token');
-  
   const dispatch = useDispatch();
   const refreshTimerRef = useRef(null);
+  const [refreshToken, setResreshToken] = useState(useCookie('refresh_token'));
+  const [accessToken, setAccessToken] = useState(useCookie('access_token'));
+  const [accessTokenExpiration, setAccessTokenExpiration] = useState(
+    useCookieExpirationTime('access_token')
+  );
+  const keys = useSelector((state) => {
+    return state.autorizationAndRegistration.keys;
+  });
+  useEffect(() => {
+    setResreshToken(useCookie('refresh_token'));
+    setAccessToken(useCookie('access_token'));
+    setAccessTokenExpiration(useCookieExpirationTime('access_token'));
+  }, [keys]);
+
   const refreshTokens = async () => {
     try {
-      if (REFRESH_TOKEN) {
+      if (refreshToken) {
         await dispatch(
           postAutorizationRefreshData({
-            refresh: REFRESH_TOKEN,
+            refresh: refreshToken,
           })
-        );
+        ).unwrap();
       }
     } catch (error) {
       console.error('Token refresh failed:', error);
     }
   };
+
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
     const setupRefreshTimer = () => {
-      if (!ACCESS_TOKEN || !REFRESH_TOKEN) {
+      if (!accessToken || !refreshToken) {
         return;
       }
 
-      //очистка таймера
       if (refreshTimerRef.current) {
         clearTimeout(refreshTimerRef.current);
       }
+      // console.log(accessTokenExpiration.getTime() - Date.now() - 8639400000);
+      // console.log(
+      //   accessTokenExpiration.getTime() - Date.now(),
+      //   accessTokenExpiration,
+      //   new Date()
+      // );
 
-      const timeUntilRefresh = ACCESS_TOKEN_TIME
-        ? new Date(ACCESS_TOKEN_TIME).getTime() - Date.now() - 10 * 60 * 1000
-        : 4.5 * 24 * 60 * 60 * 1000; // 4.5 дня
+      const timeUntilRefresh = accessTokenExpiration
+        ? accessTokenExpiration.getTime() - Date.now() - 300000 //8639400000
+        : 3000;
+
       if (timeUntilRefresh > 0) {
         refreshTimerRef.current = setTimeout(refreshTokens, timeUntilRefresh);
       } else {
@@ -49,15 +66,17 @@ const TokenRefresh = () => {
 
     setupRefreshTimer();
 
+    const intervalId = setInterval(setupRefreshTimer, 60000);
+
     return () => {
       if (refreshTimerRef.current) {
         clearTimeout(refreshTimerRef.current);
       }
+      clearInterval(intervalId);
     };
-  }, [ACCESS_TOKEN, REFRESH_TOKEN, ACCESS_TOKEN_TIME]);
+  }, [accessToken, refreshToken, accessTokenExpiration]);
 
   return null;
 };
 
 export default TokenRefresh;
-// импортирован в провайдер redux

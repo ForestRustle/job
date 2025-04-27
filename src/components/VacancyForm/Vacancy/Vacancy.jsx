@@ -1,32 +1,34 @@
+'use client';
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useEffect } from 'react';
 import FormButton from '@/components/UI/Form/FormButton/FormButton';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 import styles from './Vacancy.module.scss';
-import { regexLetterNumberSymbol, regexProfessionEducationWork } from '@/regex';
+import { regexLetterNumberSymbol } from '@/regex';
 import { errorMaxSymbols, errorMinSymbols, errorSymbol } from '@/error';
+import { updateVacancyKey } from '@/store/API/vacanciesSlice';
 import {
-  getVacancyForEmployer,
-  updateVacancyKey,
-} from '@/store/API/vacanciesSlice';
+  useDivideIntoInputText,
+  useDivideIntoParagraphs,
+} from '@/hooks/useDivideIntoParagraphs';
 
 const Vacancy = ({ id_vacancy }) => {
   const dispatch = useDispatch();
-  // useEffect(() => {
-  //   dispatch(getVacancyForEmployer(id_vacancy));
-  // }, [dispatch]);
-  // const vacancyData = useSelector((state) => state.vacancyData.page1);
+
   const vacancyData = useSelector((state) => state.vacancies.vacancy);
   const [errors, setErrors] = useState([]);
   // Локальное состояние для полей ввода
   const [formData, setFormData] = useState({
     id: vacancyData.id || null,
-    description: vacancyData.description || '',
-    qualification_requirements: vacancyData.qualification_requirements || '',
-    responsibilities: vacancyData.responsibilities || '',
-    conditions: vacancyData.conditions || '',
+    description: useDivideIntoInputText(vacancyData.description) || '',
+    qualification_requirements:
+      useDivideIntoInputText(vacancyData.qualification_requirements) || '',
+    responsibilities:
+      useDivideIntoInputText(vacancyData.responsibilities) || '',
+    conditions: useDivideIntoInputText(vacancyData.conditions) || '',
   });
+  console.log(formData.description);
 
   const handleKeyDown = (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {
@@ -108,25 +110,32 @@ const Vacancy = ({ id_vacancy }) => {
     }
 
     const isValid = validateForm();
+    console.log(formData.description);
 
     if (isValid) {
       dispatch(
-        updateVacancyKey({ key: 'description', data: formData.description })
+        updateVacancyKey({
+          key: 'description',
+          data: useDivideIntoParagraphs(formData.description),
+        })
       );
       dispatch(
         updateVacancyKey({
           key: 'qualification_requirements',
-          data: formData.qualification_requirements,
+          data: useDivideIntoParagraphs(formData.qualification_requirements),
         })
       );
       dispatch(
         updateVacancyKey({
           key: 'responsibilities',
-          data: formData.responsibilities,
+          data: useDivideIntoParagraphs(formData.responsibilities),
         })
       );
       dispatch(
-        updateVacancyKey({ key: 'conditions', data: formData.conditions })
+        updateVacancyKey({
+          key: 'conditions',
+          data: useDivideIntoParagraphs(formData.conditions),
+        })
       );
     }
     return isValid;

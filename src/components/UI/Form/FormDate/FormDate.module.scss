@@ -8,6 +8,10 @@
     margin-bottom: 12px;
     line-height: 19.2px;
     @include font(16px, $colorText, 400);
+    @include _screenMobile {
+      @include font(14px, $colorText, 400);
+      line-height: 16.8px;
+    }
   }
   .dateInputContainer {
     display: flex;
@@ -15,6 +19,7 @@
     align-items: center;
     position: relative;
     .dateInput {
+      max-height: 46px;
       display: flex;
       @include flex(column, center, center);
       padding: 13.5px 16px;
@@ -24,6 +29,11 @@
       @include font(16px, $colorText, 400);
       text-align: center;
       line-height: 19.2px;
+      @include _screenMobile {
+        max-height: 46px;
+        @include font(14px, $colorText, 400);
+        padding: 16px;
+      }
       &:focus {
         outline: none;
         border: 0.5px solid $colorInputBorderActive;
@@ -36,6 +46,10 @@
       &::placeholder {
         @include font(16px, $colorTextUnactive, 400);
         line-height: 19.2px;
+        @include _screenMobile {
+          @include font(14px, $colorTextUnactive, 400);
+          line-height: 16.8px;
+        }
       }
       -moz-appearance: textfield;
       &::-webkit-outer-spin-button,
@@ -47,12 +61,23 @@
   }
   .day {
     width: 56px;
+    @include _screenMobile {
+      width: 52px;
+      height: 46px;
+    }
   }
   .month {
     width: 61px;
+    @include _screenMobile {
+      width: 52px;
+      height: 46px;
+    }
   }
   .year {
     width: 68px;
+    @include _screenMobile {
+      height: 46px;
+    }
   }
 
   .calendarBtn {

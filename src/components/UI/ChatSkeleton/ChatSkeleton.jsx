@@ -13,8 +13,8 @@ const ChatSkeleton = () => {
       <div className={styles.card__logo}></div>
       <div className={styles.card__data}>
          <div className={styles.card__data__title}>
-            <div className={styles.card__data__left}></div>
-            <div className={styles.card__data__right}></div>
+            <div className={styles.card__data__title__left}></div>
+            <div className={styles.card__data__title__right}></div>
          </div>
          <div className={styles.card__data__content}></div>
          <div className={styles.card__data__footer}></div>

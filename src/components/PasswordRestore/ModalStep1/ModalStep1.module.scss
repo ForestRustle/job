@@ -1,5 +1,5 @@
-@import "@/template";
-@import "@/variables";
+@import '@/template';
+@import '@/variables';
 
 .modal_content {
   height: 100%;
@@ -27,5 +27,29 @@
     @include font(20px, $colorText, 400);
     line-height: 24px;
     text-align: center;
+  }
+}
+.link {
+  margin: 0 auto;
+  margin-top: 24px;
+  @include font(20px, $colorLinkBtn, 400);
+  line-height: 24px;
+  text-align: center;
+  border: none;
+  text-decoration: underline;
+  background-color: transparent;
+  @include _screenMobile {
+    margin-top: 10px;
+    font-size: 18px;
+    line-height: 21.6px;
+    text-decoration: underline;
+  }
+  &:hover {
+    color: $colorLinkBtnHover;
+    cursor: pointer;
+  }
+  &:active {
+    color: $colorLinkBtnActive;
+    cursor: pointer;
   }
 }

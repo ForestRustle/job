@@ -59,28 +59,28 @@ function Period({
 
   const handleStartMonthChange = (selectedValue) => {
     setSelectedStartMonth(selectedValue);
-    if (periodErrors.startMonth) {
+    if (periodErrors.start_month) {
       setPeriodErrors((prev) => ({ ...prev, start_month: false }));
     }
   };
 
   const handleStartYearChange = (selectedValue) => {
     setSelectedStartYear(selectedValue);
-    if (periodErrors.startYear) {
+    if (periodErrors.start_year) {
       setPeriodErrors((prev) => ({ ...prev, start_year: false }));
     }
   };
 
   const handleEndMonthChange = (selectedValue) => {
     setSelectedEndMonth(selectedValue);
-    if (periodErrors.endMonth) {
+    if (periodErrors.end_month) {
       setPeriodErrors((prev) => ({ ...prev, end_month: false }));
     }
   };
 
   const handleEndYearChange = (selectedValue) => {
     setSelectedEndYear(selectedValue);
-    if (periodErrors.endYear) {
+    if (periodErrors.end_year) {
       setPeriodErrors((prev) => ({ ...prev, end_year: false }));
     }
   };
@@ -129,6 +129,7 @@ function Period({
   return (
     <div className={styles.container}>
       <div className={styles.wrap}>
+        <span className={styles.labelMobile}>с</span>
         <FormSelect
           label="Месяц"
           array={months}
@@ -137,9 +138,9 @@ function Period({
           isNumber={true}
           value={selectedStartMonth}
           // className={`${
-          //   periodErrors.startMonth === 'startMonth' ? className : null
+          //   periodErrors.start_month === 'startMonth' ? className : null
           // }`}
-          className={`${periodErrors.startMonth ? styles.errorInput : ''}`}
+          className={`${periodErrors.start_month ? styles.errorInput : ''}`}
         />
         <FormSelect
           label="Год"
@@ -148,11 +149,12 @@ function Period({
           onChange={handleStartYearChange}
           value={selectedStartYear}
           // className={className}
-          className={`${periodErrors.startYear ? styles.errorInput : ''}`}
+          className={`${periodErrors.start_year ? styles.errorInput : ''}`}
         />
       </div>
-      <div> &#8212;</div>
+      <div className={`${styles.dash}`}> &#8212;</div>
       <div className={styles.wrap}>
+        <span className={styles.labelMobile}>по</span>
         <FormSelect
           label="Месяц"
           array={months}
@@ -161,7 +163,7 @@ function Period({
           value={selectedEndMonth}
           isNumber={true}
           // className={className}
-          className={`${periodErrors.endMonth ? styles.errorInput : ''}`}
+          className={`${periodErrors.end_month ? styles.errorInput : ''}`}
         />
         <FormSelect
           label="Год"
@@ -169,8 +171,7 @@ function Period({
           disabled={disabled || disabledTime}
           onChange={handleEndYearChange}
           value={selectedEndYear}
-          // className={className}
-          className={`${periodErrors.endYear ? styles.errorInput : ''}`}
+          className={`${periodErrors.end_year ? styles.errorInput : ''}`}
         />
       </div>
     </div>

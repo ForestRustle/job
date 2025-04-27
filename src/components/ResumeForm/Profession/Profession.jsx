@@ -20,6 +20,7 @@ import {
 } from '@/store/API/resumeSlice';
 import { useUserId } from '@/hooks/useUserId';
 import { setDay, setMonth, setYear } from '@/store/calendarSlice';
+import { formatNumWithSpaces } from '@/helpers/formatNumberInput';
 
 const Profession = () => {
   const userData = useSelector((state) => {
@@ -27,13 +28,14 @@ const Profession = () => {
   });
   const dispatch = useDispatch();
 
-  useEffect(() => {
-    if (userData.user.email === 'milana.mir74@internet.ru') {
-      const id_resume = 28;
-      dispatch(getResumeDetailById(id_resume));
-    }
-    dispatch(getApplicantData(useUserId('access_token')));
-  }, [dispatch]);
+  // useEffect(() => {
+  //   if (userData.resume_ids) {
+  //     userData.resume_ids.forEach((id_resume, index) => {
+  //       dispatch(getResumeDetailById(id_resume));
+  //     });
+  //   }
+  //   dispatch(getApplicantData(useUserId('access_token')));
+  // }, [dispatch]);
   const resumeStoreData = useSelector((state) => state.resume.resume);
   useEffect(() => {
     if (resumeStoreData.birth_date !== null) {
@@ -64,7 +66,9 @@ const Profession = () => {
   const [formData, setFormData] = useState({
     id: resumeStoreData.id || null,
     job_title: resumeStoreData.job_title || null,
-    salary: resumeStoreData.salary || null,
+    salary: resumeStoreData.salary 
+      ? resumeStoreData.salary.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
+      : null,
     schedule: resumeStoreData.schedule || [],
     work_format: resumeStoreData.work_format || [],
   });
@@ -84,7 +88,10 @@ const Profession = () => {
       }
     }
     if (name === 'salary') {
-      updatedValue = value.trim();
+      // Удаляем все пробелы для хранения числового значения
+      const numericValue = value.replace(/\s/g, '');
+      // Форматируем с пробелами для отображения
+      updatedValue = formatNumWithSpaces(numericValue);
     }
     setFormData((prevFormData) => ({
       ...prevFormData,
@@ -138,30 +145,18 @@ const Profession = () => {
       });
     }
     // зарплата
-    if (formData.salary !== null) {
-      if (formData.salary !== '') {
-        if (!regexSalary.test(formData.salary)) {
-          newErrors.push({
-            id: 'salary',
-            text: errorSymbol,
-          });
-        }
-        if (
-          parseInt(formData.salary) > 2147483647 ||
-          formData.salary.length > 10
-        ) {
-          newErrors.push({
-            id: 'salary',
-            text: errorMaxSymbols(10),
-          });
+       if (formData.salary) {
+        const salaryWithoutSpaces = formData.salary.replace(/\s/g, '');
+        if (!regexSalary.test(salaryWithoutSpaces)) {
+          newErrors.push({ id: 'salary', text: errorSymbol });
+        } else if (parseInt(salaryWithoutSpaces) > 2147483647) {
+          newErrors.push({ id: 'salary', text: errorMaxSymbols(10) });
         }
       }
-    }
-
-    setErrors(newErrors);
-
-    return newErrors.length === 0;
-  };
+    
+      setErrors(newErrors);
+      return newErrors.length === 0;
+    };
 
   const handleNext = (e) => {
     if (e && e.preventDefault) {
@@ -169,12 +164,13 @@ const Profession = () => {
     }
     const isValid = validateForm();
     if (isValid) {
+      // Удаляем пробелы из salary перед сохранением
+      const salaryWithoutSpaces = formData.salary ? formData.salary.replace(/\s/g, '') : null;
+      
       dispatch(updateResumeKey({ key: 'job_title', data: formData.job_title }));
-      dispatch(updateResumeKey({ key: 'salary', data: formData.salary }));
+      dispatch(updateResumeKey({ key: 'salary', data: salaryWithoutSpaces }));
       dispatch(updateResumeKey({ key: 'schedule', data: formData.schedule }));
-      dispatch(
-        updateResumeKey({ key: 'work_format', data: formData.work_format })
-      );
+      dispatch(updateResumeKey({ key: 'work_format', data: formData.work_format }));
     }
     return isValid;
   };
@@ -208,22 +204,20 @@ const Profession = () => {
         </div>
         <div className={styles.inputWrapper}>
           <FormInput
-            limit="от"
-            id="salary"
-            label="Заработная плата"
-            type="number"
-            pattern={regexSalary}
+            type="textsalary"
             inputName="salary"
             value={formData.salary}
+            pattern={regexSalary}
             onChange={handleInputChange}
+            label="Заработная плата"
+            placeholder="Введите сумму"
             className={getErrorClass('salary')}
           />
-          {errors.find((error) => error.id === 'salary') && (
-            <ErrorMessage
-              text={errors.find((error) => error.id === 'salary').text}
-            />
+          {errors.find(e => e.id === 'salary') && (
+            <ErrorMessage text={errors.find(e => e.id === 'salary').text} />
           )}
         </div>
+
         <div className={styles.checkbox}>
           <FormCheckbox
             label="График работы"

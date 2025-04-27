@@ -1,79 +1,113 @@
 'use client';
-import Link from 'next/link';
-import { useState, useRef, useEffect } from 'react';
-import { useSelector, useDispatch } from 'react-redux';
-import usePreventScroll from '../../hooks/usePreventScroll';
-import FormAddress from '../UI/Form/FormAddress/FormAddress';
-import FormInput from '../UI/Form/FormInput/FormInput';
-import FormAvatar from '../UI/Form/FormAvatar/FormAvatar';
-import styles from './ModalFillCompanyInfo.module.scss';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
-import { updatePage } from '@/store/vacancyDataSlice';
-import FormText from '../UI/Form/FormText/FormText';
 import {
-  regexEmail,
-  regexTaxNum,
-  regexPhone,
-  regexUrl,
-  regexProfessionEducationWork,
-  regexLetterNumberSymbol,
-} from '@/regex';
-import {
+  errorEmailFormat,
   errorEmpty,
   errorMaxSymbols,
   errorMinSymbols,
+  errorPhoneFormat,
   errorSymbol,
   errorTaxNumberFormat,
-  errorPhoneFormat,
   errorUrlFormat,
-  errorEmailFormat,
 } from '@/error';
+import { useUserId } from '@/hooks/useUserId';
+import {
+  regexEmail,
+  regexPhone,
+  regexProfessionEducationWork,
+  regexTaxNum,
+  regexUrl,
+} from '@/regex';
 import {
   getEmployerData,
   patchEmployerData,
   updateAccountUser,
-  patchEmployerLogo,
 } from '@/store/API/accountUserSlice';
-import { useUserId } from '@/hooks/useUserId';
+import Link from 'next/link';
+import { useEffect, useRef, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import usePreventScroll from '../../hooks/usePreventScroll';
+import FormAddress from '../UI/Form/FormAddress/FormAddress';
+import FormAvatar from '../UI/Form/FormAvatar/FormAvatar';
+import FormInput from '../UI/Form/FormInput/FormInput';
+import FormText from '../UI/Form/FormText/FormText';
+import styles from './ModalFillCompanyInfo.module.scss';
 
 const ModalFillCompanyInfo = ({ open, handleNext }) => {
   usePreventScroll(open);
   const dispatch = useDispatch();
 
   const accountUserData = useSelector((state) => state.accountUser.employer);
+
+  const token = useUserId('access_token');
+
+
   useEffect(() => {
+    console.log('Account data:', accountUserData);
     dispatch(getEmployerData(useUserId('access_token')));
   }, [dispatch]);
 
+
+  // const [formData, setFormData] = useState({
+  //   company_name: accountUserData.company_name || null,
+  //   tux_number: accountUserData.tux_number || null,
+  //   logo: accountUserData.logo || null,
+  //   legal_address: accountUserData.legal_address || null,
+  //   url: accountUserData.url || null,
+  //   description: accountUserData.description || '',
+  //   user: {
+  //     email: accountUserData.user.email || null,
+  //     phone: accountUserData.user.phone || null,
+  //   },
+  // });
+
+
   const [formData, setFormData] = useState({
-    company_name: accountUserData.company_name || null,
-    tux_number: accountUserData.tux_number || null,
+    company_name: accountUserData.company_name || '',
+    tux_number: accountUserData.tux_number || '',
     logo: accountUserData.logo || null,
-    legal_address: accountUserData.legal_address || null,
-    url: accountUserData.url || null,
-    description: accountUserData.description || null,
+    legal_address: accountUserData.legal_address || '',
+    url: accountUserData.url || '',
+    description: accountUserData.description || '',
     user: {
-      email: accountUserData.user.email || null,
-      phone: accountUserData.user.phone || null,
+      email: accountUserData.user.email || '',
+      phone: accountUserData.user.phone || '',
     },
   });
 
+  // useEffect(() => {
+  //   if (accountUserData || formData.user.email === '') {
+  //     setFormData({
+  //       company_name: accountUserData.company_name,
+  //       tux_number: accountUserData.tux_number,
+  //       logo: accountUserData.logo,
+  //       legal_address: accountUserData.legal_address,
+  //       url: accountUserData.url,
+  //       description: accountUserData.description,
+  //       user: {
+  //         email: accountUserData.user.email,
+  //         phone: accountUserData.user.phone,
+  //       },
+  //     });
+  //   }
+  // }, [accountUserData, formData.user.email]);
+  
   useEffect(() => {
-    if (accountUserData || formData.user.email === '') {
+    if (accountUserData && accountUserData.user) {
       setFormData({
-        company_name: accountUserData.company_name,
-        tux_number: accountUserData.tux_number,
-        logo: accountUserData.logo,
-        legal_address: accountUserData.legal_address,
-        url: accountUserData.url,
-        description: accountUserData.description,
+        company_name: accountUserData.company_name || '',
+        tux_number: accountUserData.tux_number || '',
+        logo: accountUserData.logo || null,
+        legal_address: accountUserData.legal_address || '',
+        url: accountUserData.url || '',
+        description: accountUserData.description || '',
         user: {
-          email: accountUserData.user.email,
-          phone: accountUserData.user.phone,
+          email: accountUserData.user.email || '',
+          phone: accountUserData.user.phone || '',
         },
       });
     }
-  }, [accountUserData, formData.user.email]);
+  }, [accountUserData]);
 
   const [showErrors, setShowErrors] = useState(false);
   const [errors, setErrors] = useState({
@@ -214,35 +248,59 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
     return Object.values(newErrors).some((error) => error !== '');
   };
 
+  // const handleFormSubmit = (e) => {
+  //   e.preventDefault();
+  //   setShowErrors(true);
+  //   if (validateForm()) {
+  //     return;
+  //   } else {
+  //     dispatch(
+  //       patchEmployerData({
+  //         user_id: useUserId('access_token'),
+  //         data: formData,
+  //         logo: formData.logo,
+  //       })
+  //     );
+  //     // if (typeof formData.logo === 'object') {
+  //     //   dispatch(
+  //     //     patchEmployerLogo({
+  //     //       user_id: useUserId('access_token'),
+  //     //       data: formData.logo,
+  //     //     })
+  //     //   );
+  //     // }
+  //     dispatch(
+  //       updateAccountUser({
+  //         user: 'employer',
+  //         data: formData,
+  //       })
+  //     );
+  //   }
+
+  //   handleNext();
+  // };
+
+
   const handleFormSubmit = (e) => {
     e.preventDefault();
+    const hasErrors = validateForm();
     setShowErrors(true);
-    if (validateForm()) {
+    if (hasErrors) {
       return;
-    } else {
-      dispatch(
-        patchEmployerData({
-          user_id: useUserId('access_token'),
-          data: formData,
-          logo: formData.logo,
-        })
-      );
-      // if (typeof formData.logo === 'object') {
-      //   dispatch(
-      //     patchEmployerLogo({
-      //       user_id: useUserId('access_token'),
-      //       data: formData.logo,
-      //     })
-      //   );
-      // }
-      dispatch(
-        updateAccountUser({
-          user: 'employer',
-          data: formData,
-        })
-      );
     }
-
+    dispatch(
+      patchEmployerData({
+        user_id: useUserId('access_token'),
+        data: formData,
+        logo: formData.logo,
+      })
+    );
+    dispatch(
+      updateAccountUser({
+        user: 'employer',
+        data: formData,
+      })
+    );
     handleNext();
   };
 
@@ -260,7 +318,23 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
           className={styles.formModal}
           noValidate
         >
+          <div className={styles.infoContainer}>
+            <Link href="/" passHref>
+              <img src="/images/chats/back.svg" alt="back" />
+            </Link>
+            <h1 className={styles.infoTitle}>Информация о компании</h1>
+          </div>
           <div className={styles.formContainer}>
+            <div className={styles.logoContainer}>
+              <FormAvatar
+                id="applicantPhoto"
+                nameFile="applicantPhoto"
+                accept=".jpg, .jpeg, .png, .bmp"
+                onImageChange={handleLogoChange}
+                employerAvatar={true}
+                storeImage={formData.logo}
+              />
+            </div>
             <div className={styles.formFields}>
               <div className={styles.formGroup}>
                 <FormInput
@@ -421,20 +495,10 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
                 )}
               </div>
             </div>
-            <div className={styles.logoContainer}>
-              <FormAvatar
-                id="applicantPhoto"
-                nameFile="applicantPhoto"
-                accept=".jpg, .jpeg, .png, .bmp"
-                onImageChange={handleLogoChange}
-                employerAvatar={true}
-                storeImage={formData.logo}
-              />
-            </div>
           </div>
 
           <div className={styles.formActions}>
-            <Link href="/" passHref>
+            <Link href="/" className={styles.backButtonBox} passHref>
               <button type="button" className={styles.backButton}>
                 Назад
               </button>

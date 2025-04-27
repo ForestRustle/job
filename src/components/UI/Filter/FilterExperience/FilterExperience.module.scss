@@ -32,3 +32,19 @@
 .errorInput {
   border-color: $colorInputBorderError !important;
 }
+@media screen and (max-width: 580px) {
+  .experience {
+    box-shadow: none;
+    padding: 0;
+    .inputWrapper {
+      .box {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 12px;
+        > div {
+          max-width: 154px;
+        }
+      }
+    }
+  }
+}

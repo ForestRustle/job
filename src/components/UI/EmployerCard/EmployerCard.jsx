@@ -3,75 +3,83 @@
 import React, { useEffect, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import styles from "./EmployerCard.module.scss";
-import { setCurrentId, setCurrentIndex, setIsRender } from "@/store/favPageSlice";
+import { setCurrentId, setIsRender } from "@/store/favPageSlice";
 import {
   deleteVacancyFromApplicantFavorite,
   postVacancyToApplicantFavorite,
 } from "@/store/API/vacanciesSlice";
-import { getMonthString } from "@/helpers/ageAndMonthCalculaiter";
+import {
+  getMonthString,
+  getYearString,
+} from "@/helpers/ageAndMonthCalculaiter";
+import { formatNumWithSpaces } from "@/helpers/formatNumberInput";
 
 const EmployerCard = (props) => {
   const dispatch = useDispatch();
-  const currentCardIndex = useSelector((state) => state.favPage.currentIndex);
-  const isRender = useSelector((state) => state.favPage.isRender);
+  const currentCardId = useSelector((state) => state.favPage.currentId);
+  
+  const data = props.item || {};
+  const id = data.id;
+  const onOptionClick = props.onOptionClick;
 
-  const data = props.item;
-  const index = props.index;
-
-
-
-  const hendleClick = (index, id, e) => {
-    e.stopPropagation();
-    dispatch(setCurrentIndex(index));
+  const handleClick = (id) => {
     dispatch(setCurrentId(id));
+    if (onOptionClick) onOptionClick();
   };
 
-  const hendleLike = (id, e) => {
+  const handleLike = (id, e) => {
     e.stopPropagation();
     if (data.is_favorited === true) {
       dispatch(deleteVacancyFromApplicantFavorite(id));
-      setIsRender();
+      dispatch(setIsRender());
     } else {
       dispatch(postVacancyToApplicantFavorite(id));
       dispatch(setIsRender());
     }
   };
-
+  
+  const isAuthorization = Boolean(useSelector((state) => state.accountUser.applicant?.user?.email));
+  
+  // Безопасное получение данных работодателя
+  const employerName = data.employer?.company_name || "Название компании не указано";
+  const employerLogo = data.employer?.logo || "/images/card/avatars_def/logo_def_company1.svg";
+  
   return (
     <div
       className={`${styles.card} ${
-        currentCardIndex === index ? styles.card_active : ""
+        currentCardId === id ? styles.card_active : ""
       }`}
-      onClick={(e) => hendleClick(index, data.id, e)}
+      onClick={(e) => handleClick(id)}
     >
       <div className={styles.card__header}>
         <div className={styles.card__header__logo}>
           <img
             className={styles.card__header__logo__img}
-            // src={data? `${data.employer.logo}` : "/images/card/avatars_def/logo_def_company1.svg"}
-            src="/images/card/avatars_def/logo_def_company1.svg"
+            src={employerLogo}
             alt="logo"
           />
           <p className={styles.card__header__logo__title}>
-            {data.employer.company_name}
+            {employerName}
           </p>
         </div>
-        <button
-          className={styles.card__header__fav}
-          onClick={(e) => hendleLike(data.id, e)}
-        >
-          <img
+        {isAuthorization && (
+          <button
             className={styles.card__header__fav}
-            alt="like"
-            src={
-              data.is_favorited
-                ? "/images/card/hearts-fill.png"
-                : "/images/card/heart.svg"
-            }
-          />
-        </button>
+            onClick={(e) => handleLike(data.id, e)}
+          >
+            <img
+              className={styles.card__header__fav}
+              alt="like"
+              src={
+                data.is_favorited
+                  ? "/images/card/hearts-fill.png"
+                  : "/images/card/heart.svg"
+              }
+            />
+          </button>
+        )}
       </div>
-      <h3 className={styles.card__title}>{data.position}</h3>
+      <h3 className={styles.card__title}>{data.position || "Должность не указана"}</h3>
       <div className={styles.card__data}>
         <div className={styles.card__data__city}>
           <img
@@ -80,8 +88,8 @@ const EmployerCard = (props) => {
             alt="location"
           />
           <p className={styles.card__data__title}>
-            {data.city}
-            {data.remote_is_available ? ", можно удалённо" : ""}
+            {data.city || "Город не указан"}
+            {data.remote_is_available ? " (Можно удалённо)" : ""}
           </p>
         </div>
         <div className={styles.card__data__exp}>
@@ -91,14 +99,20 @@ const EmployerCard = (props) => {
             alt="experience"
           />
           <p className={styles.card__data__title}>
-            {data.no_experience ? "нет опыта" : `${data.experience_from}-${data.experience_to} ${getMonthString(data.experience_to)}`}
+            {data.no_experience
+              ? "Нет опыта"
+              : `${data.experience_from || "0"}-${data.experience_to || "0"} ${getYearString(
+                  data.experience_to || 0
+                )}`}
           </p>
         </div>
       </div>
       <h2 className={styles.card__salary}>
         {data.salary_to && data.salary_from
-          ? `${data.salary_to} - ${data.salary_from}`
-          : "₽ по договоренности"}
+          ? `${formatNumWithSpaces(data.salary_from)} - ${formatNumWithSpaces(
+              data.salary_to
+            )} ₽`
+          : "Зарплата по договорённости"}
       </h2>
     </div>
   );

@@ -1,5 +1,5 @@
-@import "@/template";
-@import "@/variables";
+@import '@/template';
+@import '@/variables';
 
 .modalOverlay {
   position: fixed;
@@ -109,6 +109,8 @@
   flex-direction: column;
   align-items: center;
   gap: 8px;
+  order: 1;
+  align-self: flex-start;
 }
 
 .formIcon {
@@ -129,7 +131,9 @@
   display: block;
   width: 100%;
 }
-
+.infoContainer {
+  display: none;
+}
 .addAddressLink {
   position: absolute;
   right: 25px;
@@ -226,5 +230,77 @@
   &:disabled {
     color: $colorTextUnactive;
     pointer-events: none;
+  }
+}
+@media screen and (max-width: 580px) {
+  .modalOverlay {
+    width: 100%;
+    margin-top: 8px;
+    position: relative;
+    background-color: transparent;
+    align-items: flex-start;
+    max-height: fit-content;
+    z-index: 0;
+    .modalContent {
+      border-radius: 0;
+      padding: 0px;
+      width: 100%;
+      height: 100%;
+      max-height: fit-content;
+      max-width: none;
+      overflow-y: hidden;
+    }
+  }
+  .infoContainer {
+    display: flex;
+    align-items: center;
+    gap: 21px;
+    margin: 0 5px;
+    .infoTitle {
+      color: $colorText;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 120%;
+    }
+  }
+  .formContainer {
+    margin-top: 44px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    .formFields {
+      gap: 20px;
+    }
+    .logoContainer {
+      order: -1;
+      width: 100%;
+      justify-content: center;
+    }
+    .formInput,
+    .formInputDescription {
+      max-width: 100%;
+    }
+  }
+
+  .formActions {
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    max-height: 46px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    .backButtonBox {
+      width: 100%;
+      height: 46px;
+    }
+    .backButton {
+      width: 100%;
+      height: 46px;
+    }
+    .nextButton {
+      width: 100%;
+      height: 46px;
+    }
   }
 }

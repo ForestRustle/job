@@ -134,6 +134,11 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  @include _screenMobile {
+    position: relative;
+    height: 688px;
+    background-color: transparent;
+  }
 }
 
 .modalDialog {
@@ -145,6 +150,14 @@
   background-color: $colorBackgroundForm;
   padding: 3.75rem;
   gap: 20px;
+  @include _screenMobile {
+    // margin: 92px 0 470px 0;
+    height: 100%;
+    width: 100%;
+    justify-content: flex-start;
+    padding: 125px 0px;
+    border-radius: 0px;
+  }
 }
 
 .modalDialogTitle {
@@ -152,19 +165,39 @@
   font-family: $font;
   font-size: 30px;
   font-weight: 500;
+  @include _screenMobile {
+    @include font(22px, $colorText, 500);
+    text-align: center;
+    line-height: 26.4px;
+  }
 }
 
 .modalDialogText {
   color: $colorText;
   font-family: $font;
+  word-wrap: break-word;
   font-size: 20px;
   font-weight: 400;
+  @include _screenMobile {
+    @include font(16px, $colorText, 400);
+    text-align: center;
+    line-height: 19.4px;
+  }
 }
 
 .modalDialogActions {
   display: flex;
   justify-content: center;
+  flex-wrap: wrap;
   gap: clamp(12px, 2vw, 32px);
+  width: 100%;
+  @include _screenMobile {
+    margin-top: 28px;
+    flex-direction: column-reverse;
+    @include font(18px, $colorText, 400);
+    text-align: center;
+    line-height: 21.6px;
+  }
 }
 
 .modalDialogButton {
@@ -177,8 +210,16 @@
   height: 46px;
   display: flex;
   @include flex(row, center, center);
+
   border: none;
   cursor: pointer;
+  @include _screenMobile {
+    width: 100%;
+    @include font(18px, $colorText, 400);
+
+    line-height: 21.6px;
+    height: 52px;
+  }
 }
 
 .firstLetter {
@@ -189,17 +230,38 @@
   border: 0.5px solid $colorButtonBorder;
   color: $colorText;
   background-color: $colorButtonLight;
+  text-decoration: none;
   &:hover {
     background-color: $colorButtonLightHover;
   }
   &:active {
     background-color: #e7edff;
   }
+  @include _screenMobile {
+    border: none;
+    color: $colorLinkBtn;
+    background-color: transparent;
+    text-decoration: underline;
+    &:hover {
+      color: $colorLinkBtnHover;
+      cursor: pointer;
+      background-color: transparent;
+    }
+    &:active {
+      color: $colorLinkBtnActive;
+      background-color: transparent;
+    }
+    &:disabled {
+      color: $colorTextUnactive;
+      pointer-events: none;
+    }
+  }
 }
 
 .resumeButton {
   background-color: $colorButtonDark;
   color: $colorTextLight;
+  text-decoration: none;
   &:hover {
     background-color: $colorButtonDarkHover;
   }

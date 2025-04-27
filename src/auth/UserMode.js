@@ -1,6 +1,7 @@
 import { useUserId } from '@/hooks/useUserId';
 import { useDispatch, useSelector } from 'react-redux';
-import { useRef, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import {
   getApplicantData,
   getEmployerData,
@@ -10,14 +11,18 @@ import { switchToAutorization } from '@/store/authorizationSlice';
 import { addAddress } from '@/store/addressSlice';
 import Cookies from 'js-cookie';
 import { useCookie } from '@/hooks/useCookie';
+import { switchToFalseKeys } from '@/store/API/autorizationAndRegistrationSlice';
 
 const UserMode = () => {
+  const pathname = usePathname();
   const userData = useSelector((state) => {
     return state.accountUser;
   });
   const keys = useSelector((state) => {
     return state.autorizationAndRegistration.keys;
   });
+
+  console.log('UserMode');
   const dispatch = useDispatch();
 
   const [user_id, setUserId] = useState(useUserId('access_token'));
@@ -26,6 +31,7 @@ const UserMode = () => {
     if (keys) {
       if (useCookie('access_token')) {
         setUserId(useUserId('access_token'));
+        dispatch(switchToFalseKeys());
       }
     }
   }, [keys]);
@@ -39,8 +45,11 @@ const UserMode = () => {
       });
       dispatch(switchToApplicant());
       dispatch(switchToAutorization());
-    }
-    if (userData.employer.user.email) {
+    } else if (
+      userData.employer.user.email &&
+      (!pathname.includes('aboutCompany') ||
+        !pathname.includes('companyVacancies'))
+    ) {
       Cookies.set('user_mode', 'employer', {
         expires: 7,
         secure: true,
@@ -59,11 +68,12 @@ const UserMode = () => {
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    if (!user_id) {
-      return;
-    }
+
+    if (!user_id || !userData.applicant.user.email) return;
+
     dispatch(getApplicantData(user_id));
     dispatch(getEmployerData(user_id));
+
     if (userData.applicant.user.email) {
       Cookies.set('user_mode', 'applicant', {
         expires: 7,
@@ -72,8 +82,11 @@ const UserMode = () => {
       });
       dispatch(switchToApplicant());
       dispatch(switchToAutorization());
-    }
-    if (userData.employer.user.email) {
+    } else if (
+      userData.employer.user.email &&
+      (!pathname.includes('aboutCompany') ||
+        !pathname.includes('companyVacancies'))
+    ) {
       Cookies.set('user_mode', 'employer', {
         expires: 7,
         secure: true,

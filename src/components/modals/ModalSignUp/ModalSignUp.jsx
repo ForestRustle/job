@@ -1,9 +1,15 @@
-import { linkHrefCreateResume, linkHrefCreateVacancy } from '@/Links';
+import {
+  linkHrefCreateResume,
+  linkHrefCreateVacancy,
+  linkHrefResumes,
+  linkHrefVacancies,
+} from '@/Links';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 import FormInput from '@/components/UI/Form/FormInput/FormInput';
 import FormOtp from '@/components/UI/Form/FormOtp/FormOtp';
 import FormPassword from '@/components/UI/Form/FormPassword/FormPassword';
 import FormRadio from '@/components/UI/Form/FormRadio/FormRadio';
+import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 import {
   errorChoice,
   errorEmailFormat,
@@ -38,10 +44,19 @@ import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import usePreventScroll from '../../../hooks/usePreventScroll';
 import styles from './ModalSignUp.module.scss';
+import {
+  getApplicantData,
+  getEmployerData,
+} from '@/store/API/accountUserSlice';
+import { useRouter, usePathname } from 'next/navigation';
+import { useUserId } from '@/hooks/useUserId';
 
 // const verifyOtpForTest = '1111';
 
 const ModalSignUp = ({ open }) => {
+  const router = useRouter();
+  const { isMobile } = useResponsiveLayout();
+  const pathname = usePathname();
   usePreventScroll(open);
   // данные для обновления стора
   const dispatch = useDispatch();
@@ -141,9 +156,51 @@ const ModalSignUp = ({ open }) => {
     }
   }, [formData]);
 
-  //! функция перехода между окнами
+
+
+
+  // const [sentFields, setSentFields] = useState(() => {
+  //   const stored = localStorage.getItem('sentFields');
+  //   return stored ? JSON.parse(stored) : { tux_number: false, email: false };
+  // });
+  
+  // const [prevEmail, setPrevEmail] = useState(() => {
+  //   return localStorage.getItem('prevEmail') || '';
+  // });
+  
+  // const [prevTuxNumber, setPrevTuxNumber] = useState(() => {
+  //   return localStorage.getItem('prevTuxNumber') || '';
+  // });
+
+  const [sentFields, setSentFields] = useState({ tux_number: false, email: false });
+  const [prevEmail, setPrevEmail] = useState('');
+  const [prevTuxNumber, setPrevTuxNumber] = useState('');
+
+  useEffect(() => {
+    try {
+      const storedFields = localStorage.getItem('sentFields');
+      const storedEmail = localStorage.getItem('prevEmail');
+      const storedTux = localStorage.getItem('prevTuxNumber');
+
+      if (storedFields) {
+        setSentFields(JSON.parse(storedFields));
+      }
+
+      if (storedEmail) {
+        setPrevEmail(storedEmail);
+      }
+
+      if (storedTux) {
+        setPrevTuxNumber(storedTux);
+      }
+    } catch (error) {
+      console.error('Ошибка при чтении из localStorage:', error);
+    }
+  }, []);
+
   const onClickNext = (e) => {
     e.preventDefault();
+  
     if (showedPage.mode) {
       if (validateForm()) {
         setShowedPage((prev) => ({
@@ -175,6 +232,7 @@ const ModalSignUp = ({ open }) => {
         }
       }
     }
+  
     if (showedPage.step1) {
       if (validateForm()) {
         showedPage.applicant
@@ -190,9 +248,37 @@ const ModalSignUp = ({ open }) => {
                 data: formData,
               })
             );
-        const postDataPromise = showedPage.applicant
-          ? dispatch(postApplicantData(formData))
-          : dispatch(postEmployerData(formData));
+  
+        let postDataPromise;
+  
+        if (showedPage.applicant) {
+          postDataPromise = dispatch(postApplicantData(formData));
+        } else {
+          // Получаем данные из localStorage (если они есть)
+          const storedEmail = localStorage.getItem('prevEmail');
+          const storedTux = localStorage.getItem('prevTuxNumber');
+  
+          const tuxChanged = formData.tux_number !== storedTux;
+          const emailChanged = formData.email !== storedEmail;
+  
+          const shouldSend = tuxChanged || emailChanged;
+  
+          if (shouldSend) {
+            postDataPromise = dispatch(postEmployerData(formData)).then((response) => {
+              if (!response.error) {
+                setPrevTuxNumber(formData.tux_number);
+                setPrevEmail(formData.email);
+
+                localStorage.setItem('prevEmail', formData.email);
+                localStorage.setItem('prevTuxNumber', formData.tux_number);
+              }
+              return response;
+            });
+          } else {
+            postDataPromise = Promise.resolve({ error: false });
+          }
+        }
+  
         postDataPromise
           .then((response) => {
             if (!response.error) {
@@ -202,6 +288,14 @@ const ModalSignUp = ({ open }) => {
                 step2: true,
               }));
               startTimer();
+  
+              const updatedSent = {
+                tux_number: true,
+                email: true,
+              };
+              setSentFields(updatedSent);
+  
+              localStorage.setItem('sentFields', JSON.stringify(updatedSent));
             }
           })
           .catch((error) => {
@@ -212,15 +306,142 @@ const ModalSignUp = ({ open }) => {
                 id: 'email',
                 text: errorMessage,
               },
+              {
+                id: 'tux_number',
+                text: errorMessage,
+              },
             ]);
           });
       }
     }
   };
+  
 
-  //! ошибки сервера
-  useEffect(() => {
+  // const onClickNext = (e) => {
+  //   e.preventDefault();
+
+  //   if (showedPage.mode) {
+  //     if (validateForm()) {
+  //       setShowedPage((prev) => ({
+  //         ...prev,
+  //         mode: false,
+  //         step1: true,
+  //       }));
+  //       dispatch(
+  //         updateRegistrationData({
+  //           nameKey: 'mode',
+  //           data: formData,
+  //         })
+  //       );
+  //       if (showedPage.applicant) {
+  //         setFormData({
+  //           email: storeData.applicant.email || null,
+  //           first_name: storeData.applicant.first_name || null,
+  //           last_name: storeData.applicant.last_name || null,
+  //           password: storeData.applicant.password || null,
+  //         });
+  //       }
+  //       if (showedPage.employer) {
+  //         setFormData({
+  //           email: storeData.employer.email || null,
+  //           company_name: storeData.employer.company_name || null,
+  //           tux_number: storeData.employer.tux_number || null,
+  //           password: storeData.employer.password || null,
+  //         });
+  //       }
+  //     }
+  //   }
+
+  //   if (showedPage.step1) {
+  //     if (validateForm()) {
+  //       showedPage.applicant
+  //         ? dispatch(
+  //             updateRegistrationData({
+  //               nameKey: 'applicant',
+  //               data: formData,
+  //             })
+  //           )
+  //         : dispatch(
+  //             updateRegistrationData({
+  //               nameKey: 'employer',
+  //               data: formData,
+  //             })
+  //           );
+
+  //       let postDataPromise;
+
+  //       if (showedPage.applicant) {
+  //         postDataPromise = dispatch(postApplicantData(formData));
+  //       } else {
+  //         const tuxChanged = formData.tux_number !== prevTuxNumber;
+  //         const emailChanged = formData.email !== prevEmail;
+
+  //         const shouldSend =
+  //           (tuxChanged && !sentFields.tux_number) ||
+  //           (emailChanged && !sentFields.email);
+
+  //         if (shouldSend) {
+  //           postDataPromise = dispatch(postEmployerData(formData)).then((response) => {
+  //             if (!response.error) {
+  //               setSentFields({
+  //                 tux_number: true,
+  //                 email: true,
+  //               });
+  //               setPrevTuxNumber(formData.tux_number);
+  //               setPrevEmail(formData.email);
+  //             }
+  //             return response;
+  //           });
+  //         } else {
+  //           postDataPromise = Promise.resolve({ error: false });
+  //         }
+  //       }
+
+  //       postDataPromise
+  //         .then((response) => {
+  //           if (!response.error) {
+  //             setShowedPage((prev) => ({
+  //               ...prev,
+  //               step1: false,
+  //               step2: true,
+  //             }));
+  //             startTimer();
+
+  //             const updatedSent = {
+  //               tux_number: true,
+  //               email: true,
+  //             };
+  //             setSentFields(updatedSent);
+  //             setPrevTuxNumber(formData.tux_number);
+  //             setPrevEmail(formData.email);
+            
+  //             localStorage.setItem('sentFields', JSON.stringify(updatedSent));
+  //             localStorage.setItem('prevEmail', formData.email);
+  //             localStorage.setItem('prevTuxNumber', formData.tux_number);
+  //           }
+  //         })
+  //         .catch((error) => {
+  //           const errorMessage = error.message || 'An error occurred';
+  //           setErrors((prev) => [
+  //             ...prev,
+  //             {
+  //               id: 'email',
+  //               text: errorMessage,
+  //             },
+  //             {
+  //               id: 'tux_number',
+  //               text: errorMessage,
+  //             },
+  //           ]);
+  //         });
+  //     }
+  //   }
+  // };
+
+
+  useEffect(() => {  
     if (responseErrors.length > 0) {
+<<<<<<< HEAD
       const newErrors = responseErrors
         .map((element) => {
           const keys = Object.keys(element);
@@ -243,6 +464,21 @@ const ModalSignUp = ({ open }) => {
         },
       ]);
 
+=======
+      const firstErrorObj = responseErrors[0];
+      const newErrorsArray = [];
+  
+      Object.entries(firstErrorObj).forEach(([key, value]) => {
+        if (Array.isArray(value)) {
+          newErrorsArray.push({
+            id: key,
+            text: value.join(', '),
+          });
+        }
+      });
+  
+      setErrors(newErrorsArray);
+>>>>>>> origin/test
     }
   }, [responseErrors]);
 
@@ -296,9 +532,10 @@ const ModalSignUp = ({ open }) => {
     }
   }, [responseErrors]);
 
+  //! авторизация после отправки данных
   useEffect(() => {
     if (storeData.verified === 'Код верный') {
-      showedPage.applicant
+      const postAuthorization = showedPage.applicant
         ? dispatch(
             postAutorizationData({
               email: storeData.applicant.email,
@@ -311,6 +548,28 @@ const ModalSignUp = ({ open }) => {
               password: storeData.employer.password,
             })
           );
+      postAuthorization
+        .then((response) => {
+          if (!response.error) {
+            if (showedPage.applicant) {
+              dispatch(getApplicantData(useUserId('access_token')));
+              if (!pathname.includes('vacancies')) {
+                router.push(linkHrefVacancies);
+              }
+            } else {
+              dispatch(getEmployerData(useUserId('access_token')));
+              if (!pathname.includes('resumes')) {
+                router.push(linkHrefResumes);
+              }
+            }
+            localStorage.removeItem('sentFields');
+            localStorage.removeItem('prevEmail');
+            localStorage.removeItem('prevTuxNumber');
+          }
+        })
+        .catch((error) => {
+          console.log('Ошибка авторизации:', error);
+        });
       setShowedPage((prev) => ({
         ...prev,
         step2: false,
@@ -575,12 +834,14 @@ const ModalSignUp = ({ open }) => {
 
   if (!open) return null;
 
+
   return (
     <div className={styles.modal_overlay}>
       <div
         className={`${styles.modal_info}
-        // ${showedPage.step1 && styles.modalData}
-        // ${showedPage.step2 && styles.modalVerify}
+        ${showedPage.step1 && styles.modalData}
+        ${showedPage.step2 && styles.modalVerify}
+        ${showedPage.verified && isMobile && styles.verifiedModal}
         `}
       >
         {showedPage.mode && (
@@ -595,7 +856,11 @@ const ModalSignUp = ({ open }) => {
               >
                 <img
                   className={styles.modal_backimg}
-                  src="/images/modals/back.svg"
+                  src={
+                    isMobile
+                      ? '/images/modals/back-mobile.svg'
+                      : '/images/modals/back.svg'
+                  }
                   alt="Back"
                 />
               </button>
@@ -647,6 +912,8 @@ const ModalSignUp = ({ open }) => {
                       step1: false,
                     }));
                     setFormData({ mode: storeData.mode.mode || null });
+                    setPrevEmail("");
+
                     showedPage.applicant
                       ? dispatch(
                           updateRegistrationData({
@@ -664,7 +931,11 @@ const ModalSignUp = ({ open }) => {
                 >
                   <img
                     className={styles.modal_backimg}
-                    src="/images/modals/back.svg"
+                    src={
+                      isMobile
+                        ? '/images/modals/back-mobile.svg'
+                        : '/images/modals/back.svg'
+                    }
                     alt="Back"
                   />
                 </button>
@@ -756,9 +1027,7 @@ const ModalSignUp = ({ open }) => {
                     {errors.find((error) => error.id === 'tux_number') && (
                       <ErrorMessage
                         biggerText={true}
-                        text={
-                          errors.find((error) => error.id === 'tux_number').text
-                        }
+                        text={errors.find((error) => error.id === 'tux_number').text}
                       />
                     )}
                   </div>
@@ -797,7 +1066,7 @@ const ModalSignUp = ({ open }) => {
                     <br /> c{' '}
                     <a
                       href="#"
-                      className={`${styles.link} ${styles.underline} ${styles.smalltext}`}
+                      className={`${styles.link} ${styles.underline} ${styles.smalltext} ${styles.linksbox}`}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -807,7 +1076,7 @@ const ModalSignUp = ({ open }) => {
                     и{' '}
                     <a
                       href="#"
-                      className={`${styles.link} ${styles.underline} ${styles.smalltext}`}
+                      className={`${styles.link} ${styles.underline} ${styles.smalltext}  ${styles.linksbox}`}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -816,46 +1085,6 @@ const ModalSignUp = ({ open }) => {
                   </div>
                   <button
                     className={`${styles.btn} ${styles.top}`}
-                    // onClick={(e) => {
-                    //   e.preventDefault();
-                    //   if (validateForm()) {
-                    //     setShowedPage((prev) => ({
-                    //       ...prev,
-                    //       step1: false,
-                    //       step2: true,
-                    //     }));
-                    //     showedPage.applicant
-                    //       ? dispatch(
-                    //           updateRegistrationData({
-                    //             nameKey: 'applicant',
-                    //             data: formData,
-                    //           })
-                    //         )
-                    //       : dispatch(
-                    //           updateRegistrationData({
-                    //             nameKey: 'employer',
-                    //             data: formData,
-                    //           })
-                    //         );
-                    //     showedPage.applicant
-                    //       ? dispatch(postApplicantData(formData))
-                    //       : dispatch(postEmployerData(formData));
-                    //     dispatch(
-                    //       updateRegistrationData({
-                    //         nameKey: 'verify',
-                    //         data: {
-                    //           email: formData.email,
-                    //           otp: null,
-                    //         },
-                    //       })
-                    //     );
-                    //     setFormData({
-                    //       email: storeData.verify.email || null,
-                    //       otp: null,
-                    //     });
-                    //     startTimer();
-                    //   }
-                    // }}
                     onClick={onClickNext}
                   >
                     Зарегистрироваться
@@ -865,7 +1094,7 @@ const ModalSignUp = ({ open }) => {
               <div className={styles.modal_actions}>
                 <div className={styles.text}>Есть аккаунт?</div>
                 <button
-                  className={`${styles.link} ${styles.underline}`}
+                  className={`${styles.link} ${styles.underline} `}
                   onClick={(e) => {
                     e.preventDefault();
                     dispatch(hideModalSign());
@@ -899,6 +1128,7 @@ const ModalSignUp = ({ open }) => {
                       step1: true,
                       step2: false,
                     }));
+
                     if (showedPage.applicant) {
                       setFormData({
                         email: storeData.applicant.email || null,
@@ -919,7 +1149,11 @@ const ModalSignUp = ({ open }) => {
                 >
                   <img
                     className={styles.modal_backimg}
-                    src="/images/modals/back.svg"
+                    src={
+                      isMobile
+                        ? '/images/modals/back-mobile.svg'
+                        : '/images/modals/back.svg'
+                    }
                     alt="Back"
                   />
                 </button>
@@ -1000,14 +1234,18 @@ const ModalSignUp = ({ open }) => {
           <>
             <div className={`${styles.modal_header} ${styles.last_header}`}>
               <h2 className={styles.modal_title}>Регистрация завершена</h2>
+              {isMobile && (
+                <img
+                  src="/images/notification-success/success-state-1.00.svg"
+                  alt="success"
+                />
+              )}
             </div>
             <div className={styles.modal_wrap_nextbtns}>
               {showedPage.applicant ? (
-                <Link
+                <button
                   className={`${styles.btn} `}
-                  href={linkHrefCreateResume}
-                  onClick={(e) => {
-                    e.preventDefault();
+                  onClick={() => {
                     dispatch(hideModalSign());
                     setFormData({ mode: storeData.mode.mode || null });
                     setShowedPage((prev) => ({
@@ -1015,16 +1253,15 @@ const ModalSignUp = ({ open }) => {
                       mode: true,
                       verified: false,
                     }));
+                    router.push(linkHrefCreateResume);
                   }}
                 >
                   Создать резюме
-                </Link>
+                </button>
               ) : (
-                <Link
+                <button
                   className={`${styles.btn} `}
-                  href={linkHrefCreateVacancy}
-                  onClick={(e) => {
-                    e.preventDefault();
+                  onClick={() => {
                     dispatch(hideModalSign());
                     setFormData({ mode: storeData.mode.mode || null });
                     setShowedPage((prev) => ({
@@ -1032,10 +1269,11 @@ const ModalSignUp = ({ open }) => {
                       mode: true,
                       verified: false,
                     }));
+                    router.push(linkHrefCreateVacancy);
                   }}
                 >
                   Создать вакансию
-                </Link>
+                </button>
               )}
               <button
                 className={`${styles.link} ${styles.underline}`}

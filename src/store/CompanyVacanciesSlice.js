@@ -1,4 +1,4 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
   allVacancies: [],
@@ -7,10 +7,11 @@ const initialState = {
   moderatedVacancies: [],
   currentVacancies: [],
   modeStep: "Все вакансии",
+  isPatch: false,
 };
 
 const CompanyVacanciesSlice = createSlice({
-  name: 'companyVacancies',
+  name: "companyVacancies",
   initialState,
   reducers: {
     setAllVacancies: (state, action) => {
@@ -22,21 +23,37 @@ const CompanyVacanciesSlice = createSlice({
     setArchivedVacancies: (state, action) => {
       state.archivedVacancies = action.payload;
     },
-    setModeratedVacancies: (state, action) => {// ,,,
+    setModeratedVacancies: (state, action) => {
+      // ,,,
       state.moderatedVacancies = action.payload;
     },
     setCurrentVacancies: (state) => {
-      if(state.modeStep === "Все вакансии") state.currentVacancies = state.allVacancies;
-      if(state.modeStep === "Активные") state.currentVacancies = state.activeVacancies;
-      if(state.modeStep === "Архивные") state.currentVacancies = state.archivedVacancies;
-      if(state.modeStep === "На модерации") state.currentVacancies = state.moderatedVacancies;
+      if (state.modeStep === "Все вакансии")
+        state.currentVacancies = state.allVacancies;
+      if (state.modeStep === "Активные")
+        state.currentVacancies = state.activeVacancies;
+      if (state.modeStep === "Архивные")
+        state.currentVacancies = state.archivedVacancies;
+      if (state.modeStep === "На модерации")
+        state.currentVacancies = state.moderatedVacancies;
     },
     setModeStep: (state, action) => {
       state.modeStep = action.payload;
     },
+    setIsPatch: (state) => {
+      state.isPatch = !state.isPatch;
+    },
   },
 });
 
-export const { setAllVacancies, setActiveVacancies,  setArchivedVacancies, setModeratedVacancies, setCurrentVacancies, setModeStep } = CompanyVacanciesSlice.actions;
+export const {
+  setAllVacancies,
+  setActiveVacancies,
+  setArchivedVacancies,
+  setModeratedVacancies,
+  setCurrentVacancies,
+  setModeStep,
+  setIsPatch,
+} = CompanyVacanciesSlice.actions;
 
 export default CompanyVacanciesSlice.reducer;

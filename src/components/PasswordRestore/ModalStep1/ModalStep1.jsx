@@ -1,25 +1,30 @@
-import ErrorMessage from "@/components/UI/ErrorMessage/ErrorMessage";
-import FormInput from "@/components/UI/Form/FormInput/FormInput";
+import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
+import FormInput from '@/components/UI/Form/FormInput/FormInput';
 import {
   errorEmailFormat,
   errorMaxSymbols,
   errorMinSymbols,
   errorSymbol,
-} from "@/error";
-import { regexEmail } from "@/regex";
-import { useState } from "react";
-import classes from "../PasswordRecovery.module.scss";
-import styles from "./ModalStep1.module.scss";
+} from '@/error';
+import { regexEmail } from '@/regex';
+import { useState } from 'react';
+import classes from '../PasswordRecovery.module.scss';
+import styles from './ModalStep1.module.scss';
+import { useDispatch } from 'react-redux';
+import { showModalSign } from '@/store/modalSlice';
+import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 
 const ModalStep1 = ({ isOpen, onClose, onNext }) => {
-  const [email, setEmail] = useState("");
+  const dispatch = useDispatch();
+  const { isMobile } = useResponsiveLayout();
+  const [email, setEmail] = useState('');
   const [errors, setErrors] = useState([]);
 
   const handleInputChange = (e) => {
     const { value } = e.target;
     setEmail(value);
 
-    setErrors(errors.filter((error) => error.id !== "email"));
+    setErrors(errors.filter((error) => error.id !== 'email'));
   };
 
   const validateEmail = () => {
@@ -27,13 +32,13 @@ const ModalStep1 = ({ isOpen, onClose, onNext }) => {
 
     if (!email.trim()) {
       newErrors.push({
-        id: "email",
-        text: "Введите email",
+        id: 'email',
+        text: 'Введите email',
       });
     } else if (/([@._-])\1/.test(email)) {
       // Проверка на повторяющиеся символы
       newErrors.push({
-        id: "email",
+        id: 'email',
         text:
           errorSymbol +
           ": недопустимо повторение символов '@', '.', '_' или '-' подряд",
@@ -62,17 +67,17 @@ const ModalStep1 = ({ isOpen, onClose, onNext }) => {
     // }
     else if (!regexEmail.test(email)) {
       newErrors.push({
-        id: "email",
+        id: 'email',
         text: errorEmailFormat,
       });
     } else if (email.length < 6) {
       newErrors.push({
-        id: "email",
+        id: 'email',
         text: errorMinSymbols(6),
       });
     } else if (email.length > 254) {
       newErrors.push({
-        id: "email",
+        id: 'email',
         text: errorMaxSymbols(254),
       });
     }
@@ -92,9 +97,9 @@ const ModalStep1 = ({ isOpen, onClose, onNext }) => {
 
   if (!isOpen) return null;
 
-  const emailError = errors.find((error) => error.id === "email");
+  const emailError = errors.find((error) => error.id === 'email');
   const handleKeyDown = (e) => {
-    if (e.key === "Enter") {
+    if (e.key === 'Enter') {
       e.preventDefault();
       handleSubmit();
     }
@@ -106,7 +111,11 @@ const ModalStep1 = ({ isOpen, onClose, onNext }) => {
           <button className={classes.modal_backimgwrap} onClick={onClose}>
             <img
               className={classes.modal_backimg}
-              src="/images/modals/back.svg"
+              src={
+                isMobile
+                  ? '/images/modals/back-mobile.svg'
+                  : '/images/modals/back.svg'
+              }
               alt="Назад"
             />
           </button>
@@ -122,12 +131,12 @@ const ModalStep1 = ({ isOpen, onClose, onNext }) => {
                 label="Email"
                 type="email"
                 inputName="email"
-                placeholder="example@gmail.com"
+                placeholder=""
                 value={email}
                 onChange={handleInputChange}
                 onKeyDown={handleKeyDown}
                 forModalSign={true}
-                className={emailError ? styles.errorInput : ""}
+                className={emailError ? styles.errorInput : ''}
               />
               {emailError && (
                 <ErrorMessage biggerText={true} text={emailError.text} />
@@ -136,6 +145,18 @@ const ModalStep1 = ({ isOpen, onClose, onNext }) => {
             <button className={classes.primary_button} onClick={handleSubmit}>
               Продолжить
             </button>
+            {emailError && (
+              <button
+                className={`${styles.link} `}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onClose();
+                  dispatch(showModalSign());
+                }}
+              >
+                Зарегистрироваться
+              </button>
+            )}
           </div>
         </div>
       </div>
