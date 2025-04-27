@@ -66,6 +66,7 @@ const WorkPlaceItem = ({
     );
   };
 
+  
   const handlePeriodChange = (periodData) => {
     setExpirienceData((prev) => {
       return {
