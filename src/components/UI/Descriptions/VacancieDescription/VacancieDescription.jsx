@@ -56,33 +56,6 @@ const VacancieDescription = () => {
     setIsReaction(Boolean(reactionList.find((el) => el.vacancy === data.id)));
   }, [currentCardId, dispatch, reactionList]);
 
-<<<<<<< HEAD
-
-  // const dataDescript = dispatch(getVacancyForApplicant(list[currentCardIndex].id));
-  // console.log(dataDescript);
-  // no_experience qualification_requirements  responsibilities  is_favorited conditions  created_at description education_level
-  // language.language  language.language_level
-
-  // const id = data.id;
-  // console.log(id);
-  // const currentCardId = useSelector((state) => state.favPage.currentId);
-  // console.log(currentCardId);
-
-  // useEffect(() => {
-  // dispatch(setCurrentId(id));
-  // dispatch(getVacancyForApplicant(id));
-  // dispatch(setIsLoading(false));
-  // }, []);
-
-  // useEffect(() => {
-  //   dispatch(getVacancyForApplicant(currentCardId));
-  // }, [currentCardId])
-  // dispatch(getVacancyForApplicant(currentCardId));
-  const currentVacancy = useSelector((state) => state.vacancies.vacancy);
-  console.log(currentVacancy);
-
-  const exp = data.length > 0 ? `${data.experience_from}-${data.experience_to} ${getYearString(data.experience_to)}`: '';
-=======
   useEffect(() => {
     if (
       pathname.includes('account') &&
@@ -98,7 +71,6 @@ const VacancieDescription = () => {
       dispatch(backPageSearchVacancy());
     }
   }, [pathname, dispatch]);
->>>>>>> origin/test
 
   const hendleLike = (id, e) => {
     e.stopPropagation();

@@ -59,33 +59,13 @@ const SearchAndMenu = ({ onOptionClick }) => {
   );
   const [chatList, setChatList] = useState(currentChatsList);
 
-<<<<<<< HEAD
-  const currentChatsList = useSelector(state => state.userChats.currentChatsList);
-  const currentChat = useSelector(state => state.userChats.currentChat);
-  const inputValue = useSelector(state => state.userChats.inputValue);
-  
-=======
   useEffect(() => {
     setChatList(currentChatsList);
   }, [currentChatsList]);
->>>>>>> origin/test
 
   const currentChat = useSelector((state) => state.userChats.currentChat);
   const inputValue = useSelector((state) => state.userChats.inputValue);
 
-<<<<<<< HEAD
-  const hendleSelectChat = (id) => {
-    const newCurrentChat = currentChatsList.find(el => el.id === id);
-    dispatch(setCurrentChat(newCurrentChat));
-  }
-  const hendleSearch = (inputValue) => {
-    let newChatsList = chatsData.filter((el) => 
-      el.applicant?.toLowerCase().includes(inputValue.toLowerCase()) 
-      || el.employer?.toLowerCase().includes(inputValue.toLowerCase())
-    );
-
-    dispatch(setCurrentChatsList(newChatsList));
-=======
   const handleSearch = (e, inputValue) => {
     e.preventDefault();
     if (pathname.includes('employer')) {
@@ -111,7 +91,6 @@ const SearchAndMenu = ({ onOptionClick }) => {
     }
 
     // dispatch(setCurrentChatsList(newChatsList));
->>>>>>> origin/test
     // dispatch(setAllChats(newChatsList));
   };
 

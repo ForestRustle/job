@@ -29,7 +29,6 @@ export default function SearchResume() {
     (state) => state.filter.visibleMobileFilter
   );
   const resumeList = useSelector((state) => state.resume.resumeList.results);
-  console.log("RESUME LIST", resumeList)
   const idResume = useSelector((state) => state.resume.resume.id);
   const data = resumeList.length > 0 ? resumeList : [];
   const goBack = () => {

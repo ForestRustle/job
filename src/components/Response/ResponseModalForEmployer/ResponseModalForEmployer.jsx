@@ -11,11 +11,6 @@ import styles from '../Response.module.scss';
 const ResponseModalForEmployer = ({ onClose }) => {
   const [step, setStep] = useState(1);
   const [selectedVacancy, setSelectedVacancy] = useState(null);
-<<<<<<< HEAD
-  const [message, setMessage] = useState("");
-
-  const handleInviteClick = () => {
-=======
   const [message, setMessage] = useState('');
   const isMobile = useResponsiveLayout();
   const handleDetailsClick = (vacancyId) => {
@@ -24,7 +19,6 @@ const ResponseModalForEmployer = ({ onClose }) => {
 
   const handleInviteClick = () => {
     console.log('Приглашение отправлено с сообщением:', message);
->>>>>>> origin/test
     setStep(3);
   };
 

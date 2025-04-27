@@ -30,7 +30,7 @@ const ResumeDescription = () => {
   const reactionList = useSelector((state) => state.reaction.reactionList);
   // console.log(reactionList);
   const data = useSelector((state) => state.resume.resume);
-  console.log('DATA RESUME:', data)
+  
   // console.log(data);
   // const userData = useSelector((state) => {
   //   return state.accountUser.applicant;

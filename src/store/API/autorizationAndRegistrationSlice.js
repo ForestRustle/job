@@ -163,7 +163,7 @@ export const postAutorizationData = createAsyncThunk(
       if (validateTokenSecurityBeforeSet(responseAutorizationData.refresh)) {
         document.cookie = `refresh_token=${responseAutorizationData.refresh}; path=/; secure; samesite=strict; max-age=172800`; // 2 день
       }
-      console.log(response, responseAutorizationData);
+      
       return responseAutorizationData;
     } catch (error) {
       console.error('Registration error:', error);
@@ -193,7 +193,7 @@ export const postAutorizationRefreshData = createAsyncThunk(
       }
 
       const responseAutorizationData = await response.json();
-      console.log(response, responseAutorizationData);
+      
       if (validateTokenSecurityBeforeSet(responseAutorizationData.access)) {
         document.cookie = `access_token=${responseAutorizationData.access}; path=/; secure; samesite=strict; max-age=86400`; // 1 дней
       }

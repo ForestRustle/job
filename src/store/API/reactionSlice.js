@@ -19,7 +19,6 @@ export const getReactionList = createAsyncThunk(
           Authorization: `Bearer ${useCookie('access_token')}`,
         },
       });
-      console.log('Response status:', response.status);
 
       if (!response.ok) {
         const errorText = await response.text();
@@ -179,44 +178,44 @@ const reactionsSlice = createSlice({
     builder.addCase(getReactionList.fulfilled, (state, action) => {
       state.responseErrors = [];
       state.reactionList = action.payload;
-      console.log('Get Reaction');
+      
     });
     builder.addCase(getReactionList.rejected, (state, action) => {
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
-      console.log('Fetch error to get Reaction', action.payload);
+      
     });
     //! post reaction
     builder.addCase(postReaction.fulfilled, (state, action) => {
       state.responseErrors = [];
       state.reactionList.push(action.payload);
-      console.log('Post Reaction');
+      
     });
     builder.addCase(postReaction.rejected, (state, action) => {
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
-      console.log('Fetch error to post Reaction', action.payload);
+      
     });
     //! patch reaction
     builder.addCase(patchReaction.fulfilled, (state, action) => {
       state.responseErrors = [];
-      console.log('Patch Reaction');
+      
     });
     builder.addCase(patchReaction.rejected, (state, action) => {
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
-      console.log('Fetch error to patch Reaction', action.payload);
+      
     });
     //! get reaction by id
     builder.addCase(getReactionById.fulfilled, (state, action) => {
       state.responseErrors = [];
       state.reaction = action.payload;
-      console.log('Get Reaction By Id');
+      
     });
     builder.addCase(getReactionById.rejected, (state, action) => {
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
-      console.log('Fetch error to get Reaction By Id', action.payload);
+      
     });
   },
 });

@@ -441,30 +441,6 @@ const ModalSignUp = ({ open }) => {
 
   useEffect(() => {  
     if (responseErrors.length > 0) {
-<<<<<<< HEAD
-      const newErrors = responseErrors
-        .map((element) => {
-          const keys = Object.keys(element);
-          if (keys.length > 0) {
-            if (element[keys[0]].includes('Unexpected')) {
-              return 'Ошибка сервера. Проверьте вводимые данные';
-            } else {
-              return element[keys[0]];
-            }
-          }
-          return null;
-        })
-        .filter((error) => error !== null);
-
-      setErrors((prev) => [
-        ...prev,
-        {
-          id: 'email',
-          text: newErrors,
-        },
-      ]);
-
-=======
       const firstErrorObj = responseErrors[0];
       const newErrorsArray = [];
   
@@ -478,7 +454,6 @@ const ModalSignUp = ({ open }) => {
       });
   
       setErrors(newErrorsArray);
->>>>>>> origin/test
     }
   }, [responseErrors]);
 

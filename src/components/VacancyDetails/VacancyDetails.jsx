@@ -28,11 +28,7 @@ const VacancyDetails = ({ vacancy }) => {
     }
     return "Опыт не указан";
   };
-<<<<<<< HEAD
   
-=======
-
->>>>>>> origin/test
   return (
     <section className={styles.vacancyDetails}>
       <div className={styles.vacancyTitle}>

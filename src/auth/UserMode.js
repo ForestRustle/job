@@ -22,7 +22,6 @@ const UserMode = () => {
     return state.autorizationAndRegistration.keys;
   });
 
-  console.log('UserMode');
   const dispatch = useDispatch();
 
   const [user_id, setUserId] = useState(useUserId('access_token'));

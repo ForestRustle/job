@@ -507,11 +507,6 @@ const GeneralInfo = ({ id_vacancy }) => {
       : '';
   };
 
-<<<<<<< HEAD
-
-
-=======
->>>>>>> origin/test
   return (
     <div className={styles.form__page_0}>
       {showNotification && (

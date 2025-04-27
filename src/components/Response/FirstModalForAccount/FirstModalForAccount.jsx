@@ -13,16 +13,13 @@ const FirstModalForAccount = ({ onSubmit, onClose }) => {
   const dispatch = useDispatch();
   usePreventScroll(true);
   const [coverLetter, setCoverLetter] = useState("");
-<<<<<<< HEAD
-  const chat = useSelector(state => state.chats.chat);
-=======
   const [error, setError] = useState("");
   const vacansyId = useSelector((state) => state.favPage.idForReaction);
   const reaction = useSelector((state) => state.reaction.reaction);
   const employerId = useSelector(
     (state) => state.vacancies.vacancy.employer.user
   );
-  console.log(employerId);
+  
   // console.log(reaction);
   // console.log(vacansyId);
   const userData = useSelector((state) => {
@@ -32,7 +29,6 @@ const FirstModalForAccount = ({ onSubmit, onClose }) => {
   const chat = useSelector((state) => state.chats.chat);
   // console.log(chat);
   const isMobile = window.innerWidth <= 580;
->>>>>>> origin/test
 
   const handleCancel = () => {
     console.log("handleCancel вызывается");

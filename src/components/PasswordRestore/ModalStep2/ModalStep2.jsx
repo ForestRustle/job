@@ -329,10 +329,7 @@ const ModalStep2 = ({
   restorePasswordData,
   onCodeChange,
 }) => {
-<<<<<<< HEAD
-=======
   const { isMobile } = useResponsiveLayout();
->>>>>>> origin/test
   const [disabled, setDisabled] = useState(false);
   const [sendMoreTime, setSendMoreTime] = useState('Отправить снова');
   const [seconds, setSeconds] = useState(60);
@@ -385,7 +382,6 @@ const ModalStep2 = ({
   const handleOtpChange = (e) => {
     const newOtp = e.target.value;
     setOtp(newOtp);
-    console.log(newOtp);
 
     if (newOtp.length === 4) {
       console.log(newOtp, email);

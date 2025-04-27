@@ -112,10 +112,6 @@ const Additional = () => {
     }
   };
 
-<<<<<<< HEAD
-
-=======
->>>>>>> origin/test
   return (
     <div className={styles.rightBlock}>
       <div className={styles.rightBlock__education}>
