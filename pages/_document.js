@@ -25,7 +25,7 @@ class MyDocument extends Document {
 
                 <noscript>
                     <div>
-                        <img src="https://mc.yandex.ru/watch/101334897" style="position:absolute; left:-9999px;" alt="" />
+                        <img src="https://mc.yandex.ru/watch/101334897" style={{ position: 'absolute', left: '-9999px' }} alt="" />
                     </div>
                 </noscript>
 
