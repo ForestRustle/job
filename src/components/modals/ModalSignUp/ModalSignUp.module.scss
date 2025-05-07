@@ -23,7 +23,7 @@
   max-width: 604px;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 60px 0px;
+  padding: 35px 0px;
   display: flex;
   @include flex(column, flex-start, center);
   gap: 32px;
@@ -147,7 +147,7 @@
   padding: 0 106px;
   display: flex;
   @include flex(column, flex-start, center);
-  gap: 48px;
+  gap: 38px;
   @include _screenMobile {
     padding: 0;
     gap: 40px;
