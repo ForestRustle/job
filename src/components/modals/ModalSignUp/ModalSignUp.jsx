@@ -1040,7 +1040,7 @@ const ModalSignUp = ({ open }) => {
                     Нажимая Зарегистрироваться, Вы соглашаетесь
                     <br /> c{' '}
                     <a
-                      href="#"
+                      href="/agreement"
                       className={`${styles.link} ${styles.underline} ${styles.smalltext} ${styles.linksbox}`}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -1050,9 +1050,10 @@ const ModalSignUp = ({ open }) => {
                     </a>{' '}
                     и{' '}
                     <a
-                      href="#"
+                      href="/privacy"
                       className={`${styles.link} ${styles.underline} ${styles.smalltext}  ${styles.linksbox}`}
                       target="_blank"
+                      
                       rel="noopener noreferrer"
                     >
                       Политикой конфиденциальности

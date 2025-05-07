@@ -35,6 +35,7 @@ import {
   postResume,
   patchResume,
   patchResumePhoto,
+  resetResume,
 } from '@/store/API/resumeSlice';
 import { useUserId } from '@/hooks/useUserId';
 import { useFormatePhone } from '@/hooks/useFormatePhone';
@@ -48,6 +49,7 @@ const MainInfo = () => {
     const dateString = state.calendar;
     return dateString ? dateString : null;
   });
+
 
   // стор для записывания полученных со страницы данных
   // const resumeStoreData = useSelector((state) => state.resume);

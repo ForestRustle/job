@@ -16,6 +16,7 @@ import {
   addLanguage,
   addPortfolio,
   getResumeDetailById,
+  resetResume,
   updateResumeKey,
 } from '@/store/API/resumeSlice';
 import { useUserId } from '@/hooks/useUserId';
@@ -28,15 +29,12 @@ const Profession = () => {
   });
   const dispatch = useDispatch();
 
-  // useEffect(() => {
-  //   if (userData.resume_ids) {
-  //     userData.resume_ids.forEach((id_resume, index) => {
-  //       dispatch(getResumeDetailById(id_resume));
-  //     });
-  //   }
-  //   dispatch(getApplicantData(useUserId('access_token')));
-  // }, [dispatch]);
   const resumeStoreData = useSelector((state) => state.resume.resume);
+
+
+  console.log("userData:", userData)
+  console.log("resumeStoreData:", resumeStoreData)
+
   useEffect(() => {
     if (resumeStoreData.birth_date !== null) {
       const [year, month, day] = resumeStoreData.birth_date.split('-');
@@ -72,6 +70,21 @@ const Profession = () => {
     schedule: resumeStoreData.schedule || [],
     work_format: resumeStoreData.work_format || [],
   });
+
+  useEffect(() => {
+    setFormData({
+      id: resumeStoreData.id || null,
+      job_title: resumeStoreData.job_title || null,
+      salary: resumeStoreData.salary
+        ? resumeStoreData.salary.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
+        : null,
+      schedule: resumeStoreData.schedule || [],
+      work_format: resumeStoreData.work_format || [],
+    });
+  }, [resumeStoreData]);
+  
+
+
   const [errors, setErrors] = useState([]);
 
   const handleInputChange = (e) => {
@@ -145,7 +158,7 @@ const Profession = () => {
       });
     }
     // зарплата
-       if (formData.salary) {
+      if (formData.salary) {
         const salaryWithoutSpaces = formData.salary.replace(/\s/g, '');
         if (!regexSalary.test(salaryWithoutSpaces)) {
           newErrors.push({ id: 'salary', text: errorSymbol });

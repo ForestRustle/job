@@ -16,8 +16,8 @@ export const regexCity = /^[a-zA-Zа-яА-ЯЁё0-9\s-]*$/;
 //   /^\+7\((?:[1-9][0-9]{2}|[0-9][1-9][0-9]|[0-9]{2}[1-9])\)[0-9]{3}-[0-9]{2}-[0-9]{2}$/;
 // export const regexPhone = /^\+7 \((?!000)\d{3}\) \d{3}-\d{2}-\d{2}$/;
 // по макету на 09.10
-// export const regexPhone = /^\+7 \((?!000)\d{3}\) \d{3} \d{2} \d{2}$/;
-export const regexPhone = /^\+7 \(9\d{2}\) \d{3} \d{2} \d{2}$/;
+export const regexPhone = /^\+7 \((?!000)\d{3}\) \d{3} \d{2} \d{2}$/;
+// export const regexPhone = /^\+7 \(9\d{2}\) \d{3} \d{2} \d{2}$/; 
 
 export const regexSalary = /^\d+$/;
 export const regexProfessionEducationWork =
