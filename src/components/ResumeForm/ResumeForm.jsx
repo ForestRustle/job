@@ -20,6 +20,7 @@ import {
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 import { closePublishModal } from '@/store/formSlice';
 import ModalPublishResume from '@/components/modals/ModalPublish/ModalPublishResume';
+import { resetResume } from '@/store/API/resumeSlice';
 
 const ResumeForm = () => {
   const calendarRef = useRef(null);
@@ -28,6 +29,14 @@ const ResumeForm = () => {
   const calendar = useSelector(({ calendar }) => calendar);
   const openPublish = useSelector((state) => state.form.openPublish);
   const { isMobile } = useResponsiveLayout();
+  
+
+  // const didReset = useRef(false);
+  
+  // if (!didReset.current) {
+  //   dispatch(resetResume());
+  //   didReset.current = true;
+  // }
 
   useEffect(() => {
     const handleClickOutside = (event) => {

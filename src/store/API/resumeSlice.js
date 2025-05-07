@@ -1370,6 +1370,7 @@ export const deleteResumeTraining = createAsyncThunk(
   }
 );
 
+
 const resumeSlice = createSlice({
   name: 'resume',
   initialState: {
@@ -1457,6 +1458,7 @@ const resumeSlice = createSlice({
     },
     responseErrors: [],
     isLoading: false,
+    isResumeReset: false
   },
   reducers: {
     updateResumeKey: (state, action) => {
@@ -1470,6 +1472,74 @@ const resumeSlice = createSlice({
       if (state[`${key}`] !== undefined) {
         state[`${key}`] = data;
       }
+    },
+    resetResume(state) {
+      state.resume = {
+        id: null,
+        first_name: null,
+        last_name: null,
+        email: null,
+        phone: null,
+        experience: [{
+          id: null,
+          responsibility: null,
+          achievements: null,
+          start_month: null,
+          start_year: null,
+          end_month: null,
+          end_year: null,
+          to_date: false,
+          company_name: null,
+          profession: null,
+          resume: null,
+        }],
+        education: [{
+          id: null,
+          education_level: null,
+          institute_name: null,
+          faculty: null,
+          profession: null,
+          education_end_year: null,
+          resume: null,
+        }],
+        language: [{
+          id: null,
+          language: null,
+          language_level: null,
+          resume: null,
+          vacancy: null,
+        }],
+        training: [{
+          id: null,
+          institute_name: null,
+          faculty: null,
+          profession: null,
+          training_end_year: null,
+          certificate: null,
+          resume: null,
+        }],
+        portfolio: [{
+          id: null,
+          portfolio_description: '',
+          portfolio_link: null,
+          portfolio_file: null,
+          resume: null,
+        }],
+        job_title: null,
+        salary: null,
+        schedule: null,
+        work_format: null,
+        sex: null,
+        city: null,
+        remote_is_available: false,
+        birth_date: null,
+        only_year: false,
+        photo: null,
+        no_experience: false,
+        about_self: null,
+        date_of_creation: null,
+      };
+      state.isResumeReset = true;
     },
     setResumeList: (state, action) => {
       state.resumeList = action.payload;
@@ -1990,6 +2060,7 @@ const resumeSlice = createSlice({
 
 export const {
   updateResume,
+  resetResume,
   updateResumeKey,
   addLanguage,
   setLanguage,
