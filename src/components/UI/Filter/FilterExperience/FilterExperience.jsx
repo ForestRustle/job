@@ -29,7 +29,8 @@ import {
 	errorChoice,
 	errorEducationLevel,
 	errorUrlFormat,
-	errorTaxNumberFormat,
+	// errorTaxNumberFormat,
+	errorInnFormat,
 	errorDifference,
 	errorSymbol,
 } from "@/error";
