@@ -7,7 +7,7 @@ import styles from './PersonalInfo.module.scss';
 import { regexLetterNumberSymbol } from '@/regex';
 import { errorMaxSymbols, errorMinSymbols, errorSymbol } from '@/error';
 import { postApplicantResume } from '@/store/API/resumeApiSlice';
-import { patchResume, updateResumeKey } from '@/store/API/resumeSlice';
+import { patchResume, resetResume, updateResumeKey } from '@/store/API/resumeSlice';
 import {
   useDivideIntoInputText,
   useDivideIntoParagraphs,
@@ -17,6 +17,8 @@ const PersonalInfo = ({ about }) => {
   const dispatch = useDispatch();
 
   const resumeStoreData = useSelector((state) => state.resume.resume);
+
+
 
   const [formData, setFormData] = useState({
     id: resumeStoreData.id || null,
