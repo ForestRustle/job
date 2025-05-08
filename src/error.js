@@ -2,16 +2,16 @@ export const errorEmpty = `Заполните поле`;
 // export const errorEmpty = '';
 
 export const errorMinSymbols = (amount) => {
-  return `Введите не менее ${amount} символов`;
+	return `Введите не менее ${amount} символов`;
 };
 export const errorMaxSymbols = (amount) => {
-  return `Введите не более ${amount} символов`;
+	return `Введите не более ${amount} символов`;
 };
 export const errorSymbol = `Вы ввели недопустимый символ`;
 export const errorFileFormat = `Файл данного формата не поддерживается`;
 
 export const errorFileSize = (amount) => {
-  return `Файл не должен превышать ${amount} Мб`;
+	return `Файл не должен превышать ${amount} Мб`;
 };
 export const errorPhoneFormat = `Введите телефон в формате +7 (777) 777 77 77`;
 
@@ -27,13 +27,14 @@ export const errorUserAge = `Вам меньше 16 лет`;
 export const errorChoice = `Значение не выбрано`;
 export const errorUrlFormat = `Введите ссылку в формате URL`;
 export const errorTaxNumberFormat =
-  'Некорректно введен налоговый номер (10-12 цифр)';
+	"Некорректно введен налоговый номер (10-12 цифр)";
+export const errorInnFormat = "ИНН должен содержать 10 или 12 цифр";
 export const errorMaxSalary = (amount) => {
-  return `Максимальное значение поля ${amount}`;
+	return `Максимальное значение поля ${amount}`;
 };
 export const errorDifference = `Значение «от» не может превышать значение «до»`;
-export const errorExperienceRange = (firstCount, secondCount, field = '') => {
-  return `Введите в поле ${field} значение от ${firstCount} до ${secondCount}`;
+export const errorExperienceRange = (firstCount, secondCount, field = "") => {
+	return `Введите в поле ${field} значение от ${firstCount} до ${secondCount}`;
 };
 
 // import {
