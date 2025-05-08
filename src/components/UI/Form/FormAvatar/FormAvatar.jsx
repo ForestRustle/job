@@ -28,6 +28,7 @@ const FormAvatar = ({
   };
   const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/bmp'];
   const handleDeleteImage = (e) => {
+    console.log("DELETE")
     e.preventDefault();
     setImageUrl(null);
     document

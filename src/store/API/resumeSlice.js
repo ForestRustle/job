@@ -417,6 +417,7 @@ export const postResume = createAsyncThunk(
     }
   }
 );
+
 export const postResumeTraining = createAsyncThunk(
   'resume/postResumeTraining',
   async ({ data, file }, thunkAPI) => {
