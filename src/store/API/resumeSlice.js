@@ -758,6 +758,7 @@ export const patchResumePortfolio = createAsyncThunk(
     }
   }
 );
+
 export const patchResume = createAsyncThunk(
   'resume/patchResume',
   async ({ id_resume, data, photo }, thunkAPI) => {
@@ -820,6 +821,7 @@ export const patchResume = createAsyncThunk(
     }
   }
 );
+
 // export const patchResume = createAsyncThunk(
 //   'resume/patchResume',
 //   async ({ id_resume, data }, thunkAPI) => {

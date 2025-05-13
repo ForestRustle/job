@@ -88,10 +88,10 @@ export const store = configureStore({
     chatsAndMessages: chatsAndMessagesReducer,
   },
 
-  // middleware: (getDefaultMiddleware) =>
-  //   getDefaultMiddleware({
-  //     serializableCheck: false,
-  //   }),
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware({
+      serializableCheck: false,
+    }),
 
 
   devTools: true,

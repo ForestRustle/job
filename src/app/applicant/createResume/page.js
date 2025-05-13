@@ -78,9 +78,6 @@ export default function CreateResume() {
   }, [isLoadingApplicant, userData?.resume_ids]);
 
   console.log("Current applicant:", applicant);
-  console.log("Applicant resume_ids:", userData?.resume_ids);
-
-
 
   return (
     <main className={styles.main}>
