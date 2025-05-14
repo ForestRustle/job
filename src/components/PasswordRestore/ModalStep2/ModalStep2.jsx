@@ -442,6 +442,7 @@ const ModalStep2 = ({
               inputName={'otp'}
               biggerErrorText={true}
               maxLength={4}
+              hasError={errorOtp}
             />
             {errorOtp && (
               <div className={styles.otp_error}>

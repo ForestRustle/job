@@ -73,7 +73,10 @@ export default function ApplicantAccount() {
                 <AsideSteps setCurrentStepTitle={setCurrentStepTitle} />
               </div>
             </aside>
-            <div>{isLoading ? <LoadingSpinner /> : <Account />}</div>
+            <div>
+              {/* {isLoading ? <LoadingSpinner /> : <Account />} */}
+              <Account/>
+            </div>
           </>
         )}
       </div>

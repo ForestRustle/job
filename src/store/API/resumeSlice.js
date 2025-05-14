@@ -417,6 +417,7 @@ export const postResume = createAsyncThunk(
     }
   }
 );
+
 export const postResumeTraining = createAsyncThunk(
   'resume/postResumeTraining',
   async ({ data, file }, thunkAPI) => {
@@ -757,6 +758,7 @@ export const patchResumePortfolio = createAsyncThunk(
     }
   }
 );
+
 export const patchResume = createAsyncThunk(
   'resume/patchResume',
   async ({ id_resume, data, photo }, thunkAPI) => {
@@ -819,6 +821,7 @@ export const patchResume = createAsyncThunk(
     }
   }
 );
+
 // export const patchResume = createAsyncThunk(
 //   'resume/patchResume',
 //   async ({ id_resume, data }, thunkAPI) => {

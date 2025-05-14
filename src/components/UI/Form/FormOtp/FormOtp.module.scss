@@ -35,7 +35,10 @@
       color: $colorTextUnactive;
     }
   }
-  .errorBorder {
+  .error_border {
+    border-color: $colorInputBorderError;
+  }
+  .error_border:focus {
     border-color: $colorInputBorderError;
   }
   .errors_wrap {
