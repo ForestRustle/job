@@ -65,15 +65,7 @@ const ResumeDescription = () => {
 			top: 0,
 			behavior: "smooth",
 		});
-
-		// setTimeout(() => {
-		// 	console.log("window.scrollY после:", window.scrollY);
-		// 	console.log(
-		// 		"Header height:",
-		// 		document.querySelector("header")?.offsetHeight
-		// 	);
-		// }, 1000);
-	}, [data.id]);
+	}, [data?.id]);
 
 	// useEffect(() => {
 	//   // console.log(isReaction, 'карта', reactionList.length > 0);

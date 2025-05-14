@@ -60,7 +60,7 @@ const VacancieDescription = () => {
 			top: 0,
 			behavior: "smooth",
 		});
-	}, [data.id]);
+	}, [data?.id]);
 
 	useEffect(() => {
 		console.log(currentVacancy);
