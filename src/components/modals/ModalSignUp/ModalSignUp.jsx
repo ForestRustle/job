@@ -595,9 +595,9 @@ const ModalSignUp = ({ open }) => {
 	// изменение полей
 	const handleInputChange = (e) => {
 		let { name, value } = e.target;
-		if (name === "tux_number") {
-			value = value.replace(/[^0-9]/g, "");
-		}
+		// if (name === "tux_number") {
+		// 	value = value.replace(/[^0-9]/g, "");
+		// }
 		const updatedErrors = errors.filter((error) => error.id !== name);
 		setErrors(updatedErrors);
 
