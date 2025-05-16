@@ -34,6 +34,7 @@ import FormAvatar from "../UI/Form/FormAvatar/FormAvatar";
 import FormInput from "../UI/Form/FormInput/FormInput";
 import FormText from "../UI/Form/FormText/FormText";
 import styles from "./ModalFillCompanyInfo.module.scss";
+import { useFormateINN } from "@/hooks/useFormateINN";
 
 const ModalFillCompanyInfo = ({ open, handleNext }) => {
 	usePreventScroll(open);
@@ -193,8 +194,9 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
 				? errorEmpty
 				: !regexINN.test(formData.tux_number)
 					? errorInnFormat
-					: formData.tux_number.length < 12
-						? errorMinSymbols(10)
+					: formData.tux_number.length !== 10 &&
+						  formData.tux_number.length !== 12
+						? "ИНН должен содержать 10 или 12 цифр"
 						: "",
 			legal_address:
 				!formData.legal_address || formData.legal_address === ""
@@ -361,7 +363,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
 									id='tux_number'
 									label='ИНН компании'
 									inputName='tux_number'
-									value={formData.tux_number}
+									value={useFormateINN(formData.tux_number)}
 									disabled={true}
 									onChange={handleChange}
 									className={`${styles.formInput} ${

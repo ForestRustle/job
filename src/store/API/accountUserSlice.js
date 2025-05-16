@@ -1,9 +1,6 @@
 import { useCookie } from "@/hooks/useCookie";
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { path } from "./path";
-// устаревшее import { useFormateTaxNumber } from "@/hooks/useFormateINN";
-import { useFormateINN } from "@/hooks/useFormateINN";
-import { useUnformateTaxNumber } from "@/hooks/useUnformateTaxNumber";
 import { useFormatePhone } from "@/hooks/useFormatePhone";
 import { useUnformatePhone } from "@/hooks/useUnformatePhone";
 import Cookies from "js-cookie";
@@ -73,10 +70,6 @@ export const getEmployerData = createAsyncThunk(
 			}
 
 			const employerData = await response.json();
-			if (employerData.tux_number) {
-				// employerData.tux_number = useFormateTaxNumber(employerData.tux_number);
-				employerData.tux_number = useFormateINN(employerData.tux_number);
-			}
 			if (employerData.user.phone) {
 				employerData.user.phone = useFormatePhone(employerData.user.phone);
 			}
@@ -120,10 +113,6 @@ export const getEmployerDataForApplicant = createAsyncThunk(
 			}
 
 			const employerData = await response.json();
-			if (employerData.tux_number) {
-				// employerData.tux_number = useFormateTaxNumber(employerData.tux_number);
-				employerData.tux_number = useFormateINN(employerData.tux_number);
-			}
 			if (employerData.user.phone) {
 				employerData.user.phone = useFormatePhone(employerData.user.phone);
 			}
@@ -176,13 +165,12 @@ export const patchEmployerData = createAsyncThunk(
 			return alert("Возникла ошибка связи с сервером! Перезайдите в систему!");
 		}
 		try {
-			const unformattedTaxNumber = useUnformateTaxNumber(data.tux_number);
 			const unformattedPhone = useUnformatePhone(data.user.phone);
 			const sendData =
 				logo === null
 					? {
 							company_name: data.company_name,
-							tux_number: unformattedTaxNumber,
+							tux_number: data.tux_number,
 							legal_address: data.legal_address,
 							logo: logo,
 							url: data.url,
@@ -195,7 +183,7 @@ export const patchEmployerData = createAsyncThunk(
 						}
 					: {
 							company_name: data.company_name,
-							tux_number: unformattedTaxNumber,
+							tux_number: data.tux_number,
 							legal_address: data.legal_address,
 							url: data.url,
 							description: data.description,
@@ -250,10 +238,6 @@ export const patchEmployerData = createAsyncThunk(
 				console.log("Logo uploaded:", employerData);
 			}
 
-			if (employerData.tux_number) {
-				// employerData.tux_number = useFormateTaxNumber(employerData.tux_number);
-				employerData.tux_number = useFormateINN(employerData.tux_number);
-			}
 			if (employerData.user.phone) {
 				employerData.user.phone = useFormatePhone(employerData.user.phone);
 			}
@@ -294,10 +278,6 @@ export const patchEmployerLogo = createAsyncThunk(
 			}
 
 			const employerData = await response.json();
-			if (employerData.tux_number) {
-				// employerData.tux_number = useFormateTaxNumber(employerData.tux_number);
-				employerData.tux_number = useFormateINN(employerData.tux_number);
-			}
 			if (employerData.user.phone) {
 				employerData.user.phone = useFormatePhone(employerData.user.phone);
 			}
