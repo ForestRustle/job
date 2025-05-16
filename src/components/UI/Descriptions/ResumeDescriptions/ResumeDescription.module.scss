@@ -327,6 +327,7 @@
           text-align: left;
           display: flex;
           @include flex(column, flex-start, flex-start);
+          word-break: break-all;
           gap: 8px;
           @include _screenMobile {
             gap: 12px;
@@ -476,6 +477,7 @@
                 text-align: left;
                 display: flex;
                 @include flex(column, flex-start, flex-start);
+                word-break: break-word;
                 gap: 8px;
                 @include _screenMobile {
                   gap: 12px;
