@@ -209,6 +209,9 @@
   gap: 8px;
   line-height: 25.2px;
   letter-spacing: 0%;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  hyphens: auto;
   @include font(18px, $colorText, 400);
   @include _screenMobile {
     font-size: 16px;
