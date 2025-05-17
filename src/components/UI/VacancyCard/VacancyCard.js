@@ -202,8 +202,8 @@ const VacancyCard = (props) => {
               >
                 {publicationStatus(item)}
               </p>
-
-              {isActive || isModerated ? (
+              
+              {/* {isActive || isModerated ? (
                 <div className={styles.card__options__icons}>
                   <img
                     src="/images/card/archive.svg"
@@ -237,6 +237,45 @@ const VacancyCard = (props) => {
                     onClick={(e) => openDeleteModal(e)}
                   />
                 </div>
+              )} */}
+
+              {isActive && (
+                <img
+                  src="/images/card/archive.svg"
+                  alt="archive"
+                  className={styles.card__options__icons__img}
+                  onClick={(e) => handleArhivate(item, e)}
+                />
+              )}
+
+              {isModerated && (
+                <Link
+                  href={linkHrefEditVacancy}
+                  onClick={(e) => hendleRedact(item.id, e)}
+                >
+                  <img
+                    src="/images/card/redact.svg"
+                    alt="redact"
+                    className={styles.card__options__icons__img}
+                  />
+                </Link>
+              )}
+
+              {!isActive && !isModerated && (
+                <>
+                  <img
+                    src="/images/card/restore_trash.svg"
+                    alt="archive"
+                    className={styles.card__options__icons__img}
+                    onClick={(e) => handleActivate(item, e)}
+                  />
+                  <img
+                    src="/images/card/trash.svg"
+                    alt="delete"
+                    className={styles.card__options__icons__img}
+                    onClick={(e) => openDeleteModal(e)}
+                  />
+                </>
               )}
             </div>
           </div>
