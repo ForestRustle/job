@@ -22,16 +22,15 @@ export default function EmployerAccount() {
   
   useEffect(() => {
     dispatch(getEmployerData(useUserId("access_token")));
-    console.log(isLoading);
   }, [dispatch]);
 
   const goBack = () => {
     setAsideVisible(true);
   };
 
-  useEffect(() => {
-    console.log(isLoading);
-  }, [isLoading]);
+  // useEffect(() => {
+  //   console.log(isLoading);
+  // }, [isLoading]);
 
   return (
     <main className={`${page === 1 ? styles.main : styles.main}`}>
