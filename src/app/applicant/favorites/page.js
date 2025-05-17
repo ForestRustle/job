@@ -48,7 +48,7 @@ export default function Favorites() {
 
   return (
     <main className={styles.main}>
-      <nav className={styles.nav}>
+      {/* <nav className={styles.nav}>
         {!isMobile && <Nav page="Избранное" />}
       </nav>
       <nav className={styles.nav}>
@@ -59,6 +59,16 @@ export default function Favorites() {
             onFavoritesClick={() => setAsideVisible(true)}
           />
         }
+      </nav> */}
+      <nav className={styles.nav}>
+        {!isMobile && <Nav page="Избранное" />}
+        {isMobile && !isAsideVisible && currentCardId && (
+          <Nav 
+            page="Карточка вакансии" 
+            isFavorite={true}
+            onFavoritesClick={() => setAsideVisible(true)}
+          />
+        )}
       </nav>
       <div className={styles.container}>
         {isMobile ? (
@@ -92,9 +102,9 @@ export default function Favorites() {
                       })}
                     </>
                   ) : (
-                    <div className={styles.container__aside__message}>
-                      <h2 className={styles.container__aside__message__txt}>
-                        У Вас нет избранных вакансий
+                    <div className={styles.container__aside__message_mobile}>
+                      <h2 className={styles.container__aside__message__txt_mobile}>
+                        Добавьте вакансию в избранное, чтобы не потерять контакты
                       </h2>
                     </div>
                   )}

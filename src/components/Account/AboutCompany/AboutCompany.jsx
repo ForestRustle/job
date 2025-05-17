@@ -32,6 +32,7 @@ import {
 } from "@/store/API/accountUserSlice";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { useFormateINN } from "@/hooks/useFormateINN";
 
 import FormText from "@/components/UI/Form/FormText/FormText";
 
@@ -72,10 +73,7 @@ const AboutCompany = () => {
 
 	useEffect(() => {
 		if (accountUserData || formData.user.email === "") {
-			console.log(
-				"accountUserDataccountUserDataccountUserDataccountUserDat",
-				accountUserData
-			);
+			
 			setFormData({
 				company_name: accountUserData.company_name,
 				tux_number: accountUserData.tux_number,
@@ -308,7 +306,7 @@ const AboutCompany = () => {
 								type='text'
 								disabled={true}
 								inputName='tux_number'
-								value={formData.tux_number}
+								value={useFormateINN(formData.tux_number)}
 								onChange={handleChange}
 							/>
 

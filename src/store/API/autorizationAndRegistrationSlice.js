@@ -16,7 +16,7 @@ export const postApplicantData = createAsyncThunk(
         body: JSON.stringify(applicantData),
       });
 
-      console.log('Response status:', response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
@@ -55,7 +55,7 @@ export const postEmployerData = createAsyncThunk(
         }),
       });
 
-      console.log('Response status:', response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
@@ -85,7 +85,7 @@ export const postVerifyData = createAsyncThunk(
         },
         body: JSON.stringify(verifyData),
       });
-      console.log('Response status:', response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
@@ -115,7 +115,7 @@ export const postResendEmailData = createAsyncThunk(
         },
         body: JSON.stringify({ email: emailData }),
       });
-      console.log('Response status:', response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
@@ -147,7 +147,7 @@ export const postAutorizationData = createAsyncThunk(
         body: JSON.stringify(autorizationData),
       });
 
-      console.log('Response status:', response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
@@ -183,7 +183,7 @@ export const postAutorizationRefreshData = createAsyncThunk(
         },
         body: JSON.stringify(autorizationData),
       });
-      console.log('Response status:', response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();

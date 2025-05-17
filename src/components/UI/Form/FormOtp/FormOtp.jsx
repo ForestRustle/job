@@ -4,7 +4,7 @@ import { regexSalary } from "@/regex";
 import { useState } from "react";
 import styles from "./FormOtp.module.scss";
 
-function FormOtp({ value, inputName, onChange, className }) {
+function FormOtp({ value, inputName, onChange, className, hasError = false}) {
   const [inputValue, setInputValue] = useState(value || "");
   const [errors, setErrors] = useState([]);
 
@@ -38,9 +38,10 @@ function FormOtp({ value, inputName, onChange, className }) {
       <input
         type="number"
         //  type="text"
-        className={`${styles.input} ${className} ${styles.number_input} ${
-          errors && styles.error_border
-        }`}
+        // className={`${styles.input} ${className} ${styles.number_input} ${
+        //   errors && styles.error_border
+        // }`}
+        className={`${styles.input} ${className} ${styles.number_input} ${hasError ? styles.error_border : ''}`}
         name={inputName}
         value={inputValue}
         maxLength={4}

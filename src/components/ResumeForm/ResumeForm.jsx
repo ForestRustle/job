@@ -22,6 +22,13 @@ import { closePublishModal } from '@/store/formSlice';
 import ModalPublishResume from '@/components/modals/ModalPublish/ModalPublishResume';
 import { resetResume } from '@/store/API/resumeSlice';
 
+  // const didReset = useRef(false);
+  
+  // if (!didReset.current) {
+  //   dispatch(resetResume());
+  //   didReset.current = true;
+  // }
+  
 const ResumeForm = () => {
   const calendarRef = useRef(null);
   const dispatch = useDispatch();
@@ -31,12 +38,6 @@ const ResumeForm = () => {
   const { isMobile } = useResponsiveLayout();
   
 
-  // const didReset = useRef(false);
-  
-  // if (!didReset.current) {
-  //   dispatch(resetResume());
-  //   didReset.current = true;
-  // }
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -74,12 +75,31 @@ const ResumeForm = () => {
                 : `${styles.form} `
             }
           >
-            {page === 0 ? <Profession /> : null}
+
+            <div className={page === 0 ? '' : styles.hidden}>
+              <Profession />
+            </div>
+            <div className={page === 1 ? '' : styles.hidden}>
+              <MainInfo />
+            </div>
+            <div className={page === 2 ? '' : styles.hidden}>
+              <Experience />
+            </div>
+            <div className={page === 3 ? '' : styles.hidden}>
+              <Education /> 
+            </div>
+            <div className={page === 4 ? '' : styles.hidden}>
+              <Additional />
+            </div>
+            <div className={page === 5 ? '' : styles.hidden}>
+              <PersonalInfo />
+            </div>
+            {/* {page === 0 ? <Profession /> : null}
             {page === 1 ? <MainInfo /> : null}
             {page === 2 ? <Experience /> : null}
             {page === 3 ? <Education /> : null}
             {page === 4 ? <Additional /> : null}
-            {page === 5 ? <PersonalInfo /> : null}
+            {page === 5 ? <PersonalInfo /> : null} */}
           </form>
         </div>
       )}

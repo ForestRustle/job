@@ -20,9 +20,6 @@ export default function ApplicantAccount() {
     dispatch(getApplicantData(useUserId('access_token')));
   }, [dispatch]);
 
-
-
-
   const { isAsideVisible, setAsideVisible, isMobile } = useResponsiveLayout();
   const [currentStepTitle, setCurrentStepTitle] = useState('');
 
@@ -73,7 +70,10 @@ export default function ApplicantAccount() {
                 <AsideSteps setCurrentStepTitle={setCurrentStepTitle} />
               </div>
             </aside>
-            <div>{isLoading ? <LoadingSpinner /> : <Account />}</div>
+            <div>
+              {isLoading ? <LoadingSpinner /> : <Account />}
+              {/* <Account/> */}
+            </div>
           </>
         )}
       </div>

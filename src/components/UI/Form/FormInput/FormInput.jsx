@@ -3,6 +3,7 @@ import { regexPhone } from "@/regex";
 import styles from "./FormInput.module.scss";
 import { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
+import { useFormateINN } from "@/hooks/useFormateINN";
 
 function FormInput({
 	value,
@@ -132,15 +133,16 @@ function FormInput({
 			newValue = formattedValue;
 		}
 		if (inputName === "tux_number") {
-			const inputValue = newValue.replace(/\D/g, "");
+			const digitsOnly = newValue.replace(/\D/g, "");
 
-			let formattedValue = "";
-			if (inputValue.length > 0) formattedValue += `${inputValue.slice(0, 2)}`;
-			if (inputValue.length >= 3)
-				formattedValue += ` ${inputValue.slice(2, 4)}`;
-			if (inputValue.length >= 5) formattedValue += ` ${inputValue.slice(4)}`;
+			setInputValue(useFormateINN(digitsOnly));
 
-			newValue = formattedValue;
+			if (typeof onChange === "function") {
+				onChange({
+					target: { name: inputName, value: digitsOnly },
+				});
+			}
+			return;
 		}
 
 		setInputValue(newValue);

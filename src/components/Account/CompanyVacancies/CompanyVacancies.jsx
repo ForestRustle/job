@@ -70,8 +70,7 @@ const CompanyVacancies = (isMobile) => {
     let moderatedVacancies = vacanciesList.filter(
       (item) => item.is_moderated === true
     );
-
-
+    console.log("moderatedVacancies", moderatedVacancies)
     dispatch(setModeratedVacancies(moderatedVacancies));
     dispatch(setCurrentVacancies());
   }, [vacanciesList]);

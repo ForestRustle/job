@@ -19,12 +19,12 @@ const Account = () => {
   // console.log('Mode:', mode); // Проверим режим работы
 
   return (
-    <form className={styles.form}>
+    <div className={styles.form}>
       {page === 0 && <About />}
       {/* {page === 1 && <Notifications />} */}
       {page === 2 && <Security />}
       {page === 3 && <Support />}
-    </form>
+    </div>
   );
 };
 
