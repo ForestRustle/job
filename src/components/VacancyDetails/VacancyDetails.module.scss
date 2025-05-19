@@ -71,7 +71,7 @@
     font-weight: 400;
     text-align: left;
     margin: 20px 0;
-    word-break: break-all;
+    word-break: break-word;
     @include _screenMobile {
       font-size: 16px;
       margin: 10px 0;
@@ -95,7 +95,7 @@
     }
 
     div {
-      word-break: break-all;
+      word-break: break-word;
     }
 
     &::after {
@@ -200,5 +200,5 @@
 }
 
 .section_text {
-  word-break: break-all;
+  word-break: break-word;
 }

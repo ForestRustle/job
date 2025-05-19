@@ -327,7 +327,7 @@
           text-align: left;
           display: flex;
           @include flex(column, flex-start, flex-start);
-          word-break: break-all;
+          word-break: break-word;
           gap: 8px;
           @include _screenMobile {
             gap: 12px;
@@ -507,7 +507,6 @@
               font-size: 16px;
               line-height: 22.4px;
               white-space: wrap;
-              // word-break: break-all;
             }
           }
         }
