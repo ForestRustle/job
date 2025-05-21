@@ -9,6 +9,7 @@
   flex-direction: row-reverse;
   justify-content: space-between;
   gap: 12px;
+  white-space: nowrap;
   @include _screenMobile {
     // grid-template-columns: 1fr 12px minmax(0px, 1fr);
   }
