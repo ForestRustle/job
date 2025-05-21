@@ -9,13 +9,13 @@
 	flex-direction: row-reverse;
 	justify-content: space-between;
 	gap: 12px;
+	white-space: nowrap;
 	@include _screenMobile {
 		// grid-template-columns: 1fr 12px minmax(0px, 1fr);
 	}
 	.btn {
 		max-width: 94px;
 		padding: 12px 23px;
-		white-space: nowrap;
 		@include font(16px, $colorTextLight, 400);
 		line-height: 19.2px;
 		align-items: center;
