@@ -1,7 +1,7 @@
 'use client';
 import ResponseModalForEmployer from '@/components/Response/ResponseModalForEmployer/ResponseModalForEmployer';
 import Filter from '@/components/UI/Filter/Filter';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import styles from './page.module.scss';
 import EmployerCard from '@/components/UI/EmployerCard/EmployerCard';
 import {
@@ -26,16 +26,17 @@ import { ContentEmptyBlock } from '@/components/UI/EmptyBlocks/ContentEmpty';
 export default function SearchVacancy() {
   // usePreventScroll(true);
   const dispatch = useDispatch();
-  const visibleMobileFilter = useSelector(
-    (state) => state.filter.visibleMobileFilter
-  );
+  const visibleMobileFilter = useSelector((state) => state.filter.visibleMobileFilter);
   const [showResponseModal, setShowResponseModal] = useState(false);
   const isLoading = useSelector((state) => state.vacancies.isLoading);
   const currentCardId = useSelector((state) => state.favPage.currentId);
   const n = 5;
-  //const { isMobile } = useResponsiveLayout();
-
+  // Получаем все вакансии
+  const vacanciesList = useSelector((state) => state.vacancies.vacanciesList) ?? [];
+  const isAuthorization = Boolean(useSelector((state) => state.accountUser.applicant.user.email));
   const { isAsideVisible, setAsideVisible, isMobile } = useResponsiveLayout();
+  const handleOptionClick = isMobile ? () => setAsideVisible(false) : undefined;
+  //const { isMobile } = useResponsiveLayout();
 
   const goBack = () => {
     setAsideVisible(true);
@@ -51,18 +52,30 @@ export default function SearchVacancy() {
     // Получаем развёрнутые данные вакансии
     // dispatch(getVacancyForApplicant(currentCardId));
   }, []);
+  
+  useEffect(() => {
+    // Обновляем развёрнутые данные вакансии, при смене id
+    if (currentCardId) {
+      dispatch(getVacancyForApplicant(currentCardId));
+    }
+  }, [currentCardId]);
+
+  const vacancyCards = useMemo(() => {
+    if (vacanciesList.length === 0) {
+      return <AsideEmptyBlock />;
+    }
+  
+    return vacanciesList.map((item) => (
+      <EmployerCard
+        key={item.id}
+        item={item}
+        onOptionClick={handleOptionClick}
+      />
+    ));
+  }, [vacanciesList]);
 
   
 
-  useEffect(() => {
-    // Обновляем развёрнутые данные вакансии, при смене id
-    dispatch(getVacancyForApplicant(currentCardId));
-  }, [currentCardId]);
-
-  // Получаем все вакансии
-  const vacanciesList = useSelector((state) => state.vacancies.vacanciesList);
-  const data = vacanciesList.length > 0 ? vacanciesList : [];
-  const isAuthorization = Boolean(useSelector((state) => state.accountUser.applicant.user.email));
   return (
     <>
       {visibleMobileFilter ? (
@@ -85,7 +98,7 @@ export default function SearchVacancy() {
                     <VacancyDescriptionSkeleton />
                   ) : (
                     <>
-                      {data.length > 0 ? (
+                      {vacanciesList.length > 0 ? (
                         <>
                           <BackButton
                             isMobile={isMobile}
@@ -112,20 +125,7 @@ export default function SearchVacancy() {
                       ))
                     ) : (
                       <>
-                        {data.length > 0 ? (
-                          data.map((item, index) => {
-                            return (
-                              <EmployerCard
-                                key={item.id}
-                                // index={index}
-                                item={item}
-                                onOptionClick={() => setAsideVisible(false)}
-                              />
-                            );
-                          })
-                        ) : (
-                          <AsideEmptyBlock />
-                        )}
+                      {vacancyCards}
                       </>
                     )}
                   </aside>
@@ -135,25 +135,13 @@ export default function SearchVacancy() {
               //ДЕСКТОПНАЯ ВЕРСИЯ
               <>
                 <aside className={styles.aside}>
-                  {isLoading ? (
+                  {isLoading && !currentCardId ? (
                     [...Array(n)].map((_, index) => (
                       <VacansyCardSkeleton key={index} />
                     ))
                   ) : (
                     <>
-                      {data.length > 0 ? (
-                        data.map((item, index) => {
-                          return (
-                            <EmployerCard
-                              key={item.id}
-                              // index={index}
-                              item={item}
-                            />
-                          );
-                        })
-                      ) : (
-                        <AsideEmptyBlock />
-                      )}
+                    {vacancyCards}
                     </>
                   )}
                 </aside>
@@ -163,7 +151,7 @@ export default function SearchVacancy() {
                     <VacancyDescriptionSkeleton />
                   ) : (
                     <>
-                      {data.length > 0 && currentCardId !== null ? (
+                      {vacanciesList.length > 0 && currentCardId !== null ? (
                         <>
                           <VacancieDescription />
                         </>
