@@ -34,14 +34,6 @@ const Profession = () => {
 	console.log("userData:", userData);
 	console.log("resumeStoreData:", resumeStoreData);
 
-	// useEffect(() => {
-	//   if (resumeStoreData.birth_date !== null) {
-	//     const [year, month, day] = resumeStoreData.birth_date.split('-');
-	//     dispatch(setDay(day));
-	//     dispatch(setMonth(month));
-	//     dispatch(setYear(year));
-	//   }
-	// }, []);
 	useEffect(() => {
 		if (resumeStoreData.birth_date) {
 			// null-safe

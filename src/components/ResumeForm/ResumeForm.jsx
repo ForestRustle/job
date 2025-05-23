@@ -76,7 +76,7 @@ const ResumeForm = () => {
             }
           >
 
-            <div className={page === 0 ? '' : styles.hidden}>
+            {/* <div className={page === 0 ? '' : styles.hidden}>
               <Profession />
             </div>
             <div className={page === 1 ? '' : styles.hidden}>
@@ -93,13 +93,13 @@ const ResumeForm = () => {
             </div>
             <div className={page === 5 ? '' : styles.hidden}>
               <PersonalInfo />
-            </div>
-            {/* {page === 0 ? <Profession /> : null}
+            </div> */}
+            {page === 0 ? <Profession /> : null}
             {page === 1 ? <MainInfo /> : null}
             {page === 2 ? <Experience /> : null}
             {page === 3 ? <Education /> : null}
             {page === 4 ? <Additional /> : null}
-            {page === 5 ? <PersonalInfo /> : null} */}
+            {page === 5 ? <PersonalInfo /> : null}
           </form>
         </div>
       )}
