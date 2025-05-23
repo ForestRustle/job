@@ -1,3 +1,4 @@
+// нерабочий новый код
 // 'use client';
 // import FormButton from '@/components/UI/Form/FormButton/FormButton';
 // import FormInput from '@/components/UI/Form/FormInput/FormInput';
@@ -71,14 +72,6 @@
 //     email: accountUserData.user.email || null,
 //     phone: useFormatePhone(accountUserData.user.phone) || null,
 //   });
-
-//   useEffect(() => {
-//     setFormData((prevFormData) => ({
-//       ...prevFormData,
-//       photo: resumeStoreData.photo || null,
-//     }));
-//   }, [resumeStoreData.photo]);
-
 //   // состояние для ошибок
 //   const [errors, setErrors] = useState([]);
 
@@ -91,20 +84,12 @@
 //         : [],
 //   });
 
-//   // // забираем файл аватара
-//   // const handleAvatarChange = (imageData) => {
-//   //   setFormData((prevFormData) => ({
-//   //     ...prevFormData,
-//   //     photo: imageData,
-//   //   }));
-//   // };
-
-//   const [photoFile, setPhotoFile] = useState(null);
-//   const [photoUrl, setPhotoUrl] = useState(resumeStoreData.photo || null);
-
-//   const handleAvatarChange = (file) => {
-//     setPhotoFile(file);                      // сохраняем File для отправки
-//     setPhotoUrl(URL.createObjectURL(file));  // создаём preview URL
+//   // забираем файл аватара
+//   const handleAvatarChange = (imageData) => {
+//     setFormData((prevFormData) => ({
+//       ...prevFormData,
+//       photo: imageData,
+//     }));
 //   };
 
 //   // Забираем состояние FormInput и записываем в состояние FormData
@@ -511,8 +496,6 @@
 
 //   // инициализация валидации и отправки данных
 //   const handleNext = (e) => {
-//     console.log('ОТПРАВЛЯЕМ ОТПРАВЛЯЕМОТПРАВЛЯЕМОТПРАВЛЯЕМОТПРАВЛЯЕМОТПРАВЛЯЕМ photo:', formData.photo, formData.photo instanceof File);
-
 //     if (e && e.preventDefault) {
 //       e.preventDefault();
 //     }
@@ -615,7 +598,6 @@
 //     );
 //     return true;
 //   };
-
 
 //   return (
 //     <div className={styles.form__page2}>
@@ -791,6 +773,8 @@
 
 // export default MainInfo;
 
+// рабочий, старый код
+
 'use client';
 import FormButton from '@/components/UI/Form/FormButton/FormButton';
 import FormInput from '@/components/UI/Form/FormInput/FormInput';
@@ -828,7 +812,6 @@ import {
   postResume,
   patchResume,
   patchResumePhoto,
-  resetResume,
 } from '@/store/API/resumeSlice';
 import { useUserId } from '@/hooks/useUserId';
 import { useFormatePhone } from '@/hooks/useFormatePhone';
@@ -842,7 +825,6 @@ const MainInfo = () => {
     const dateString = state.calendar;
     return dateString ? dateString : null;
   });
-
 
   // стор для записывания полученных со страницы данных
   // const resumeStoreData = useSelector((state) => state.resume);

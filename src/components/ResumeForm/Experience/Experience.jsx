@@ -1,3 +1,4 @@
+// нерабочий новый код
 // 'use client';
 // import FormButton from '@/components/UI/Form/FormButton/FormButton';
 // import FormCheckbox from '@/components/UI/Form/FormCheckbox/FormCheckbox';
@@ -14,7 +15,6 @@
 //   deleteResumeExperience,
 //   patchResumeExperience,
 //   postResumeExperience,
-//   resetResume,
 // } from '@/store/API/resumeSlice';
 // import { useDivideIntoParagraphs } from '@/hooks/useDivideIntoParagraphs';
 
@@ -23,27 +23,56 @@
 
 //   const resumeStoreData = useSelector((state) => state.resume.resume);
 
+//   // const [formData, setFormData] = useState({
+//   //   id: resumeStoreData.id || null,
+//   //   no_experience: resumeStoreData.no_experience || false,
+//   //   experience: resumeStoreData.experience || [
+//   //     {
+//   //       id: null,
+//   //       responsibility: null,
+//   //       achievements: null,
+//   //       start_month: null,
+//   //       start_year: null,
+//   //       end_month: null,
+//   //       end_year: null,
+//   //       to_date: false,
+//   //       company_name: null,
+//   //       profession: null,
+//   //       resume: null,
+//   //     },
+//   //   ],
+//   // });
 
+//   const [formData, setFormData] = useState(null);
+  
+//   const defaultWorkPlace = {
+//     id: null,
+//     responsibility: null,
+//     achievements: null,
+//     start_month: null,
+//     start_year: null,
+//     end_month: null,
+//     end_year: null,
+//     to_date: false,
+//     company_name: null,
+//     profession: null,
+//     resume: null,
+//   };
+  
+//   useEffect(() => {
+//     if (resumeStoreData && typeof resumeStoreData === 'object') {
+//       setFormData({
+//         id: resumeStoreData.id || null,
+//         no_experience: resumeStoreData.no_experience || false,
+//         experience: Array.isArray(resumeStoreData.experience)
+//           ? resumeStoreData.experience.length > 0
+//             ? resumeStoreData.experience
+//             : [defaultWorkPlace] // твой объект по умолчанию
+//           : [defaultWorkPlace],
+//       });
+//     }
+//   }, [resumeStoreData]);
 
-//   const [formData, setFormData] = useState({
-//     id: resumeStoreData.id || null,
-//     no_experience: resumeStoreData.no_experience || false,
-//     experience: resumeStoreData.experience || [
-//       {
-//         id: null,
-//         responsibility: null,
-//         achievements: null,
-//         start_month: null,
-//         start_year: null,
-//         end_month: null,
-//         end_year: null,
-//         to_date: false,
-//         company_name: null,
-//         profession: null,
-//         resume: null,
-//       },
-//     ],
-//   });
 
 //   const [disabled, setDisabled] = useState(false);
 //   const [errors, setErrors] = useState([]);
@@ -58,12 +87,22 @@
 //     resumeStoreData.no_experience ? setDisabled(true) : setDisabled(false);
 //   }, []);
 
-//   useEffect(() => {
-//     setFormData((prevFormData) => ({
-//       ...prevFormData,
-//       experience: resumeStoreData.experience,
-//     }));
-//   }, [resumeStoreData.experience.length]);
+//   // useEffect(() => {
+//   //   setFormData((prevFormData) => ({
+//   //     ...prevFormData,
+//   //     experience: resumeStoreData.experience,
+//   //   }));
+//   // }, [resumeStoreData.experience.length]);
+
+//   // useEffect(() => {
+//   //   if (Array.isArray(resumeStoreData.experience)) {
+//   //     setFormData((prevFormData) => ({
+//   //       ...prevFormData,
+//   //       experience: resumeStoreData.experience,
+//   //     }));
+//   //   }
+//   // }, [resumeStoreData.experience]);
+
 
 //   const [checkboxValue, setCheckboxValue] = useState({
 //     no_experience: resumeStoreData.no_experience === true ? ['Без опыта'] : [],
@@ -320,6 +359,8 @@
 //     return true;
 //   };
 
+//   if (!formData) return null;
+
 //   return (
 //     <div className={styles.form__page3}>
 //       <div className={styles.formbox}>
@@ -371,6 +412,8 @@
 
 // export default Experience;
 
+
+// рабочий старый код
 'use client';
 import FormButton from '@/components/UI/Form/FormButton/FormButton';
 import FormCheckbox from '@/components/UI/Form/FormCheckbox/FormCheckbox';
@@ -395,56 +438,25 @@ const Experience = () => {
 
   const resumeStoreData = useSelector((state) => state.resume.resume);
 
-  // const [formData, setFormData] = useState({
-  //   id: resumeStoreData.id || null,
-  //   no_experience: resumeStoreData.no_experience || false,
-  //   experience: resumeStoreData.experience || [
-  //     {
-  //       id: null,
-  //       responsibility: null,
-  //       achievements: null,
-  //       start_month: null,
-  //       start_year: null,
-  //       end_month: null,
-  //       end_year: null,
-  //       to_date: false,
-  //       company_name: null,
-  //       profession: null,
-  //       resume: null,
-  //     },
-  //   ],
-  // });
-
-  const [formData, setFormData] = useState(null);
-  
-  const defaultWorkPlace = {
-    id: null,
-    responsibility: null,
-    achievements: null,
-    start_month: null,
-    start_year: null,
-    end_month: null,
-    end_year: null,
-    to_date: false,
-    company_name: null,
-    profession: null,
-    resume: null,
-  };
-  
-  useEffect(() => {
-    if (resumeStoreData && typeof resumeStoreData === 'object') {
-      setFormData({
-        id: resumeStoreData.id || null,
-        no_experience: resumeStoreData.no_experience || false,
-        experience: Array.isArray(resumeStoreData.experience)
-          ? resumeStoreData.experience.length > 0
-            ? resumeStoreData.experience
-            : [defaultWorkPlace] // твой объект по умолчанию
-          : [defaultWorkPlace],
-      });
-    }
-  }, [resumeStoreData]);
-
+  const [formData, setFormData] = useState({
+    id: resumeStoreData.id || null,
+    no_experience: resumeStoreData.no_experience || false,
+    experience: resumeStoreData.experience || [
+      {
+        id: null,
+        responsibility: null,
+        achievements: null,
+        start_month: null,
+        start_year: null,
+        end_month: null,
+        end_year: null,
+        to_date: false,
+        company_name: null,
+        profession: null,
+        resume: null,
+      },
+    ],
+  });
 
   const [disabled, setDisabled] = useState(false);
   const [errors, setErrors] = useState([]);
@@ -459,22 +471,12 @@ const Experience = () => {
     resumeStoreData.no_experience ? setDisabled(true) : setDisabled(false);
   }, []);
 
-  // useEffect(() => {
-  //   setFormData((prevFormData) => ({
-  //     ...prevFormData,
-  //     experience: resumeStoreData.experience,
-  //   }));
-  // }, [resumeStoreData.experience.length]);
-
-  // useEffect(() => {
-  //   if (Array.isArray(resumeStoreData.experience)) {
-  //     setFormData((prevFormData) => ({
-  //       ...prevFormData,
-  //       experience: resumeStoreData.experience,
-  //     }));
-  //   }
-  // }, [resumeStoreData.experience]);
-
+  useEffect(() => {
+    setFormData((prevFormData) => ({
+      ...prevFormData,
+      experience: resumeStoreData.experience,
+    }));
+  }, [resumeStoreData.experience.length]);
 
   const [checkboxValue, setCheckboxValue] = useState({
     no_experience: resumeStoreData.no_experience === true ? ['Без опыта'] : [],
@@ -730,8 +732,6 @@ const Experience = () => {
 
     return true;
   };
-
-  if (!formData) return null;
 
   return (
     <div className={styles.form__page3}>

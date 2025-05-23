@@ -7,7 +7,7 @@ import styles from './PersonalInfo.module.scss';
 import { regexLetterNumberSymbol } from '@/regex';
 import { errorMaxSymbols, errorMinSymbols, errorSymbol } from '@/error';
 import { postApplicantResume } from '@/store/API/resumeApiSlice';
-import { patchResume, resetResume, updateResumeKey } from '@/store/API/resumeSlice';
+import { patchResume, updateResumeKey } from '@/store/API/resumeSlice';
 import {
   useDivideIntoInputText,
   useDivideIntoParagraphs,
