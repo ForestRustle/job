@@ -71,8 +71,8 @@ export default function ApplicantAccount() {
               </div>
             </aside>
             <div>
-              {isLoading ? <LoadingSpinner /> : <Account />}
-              {/* <Account/> */}
+              {/* {isLoading ? <LoadingSpinner /> : <Account />} */}
+              <Account/>
             </div>
           </>
         )}

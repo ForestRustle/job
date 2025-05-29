@@ -1,3 +1,4 @@
+// нерабочий новый код
 "use client";
 import { useState, useEffect, useRef } from "react";
 import FormButton from "@/components/UI/Form/FormButton/FormButton";
@@ -34,14 +35,6 @@ const Profession = () => {
 	console.log("userData:", userData);
 	console.log("resumeStoreData:", resumeStoreData);
 
-	// useEffect(() => {
-	//   if (resumeStoreData.birth_date !== null) {
-	//     const [year, month, day] = resumeStoreData.birth_date.split('-');
-	//     dispatch(setDay(day));
-	//     dispatch(setMonth(month));
-	//     dispatch(setYear(year));
-	//   }
-	// }, []);
 	useEffect(() => {
 		if (resumeStoreData.birth_date) {
 			// null-safe
@@ -194,25 +187,80 @@ const Profession = () => {
 		return newErrors.length === 0;
 	};
 
-	const handleNext = (e) => {
+	// const handleNext = (e) => {
+	// 	if (e && e.preventDefault) {
+	// 		e.preventDefault();
+	// 	}
+	// 	const isValid = validateForm();
+	// 	if (isValid) {
+	// 		// Удаляем пробелы из salary перед сохранением
+	// 		const salaryWithoutSpaces = formData.salary
+	// 			? formData.salary.replace(/\s/g, "")
+	// 			: null;
+
+	// 		dispatch(updateResumeKey({ key: "job_title", data: formData.job_title }));
+	// 		dispatch(updateResumeKey({ key: "salary", data: salaryWithoutSpaces }));
+	// 		dispatch(updateResumeKey({ key: "schedule", data: formData.schedule }));
+	// 		dispatch(
+	// 			updateResumeKey({ key: "work_format", data: formData.work_format })
+	// 		);
+	// 	}
+	// 	return isValid;
+	// };
+	const [requestError, setRequestError] = useState(false);
+	const [isSubmitting, setIsSubmitting] = useState(false);
+
+
+	// const handleNext = async (e) => {
+	// 	if (e && e.preventDefault) {
+	// 		e.preventDefault();
+	// 	}
+	// 	const isValid = validateForm();
+	// 	if (isValid) {
+	// 		const salaryWithoutSpaces = formData.salary
+	// 		? formData.salary.replace(/\s/g, "")
+	// 		: null;
+
+	// 		await dispatch(updateResumeKey({ key: "job_title", data: formData.job_title }));
+	// 		await dispatch(updateResumeKey({ key: "salary", data: salaryWithoutSpaces }));
+	// 		await dispatch(updateResumeKey({ key: "schedule", data: formData.schedule }));
+	// 		await dispatch(updateResumeKey({ key: "work_format", data: formData.work_format }));
+	// 	}
+	// 	return isValid;
+	// };
+
+
+	const handleNext = async (e) => {
 		if (e && e.preventDefault) {
 			e.preventDefault();
 		}
+		setIsSubmitting(true);
+		setRequestError(false);
 		const isValid = validateForm();
 		if (isValid) {
-			// Удаляем пробелы из salary перед сохранением
+			try {
 			const salaryWithoutSpaces = formData.salary
 				? formData.salary.replace(/\s/g, "")
 				: null;
 
-			dispatch(updateResumeKey({ key: "job_title", data: formData.job_title }));
-			dispatch(updateResumeKey({ key: "salary", data: salaryWithoutSpaces }));
-			dispatch(updateResumeKey({ key: "schedule", data: formData.schedule }));
-			dispatch(
-				updateResumeKey({ key: "work_format", data: formData.work_format })
-			);
+			let res1 = await dispatch(updateResumeKey({ key: "job_title", data: formData.job_title }));
+			let res2 = await dispatch(updateResumeKey({ key: "salary", data: salaryWithoutSpaces }));
+			let res3 = await dispatch(updateResumeKey({ key: "schedule", data: formData.schedule }));
+			let res4 = await dispatch(updateResumeKey({ key: "work_format", data: formData.work_format }));
+
+			if (res1?.error || res2?.error || res3?.error || res4?.error) {
+				setRequestError(true);
+				setIsSubmitting(false);
+				return false;
+			}
+			} catch {
+			setRequestError(true);
+			setIsSubmitting(false);
+			return false;
+			}
 		}
-		return isValid;
+		setIsSubmitting(false);
+		return isValid && !requestError;
 	};
 
 	const getErrorClass = (fieldId) => {
@@ -233,7 +281,9 @@ const Profession = () => {
 						inputName='job_title'
 						value={formData.job_title}
 						onChange={handleInputChange}
-						className={getErrorClass("job_title")}
+						// className={getErrorClass("job_title")}
+						className={`${getErrorClass("job_title")} ${requestError ? styles.errorInput : ""}`}
+
 					/>
 					{errors.find((error) => error.id === "job_title") && (
 						<ErrorMessage
@@ -290,15 +340,21 @@ const Profession = () => {
 					/>
 				</div>
 			</div>
-			<FormButton themeBack='none' onClickNext={handleNext} />
+			<FormButton 
+			themeBack='none' 
+			onClickNext={handleNext}
+			disabled={isSubmitting || requestError || errors.length > 0}
+
+			/>
 		</div>
 	);
 };
 
 export default Profession;
 
+// // рабочий старый код
 // 'use client';
-// import { useState, useEffect, useRef } from 'react';
+// import { useState, useEffect } from 'react';
 // import FormButton from '@/components/UI/Form/FormButton/FormButton';
 // import FormInput from '@/components/UI/Form/FormInput/FormInput';
 // import FormCheckbox from '@/components/UI/Form/FormCheckbox/FormCheckbox';
@@ -315,7 +371,6 @@ export default Profession;
 //   addLanguage,
 //   addPortfolio,
 //   getResumeDetailById,
-//   resetResume,
 //   updateResumeKey,
 // } from '@/store/API/resumeSlice';
 // import { useUserId } from '@/hooks/useUserId';
@@ -328,111 +383,50 @@ export default Profession;
 //   });
 //   const dispatch = useDispatch();
 
-//   const resumeStoreData = useSelector((state) => state.resume.resume);
-
-//     const [formData, setFormData] = useState({
-//     id: null, job_title: '', salary: '', schedule: [], work_format: []
-//   });
-//   const didLoad = useRef(false);
-
-//   console.log("userData:", userData)
-//   console.log("resumeStoreData:", resumeStoreData)
-
 //   // useEffect(() => {
-//   //   if (resumeStoreData.birth_date !== null) {
-//   //     const [year, month, day] = resumeStoreData.birth_date.split('-');
-//   //     dispatch(setDay(day));
-//   //     dispatch(setMonth(month));
-//   //     dispatch(setYear(year));
+//   //   if (userData.resume_ids) {
+//   //     userData.resume_ids.forEach((id_resume, index) => {
+//   //       dispatch(getResumeDetailById(id_resume));
+//   //     });
 //   //   }
-//   // }, []);
+//   //   dispatch(getApplicantData(useUserId('access_token')));
+//   // }, [dispatch]);
+//   const resumeStoreData = useSelector((state) => state.resume.resume);
 //   useEffect(() => {
-//     if (resumeStoreData.birth_date) {  // null-safe
+//     if (resumeStoreData.birth_date !== null) {
 //       const [year, month, day] = resumeStoreData.birth_date.split('-');
 //       dispatch(setDay(day));
 //       dispatch(setMonth(month));
 //       dispatch(setYear(year));
 //     }
-//   }, [dispatch, resumeStoreData.birth_date]);
-
-//   // useEffect(() => {
-//   //   if (resumeStoreData.experience.length === 0) {
-//   //     dispatch(addExperience());
-//   //   }
-//   //   if (resumeStoreData.language.length === 0) {
-//   //     dispatch(addLanguage());
-//   //   }
-//   //   if (resumeStoreData.training.length === 0) {
-//   //     dispatch(addCourse());
-//   //   }
-//   //   if (resumeStoreData.portfolio.length === 0) {
-//   //     dispatch(addPortfolio());
-//   //   }
-//   //   if (resumeStoreData.education.length === 0) {
-//   //     dispatch(addEducation());
-//   //   }
-//   // }, [resumeStoreData]);
-
-//   const didInit = useRef(false);
-
+//   }, []);
 //   useEffect(() => {
-//     if (!didInit.current) {
-//       if (resumeStoreData.experience.length === 0) dispatch(addExperience());
-//       if (resumeStoreData.language.length === 0)   dispatch(addLanguage());
-//       if (resumeStoreData.training.length === 0)   dispatch(addCourse());
-//       if (resumeStoreData.portfolio.length === 0)  dispatch(addPortfolio());
-//       if (resumeStoreData.education.length === 0)  dispatch(addEducation());
-
-//       didInit.current = true;
+//     if (resumeStoreData.experience.length === 0) {
+//       dispatch(addExperience());
 //     }
-//   }, [dispatch, resumeStoreData]);
-
-//   // const [formData, setFormData] = useState({
-//   //   id: resumeStoreData.id || null,
-//   //   job_title: resumeStoreData.job_title || null,
-//   //   salary: resumeStoreData.salary
-//   //     ? resumeStoreData.salary.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
-//   //     : null,
-//   //   schedule: resumeStoreData.schedule || [],
-//   //   work_format: resumeStoreData.work_format || [],
-//   // });
-
-//   // useEffect(() => {
-//   //   setFormData({
-//   //     id: resumeStoreData.id || null,
-//   //     job_title: resumeStoreData.job_title || null,
-//   //     salary: resumeStoreData.salary
-//   //       ? resumeStoreData.salary.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
-//   //       : null,
-//   //     schedule: resumeStoreData.schedule || [],
-//   //     work_format: resumeStoreData.work_format || [],
-//   //   });
-//   // }, [resumeStoreData]);
-
-//   useEffect(() => {
-//     if (
-//       (!didLoad.current && resumeStoreData.id) ||
-//       (didLoad.current && formData.id !== resumeStoreData.id)
-//     ) {
-//       setFormData({
-//         id: resumeStoreData.id,
-//         job_title: resumeStoreData.job_title || '',
-//         salary: resumeStoreData.salary
-//           ? resumeStoreData.salary.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
-//           : '',
-//         schedule: resumeStoreData.schedule || [],
-//         work_format: resumeStoreData.work_format || [],
-//       });
-//       didLoad.current = true;
+//     if (resumeStoreData.language.length === 0) {
+//       dispatch(addLanguage());
 //     }
-//   }, [
-//     resumeStoreData.id,
-//     resumeStoreData.job_title,
-//     resumeStoreData.salary,
-//     resumeStoreData.schedule,
-//     resumeStoreData.work_format,
-//   ]);
+//     if (resumeStoreData.training.length === 0) {
+//       dispatch(addCourse());
+//     }
+//     if (resumeStoreData.portfolio.length === 0) {
+//       dispatch(addPortfolio());
+//     }
+//     if (resumeStoreData.education.length === 0) {
+//       dispatch(addEducation());
+//     }
+//   }, [resumeStoreData]);
 
+//   const [formData, setFormData] = useState({
+//     id: resumeStoreData.id || null,
+//     job_title: resumeStoreData.job_title || null,
+//     salary: resumeStoreData.salary 
+//       ? resumeStoreData.salary.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
+//       : null,
+//     schedule: resumeStoreData.schedule || [],
+//     work_format: resumeStoreData.work_format || [],
+//   });
 //   const [errors, setErrors] = useState([]);
 
 //   const handleInputChange = (e) => {
@@ -506,7 +500,7 @@ export default Profession;
 //       });
 //     }
 //     // зарплата
-//       if (formData.salary) {
+//        if (formData.salary) {
 //         const salaryWithoutSpaces = formData.salary.replace(/\s/g, '');
 //         if (!regexSalary.test(salaryWithoutSpaces)) {
 //           newErrors.push({ id: 'salary', text: errorSymbol });
@@ -514,7 +508,7 @@ export default Profession;
 //           newErrors.push({ id: 'salary', text: errorMaxSymbols(10) });
 //         }
 //       }
-
+    
 //       setErrors(newErrors);
 //       return newErrors.length === 0;
 //     };
@@ -541,6 +535,7 @@ export default Profession;
 //       ? styles.errorInput
 //       : '';
 //   };
+
 
 //   return (
 //     <div className={styles.form__page1}>
