@@ -312,7 +312,7 @@
 'use client';
 import FormOtp from '@/components/UI/Form/FormOtp/FormOtp';
 import { postRestorePasswordConfirm } from '@/store/API/restorePasswordSlice';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { useDispatch } from 'react-redux';
 import classes from '../PasswordRecovery.module.scss';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
@@ -379,29 +379,21 @@ const ModalStep2 = ({
     onResend(); // Вызываем функцию повторной отправки кода
   };
 
-  const handleOtpChange = (e) => {
-    const newOtp = e.target.value;
-    setOtp(newOtp);
-    console.log(newOtp);
-
-    if (newOtp.length === 4) {
-      console.log(newOtp, email);
-
-      dispatch(
-        postRestorePasswordConfirm({
-          email: email,
-          otp: Number(newOtp),
-        })
-      ).then((response) => {
-        if (response.meta.requestStatus === 'fulfilled') {
-          onNext();
-        } else {
-          setErrorOtp(true);
-        }
-      });
+  const handleOtpChange = useCallback((e) => {
+    const input = e.target.value;
+    setOtp(input);
+  
+    if (input.length === 4) {
+      dispatch(postRestorePasswordConfirm({ email, otp: input }))
+        .then((response) => {
+          const isSuccess = response.meta?.requestStatus === 'fulfilled';
+          if (!isSuccess) {
+            setErrorOtp(true);
+          }
+        });
     }
-  };
-
+  }, [dispatch, email]);
+  
   if (!isOpen) return null;
 
   return (
