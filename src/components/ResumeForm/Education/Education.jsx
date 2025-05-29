@@ -3,7 +3,7 @@ import FormButton from '@/components/UI/Form/FormButton/FormButton';
 import FormInput from '@/components/UI/Form/FormInput/FormInput';
 import FormRadio from '@/components/UI/Form/FormRadio/FormRadio';
 import Tooltip from '@/components/UI/Tooltip/Tooltip';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import FormSelect from '@/components/UI/Form/FormSelect/FormSelect';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
@@ -18,6 +18,8 @@ import {
   postResumeEducation,
   updateEducation,
 } from '@/store/API/resumeSlice';
+
+
 
 const Education = () => {
   const dispatch = useDispatch();
@@ -277,35 +279,168 @@ const Education = () => {
     return newErrors.length === 0;
   };
 
-  const handleNext = (e) => {
-    if (e && e.preventDefault) {
-      e.preventDefault();
+  // const handleNext = (e) => {
+  //   if (e && e.preventDefault) {
+  //     e.preventDefault();
+  //   }
+
+  //   const isValid = validateForm();
+  //   // return true;
+  //   if (isValid) {
+  //     // console.log('Valid', isValid);
+  //     resumeStoreData.education.forEach((item, index) => {
+  //       let fetchData = {
+  //         education_level: item.education_level,
+  //         institute_name: item.institute_name,
+  //         faculty: item.faculty,
+  //         profession: item.profession,
+  //         education_end_year: item.education_end_year,
+  //         resume: resumeStoreData.id,
+  //       };
+  //       if (item.id !== null) {
+  //         dispatch(
+  //           patchResumeEducation({ id_resume: item.id, data: fetchData })
+  //         );
+  //       } else {
+  //         dispatch(postResumeEducation(fetchData));
+  //       }
+  //     });
+  //   }
+  //   return isValid;
+  // };
+
+  // локальный массив, чтобы отслеживать сохранённые элементы
+  const savedItems = useRef(new Set());
+
+  // const handleNext = async (e) => {
+  //   if (e && e.preventDefault) e.preventDefault();
+
+  //   const isValid = validateForm();
+  //   if (!isValid) return false;
+
+  //   for (const item of resumeStoreData.education) {
+  //     const fetchData = {
+  //       education_level: item.education_level,
+  //       institute_name: item.institute_name,
+  //       faculty: item.faculty,
+  //       profession: item.profession,
+  //       education_end_year: item.education_end_year,
+  //       resume: resumeStoreData.id,
+  //     };
+
+  //     const dataKey = JSON.stringify(fetchData);
+
+  //     // если уже сохранили — пропускаем
+  //     if (savedItems.current.has(dataKey)) continue;
+
+  //     try {
+  //       if (item.id !== null) {
+  //         await dispatch(patchResumeEducation({ id_resume: item.id, data: fetchData }));
+  //       } else {
+  //         const res = await dispatch(postResumeEducation(fetchData));
+  //         // опционально — если вернулся id, можно что-то логировать
+  //       }
+
+  //       savedItems.current.add(dataKey); // сохранить, что отправлено
+  //     } catch (err) {
+  //       console.error("Ошибка при сохранении образования:", err);
+  //     }
+  //   }
+
+  //   return true;
+  // };
+
+  const [requestErrors, setRequestErrors] = useState([]);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+
+
+  // const handleNext = async (e) => {
+  //   if (e && e.preventDefault) e.preventDefault();
+
+  //   const isValid = validateForm();
+  //   if (!isValid) return false;
+
+  //   for (let i = 0; i < resumeStoreData.education.length; i++) {
+  //     const item = resumeStoreData.education[i];
+  //     const fetchData = {
+  //       education_level: item.education_level,
+  //       institute_name: item.institute_name,
+  //       faculty: item.faculty,
+  //       profession: item.profession,
+  //       education_end_year: item.education_end_year,
+  //       resume: resumeStoreData.id,
+  //     };
+
+  //     if (item.id) {
+  //       await dispatch(patchResumeEducation({ id_resume: item.id, data: fetchData }));
+  //     } else {
+  //       const res = await dispatch(postResumeEducation(fetchData));
+  //       // Сохраняем id в сторе, чтобы не было повторных POST
+  //       if (res.payload && res.payload.id) {
+  //         dispatch(
+  //           updateEducation({
+  //             index: i,
+  //             key: "id",
+  //             value: res.payload.id,
+  //           })
+  //         );
+  //       }
+  //     }
+  //   }
+
+  //   return true;
+  // };
+
+  
+  const handleNext = async (e) => {
+    if (e && e.preventDefault) e.preventDefault();
+    setIsSubmitting(true);
+    setRequestErrors([]);
+    const isValid = validateForm();
+    if (!isValid) {
+      setIsSubmitting(false);
+      return false;
     }
 
-    const isValid = validateForm();
-    // return true;
-    if (isValid) {
-      // console.log('Valid', isValid);
-      resumeStoreData.education.forEach((item, index) => {
-        let fetchData = {
-          education_level: item.education_level,
-          institute_name: item.institute_name,
-          faculty: item.faculty,
-          profession: item.profession,
-          education_end_year: item.education_end_year,
-          resume: resumeStoreData.id,
-        };
-        if (item.id !== null) {
+    let hasError = false;
+    for (let i = 0; i < resumeStoreData.education.length; i++) {
+      const item = resumeStoreData.education[i];
+      const fetchData = {
+        education_level: item.education_level,
+        institute_name: item.institute_name,
+        faculty: item.faculty,
+        profession: item.profession,
+        education_end_year: item.education_end_year,
+        resume: resumeStoreData.id,
+      };
+
+      let res;
+      if (item.id) {
+        res = await dispatch(patchResumeEducation({ id_resume: item.id, data: fetchData }));
+      } else {
+        res = await dispatch(postResumeEducation(fetchData));
+        if (res.payload && res.payload.id) {
           dispatch(
-            patchResumeEducation({ id_resume: item.id, data: fetchData })
+            updateEducation({
+              index: i,
+              key: "id",
+              value: res.payload.id,
+            })
           );
-        } else {
-          dispatch(postResumeEducation(fetchData));
         }
-      });
+      }
+      if (res?.error) {
+        hasError = true;
+        setRequestErrors(prev => [...prev, i]);
+      }
     }
-    return isValid;
+
+    setIsSubmitting(false);
+    return !hasError;
   };
+
+
 
   const handleBack = (e) => {
     if (e && e.preventDefault) {
@@ -319,7 +454,10 @@ const Education = () => {
       <div className={styles.box}>
         {resumeStoreData.education.map((item, index) => {
           return (
-            <div className={styles.place} key={index} id={index}>
+            <div 
+            className={`${styles.place} ${requestErrors.includes(index) ? styles.errorInput : ""}`}
+            key={index} 
+            id={index}>
               <div className={styles.radio}>
                 <div className={styles.radio__education}>
                   {resumeStoreData.education.length > 1 ? (
@@ -489,6 +627,8 @@ const Education = () => {
         // добавить вызов функции проверки и записи
         onClickNext={handleNext}
         onClickBack={handleBack}
+        disabled={isSubmitting || requestErrors.length > 0 || errors.length > 0}
+
       />
     </div>
   );

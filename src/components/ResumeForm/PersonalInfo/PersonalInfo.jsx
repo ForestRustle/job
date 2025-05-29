@@ -72,19 +72,72 @@ const PersonalInfo = ({ about }) => {
       : '';
   };
 
-  const handleNext = () => {
+  // const handleNext = () => {
+  //   if (errors.length === 0) {
+  //     dispatch(
+  //       updateResumeKey({ key: 'about_self', data: formData.about_self })
+  //     );
+  //     dispatch(
+  //       patchResume({
+  //         id_resume: formData.id,
+  //         data: { about_self: useDivideIntoParagraphs(formData.about_self) },
+  //       })
+  //     );
+  //     return true;
+  //   }
+  //   return false;
+  // };
+
+  const [requestError, setRequestError] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+
+  // const handleNext = async () => {
+  //   if (errors.length === 0) {
+  //     await dispatch(
+  //       updateResumeKey({ key: 'about_self', data: formData.about_self })
+  //     );
+  //     await dispatch(
+  //       patchResume({
+  //         id_resume: formData.id,
+  //         data: { about_self: useDivideIntoParagraphs(formData.about_self) },
+  //       })
+  //     );
+  //     return true;
+  //   }
+  //   return false;
+  // };
+
+
+  const handleNext = async () => {
+    setIsSubmitting(true);
+    setRequestError(false);
     if (errors.length === 0) {
-      dispatch(
-        updateResumeKey({ key: 'about_self', data: formData.about_self })
-      );
-      dispatch(
-        patchResume({
-          id_resume: formData.id,
-          data: { about_self: useDivideIntoParagraphs(formData.about_self) },
-        })
-      );
+      let res;
+      try {
+        await dispatch(
+          updateResumeKey({ key: 'about_self', data: formData.about_self })
+        );
+        res = await dispatch(
+          patchResume({
+            id_resume: formData.id,
+            data: { about_self: useDivideIntoParagraphs(formData.about_self) },
+          })
+        );
+        if (res?.error) {
+          setRequestError(true);
+          setIsSubmitting(false);
+          return false;
+        }
+      } catch {
+        setRequestError(true);
+        setIsSubmitting(false);
+        return false;
+      }
+      setIsSubmitting(false);
       return true;
     }
+    setIsSubmitting(false);
     return false;
   };
 
@@ -100,7 +153,9 @@ const PersonalInfo = ({ about }) => {
       <h2 className={styles.title}>О себе</h2>
       <div className={styles.inputWrapper}>
         <textarea
-          className={`${styles.textarea} ${getErrorClass('about')}`}
+          // className={`${styles.textarea} ${getErrorClass('about')}`}
+          className={`${styles.textarea} ${getErrorClass('about')} ${requestError ? styles.errorInput : ''}`}
+
           placeholder="Введите не менее 50 символов"
           name="about_self"
           onFocus={(e) => e.target.classList.add(styles.focused)}
@@ -117,7 +172,12 @@ const PersonalInfo = ({ about }) => {
           />
         )}
       </div>
-      <FormButton onClickNext={handleNext} onClickBack={handleBack} />
+      <FormButton 
+      onClickNext={handleNext} 
+      onClickBack={handleBack} 
+      disabled={isSubmitting || requestError || errors.length > 0}
+
+      />
     </div>
   );
 };
