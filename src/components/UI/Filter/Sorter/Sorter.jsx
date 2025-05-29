@@ -724,14 +724,14 @@ const Sorter = (props) => {
 																	: "от, лет"}
 															</span>
 															<input
-																type='number'
+																type='text'
 																placeholder=''
 																value={selectedFilters.experienceFrom ?? ""}
 																onChange={(e) => {
 																	const value = e.target.value;
 																	if (
 																		value === "" ||
-																		(/^\d+$/.test(value) &&
+																		(/^\d{1,2}$/.test(value) &&
 																			+value >= 0 &&
 																			+value <= 99)
 																	) {
@@ -741,8 +741,7 @@ const Sorter = (props) => {
 																		}));
 																	}
 																}}
-																min='0'
-																max='99'
+																maxLength={2}
 															/>
 														</label>
 														<label className={styles.labelContentExp}>
@@ -752,14 +751,14 @@ const Sorter = (props) => {
 																	: "до, лет"}
 															</span>
 															<input
-																type='number'
+																type='text'
 																placeholder=''
 																value={selectedFilters.experienceTo ?? ""}
 																onChange={(e) => {
 																	const value = e.target.value;
 																	if (
 																		value === "" ||
-																		(/^\d+$/.test(value) &&
+																		(/^\d{1,2}$/.test(value) &&
 																			+value >= 0 &&
 																			+value <= 99)
 																	) {
@@ -769,8 +768,7 @@ const Sorter = (props) => {
 																		}));
 																	}
 																}}
-																min='0'
-																max='99'
+																maxLength={2}
 															/>
 														</label>
 													</div>
