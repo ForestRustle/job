@@ -21,8 +21,15 @@ const FormButton = ({ themeBack, onClickNext, onClickBack }) => {
   const { isMobile } = useResponsiveLayout();
   const [isModalOpen, setIsModalOpen] = useState(false); // Состояние для управления видимостью модального окна
 
-  const handleNext = () => {
-    const canProceed = onClickNext();
+  // const handleNext = () => {
+  //   const canProceed = onClickNext();
+  //   if (canProceed) {
+  //     dispatch(nextStep());
+  //     dispatch(turnPageNext());
+  //   }
+  // };
+  const handleNext = async () => {
+    const canProceed = await onClickNext(); // Ждём handleNext из шага
     if (canProceed) {
       dispatch(nextStep());
       dispatch(turnPageNext());
@@ -37,12 +44,25 @@ const FormButton = ({ themeBack, onClickNext, onClickBack }) => {
     }
   };
 
-  const handlePublish = () => {
-    const canProceed = onClickNext();
-    if (canProceed) {
-      // console.log(canProceed, isVacansyStep);
-      dispatch(publishForm());
+  // const handlePublish = () => {
+  //   const canProceed = onClickNext();
+  //   if (canProceed) {
+  //     // console.log(canProceed, isVacansyStep);
+  //     dispatch(publishForm());
 
+  //     if (isMobile) {
+  //       dispatch(openPublishModal());
+  //     } else {
+  //       setIsModalOpen(true);
+  //     }
+  //   }
+  // };
+
+    
+  const handlePublish = async () => {
+    const canProceed = await onClickNext();
+    if (canProceed) {
+      dispatch(publishForm());
       if (isMobile) {
         dispatch(openPublishModal());
       } else {
@@ -50,6 +70,7 @@ const FormButton = ({ themeBack, onClickNext, onClickBack }) => {
       }
     }
   };
+
   const handleCloseModal = () => {
     setIsModalOpen(false);
   };

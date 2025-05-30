@@ -1,3 +1,4 @@
+// нерабочий новый код
 'use client';
 import Nav from '@/components/Nav/Nav';
 import ResumeForm from '@/components/ResumeForm/ResumeForm';
@@ -60,29 +61,6 @@ export default function CreateResume() {
   });
 
 
-  // // При монтировании — всегда сбрасываем всё, что было в resume
-  // useEffect(() => {
-  //   dispatch(resetResume());
-  //   setFormVersion(v => v + 1);  // если нужен принудительный remount
-  // }, [dispatch]);
-
-  // // Когда профиль загрузился — подгружаем детали по своим resume_ids
-  // useEffect(() => {
-  //   if (!isLoadingApplicant) {
-  //     // сбросим то, что было
-  //     dispatch(resetResume());
-
-  //     if (applicant?.resume_ids?.length > 0) {
-  //       applicant.resume_ids.forEach(id => {
-  //         dispatch(getResumeDetailById(id));
-  //       });
-  //     }
-
-
-  //     // пометим, что инициализация завершена — можно рендерить форму
-  //     setInitialized(true);
-  //   }
-  // }, [dispatch, isLoadingApplicant, applicant]);
 
   useEffect(() => {
     if (!isLoadingApplicant && !initialized) {
@@ -132,8 +110,7 @@ export default function CreateResume() {
 }
 
 
-
-
+// рабочий, старый код
 // 'use client';
 // import Nav from '@/components/Nav/Nav';
 // import ResumeForm from '@/components/ResumeForm/ResumeForm';

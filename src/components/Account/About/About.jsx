@@ -496,8 +496,8 @@ const About = () => {
 	// Reset notification flags whenever formData changes after a submit
 	useEffect(() => {
 		if (didSubmit) {
-		setDidSubmit(false);
-		setShowNotification(false);
+			setDidSubmit(false);
+			setShowNotification(false);
 		}
 	}, [formData.first_name, formData.last_name, formData.user.phone, formData.user.email]);
 
