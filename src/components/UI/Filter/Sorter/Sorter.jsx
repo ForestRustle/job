@@ -446,89 +446,67 @@ const Sorter = (props) => {
 
 	// Обновление фильтров в Redux
 	useEffect(() => {
-		if (selectedFilters.format) {
-			const selected = selectedOptions(formatOptions, selectedFilters.format);
-			selected.length > 0
-				? dispatch(
-						updateFilterState({
-							page: "filterParams",
-							key: "work_format",
-							data: selected,
-						})
-					)
-				: dispatch(
-						updateFilterState({
-							page: "filterParams",
-							key: "work_format",
-							data: [],
-						})
-					);
-		}
-		if (selectedFilters.schedule) {
-			const selected = selectedOptions(
-				scheduleOptions,
-				selectedFilters.schedule
-			);
-			selected.length > 0
-				? dispatch(
-						updateFilterState({
-							page: "filterParams",
-							key: "schedule",
-							data: selected,
-						})
-					)
-				: dispatch(
-						updateFilterState({
-							page: "filterParams",
-							key: "schedule",
-							data: [],
-						})
-					);
-		}
-		if (selectedFilters.salaryFrom) {
-			dispatch(
-				updateFilterState({
-					page: "filterParams",
-					key: "salary_from",
-					data: selectedFilters.salaryFrom.replace(/\s/g, ""),
-				})
-			);
-		}
-		if (selectedFilters.experienceFrom || selectedFilters.experienceTo) {
-			dispatch(
-				updateFilterExperienceState({
-					key: "experience_from",
-					data: selectedFilters.experienceFrom,
-				})
-			);
-			dispatch(
-				updateFilterExperienceState({
-					key: "experience_to",
-					data: selectedFilters.experienceTo,
-				})
-			);
-		}
-		if (selectedFilters.education && selectedFilters.education.length > 0) {
-			const selected = selectedOptions(
-				educationOptions,
-				selectedFilters.education
-			);
-			dispatch(
-				updateFilterState({
-					page: "filterParams",
-					key: "education",
-					data: selected,
-				})
-			);
-		} else {
-			dispatch(
-				updateFilterState({
-					page: "filterParams",
-					key: "education",
-					data: [],
-				})
-			);
-		}
+		console.log("🔧 ОБНОВЛЕНИЕ REDUX TRIGGERED");
+		console.log("selectedFilters:", selectedFilters);
+
+		const selectedFormat =
+			selectedFilters.format?.length > 0
+				? selectedOptions(formatOptions, selectedFilters.format)
+				: [];
+		dispatch(
+			updateFilterState({
+				page: "filterParams",
+				key: "work_format",
+				data: selectedFormat,
+			})
+		);
+
+		const selectedSchedule =
+			selectedFilters.schedule?.length > 0
+				? selectedOptions(scheduleOptions, selectedFilters.schedule)
+				: [];
+		dispatch(
+			updateFilterState({
+				page: "filterParams",
+				key: "schedule",
+				data: selectedSchedule,
+			})
+		);
+
+		dispatch(
+			updateFilterState({
+				page: "filterParams",
+				key: "salary_from",
+				data: selectedFilters.salaryFrom
+					? selectedFilters.salaryFrom.replace(/\s/g, "")
+					: "",
+			})
+		);
+
+		dispatch(
+			updateFilterExperienceState({
+				key: "experience_from",
+				data: selectedFilters.experienceFrom || "",
+			})
+		);
+		dispatch(
+			updateFilterExperienceState({
+				key: "experience_to",
+				data: selectedFilters.experienceTo || "",
+			})
+		);
+
+		const selectedEducation =
+			selectedFilters.education?.length > 0
+				? selectedOptions(educationOptions, selectedFilters.education)
+				: [];
+		dispatch(
+			updateFilterState({
+				page: "filterParams",
+				key: "education",
+				data: selectedEducation,
+			})
+		);
 	}, [selectedFilters]);
 
 	// Загрузка данных при изменении фильтров для вакансий
@@ -724,14 +702,14 @@ const Sorter = (props) => {
 																	: "от, лет"}
 															</span>
 															<input
-																type='number'
+																type='text'
 																placeholder=''
 																value={selectedFilters.experienceFrom ?? ""}
 																onChange={(e) => {
 																	const value = e.target.value;
 																	if (
 																		value === "" ||
-																		(/^\d+$/.test(value) &&
+																		(/^\d{1,2}$/.test(value) &&
 																			+value >= 0 &&
 																			+value <= 99)
 																	) {
@@ -741,8 +719,7 @@ const Sorter = (props) => {
 																		}));
 																	}
 																}}
-																min='0'
-																max='99'
+																maxLength={2}
 															/>
 														</label>
 														<label className={styles.labelContentExp}>
@@ -752,14 +729,14 @@ const Sorter = (props) => {
 																	: "до, лет"}
 															</span>
 															<input
-																type='number'
+																type='text'
 																placeholder=''
 																value={selectedFilters.experienceTo ?? ""}
 																onChange={(e) => {
 																	const value = e.target.value;
 																	if (
 																		value === "" ||
-																		(/^\d+$/.test(value) &&
+																		(/^\d{1,2}$/.test(value) &&
 																			+value >= 0 &&
 																			+value <= 99)
 																	) {
@@ -769,8 +746,7 @@ const Sorter = (props) => {
 																		}));
 																	}
 																}}
-																min='0'
-																max='99'
+																maxLength={2}
 															/>
 														</label>
 													</div>
