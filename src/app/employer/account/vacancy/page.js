@@ -16,6 +16,7 @@ import useResponsiveLayout from "@/hooks/useResponsiveLayout";
 import BackButton from "@/components/UI/BackButton/BackButton";
 import VacancyDetailSkeleton from "@/components/VacancyDetails/Skeletones/VacancyDetailsSkeletones";
 import VacancyListSkeleton from "@/components/VacancyDetails/Skeletones/VacancyListSkeletones";
+import { setCurrentId } from "@/store/favPageSlice";
 
 
 const VacancyPage = () => {
@@ -28,6 +29,17 @@ const VacancyPage = () => {
   const isLoading = useSelector((state) => state.vacancies.isLoading);
   const isPatch = useSelector((state) => state.companyVacancies.isPatch);
   const vacanciesList = useSelector((state) => state.vacancies.vacanciesList, shallowEqual);
+
+  const currentId = useSelector((state) => state.favPage.currentId);
+
+  useEffect(() => {
+    if (currentId && vacanciesList.length > 0) {
+      const vacancy = vacanciesList.find((v) => v.id === currentId || v.id === Number(currentId));
+      if (vacancy && vacancy.id !== selectedVacancy?.id) {
+        setSelectedVacancy(vacancy);
+      }
+    }
+  }, [currentId, vacanciesList]);
 
   const filteredVacancies = useMemo(() => {
     return vacanciesList.filter((item) => item.is_active === true);
@@ -53,12 +65,7 @@ const VacancyPage = () => {
     }
   }, [isAsideVisible]);
 
-  // // Выбираем первую карточку для отображения подробных данных при каждом обновлении списка вакансий
-  //   useEffect(() => {
-  //   if (vacanciesList.length > 0) {
-  //     dispatch(getVacancyForEmployer(vacanciesList[0].id));
-  //   }
-  // }, [vacanciesList]);
+
 
   useEffect(() => {
     dispatch(getVacanciesListForEmployer());
@@ -69,13 +76,16 @@ const VacancyPage = () => {
     if (vacancy.id !== selectedVacancy?.id) {
       setSelectedVacancy(vacancy);
       localStorage.setItem("selectedVacancyId", vacancy.id);
+      dispatch(setCurrentId(vacancy.id));    
+      dispatch(getVacancyForEmployer(vacancy.id));
     }
   };
+
   useEffect(() => {
     const id = localStorage.getItem("selectedVacancyId");
   
     if (id && vacanciesList.length > 0) {
-      // Ищем вакансию по id из localStorage
+
       const vacancy = vacanciesList.find((v) => v.id.toString() === id);
       if (vacancy && vacancy.id !== selectedVacancy?.id) {
         setSelectedVacancy(vacancy); 
