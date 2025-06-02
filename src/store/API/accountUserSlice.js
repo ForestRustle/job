@@ -20,7 +20,7 @@ export const getApplicantData = createAsyncThunk(
 					Authorization: `Bearer ${useCookie("access_token")}`,
 				},
 			});
-			console.log("Response status:", response.status);
+			
 
 			if (!response.ok) {
 				const errorText = await response.text();
@@ -60,7 +60,7 @@ export const getEmployerData = createAsyncThunk(
 						: {}),
 				},
 			});
-			console.log("Response status:", response.status);
+			
 
 			if (!response.ok) {
 				const errorText = await response.text();
@@ -103,7 +103,7 @@ export const getEmployerDataForApplicant = createAsyncThunk(
 						: {}),
 				},
 			});
-			console.log("Response status:", response.status);
+			
 
 			if (!response.ok) {
 				const errorText = await response.text();
@@ -140,7 +140,7 @@ export const patchApplicantData = createAsyncThunk(
 				},
 				body: JSON.stringify(data),
 			});
-			console.log("Response status:", response.status);
+			
 
 			if (!response.ok) {
 				const errorText = await response.text();
@@ -268,7 +268,7 @@ export const patchEmployerLogo = createAsyncThunk(
 				},
 				body: formData,
 			});
-			console.log("Response status:", response.status);
+			
 
 			if (!response.ok) {
 				const errorText = await response.text();
@@ -305,7 +305,7 @@ export const deleteApplicantData = createAsyncThunk(
 				},
 				body: JSON.stringify(data),
 			});
-			console.log("Response status:", response.status);
+			
 
 			if (!response.ok) {
 				const errorText = await response.text();
@@ -338,7 +338,7 @@ export const deleteEmployerData = createAsyncThunk(
 				},
 				body: JSON.stringify(data),
 			});
-			console.log("Response status:", response.status);
+			
 
 			if (!response.ok) {
 				const errorText = await response.text();

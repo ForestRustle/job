@@ -150,7 +150,7 @@ const AboutCompany = () => {
 				: !regexProfessionEducationWork.test(formData.company_name)
 					? errorSymbol
 					: formData.company_name.startsWith("-") ||
-						  formData.company_name.endsWith("-")
+						formData.company_name.endsWith("-")
 						? errorSymbol + ": дефис в начале или конце"
 						: formData.company_name.length > 100
 							? errorMaxSymbols(100)

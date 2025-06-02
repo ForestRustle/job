@@ -49,14 +49,18 @@ export default function EmployerVacancy() {
         }
       }
 
+
       // await dispatch(getVacancyForApplicant(employerVacancies[0].id));
       setEmployerVacancies(fetchedVacancies);
       setLoading(false);
+
+      console.log("fetchedVacancies", fetchedVacancies)
     };
     fetchVacancies();
 
-    dispatch(setCurrentId(null));
+    // dispatch(setCurrentId(null));
   }, [dispatch, vacancy_ids]);
+
 
   // useEffect(() => {
   //   if (employerVacancies.length > 0) {
@@ -64,6 +68,7 @@ export default function EmployerVacancy() {
   //   }
   // }, [employerVacancies]);
   //  ${!isAsideVisible && styles.isVisible
+
   return (
     <main className={styles.main}>
       <nav className={`${styles.nav}`}>

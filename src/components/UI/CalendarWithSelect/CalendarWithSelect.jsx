@@ -141,7 +141,7 @@ const CalendarWithSelect = () => {
     const days = [];
     for (let i = firstDay - 1; i > 0; i--)
       days.push(
-        <div className="day day--outside-month">{prevLastDate - i + 1}</div>
+        <div className="day day--outside-month" key={`prev-${i}`}>{prevLastDate - i + 1}</div>
       );
     for (let i = 1; i <= lastDate; i++)
       days.push(
@@ -156,12 +156,13 @@ const CalendarWithSelect = () => {
           onClick={() => {
             handleDateClick(new Date(currentYear, currentMonth, i));
           }}
+          key={`current-${i}`}
         >
           {i}
         </div>
       );
     for (let i = 1; days.length < 42; i++)
-      days.push(<div className="day day--outside-month">{i}</div>);
+      days.push(<div key={`next-${i}`} className="day day--outside-month">{i}</div>);
 
     return days;
   };

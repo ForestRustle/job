@@ -20,6 +20,7 @@ const WorkPlaceItem = ({
   setPeriodErrors,
   handleDelete,
 }) => {
+  
   const dispatch = useDispatch();
   const [disabledTime, setDisabledTime] = useState(false);
   const resumeStoreData = useSelector((state) => state.resume.resume);
