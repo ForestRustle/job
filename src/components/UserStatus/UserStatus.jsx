@@ -39,6 +39,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { getEmployerDataForApplicant } from '@/store/API/accountUserSlice';
 import { useCookie } from '@/hooks/useCookie';
 import {
+  linkHrefAccountVacancy,
   linkHrefApplicantAboutEmployer,
   linkHrefApplicantAboutEmployersVacancies,
   linkHrefEmployerChatResume,
@@ -52,6 +53,7 @@ import {
 import { path } from '@/store/API/path';
 import { backPageApplicantChat } from '@/store/navigationSlice';
 import Cookies from 'js-cookie';
+import { setCurrentId } from '@/store/favPageSlice';
 
 const UserStatus = ({ isMobile, isAsideVisible, onGoBack }) => {
   const dispatch = useDispatch();
@@ -148,9 +150,19 @@ const UserStatus = ({ isMobile, isAsideVisible, onGoBack }) => {
       </div>
       <div className={styles.vacWrap}>
         <span className={styles.vac}>Вакансия</span>
-        <button
+        {/* <button
           className={styles.vacBtn}
           onClick={() => router.push(linkHrefApplicantAboutEmployersVacancies)}
+        > */}
+        <button
+          className={styles.vacBtn}
+          onClick={async () => {
+            localStorage.removeItem("selectedVacancyId");
+            dispatch(setCurrentId(vacancyData.id));
+            await dispatch(getVacancyForEmployer(vacancyData.id))
+            router.push(linkHrefAccountVacancy);
+            console.log("вакансия", vacancyData.id)
+          }}
         >
           <span className={styles.vacName}>{vacancyData.position}</span>
           <svg
