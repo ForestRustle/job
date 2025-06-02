@@ -87,6 +87,7 @@ const VacancyList = ({
 
   return (
     <div className={styles.vacancyList}>
+
       {sortedVacancies.map((vacancy) => (
         <div
           key={vacancy.id}
