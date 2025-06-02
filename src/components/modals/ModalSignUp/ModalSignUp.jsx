@@ -97,6 +97,21 @@ const ModalSignUp = ({ open }) => {
 	const [isActive, setIsActive] = useState(false);
 
 	useEffect(() => {
+		if (open) {
+			setShowedPage({
+				mode: true,
+				step1: false,
+				applicant: false,
+				employer: false,
+				step2: false,
+				verified: false,
+			});
+			setErrors([]);
+			setErrorOtp(false);
+		}
+	}, [open]);
+
+	useEffect(() => {
 		let timer;
 		if (isActive && seconds > 0) {
 			timer = setInterval(() => {
@@ -472,7 +487,7 @@ const ModalSignUp = ({ open }) => {
 
 	//! авторизация после отправки данных
 	useEffect(() => {
-		if (storeData.verified === "Код верный") {
+		if (storeData.verified) {
 			const postAuthorization = showedPage.applicant
 				? dispatch(
 						postAutorizationData({
