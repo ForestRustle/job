@@ -23,7 +23,8 @@ const Nav = ({
   isVacancy,
   isMobileAccount,
   isFavorite,
-  onFavoritesClick
+  onFavoritesClick,
+  goBack
 }) => {
   const handleBack = () => {
     window.history.back();
@@ -69,6 +70,7 @@ const Nav = ({
           <Link
             className={`${styles.nav__item} ${styles.noline}`}
             href={navigation.link}
+            onClick={goBack}
           >
             {navigation.title}
           </Link>
@@ -186,6 +188,9 @@ const Nav = ({
                 className={`${styles.nav__item} ${styles.noline}`}
                 // нужно вставить ссылку на страницу с выбранной вакансией и нужно придумать как ее передать
                 href={linkHrefEmployerAccount}
+                onClick={(e) => {
+                  dispatch(setPage(0));
+                  }}
               >
                 Аккаунт
               </Link>
@@ -196,9 +201,7 @@ const Nav = ({
                 className={`${styles.nav__item} ${styles.noline}`}
                 href={linkHrefEmployerAccount}
                 onClick={(e) => {
-                  e.preventDefault();
                   dispatch(setPage(1));
-                  window.location.href = linkHrefEmployerAccount;
                 }}
               >
                 Вакансии компании
