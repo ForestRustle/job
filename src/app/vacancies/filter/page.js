@@ -153,7 +153,7 @@ export default function FilterVacancy() {
 									)}
 								</aside>
 
-								<div className={styles.content}>
+								{/* <div className={styles.content}>
 									{isLoading ? (
 										<VacancyDescriptionSkeleton />
 									) : (
@@ -172,6 +172,35 @@ export default function FilterVacancy() {
 												</div>
 											) : (
 												<ContentEmptyBlock />
+											)}
+										</>
+									)}
+								</div> */}
+								<div className={styles.content}>
+									{isLoading ? (
+										<VacancyDescriptionSkeleton />
+									) : (
+										<>
+											{data.length > 0 && currentCardId !== null ? (
+												<>
+													<VacancieDescription />
+												</>
+											) : currentCardId !== null ? (
+												<div className={styles.content__empty}>
+													<div className={styles.content__empty__message}>
+														<p className={styles.content__empty__message__txt}>
+															Выберите вакансию, чтобы увидеть больше деталей
+														</p>
+													</div>
+												</div>
+											) : (
+												<div className={styles.content__empty}>
+													<div className={styles.content__empty__message}>
+														<p className={styles.content__empty__message__txt}>
+															Выберите вакансию, чтобы увидеть больше деталей
+														</p>
+													</div>
+												</div>
 											)}
 										</>
 									)}
