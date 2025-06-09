@@ -34,6 +34,9 @@ const Nav = ({
   const navigation = useSelector(({ navigation }) => navigation.backPage);
   const dispatch = useDispatch();
 
+  // Вынесенный разделитель как элемент
+  const separatorElement = <span className={`${styles.nav__item} ${styles.graph}`}>&nbsp;/&nbsp;</span>;
+
   return (
     <nav className={styles.nav}>
       {isFavorite ? (
@@ -45,9 +48,7 @@ const Nav = ({
           >
             Избранное
           </Link>
-          <span className={`${styles.nav__item} ${styles.graph}`}>
-            &nbsp;/&nbsp;
-          </span>
+          {separatorElement}
           <div className={`${styles.nav__item} ${styles.page}`}>{page}</div>
         </>
       ) :
@@ -60,9 +61,7 @@ const Nav = ({
             {/* {navigation.title} */}
             Чаты
           </Link>
-          <span className={`${styles.nav__item} ${styles.graph}`}>
-            &nbsp;/&nbsp;
-          </span>
+          {separatorElement}
           <div className={`${styles.nav__item} ${styles.page}`}>{page}</div>
         </>
       ) : isMobileAccount ? (
@@ -74,9 +73,7 @@ const Nav = ({
           >
             {navigation.title}
           </Link>
-          <span className={`${styles.nav__item} ${styles.graph}`}>
-            &nbsp;/&nbsp;
-          </span>
+          {separatorElement}
           <div className={`${styles.nav__item} ${styles.page}`}>
             {navigation.currentPageTitle}
           </div>
@@ -91,9 +88,7 @@ const Nav = ({
             {/* {navigation.title} */}
             Чаты
           </Link>
-          <span className={`${styles.nav__item} ${styles.graph}`}>
-            &nbsp;/&nbsp;
-          </span>
+          {separatorElement}
           <div className={`${styles.nav__item} ${styles.page}`}>{page}</div>
         </>
       ) : isAboutCompany &&
@@ -107,9 +102,7 @@ const Nav = ({
           <button className={`${styles.nav__item}`} onClick={handleBack}>
             Назад
           </button>
-          <span className={`${styles.nav__item} ${styles.graph}`}>
-            &nbsp;/&nbsp;
-          </span>
+          {separatorElement}
           <div className={`${styles.nav__item} ${styles.page}`}>{page}</div>
         </> //! О вакансии из комании
       ) : isAboutCompanyVacancy &&
@@ -123,9 +116,7 @@ const Nav = ({
             {/* {navigation.title} */}
             Чаты
           </Link>
-          <span className={`${styles.nav__item} ${styles.graph}`}>
-            &nbsp;/&nbsp;
-          </span>
+          {separatorElement}
           <Link
             className={`${styles.nav__item} ${styles.noline}`}
             // нужно вставить ссылку на страницу с выбранной вакансией и нужно придумать как ее передать
@@ -133,9 +124,7 @@ const Nav = ({
           >
             О компании
           </Link>
-          <span className={`${styles.nav__item} ${styles.graph}`}>
-            &nbsp;/&nbsp;
-          </span>
+          {separatorElement}
           <div className={`${styles.nav__item} ${styles.page}`}>{page}</div>
         </>
       ) : isAboutCompanyVacancy &&
@@ -149,9 +138,7 @@ const Nav = ({
           <button className={`${styles.nav__item}`} onClick={handleBack}>
             Назад
           </button>
-          <span className={`${styles.nav__item} ${styles.graph}`}>
-            &nbsp;/&nbsp;
-          </span>
+          {separatorElement}
           <Link
             className={`${styles.nav__item} ${styles.noline}`}
             // нужно вставить ссылку на страницу с выбранной вакансией и нужно придумать как ее передать
@@ -159,9 +146,7 @@ const Nav = ({
           >
             О компании
           </Link>
-          <span className={`${styles.nav__item} ${styles.graph}`}>
-            &nbsp;/&nbsp;
-          </span>
+          {separatorElement}
           <div className={`${styles.nav__item} ${styles.page}`}>{page}</div>
         </>
       ) : (
@@ -178,9 +163,7 @@ const Nav = ({
           >
             Главная
           </Link>
-          <span className={`${styles.nav__item} ${styles.graph}`}>
-            &nbsp;/&nbsp;
-          </span>
+          {separatorElement}
 
           {isVacancy && (
             <>
@@ -194,9 +177,7 @@ const Nav = ({
               >
                 Аккаунт
               </Link>
-              <span className={`${styles.nav__item} ${styles.graph}`}>
-                &nbsp;/&nbsp;
-              </span>
+              {separatorElement}
               <Link
                 className={`${styles.nav__item} ${styles.noline}`}
                 href={linkHrefEmployerAccount}
@@ -206,9 +187,7 @@ const Nav = ({
               >
                 Вакансии компании
               </Link>
-              <span className={`${styles.nav__item} ${styles.graph}`}>
-                &nbsp;/&nbsp;
-              </span>
+              {separatorElement}
             </>
           )}
 
@@ -220,9 +199,7 @@ const Nav = ({
               >
                 Чат и отклики
               </Link>
-              <span className={`${styles.nav__item} ${styles.graph}`}>
-                &nbsp;/&nbsp;
-              </span>
+              {separatorElement}
             </>
           )}
 
@@ -235,9 +212,7 @@ const Nav = ({
               >
                 Аккаунт
               </Link>
-              <span className={`${styles.nav__item} ${styles.graph}`}>
-                &nbsp;/&nbsp;
-              </span>
+              {separatorElement}
               <Link
                 className={`${styles.nav__item} ${styles.noline}`}
                 href={linkHrefEmployerAccount}
@@ -249,9 +224,7 @@ const Nav = ({
               >
                 Вакансии компании
               </Link>
-              <span className={`${styles.nav__item} ${styles.graph}`}>
-                &nbsp;/&nbsp;
-              </span>
+              {separatorElement}
               <Link
                 className={`${styles.nav__item} ${styles.noline}`}
                 // нужно вставить ссылку на страницу с выбранной вакансией и нужно придумать как ее передать
@@ -259,9 +232,7 @@ const Nav = ({
               >
                 Вакансия
               </Link>
-              <span className={`${styles.nav__item} ${styles.graph}`}>
-                &nbsp;/&nbsp;
-              </span>
+              {separatorElement}
             </>
           )}
           <div className={`${styles.nav__item} ${styles.page}`}>{page}</div>
