@@ -16,15 +16,12 @@ import {
 	errorMaxSymbols,
 	errorMinSymbols,
 	errorSymbol,
-	// errorTaxNumberFormat,
 	errorInnFormat,
 } from "@/error";
 import {
 	regexEmail,
 	regexLetterNumberSymbol,
 	regexNameSurname,
-	// regexTaxNum,
-	regexINN,
 	regexText,
 } from "@/regex";
 import {
@@ -42,7 +39,7 @@ import {
 import { hideModalSign, showModalLog } from "@/store/modalSlice";
 import { switchToApplicant, switchToEmployer } from "@/store/modeSlice";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import usePreventScroll from "../../../hooks/usePreventScroll";
 import styles from "./ModalSignUp.module.scss";
@@ -56,6 +53,8 @@ import { useUserId } from "@/hooks/useUserId";
 // const verifyOtpForTest = '1111';
 
 const ModalSignUp = ({ open }) => {
+	if (!open) return null;
+
 	const router = useRouter();
 	const { isMobile } = useResponsiveLayout();
 	const pathname = usePathname();
@@ -98,6 +97,21 @@ const ModalSignUp = ({ open }) => {
 	const [isActive, setIsActive] = useState(false);
 
 	useEffect(() => {
+		if (open) {
+			setShowedPage({
+				mode: true,
+				step1: false,
+				applicant: false,
+				employer: false,
+				step2: false,
+				verified: false,
+			});
+			setErrors([]);
+			setErrorOtp(false);
+		}
+	}, [open]);
+
+	useEffect(() => {
 		let timer;
 		if (isActive && seconds > 0) {
 			timer = setInterval(() => {
@@ -124,60 +138,7 @@ const ModalSignUp = ({ open }) => {
 		}
 	}, [seconds]);
 
-	const startTimer = () => {
-		setSeconds(60);
-		setDisabled(true);
-		setIsActive(true);
-	};
-
-	const handleResend = () => {
-		if (!disabled) {
-			startTimer();
-			dispatch(postResendEmailData(formData.email));
-		}
-	};
-
-	// отслеживает почту для верификационного кода
-	useEffect(() => {
-		if (showedPage.step2)
-			setFormData((prevFormData) => ({
-				...prevFormData,
-				email: storeData.verify.email,
-			}));
-	}, [storeData.verify.email]);
-
-	// отслеживает ввод 4-хзначного верификационного кода
-	useEffect(() => {
-		if (formData.otp && formData.otp.length === 4) {
-			dispatch(
-				updateRegistrationData({
-					nameKey: "verify",
-					data: formData,
-				})
-			);
-		}
-	}, [formData]);
-
-	// const [sentFields, setSentFields] = useState(() => {
-	//   const stored = localStorage.getItem('sentFields');
-	//   return stored ? JSON.parse(stored) : { tux_number: false, email: false };
-	// });
-
-	// const [prevEmail, setPrevEmail] = useState(() => {
-	//   return localStorage.getItem('prevEmail') || '';
-	// });
-
-	// const [prevTuxNumber, setPrevTuxNumber] = useState(() => {
-	//   return localStorage.getItem('prevTuxNumber') || '';
-	// });
-
-	const [sentFields, setSentFields] = useState({
-		tux_number: false,
-		email: false,
-	});
-	const [prevEmail, setPrevEmail] = useState("");
-	const [prevTuxNumber, setPrevTuxNumber] = useState("");
-
+	// Загрузка localStorage
 	useEffect(() => {
 		try {
 			const storedFields = localStorage.getItem("sentFields");
@@ -199,6 +160,33 @@ const ModalSignUp = ({ open }) => {
 			console.error("Ошибка при чтении из localStorage:", error);
 		}
 	}, []);
+
+	// отслеживает почту для верификационного кода
+	useEffect(() => {
+		if (showedPage.step2)
+			setFormData((prevFormData) => ({
+				...prevFormData,
+				email: storeData.verify.email,
+			}));
+	}, [storeData.verify.email]);
+
+	// отслеживает ввод 4-хзначного верификационного кода
+	useEffect(() => {
+		if (formData.otp && formData.otp.length === 4) {
+			dispatch(
+				updateRegistrationData({
+					nameKey: "verify",
+					data: formData,
+				})
+			);
+		}
+	}, [formData]);
+	const [sentFields, setSentFields] = useState({
+		tux_number: false,
+		email: false,
+	});
+	const [prevEmail, setPrevEmail] = useState("");
+	const [prevTuxNumber, setPrevTuxNumber] = useState("");
 
 	const onClickNext = (e) => {
 		e.preventDefault();
@@ -476,18 +464,6 @@ const ModalSignUp = ({ open }) => {
 					showedPage.applicant
 						? dispatch(switchToApplicant())
 						: dispatch(switchToEmployer());
-					// } else {
-					//   // setErrorOtp(true);
-					//   // dispatch(disableAutorization());
-					//   console.log(storeData.responseErrors, 1);
-					//   if (
-					//     storeData.responseErrors &&
-					//     storeData.responseErrors.length > 0 &&
-					//     storeData.verify.otp.length > 3
-					//   ) {
-					//     setErrorOtp(true);
-					//     dispatch(disableAutorization());
-					//   }
 				}
 			}
 		}
@@ -511,7 +487,7 @@ const ModalSignUp = ({ open }) => {
 
 	//! авторизация после отправки данных
 	useEffect(() => {
-		if (storeData.verified === "Код верный") {
+		if (storeData.verified) {
 			const postAuthorization = showedPage.applicant
 				? dispatch(
 						postAutorizationData({
@@ -530,14 +506,8 @@ const ModalSignUp = ({ open }) => {
 					if (!response.error) {
 						if (showedPage.applicant) {
 							dispatch(getApplicantData(useUserId("access_token")));
-							if (!pathname.includes("vacancies")) {
-								router.push(linkHrefVacancies);
-							}
 						} else {
 							dispatch(getEmployerData(useUserId("access_token")));
-							if (!pathname.includes("resumes")) {
-								router.push(linkHrefResumes);
-							}
 						}
 						localStorage.removeItem("sentFields");
 						localStorage.removeItem("prevEmail");
@@ -557,20 +527,22 @@ const ModalSignUp = ({ open }) => {
 			showedPage.applicant
 				? dispatch(switchToApplicant())
 				: dispatch(switchToEmployer());
-			// } else {
-
-			//   // setErrorOtp(true);
-			//   // dispatch(disableAutorization());
-			//   if (
-			//     responseErrors &&
-			//     responseErrors.length > 0 &&
-			//     storeData.verify.otp.length > 3
-			//   ) {
-			//     setErrorOtp(true);
-			//     dispatch(disableAutorization());
-			//   }
 		}
 	}, [storeData.verified]);
+
+	// Функции-обработчики
+	const startTimer = () => {
+		setSeconds(60);
+		setDisabled(true);
+		setIsActive(true);
+	};
+
+	const handleResend = () => {
+		if (!disabled) {
+			startTimer();
+			dispatch(postResendEmailData(formData.email));
+		}
+	};
 
 	// данные для первого окна
 	const modes = ["Я ищу работу", "Я ищу сотрудников"];
@@ -595,9 +567,6 @@ const ModalSignUp = ({ open }) => {
 	// изменение полей
 	const handleInputChange = (e) => {
 		let { name, value } = e.target;
-		// if (name === "tux_number") {
-		// 	value = value.replace(/[^0-9]/g, "");
-		// }
 		const updatedErrors = errors.filter((error) => error.id !== name);
 		setErrors(updatedErrors);
 
@@ -794,15 +763,7 @@ const ModalSignUp = ({ open }) => {
 						id: "tux_number",
 						text: errorMaxSymbols(12),
 					});
-				}
-				// замена на errorInnFormat
-				// else if (!regexINN.test(formData.tux_number)) {
-				// 	newErrors.push({
-				// 		id: "tux_number",
-				// 		text: errorTaxNumberFormat,
-				// 	});
-				// }
-				else if (
+				} else if (
 					formData.tux_number.length !== 10 &&
 					formData.tux_number.length !== 12
 				) {
@@ -825,7 +786,56 @@ const ModalSignUp = ({ open }) => {
 			: "";
 	};
 
-	if (!open) return null;
+	// Обработчик создания резюме
+	const handleCreateResume = useCallback(() => {
+		dispatch(hideModalSign());
+		setFormData({ mode: storeData.mode.mode || null });
+		setShowedPage((prev) => ({
+			...prev,
+			mode: true,
+			verified: false,
+		}));
+
+		setTimeout(() => {
+			router.push(linkHrefCreateResume);
+		}, 0);
+	}, [dispatch, router, storeData.mode.mode]);
+
+	// Обработчик создания вакансии
+	const handleCreateVacancy = useCallback(() => {
+		dispatch(hideModalSign());
+		setFormData({ mode: storeData.mode.mode || null });
+		setShowedPage((prev) => ({
+			...prev,
+			mode: true,
+			verified: false,
+		}));
+
+		setTimeout(() => {
+			router.push(linkHrefCreateVacancy);
+		}, 0);
+	}, [dispatch, router, storeData.mode.mode]);
+
+	// Обработка закрытия модалки на первой странице
+
+	const handleCloseModal = useCallback(
+		(e) => {
+			e.preventDefault();
+			dispatch(hideModalSign());
+
+			const isApplicantMode =
+				formData.mode === "Я ищу работу" || showedPage.applicant;
+
+			setTimeout(() => {
+				if (isApplicantMode) {
+					router.push(linkHrefVacancies);
+				} else {
+					router.push(linkHrefResumes);
+				}
+			}, 0);
+		},
+		[dispatch, router, formData.mode, showedPage.applicant]
+	);
 
 	return (
 		<div className={styles.modal_overlay}>
@@ -841,10 +851,7 @@ const ModalSignUp = ({ open }) => {
 						<div className={styles.modal_header}>
 							<button
 								className={styles.modal_backimgwrap}
-								onClick={(e) => {
-									e.preventDefault();
-									dispatch(hideModalSign());
-								}}
+								onClick={handleCloseModal}
 							>
 								<img
 									className={styles.modal_backimg}
@@ -1239,32 +1246,14 @@ const ModalSignUp = ({ open }) => {
 							{showedPage.applicant ? (
 								<button
 									className={`${styles.btn} `}
-									onClick={() => {
-										dispatch(hideModalSign());
-										setFormData({ mode: storeData.mode.mode || null });
-										setShowedPage((prev) => ({
-											...prev,
-											mode: true,
-											verified: false,
-										}));
-										router.push(linkHrefCreateResume);
-									}}
+									onClick={handleCreateResume}
 								>
 									Создать резюме
 								</button>
 							) : (
 								<button
 									className={`${styles.btn} `}
-									onClick={() => {
-										dispatch(hideModalSign());
-										setFormData({ mode: storeData.mode.mode || null });
-										setShowedPage((prev) => ({
-											...prev,
-											mode: true,
-											verified: false,
-										}));
-										router.push(linkHrefCreateVacancy);
-									}}
+									onClick={handleCreateVacancy}
 								>
 									Создать вакансию
 								</button>

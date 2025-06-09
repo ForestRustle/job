@@ -1,200 +1,207 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import usePreventScroll from '../../../hooks/usePreventScroll';
-import FormCheckbox from '../../UI/Form/FormCheckbox/FormCheckbox';
-import { useUserId } from '../../../hooks/useUserId';
-import { useSelector } from 'react-redux';
-import styles from './ModalDeleteAccount.module.scss';
-import { useCookie } from '@/hooks/useCookie';
+import React, { useState } from "react";
+import usePreventScroll from "../../../hooks/usePreventScroll";
+import FormCheckbox from "../../UI/Form/FormCheckbox/FormCheckbox";
+import { useUserId } from "../../../hooks/useUserId";
+import { useSelector, useDispatch } from "react-redux";
+import styles from "./ModalDeleteAccount.module.scss";
+import { useCookie } from "@/hooks/useCookie";
+import { clearRegistrationData } from "@/store/API/autorizationAndRegistrationSlice";
 
 const ModalDeleteAccount = ({ open, handleClose, handleNext, goToSupport }) => {
-  usePreventScroll(open);
+	usePreventScroll(open);
 
-  const [currentPassword, setCurrentPassword] = useState('');
-  const [isConfirmed, setIsConfirmed] = useState(false);
-  const [showNewPassword, setShowNewPassword] = useState(false);
-  const [error, setError] = useState('');
+	const dispatch = useDispatch();
 
-  const userId = useUserId('access_token');
-  const accessToken = useCookie('access_token');
-  const mode = useSelector((state) => state.mode);
+	const [currentPassword, setCurrentPassword] = useState("");
+	const [isConfirmed, setIsConfirmed] = useState(false);
+	const [showNewPassword, setShowNewPassword] = useState(false);
+	const [error, setError] = useState("");
 
-  const handleModalClose = () => {
-    setShowNewPassword(false);
-    setCurrentPassword('');
-    setError('');
-    handleClose();
-  };
+	const userId = useUserId("access_token");
+	const accessToken = useCookie("access_token");
+	const mode = useSelector((state) => state.mode);
 
-  const handlePasswordChange = (event) => {
-    setCurrentPassword(event.target.value);
-    setError('');
-  };
+	const handleModalClose = () => {
+		setShowNewPassword(false);
+		setCurrentPassword("");
+		setError("");
+		handleClose();
+	};
 
-  const handleCheckboxChange = (event) => {
-    setIsConfirmed(event.target.checked);
-  };
+	const handlePasswordChange = (event) => {
+		setCurrentPassword(event.target.value);
+		setError("");
+	};
 
-  const toggleNewPasswordVisibility = () => {
-    setShowNewPassword(!showNewPassword);
-  };
+	const handleCheckboxChange = (event) => {
+		setIsConfirmed(event.target.checked);
+	};
 
-  const isDeleteButtonEnabled = currentPassword !== '' && isConfirmed;
+	const toggleNewPasswordVisibility = () => {
+		setShowNewPassword(!showNewPassword);
+	};
 
-  const deleteAccount = async () => {
-    if (!userId) {
-      setError('Ошибка: Идентификатор пользователя не установлен.');
-      return;
-    }
+	const isDeleteButtonEnabled = currentPassword !== "" && isConfirmed;
 
-    if (!accessToken) {
-      setError('Ошибка: Токен авторизации отсутствует.');
-      return;
-    }
+	const deleteAccount = async () => {
+		if (!userId) {
+			setError("Ошибка: Идентификатор пользователя не установлен.");
+			return;
+		}
 
-    const userType = mode === true ? 'applicant' : 'employer';
-    const baseUrl = 'https://api.test.job.akatosphere.ru';
-    const deleteUrl = `${baseUrl}/${userType}/${userId}/delete/`;
+		if (!accessToken) {
+			setError("Ошибка: Токен авторизации отсутствует.");
+			return;
+		}
 
-    const requestBody = {
-      password: currentPassword,
-      is_confirm: isConfirmed,
-    };
+		const userType = mode === true ? "applicant" : "employer";
+		const baseUrl = "https://api.test.job.akatosphere.ru";
+		const deleteUrl = `${baseUrl}/${userType}/${userId}/delete/`;
 
-    try {
-      const response = await fetch(deleteUrl, {
-        method: 'DELETE',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${accessToken}`,
-        },
-        body: JSON.stringify(requestBody),
-      });
+		const requestBody = {
+			password: currentPassword,
+			is_confirm: isConfirmed,
+		};
 
-      if (response.status === 204) {
-        // Clear cookies before closing modal and showing goodbye
-        document.cookie = 'access_token=; path=/; expires=Thu, 01 Jan 1970 00:00:01 GMT';
-        document.cookie = 'refresh_token=; path=/; expires=Thu, 01 Jan 1970 00:00:01 GMT';
-        
-        setError('');
-        handleModalClose();
-        handleNext();
-      } else {
-        let errorMessage = 'Неверный пароль';
-        const responseText = await response.text();
-        try {
-          const errorData = JSON.parse(responseText);
-          errorMessage = errorData.detail || errorData.message || errorMessage;
-        } catch (e) {
-          errorMessage = responseText || errorMessage;
-        }
-        setError(errorMessage);
-      }
-    } catch (error) {
-      console.error('Network error:', error);
-      setError(`Ошибка сети: ${error.message}`);
-    }
-  };
+		try {
+			const response = await fetch(deleteUrl, {
+				method: "DELETE",
+				headers: {
+					"Content-Type": "application/json",
+					Authorization: `Bearer ${accessToken}`,
+				},
+				body: JSON.stringify(requestBody),
+			});
 
-  const handleDeleteAccount = () => {
-    if (currentPassword) {
-      deleteAccount();
-    } else {
-      setError('Неверный пароль');
-    }
-  };
+			if (response.status === 204) {
+				// Clear cookies before closing modal and showing goodbye
+				document.cookie =
+					"access_token=; path=/; expires=Thu, 01 Jan 1970 00:00:01 GMT";
+				document.cookie =
+					"refresh_token=; path=/; expires=Thu, 01 Jan 1970 00:00:01 GMT";
 
-  const handleSupportClick = (e) => {
-    e.preventDefault();
-    handleModalClose();
-    goToSupport();
-  };
+				dispatch(clearRegistrationData());
 
-  if (!open) return null;
+				setError("");
+				handleModalClose();
+				handleNext();
+			} else {
+				let errorMessage = "Неверный пароль";
+				const responseText = await response.text();
+				try {
+					const errorData = JSON.parse(responseText);
+					errorMessage = errorData.detail || errorData.message || errorMessage;
+				} catch (e) {
+					errorMessage = responseText || errorMessage;
+				}
+				setError(errorMessage);
+			}
+		} catch (error) {
+			console.error("Network error:", error);
+			setError(`Ошибка сети: ${error.message}`);
+		}
+	};
 
-  return (
-    <div className={styles.modal_overlay}>
-      <div className={styles.modal_info}>
-        <h2 className={styles.modal_title}>Удалить аккаунт</h2>
-        <div className={styles.modal_content}>
-          <p className={styles.modal_content_text}>
-            Вы можете решить Ваш вопрос через{' '}
-            <a href="" onClick={handleSupportClick}>
-              поддержку
-            </a>
-          </p>
+	const handleDeleteAccount = () => {
+		if (currentPassword) {
+			deleteAccount();
+		} else {
+			setError("Неверный пароль");
+		}
+	};
 
-          <div className={styles.modal_input_group}>
-            <label htmlFor="currentPassword" className={styles.modal_label}>
-              Текущий пароль
-            </label>
-            <div className={styles.inputContainer}>
-              <input
-                type={showNewPassword ? 'text' : 'password'}
-                id="currentPassword"
-                value={currentPassword}
-                onChange={handlePasswordChange}
-                className={`${styles.modal_input} ${
-                  !showNewPassword && styles.hiddenPassword
-                }`}
-                autoComplete="new-password"
-              />
-              <img
-                src={
-                  showNewPassword
-                    ? '/images/form/visibility_on.svg'
-                    : '/images/form/visibility_off.svg'
-                }
-                alt="toggle visibility"
-                className={styles.icon}
-                onClick={toggleNewPasswordVisibility}
-              />
-            </div>
-            {error && (
-              <div className={styles.error_container}>
-                <img
-                  src="/images/form/state-error.svg" 
-                  alt="Ошибка"
-                  className={styles.error_icon}
-                />
-                <p className={styles.error_message}>{error}</p>
-              </div>
-            )}
-          </div>
+	const handleSupportClick = (e) => {
+		e.preventDefault();
+		handleModalClose();
+		goToSupport();
+	};
 
-          <FormCheckbox
-            label={null}
-            array={[
-              'Вы подтверждаете, что все Ваши данные будут удалены без возможности восстановления',
-            ]}
-            nameCheckbox="confirmCheckbox"
-            id="confirmCheckbox"
-            onChange={handleCheckboxChange}
-            disabled={false}
-          />
-        </div>
+	if (!open) return null;
 
-        <div className={styles.modal_actions}>
-          <button
-            className={`${styles.modal_dialog_button} ${styles.modal_back_btn}`}
-            onClick={handleModalClose}
-          >
-            <span className={styles.first_letter}>Отмена</span>
-          </button>
-          <button
-            onClick={handleDeleteAccount}
-            className={`${styles.modal_dialog_button} ${
-              styles.modal_next_btn
-            } ${!isDeleteButtonEnabled ? styles.disabled_button : ''}`}
-            disabled={!isDeleteButtonEnabled}
-          >
-            <span className={styles.first_letter}>Удалить аккаунт</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  );
+	return (
+		<div className={styles.modal_overlay}>
+			<div className={styles.modal_info}>
+				<h2 className={styles.modal_title}>Удалить аккаунт</h2>
+				<div className={styles.modal_content}>
+					<p className={styles.modal_content_text}>
+						Вы можете решить Ваш вопрос через{" "}
+						<a href='' onClick={handleSupportClick}>
+							поддержку
+						</a>
+					</p>
+
+					<div className={styles.modal_input_group}>
+						<label htmlFor='currentPassword' className={styles.modal_label}>
+							Текущий пароль
+						</label>
+						<div className={styles.inputContainer}>
+							<input
+								type={showNewPassword ? "text" : "password"}
+								id='currentPassword'
+								value={currentPassword}
+								onChange={handlePasswordChange}
+								className={`${styles.modal_input} ${
+									!showNewPassword && styles.hiddenPassword
+								}`}
+								autoComplete='new-password'
+							/>
+							<img
+								src={
+									showNewPassword
+										? "/images/form/visibility_on.svg"
+										: "/images/form/visibility_off.svg"
+								}
+								alt='toggle visibility'
+								className={styles.icon}
+								onClick={toggleNewPasswordVisibility}
+							/>
+						</div>
+						{error && (
+							<div className={styles.error_container}>
+								<img
+									src='/images/form/state-error.svg'
+									alt='Ошибка'
+									className={styles.error_icon}
+								/>
+								<p className={styles.error_message}>{error}</p>
+							</div>
+						)}
+					</div>
+
+					<FormCheckbox
+						label={null}
+						array={[
+							"Вы подтверждаете, что все Ваши данные будут удалены без возможности восстановления",
+						]}
+						nameCheckbox='confirmCheckbox'
+						id='confirmCheckbox'
+						onChange={handleCheckboxChange}
+						disabled={false}
+					/>
+				</div>
+
+				<div className={styles.modal_actions}>
+					<button
+						className={`${styles.modal_dialog_button} ${styles.modal_back_btn}`}
+						onClick={handleModalClose}
+					>
+						<span className={styles.first_letter}>Отмена</span>
+					</button>
+					<button
+						onClick={handleDeleteAccount}
+						className={`${styles.modal_dialog_button} ${
+							styles.modal_next_btn
+						} ${!isDeleteButtonEnabled ? styles.disabled_button : ""}`}
+						disabled={!isDeleteButtonEnabled}
+					>
+						<span className={styles.first_letter}>Удалить аккаунт</span>
+					</button>
+				</div>
+			</div>
+		</div>
+	);
 };
 
 export default ModalDeleteAccount;
