@@ -36,6 +36,11 @@ const Nav = ({
 
   // Вынесенный разделитель как элемент
   const separatorElement = <span className={`${styles.nav__item} ${styles.graph}`}>&nbsp;/&nbsp;</span>;
+  
+  // Вынесенный элемент для текущей страницы
+  const currentPage = (title) => (
+    <div className={`${styles.nav__item} ${styles.page}`}>{title}</div>
+  );
 
   return (
     <nav className={styles.nav}>
@@ -49,7 +54,7 @@ const Nav = ({
             Избранное
           </Link>
           {separatorElement}
-          <div className={`${styles.nav__item} ${styles.page}`}>{page}</div>
+          {currentPage(page)}
         </>
       ) :
       isMobile && isAboutResume ? (
@@ -62,7 +67,7 @@ const Nav = ({
             Чаты
           </Link>
           {separatorElement}
-          <div className={`${styles.nav__item} ${styles.page}`}>{page}</div>
+          {currentPage(page)}
         </>
       ) : isMobileAccount ? (
         <>
@@ -74,9 +79,7 @@ const Nav = ({
             {navigation.title}
           </Link>
           {separatorElement}
-          <div className={`${styles.nav__item} ${styles.page}`}>
-            {navigation.currentPageTitle}
-          </div>
+          {currentPage(navigation.currentPageTitle)}
         </>
       ) : // ! О компании
       isAboutCompany && isMobile && navigation.link.includes('chat') ? (
@@ -89,21 +92,17 @@ const Nav = ({
             Чаты
           </Link>
           {separatorElement}
-          <div className={`${styles.nav__item} ${styles.page}`}>{page}</div>
+          {currentPage(page)}
         </>
       ) : isAboutCompany &&
         isMobile &&
         !navigation.link.includes('chat') ? null : isAboutCompany ? (
         <>
-          {/* <Link className={`${styles.nav__item}`} href={navigation.link}>
-            {/* {navigation.title} 
-            Назад
-                        </Link> */}
           <button className={`${styles.nav__item}`} onClick={handleBack}>
             Назад
           </button>
           {separatorElement}
-          <div className={`${styles.nav__item} ${styles.page}`}>{page}</div>
+          {currentPage(page)}
         </> //! О вакансии из комании
       ) : isAboutCompanyVacancy &&
         isMobile &&
@@ -119,35 +118,29 @@ const Nav = ({
           {separatorElement}
           <Link
             className={`${styles.nav__item} ${styles.noline}`}
-            // нужно вставить ссылку на страницу с выбранной вакансией и нужно придумать как ее передать
             href={linkHrefApplicantAboutEmployer}
           >
             О компании
           </Link>
           {separatorElement}
-          <div className={`${styles.nav__item} ${styles.page}`}>{page}</div>
+          {currentPage(page)}
         </>
       ) : isAboutCompanyVacancy &&
         isMobile &&
         !navigation.link.includes('chat') ? null : isAboutCompanyVacancy ? (
         <>
-          {/* <Link className={`${styles.nav__item}`} href={navigation.link}>
-            {/* {navigation.title} 
-            Назад
-                        </Link> */}
           <button className={`${styles.nav__item}`} onClick={handleBack}>
             Назад
           </button>
           {separatorElement}
           <Link
             className={`${styles.nav__item} ${styles.noline}`}
-            // нужно вставить ссылку на страницу с выбранной вакансией и нужно придумать как ее передать
             href={linkHrefApplicantAboutEmployer}
           >
             О компании
           </Link>
           {separatorElement}
-          <div className={`${styles.nav__item} ${styles.page}`}>{page}</div>
+          {currentPage(page)}
         </>
       ) : (
         <>
@@ -169,7 +162,6 @@ const Nav = ({
             <>
               <Link
                 className={`${styles.nav__item} ${styles.noline}`}
-                // нужно вставить ссылку на страницу с выбранной вакансией и нужно придумать как ее передать
                 href={linkHrefEmployerAccount}
                 onClick={(e) => {
                   dispatch(setPage(0));
@@ -207,7 +199,6 @@ const Nav = ({
             <>
               <Link
                 className={`${styles.nav__item} ${styles.noline}`}
-                // нужно вставить ссылку на страницу с выбранной вакансией и нужно придумать как ее передать
                 href={linkHrefEmployerAccount}
               >
                 Аккаунт
@@ -227,7 +218,6 @@ const Nav = ({
               {separatorElement}
               <Link
                 className={`${styles.nav__item} ${styles.noline}`}
-                // нужно вставить ссылку на страницу с выбранной вакансией и нужно придумать как ее передать
                 href={linkHrefAccountVacancy}
               >
                 Вакансия
@@ -235,11 +225,9 @@ const Nav = ({
               {separatorElement}
             </>
           )}
-          <div className={`${styles.nav__item} ${styles.page}`}>{page}</div>
+          {currentPage(page)}
         </>
-
       )}
-      
     </nav>
   );
 };
