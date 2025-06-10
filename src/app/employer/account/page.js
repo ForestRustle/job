@@ -36,7 +36,7 @@ export default function EmployerAccount() {
     <main className={`${page === 1 ? styles.main : styles.main}`}>
       {!isMobile || (isMobile && !isAsideVisible) ? (
         <nav className={styles.nav}>
-          <Nav page="Аккаунт" goBack={goBack} isMobileAccount={isMobile} />
+          <Nav page="Аккаунт" onGoBack={goBack} isMobileAccount={isMobile} />
         </nav>
       ) : null}
       <div className={`${page === 1 ? styles.container_page : styles.container}`}>
