@@ -27,7 +27,7 @@ import {
   getEmployerData,
 } from '@/store/API/accountUserSlice';
 import { useUserId } from '@/hooks/useUserId';
-import { linkHrefResumes, linkHrefVacancies } from '@/Links';
+import { linkHrefCreateResume, linkHrefCreateVacancy, linkHrefResumes, linkHrefVacancies } from '@/Links';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 
 const ModalLogIn = ({ open }) => {
