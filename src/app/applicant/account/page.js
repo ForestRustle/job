@@ -31,7 +31,7 @@ export default function ApplicantAccount() {
     <main className={styles.main}>
       {!isMobile || (isMobile && !isAsideVisible) ? (
         <nav className={styles.nav}>
-          <Nav page="Аккаунт" isMobileAccount={isMobile} />
+          <Nav page="Аккаунт" onGoBack={goBack} isMobileAccount={isMobile} />
         </nav>
       ) : null}
 
@@ -45,7 +45,7 @@ export default function ApplicantAccount() {
                 onGoBack={goBack}
                 currentSection={currentStepTitle || 'Назад'}
               />
-              <Account />
+              <Account/>
             </div>
           ) : (
             <aside>
