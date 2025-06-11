@@ -8,11 +8,9 @@ import {
   linkHrefAccountVacancy,
   linkHrefApplicantAboutEmployer,
   linkHrefEmployerChat,
-  linkHrefVacancies,
   linkHrefApplicantFav,
 } from '@/Links';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
-import { useEffect } from 'react';
 
 const Nav = ({
   page,
@@ -23,7 +21,8 @@ const Nav = ({
   isVacancy,
   isMobileAccount,
   isFavorite,
-  onFavoritesClick
+  onFavoritesClick,
+  onGoBack
 }) => {
   const handleBack = () => {
     window.history.back();
@@ -33,241 +32,225 @@ const Nav = ({
   const navigation = useSelector(({ navigation }) => navigation.backPage);
   const dispatch = useDispatch();
 
-  return (
-    <nav className={styles.nav}>
-      {isFavorite ? (
-        <>
-          <Link
-            className={`${styles.nav__item} ${styles.noline}`}
-            href={linkHrefApplicantFav}
-            onClick={onFavoritesClick}
-          >
-            Избранное
-          </Link>
-          <span className={`${styles.nav__item} ${styles.graph}`}>
-            &nbsp;/&nbsp;
-          </span>
-          <div className={`${styles.nav__item} ${styles.page}`}>{page}</div>
-        </>
-      ) :
-      isMobile && isAboutResume ? (
-        <>
-          <Link
-            className={`${styles.nav__item} ${styles.noline}`}
-            href={linkHrefEmployerChat}
-          >
-            {/* {navigation.title} */}
-            Чаты
-          </Link>
-          <span className={`${styles.nav__item} ${styles.graph}`}>
-            &nbsp;/&nbsp;
-          </span>
-          <div className={`${styles.nav__item} ${styles.page}`}>{page}</div>
-        </>
-      ) : isMobileAccount ? (
-        <>
-          <Link
-            className={`${styles.nav__item} ${styles.noline}`}
-            href={navigation.link}
-          >
-            {navigation.title}
-          </Link>
-          <span className={`${styles.nav__item} ${styles.graph}`}>
-            &nbsp;/&nbsp;
-          </span>
-          <div className={`${styles.nav__item} ${styles.page}`}>
-            {navigation.currentPageTitle}
-          </div>
-        </>
-      ) : // ! О компании
-      isAboutCompany && isMobile && navigation.link.includes('chat') ? (
-        <>
-          <Link
-            className={`${styles.nav__item} ${styles.noline}`}
-            href={navigation.link}
-          >
-            {/* {navigation.title} */}
-            Чаты
-          </Link>
-          <span className={`${styles.nav__item} ${styles.graph}`}>
-            &nbsp;/&nbsp;
-          </span>
-          <div className={`${styles.nav__item} ${styles.page}`}>{page}</div>
-        </>
-      ) : isAboutCompany &&
-        isMobile &&
-        !navigation.link.includes('chat') ? null : isAboutCompany ? (
-        <>
-          {/* <Link className={`${styles.nav__item}`} href={navigation.link}>
-            {/* {navigation.title} 
-            Назад
-                        </Link> */}
-          <button className={`${styles.nav__item}`} onClick={handleBack}>
-            Назад
-          </button>
-          <span className={`${styles.nav__item} ${styles.graph}`}>
-            &nbsp;/&nbsp;
-          </span>
-          <div className={`${styles.nav__item} ${styles.page}`}>{page}</div>
-        </> //! О вакансии из комании
-      ) : isAboutCompanyVacancy &&
-        isMobile &&
-        navigation.link.includes('chat') ? (
-        <>
-          <Link
-            className={`${styles.nav__item} ${styles.noline}`}
-            href={navigation.link}
-          >
-            {/* {navigation.title} */}
-            Чаты
-          </Link>
-          <span className={`${styles.nav__item} ${styles.graph}`}>
-            &nbsp;/&nbsp;
-          </span>
-          <Link
-            className={`${styles.nav__item} ${styles.noline}`}
-            // нужно вставить ссылку на страницу с выбранной вакансией и нужно придумать как ее передать
-            href={linkHrefApplicantAboutEmployer}
-          >
-            О компании
-          </Link>
-          <span className={`${styles.nav__item} ${styles.graph}`}>
-            &nbsp;/&nbsp;
-          </span>
-          <div className={`${styles.nav__item} ${styles.page}`}>{page}</div>
-        </>
-      ) : isAboutCompanyVacancy &&
-        isMobile &&
-        !navigation.link.includes('chat') ? null : isAboutCompanyVacancy ? (
-        <>
-          {/* <Link className={`${styles.nav__item}`} href={navigation.link}>
-            {/* {navigation.title} 
-            Назад
-                        </Link> */}
-          <button className={`${styles.nav__item}`} onClick={handleBack}>
-            Назад
-          </button>
-          <span className={`${styles.nav__item} ${styles.graph}`}>
-            &nbsp;/&nbsp;
-          </span>
-          <Link
-            className={`${styles.nav__item} ${styles.noline}`}
-            // нужно вставить ссылку на страницу с выбранной вакансией и нужно придумать как ее передать
-            href={linkHrefApplicantAboutEmployer}
-          >
-            О компании
-          </Link>
-          <span className={`${styles.nav__item} ${styles.graph}`}>
-            &nbsp;/&nbsp;
-          </span>
-          <div className={`${styles.nav__item} ${styles.page}`}>{page}</div>
-        </>
-      ) : (
-        <>
-          <Link
-            className={`${styles.nav__item}  ${styles.main}`}
-            href={mode ? '/vacancies' : '/resumes'}
-          >
-            Главная страница
-          </Link>
-          <Link
-            className={`${styles.nav__item} ${styles.main_mobile} ${styles.noline}`}
-            href={mode ? '/vacancies' : '/resumes'}
-          >
-            Главная
-          </Link>
-          <span className={`${styles.nav__item} ${styles.graph}`}>
-            &nbsp;/&nbsp;
-          </span>
-
-          {isVacancy && (
-            <>
-              <Link
-                className={`${styles.nav__item} ${styles.noline}`}
-                // нужно вставить ссылку на страницу с выбранной вакансией и нужно придумать как ее передать
-                href={linkHrefEmployerAccount}
-              >
-                Аккаунт
-              </Link>
-              <span className={`${styles.nav__item} ${styles.graph}`}>
-                &nbsp;/&nbsp;
-              </span>
-              <Link
-                className={`${styles.nav__item} ${styles.noline}`}
-                href={linkHrefEmployerAccount}
-                onClick={(e) => {
-                  e.preventDefault();
-                  dispatch(setPage(1));
-                  window.location.href = linkHrefEmployerAccount;
-                }}
-              >
-                Вакансии компании
-              </Link>
-              <span className={`${styles.nav__item} ${styles.graph}`}>
-                &nbsp;/&nbsp;
-              </span>
-            </>
-          )}
-
-          {isAboutResume && (
-            <>
-              <Link
-                className={`${styles.nav__item} `}
-                href={linkHrefEmployerChat}
-              >
-                Чат и отклики
-              </Link>
-              <span className={`${styles.nav__item} ${styles.graph}`}>
-                &nbsp;/&nbsp;
-              </span>
-            </>
-          )}
-
-          {isEditVacancy && (
-            <>
-              <Link
-                className={`${styles.nav__item} ${styles.noline}`}
-                // нужно вставить ссылку на страницу с выбранной вакансией и нужно придумать как ее передать
-                href={linkHrefEmployerAccount}
-              >
-                Аккаунт
-              </Link>
-              <span className={`${styles.nav__item} ${styles.graph}`}>
-                &nbsp;/&nbsp;
-              </span>
-              <Link
-                className={`${styles.nav__item} ${styles.noline}`}
-                href={linkHrefEmployerAccount}
-                onClick={(e) => {
-                  e.preventDefault();
-                  dispatch(setPage(1));
-                  window.location.href = linkHrefEmployerAccount;
-                }}
-              >
-                Вакансии компании
-              </Link>
-              <span className={`${styles.nav__item} ${styles.graph}`}>
-                &nbsp;/&nbsp;
-              </span>
-              <Link
-                className={`${styles.nav__item} ${styles.noline}`}
-                // нужно вставить ссылку на страницу с выбранной вакансией и нужно придумать как ее передать
-                href={linkHrefAccountVacancy}
-              >
-                Вакансия
-              </Link>
-              <span className={`${styles.nav__item} ${styles.graph}`}>
-                &nbsp;/&nbsp;
-              </span>
-            </>
-          )}
-          <div className={`${styles.nav__item} ${styles.page}`}>{page}</div>
-        </>
-
-      )}
-      
-    </nav>
+  const separatorElement = <span className={`${styles.nav__item} ${styles.graph}`}>&nbsp;/&nbsp;</span>;
+  
+  const currentPage = (title) => (
+    <div className={`${styles.nav__item} ${styles.page}`}>{title}</div>
   );
+
+  const isChatLink = navigation?.link && navigation.link.includes('chat');
+
+  let content = null;
+
+  if (isMobile && isAboutResume) {
+    content = (
+      <>
+        <Link
+          className={`${styles.nav__item} ${styles.noline}`}
+          href={linkHrefEmployerChat}
+        >
+          Чаты
+        </Link>
+        {separatorElement}
+        {currentPage(page)}
+      </>
+    );
+  }
+  
+  else if (isMobile && isChatLink && isAboutCompany) {
+    content = (
+      <>
+        <Link
+          className={`${styles.nav__item} ${styles.noline}`}
+          href={navigation.link}
+        >
+          Чаты
+        </Link>
+        {separatorElement}
+        {currentPage(page)}
+      </>
+    );
+  }
+  
+  else if (isMobile && !isChatLink && isAboutCompany) {
+    content = null; 
+  }
+  
+  
+  else if ( isMobile && isChatLink && isAboutCompanyVacancy) {
+    content = (
+      <>
+        <Link
+          className={`${styles.nav__item} ${styles.noline}`}
+          href={navigation.link}
+        >
+          Чаты
+        </Link>
+        {separatorElement}
+        <Link
+          className={`${styles.nav__item} ${styles.noline}`}
+          href={linkHrefApplicantAboutEmployer}
+        >
+          О компании
+        </Link>
+        {separatorElement}
+        {currentPage(page)}
+      </>
+    );
+  }
+  
+  else if (isMobile && !isChatLink && isAboutCompanyVacancy) {
+    content = null; 
+  }
+  
+  else if (isMobileAccount) {
+    content = (
+      <>
+        <Link
+          className={`${styles.nav__item} ${styles.noline}`}
+          href={navigation.link}
+          onClick={onGoBack}
+        >
+          {navigation.title}
+        </Link>
+        {separatorElement}
+        {currentPage(navigation.currentPageTitle)}
+      </>
+    );
+  }
+
+  else if (isFavorite) {
+    content = (
+      <>
+        <Link
+          className={`${styles.nav__item} ${styles.noline}`}
+          href={linkHrefApplicantFav}
+          onClick={onFavoritesClick}
+        >
+          Избранное
+        </Link>
+        {separatorElement}
+        {currentPage(page)}
+      </>
+    );
+  }
+
+  else if (isAboutCompany) {
+    content = (
+      <>
+        <button className={`${styles.nav__item}`} onClick={handleBack}>
+          Назад
+        </button>
+        {separatorElement}
+        {currentPage(page)}
+      </>
+    );
+  }
+  
+  else if (isAboutCompanyVacancy) {
+    content = (
+      <>
+        <button className={`${styles.nav__item}`} onClick={handleBack}>
+          Назад
+        </button>
+        {separatorElement}
+        <Link
+          className={`${styles.nav__item} ${styles.noline}`}
+          href={linkHrefApplicantAboutEmployer}
+        >
+          О компании
+        </Link>
+        {separatorElement}
+        {currentPage(page)}
+      </>
+    );
+  }
+  
+  else {
+    content = (
+      <>
+        <Link
+          className={`${styles.nav__item}  ${styles.main}`}
+          href={mode ? '/vacancies' : '/resumes'}
+        >
+          Главная страница
+        </Link>
+        <Link
+          className={`${styles.nav__item} ${styles.main_mobile} ${styles.noline}`}
+          href={mode ? '/vacancies' : '/resumes'}
+        >
+          Главная
+        </Link>
+        {separatorElement}
+
+        {isVacancy && (
+          <>
+            <Link
+              className={`${styles.nav__item} ${styles.noline}`}
+              href={linkHrefEmployerAccount}
+              onClick={() => dispatch(setPage(0))}
+            >
+              Аккаунт
+            </Link>
+            {separatorElement}
+            <Link
+              className={`${styles.nav__item} ${styles.noline}`}
+              href={linkHrefEmployerAccount}
+              onClick={() => dispatch(setPage(1))}
+            >
+              Вакансии компании
+            </Link>
+            {separatorElement}
+          </>
+        )}
+
+        {isAboutResume && (
+          <>
+            <Link
+              className={`${styles.nav__item} `}
+              href={linkHrefEmployerChat}
+            >
+              Чат и отклики
+            </Link>
+            {separatorElement}
+          </>
+        )}
+
+        {isEditVacancy && (
+          <>
+            <Link
+              className={`${styles.nav__item} ${styles.noline}`}
+              href={linkHrefEmployerAccount}
+              onClick={() => dispatch(setPage(0))}
+            >
+              Аккаунт
+            </Link>
+            {separatorElement}
+            <Link
+              className={`${styles.nav__item} ${styles.noline}`}
+              href={linkHrefEmployerAccount}
+              onClick={(e) => {
+                dispatch(setPage(1));
+              }}
+            >
+              Вакансии компании
+            </Link>
+            {separatorElement}
+            <Link
+              className={`${styles.nav__item} ${styles.noline}`}
+              href={linkHrefAccountVacancy}
+            >
+              Вакансия
+            </Link>
+            {separatorElement}
+          </>
+        )}
+        {currentPage(page)}
+      </>
+    );
+  }
+
+  return content ? <nav className={styles.nav}>{content}</nav> : null;
 };
 
 export default Nav;

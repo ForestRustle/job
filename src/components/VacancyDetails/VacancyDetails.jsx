@@ -65,9 +65,9 @@ const VacancyDetails = ({ vacancy }) => {
         </p>
       </div>
       <hr className={styles.linie} />
-      <p className={styles.main_text}>
+      <div className={styles.main_text}>
         {parseText(vacancy.description) || "Описание отсутствует"}
-      </p>
+      </div>
 
       <div className={styles.schedule_block}>
         <div className={styles.section_header}>
