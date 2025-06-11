@@ -821,6 +821,7 @@ const ModalSignUp = ({ open }) => {
 	const handleCloseModal = useCallback(
 		(e) => {
 			e.preventDefault();
+
 			dispatch(hideModalSign());
 
 			const isApplicantMode =

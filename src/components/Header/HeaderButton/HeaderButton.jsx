@@ -4,9 +4,13 @@ import { useDispatch } from 'react-redux';
 import styles from './HeaderButton.module.scss';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { linkHrefCreateResume, linkHrefCreateVacancy } from '@/Links';
+import { useRouter } from 'next/navigation';
 
 const HeaderButton = ({ selectedMode, authorized, closeMobileMenu }) => {
   const dispatch = useDispatch();
+  const router = useRouter();
+
 
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
 
@@ -21,13 +25,21 @@ const HeaderButton = ({ selectedMode, authorized, closeMobileMenu }) => {
   return selectedMode ? (
     <>
       {authorized ? (
-        <Link href="/applicant/createResume" className={styles.link}>
-          <button className={styles.btn} onClick={closeMobileMenu}>
-            <span className={styles.btn_resumeSpan}>{resumeText}</span>
-          </button>
-        </Link>
+        <button className={styles.btn} 
+          onClick={() => {
+            closeMobileMenu
+            router.push(linkHrefCreateResume);
+          }}
+        >
+          <span className={styles.btn_resumeSpan}>{resumeText}</span>
+        </button>
       ) : (
-        <button onClick={() => dispatch(showModalLog())} className={styles.btn}>
+        <button 
+          onClick={() => {
+            dispatch(showModalLog());
+          }} 
+          className={styles.btn}
+        >
           Создать резюме
         </button>
       )}
@@ -35,13 +47,19 @@ const HeaderButton = ({ selectedMode, authorized, closeMobileMenu }) => {
   ) : (
     <>
       {authorized ? (
-        <Link href="/employer/createVacancy" className={styles.link}>
-          <button className={styles.btn} onClick={closeMobileMenu}>
-            <span className={styles.btn_span}>Новая вакансия</span>
-          </button>
-        </Link>
+        <button className={styles.btn} onClick={() => {
+              closeMobileMenu
+              router.push(linkHrefCreateVacancy);
+            }}>
+          <span className={styles.btn_span}>Новая вакансия</span>
+        </button>
       ) : (
-        <button onClick={() => dispatch(showModalLog())} className={styles.btn}>
+        <button 
+          onClick={() => {
+            dispatch(showModalLog());
+          }} 
+          className={styles.btn}
+        >
           Новая вакансия
         </button>
       )}
