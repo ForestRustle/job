@@ -1,4 +1,3 @@
-// нерабочий новый код
 'use client';
 import FormButton from '@/components/UI/Form/FormButton/FormButton';
 import FormInput from '@/components/UI/Form/FormInput/FormInput';
@@ -157,7 +156,6 @@ const MainInfo = () => {
   };
 
   const handleDateChange = (date) => {
-    // Clear errors related to the date
     const updatedErrors = errors.filter(
       (error) => error.id !== 'date' && error.id !== 'errorDate'
     );
