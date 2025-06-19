@@ -774,7 +774,7 @@ export const patchResume = createAsyncThunk(
           'Content-Type': 'application/json',
           Authorization: `Bearer ${useCookie('access_token')}`,
         },
-        body: JSON.stringify(sendData),
+        body: JSON.stringify(data),
       });
 
       if (!jsonResponse.ok) {
@@ -788,10 +788,9 @@ export const patchResume = createAsyncThunk(
       console.log('Resume updated:', responseJson);
 
       // Second request with photo if provided
-      if (photo) {
+      if (photo && photo instanceof File) {
         const photoFormData = new FormData();
         photoFormData.append('photo', photo);
-
         const photoResponse = await fetch(
           `${path}/resume/resume/${id_resume}/`,
           {
