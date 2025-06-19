@@ -36,6 +36,34 @@ const Profession = () => {
 	console.log("resumeStoreData:", resumeStoreData);
 
 	useEffect(() => {
+		if (!resumeStoreData.id) {
+			setFormData({
+			id: null,
+			job_title: '',
+			salary: '',
+			schedule: [],
+			work_format: [],
+			});
+		} else {
+			setFormData({
+			id: resumeStoreData.id,
+			job_title: resumeStoreData.job_title || '',
+			salary: resumeStoreData.salary
+				? resumeStoreData.salary.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ")
+				: '',
+			schedule: resumeStoreData.schedule || [],
+			work_format: resumeStoreData.work_format || [],
+			});
+		}
+		}, [
+		resumeStoreData.id,
+		resumeStoreData.job_title,
+		resumeStoreData.salary,
+		resumeStoreData.schedule,
+		resumeStoreData.work_format
+	]);
+
+	useEffect(() => {
 		if (resumeStoreData.birth_date) {
 			// null-safe
 			const [year, month, day] = resumeStoreData.birth_date.split("-");
@@ -76,6 +104,7 @@ const Profession = () => {
 			didInit.current = true;
 		}
 	}, [dispatch, resumeStoreData]);
+
 
 	const [formData, setFormData] = useState({
 		id: resumeStoreData.id || null,
@@ -262,6 +291,45 @@ const Profession = () => {
 		setIsSubmitting(false);
 		return isValid && !requestError;
 	};
+
+	// useEffect(() => {
+	// 	// Если резюме сброшено (нет id), сбрасываем и локальный стейт
+	// 	if (!resumeStoreData.id) {
+	// 		setFormData({
+	// 		id: null,
+	// 		job_title: '',
+	// 		salary: '',
+	// 		schedule: [],
+	// 		work_format: [],
+	// 		});
+	// 	} else {
+	// 		setFormData({
+	// 		id: resumeStoreData.id,
+	// 		job_title: resumeStoreData.job_title || '',
+	// 		salary: resumeStoreData.salary
+	// 			? resumeStoreData.salary.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ")
+	// 			: '',
+	// 		schedule: resumeStoreData.schedule || [],
+	// 		work_format: resumeStoreData.work_format || [],
+	// 		});
+	// 	}
+	// }, [resumeStoreData.id, resumeStoreData.job_title, resumeStoreData.salary, resumeStoreData.schedule, resumeStoreData.work_format]);
+
+	// const accountUserEmail = useSelector(state => state.accountUser.applicant?.user?.email);
+
+	// useEffect(() => {
+	// 	setFormData({
+	// 		id: null,
+	// 		job_title: '',
+	// 		salary: '',
+	// 		schedule: [],
+	// 		work_format: [],
+	// 	});
+	// }, [accountUserEmail]);
+
+	// useEffect(() => {
+	// 	didInit.current = false;
+	// }, [accountUserEmail]);
 
 	const getErrorClass = (fieldId) => {
 		return errors.some((error) => error.id === fieldId)

@@ -265,6 +265,74 @@ export const postResumeLanguage = createAsyncThunk(
 //     }
 //   }
 // );
+
+// export const postResumePortfolio = createAsyncThunk(
+//   'resume/postResumePortfolio',
+//   async ({ data, file }, thunkAPI) => {
+//     if (!validateTokenSecurity()) {
+//       return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+//     }
+//     try {
+//       // Первый запрос для отправки данных
+//       const response = await fetch(`${path}/resume/portfolio/`, {
+//         method: 'POST',
+//         headers: {
+//           'Content-Type': 'application/json',
+//           Authorization: `Bearer ${useCookie('access_token')}`,
+//         },
+//         body: JSON.stringify(data),
+//       });
+
+//       console.log('Response status for data:', response.status);
+
+//       if (!response.ok) {
+//         const errorText = await response.text();
+//         const errorObject = JSON.parse(errorText);
+//         console.log('Error response for data:', errorObject);
+//         return thunkAPI.rejectWithValue(errorObject);
+//       }
+
+//       const responseJson = await response.json();
+//       console.log('Response data:', responseJson);
+
+//       // Если файл есть, отправляем его во втором запросе
+//       if (file) {
+//         const fileFormData = new FormData();
+//         fileFormData.append('portfolio_file', file);
+
+//         const fileResponse = await fetch(
+//           `${path}/resume/portfolio/${responseJson.id}/`, // Предполагаем, что id возвращается в первом ответе
+//           {
+//             method: 'PATCH',
+//             headers: {
+//               Authorization: `Bearer ${useCookie('access_token')}`,
+//             },
+//             body: fileFormData,
+//           }
+//         );
+
+//         console.log('Response status for file:', fileResponse.status);
+
+//         if (!fileResponse.ok) {
+//           const errorText = await fileResponse.text();
+//           const errorObject = JSON.parse(errorText);
+//           console.log('Error response for file:', errorObject);
+//           return thunkAPI.rejectWithValue(errorObject);
+//         }
+
+//         const finalResponse = await fileResponse.json();
+//         console.log('File uploaded:', finalResponse);
+//         return finalResponse;
+//       }
+
+//       return responseJson;
+//     } catch (error) {
+//       console.error('Error:', error);
+//       return thunkAPI.rejectWithValue({ message: error.message });
+//     }
+//   }
+// );
+
 export const postResumePortfolio = createAsyncThunk(
   'resume/postResumePortfolio',
   async ({ data, file }, thunkAPI) => {
@@ -679,27 +747,180 @@ export const patchResumeLanguage = createAsyncThunk(
 //     }
 //   }
 // );
+
+// export const patchResumePortfolio = createAsyncThunk(
+//   'resume/patchResumePortfolio',
+//   async ({ id_resume, data, file }, thunkAPI) => {
+//     if (!validateTokenSecurity()) {
+//       return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+//     }
+//     const sendData =
+//       data.portfolio_file === null
+//         ? {
+//             portfolio_description: data.portfolio_description,
+//             portfolio_link: data.portfolio_link,
+//             portfolio_file: data.portfolio_file,
+//             resume: data.id,
+//           }
+//         : {
+//             portfolio_description: data.portfolio_description,
+//             portfolio_link: data.portfolio_link,
+//             resume: data.id,
+//           };
+//     try {
+//       // Первый запрос для обновления данных
+//       const response = await fetch(`${path}/resume/portfolio/${id_resume}/`, {
+//         method: 'PATCH',
+//         headers: {
+//           'Content-Type': 'application/json',
+//           Authorization: `Bearer ${useCookie('access_token')}`,
+//         },
+//         body: JSON.stringify(sendData),
+//       });
+
+//       console.log('Response status for data:', response.status);
+
+//       if (!response.ok) {
+//         const errorText = await response.text();
+//         const errorObject = JSON.parse(errorText);
+//         console.log('Error response for data:', errorObject);
+//         return thunkAPI.rejectWithValue(errorObject);
+//       }
+
+//       const responseJson = await response.json();
+//       console.log('Response data:', responseJson);
+
+//       // Если файл есть, отправляем его во втором запросе
+//       if (file) {
+//         const fileFormData = new FormData();
+//         fileFormData.append('portfolio_file', file);
+
+//         const fileResponse = await fetch(
+//           `${path}/resume/portfolio/${id_resume}/`, // Используем тот же URL
+//           {
+//             method: 'PATCH',
+//             headers: {
+//               Authorization: `Bearer ${useCookie('access_token')}`,
+//             },
+//             body: fileFormData,
+//           }
+//         );
+
+//         console.log('Response status for file:', fileResponse.status);
+
+//         if (!fileResponse.ok) {
+//           const errorText = await fileResponse.text();
+//           const errorObject = JSON.parse(errorText);
+//           console.log('Error response for file:', errorObject);
+//           return thunkAPI.rejectWithValue(errorObject);
+//         }
+
+//         const finalResponse = await fileResponse.json();
+//         console.log('File uploaded:', finalResponse);
+//         return finalResponse;
+//       }
+
+//       return responseJson;
+//     } catch (error) {
+//       console.error('Error:', error);
+//       return thunkAPI.rejectWithValue({ message: error.message });
+//     }
+//   }
+// );
+
+// export const patchResumePortfolio = createAsyncThunk(
+//   'resume/patchResumePortfolio',
+//   async ({ id_resume, data, file }, thunkAPI) => {
+//     if (!validateTokenSecurity()) {
+//       return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+//     }
+//     const sendData =
+//       data.portfolio_file === null
+//         ? {
+//             portfolio_description: data.portfolio_description,
+//             portfolio_link: data.portfolio_link,
+//             portfolio_file: data.portfolio_file,
+//             resume: data.id,
+//           }
+//         : {
+//             portfolio_description: data.portfolio_description,
+//             portfolio_link: data.portfolio_link,
+//             resume: data.id,
+//           };
+//     try {
+//       // Первый запрос для обновления данных
+//       const response = await fetch(`${path}/resume/portfolio/${id_resume}/`, {
+//         method: 'PATCH',
+//         headers: {
+//           'Content-Type': 'application/json',
+//           Authorization: `Bearer ${useCookie('access_token')}`,
+//         },
+//         body: JSON.stringify(sendData),
+//       });
+
+//       console.log('Response status for data:', response.status);
+
+//       if (!response.ok) {
+//         const errorText = await response.text();
+//         const errorObject = JSON.parse(errorText);
+//         console.log('Error response for data:', errorObject);
+//         return thunkAPI.rejectWithValue(errorObject);
+//       }
+
+//       const responseJson = await response.json();
+//       console.log('Response data:', responseJson);
+
+//       // Если файл есть, отправляем его во втором запросе
+//       if (file) {
+//         const fileFormData = new FormData();
+//         fileFormData.append('portfolio_file', file);
+
+//         const fileResponse = await fetch(
+//           `${path}/resume/portfolio/${id_resume}/`, // Используем тот же URL
+//           {
+//             method: 'PATCH',
+//             headers: {
+//               Authorization: `Bearer ${useCookie('access_token')}`,
+//             },
+//             body: fileFormData,
+//           }
+//         );
+
+//         console.log('Response status for file:', fileResponse.status);
+
+//         if (!fileResponse.ok) {
+//           const errorText = await fileResponse.text();
+//           const errorObject = JSON.parse(errorText);
+//           console.log('Error response for file:', errorObject);
+//           return thunkAPI.rejectWithValue(errorObject);
+//         }
+
+//         const finalResponse = await fileResponse.json();
+//         console.log('File uploaded:', finalResponse);
+//         return finalResponse;
+//       }
+
+//       return responseJson;
+//     } catch (error) {
+//       console.error('Error:', error);
+//       return thunkAPI.rejectWithValue({ message: error.message });
+//     }
+//   }
+// );
+
 export const patchResumePortfolio = createAsyncThunk(
   'resume/patchResumePortfolio',
   async ({ id_resume, data, file }, thunkAPI) => {
     if (!validateTokenSecurity()) {
       return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
     }
-    const sendData =
-      data.portfolio_file === null
-        ? {
-            portfolio_description: data.portfolio_description,
-            portfolio_link: data.portfolio_link,
-            portfolio_file: data.portfolio_file,
-            resume: data.id,
-          }
-        : {
-            portfolio_description: data.portfolio_description,
-            portfolio_link: data.portfolio_link,
-            resume: data.id,
-          };
+    // Первый PATCH с JSON
+    const sendData = {
+      portfolio_description: data.portfolio_description,
+      portfolio_link: data.portfolio_link,
+      resume: data.id,
+    };
     try {
-      // Первый запрос для обновления данных
       const response = await fetch(`${path}/resume/portfolio/${id_resume}/`, {
         method: 'PATCH',
         headers: {
@@ -709,25 +930,21 @@ export const patchResumePortfolio = createAsyncThunk(
         body: JSON.stringify(sendData),
       });
 
-      console.log('Response status for data:', response.status);
-
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response for data:', errorObject);
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const responseJson = await response.json();
-      console.log('Response data:', responseJson);
 
-      // Если файл есть, отправляем его во втором запросе
-      if (file) {
+      // Только если file — это File, отправляем PATCH с файлом
+      if (file && file instanceof File) {
         const fileFormData = new FormData();
         fileFormData.append('portfolio_file', file);
 
         const fileResponse = await fetch(
-          `${path}/resume/portfolio/${id_resume}/`, // Используем тот же URL
+          `${path}/resume/portfolio/${id_resume}/`,
           {
             method: 'PATCH',
             headers: {
@@ -737,23 +954,18 @@ export const patchResumePortfolio = createAsyncThunk(
           }
         );
 
-        console.log('Response status for file:', fileResponse.status);
-
         if (!fileResponse.ok) {
           const errorText = await fileResponse.text();
           const errorObject = JSON.parse(errorText);
-          console.log('Error response for file:', errorObject);
           return thunkAPI.rejectWithValue(errorObject);
         }
 
         const finalResponse = await fileResponse.json();
-        console.log('File uploaded:', finalResponse);
         return finalResponse;
       }
 
       return responseJson;
     } catch (error) {
-      console.error('Error:', error);
       return thunkAPI.rejectWithValue({ message: error.message });
     }
   }

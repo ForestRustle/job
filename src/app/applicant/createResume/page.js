@@ -1,4 +1,4 @@
-// нерабочий новый код
+// // нерабочий новый код
 'use client';
 import Nav from '@/components/Nav/Nav';
 import ResumeForm from '@/components/ResumeForm/ResumeForm';
@@ -60,24 +60,43 @@ export default function CreateResume() {
     return state.accountUser.applicant;
   });
 
+  useEffect(() => {
+    if (userData.resume_ids) {
+      userData.resume_ids.forEach((id_resume, index) => {
+        dispatch(getResumeDetailById(id_resume));
+      });
+    }
+    dispatch(getApplicantData(useUserId('access_token')));
+  }, [userData.user.email]);
 
+  // useEffect(() => {
+  //   if (!isLoadingApplicant) {
+  //     // Если резюме ещё не создано — сбрасываем
+  //     if (!applicant?.resume_ids?.length) {
+  //       dispatch(resetResume());
+  //     } else {
+  //       // Загружаем только своё резюме
+  //       applicant.resume_ids.forEach(id => {
+  //         dispatch(getResumeDetailById(id));
+  //       });
+  //     }
+
+  //     // Помечаем, что всё инициализировано
+  //     setInitialized(true);
+  //   }
+  // }, [dispatch, isLoadingApplicant, applicant, initialized]);
+
+  // useEffect(() => {
+  //   if (applicant?.resume_ids?.length > 0) {
+  //     applicant.resume_ids.forEach(id => {
+  //       dispatch(getResumeDetailById(id));
+  //     });
+  //   }
+  // }, [dispatch, applicant]);
 
   useEffect(() => {
-    if (!isLoadingApplicant && !initialized) {
-      // Если резюме ещё не создано — сбрасываем
-      if (!applicant?.resume_ids?.length) {
-        dispatch(resetResume());
-      } else {
-        // Загружаем только своё резюме
-        applicant.resume_ids.forEach(id => {
-          dispatch(getResumeDetailById(id));
-        });
-      }
-
-      // Помечаем, что всё инициализировано
-      setInitialized(true);
-    }
-  }, [dispatch, isLoadingApplicant, applicant, initialized]);
+    dispatch(resetResume());
+  }, [applicant?.user?.email]);
 
   const loading = isLoadingApplicant || isLoadingResume;
 
@@ -103,14 +122,14 @@ export default function CreateResume() {
             {!openPublish && <ProgressBar />}
           </div>
         </aside>
-        {isLoading || !initialized  ? <LoadingSpinner /> : <ResumeForm />}
+        {isLoading ? <LoadingSpinner /> : <ResumeForm />}
       </div>
     </main>
   );
 }
 
 
-// рабочий, старый код
+
 // 'use client';
 // import Nav from '@/components/Nav/Nav';
 // import ResumeForm from '@/components/ResumeForm/ResumeForm';
