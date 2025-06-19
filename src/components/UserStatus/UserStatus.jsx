@@ -154,7 +154,7 @@ const UserStatus = ({ isMobile, isAsideVisible, onGoBack }) => {
           className={styles.vacBtn}
           onClick={() => router.push(linkHrefApplicantAboutEmployersVacancies)}
         > */}
-        <button
+        {/* <button
           className={styles.vacBtn}
           onClick={async () => {
             localStorage.removeItem("selectedVacancyId");
@@ -162,6 +162,22 @@ const UserStatus = ({ isMobile, isAsideVisible, onGoBack }) => {
             await dispatch(getVacancyForEmployer(vacancyData.id))
             router.push(linkHrefAccountVacancy);
             console.log("вакансия", vacancyData.id)
+          }}
+        > */}
+        <button
+          className={styles.vacBtn}
+          onClick={async () => {
+            // localStorage.removeItem("selectedVacancyId");
+            localStorage.setItem("selectedVacancyId", vacancyData.id);
+            dispatch(setCurrentId(vacancyData.id));
+            await dispatch(getVacancyForEmployer(vacancyData.id));
+            dispatch(getEmployerDataForApplicant(currentChat.employer.uuid));
+            if (userMode === "applicant") {
+              router.push(linkHrefApplicantAboutEmployersVacancies);
+            } else {
+              router.push(linkHrefAccountVacancy);
+            }
+            console.log("вакансия", vacancyData.id);
           }}
         >
           <span className={styles.vacName}>{vacancyData.position}</span>

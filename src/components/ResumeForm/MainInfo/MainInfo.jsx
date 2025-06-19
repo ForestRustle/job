@@ -1,4 +1,3 @@
-// нерабочий новый код
 'use client';
 import FormButton from '@/components/UI/Form/FormButton/FormButton';
 import FormInput from '@/components/UI/Form/FormInput/FormInput';
@@ -72,6 +71,23 @@ const MainInfo = () => {
     email: accountUserData.user.email || null,
     phone: useFormatePhone(accountUserData.user.phone) || null,
   });
+
+  useEffect(() => {
+    setFormData({
+      id: resumeStoreData.id || null,
+      photo: resumeStoreData.photo || null,
+      first_name: accountUserData.first_name || null,
+      last_name: accountUserData.last_name || null,
+      sex: resumeStoreData.sex || null,
+      birth_date: resumeStoreData.birth_date || null,
+      only_year: resumeStoreData.only_year || false,
+      city: resumeStoreData.city || null,
+      remote_is_available: resumeStoreData.remote_is_available || false,
+      email: accountUserData.user.email || null,
+      phone: useFormatePhone(accountUserData.user.phone) || null,
+    });
+  }, [resumeStoreData, accountUserData]);
+  
   // состояние для ошибок
   const [errors, setErrors] = useState([]);
 
@@ -157,7 +173,6 @@ const MainInfo = () => {
   };
 
   const handleDateChange = (date) => {
-    // Clear errors related to the date
     const updatedErrors = errors.filter(
       (error) => error.id !== 'date' && error.id !== 'errorDate'
     );
