@@ -35,9 +35,9 @@ const FormAvatar = ({
 
     reader.onloadend = function () {
       const base64Image = reader.result;
-      setImageUrl(base64Image); // оставляем для отображения превью
+      setImageUrl(base64Image);
 
-      onImageChange(file); // ← передаём именно файл, а не base64
+      onImageChange(file);
     };
 
     reader.readAsDataURL(file);
