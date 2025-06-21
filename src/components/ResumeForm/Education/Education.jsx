@@ -105,6 +105,7 @@ const Education = () => {
     setDisabled(updatedDisabled);
   };
 
+
   const handleInputChange = (e, index) => {
     const { name, value } = e.target;
     const updatedErrors = errors.filter((error) => !error.id.startsWith(name));
@@ -405,7 +406,20 @@ const Education = () => {
 
     let hasError = false;
     for (let i = 0; i < resumeStoreData.education.length; i++) {
-      const item = resumeStoreData.education[i];
+      const item = { ...resumeStoreData.education[i] };
+
+      if (
+        item.education_level === '1' ||
+        item.education_level === 1 ||
+        item.education_level === '4' ||
+        item.education_level === 4
+      ) {
+        item.institute_name = null;
+        item.faculty = null;
+        item.profession = null;
+        item.education_end_year = null;
+      }
+
       const fetchData = {
         education_level: item.education_level,
         institute_name: item.institute_name,
