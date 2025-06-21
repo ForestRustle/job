@@ -139,10 +139,6 @@ const Experience = () => {
     });
   };
 
-  // const handleAddWorkPlace = (e) => {
-  //   e.preventDefault();
-  //   dispatch(addExperience());
-  // };
 
   const handleAddWorkPlace = e => {
     e.preventDefault();
@@ -365,51 +361,18 @@ const Experience = () => {
   const [requestErrors, setRequestErrors] = useState([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // работающая версия handleNext
-  // const handleNext = async () => {
-  //   const isValid = validateForm();
-  //   if (!isValid) return false;
-
-  //   for (let i = 0; i < formData.experience.length; i++) {
-  //     const item = formData.experience[i];
-  //     const fetchData = {
-  //       responsibility: useDivideIntoParagraphs(item.responsibility),
-  //       achievements: useDivideIntoParagraphs(item.achievements),
-  //       start_month: item.start_month,
-  //       start_year: item.start_year,
-  //       end_month: item.end_month,
-  //       end_year: item.end_year,
-  //       to_date: item.to_date,
-  //       company_name: item.company_name,
-  //       profession: item.profession,
-  //       resume: formData.id,
-  //     };
-
-  //     if (item.id) {
-  //       await dispatch(patchResumeExperience({ id_resume: item.id, data: fetchData }));
-  //     } else {
-  //       // Только если id нет — делаем POST
-  //       const res = await dispatch(postResumeExperience(fetchData));
-  //       // Если сервер вернул id — сохраняем его в сторе
-  //       if (res.payload && res.payload.id) {
-  //         dispatch(
-  //           updateExperience({
-  //             index: i,
-  //             key: "id",
-  //             value: res.payload.id,
-  //           })
-  //         );
-  //       }
-  //     }
-  //   }
-
-  //   return true;
-  // };
-
   
+
   const handleNext = async () => {
     setIsSubmitting(true);
     setRequestErrors([]);
+
+
+    if (formData.no_experience === true) {
+      setIsSubmitting(false);
+      return true;
+    }
+
     const isValid = validateForm();
     if (!isValid) {
       setIsSubmitting(false);
@@ -424,12 +387,14 @@ const Experience = () => {
         achievements: useDivideIntoParagraphs(item.achievements),
         start_month: item.start_month,
         start_year: item.start_year,
-        end_month: item.end_month,
-        end_year: item.end_year,
         to_date: item.to_date,
         company_name: item.company_name,
         profession: item.profession,
         resume: formData.id,
+        ...(item.to_date ? {} : {
+          end_month: item.end_month,
+          end_year: item.end_year,
+        }),
       };
 
       let res;
