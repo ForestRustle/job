@@ -140,12 +140,12 @@ export default function SearchResume() {
       .then(() => {
         setCurrentPage(prev => prev + 1);
 
-        if (asideRef.current) {
-          asideRef.current.scrollTo({
-            top: asideRef.current.scrollHeight,
-            behavior: 'smooth',
-          });
-        }
+        // if (asideRef.current) {
+        //   asideRef.current.scrollTo({
+        //     top: asideRef.current.scrollHeight,
+        //     behavior: 'smooth',
+        //   });
+        // }
       })
       .finally(() => {
         setIsFetching(false);

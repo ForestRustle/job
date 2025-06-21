@@ -83,6 +83,10 @@
           @include font(16px, $colorText, 500);
           line-height: 19.2px;
           text-align: left;
+          @include _screenMobile {
+            width: 100%;
+            padding: 0px;
+          }
         }
       }
     }
@@ -129,4 +133,42 @@
 
 .backBtn_container {
   width: 320px;
+}
+
+
+    // .container__aside__message {
+    //     width: 498px;
+    //     height: 67px;
+    //     padding: 24px;
+    //     gap: 12px;
+    //     border-radius: 14px;
+    //     background: $colorBackgroundForm;
+    //     .container__aside__message__txt {
+    //       width: 450px;
+    //       height: 19px;
+    //       @include font(16px, $colorText, 500);
+    //       line-height: 19.2px;
+    //       text-align: left;
+    //       @include _screenMobile {
+    //         width: 100%;
+    //         padding: 0px;
+    //       }
+    //     }
+    //   } container__aside__message_mobile container__aside__message__txt_mobile
+
+.container__aside__message_mobile {
+  width: 320px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  .container__aside__message__txt_mobile {
+    font-size: 14px;
+    color: $colorTextUnactive;
+    font-weight: 400;
+    text-align: center;
+    line-height: 1.4;
+
+    height: 100%;
+    padding: 0 16px;
+  }
 }

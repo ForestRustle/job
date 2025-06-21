@@ -1,9 +1,11 @@
+// нерабочий новый код
+
 'use client';
 import FormButton from '@/components/UI/Form/FormButton/FormButton';
 import FormCheckbox from '@/components/UI/Form/FormCheckbox/FormCheckbox';
 import WorkPlaceItem from './WorkPlaceItem/WorkPlaceItem';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import styles from './Experience.module.scss';
 import { regexLetterNumberSymbol, regexText } from '@/regex';
@@ -14,6 +16,7 @@ import {
   deleteResumeExperience,
   patchResumeExperience,
   postResumeExperience,
+  updateExperience,
 } from '@/store/API/resumeSlice';
 import { useDivideIntoParagraphs } from '@/hooks/useDivideIntoParagraphs';
 
@@ -21,26 +24,43 @@ const Experience = () => {
   const dispatch = useDispatch();
 
   const resumeStoreData = useSelector((state) => state.resume.resume);
+  console.log("RESUME STORE DATA", resumeStoreData)
 
-  const [formData, setFormData] = useState({
-    id: resumeStoreData.id || null,
-    no_experience: resumeStoreData.no_experience || false,
-    experience: resumeStoreData.experience || [
-      {
-        id: null,
-        responsibility: null,
-        achievements: null,
-        start_month: null,
-        start_year: null,
-        end_month: null,
-        end_year: null,
-        to_date: false,
-        company_name: null,
-        profession: null,
-        resume: null,
-      },
-    ],
-  });
+
+  const [formData, setFormData] = useState(null);
+  
+  const defaultWorkPlace = {
+    id: null,
+    responsibility: null,
+    achievements: null,
+    start_month: null,
+    start_year: null,
+    end_month: null,
+    end_year: null,
+    to_date: false,
+    company_name: null,
+    profession: null,
+    resume: null,
+  };
+
+  // const didInit = useRef(false);
+  
+  useEffect(() => {
+    if (resumeStoreData && typeof resumeStoreData === 'object') {
+      console.log("resumeStoreData", resumeStoreData.id)
+      setFormData({
+        id: resumeStoreData.id || null,
+        no_experience: resumeStoreData.no_experience || false,
+        experience: Array.isArray(resumeStoreData.experience)
+          ? resumeStoreData.experience.length > 0
+            ? resumeStoreData.experience
+            : [defaultWorkPlace]
+          : [defaultWorkPlace],
+      });
+    }
+  }, [resumeStoreData]);
+  
+
 
   const [disabled, setDisabled] = useState(false);
   const [errors, setErrors] = useState([]);
@@ -55,12 +75,22 @@ const Experience = () => {
     resumeStoreData.no_experience ? setDisabled(true) : setDisabled(false);
   }, []);
 
-  useEffect(() => {
-    setFormData((prevFormData) => ({
-      ...prevFormData,
-      experience: resumeStoreData.experience,
-    }));
-  }, [resumeStoreData.experience.length]);
+  // useEffect(() => {
+  //   setFormData((prevFormData) => ({
+  //     ...prevFormData,
+  //     experience: resumeStoreData.experience,
+  //   }));
+  // }, [resumeStoreData.experience.length]);
+
+  // useEffect(() => {
+  //   if (Array.isArray(resumeStoreData.experience)) {
+  //     setFormData((prevFormData) => ({
+  //       ...prevFormData,
+  //       experience: resumeStoreData.experience,
+  //     }));
+  //   }
+  // }, [resumeStoreData.experience]);
+
 
   const [checkboxValue, setCheckboxValue] = useState({
     no_experience: resumeStoreData.no_experience === true ? ['Без опыта'] : [],
@@ -109,10 +139,19 @@ const Experience = () => {
     });
   };
 
-  const handleAddWorkPlace = (e) => {
+
+  const handleAddWorkPlace = e => {
     e.preventDefault();
-    dispatch(addExperience());
+    setFormData(prev => ({
+      ...prev,
+      experience: [
+        ...prev.experience,
+        { ...defaultWorkPlace, tempId: Date.now() }
+      ]
+    }));
   };
+
+
   const handleDeleteWorkPlace = (count, id) => {
     dispatch(deleteExperience(count));
     if (id !== null && id !== '') {
@@ -280,34 +319,109 @@ const Experience = () => {
     return newErrors.length === 0;
   };
 
-  const handleNext = () => {
-    // return true;
+  // const handleNext = () => {
+  //   const isValid = validateForm();
+  //   if (!isValid) return false;
+
+  //   formData.experience.forEach((item) => {
+  //     const alreadyExists = resumeStoreData.experience.some(e =>
+  //       e.company_name === item.company_name &&
+  //       e.profession === item.profession &&
+  //       e.start_month === item.start_month &&
+  //       e.start_year === item.start_year &&
+  //       e.responsibility === useDivideIntoParagraphs(item.responsibility) &&
+  //       e.achievements === useDivideIntoParagraphs(item.achievements)
+  //     );
+  //     const fetchData = {
+  //       responsibility: useDivideIntoParagraphs(item.responsibility),
+  //       achievements: useDivideIntoParagraphs(item.achievements),
+  //       start_month: item.start_month,
+  //       start_year: item.start_year,
+  //       end_month: item.end_month,
+  //       end_year: item.end_year,
+  //       to_date: item.to_date,
+  //       company_name: item.company_name,
+  //       profession: item.profession,
+  //       resume: formData.id,
+  //     };
+
+  //     if (item.id) {
+  //       dispatch(patchResumeExperience({ id_resume: item.id, data: fetchData }));
+  //     } else {
+  //       // dispatch(postResumeExperience(fetchData));
+  //       if (!item.id && !alreadyExists) {
+  //         dispatch(postResumeExperience(fetchData));
+  //       }
+  //     }
+  //   });
+
+  //   return true;
+  // };
+
+  const [requestErrors, setRequestErrors] = useState([]);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  
+
+  const handleNext = async () => {
+    setIsSubmitting(true);
+    setRequestErrors([]);
+
+
+    if (formData.no_experience === true) {
+      setIsSubmitting(false);
+      return true;
+    }
+
     const isValid = validateForm();
-    if (isValid) {
-      resumeStoreData.experience.forEach((item) => {
-        let fetchData = {
-          responsibility: useDivideIntoParagraphs(item.responsibility),
-          achievements: useDivideIntoParagraphs(item.achievements),
-          start_month: item.start_month,
-          start_year: item.start_year,
+    if (!isValid) {
+      setIsSubmitting(false);
+      return false;
+    }
+
+    let hasError = false;
+    for (let i = 0; i < formData.experience.length; i++) {
+      const item = formData.experience[i];
+      const fetchData = {
+        responsibility: useDivideIntoParagraphs(item.responsibility),
+        achievements: useDivideIntoParagraphs(item.achievements),
+        start_month: item.start_month,
+        start_year: item.start_year,
+        to_date: item.to_date,
+        company_name: item.company_name,
+        profession: item.profession,
+        resume: formData.id,
+        ...(item.to_date ? {} : {
           end_month: item.end_month,
           end_year: item.end_year,
-          to_date: item.to_date,
-          company_name: item.company_name,
-          profession: item.profession,
-          resume: resumeStoreData.id,
-        };
-        if (item.id !== null) {
+        }),
+      };
+
+      let res;
+      if (item.id) {
+        res = await dispatch(patchResumeExperience({ id_resume: item.id, data: fetchData }));
+      } else {
+        res = await dispatch(postResumeExperience(fetchData));
+        if (res.payload && res.payload.id) {
           dispatch(
-            patchResumeExperience({ id_resume: item.id, data: fetchData })
+            updateExperience({
+              index: i,
+              key: "id",
+              value: res.payload.id,
+            })
           );
-        } else {
-          dispatch(postResumeExperience(fetchData));
         }
-      });
+      }
+      if (res?.error) {
+        hasError = true;
+        setRequestErrors(prev => [...prev, i]);
+      }
     }
-    return isValid;
+
+    setIsSubmitting(false);
+    return !hasError;
   };
+
 
   const handleBack = (e) => {
     if (e && e.preventDefault) {
@@ -316,6 +430,8 @@ const Experience = () => {
 
     return true;
   };
+
+  if (!formData) return null;
 
   return (
     <div className={styles.form__page3}>
@@ -335,7 +451,7 @@ const Experience = () => {
           )}
         </div>
 
-        {formData.experience.map((_, index) => (
+        {formData.experience.map((_,  index) => (
           <WorkPlaceItem
             key={index}
             count={index}
@@ -346,6 +462,7 @@ const Experience = () => {
             periodErrors={periodErrors}
             setPeriodErrors={setPeriodErrors}
             handleDelete={handleDeleteWorkPlace}
+            className={requestErrors.includes(index) ? styles.errorInput : ""}
           />
         ))}
         <button
@@ -361,9 +478,12 @@ const Experience = () => {
         // добавить вызов функции проверки и записи
         onClickNext={handleNext}
         onClickBack={handleBack}
+        disabled={isSubmitting || requestErrors.length > 0 || errors.length > 0}
       />
     </div>
   );
 };
 
 export default Experience;
+
+

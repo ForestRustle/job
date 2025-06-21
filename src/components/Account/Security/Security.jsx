@@ -10,6 +10,8 @@ const Security = () => {
   // Состояния для паролей
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
+  const [currentPasswordError, setCurrentPasswordError] = useState('');
+  const [newPasswordErrors, setNewPasswordErrors] = useState([]);
   const [errors, setErrors] = useState([]);
   const [isChangingPassword, setIsChangingPassword] = useState(false);
   const [showNotification, setShowNotification] = useState(false);
@@ -20,7 +22,7 @@ const Security = () => {
   
   const accessToken = useCookie('access_token');
 
-  // Сброс всех состояний
+  //Сброс всех состояний
   const resetForm = () => {
     setCurrentPassword('');
     setNewPassword('');
@@ -30,6 +32,16 @@ const Security = () => {
     setCurrentPasswordKey(prev => prev + 1);
     setNewPasswordKey(prev => prev + 1);
   };
+
+  // const resetForm = () => {
+  //   setCurrentPassword('');
+  //   setNewPassword('');
+  //   setIsChangingPassword(false);
+  //   setCurrentPasswordError('');
+  //   setNewPasswordErrors([]);
+  //   setCurrentPasswordKey(prev => prev + 1);
+  //   setNewPasswordKey(prev => prev + 1);
+  // };
 
   const validateNewPassword = (password) => {
     const validationErrors = [];
@@ -95,6 +107,7 @@ const Security = () => {
     }
   };
 
+
   const handleSaveClick = async (e) => {
     e.preventDefault();
     setIsSaving(true);
@@ -126,7 +139,7 @@ const Security = () => {
             className={styles.input}
             disabled={!isChangingPassword}
           />
-        
+
         {!isChangingPassword && (
           <button
             className={styles.changePasswordButton}
@@ -164,6 +177,8 @@ const Security = () => {
                 ))}
               </div>
             )}
+
+          
             <div className={styles.boxBtn}>
               <button
                 className={styles.saveButton}

@@ -107,7 +107,7 @@ export const postRestorePasswordComplete = createAsyncThunk(
 
 export const postRestorePasswordResendCode = createAsyncThunk(
   'restorePassword/postRestorePasswordResendCode',
-  async (user, thunkAPI) => {
+  async (email, thunkAPI) => {
     if (!validateTokenSecurity()) {
       return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
     }
@@ -117,7 +117,7 @@ export const postRestorePasswordResendCode = createAsyncThunk(
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ email: user.email }),
+        body: JSON.stringify({ email: email }),
       });
 
 
@@ -188,6 +188,7 @@ const restorePasswordSlice = createSlice({
         state.restorePasswordData.user.email = action.payload.user.email;
       }
     });
+   
     builder.addCase(postRestorePasswordInitiate.rejected, (state, action) => {
       state.isLoading = false;
       state.responseErrors = [];

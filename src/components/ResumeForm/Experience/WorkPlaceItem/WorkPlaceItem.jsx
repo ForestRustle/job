@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import FormCheckbox from '@/components/UI/Form/FormCheckbox/FormCheckbox';
 import FormInput from '@/components/UI/Form/FormInput/FormInput';
@@ -7,7 +7,7 @@ import FormText from '@/components/UI/Form/FormText/FormText';
 import Period from '@/components/UI/Period/Period';
 import styles from './WorkPlace.module.scss';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
-import { updateExperience } from '@/store/API/resumeSlice';
+import { resetResume, updateExperience } from '@/store/API/resumeSlice';
 import { useDivideIntoInputText } from '@/hooks/useDivideIntoParagraphs';
 
 const WorkPlaceItem = ({
@@ -20,6 +20,7 @@ const WorkPlaceItem = ({
   setPeriodErrors,
   handleDelete,
 }) => {
+  
   const dispatch = useDispatch();
   const [disabledTime, setDisabledTime] = useState(false);
   const resumeStoreData = useSelector((state) => state.resume.resume);
@@ -37,6 +38,8 @@ const WorkPlaceItem = ({
     profession: experienceItem.profession,
     resume: resumeStoreData.id,
   });
+
+
   const [checkboxValue, setCheckboxValue] = useState({
     no_experience:
       expirienceData.to_date === true ? ['по настоящее время'] : [],

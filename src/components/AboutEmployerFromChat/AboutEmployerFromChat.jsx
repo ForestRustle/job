@@ -2,16 +2,51 @@
 import { linkHrefApplicantAboutEmployersVacancies } from '@/Links';
 import Link from 'next/link';
 import styles from './AboutEmployerFromChat.module.scss';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/navigation';
 import { parseText } from '@/hooks/useDivideIntoParagraphs';
 import LoadingSpinner from '../UI/LoadingSpinner/LoadingSpinner';
+import { getVacancyForApplicant } from '@/store/API/vacanciesSlice';
+import { useEffect, useState } from 'react';
 
 const AboutEmployerFromChat = () => {
   const employerData = useSelector((state) => state.accountUser.aboutEmployer);
   const isLoading = useSelector((state) => state.accountUser.isLoading);
   const navigation = useSelector(({ navigation }) => navigation.backPage);
   const router = useRouter();
+  const dispatch = useDispatch();
+  const [employerVacancies, setEmployerVacancies] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  const vacancy_ids = useSelector(
+    (state) => state.accountUser.aboutEmployer.vacancy_ids
+  );
+
+  useEffect(() => {
+    const fetchVacancies = async () => {
+      const fetchedVacancies = [];
+      for (const id of vacancy_ids) {
+        const vacancy = await dispatch(getVacancyForApplicant(id));
+
+        if (vacancy.payload.id) {
+          fetchedVacancies.push(vacancy.payload);
+        }
+      }
+
+      // await dispatch(getVacancyForApplicant(employerVacancies[0].id));
+      setEmployerVacancies(fetchedVacancies);
+      setLoading(false);
+
+      console.log("fetchedVacancies", fetchedVacancies)
+    };
+    fetchVacancies();
+
+    // dispatch(setCurrentId(null));
+  }, [dispatch, vacancy_ids]);
+
+
+
+  console.log('employerData', employerData)
 
   function declineVacancy(count) {
     if (count === 1) {
@@ -68,7 +103,7 @@ const AboutEmployerFromChat = () => {
             }}
             className={styles.link}
           >
-            {declineVacancy(employerData.vacancy_ids.length)}
+            {declineVacancy(employerVacancies.length)}
           </button>
         </div>
       </aside>
