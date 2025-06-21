@@ -76,7 +76,7 @@ const Security = () => {
         return;
       }
 
-      const response = await fetch('https://api.test.job.akatosphere.ru/change-password/', {
+      const response = await fetch('https://api.prod.job.akatosphere.ru/change-password/', {
         method: 'POST',
         headers: {
           'Accept': 'application/json',

@@ -28,7 +28,6 @@ const AsideSteps = ({ onOptionClick, setCurrentStepTitle }) => {
   const isAuthorized = useSelector((state) => state.authorization);
   const router = useRouter();
 
-  console.log('Authorization status:', isAuthorized);
 
   const [isDeleteModalOpen, setDeleteModalOpen] = useState(false);
   const [isCompleteModalOpen, setCompleteModalOpen] = useState(false);

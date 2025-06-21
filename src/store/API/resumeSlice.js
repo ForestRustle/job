@@ -2297,4 +2297,3 @@ export const {
 } = resumeSlice.actions;
 
 export default resumeSlice.reducer;
-

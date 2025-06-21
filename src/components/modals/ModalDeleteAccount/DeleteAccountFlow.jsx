@@ -43,7 +43,7 @@ const DeleteAccountFlow = ({ goToSupport, onCancel }) => {
       return;
     }
     const userType = mode === true ? 'applicant' : 'employer';
-    const baseUrl = 'https://api.test.job.akatosphere.ru';
+    const baseUrl = 'https://api.prod.job.akatosphere.ru';
     const deleteUrl = `${baseUrl}/${userType}/${userId}/delete/`;
     const requestBody = {
       password: currentPassword,
@@ -100,7 +100,7 @@ const DeleteAccountFlow = ({ goToSupport, onCancel }) => {
     setIsSending(true);
     setFeedbackError(null);
     try {
-      const response = await fetch('https://api.test.job.akatosphere.ru/send_feedback/', {
+      const response = await fetch('https://api.prod.job.akatosphere.ru/send_feedback/', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -111,7 +111,7 @@ const DeleteAccountFlow = ({ goToSupport, onCancel }) => {
         throw new Error('Ошибка при отправке данных. Попробуйте позже.');
       }
       const data = await response.json();
-      console.log('Feedback sent successfully:', data);
+      
     } catch (err) {
       console.error(err);
       setFeedbackError('Ошибка при отправке данных. Попробуйте позже.');

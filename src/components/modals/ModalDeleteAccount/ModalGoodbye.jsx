@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import styles from './ModalGoodbye.module.scss';
 
 const ModalGoodbye = ({ open, handleClose }) => {
-  const router = useRouter();
+  const router = useRouter(); 
 
   if (!open) return null;
 

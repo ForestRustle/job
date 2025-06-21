@@ -69,6 +69,7 @@ const WorkPlaceItem = ({
     );
   };
 
+  
   const handlePeriodChange = (periodData) => {
     setExpirienceData((prev) => {
       return {
@@ -171,6 +172,7 @@ const WorkPlaceItem = ({
       ? styles.errorInput
       : '';
   };
+
   return (
     <div id="workplace" className={styles.workperiod}>
       <div className={styles.period}>

@@ -19,7 +19,7 @@ const FirstModalForAccount = ({ onSubmit, onClose }) => {
   const employerId = useSelector(
     (state) => state.vacancies.vacancy.employer.user
   );
-  console.log(employerId);
+  
   // console.log(reaction);
   // console.log(vacansyId);
   const userData = useSelector((state) => {

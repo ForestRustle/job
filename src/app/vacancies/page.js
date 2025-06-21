@@ -74,7 +74,7 @@ export default function SearchVacancy() {
     ));
   }, [vacanciesList]);
 
-  
+
 
   return (
     <>
