@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo, useCallback } from "react";
 import styles from "./Sorter.module.scss";
 import useResponsiveLayout from "@/hooks/useResponsiveLayout";
 import SorterForMobile from "@/components/UI/Filter/SorterForMobile/SorterForMobile";
@@ -41,6 +41,7 @@ const Sorter = (props) => {
 		handleSort,
 		toggleFilter,
 		toggleSortMenu,
+		applyFilter,
 		clearFilters,
 	} = useSorter();
 
@@ -67,7 +68,10 @@ const Sorter = (props) => {
 	}, [vacancies, resumes, forVacancy, forResume]);
 
 	// Настройки фильтров в зависимости от типа страницы
-	const filters = forResume ? resumeFilters : vacancyFilters;
+	const filters = useMemo(() => 
+		forResume ? resumeFilters : vacancyFilters, 
+		[forResume]
+	);
 
 	// Обновление списка фильтров в Ref при изменении количества фильтров
 	useEffect(() => {
@@ -77,7 +81,7 @@ const Sorter = (props) => {
 	}, [filters, filterRefs]);
 
 	// Получение подписи для фильтра
-	const getFilterLabel = (filter) => {
+	const getFilterLabel = useCallback((filter) => {
 		switch (filter) {
 			case "Зарплата":
 				return selectedFilters.salaryFrom
@@ -99,10 +103,10 @@ const Sorter = (props) => {
 			default:
 				return filter;
 		}
-	};
+	}, [selectedFilters.salaryFrom, selectedFilters.experienceFrom, selectedFilters.experienceTo]);
 
 	// Проверка активности фильтра
-	const isFilterActive = (filter) => {
+	const isFilterActive = useCallback((filter) => {
 		switch (filter) {
 			case "Зарплата":
 				return !!selectedFilters.salaryFrom;
@@ -128,17 +132,27 @@ const Sorter = (props) => {
 			default:
 				return false;
 		}
-	};
+	}, [selectedFilters]);
 
-	const getSortLabel = () => {
+	const getSortLabel = useCallback(() => {
 		return "Сортировка";
-	};
+	}, []);
 
-	// Применение фильтра
-	const applyFilter = (filter, value) => {
-		setSelectedFilters((prev) => ({ ...prev, [filter]: value }));
-		setShowFilter(null);
-	};
+	// Проверка наличия активных фильтров
+	const hasActiveFilters = useMemo(() => 
+		Object.keys(selectedFilters).some((key) =>
+			Array.isArray(selectedFilters[key])
+				? selectedFilters[key].length > 0
+				: !!selectedFilters[key]
+		), 
+		[selectedFilters]
+	);
+
+	// Подсчет элементов
+	const countText = useMemo(() => 
+		`Найдено ${getDeclension(count, forVacancy)}`, 
+		[count, forVacancy]
+	);
 
 	const { isMobile } = useResponsiveLayout();
 
@@ -160,7 +174,7 @@ const Sorter = (props) => {
 			<div className={styles.sorterContent}>
 				<div className={styles.leftSection}>
 					<div className={styles.count}>
-						Найдено {getDeclension(count, forVacancy)}
+						{countText}
 					</div>
 				</div>
 
@@ -184,11 +198,7 @@ const Sorter = (props) => {
 							/>
 						))}
 
-						{Object.keys(selectedFilters).some((key) =>
-							Array.isArray(selectedFilters[key])
-								? selectedFilters[key].length > 0
-								: !!selectedFilters[key]
-						) && (
+						{hasActiveFilters && (
 							<button onClick={clearFilters} className={styles.clearFilters}>
 								Сбросить фильтры
 							</button>

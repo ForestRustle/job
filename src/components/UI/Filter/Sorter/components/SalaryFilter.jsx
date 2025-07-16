@@ -1,48 +1,54 @@
-import React from 'react';
+import React, { useCallback, memo, useState, useEffect } from 'react';
 import styles from '../Sorter.module.scss';
 import { formatSalary } from '@/utils/sorterUtils';
 
-const SalaryFilter = ({ 
+const SalaryFilter = memo(({ 
   selectedFilters, 
-  setSelectedFilters, 
   applyFilter 
 }) => {
-  const handleSalaryChange = (e) => {
-    let value = e.target.value.replace(/\D/g, "");
+  // Локальное состояние для поля ввода
+  const [localSalary, setLocalSalary] = useState(selectedFilters.salaryFrom || "");
 
-    if (value.length > 6) {
-      value = value.slice(0, 6);
-    }
+  // Синхронизация локального состояния с глобальным при изменении selectedFilters
+  useEffect(() => {
+    setLocalSalary(selectedFilters.salaryFrom || "");
+  }, [selectedFilters.salaryFrom]);
 
-    const formattedValue = formatSalary(value);
+  const handleSalaryChange = useCallback((e) => {
+    const formattedValue = formatSalary(e.target.value);
+    setLocalSalary(formattedValue);
+  }, []);
 
-    setSelectedFilters((prev) => ({
-      ...prev,
-      salaryFrom: formattedValue,
-    }));
-  };
+  const handleApply = useCallback(() => {
+    // Применяем фильтр с локальным значением
+    applyFilter("salaryFrom", localSalary);
+    
+  }, [applyFilter, localSalary]);
+
+  const labelText = localSalary ? "от" : "от, ₽";
+
 
   return (
     <div className={styles.salaryFilter}>
       <label className={styles.inputContainer}>
-        {selectedFilters.salaryFrom ? "от" : "от, ₽"}
+        {labelText}
         <input
           type='text'
-          value={selectedFilters.salaryFrom || ""}
+          value={localSalary}
           onChange={handleSalaryChange}
           placeholder=''
         />
       </label>
       <button
-        onClick={() => {
-          applyFilter("Зарплата", selectedFilters.salaryFrom);
-        }}
+        onClick={handleApply}
         className={styles.applyButtonSal}
       >
         Применить
       </button>
     </div>
   );
-};
+});
+
+SalaryFilter.displayName = 'SalaryFilter';
 
 export default SalaryFilter; 

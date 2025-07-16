@@ -1,8 +1,8 @@
-import React from 'react';
+import React, { useMemo, useCallback, memo } from 'react';
 import styles from '../Sorter.module.scss';
 import { vacancySortingOptions, resumeSortingOptions } from '@/constants/sorterConstants';
 
-const SortMenu = ({ 
+const SortMenu = memo(({ 
   forResume, 
   sortOption, 
   handleSort, 
@@ -11,13 +11,22 @@ const SortMenu = ({
   getSortLabel, 
   sortMenuRef 
 }) => {
-  const sortingOptions = forResume ? resumeSortingOptions : vacancySortingOptions;
+  const sortingOptions = useMemo(() => 
+    forResume ? resumeSortingOptions : vacancySortingOptions, 
+    [forResume]
+  );
+
+  const handleSortChange = useCallback((value) => {
+    handleSort(value);
+  }, [handleSort]);
+
+  const sortLabel = useMemo(() => getSortLabel(), [getSortLabel]);
 
   return (
     <div className={styles.rightSection} ref={sortMenuRef}>
       <div className={styles.sortButtonContainer}>
         <button onClick={toggleSortMenu} className={styles.sortButton}>
-          {getSortLabel()}
+          {sortLabel}
           <img
             src='/images/sorter/swap_vert.png'
             alt='Sort Icon'
@@ -33,7 +42,7 @@ const SortMenu = ({
                   type='radio'
                   value={option.value}
                   checked={sortOption === option.value}
-                  onChange={() => handleSort(option.value)}
+                  onChange={() => handleSortChange(option.value)}
                 />
                 {option.label}
               </label>
@@ -43,6 +52,8 @@ const SortMenu = ({
       </div>
     </div>
   );
-};
+});
+
+SortMenu.displayName = 'SortMenu';
 
 export default SortMenu; 

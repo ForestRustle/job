@@ -1,14 +1,12 @@
-import React from 'react';
+import React, { useMemo, useCallback, memo } from 'react';
 import styles from '../Sorter.module.scss';
 import SalaryFilter from './SalaryFilter';
 import ExperienceFilter from './ExperienceFilter';
 import CheckboxFilter from './CheckboxFilter';
 import { formatOptions, scheduleOptions, educationOptions } from '@/constants/sorterConstants';
-import { showExperience } from '@/utils/sorterUtils';
 
-const FilterItem = ({ 
+const FilterItem = memo(({ 
   filter, 
-  index, 
   filterRef, 
   selectedFilters, 
   setSelectedFilters, 
@@ -18,13 +16,20 @@ const FilterItem = ({
   isFilterActive,
   getFilterLabel
 }) => {
-  const renderFilterContent = () => {
+  const handleToggleFilter = useCallback(() => {
+    toggleFilter(filter);
+  }, [toggleFilter, filter]);
+
+  const isActive = useMemo(() => isFilterActive(filter), [isFilterActive, filter]);
+  const label = useMemo(() => getFilterLabel(filter), [getFilterLabel, filter]);
+  const isOpen = showFilter === filter;
+
+  const renderFilterContent = useMemo(() => {
     switch (filter) {
       case "Зарплата":
         return (
           <SalaryFilter
             selectedFilters={selectedFilters}
-            setSelectedFilters={setSelectedFilters}
             applyFilter={applyFilter}
           />
         );
@@ -67,7 +72,10 @@ const FilterItem = ({
       default:
         return null;
     }
-  };
+  }, [filter, selectedFilters, setSelectedFilters, applyFilter]);
+
+  const isInputFilter = filter === "Зарплата" || filter === "Опыт";
+  const isCheckboxFilter = filter === "Формат" || filter === "График" || filter === "Образование";
 
   return (
     <div
@@ -75,31 +83,33 @@ const FilterItem = ({
       ref={filterRef}
     >
       <button
-        onClick={() => toggleFilter(filter)}
+        onClick={handleToggleFilter}
         className={`${styles.filterButton} ${
-          isFilterActive(filter) ? styles.active : ""
+          isActive ? styles.active : ""
         }`}
       >
-        {getFilterLabel(filter)}
+        {label}
       </button>
-      {showFilter === filter && (
+      {isOpen && (
         <>
           <div
             className={styles.dropdown}
             onClick={(e) => e.stopPropagation()}
           >
-            {(filter === "Зарплата" || filter === "Опыт") && renderFilterContent()}
+            {isInputFilter && renderFilterContent}
           </div>
           <div
             className={styles.dropdown + " " + styles.dropdownSelect}
             onClick={(e) => e.stopPropagation()}
           >
-            {(filter === "Формат" || filter === "График" || filter === "Образование") && renderFilterContent()}
+            {isCheckboxFilter && renderFilterContent}
           </div>
         </>
       )}
     </div>
   );
-};
+});
+
+FilterItem.displayName = 'FilterItem';
 
 export default FilterItem; 
