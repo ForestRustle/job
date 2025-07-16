@@ -17,56 +17,26 @@ import {
 	setSortedResumes,
 } from "@/store/sortSlice";
 
-// Функция для склонения слова "вакансия" по числам
-const getDeclension = (count, isVacancy) => {
-	if (isVacancy) {
-		if (count % 10 === 1 && count % 100 !== 11) return `${count} вакансия`;
-		if ([2, 3, 4].includes(count % 10) && ![12, 13, 14].includes(count % 100))
-			return `${count} вакансии`;
-		return `${count} вакансий`;
-	} else {
-		return `${count} резюме`;
-	}
-};
+// Импорты из новых файлов
+import {
+	getDeclension,
+	showExperience,
+	selectedOptions,
+	parseExperience,
+	parseSalary,
+	formatSalary,
+	sortData,
+} from "@/utils/sorterUtils";
 
-// Форматирование отображения опыта работы
-const showExperience = (from, to, no_experience = false) => {
-	no_experience ? "Без опыта" : "";
-	if (!from && !to && !no_experience) {
-		return "";
-	}
-	// до ...
-	if (to && !from && Number(to) === 1) {
-		return `До ${to} года`;
-	}
-	if (to && !from && Number(to) > 1) {
-		return `До ${to} лет`;
-	}
-	// от ....
-	if (!to && from && Number(from) === 1) {
-		return `От ${from} года`;
-	}
-	if (!to && from && Number(from) > 1) {
-		return `От ${from} лет`;
-	}
-	// от ... до ...
-	if (to && from) {
-		return `От ${from} до ${to} лет`;
-	}
-	if (no_experience) {
-		return "Без опыта";
-	}
-	return "";
-};
-
-// Преобразование выбранных опций в массив ID
-const selectedOptions = (array, formSelected) => {
-	return array
-		.map((option, index) => {
-			return formSelected.includes(option) ? String(index + 1) : null;
-		})
-		.filter(Boolean);
-};
+import {
+	scheduleOptions,
+	formatOptions,
+	educationOptions,
+	vacancySortingOptions,
+	resumeSortingOptions,
+	vacancyFilters,
+	resumeFilters,
+} from "@/constants/sorterConstants";
 
 const Sorter = (props) => {
 	const pathname = usePathname();
@@ -100,47 +70,10 @@ const Sorter = (props) => {
 	}, [vacancies, resumes, forVacancy, forResume]);
 
 	// Настройки фильтров в зависимости от типа страницы
-	const filters = forResume
-		? ["Зарплата", "График", "Формат", "Образование"]
-		: ["Зарплата", "Опыт", "Формат"];
+	const filters = forResume ? resumeFilters : vacancyFilters;
 
 	// Варианты сортировки для разных страниц
-	const sortingOptions = forResume
-		? [
-				{ label: "По дате", value: "date" },
-				{ label: "По убыванию зарплаты", value: "salaryDesc" },
-				{ label: "По возрастанию зарплаты", value: "salaryAsc" },
-				{ label: "По убыванию опыта", value: "experienceDesc" },
-				{ label: "По возрастанию опыта", value: "experienceAsc" },
-			]
-		: [
-				{ label: "По дате", value: "date" },
-				{ label: "По убыванию зарплаты", value: "salaryDesc" },
-				{ label: "По возрастанию зарплаты", value: "salaryAsc" },
-			];
-
-	// Опции для фильтров
-	const scheduleOptions = [
-		"Полный день",
-		"Гибкий график",
-		"Удаленная работа",
-		"Сменный график",
-		"Вахта",
-	];
-
-	const formatOptions = [
-		"Полная занятость",
-		"Частичная занятость",
-		"Стажировка",
-		"Проектная работа",
-	];
-
-	const educationOptions = [
-		"Среднее",
-		"Средне специальное",
-		"Высшее",
-		"Не требуется",
-	];
+	const sortingOptions = forResume ? resumeSortingOptions : vacancySortingOptions;
 
 	// Состояние компонента
 	const [selectedFilters, setSelectedFilters] = useState({
@@ -234,12 +167,6 @@ const Sorter = (props) => {
 		}
 	};
 
-	// Форматирование зарплаты
-	const formatSalary = (value) => {
-		const rawValue = value.replace(/\D/g, "");
-		return rawValue.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-	};
-
 	// Обработчики изменений
 	const handleSalaryChange = (e) => {
 		let value = e.target.value.replace(/\D/g, "");
@@ -262,64 +189,6 @@ const Sorter = (props) => {
 
 	const toggleSortMenu = () => {
 		setShowSortMenu(!showSortMenu);
-	};
-
-	// Парсинг опыта работы
-	const parseExperience = (experience) => {
-		if (
-			!experience ||
-			experience.toLowerCase() === "нет опыта" ||
-			experience === null
-		) {
-			return 0;
-		}
-
-		const years = experience.match(/(\d+)\s*(года|лет?)/)?.[1] || 0;
-		const months = experience.match(/(\d+)\s*месяц/)?.[1] || 0;
-
-		return Number(years) + Number(months) / 12;
-	};
-
-	// Парсинг зарплаты
-	const parseSalary = (item) => {
-		if ("salary" in item) return item.salary ? Number(item.salary) : 0;
-		if ("salary_from" in item && "salary_to" in item) {
-			return (
-				(Number(item.salary_from) + Number(item.salary_to)) / 2 ||
-				Number(item.salary_from) ||
-				Number(item.salary_to) ||
-				0
-			);
-		}
-		return 0;
-	};
-
-	// Функция сортировки данных
-	const sortData = (data, value) => {
-		if (!Array.isArray(data)) {
-			console.error("Expected data to be an array, but got:", data);
-			return [];
-		}
-
-		let newData = [...data];
-		switch (value) {
-			case "date":
-				return newData.sort((a, b) => new Date(b.date) - new Date(a.date));
-			case "salaryDesc":
-				return newData.sort((a, b) => parseSalary(b) - parseSalary(a));
-			case "salaryAsc":
-				return newData.sort((a, b) => parseSalary(a) - parseSalary(b));
-			case "experienceDesc":
-				return newData.sort(
-					(a, b) => parseExperience(b.total_exp) - parseExperience(a.total_exp)
-				);
-			case "experienceAsc":
-				return newData.sort(
-					(a, b) => parseExperience(a.total_exp) - parseExperience(b.total_exp)
-				);
-			default:
-				return newData;
-		}
 	};
 
 	// Применение сортировки при изменении критерия
