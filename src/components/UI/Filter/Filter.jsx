@@ -12,6 +12,7 @@ import {
   updateFilterExperienceState,
   updateFilterState,
 } from '@/store/filterSlice';
+import { resetFavPage } from '@/store/favPageSlice';
 import Link from 'next/link';
 import { linkHrefResumesFilter, linkHrefVacanciesFilter } from '@/Links';
 import { getVacanciesListForApplicant } from '@/store/API/vacanciesSlice';
@@ -273,6 +274,7 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
   }, [filterDataForResume]);
 
   const handleSubmit = () => {
+    dispatch(resetFavPage());
     let params = {};
     dispatch(
       updateFilterState({

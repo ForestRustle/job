@@ -63,9 +63,6 @@ const VacancieDescription = () => {
 	}, [data?.id]);
 
 	useEffect(() => {
-		console.log(currentVacancy);
-	}, [currentCardId]);
-	useEffect(() => {
 		setIsReaction(Boolean(reactionList.find((el) => el.vacancy === data.id)));
 	}, [currentCardId, dispatch, reactionList]);
 
