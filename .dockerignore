@@ -1,0 +1,15 @@
+*
+
+!.gitignore
+!.env*
+!Dockerfile
+!*.config.*
+!next.config.*
+!package*.json
+!public/
+!src/
+!app/
+!pages/
+!node_modules/
+!tsconfig.json
+!jsconfig.json

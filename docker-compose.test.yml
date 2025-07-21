@@ -1,0 +1,21 @@
+services:
+
+  frontend:
+    #image: akatosphere/alpha_job_frontend:test
+    build:
+      context: .
+    container_name: job_frontend_test
+    ports:
+      - "80:3000"
+      # - "443:3000"  для HTTPS
+    environment:
+      - NEXT_PUBLIC_API_URL=https://api.test.job.akatosphere.ru
+    volumes:
+      - ./build:/app/build
+    restart: unless-stopped
+    networks:
+      - frontend_net
+
+networks:
+  frontend_net:
+    driver: bridge
