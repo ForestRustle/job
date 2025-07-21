@@ -1,7 +1,7 @@
 services:
 
   frontend:
-    image: akatosphere/alpha_job_frontend:latest
+    image: akatosphere5/alpha_job_frontend:latest
     ports:
       - "443:3000"
     environment:
