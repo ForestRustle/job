@@ -1,0 +1,15 @@
+services:
+
+  frontend:
+    image: akatosphere/alpha_job_frontend:latest
+    ports:
+      - "443:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=https://api.prod.job.akatosphere.ru
+    restart: always
+    networks:
+      - prod_net
+
+networks:
+  prod_net:
+    driver: bridge
