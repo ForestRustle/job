@@ -26,7 +26,7 @@ jobs:
         with:
           context: .
           push: true
-          tags: ${{ secrets.DOCKER_USERNAME }}/alpha_job_backend:test
+          tags: ${{ secrets.DOCKER_USERNAME }}/alpha_job_frontend:test
           cache-from: type=gha
           cache-to: type=gha,mode=max
       - name: Push prod version to DockerHub
@@ -35,7 +35,7 @@ jobs:
         with:
           context: .
           push: true
-          tags: ${{ secrets.DOCKER_USERNAME }}/alpha_job_backend:latest
+          tags: ${{ secrets.DOCKER_USERNAME }}/alpha_job_frontend:latest
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
