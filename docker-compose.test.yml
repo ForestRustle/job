@@ -3,9 +3,6 @@ services:
   frontend:
     image: akatosphere5/alpha_job_frontend:test
     container_name: job_frontend_test
-    ports:
-      - "80:3000"   # для HTTP
-      - "443:3000"  # для HTTPS
     environment:
       - NEXT_PUBLIC_API_URL=https://api.test.job.akatosphere.ru
     volumes:
