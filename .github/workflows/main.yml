@@ -64,7 +64,7 @@ jobs:
           script: |
             cd alpha_job_test
             sudo docker compose -f docker-compose.test.yml pull
-            sudo docker compose -f docker-compose.test.yml down
+            sudo docker compose -f docker-compose.test.yml down --remove-orphans
             sudo docker compose -f docker-compose.test.yml up -d
 
   prod-deploy:
