@@ -24,7 +24,7 @@ jobs:
         if: github.ref == 'refs/heads/test'
         uses: docker/build-push-action@v4
         with:
-          context: ./docker/test/
+          context: .
           push: true
           tags: ${{ secrets.DOCKER_USERNAME }}/alpha_job_frontend:test
           cache-from: type=gha
@@ -33,7 +33,7 @@ jobs:
         if: github.ref == 'refs/heads/main'
         uses: docker/build-push-action@v4
         with:
-          context: ./docker/production/
+          context: .
           push: true
           tags: ${{ secrets.DOCKER_USERNAME }}/alpha_job_frontend:latest
           cache-from: type=gha
