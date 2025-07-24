@@ -28,7 +28,6 @@ export const getReactionList = createAsyncThunk(
       }
 
       const responseJson = await response.json();
-      
       return responseJson;
     } catch (error) {
       console.error('Get data error:', error);

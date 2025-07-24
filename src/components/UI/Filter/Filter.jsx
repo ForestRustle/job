@@ -12,11 +12,11 @@ import {
   updateFilterExperienceState,
   updateFilterState,
 } from '@/store/filterSlice';
+import { resetFavPage } from '@/store/favPageSlice';
 import Link from 'next/link';
 import { linkHrefResumesFilter, linkHrefVacanciesFilter } from '@/Links';
 import { getVacanciesListForApplicant } from '@/store/API/vacanciesSlice';
-import { getResumeList } from '@/store/API/resumeSlice';
-import { useCookie } from '@/hooks/useCookie';
+import { getResumeList, resetResume } from '@/store/API/resumeSlice';
 import { useRouter, usePathname } from 'next/navigation';
 //  - props
 const Filter = ({ isBig, forResume, forVacancy }) => {
@@ -273,6 +273,8 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
   }, [filterDataForResume]);
 
   const handleSubmit = () => {
+    dispatch(resetFavPage());
+    dispatch(resetResume());
     let params = {};
     dispatch(
       updateFilterState({

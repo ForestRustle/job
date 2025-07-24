@@ -26,7 +26,6 @@ export const getChat = createAsyncThunk('chat/getChat', async (thunkAPI) => {
     }
 
     const responseJson = await response.json();
-    
     return responseJson;
   } catch (error) {
     console.error('Get data error:', error);
