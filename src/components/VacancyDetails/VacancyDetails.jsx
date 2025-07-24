@@ -28,7 +28,7 @@ const VacancyDetails = ({ vacancy }) => {
     }
     return "Опыт не указан";
   };
-
+  
   return (
     <section className={styles.vacancyDetails}>
       <div className={styles.vacancyTitle}>

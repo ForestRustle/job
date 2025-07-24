@@ -20,10 +20,10 @@ export const getCityandRegionData = createAsyncThunk(
 
       if (response.ok) {
         const data = await response.json();
-        console.log('Raw data from API:', data);
+        
         return data;
         // const filteredData = data.map((item, index) => {
-        //   console.log('Processing item:', item);
+        //   
         //   let type;
         //   if (item.type === 'state' || item.type === 'administrative') {
         //     type = 'region';
@@ -41,10 +41,10 @@ export const getCityandRegionData = createAsyncThunk(
         //   };
         // });
 
-        // console.log('Filtered data:', filteredData);
+        // 
 
         // if (filteredData.length === 0) {
-        //   console.log('No results found after filtering');
+        //   
         //   return { message: 'Не найдено подходящих результатов', data: [] };
         // }
 
@@ -122,7 +122,7 @@ export default cityAndRegionSlice.reducer;
 
 //       if (response.ok) {
 //         const data = await response.json();
-//         console.log('Raw data from API:', data);
+//         
 
 //         const filteredData = data
 //           .filter(
@@ -136,7 +136,7 @@ export default cityAndRegionSlice.reducer;
 //               item.type === 'suburb'
 //           )
 //           .map((item) => {
-//             console.log('Processing item:', item);
+//             
 //             return {
 //               name: item.display_name.split(',')[0],
 //               region: item.address.state || item.address.region || '',
@@ -146,10 +146,10 @@ export default cityAndRegionSlice.reducer;
 //             };
 //           });
 
-//         console.log('Filtered data:', filteredData);
+//         
 
 //         if (filteredData.length === 0) {
-//           console.log('No results found after filtering');
+//           
 //           return { message: 'Не найдено подходящих результатов', data: [] };
 //         }
 
@@ -236,10 +236,10 @@ export default cityAndRegionSlice.reducer;
 
 //       if (response.ok) {
 //         const data = await response.json();
-//         console.log('Raw data from API:', data);
+//         
 
 //         const filteredData = data.map(item => {
-//           console.log('Processing item:', item);
+//           
 //           let type;
 //           if (item.type === 'state' || item.type === 'administrative' || item.class === 'boundary' && item.type === 'administrative') {
 //             type = 'region';
@@ -257,10 +257,10 @@ export default cityAndRegionSlice.reducer;
 //           };
 //         });
 
-//         console.log('Filtered data:', filteredData);
+//         
 
 //         if (filteredData.length === 0) {
-//           console.log('No results found after filtering');
+//           
 //           return { message: 'Не найдено подходящих результатов', data: [] };
 //         }
 

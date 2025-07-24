@@ -17,17 +17,16 @@ export const postRestorePasswordInitiate = createAsyncThunk(
         body: JSON.stringify({ email: user.email }),
       });
 
-      console.log('Response status:', response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response:', errorObject);
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const responseData = await response.json();
-      console.log(response, responseData);
+      
       return responseData;
     } catch (error) {
       console.error('Restore password error:', error);
@@ -42,7 +41,7 @@ export const postRestorePasswordConfirm = createAsyncThunk(
     if (!validateTokenSecurity()) {
       return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
     }
-    console.log(user);
+    
     try {
       // Проверка наличия необходимых полей
       if (!user || !user.email || !user.otp) {
@@ -63,9 +62,7 @@ export const postRestorePasswordConfirm = createAsyncThunk(
       if (!response.ok) {
         throw new Error('Network response was not ok ' + response.statusText);
       }
-      console.log('Response status:', response.status);
       const responseData = await response.json();
-      console.log('Данные подтверждения:', responseData);
       return responseData;
     } catch (error) {
       console.error('Ошибка при подтверждении кода:', error);
@@ -89,17 +86,17 @@ export const postRestorePasswordComplete = createAsyncThunk(
         body: JSON.stringify(user),
       });
 
-      console.log('Response status:', response.status);
+
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response:', errorObject);
+
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const responseData = await response.json();
-      console.log(response, responseData);
+      
       return responseData;
     } catch (error) {
       console.error('Restore password complete error:', error);
@@ -123,17 +120,17 @@ export const postRestorePasswordResendCode = createAsyncThunk(
         body: JSON.stringify({ email: email }),
       });
 
-      console.log('Response status:', response.status);
+
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response:', errorObject);
+
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const responseData = await response.json();
-      console.log(response, responseData);
+      
       return responseData;
     } catch (error) {
       console.error('Resend restore password code error:', error);
@@ -197,7 +194,7 @@ const restorePasswordSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.status = 'error';
-      console.log('Restore password initiate error', action.payload);
+
     });
 
     // Confirm restore password
@@ -206,7 +203,6 @@ const restorePasswordSlice = createSlice({
       state.responseErrors = [];
     });
     builder.addCase(postRestorePasswordConfirm.fulfilled, (state, action) => {
-      console.log('OTP подтвержден, обновляем состояние:', action.payload);
       state.isLoading = false;
       state.responseErrors = [];
       state.status = 'confirmed';
@@ -217,7 +213,7 @@ const restorePasswordSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.status = 'error';
-      console.log('Restore password confirm error', action.payload);
+
     });
 
     // Complete restore password
@@ -235,7 +231,7 @@ const restorePasswordSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.status = 'error';
-      console.log('Restore password complete error', action.payload);
+
     });
 
     // Resend code
@@ -256,7 +252,7 @@ const restorePasswordSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.status = 'error';
-      console.log('Resend restore password code error', action.payload);
+
     });
   },
 });

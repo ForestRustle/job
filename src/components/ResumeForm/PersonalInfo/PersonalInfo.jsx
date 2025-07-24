@@ -148,6 +148,7 @@ const PersonalInfo = ({ about }) => {
     dispatch(updateResumeKey({ key: 'about_self', data: formData.about_self }));
     return true;
   };
+  
   return (
     <div className={styles.aboutSection}>
       <h2 className={styles.title}>О себе</h2>

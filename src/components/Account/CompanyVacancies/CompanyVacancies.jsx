@@ -22,6 +22,7 @@ import VacancyCard from "@/components/UI/VacancyCard/VacancyCard.js";
 const CompanyVacancies = (isMobile) => {
   const dispatch = useDispatch();
   // Получаем из store modeStep - название активной вкладки
+
   // const modeStep = useSelector((state) => state.companyVacancies.modeStep);
   // const isPatch = useSelector((state) => state.companyVacancies.isPatch);
   // const vacanciesList = useSelector((state) => state.vacancies.vacanciesList);
@@ -47,6 +48,7 @@ const CompanyVacancies = (isMobile) => {
   
   const { modeStep, isPatch, vacanciesList, isLoading, currentVacancies } = memoizedState;
 
+
   useEffect(() => {
     dispatch(setModeStep("Все вакансии"));
     //Получаем массив вакансий из бэка и сохраняем в store 
@@ -58,11 +60,14 @@ const CompanyVacancies = (isMobile) => {
   }, [isPatch]);
   useEffect(() => {
     dispatch(setAllVacancies(vacanciesList));
+
+
     //Фильтруем массив вакансий и сохраняем в store получившиеся массивы
     let activeVacancies = vacanciesList.filter(
       (item) => item.is_active === true
     );
     dispatch(setActiveVacancies(activeVacancies));
+
     let archivedVacancies = vacanciesList.filter(
       (item) => item.is_archieved === true
     );
@@ -75,6 +80,7 @@ const CompanyVacancies = (isMobile) => {
     dispatch(setCurrentVacancies());
   }, [vacanciesList]);
 
+  
   useEffect(() => {
     dispatch(setCurrentVacancies());
   }, [modeStep]);

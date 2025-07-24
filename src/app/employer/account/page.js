@@ -28,10 +28,8 @@ export default function EmployerAccount() {
     setAsideVisible(true);
   };
 
-  // useEffect(() => {
-  //   console.log(isLoading);
-  // }, [isLoading]);
 
+  
   return (
     <main className={`${page === 1 ? styles.main : styles.main}`}>
       {!isMobile || (isMobile && !isAsideVisible) ? (

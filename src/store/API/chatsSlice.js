@@ -21,7 +21,7 @@ export const getChat = createAsyncThunk('chat/getChat', async (thunkAPI) => {
     if (!response.ok) {
       const errorText = await response.text();
       const errorObject = JSON.parse(errorText);
-      console.log('Error response:', errorObject);
+
       return thunkAPI.rejectWithValue(errorObject);
     }
 
@@ -59,17 +59,16 @@ export const postChatMessage = createAsyncThunk(
             },
         body: isFormData ? formData : JSON.stringify(data),
       });
-      console.log('Response status:', response.status);
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response:', errorObject);
+
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const responseJson = await response.json();
-      console.log(response, responseJson);
+      
       return responseJson;
     } catch (error) {
       console.error('Get data error:', error);

@@ -45,17 +45,17 @@ import { validateTokenSecurity } from '@/auth/TokenSecurity';
 //           // Authorization: `Bearer ${useCookie('access_token')}`,
 //         },
 //       });
-//       console.log('Response status:', response.status);
+//       
 
 //       if (!response.ok) {
 //         const errorText = await response.text();
 //         const errorObject = JSON.parse(errorText);
-//         console.log('Error response:', errorObject);
+//         
 //         return thunkAPI.rejectWithValue(errorObject);
 //       }
 
 //       const vacancyListForApplicant = await response.json();
-//       console.log(response, vacancyListForApplicant);
+//       
 //       return vacancyListForApplicant;
 //     } catch (error) {
 //       console.error('Get data error:', error);
@@ -100,17 +100,17 @@ export const getVacanciesListForApplicant = createAsyncThunk(
         },
       });
 
-      console.log('Response status:', response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response:', errorObject);
+        
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const vacancyListForApplicant = await response.json();
-      console.log(response, vacancyListForApplicant);
+      
       return vacancyListForApplicant;
     } catch (error) {
       console.error('Get data error:', error);
@@ -139,17 +139,17 @@ export const getVacancyForApplicant = createAsyncThunk(
           },
         }
       );
-      console.log('Response status:', response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response:', errorObject);
+        
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const vacancyForApplicant = await response.json();
-      console.log(response, vacancyForApplicant);
+      
       setIsLoading(false);
       return vacancyForApplicant;
     } catch (error) {
@@ -173,17 +173,17 @@ export const getVacanciesListForEmployer = createAsyncThunk(
           Authorization: `Bearer ${useCookie('access_token')}`,
         },
       });
-      console.log('Response status:', response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response:', errorObject);
+        
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const vacancyListForEmployer = await response.json();
-      console.log(response, vacancyListForEmployer);
+      
       return vacancyListForEmployer;
     } catch (error) {
       console.error('Get data error:', error);
@@ -208,17 +208,17 @@ export const getVacancyForEmployer = createAsyncThunk(
           },
         }
       );
-      console.log('Response status:', response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response:', errorObject);
+        
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const vacancyForEmployer = await response.json();
-      console.log(response, vacancyForEmployer);
+      
       return vacancyForEmployer;
     } catch (error) {
       console.error('Get data error:', error);
@@ -243,17 +243,17 @@ export const postVacancy = createAsyncThunk(
         },
         body: JSON.stringify(data),
       });
-      console.log('Response status:', response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response:', errorObject);
+        
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const vacancyData = await response.json();
-      console.log(response, vacancyData);
+      
       return vacancyData;
     } catch (error) {
       console.error('Get data error:', error);
@@ -281,17 +281,17 @@ export const postVacancyToApplicantFavorite = createAsyncThunk(
           // body: JSON.stringify(data),
         }
       );
-      console.log('Response status:', response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response:', errorObject);
+        
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const favVacancy = await response.json();
-      console.log(response, favVacancy);
+      
       return favVacancy;
     } catch (error) {
       console.error('Get data error:', error);
@@ -318,17 +318,17 @@ export const patchVacancy = createAsyncThunk(
         body: newData,
         id,
       });
-      console.log('Response status:', response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response:', errorObject);
+        
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const vacancyData = await response.json();
-      console.log(response, vacancyData);
+      
       return vacancyData;
     } catch (error) {
       console.error('Get data error:', error);
@@ -353,17 +353,17 @@ export const putVacancy = createAsyncThunk(
         },
         body: JSON.stringify(data),
       });
-      console.log('Response status:', response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response:', errorObject);
+        
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const vacancyData = await response.json();
-      console.log(response, vacancyData);
+      
       return vacancyData;
     } catch (error) {
       console.error('Get data error:', error);
@@ -388,16 +388,16 @@ export const deleteAllVacancies = createAsyncThunk(
           Authorization: `Bearer ${useCookie('access_token')}`,
         },
       });
-      console.log('Response status:', response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response:', errorObject);
+        
         return thunkAPI.rejectWithValue(errorObject);
       }
 
-      console.log('Vacancies was deleted');
+      
       return;
     } catch (error) {
       console.error('Get data error:', error);
@@ -457,16 +457,16 @@ export const deleteVacancy = createAsyncThunk(
           },
         }
       );
-      console.log('Response status:', response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response:', errorObject);
+        
         return thunkAPI.rejectWithValue(errorObject);
       }
 
-      console.log('Vacancy was deleted');
+      
       return;
     } catch (error) {
       console.error('Get data error:', error);
@@ -494,12 +494,12 @@ export const deleteVacancyFromApplicantFavorite = createAsyncThunk(
           },
         }
       );
-      console.log('Response status:', response.status);
+      
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        console.log('Error response:', errorObject);
+        
         return thunkAPI.rejectWithValue(errorObject);
       }
 
@@ -624,7 +624,7 @@ const vacanciesSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      console.log('Fail to get user data');
+      
     });
     builder.addCase(getVacancyForApplicant.pending, (state, action) => {
       state.isLoading = true;
@@ -638,7 +638,7 @@ const vacanciesSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      console.log('Fail to get user data');
+      
     });
     builder.addCase(getVacanciesListForEmployer.pending, (state, action) => {
       state.isLoading = true;
@@ -652,7 +652,7 @@ const vacanciesSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      console.log('Fail to get user data');
+      
     });
     builder.addCase(getVacancyForEmployer.pending, (state, action) => {
       state.isLoading = true;
@@ -666,17 +666,17 @@ const vacanciesSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      console.log('Fail to get user data');
+      
     });
     //! post
     builder.addCase(postVacancy.fulfilled, (state, action) => {
       state.responseErrors = [];
-      console.log('Post postVacancy registration data');
+      
     });
     builder.addCase(postVacancy.rejected, (state, action) => {
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
-      console.log('Fetch error to postVacancy', action.payload);
+      
     });
     builder.addCase(
       postVacancyToApplicantFavorite.fulfilled,
@@ -719,7 +719,7 @@ const vacanciesSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      console.log('Fail to get user data');
+      
     });
     //! put
     builder.addCase(putVacancy.pending, (state, action) => {
@@ -734,7 +734,7 @@ const vacanciesSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      console.log('Fail to putVacancy');
+      
     });
     //!Delete 
     builder.addCase(deleteAllVacancies.pending, (state, action) => {
@@ -749,7 +749,7 @@ const vacanciesSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      console.log('Fail to get user data');
+      
     });
 
     builder.addCase(deleteAllArchivedVacancies.pending, (state, action) => {
@@ -779,7 +779,7 @@ const vacanciesSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      console.log('Fail to get user data');
+      
     });
     builder.addCase(
       deleteVacancyFromApplicantFavorite.pending,
@@ -810,7 +810,7 @@ const vacanciesSlice = createSlice({
       deleteVacancyFromApplicantFavorite.rejected,
       (state, action) => {
         state.isLoading = false;
-        console.log('Fail to get user data');
+        
       }
     );
   },

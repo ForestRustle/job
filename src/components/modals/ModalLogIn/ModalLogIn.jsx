@@ -90,7 +90,6 @@ const ModalLogIn = ({ open }) => {
         },
       ]);
 
-      console.log(errors, responseErrors);
     }
   }, [responseErrors]);
   //ошибки
