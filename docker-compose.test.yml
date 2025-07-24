@@ -22,7 +22,7 @@ services:
       - "8080:80"
       - "8443:443"
     volumes:
-      - ./gateway/test/nginx.conf:/etc/nginx/nginx.conf
+      - ./nginx.test.conf:/etc/nginx/nginx.conf
       - /etc/letsencrypt:/etc/letsencrypt
     networks:
       - frontend-test-net
