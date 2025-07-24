@@ -28,18 +28,10 @@ const ResumeDescription = () => {
 	const [showResponseModalAccount, setShowResponseModalAccount] =
 		useState(false);
 	const reactionList = useSelector((state) => state.reaction.reactionList);
-	// console.log(reactionList);
 	const data = useSelector((state) => state.resume.resume);
-	console.log("DATA RESUME:", data);
-	// console.log(data);
-	// const userData = useSelector((state) => {
-	//   return state.accountUser.applicant;
-	// });
-	// const userResumeId = userData.resume_ids[0];
+	
 	const currentCardId = useSelector((state) => state.resumeCard.currentId);
 
-	// const isReaction = Boolean(reactionList.find((el) => el.resume === data.id));
-	//  const IsInvited = Boolean(reactionList.find(el => el.vacancy === userResumeId));
 	const [isReaction, setIsReaction] = useState(
 		Boolean(reactionList.find((el) => el.resume === data.id))
 		// false
@@ -50,7 +42,6 @@ const ResumeDescription = () => {
 				(el) => el.resume === data.id && el.reaction_to_vacancy === 0
 			)
 		)
-		// false
 	);
 
 	// Прокрутка страницы резюме вверх
@@ -74,7 +65,6 @@ const ResumeDescription = () => {
 	// Обновляем isReaction только после закрытия модалки
 	useEffect(() => {
 		if (!showResponseModalAccount) {
-			console.log("Обновление isReaction, reactionList:", reactionList);
 			setIsReaction(Boolean(reactionList.find((el) => el.resume === data.id)));
 		}
 	}, [currentCardId, reactionList, showResponseModalAccount, data.id]);
@@ -85,11 +75,6 @@ const ResumeDescription = () => {
 			dispatch(getChat());
 		}
 	}, [isReaction, showResponseModalAccount, dispatch]);
-
-	// Отладка состояния модалки
-	useEffect(() => {
-		console.log("showResponseModalAccount:", showResponseModalAccount);
-	}, [showResponseModalAccount]);
 
 	// переход в чат
 	const currentChatsList = useSelector((state) => state.chats.chats);

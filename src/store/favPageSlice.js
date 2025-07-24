@@ -27,6 +27,9 @@ const favPageSlice = createSlice({
     setIdForReaction: (state, action) => {
       state.idForReaction = action.payload;
     },
+    resetFavPage: (state) => {
+      return initialState;
+    },
   },
 });
 
@@ -36,6 +39,7 @@ export const {
   setCurrentIndex,
   setIsRender,
   setIdForReaction,
+  resetFavPage,
 } = favPageSlice.actions;
 
 export default favPageSlice.reducer;

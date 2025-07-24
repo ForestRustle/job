@@ -17,7 +17,6 @@ export const getChat = createAsyncThunk('chat/getChat', async (thunkAPI) => {
         Authorization: `Bearer ${useCookie('access_token')}`,
       },
     });
-    console.log('Response status:', response.status);
 
     if (!response.ok) {
       const errorText = await response.text();
@@ -27,7 +26,6 @@ export const getChat = createAsyncThunk('chat/getChat', async (thunkAPI) => {
     }
 
     const responseJson = await response.json();
-    console.log(response, responseJson);
     return responseJson;
   } catch (error) {
     console.error('Get data error:', error);

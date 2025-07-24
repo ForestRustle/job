@@ -53,8 +53,12 @@ export default function FilterVacancy() {
 	// }, []);
 
 	useEffect(() => {
+		console.log("currentCardId", currentCardId);
 		// Обновляем развёрнутые данные вакансии, при смене id
+		if (currentCardId) {
 		dispatch(getVacancyForApplicant(currentCardId));
+		}
+			
 	}, [currentCardId]);
 
 	return (
