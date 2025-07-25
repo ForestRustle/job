@@ -10,13 +10,13 @@ services:
       - frontend-prod-net
 
   nginx-prod:
-    image: nginx:alpine
+    image: akatospher5/alpha_job_nginx:latest
+    container_name: job_nginx_prod
     ports:
-      - "80:80"
-      - "443:443"
-    volumes:
-      - ./nginx.prod.conf:/etc/nginx/nginx.conf
-      - /etc/letsencrypt:/etc/letsencrypt
+      - 9000:80
+    depends_on:
+      frontend-test:
+        condition: service_started
     networks:
       - frontend-prod-net
 

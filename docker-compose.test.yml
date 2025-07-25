@@ -8,24 +8,17 @@ services:
     volumes:
       - ./build:/app/build
     restart: always
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:3000"]
-      interval: 10s
-      timeout: 3s
-      retries: 3
     networks:
       - frontend-test-net
 
   nginx-test:
-    image: nginx:alpine
+    image: akatospher5/alpha_job_nginx:test
+    container_name: job_nginx_test
     ports:
-      - "8080:80"
-      - "8443:443"
-    volumes:
-      - ./nginx.test.conf:/etc/nginx/templates/default.conf.template
-      - /etc/letsencrypt:/etc/letsencrypt
-    environment:
-      - NGINX_ENVSUBST_TEMPLATE_SUFFIX=.template
+      - 9090:80
+    depends_on:
+      frontend-test:
+        condition: service_started
     networks:
       - frontend-test-net
 
