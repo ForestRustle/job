@@ -3,8 +3,6 @@ services:
   frontend-prod:
     image: akatosphere5/alpha_job_frontend:latest
     container_name: job_frontend_prod
-    environment:
-      - NEXT_PUBLIC_API_URL=https://api.prod.job.akatosphere.ru
     restart: always
     networks:
       - frontend-prod-net

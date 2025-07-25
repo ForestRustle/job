@@ -3,8 +3,6 @@ services:
   frontend-test:
     image: akatosphere5/alpha_job_frontend:test
     container_name: job_frontend_test
-    environment:
-      - NEXT_PUBLIC_API_URL=https://api.test.job.akatosphere.ru
     volumes:
       - ./build:/app/build
     restart: always
