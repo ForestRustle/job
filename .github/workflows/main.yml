@@ -27,8 +27,6 @@ jobs:
           context: .
           push: true
           tags: ${{ secrets.DOCKER_USERNAME }}/alpha_job_frontend:test
-          build-args: |
-            NEXT_PUBLIC_API_URL=https://api.test.job.akatosphere.ru
           cache-from: type=gha
           cache-to: type=gha,mode=max
       - name: Push prod version to DockerHub
@@ -38,16 +36,12 @@ jobs:
           context: .
           push: true
           tags: ${{ secrets.DOCKER_USERNAME }}/alpha_job_frontend:latest
-          build-args: |
-            NEXT_PUBLIC_API_URL=https://api.prod.job.akatosphere.ru
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
   build_nginx_and_push_to_docker_hub:
     name: Push nginx Docker image to DockerHub
     runs-on: ubuntu-latest
-    needs:
-      - build_frontend_and_push_to_docker_hub
     steps:
       - name: Check out the repo
         uses: actions/checkout@v4
