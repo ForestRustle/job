@@ -12,7 +12,7 @@ services:
       - frontend-test-net
 
   nginx-test:
-    image: akatospher5/alpha_job_nginx:test
+    image: akatosphere5/alpha_job_nginx:test
     container_name: job_nginx_test
     ports:
       - 9090:80

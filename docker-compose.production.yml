@@ -10,7 +10,7 @@ services:
       - frontend-prod-net
 
   nginx-prod:
-    image: akatospher5/alpha_job_nginx:latest
+    image: akatosphere5/alpha_job_nginx:latest
     container_name: job_nginx_prod
     ports:
       - 9000:80
