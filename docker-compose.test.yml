@@ -3,6 +3,8 @@ services:
   frontend-test:
     image: akatosphere5/alpha_job_frontend:test
     container_name: job_frontend_test
+    env_file:
+      - .env
     volumes:
       - ./build:/app/build
     restart: always
