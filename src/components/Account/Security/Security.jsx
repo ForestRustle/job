@@ -5,6 +5,7 @@ import FormPassword from '@/components/UI/Form/FormPassword/FormPassword';
 import Notification from '@/components/UI/Notification/Notification';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 import { useCookie } from '@/hooks/useCookie';
+import { BASE_URL } from '@/store/API/path';
 
 const Security = () => {
   // Состояния для паролей
@@ -76,7 +77,7 @@ const Security = () => {
         return;
       }
 
-      const response = await fetch('https://api.test.job.akatosphere.ru/change-password/', {
+      const response = await fetch(`${BASE_URL}/change-password/`, {
         method: 'POST',
         headers: {
           'Accept': 'application/json',

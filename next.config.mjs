@@ -37,7 +37,7 @@ const nextConfig = {
     return [
       {
         source: '/api/:path*',
-        destination: 'https://api.test.job.akatosphere.ru/:path*',
+        destination: `${process.env.NEXT_PUBLIC_API_URL}/:path*`,
         basePath: false,
       },
     ];

@@ -1,6 +1,6 @@
 import { useCookie } from "@/hooks/useCookie";
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import { path } from "./path";
+import { BASE_URL } from "./path";
 import { useFormatePhone } from "@/hooks/useFormatePhone";
 
 const ACCESS_TOKEN = useCookie("access_token");
@@ -10,7 +10,7 @@ const ACCESS_TOKEN = useCookie("access_token");
 //   "resumeApi/postApplicantDetail",
 //   async (user_id, thunkAPI) => {
 //     try {
-//       const response = await fetch(`${path}/resume/detail/${user_id}/`, {
+//       const response = await fetch(`${BASE_URL}/resume/detail/${user_id}/`, {
 //         method: "POST",
 //         headers: {
 //           "Content-Type": "application/json",
@@ -40,7 +40,7 @@ const ACCESS_TOKEN = useCookie("access_token");
 //   "resumeApi/education",
 //   async (applicantEducation, thunkAPI) => {
 //     try {
-//       const response = await fetch(`${path}/resume/education/`, {
+//       const response = await fetch(`${BASE_URL}/resume/education/`, {
 //         method: "POST",
 //         headers: {
 //           "Content-Type": "application/json",
@@ -79,7 +79,7 @@ const ACCESS_TOKEN = useCookie("access_token");
 //   "resumeApi/experience",
 //   async (applicantExperience, thunkAPI) => {
 //     try {
-//       const response = await fetch(`${path}/resume/experience /`, {
+//       const response = await fetch(`${BASE_URL}/resume/experience /`, {
 //         method: "POST",
 //         headers: {
 //           "Content-Type": "application/json",
@@ -122,7 +122,7 @@ export const postApplicantResume = createAsyncThunk(
   "resumeApi/resume",
   async (applicantResume, thunkAPI) => {
     try {
-      const response = await fetch(`${path}/resume/resume/`, {
+      const response = await fetch(`${BASE_URL}/resume/resume/`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

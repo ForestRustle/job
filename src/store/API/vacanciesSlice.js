@@ -1,6 +1,6 @@
 import { useCookie } from '@/hooks/useCookie';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import { path } from './path';
+import { BASE_URL } from './path';
 import { validateTokenSecurity } from '@/auth/TokenSecurity';
 
 //!ниже правильная функция С учетом параметров
@@ -9,7 +9,7 @@ import { validateTokenSecurity } from '@/auth/TokenSecurity';
 //   async (params, thunkAPI) => {
 //     try {
 //       const query = new URLSearchParams(params).toString();
-//       const response = await fetch(`${path}/vacancies/applicant/?${query}`, {
+//       const response = await fetch(`${BASE_URL}/vacancies/applicant/?${query}`, {
 //         headers: {
 //           'Content-Type': 'application/json',
 //           Authorization: `Bearer ${useCookie('access_token')}`,
@@ -39,7 +39,7 @@ import { validateTokenSecurity } from '@/auth/TokenSecurity';
 //   'vacancy/getVacancyListForApplicant',
 //   async (_, thunkAPI) => {
 //     try {
-//       const response = await fetch(`${path}/vacancies/applicant/`, {
+//       const response = await fetch(`${BASE_URL}/vacancies/applicant/`, {
 //         headers: {
 //           'Content-Type': 'application/json',
 //           // Authorization: `Bearer ${useCookie('access_token')}`,
@@ -91,7 +91,7 @@ export const getVacanciesListForApplicant = createAsyncThunk(
       // const query = new URLSearchParams(params).toString();
       // console.log('Params get', params);
       // console.log('Params get2', query);
-      const response = await fetch(`${path}/vacancies/applicant/?${query}`, {
+      const response = await fetch(`${BASE_URL}/vacancies/applicant/?${query}`, {
         headers: {
           'Content-Type': 'application/json',
           ...(useCookie('access_token')
@@ -129,7 +129,7 @@ export const getVacancyForApplicant = createAsyncThunk(
 
     try {
       const response = await fetch(
-        `${path}/vacancies/applicant/${vacancy_id}`,
+        `${BASE_URL}/vacancies/applicant/${vacancy_id}`,
         {
           headers: {
             'Content-Type': 'application/json',
@@ -167,7 +167,7 @@ export const getVacanciesListForEmployer = createAsyncThunk(
     }
 
     try {
-      const response = await fetch(`${path}/vacancies/employer/`, {
+      const response = await fetch(`${BASE_URL}/vacancies/employer/`, {
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${useCookie('access_token')}`,
@@ -200,7 +200,7 @@ export const getVacancyForEmployer = createAsyncThunk(
 
     try {
       const response = await fetch(
-        `${path}/vacancies/employer/${id_vacancy}/`,
+        `${BASE_URL}/vacancies/employer/${id_vacancy}/`,
         {
           headers: {
             'Content-Type': 'application/json',
@@ -235,7 +235,7 @@ export const postVacancy = createAsyncThunk(
     }
 
     try {
-      const response = await fetch(`${path}/vacancies/employer/`, {
+      const response = await fetch(`${BASE_URL}/vacancies/employer/`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -271,7 +271,7 @@ export const postVacancyToApplicantFavorite = createAsyncThunk(
     console.log(vacancy_id, 'post');
     try {
       const response = await fetch(
-        `${path}/vacancies/${vacancy_id}/favorite/`,
+        `${BASE_URL}/vacancies/${vacancy_id}/favorite/`,
         {
           method: 'POST',
           headers: {
@@ -309,7 +309,7 @@ export const patchVacancy = createAsyncThunk(
 
     const newData = JSON.stringify(data);
     try {
-      const response = await fetch(`${path}/vacancies/employer/${id}/`, {
+      const response = await fetch(`${BASE_URL}/vacancies/employer/${id}/`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
@@ -345,7 +345,7 @@ export const putVacancy = createAsyncThunk(
     }
 
     try {
-      const response = await fetch(`${path}/vacancies/${id_vacancy}/`, {
+      const response = await fetch(`${BASE_URL}/vacancies/${id_vacancy}/`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -381,7 +381,7 @@ export const deleteAllVacancies = createAsyncThunk(
     }
 
     try {
-      const response = await fetch(`${path}/vacancies/employer/delete_all/`, {
+      const response = await fetch(`${BASE_URL}/vacancies/employer/delete_all/`, {
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json',
@@ -415,7 +415,7 @@ export const deleteAllArchivedVacancies = createAsyncThunk(
     }
 
     try {
-      const response = await fetch(`${path}/vacancies/employer/delete_all_archived/`, {
+      const response = await fetch(`${BASE_URL}/vacancies/employer/delete_all_archived/`, {
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json',
@@ -448,7 +448,7 @@ export const deleteVacancy = createAsyncThunk(
 
     try {
       const response = await fetch(
-        `${path}/vacancies/employer/${id_vacancy}/`,
+        `${BASE_URL}/vacancies/employer/${id_vacancy}/`,
         {
           method: 'DELETE',
           headers: {
@@ -485,7 +485,7 @@ export const deleteVacancyFromApplicantFavorite = createAsyncThunk(
     try {
       console.log(id_vacancy, 'del');
       const response = await fetch(
-        `${path}/vacancies/${id_vacancy}/favorite/`,
+        `${BASE_URL}/vacancies/${id_vacancy}/favorite/`,
         {
           method: 'DELETE',
           headers: {

@@ -3,6 +3,7 @@
 import React, { useState, useRef } from 'react';
 import Link from 'next/link';
 import usePreventScroll from '../../../hooks/usePreventScroll';
+import { BASE_URL } from '@/store/API/path';
 import styles from './ModalDeleteComplete.module.scss';
 
 const ModalDeleteComplete = ({ open, handleClose, handleNext, handleSkip }) => {
@@ -36,7 +37,7 @@ const ModalDeleteComplete = ({ open, handleClose, handleNext, handleSkip }) => {
     setError(null);
   
     try {
-      const response = await fetch('https://api.test.job.akatosphere.ru/send_feedback/', {
+      const response = await fetch(`${BASE_URL}/send_feedback/`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

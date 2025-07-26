@@ -1,6 +1,6 @@
 import { useCookie } from '@/hooks/useCookie';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import { path } from './path';
+import { BASE_URL } from './path';
 import { validateTokenSecurity } from '@/auth/TokenSecurity';
 
 const ACCESS_TOKEN = useCookie('access_token');
@@ -13,7 +13,7 @@ export const getReactionList = createAsyncThunk(
       return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
     }
     try {
-      const response = await fetch(`${path}/reaction/`, {
+      const response = await fetch(`${BASE_URL}/reaction/`, {
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${useCookie('access_token')}`,
@@ -56,7 +56,7 @@ export const postReaction = createAsyncThunk(
       return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
     }
     try {
-      const response = await fetch(`${path}/reaction/`, {
+      const response = await fetch(`${BASE_URL}/reaction/`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -91,7 +91,7 @@ export const patchReaction = createAsyncThunk(
       return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
     }
     try {
-      const response = await fetch(`${path}/reaction/${id}/`, {
+      const response = await fetch(`${BASE_URL}/reaction/${id}/`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
@@ -124,7 +124,7 @@ export const getReactionById = createAsyncThunk(
       return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
     }
     try {
-      const response = await fetch(`${path}/reaction/${id}/`, {
+      const response = await fetch(`${BASE_URL}/reaction/${id}/`, {
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${useCookie('access_token')}`,

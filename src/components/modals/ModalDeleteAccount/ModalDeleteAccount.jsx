@@ -7,6 +7,7 @@ import { useUserId } from "../../../hooks/useUserId";
 import { useSelector, useDispatch } from "react-redux";
 import styles from "./ModalDeleteAccount.module.scss";
 import { useCookie } from "@/hooks/useCookie";
+import { BASE_URL } from "@/store/API/path";
 import { clearRegistrationData } from "@/store/API/autorizationAndRegistrationSlice";
 
 const ModalDeleteAccount = ({ open, handleClose, handleNext, goToSupport }) => {
@@ -57,8 +58,7 @@ const ModalDeleteAccount = ({ open, handleClose, handleNext, goToSupport }) => {
 		}
 
 		const userType = mode === true ? "applicant" : "employer";
-		const baseUrl = "https://api.test.job.akatosphere.ru";
-		const deleteUrl = `${baseUrl}/${userType}/${userId}/delete/`;
+		const deleteUrl = `${BASE_URL}/${userType}/${userId}/delete/`;
 
 		const requestBody = {
 			password: currentPassword,

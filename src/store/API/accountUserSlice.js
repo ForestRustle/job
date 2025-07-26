@@ -1,6 +1,6 @@
 import { useCookie } from "@/hooks/useCookie";
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import { path } from "./path";
+import { BASE_URL } from "./path";
 import { useFormatePhone } from "@/hooks/useFormatePhone";
 import { useUnformatePhone } from "@/hooks/useUnformatePhone";
 import Cookies from "js-cookie";
@@ -14,7 +14,7 @@ export const getApplicantData = createAsyncThunk(
 			return alert("Возникла ошибка связи с сервером! Перезайдите в систему!");
 		}
 		try {
-			const response = await fetch(`${path}/applicant/${user_id}/`, {
+			const response = await fetch(`${BASE_URL}/applicant/${user_id}/`, {
 				headers: {
 					"Content-Type": "application/json",
 					Authorization: `Bearer ${useCookie("access_token")}`,
@@ -52,7 +52,7 @@ export const getEmployerData = createAsyncThunk(
 			return alert("Возникла ошибка связи с сервером! Перезайдите в систему!");
 		}
 		try {
-			const response = await fetch(`${path}/employer/${user_id}/`, {
+			const response = await fetch(`${BASE_URL}/employer/${user_id}/`, {
 				headers: {
 					"Content-Type": "application/json",
 					...(useCookie("access_token")
@@ -95,7 +95,7 @@ export const getEmployerDataForApplicant = createAsyncThunk(
 			return alert("Возникла ошибка связи с сервером! Перезайдите в систему!");
 		}
 		try {
-			const response = await fetch(`${path}/employer/${user_id}/`, {
+			const response = await fetch(`${BASE_URL}/employer/${user_id}/`, {
 				headers: {
 					"Content-Type": "application/json",
 					...(useCookie("access_token")
@@ -131,7 +131,7 @@ export const patchApplicantData = createAsyncThunk(
 			return alert("Возникла ошибка связи с сервером! Перезайдите в систему!");
 		}
 		try {
-			const response = await fetch(`${path}/applicant/${user_id}/`, {
+			const response = await fetch(`${BASE_URL}/applicant/${user_id}/`, {
 				method: "PATCH",
 				headers: {
 					"Content-Type": "application/json",
@@ -195,7 +195,7 @@ export const patchEmployerData = createAsyncThunk(
 						};
 			console.log(sendData);
 			// First request with JSON data
-			const jsonResponse = await fetch(`${path}/employer/${user_id}/`, {
+			const jsonResponse = await fetch(`${BASE_URL}/employer/${user_id}/`, {
 				method: "PATCH",
 				headers: {
 					"Content-Type": "application/json",
@@ -219,7 +219,7 @@ export const patchEmployerData = createAsyncThunk(
 				const logoFormData = new FormData();
 				logoFormData.append("logo", logo);
 
-				const logoResponse = await fetch(`${path}/employer/${user_id}/`, {
+				const logoResponse = await fetch(`${BASE_URL}/employer/${user_id}/`, {
 					method: "PATCH",
 					headers: {
 						Authorization: `Bearer ${useCookie("access_token")}`,
@@ -259,7 +259,7 @@ export const patchEmployerLogo = createAsyncThunk(
 		try {
 			const formData = new FormData();
 			formData.append("logo", data);
-			const response = await fetch(`${path}/employer/${user_id}/`, {
+			const response = await fetch(`${BASE_URL}/employer/${user_id}/`, {
 				method: "PATCH",
 				headers: {
 					// 'Content-Type': 'application/json',
@@ -297,7 +297,7 @@ export const deleteApplicantData = createAsyncThunk(
 			return alert("Возникла ошибка связи с сервером! Перезайдите в систему!");
 		}
 		try {
-			const response = await fetch(`${path}/applicant/${user_id}/delete/`, {
+			const response = await fetch(`${BASE_URL}/applicant/${user_id}/delete/`, {
 				method: "DELETE",
 				headers: {
 					"Content-Type": "application/json",
@@ -330,7 +330,7 @@ export const deleteEmployerData = createAsyncThunk(
 			return alert("Возникла ошибка связи с сервером! Перезайдите в систему!");
 		}
 		try {
-			const response = await fetch(`${path}/employer/${user_id}/delete/`, {
+			const response = await fetch(`${BASE_URL}/employer/${user_id}/delete/`, {
 				method: "DELETE",
 				headers: {
 					"Content-Type": "application/json",
