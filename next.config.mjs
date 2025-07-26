@@ -37,7 +37,7 @@ const nextConfig = {
     return [
       {
         source: '/api/:path*',
-        destination: 'https://api.prod.job.akatosphere.ru/:path*',
+        destination: 'https://api.test.job.akatosphere.ru/:path*',
         basePath: false,
       },
     ];
