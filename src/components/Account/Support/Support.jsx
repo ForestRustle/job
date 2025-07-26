@@ -122,7 +122,7 @@ const Support = () => {
       }
 
       const response = await fetch(
-        'https://api.prod.job.akatosphere.ru/support-messages/',
+        'https://api.test.job.akatosphere.ru/support-messages/',
         {
           method: 'POST',
           headers: {

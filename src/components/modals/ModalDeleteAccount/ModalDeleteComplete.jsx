@@ -36,7 +36,7 @@ const ModalDeleteComplete = ({ open, handleClose, handleNext, handleSkip }) => {
     setError(null);
   
     try {
-      const response = await fetch('https://api.prod.job.akatosphere.ru/send_feedback/', {
+      const response = await fetch('https://api.test.job.akatosphere.ru/send_feedback/', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
