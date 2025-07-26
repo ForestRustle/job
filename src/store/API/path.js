@@ -1,1 +1,1 @@
-export const path = 'https://api.prod.job.akatosphere.ru';
+export const path = 'https://api.test.job.akatosphere.ru';
