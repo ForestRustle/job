@@ -50,7 +50,7 @@ import {
   getVacancyForApplicant,
   getVacancyForEmployer,
 } from '@/store/API/vacanciesSlice';
-import { path } from '@/store/API/path';
+import { BASE_URL } from '@/store/API/path';
 import { backPageApplicantChat } from '@/store/navigationSlice';
 import Cookies from 'js-cookie';
 import { setCurrentId } from '@/store/favPageSlice';
@@ -69,10 +69,10 @@ const UserStatus = ({ isMobile, isAsideVisible, onGoBack }) => {
   const isApplicantChat = pathname.includes('applicant');
   const profileImage = isApplicantChat
     ? currentChat.employer && currentChat.employer.logo
-      ? `${path}${currentChat.employer.logo}`
+      ? `${BASE_URL}${currentChat.employer.logo}`
       : '/images/card/avatars_def/logo_def_company2.svg'
     : currentChat.applicant && currentChat.applicant.photo
-    ? `${path}${currentChat.applicant.photo}`
+    ? `${BASE_URL}${currentChat.applicant.photo}`
     : '/images/card/avatars_def/logo_def_company1.svg';
 
   useEffect(() => {

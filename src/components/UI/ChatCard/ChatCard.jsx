@@ -22,7 +22,7 @@ import {
   patchChatMessage,
 } from '@/store/API/chatsSlice';
 import { getReactionList } from '@/store/API/reactionSlice';
-import { path } from '../../../store/API/path';
+import { BASE_URL } from '../../../store/API/path';
 import { useCookie } from '@/hooks/useCookie';
 import { usePathname } from 'next/navigation';
 import ReactionChatStatus from '../ReactionChatStatus/ReactionChatStatus';
@@ -43,10 +43,10 @@ const ChatCard = (props) => {
     (state) => state.userChats.currentChatsList
   );
   const avatarApplicant = chat.applicant.photo
-    ? `${path}${chat.applicant.photo}`
+    ? `${BASE_URL}${chat.applicant.photo}`
     : '/images/card/avatars_def/logo_def_company1.svg';
   const avatarEmployer = chat.employer.logo
-    ? `${path}${chat.employer.logo}`
+    ? `${BASE_URL}${chat.employer.logo}`
     : '/images/card/avatars_def/logo_def_company2.svg';
   const [lastMessageTime, setLastMessageTime] = useState('');
   const [reactionStatus, setReactionStatus] = useState({
@@ -88,7 +88,7 @@ const ChatCard = (props) => {
   //   // const chatMessages = getAllMessagesFromChat(id);
   //   // const currentReaction = reactionList.filter(el => )
   //   try {
-  //     const response = await fetch(`${path}/chat/${id}/messages/`, {
+  //     const response = await fetch(`${BASE_URL}/chat/${id}/messages/`, {
   //       headers: {
   //         'Content-Type': 'application/json',
   //         Authorization: `Bearer ${useCookie('access_token')}`,

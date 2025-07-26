@@ -1,6 +1,6 @@
 import { useCookie } from '@/hooks/useCookie';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import { path } from './path';
+import { BASE_URL } from './path';
 import { validateTokenSecurity } from '@/auth/TokenSecurity';
 import {
   useDivideIntoInputText,
@@ -17,7 +17,7 @@ export const patchResumePhoto = createAsyncThunk(
     try {
       const formData = new FormData();
       formData.append('photo', data);
-      const response = await fetch(`${path}/resume/resume/${id_resume}/`, {
+      const response = await fetch(`${BASE_URL}/resume/resume/${id_resume}/`, {
         method: 'PATCH',
         headers: {
           // 'Content-Type': 'application/json',
@@ -53,7 +53,7 @@ export const getResumeDetailById = createAsyncThunk(
       return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
     }
     try {
-      const response = await fetch(`${path}/resume/detail/${id_resume}/`, {
+      const response = await fetch(`${BASE_URL}/resume/detail/${id_resume}/`, {
         headers: {
           'Content-Type': 'application/json',
           ...(useCookie('access_token')
@@ -103,7 +103,7 @@ export const getResumeList = createAsyncThunk(
         query = searchParams.toString();
       }
       // const query = new URLSearchParams(params).toString();
-      const response = await fetch(`${path}/resume/list/?${query}`, {
+      const response = await fetch(`${BASE_URL}/resume/list/?${query}`, {
         headers: {
           'Content-Type': 'application/json',
           ...(useCookie('access_token')
@@ -138,7 +138,7 @@ export const postResumeEducation = createAsyncThunk(
       return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
     }
     try {
-      const response = await fetch(`${path}/resume/education/`, {
+      const response = await fetch(`${BASE_URL}/resume/education/`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -174,7 +174,7 @@ export const postResumeExperience = createAsyncThunk(
       return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
     }
     try {
-      const response = await fetch(`${path}/resume/experience/`, {
+      const response = await fetch(`${BASE_URL}/resume/experience/`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -208,7 +208,7 @@ export const postResumeLanguage = createAsyncThunk(
       return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
     }
     try {
-      const response = await fetch(`${path}/resume/language/`, {
+      const response = await fetch(`${BASE_URL}/resume/language/`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -239,7 +239,7 @@ export const postResumeLanguage = createAsyncThunk(
 //   'resume/postResumePortfolio',
 //   async (data, thunkAPI) => {
 //     try {
-//       const response = await fetch(`${path}/resume/portfolio/`, {
+//       const response = await fetch(`${BASE_URL}/resume/portfolio/`, {
 //         method: 'POST',
 //         headers: {
 //           'Content-Type': 'application/json',
@@ -274,7 +274,7 @@ export const postResumeLanguage = createAsyncThunk(
 //     }
 //     try {
 //       // Первый запрос для отправки данных
-//       const response = await fetch(`${path}/resume/portfolio/`, {
+//       const response = await fetch(`${BASE_URL}/resume/portfolio/`, {
 //         method: 'POST',
 //         headers: {
 //           'Content-Type': 'application/json',
@@ -301,7 +301,7 @@ export const postResumeLanguage = createAsyncThunk(
 //         fileFormData.append('portfolio_file', file);
 
 //         const fileResponse = await fetch(
-//           `${path}/resume/portfolio/${responseJson.id}/`, // Предполагаем, что id возвращается в первом ответе
+//           `${BASE_URL}/resume/portfolio/${responseJson.id}/`, // Предполагаем, что id возвращается в первом ответе
 //           {
 //             method: 'PATCH',
 //             headers: {
@@ -341,7 +341,7 @@ export const postResumePortfolio = createAsyncThunk(
     }
     try {
       // Первый запрос для отправки данных
-      const response = await fetch(`${path}/resume/portfolio/`, {
+      const response = await fetch(`${BASE_URL}/resume/portfolio/`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -368,7 +368,7 @@ export const postResumePortfolio = createAsyncThunk(
         fileFormData.append('portfolio_file', file);
 
         const fileResponse = await fetch(
-          `${path}/resume/portfolio/${responseJson.id}/`, // Предполагаем, что id возвращается в первом ответе
+          `${BASE_URL}/resume/portfolio/${responseJson.id}/`, // Предполагаем, что id возвращается в первом ответе
           {
             method: 'PATCH',
             headers: {
@@ -432,7 +432,7 @@ export const postResume = createAsyncThunk(
             remote_is_available: data.remote_is_available,
           };
     try {
-      const jsonResponse = await fetch(`${path}/resume/resume/`, {
+      const jsonResponse = await fetch(`${BASE_URL}/resume/resume/`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -456,7 +456,7 @@ export const postResume = createAsyncThunk(
         photoFormData.append('photo', photo); // Исправлено с formData на photo
 
         const photoResponse = await fetch(
-          `${path}/resume/resume/${resumeData.id}/`,
+          `${BASE_URL}/resume/resume/${resumeData.id}/`,
           {
             method: 'PATCH',
             headers: {
@@ -494,7 +494,7 @@ export const postResumeTraining = createAsyncThunk(
     }
     try {
       // Первый запрос для отправки данных
-      const response = await fetch(`${path}/resume/training/`, {
+      const response = await fetch(`${BASE_URL}/resume/training/`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -521,7 +521,7 @@ export const postResumeTraining = createAsyncThunk(
         fileFormData.append('certificate', file);
 
         const fileResponse = await fetch(
-          `${path}/resume/training/${responseJson.id}/`, // Предположим, что id возвращается в первом ответе
+          `${BASE_URL}/resume/training/${responseJson.id}/`, // Предположим, что id возвращается в первом ответе
           {
             method: 'PATCH',
             headers: {
@@ -557,7 +557,7 @@ export const postResumeTraining = createAsyncThunk(
 //   'resume/postResumeTraining',
 //   async (data, thunkAPI) => {
 //     try {
-//       const response = await fetch(`${path}/resume/training/`, {
+//       const response = await fetch(`${BASE_URL}/resume/training/`, {
 //         method: 'POST',
 //         headers: {
 //           'Content-Type': 'application/json',
@@ -592,7 +592,7 @@ export const patchResumeDetailById = createAsyncThunk(
       return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
     }
     try {
-      const response = await fetch(`${path}/resume/detail/${id_resume}/`, {
+      const response = await fetch(`${BASE_URL}/resume/detail/${id_resume}/`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
@@ -625,7 +625,7 @@ export const patchResumeEducation = createAsyncThunk(
       return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
     }
     try {
-      const response = await fetch(`${path}/resume/education/${id_resume}/`, {
+      const response = await fetch(`${BASE_URL}/resume/education/${id_resume}/`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
@@ -658,7 +658,7 @@ export const patchResumeExperience = createAsyncThunk(
       return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
     }
     try {
-      const response = await fetch(`${path}/resume/experience/${id_resume}/`, {
+      const response = await fetch(`${BASE_URL}/resume/experience/${id_resume}/`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
@@ -691,7 +691,7 @@ export const patchResumeLanguage = createAsyncThunk(
       return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
     }
     try {
-      const response = await fetch(`${path}/resume/language/${id_resume}/`, {
+      const response = await fetch(`${BASE_URL}/resume/language/${id_resume}/`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
@@ -721,7 +721,7 @@ export const patchResumeLanguage = createAsyncThunk(
 //   'resume/patchResumePortfolio',
 //   async ({ id_resume, data }, thunkAPI) => {
 //     try {
-//       const response = await fetch(`${path}/resume/portfolio/${id_resume}/`, {
+//       const response = await fetch(`${BASE_URL}/resume/portfolio/${id_resume}/`, {
 //         method: 'PATCH',
 //         headers: {
 //           'Content-Type': 'application/json',
@@ -769,7 +769,7 @@ export const patchResumeLanguage = createAsyncThunk(
 //           };
 //     try {
 //       // Первый запрос для обновления данных
-//       const response = await fetch(`${path}/resume/portfolio/${id_resume}/`, {
+//       const response = await fetch(`${BASE_URL}/resume/portfolio/${id_resume}/`, {
 //         method: 'PATCH',
 //         headers: {
 //           'Content-Type': 'application/json',
@@ -796,7 +796,7 @@ export const patchResumeLanguage = createAsyncThunk(
 //         fileFormData.append('portfolio_file', file);
 
 //         const fileResponse = await fetch(
-//           `${path}/resume/portfolio/${id_resume}/`, // Используем тот же URL
+//           `${BASE_URL}/resume/portfolio/${id_resume}/`, // Используем тот же URL
 //           {
 //             method: 'PATCH',
 //             headers: {
@@ -849,7 +849,7 @@ export const patchResumeLanguage = createAsyncThunk(
 //           };
 //     try {
 //       // Первый запрос для обновления данных
-//       const response = await fetch(`${path}/resume/portfolio/${id_resume}/`, {
+//       const response = await fetch(`${BASE_URL}/resume/portfolio/${id_resume}/`, {
 //         method: 'PATCH',
 //         headers: {
 //           'Content-Type': 'application/json',
@@ -876,7 +876,7 @@ export const patchResumeLanguage = createAsyncThunk(
 //         fileFormData.append('portfolio_file', file);
 
 //         const fileResponse = await fetch(
-//           `${path}/resume/portfolio/${id_resume}/`, // Используем тот же URL
+//           `${BASE_URL}/resume/portfolio/${id_resume}/`, // Используем тот же URL
 //           {
 //             method: 'PATCH',
 //             headers: {
@@ -921,7 +921,7 @@ export const patchResumePortfolio = createAsyncThunk(
       resume: data.id,
     };
     try {
-      const response = await fetch(`${path}/resume/portfolio/${id_resume}/`, {
+      const response = await fetch(`${BASE_URL}/resume/portfolio/${id_resume}/`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
@@ -944,7 +944,7 @@ export const patchResumePortfolio = createAsyncThunk(
         fileFormData.append('portfolio_file', file);
 
         const fileResponse = await fetch(
-          `${path}/resume/portfolio/${id_resume}/`,
+          `${BASE_URL}/resume/portfolio/${id_resume}/`,
           {
             method: 'PATCH',
             headers: {
@@ -980,7 +980,7 @@ export const patchResume = createAsyncThunk(
     const sendData = data;
     try {
       // First request with JSON data
-      const jsonResponse = await fetch(`${path}/resume/resume/${id_resume}/`, {
+      const jsonResponse = await fetch(`${BASE_URL}/resume/resume/${id_resume}/`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
@@ -1004,7 +1004,7 @@ export const patchResume = createAsyncThunk(
         const photoFormData = new FormData();
         photoFormData.append('photo', photo);
         const photoResponse = await fetch(
-          `${path}/resume/resume/${id_resume}/`,
+          `${BASE_URL}/resume/resume/${id_resume}/`,
           {
             method: 'PATCH',
             headers: {
@@ -1038,7 +1038,7 @@ export const patchResume = createAsyncThunk(
 //   async ({ id_resume, data }, thunkAPI) => {
 //     console.log(data, id_resume);
 //     try {
-//       const response = await fetch(`${path}/resume/resume/${id_resume}/`, {
+//       const response = await fetch(`${BASE_URL}/resume/resume/${id_resume}/`, {
 //         method: 'PATCH',
 //         headers: {
 //           'Content-Type': 'application/json',
@@ -1068,7 +1068,7 @@ export const patchResume = createAsyncThunk(
 //   'resume/patchResumeTraining',
 //   async ({ id_resume, data, file }, thunkAPI) => {
 //     try {
-//       const response = await fetch(`${path}/resume/training/${id_resume}/`, {
+//       const response = await fetch(`${BASE_URL}/resume/training/${id_resume}/`, {
 //         method: 'PATCH',
 //         headers: {
 //           'Content-Type': 'application/json',
@@ -1119,7 +1119,7 @@ export const patchResumeTraining = createAsyncThunk(
           };
     try {
       // Первый запрос для обновления данных
-      const response = await fetch(`${path}/resume/training/${id_resume}/`, {
+      const response = await fetch(`${BASE_URL}/resume/training/${id_resume}/`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
@@ -1146,7 +1146,7 @@ export const patchResumeTraining = createAsyncThunk(
         fileFormData.append('certificate', file);
 
         const fileResponse = await fetch(
-          `${path}/resume/training/${id_resume}/`, // Используем тот же URL
+          `${BASE_URL}/resume/training/${id_resume}/`, // Используем тот же URL
           {
             method: 'PATCH',
             headers: {
@@ -1186,7 +1186,7 @@ export const putResumeDetailById = createAsyncThunk(
       return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
     }
     try {
-      const response = await fetch(`${path}/resume/detail/${id_resume}/`, {
+      const response = await fetch(`${BASE_URL}/resume/detail/${id_resume}/`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -1219,7 +1219,7 @@ export const putResumeEducation = createAsyncThunk(
       return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
     }
     try {
-      const response = await fetch(`${path}/resume/education/${id_resume}/`, {
+      const response = await fetch(`${BASE_URL}/resume/education/${id_resume}/`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -1252,7 +1252,7 @@ export const putResumeExperience = createAsyncThunk(
       return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
     }
     try {
-      const response = await fetch(`${path}/resume/experience/${id_resume}/`, {
+      const response = await fetch(`${BASE_URL}/resume/experience/${id_resume}/`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -1285,7 +1285,7 @@ export const putResumeLanguage = createAsyncThunk(
       return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
     }
     try {
-      const response = await fetch(`${path}/resume/language/${id_resume}/`, {
+      const response = await fetch(`${BASE_URL}/resume/language/${id_resume}/`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -1318,7 +1318,7 @@ export const putResumePortfolio = createAsyncThunk(
       return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
     }
     try {
-      const response = await fetch(`${path}/resume/portfolio/${id_resume}/`, {
+      const response = await fetch(`${BASE_URL}/resume/portfolio/${id_resume}/`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -1351,7 +1351,7 @@ export const putResume = createAsyncThunk(
       return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
     }
     try {
-      const response = await fetch(`${path}/resume/resume/${id_resume}/`, {
+      const response = await fetch(`${BASE_URL}/resume/resume/${id_resume}/`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -1384,7 +1384,7 @@ export const putResumeTrainiing = createAsyncThunk(
       return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
     }
     try {
-      const response = await fetch(`${path}/resume/training/${id_resume}/`, {
+      const response = await fetch(`${BASE_URL}/resume/training/${id_resume}/`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -1421,7 +1421,7 @@ export const deleteResumeEducation = createAsyncThunk(
     }
     try {
       const response = await fetch(
-        `${path}/resume/education/delete/${id_education}/`,
+        `${BASE_URL}/resume/education/delete/${id_education}/`,
         {
           method: 'DELETE',
           headers: {
@@ -1455,7 +1455,7 @@ export const deleteResumeExperience = createAsyncThunk(
     }
     try {
       const response = await fetch(
-        `${path}/resume/experience/delete/${id_experience}/`,
+        `${BASE_URL}/resume/experience/delete/${id_experience}/`,
         {
           method: 'DELETE',
           headers: {
@@ -1489,7 +1489,7 @@ export const deleteResumeLanguage = createAsyncThunk(
     }
     try {
       const response = await fetch(
-        `${path}/resume/language/delete/${id_language}/`,
+        `${BASE_URL}/resume/language/delete/${id_language}/`,
         {
           method: 'DELETE',
           headers: {
@@ -1523,7 +1523,7 @@ export const deleteResumePortfolio = createAsyncThunk(
     }
     try {
       const response = await fetch(
-        `${path}/resume/portfolio/delete/${id_portfolio}/`,
+        `${BASE_URL}/resume/portfolio/delete/${id_portfolio}/`,
         {
           method: 'DELETE',
           headers: {
@@ -1557,7 +1557,7 @@ export const deleteResumeTraining = createAsyncThunk(
     }
     try {
       const response = await fetch(
-        `${path}/resume/training/delete/${id_training}/`,
+        `${BASE_URL}/resume/training/delete/${id_training}/`,
         {
           method: 'DELETE',
           headers: {
