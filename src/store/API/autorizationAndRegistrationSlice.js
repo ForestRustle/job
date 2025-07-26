@@ -1,6 +1,6 @@
-import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { useUnformateTaxNumber } from "@/hooks/useUnformateTaxNumber";
-import { path } from "./path";
+import { BASE_URL } from "./path";
 import { validateTokenSecurityBeforeSet } from "@/auth/TokenSecurity";
 
 export const postApplicantData = createAsyncThunk(
@@ -8,7 +8,7 @@ export const postApplicantData = createAsyncThunk(
 	async (applicantData, thunkAPI) => {
 		try {
 			// const response = await fetch('/api/registration/applicant/', {
-			const response = await fetch(`${path}/registration/applicant/`, {
+			const response = await fetch(`${BASE_URL}/registration/applicant/`, {
 				method: "POST",
 				headers: {
 					"Content-Type": "application/json",
@@ -39,7 +39,7 @@ export const postEmployerData = createAsyncThunk(
 		try {
 			const unformattedTaxNumber = useUnformateTaxNumber(data.tux_number);
 			console.log("DATA", data, unformattedTaxNumber);
-			const response = await fetch(`${path}/registration/employer/`, {
+			const response = await fetch(`${BASE_URL}/registration/employer/`, {
 				method: "POST",
 				headers: {
 					"Content-Type": "application/json",
@@ -74,7 +74,7 @@ export const postVerifyData = createAsyncThunk(
 	"autorizationAndRegistration/postVerifyData",
 	async (verifyData, thunkAPI) => {
 		try {
-			const response = await fetch(`${path}/registration/verify/`, {
+			const response = await fetch(`${BASE_URL}/registration/verify/`, {
 				method: "POST",
 				headers: {
 					"Content-Type": "application/json",
@@ -103,7 +103,7 @@ export const postResendEmailData = createAsyncThunk(
 	"autorizationAndRegistration/postResendEmailData",
 	async (emailData, thunkAPI) => {
 		try {
-			const response = await fetch(`${path}/resend-code/`, {
+			const response = await fetch(`${BASE_URL}/resend-code/`, {
 				method: "POST",
 				headers: {
 					"Content-Type": "application/json",
@@ -133,7 +133,7 @@ export const postAutorizationData = createAsyncThunk(
 	"autorizationAndRegistration/postAutorizationData",
 	async (autorizationData, thunkAPI) => {
 		try {
-			const response = await fetch(`${path}/login/`, {
+			const response = await fetch(`${BASE_URL}/login/`, {
 				method: "POST",
 				headers: {
 					"Content-Type": "application/json",
@@ -168,7 +168,7 @@ export const postAutorizationRefreshData = createAsyncThunk(
 	"autorizationAndRegistration/postAutorizationRefreshData",
 	async (autorizationData, thunkAPI) => {
 		try {
-			const response = await fetch(`${path}/login/refresh/`, {
+			const response = await fetch(`${BASE_URL}/login/refresh/`, {
 				method: "POST",
 				headers: {
 					"Content-Type": "application/json",

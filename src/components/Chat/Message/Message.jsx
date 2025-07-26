@@ -45,7 +45,7 @@ import {
 import { useCookie } from '@/hooks/useCookie';
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import { path } from '@/store/API/path';
+import { BASE_URL } from '@/store/API/path';
 import { useUserId } from '@/hooks/useUserId';
 import { parseText } from '@/hooks/useDivideIntoParagraphs';
 
@@ -78,10 +78,10 @@ const Message = ({ message, isOwnMessage, employer, applicant }) => {
     return decodeURIComponent(fileUrl?.split('/').pop());
   };
   const avatarApplicant = currentChat.applicant.photo
-    ? `${path}${currentChat.applicant.photo}`
+    ? `${BASE_URL}${currentChat.applicant.photo}`
     : '/images/card/avatars_def/logo_def_company1.svg';
   const avatarEmployer = currentChat.employer.logo
-    ? `${path}${currentChat.employer.logo}`
+    ? `${BASE_URL}${currentChat.employer.logo}`
     : '/images/card/avatars_def/logo_def_company2.svg';
 
   const getAvatar = () => {

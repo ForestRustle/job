@@ -5,6 +5,7 @@ import { useUserId } from '../../../hooks/useUserId';
 import { useSelector } from 'react-redux';
 import { useRouter } from 'next/navigation';
 import { useCookie } from '@/hooks/useCookie';
+import { BASE_URL } from '@/store/API/path';
 import styles from './DeleteAccountFlow.module.scss';
 
 const DeleteAccountFlow = ({ goToSupport, onCancel }) => {
@@ -43,8 +44,7 @@ const DeleteAccountFlow = ({ goToSupport, onCancel }) => {
       return;
     }
     const userType = mode === true ? 'applicant' : 'employer';
-    const baseUrl = 'https://api.test.job.akatosphere.ru';
-    const deleteUrl = `${baseUrl}/${userType}/${userId}/delete/`;
+    const deleteUrl = `${BASE_URL}/${userType}/${userId}/delete/`;
     const requestBody = {
       password: currentPassword,
       is_confirm: isConfirmed,
@@ -100,7 +100,7 @@ const DeleteAccountFlow = ({ goToSupport, onCancel }) => {
     setIsSending(true);
     setFeedbackError(null);
     try {
-      const response = await fetch('https://api.test.job.akatosphere.ru/send_feedback/', {
+      const response = await fetch(`${BASE_URL}/send_feedback/`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

@@ -11,6 +11,7 @@ import Notification from '@/components/UI/Notification/Notification';
 import ErrorSupport from '@/components/UI/ErrorSupport/ErrorSupport';
 import { useCookie } from '@/hooks/useCookie';
 import { errorFileFormat, errorFileSize } from '@/error';
+import { BASE_URL } from '@/store/API/path';
 
 const Support = () => {
   const page = useSelector((state) => state.page);
@@ -122,7 +123,7 @@ const Support = () => {
       }
 
       const response = await fetch(
-        'https://api.test.job.akatosphere.ru/support-messages/',
+        `${BASE_URL}/support-messages/`,
         {
           method: 'POST',
           headers: {
