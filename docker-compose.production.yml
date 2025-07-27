@@ -13,7 +13,7 @@ services:
     ports:
       - 9000:80
     depends_on:
-      frontend-test:
+      frontend-prod:
         condition: service_started
     networks:
       - frontend-prod-net
