@@ -29,6 +29,8 @@ jobs:
           tags: ${{ secrets.DOCKER_USERNAME }}/alpha_job_frontend:test
           cache-from: type=gha
           cache-to: type=gha,mode=max
+          build-args: |
+            NEXT_PUBLIC_API_URL=https://api.test.job.akatosphere.ru
       - name: Push prod version to DockerHub
         if: github.ref == 'refs/heads/main'
         uses: docker/build-push-action@v4
@@ -38,6 +40,9 @@ jobs:
           tags: ${{ secrets.DOCKER_USERNAME }}/alpha_job_frontend:latest
           cache-from: type=gha
           cache-to: type=gha,mode=max
+          build-args: |
+            NEXT_PUBLIC_API_URL=https://api.prod.job.akatosphere.ru
+
 
   build_nginx_and_push_to_docker_hub:
     name: Push nginx Docker image to DockerHub
