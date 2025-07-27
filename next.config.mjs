@@ -31,23 +31,17 @@
 
 // module.exports = nextConfig;
 
-// /** @type {import('next').NextConfig} */
-// const nextConfig = {
-//   async rewrites() {
-//     return [
-//       {
-//         source: '/api/:path*',
-//         destination: `${process.env.NEXT_PUBLIC_API_URL}/:path*`,
-//         basePath: false,
-//       },
-//     ];
-//   },
-// };
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  reactStrictMode: true,
-  swcMinify: true,
+  async rewrites() {
+    return [
+      {
+        source: '/api/:path*',
+        destination: `${process.env.NEXT_PUBLIC_API_URL}/:path*`,
+        basePath: false,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
