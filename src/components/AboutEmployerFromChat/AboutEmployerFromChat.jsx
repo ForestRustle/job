@@ -37,7 +37,7 @@ const AboutEmployerFromChat = () => {
       setEmployerVacancies(fetchedVacancies);
       setLoading(false);
 
-      console.log("fetchedVacancies", fetchedVacancies)
+      
     };
     fetchVacancies();
 
@@ -46,7 +46,7 @@ const AboutEmployerFromChat = () => {
 
 
 
-  console.log('employerData', employerData)
+  
 
   function declineVacancy(count) {
     if (count === 1) {
