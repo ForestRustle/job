@@ -13,6 +13,7 @@ import {
   setModeratedVacancies,
   setModeStep,
 } from "@/store/CompanyVacanciesSlice";
+import { getAllFilteredVacancies } from "@/utils/vacancyFilters";
 import ModalDelVacancy from "@/components/modals/ModalDelVacancy/ModalDelVacancy";
 import { linkHrefCreateVacancy } from "@/Links";
 import { cleanForm, deleteAllArchivedVacancies, getVacanciesListForEmployer } from "@/store/API/vacanciesSlice";
@@ -61,22 +62,12 @@ const CompanyVacancies = (isMobile) => {
   useEffect(() => {
     dispatch(setAllVacancies(vacanciesList));
 
-
-    //Фильтруем массив вакансий и сохраняем в store получившиеся массивы
-    let activeVacancies = vacanciesList.filter(
-      (item) => item.is_active === true
-    );
-    dispatch(setActiveVacancies(activeVacancies));
-
-    let archivedVacancies = vacanciesList.filter(
-      (item) => item.is_archieved === true
-    );
-    dispatch(setArchivedVacancies(archivedVacancies));
-    let moderatedVacancies = vacanciesList.filter(
-      (item) => item.is_moderated === true
-    );
-    console.log("moderatedVacancies", moderatedVacancies)
-    dispatch(setModeratedVacancies(moderatedVacancies));
+    // Используем хелпер для фильтрации
+    const filteredVacancies = getAllFilteredVacancies(vacanciesList);
+    
+    dispatch(setActiveVacancies(filteredVacancies.activeVacancies));
+    dispatch(setArchivedVacancies(filteredVacancies.archivedVacancies));
+    dispatch(setModeratedVacancies(filteredVacancies.moderatedVacancies));
     dispatch(setCurrentVacancies());
   }, [vacanciesList]);
 
