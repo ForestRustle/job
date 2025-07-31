@@ -133,13 +133,12 @@ function FormInput({
 			newValue = formattedValue;
 		}
 		if (inputName === "tux_number") {
-			const digitsOnly = newValue.replace(/\D/g, "");
 
-			setInputValue(useFormateINN(digitsOnly));
+			setInputValue(useFormateINN(newValue));
 
 			if (typeof onChange === "function") {
 				onChange({
-					target: { name: inputName, value: digitsOnly },
+					target: { name: inputName, value: inputValue },
 				});
 			}
 			return;
