@@ -462,8 +462,32 @@ const Additional = () => {
     let hasError = false;
 
     // Языки
+    // for (let i = 0; i < resumeStoreData.language.length; i++) {
+    //   const item = resumeStoreData.language[i];
+    //   const fetchData = {
+    //     language: item.language,
+    //     language_level: item.language_level,
+    //     resume: resumeStoreData.id,
+    //   };
+    //   let res;
+    //   if (item.id) {
+    //     res = await dispatch(patchResumeLanguage({ id_resume: item.id, data: fetchData }));
+    //   } else {
+    //     res = await dispatch(postResumeLanguage(fetchData));
+    //     if (res.payload && res.payload.id) {
+    //       dispatch(updateLanguage({ index: i, key: "id", value: res.payload.id }));
+    //     }
+    //   }
+    //   if (res?.error) {
+    //     hasError = true;
+    //     setRequestErrors(prev => [...prev, `language-${i}`]);
+    //   }
+    // }
     for (let i = 0; i < resumeStoreData.language.length; i++) {
       const item = resumeStoreData.language[i];
+      // Если оба поля пустые — пропускаем отправку
+      if (!item.language && !item.language_level) continue;
+
       const fetchData = {
         language: item.language,
         language_level: item.language_level,

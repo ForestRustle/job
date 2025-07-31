@@ -38,7 +38,7 @@ export default function EmployerVacancy() {
   const [loading, setLoading] = useState(true);
   const currentCardId = useSelector((state) => state.favPage.currentId);
 
-  console.log("vacancy_ids", vacancy_ids)
+  
 
   useEffect(() => {
     const fetchVacancies = async () => {
@@ -55,7 +55,7 @@ export default function EmployerVacancy() {
       setEmployerVacancies(fetchedVacancies);
       setLoading(false);
 
-      console.log("fetchedVacancies", fetchedVacancies)
+      
     };
     fetchVacancies();
 
