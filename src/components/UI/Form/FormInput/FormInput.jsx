@@ -133,14 +133,15 @@ function FormInput({
 			newValue = formattedValue;
 		}
 		if (inputName === "tux_number") {
-
-			setInputValue(useFormateINN(newValue));
+			const formattedValue = useFormateINN(newValue);
+			setInputValue(formattedValue);
 
 			if (typeof onChange === "function") {
 				onChange({
-					target: { name: inputName, value: inputValue },
+					target: { name: inputName, value: formattedValue },
 				});
 			}
+
 			return;
 		}
 

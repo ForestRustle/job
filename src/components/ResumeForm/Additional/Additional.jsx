@@ -732,7 +732,7 @@ const Additional = () => {
             <FormInput
               id={`faculty-${index}`}
               label="Факультет"
-              maxLength={50}
+              maxLength={1000}
               type="text"
               inputName={`faculty-${index}`}
               value={course.faculty}
@@ -753,7 +753,7 @@ const Additional = () => {
           <FormInput
             id={`profession-${index}`}
             label="Специальность"
-            maxLength={50}
+            maxLength={1000}
             type="text"
             inputName={`profession-${index}`}
             value={course.profession}
