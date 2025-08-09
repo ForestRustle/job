@@ -5,8 +5,8 @@ import { useEffect } from 'react';
 import FormButton from '@/components/UI/Form/FormButton/FormButton';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 import styles from './Vacancy.module.scss';
-import { regexLetterNumberSymbol } from '@/regex';
-import { errorMaxSymbols, errorMinSymbols, errorSymbol } from '@/error';
+import { errorMaxSymbols, errorMinSymbols, errorXSSDetected } from '@/error';
+import { initXSSProtection, hasXSSPatternsSync } from '@/utils/xssProtection';
 import { updateVacancyKey } from '@/store/API/vacanciesSlice';
 import {
   useDivideIntoInputText,
@@ -28,7 +28,11 @@ const Vacancy = ({ id_vacancy }) => {
       useDivideIntoInputText(vacancyData.responsibilities) || '',
     conditions: useDivideIntoInputText(vacancyData.conditions) || '',
   });
-  console.log(formData.description);
+
+  // Инициализация XSS защиты
+  useEffect(() => {
+    initXSSProtection();
+  }, []);
 
   const handleKeyDown = (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {
@@ -90,10 +94,13 @@ const Vacancy = ({ id_vacancy }) => {
           text: errorMaxSymbols(1000),
         });
       }
-      if (!regexLetterNumberSymbol.test(item.field)) {
+      //Проверка на опасные XSS-паттерны вместо ограничения символов
+      const hasDangerousContent = hasXSSPatternsSync(item.field);
+      
+      if (hasDangerousContent) {
         newErrors.push({
           id: `${item.id}`,
-          text: errorSymbol,
+          text: errorXSSDetected,
         });
       }
     });
@@ -110,7 +117,6 @@ const Vacancy = ({ id_vacancy }) => {
     }
 
     const isValid = validateForm();
-    console.log(formData.description);
 
     if (isValid) {
       dispatch(

@@ -37,6 +37,9 @@ export const errorExperienceRange = (firstCount, secondCount, field = "") => {
 	return `Введите в поле ${field} значение от ${firstCount} до ${secondCount}`;
 };
 
+export const errorXSSDetected = `Обнаружен потенциально опасный контент. Пожалуйста, удалите скрипты и HTML-теги.`;
+
+
 // import {
 //   errorEmpty,
 //   errorExperienceRange,
@@ -55,4 +58,7 @@ export const errorExperienceRange = (firstCount, secondCount, field = "") => {
 //   errorTaxNumberFormat,
 //   errorDifference,
 //   errorSymbol,
+//   errorXSSDetected,
+//   errorXSSCleaned,
+//   errorXSSBlocked,
 // } from '@/error';
