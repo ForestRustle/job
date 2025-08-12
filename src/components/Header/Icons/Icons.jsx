@@ -16,6 +16,7 @@ import BurgerMenu from '../BurgerMenu/BurgerMenu';
 import styles from './Icons.module.scss';
 import { setCurrentId } from '@/store/favPageSlice';
 import { useCookie } from '@/hooks/useCookie';
+import { useBurgerMenuClose } from '@/hooks/useBurgerMenuClose';
 
 const Icons = ({ selectedMode, isMobile = false, closeMobileMenu }) => {
   const dispatch = useDispatch();
@@ -48,27 +49,7 @@ const Icons = ({ selectedMode, isMobile = false, closeMobileMenu }) => {
   }, [pathname]);
 
   // ✅ Закрытие BurgerMenu при клике вне элемента
-  useEffect(() => {
-    const handleClickOutside = (event) => {
-      // Проверяем, что клик был не по элементам меню
-      const isBurgerMenu = event.target.closest('[data-burger-menu="true"]');
-      const isIconContainer = event.target.closest('[data-icon-container="true"]');
-      
-      if (isBurgerMenuOpen && !isBurgerMenu && !isIconContainer) {
-        dispatch(toggleIsBurgerMenuOpen(false));
-      }
-    };
-
-    // Добавляем обработчик только если меню открыто
-    if (isBurgerMenuOpen) {
-      document.addEventListener('mousedown', handleClickOutside);
-    }
-
-    // Очистка обработчика
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-    };
-  }, [isBurgerMenuOpen, dispatch]);
+  useBurgerMenuClose(isBurgerMenuOpen);
 
   const handleAccountClick = () => {
     if (isMobile) {
