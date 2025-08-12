@@ -3,37 +3,38 @@ import { useDispatch } from 'react-redux';
 import { toggleIsBurgerMenuOpen } from '@/store/headerSlice';
 
 /**
- * Хук для закрытия BurgerMenu при клике вне элемента
+ * Универсальный хук для закрытия BurgerMenu при клике вне элемента
  * @param {boolean} isBurgerMenuOpen - Открыто ли BurgerMenu
- * @param {string} burgerMenuSelector - CSS селектор для BurgerMenu
- * @param {string} accountButtonSelector - CSS селектор для кнопки аккаунта
+ * @param {React.RefObject|React.RefObject[]} refs - Ref или массив ref'ов для отслеживания
+ * @param {Function} onClose - Функция закрытия (по умолчанию использует Redux dispatch)
  */
 export const useBurgerMenuClose = (
   isBurgerMenuOpen, 
-  burgerMenuSelector = '[data-burger-menu="true"]',
-  accountButtonSelector = '[data-icon-container="true"]'
+  refs,
+  onClose = null
 ) => {
   const dispatch = useDispatch();
 
   useEffect(() => {
     const handleClickOutside = (event) => {
-      // Проверяем, что клик был не по элементам меню
-      const isBurgerMenu = event.target.closest(burgerMenuSelector);
-      const isAccountButton = event.target.closest(accountButtonSelector);
+      const refsArray = Array.isArray(refs) ? refs : [refs];
       
-      if (isBurgerMenuOpen && !isBurgerMenu && !isAccountButton) {
-        dispatch(toggleIsBurgerMenuOpen(false));
+      // Проверяем, был ли клик внутри любого из отслеживаемых элементов
+      const isClickInside = refsArray.some(ref => 
+        ref.current && ref.current.contains(event.target)
+      );
+          
+      if (isBurgerMenuOpen && !isClickInside) {
+          onClose();
       }
     };
 
-    // Добавляем обработчик только если меню открыто
     if (isBurgerMenuOpen) {
       document.addEventListener('mousedown', handleClickOutside);
     }
 
-    // Очистка обработчика
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
-  }, [isBurgerMenuOpen, dispatch, burgerMenuSelector, accountButtonSelector]);
+  }, [isBurgerMenuOpen, dispatch, refs, onClose]);
 }; 

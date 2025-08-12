@@ -10,7 +10,7 @@ import {
 import { toggleIsBurgerMenuOpen } from '@/store/headerSlice';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import BurgerMenu from '../BurgerMenu/BurgerMenu';
 import styles from './Icons.module.scss';
@@ -23,6 +23,10 @@ const Icons = ({ selectedMode, isMobile = false, closeMobileMenu }) => {
   const isBurgerMenuOpen = useSelector(
     (state) => state.header.isBurgerMenuOpen
   );
+  
+  // Ref'ы для отслеживания кликов
+  const burgerMenuRef = useRef(null);
+  const accountButtonRef = useRef(null);
   
   const hendleFavCleanId = () => {
     dispatch(setCurrentId(null));
@@ -48,8 +52,12 @@ const Icons = ({ selectedMode, isMobile = false, closeMobileMenu }) => {
     });
   }, [pathname]);
 
-  // ✅ Закрытие BurgerMenu при клике вне элемента
-  useBurgerMenuClose(isBurgerMenuOpen);
+  // Закрытие BurgerMenu при клике вне элемента
+  useBurgerMenuClose(
+    isBurgerMenuOpen, 
+    [burgerMenuRef, accountButtonRef],
+    () => dispatch(toggleIsBurgerMenuOpen(false))
+  );
 
   const handleAccountClick = () => {
     if (isMobile) {
@@ -63,7 +71,9 @@ const Icons = ({ selectedMode, isMobile = false, closeMobileMenu }) => {
     }
   };
   return (
-    <div className={styles.iconbox} >
+    <div 
+      className={`${styles.iconbox}`}
+    >
       {isMobile ? (
         // порядок для мобильной версии: Чаты - Избранное - Аккаунт 
         <>
@@ -132,7 +142,6 @@ const Icons = ({ selectedMode, isMobile = false, closeMobileMenu }) => {
 
           <div className={styles.iconWithText}>
             <button
-            data-icon-container="true"
               className={
                 activeIcon.account
                   ? `${styles.btnicon} ${styles.active}`
@@ -212,7 +221,7 @@ const Icons = ({ selectedMode, isMobile = false, closeMobileMenu }) => {
 
           <div className={styles.iconWithText}>
             <button
-            data-icon-container="true"
+              ref={accountButtonRef}
               className={
                 activeIcon.account
                   ? `${styles.btnicon} ${styles.active}`
@@ -233,7 +242,7 @@ const Icons = ({ selectedMode, isMobile = false, closeMobileMenu }) => {
           </div>
         </>
       )}
-      {isBurgerMenuOpen && <BurgerMenu />}
+      {isBurgerMenuOpen && <BurgerMenu ref={burgerMenuRef} />}
     </div>
   );
 };
