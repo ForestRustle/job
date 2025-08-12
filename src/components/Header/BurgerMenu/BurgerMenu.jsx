@@ -75,7 +75,7 @@ const BurgerMenu = () => {
   };
 
   return (
-    <ul className={styles.container}>
+    <ul className={styles.container} data-burger-menu="true">
       {currentMenuItems.map((item, index) => {
         // Находим индекс элемента массива без значения для отрисовки разделительной черты
         const intervalItem = currentMenuItems.length - 2;
