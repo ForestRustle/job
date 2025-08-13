@@ -34,7 +34,9 @@ import {
   errorMinSymbols,
   errorSymbol,
   errorUrlFormat,
+  errorXSSDetected,
 } from '@/error';
+import { initXSSProtection, hasXSSPatternsSync } from '@/utils/xssProtection';
 import {
   useDivideIntoInputText,
   useDivideIntoParagraphs,
@@ -58,6 +60,14 @@ const Additional = () => {
     'image/png',
   ];
   const birthYear = new Date(birthDate).getFullYear();
+
+  // Инициализация XSS защиты
+  useEffect(() => {
+    const initProtection = async () => {
+      await initXSSProtection();
+    };
+    initProtection();
+  }, []);
 
   const validateForm = () => {
     let newErrors = {};
@@ -144,10 +154,17 @@ const Additional = () => {
         newErrors[`portfolio-link-${index}`] = errorUrlFormat;
         isValid = false;
       }
-      if (!regexLetterNumberSymbol.test(portfolio.portfolio_description)) {
-        newErrors[`portfolio-description-${index}`] = errorSymbol;
-        isValid = false;
+      // if (!regexLetterNumberSymbol.test(portfolio.portfolio_description)) {
+      //   newErrors[`portfolio-description-${index}`] = errorSymbol;
+      //   isValid = false;
+      // }
+
+            
+      // XSS проверка для достижений
+      if (portfolio.portfolio_description && hasXSSPatternsSync(portfolio.portfolio_description)) {
+        newErrors[`portfolio-description-${index}`] = errorXSSDetected;
       }
+
       if (
         portfolio.portfolio_description &&
         portfolio.portfolio_description.length > 0 &&

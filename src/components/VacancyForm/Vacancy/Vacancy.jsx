@@ -30,10 +30,13 @@ const Vacancy = ({ id_vacancy }) => {
   });
 
   // Инициализация XSS защиты
-  useEffect(() => {
-    initXSSProtection();
-  }, []);
-
+    useEffect(() => {
+      const initProtection = async () => {
+        await initXSSProtection();
+      };
+      initProtection();
+    }, []);
+    
   const handleKeyDown = (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
