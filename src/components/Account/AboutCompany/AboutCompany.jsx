@@ -12,7 +12,6 @@ import {
 	errorMinSymbols,
 	errorPhoneFormat,
 	errorSymbol,
-	// errorTaxNumberFormat,
 	errorInnFormat,
 	errorUrlFormat,
 } from "@/error";
@@ -21,12 +20,10 @@ import {
 	regexEmail,
 	regexPhone,
 	regexProfessionEducationWork,
-	// regexTaxNum,
 	regexINN,
 	regexUrl,
 } from "@/regex";
 import {
-	getEmployerData,
 	patchEmployerData,
 	updateAccountUser,
 } from "@/store/API/accountUserSlice";
@@ -159,8 +156,12 @@ const AboutCompany = () => {
 				? errorEmpty
 				: !regexINN.test(formData.tux_number)
 					? errorInnFormat
-					: formData.tux_number.length < 12
+					: formData.tux_number.length < 10
 						? errorMinSymbols(10)
+						: formData.tux_number.length > 12
+						? errorMaxSymbols(12) 
+						: formData.tux_number.length !== 10 && formData.tux_number.length !== 12
+						? errorInnFormat
 						: "",
 			legal_address:
 				!formData.legal_address || formData.legal_address === ""
@@ -239,14 +240,7 @@ const AboutCompany = () => {
 					logo: formData.logo,
 				})
 			);
-			// if (typeof formData.logo === 'object' && formData.logo !== null) {
-			//   dispatch(
-			//     patchEmployerLogo({
-			//       user_id: useUserId('access_token'),
-			//       data: formData.logo,
-			//     })
-			//   );
-			// }
+
 			dispatch(
 				updateAccountUser({
 					user: "employer",
