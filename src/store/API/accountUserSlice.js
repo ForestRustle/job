@@ -215,7 +215,7 @@ export const patchEmployerData = createAsyncThunk(
 			console.log("Data updated:", employerData);
 
 			// Second request with logo if provided
-			if (logo) {
+			if(typeof logo !== 'string' && logo !== null) {
 				const logoFormData = new FormData();
 				logoFormData.append("logo", logo);
 
