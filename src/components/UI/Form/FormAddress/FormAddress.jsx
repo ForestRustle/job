@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import styles from './FormAddress.module.scss';
 import ErrorMessage from '../../ErrorMessage/ErrorMessage';
-import { regexLetterNumberSymbol, regexText } from '@/regex';
-import { errorEmpty, errorMaxSymbols, errorSymbol } from '@/error';
+import { regexLetterNumberinAddress, regexText } from '@/regex';
+import { errorEmpty, errorMaxSymbols, errorSymbolinAddress } from '@/error';
 
 function FormAddress({
   id,
@@ -69,8 +69,8 @@ function FormAddress({
     if (value.length > 100) {
       newErrors.push(errorMaxSymbols(100));
     }
-    if (!regexLetterNumberSymbol.test(value) || !regexText.test(value)) {
-      newErrors.push(errorSymbol);
+    if (!regexLetterNumberinAddress.test(value) || !regexText.test(value)) {
+      newErrors.push(errorSymbolinAddress);
     }
     if (value.length === 0) {
       newErrors = [errorEmpty];
