@@ -17,10 +17,11 @@ import {
 	errorMinSymbols,
 	errorSymbol,
 	errorInnFormat,
+	errorSymbolinCompanyName,
 } from "@/error";
 import {
 	regexEmail,
-	regexLetterNumberSymbol,
+	regexLetterNumberInCompanyName,
 	regexNameSurname,
 	regexText,
 } from "@/regex";
@@ -617,10 +618,10 @@ const ModalSignUp = ({ open }) => {
 						id: "company_name",
 						text: errorSymbol + ": дефис вначале или конце строки",
 					});
-				} else if (!regexLetterNumberSymbol.test(formData.company_name)) {
+				} else if (!regexLetterNumberInCompanyName.test(formData.company_name)) {
 					newErrors.push({
 						id: "company_name",
-						text: errorSymbol,
+						text: errorSymbolinCompanyName,
 					});
 				} else if (formData.company_name.length > 100) {
 					newErrors.push({

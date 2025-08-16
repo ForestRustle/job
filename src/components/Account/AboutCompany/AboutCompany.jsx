@@ -14,12 +14,13 @@ import {
 	errorSymbol,
 	errorInnFormat,
 	errorUrlFormat,
+	errorSymbolinCompanyName
 } from "@/error";
 import { useUserId } from "@/hooks/useUserId";
 import {
 	regexEmail,
 	regexPhone,
-	regexProfessionEducationWork,
+	regexLetterNumberInCompanyName,
 	regexINN,
 	regexUrl,
 } from "@/regex";
@@ -144,8 +145,8 @@ const AboutCompany = () => {
 		const newErrors = {
 			company_name: !formData.company_name
 				? errorEmpty
-				: !regexProfessionEducationWork.test(formData.company_name)
-					? errorSymbol
+				: !regexLetterNumberInCompanyName.test(formData.company_name)
+					? errorSymbolinCompanyName
 					: formData.company_name.startsWith("-") ||
 						formData.company_name.endsWith("-")
 						? errorSymbol + ": дефис в начале или конце"
