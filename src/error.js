@@ -8,6 +8,8 @@ export const errorMaxSymbols = (amount) => {
 	return `Введите не более ${amount} символов`;
 };
 export const errorSymbol = `Вы ввели недопустимый символ`;
+export const errorSymbolinAddress = `Допустимые символы в адресе - . , № " ( ) /`;
+export const errorSymbolinCompanyName = `Допустимые символы в названии компании ' " & + = > < * # % $ ( ) [ ] { } / ! ? @ ~ | - _ `;
 export const errorFileFormat = `Файл данного формата не поддерживается`;
 
 export const errorFileSize = (amount) => {
@@ -37,6 +39,9 @@ export const errorExperienceRange = (firstCount, secondCount, field = "") => {
 	return `Введите в поле ${field} значение от ${firstCount} до ${secondCount}`;
 };
 
+export const errorXSSDetected = `Обнаружен потенциально опасный контент. Пожалуйста, удалите скрипты и HTML-теги.`;
+
+
 // import {
 //   errorEmpty,
 //   errorExperienceRange,
@@ -55,4 +60,7 @@ export const errorExperienceRange = (firstCount, secondCount, field = "") => {
 //   errorTaxNumberFormat,
 //   errorDifference,
 //   errorSymbol,
+//   errorXSSDetected,
+//   errorXSSCleaned,
+//   errorXSSBlocked,
 // } from '@/error';

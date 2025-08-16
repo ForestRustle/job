@@ -12,21 +12,19 @@ import {
 	errorMinSymbols,
 	errorPhoneFormat,
 	errorSymbol,
-	// errorTaxNumberFormat,
 	errorInnFormat,
 	errorUrlFormat,
+	errorSymbolinCompanyName
 } from "@/error";
 import { useUserId } from "@/hooks/useUserId";
 import {
 	regexEmail,
 	regexPhone,
-	regexProfessionEducationWork,
-	// regexTaxNum,
+	regexLetterNumberInCompanyName,
 	regexINN,
 	regexUrl,
 } from "@/regex";
 import {
-	getEmployerData,
 	patchEmployerData,
 	updateAccountUser,
 } from "@/store/API/accountUserSlice";
@@ -147,8 +145,8 @@ const AboutCompany = () => {
 		const newErrors = {
 			company_name: !formData.company_name
 				? errorEmpty
-				: !regexProfessionEducationWork.test(formData.company_name)
-					? errorSymbol
+				: !regexLetterNumberInCompanyName.test(formData.company_name)
+					? errorSymbolinCompanyName
 					: formData.company_name.startsWith("-") ||
 						formData.company_name.endsWith("-")
 						? errorSymbol + ": дефис в начале или конце"
@@ -159,8 +157,12 @@ const AboutCompany = () => {
 				? errorEmpty
 				: !regexINN.test(formData.tux_number)
 					? errorInnFormat
-					: formData.tux_number.length < 12
+					: formData.tux_number.length < 10
 						? errorMinSymbols(10)
+						: formData.tux_number.length > 12
+						? errorMaxSymbols(12) 
+						: formData.tux_number.length !== 10 && formData.tux_number.length !== 12
+						? errorInnFormat
 						: "",
 			legal_address:
 				!formData.legal_address || formData.legal_address === ""
@@ -239,14 +241,7 @@ const AboutCompany = () => {
 					logo: formData.logo,
 				})
 			);
-			// if (typeof formData.logo === 'object' && formData.logo !== null) {
-			//   dispatch(
-			//     patchEmployerLogo({
-			//       user_id: useUserId('access_token'),
-			//       data: formData.logo,
-			//     })
-			//   );
-			// }
+
 			dispatch(
 				updateAccountUser({
 					user: "employer",

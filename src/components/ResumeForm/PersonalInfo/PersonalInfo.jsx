@@ -1,13 +1,12 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import FormButton from '@/components/UI/Form/FormButton/FormButton';
 import { useDispatch, useSelector } from 'react-redux';
-import { updatePage6 } from '@/store/resumeDataSlice';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 import styles from './PersonalInfo.module.scss';
-import { regexLetterNumberSymbol } from '@/regex';
-import { errorMaxSymbols, errorMinSymbols, errorSymbol } from '@/error';
-import { postApplicantResume } from '@/store/API/resumeApiSlice';
+import { errorMaxSymbols, errorMinSymbols } from '@/error';
+import { initXSSProtection, hasXSSPatternsSync } from '@/utils/xssProtection';
 import { patchResume, updateResumeKey } from '@/store/API/resumeSlice';
+import { errorXSSDetected } from '@/error';
 import {
   useDivideIntoInputText,
   useDivideIntoParagraphs,
@@ -27,6 +26,15 @@ const PersonalInfo = ({ about }) => {
 
   const [errors, setErrors] = useState([]);
 
+
+  // Инициализация XSS защиты
+  useEffect(() => {
+    const initProtection = async () => {
+      await initXSSProtection();
+    };
+    initProtection();
+  }, []);
+
   const handleInputChange = useCallback((e) => {
     const name = e.target.name;
     let value = e.target.value;
@@ -42,12 +50,14 @@ const PersonalInfo = ({ about }) => {
 
     const newErrors = [];
 
-    if (!regexLetterNumberSymbol.test(value)) {
-      newErrors.push({
-        id: 'about',
-        text: errorSymbol,
-      });
-    }
+        // XSS проверка для достижений
+        if (hasXSSPatternsSync(value)) {
+          console.log('XSS detected');
+          newErrors.push({
+            id: `about`,
+            text: errorXSSDetected,
+          });
+        }  
 
     if (value.length > 0 && value.length < 50) {
       newErrors.push({
@@ -72,42 +82,8 @@ const PersonalInfo = ({ about }) => {
       : '';
   };
 
-  // const handleNext = () => {
-  //   if (errors.length === 0) {
-  //     dispatch(
-  //       updateResumeKey({ key: 'about_self', data: formData.about_self })
-  //     );
-  //     dispatch(
-  //       patchResume({
-  //         id_resume: formData.id,
-  //         data: { about_self: useDivideIntoParagraphs(formData.about_self) },
-  //       })
-  //     );
-  //     return true;
-  //   }
-  //   return false;
-  // };
-
   const [requestError, setRequestError] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-
-  // const handleNext = async () => {
-  //   if (errors.length === 0) {
-  //     await dispatch(
-  //       updateResumeKey({ key: 'about_self', data: formData.about_self })
-  //     );
-  //     await dispatch(
-  //       patchResume({
-  //         id_resume: formData.id,
-  //         data: { about_self: useDivideIntoParagraphs(formData.about_self) },
-  //       })
-  //     );
-  //     return true;
-  //   }
-  //   return false;
-  // };
-
 
   const handleNext = async () => {
     setIsSubmitting(true);

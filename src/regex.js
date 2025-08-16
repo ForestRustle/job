@@ -1,3 +1,4 @@
+
 // для проверки на текст
 export const regexText = /[A-Za-zА-Яа-яЁё]/;
 export const regexUrlSecond =
@@ -24,7 +25,15 @@ export const regexPhone = /^\+7 \((?!000)\d{3}\) \d{3} \d{2} \d{2}$/;
 export const regexSalary = /^\d+$/;
 export const regexProfessionEducationWork =
 	/^[A-Za-zА-Яа-яЁё0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?«»–—]*$/;
-export const regexLetterNumberSymbol =
-	/^[A-Za-zА-Яа-яЁё0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?–—]*$/;
+	export const regexLetterNumberSymbol =
+	/^[A-Za-zА-Яа-яЁё0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?–—\/№]*$/;
+
+	export const regexLetterNumberinAddress = /^[A-Za-zА-Яа-яЁё0-9\s-.,№"()/]+$/;
+
+	export const regexLetterNumberInCompanyName = /^[A-Za-zА-Яа-яЁё0-9\s'"&+\-=><*#%$()\[\]{}\/!?@~|_\-]+$/u;
+
+
+
 
 //export const regexLetterNumberSymbol = /^[A-Za-zА-Яа-яЁё0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?«»–—]*$/; изначально были «»
+

@@ -9,7 +9,8 @@ import { useState, useEffect, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import styles from './Experience.module.scss';
 import { regexLetterNumberSymbol, regexText } from '@/regex';
-import { errorMaxSymbols, errorMinSymbols, errorSymbol } from '@/error';
+import { errorMaxSymbols, errorMinSymbols, errorSymbol, errorXSSDetected } from '@/error';
+import { initXSSProtection, hasXSSPatternsSync } from '@/utils/xssProtection';
 import {
   addExperience,
   deleteExperience,
@@ -75,22 +76,13 @@ const Experience = () => {
     resumeStoreData.no_experience ? setDisabled(true) : setDisabled(false);
   }, []);
 
-  // useEffect(() => {
-  //   setFormData((prevFormData) => ({
-  //     ...prevFormData,
-  //     experience: resumeStoreData.experience,
-  //   }));
-  // }, [resumeStoreData.experience.length]);
-
-  // useEffect(() => {
-  //   if (Array.isArray(resumeStoreData.experience)) {
-  //     setFormData((prevFormData) => ({
-  //       ...prevFormData,
-  //       experience: resumeStoreData.experience,
-  //     }));
-  //   }
-  // }, [resumeStoreData.experience]);
-
+  // Инициализация XSS защиты
+  useEffect(() => {
+    const initProtection = async () => {
+      await initXSSProtection()
+    };
+    initProtection();
+  }, []);
 
   const [checkboxValue, setCheckboxValue] = useState({
     no_experience: resumeStoreData.no_experience === true ? ['Без опыта'] : [],
@@ -208,6 +200,7 @@ const Experience = () => {
           text: '',
         });
       }
+  
       if (
         workPeriod.company_name &&
         (workPeriod.company_name.startsWith('-') ||
@@ -244,6 +237,7 @@ const Experience = () => {
           text: '',
         });
       }
+      
       if (
         workPeriod.profession &&
         (!regexLetterNumberSymbol.test(workPeriod.profession) ||
@@ -267,6 +261,15 @@ const Experience = () => {
           // text: 'Введите не менее 50 символов',
         });
       }
+      
+      // XSS проверка для обязанностей
+      if (workPeriod.responsibility && hasXSSPatternsSync(workPeriod.responsibility)) {
+        newErrors.push({
+          id: `responsibility_${index}`,
+          text: errorXSSDetected,
+        });
+      }
+      
       if (
         workPeriod.responsibility &&
         workPeriod.responsibility.length > 1000
@@ -274,89 +277,36 @@ const Experience = () => {
         newErrors.push({
           id: `responsibility_${index}`,
           text: errorMaxSymbols(1000),
-          // text: 'Введите не более 1000 символов',
         });
       }
-      if (
-        workPeriod.responsibility &&
-        (!regexLetterNumberSymbol.test(workPeriod.responsibility) ||
-          !regexText.test(workPeriod.responsibility))
-      ) {
-        newErrors.push({
-          id: `responsibility_${index}`,
-          text: errorSymbol,
-          // text: 'Некорректное значение в поле',
-        });
-      }
+
       if (workPeriod.achievements && workPeriod.achievements.length < 50) {
         newErrors.push({
           id: `achievements_${index}`,
           text: errorMinSymbols(50),
-          // text: 'Введите не менее 50 символов',
         });
       }
+      
+      // XSS проверка для достижений
+      if (workPeriod.achievements && hasXSSPatternsSync(workPeriod.achievements)) {
+        newErrors.push({
+          id: `achievements_${index}`,
+          text: errorXSSDetected,
+        });
+      }
+      
       if (workPeriod.achievements && workPeriod.achievements.length > 1000) {
         newErrors.push({
           id: `achievements_${index}`,
           text: errorMaxSymbols(1000),
-          // text: 'Введите не более 1000 символов',
         });
       }
-      if (
-        workPeriod.achievements &&
-        (!regexLetterNumberSymbol.test(workPeriod.achievements) ||
-          !regexText.test(workPeriod.achievements))
-      ) {
-        newErrors.push({
-          id: `achievements_${index}`,
-          text: errorSymbol,
-          // text: 'Некорректное значение в поле',
-        });
-      }
+  
     });
 
     setErrors(newErrors);
     return newErrors.length === 0;
   };
-
-  // const handleNext = () => {
-  //   const isValid = validateForm();
-  //   if (!isValid) return false;
-
-  //   formData.experience.forEach((item) => {
-  //     const alreadyExists = resumeStoreData.experience.some(e =>
-  //       e.company_name === item.company_name &&
-  //       e.profession === item.profession &&
-  //       e.start_month === item.start_month &&
-  //       e.start_year === item.start_year &&
-  //       e.responsibility === useDivideIntoParagraphs(item.responsibility) &&
-  //       e.achievements === useDivideIntoParagraphs(item.achievements)
-  //     );
-  //     const fetchData = {
-  //       responsibility: useDivideIntoParagraphs(item.responsibility),
-  //       achievements: useDivideIntoParagraphs(item.achievements),
-  //       start_month: item.start_month,
-  //       start_year: item.start_year,
-  //       end_month: item.end_month,
-  //       end_year: item.end_year,
-  //       to_date: item.to_date,
-  //       company_name: item.company_name,
-  //       profession: item.profession,
-  //       resume: formData.id,
-  //     };
-
-  //     if (item.id) {
-  //       dispatch(patchResumeExperience({ id_resume: item.id, data: fetchData }));
-  //     } else {
-  //       // dispatch(postResumeExperience(fetchData));
-  //       if (!item.id && !alreadyExists) {
-  //         dispatch(postResumeExperience(fetchData));
-  //       }
-  //     }
-  //   });
-
-  //   return true;
-  // };
 
   const [requestErrors, setRequestErrors] = useState([]);
   const [isSubmitting, setIsSubmitting] = useState(false);

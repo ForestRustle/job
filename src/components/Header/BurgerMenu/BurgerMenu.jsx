@@ -12,12 +12,13 @@ import Cookies from 'js-cookie';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useDispatch } from 'react-redux';
+import { forwardRef } from 'react';
 import styles from './BurgerMenu.module.scss';
 import { switchToFalseKeys } from '@/store/API/autorizationAndRegistrationSlice';
 import { useRemoveAllCookies } from '@/hooks/useRemoveAllCookie';
 import { cleanAccountUser } from '@/store/API/accountUserSlice';
 
-const BurgerMenu = () => {
+const BurgerMenu = forwardRef((props, ref) => {
   const pathname = usePathname();
   const dispatch = useDispatch();
   const router = useRouter();
@@ -75,7 +76,7 @@ const BurgerMenu = () => {
   };
 
   return (
-    <ul className={styles.container}>
+    <ul className={styles.container} ref={ref}>
       {currentMenuItems.map((item, index) => {
         // Находим индекс элемента массива без значения для отрисовки разделительной черты
         const intervalItem = currentMenuItems.length - 2;
@@ -107,6 +108,6 @@ const BurgerMenu = () => {
       })}
     </ul>
   );
-};
+});
 
 export default BurgerMenu;

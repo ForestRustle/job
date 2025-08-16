@@ -7,6 +7,7 @@ import {
 	errorMinSymbols,
 	errorPhoneFormat,
 	errorSymbol,
+	errorSymbolinCompanyName,
 	// errorTaxNumberFormat,
 	errorInnFormat,
 	errorUrlFormat,
@@ -16,6 +17,7 @@ import {
 	regexEmail,
 	regexPhone,
 	regexProfessionEducationWork,
+	regexLetterNumberInCompanyName,
 	// regexTaxNum,
 	regexINN,
 	regexUrl,
@@ -49,19 +51,6 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
 		dispatch(getEmployerData(useUserId("access_token")));
 	}, [dispatch]);
 
-	// const [formData, setFormData] = useState({
-	//   company_name: accountUserData.company_name || null,
-	//   tux_number: accountUserData.tux_number || null,
-	//   logo: accountUserData.logo || null,
-	//   legal_address: accountUserData.legal_address || null,
-	//   url: accountUserData.url || null,
-	//   description: accountUserData.description || '',
-	//   user: {
-	//     email: accountUserData.user.email || null,
-	//     phone: accountUserData.user.phone || null,
-	//   },
-	// });
-
 	const [formData, setFormData] = useState({
 		company_name: accountUserData.company_name || "",
 		tux_number: accountUserData.tux_number || "",
@@ -74,23 +63,6 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
 			phone: accountUserData.user.phone || "",
 		},
 	});
-
-	// useEffect(() => {
-	//   if (accountUserData || formData.user.email === '') {
-	//     setFormData({
-	//       company_name: accountUserData.company_name,
-	//       tux_number: accountUserData.tux_number,
-	//       logo: accountUserData.logo,
-	//       legal_address: accountUserData.legal_address,
-	//       url: accountUserData.url,
-	//       description: accountUserData.description,
-	//       user: {
-	//         email: accountUserData.user.email,
-	//         phone: accountUserData.user.phone,
-	//       },
-	//     });
-	//   }
-	// }, [accountUserData, formData.user.email]);
 
 	useEffect(() => {
 		if (accountUserData && accountUserData.user) {
@@ -131,7 +103,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
 			[name]: "",
 		}));
 
-		if (name === "companyName") {
+		if (name === "company_name") {
 			let updatedValue = value
 				.replace(/\s{2,}/g, "  ")
 				.replace(/^\s+|\s+$/g, " ");
@@ -139,6 +111,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
 				value = updatedValue[0].toUpperCase() + updatedValue.slice(1);
 			}
 		}
+
 		if (name === "email") {
 			value = value.trim();
 		}
@@ -182,12 +155,14 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
 		const newErrors = {
 			company_name: !formData.company_name
 				? errorEmpty
-				: !regexProfessionEducationWork.test(formData.company_name)
-					? errorSymbol
+				: !regexLetterNumberInCompanyName.test(formData.company_name)
+					? errorSymbolinCompanyName
 					: formData.company_name.startsWith("-") ||
 						  formData.company_name.endsWith("-")
 						? errorSymbol + ": дефис в начале или конце"
-						: formData.company_name.length > 100
+						: formData.company_name.length < 2
+							? errorMinSymbols(2)
+							: formData.company_name.length > 100
 							? errorMaxSymbols(100)
 							: "",
 			tux_number: !formData.tux_number
@@ -249,37 +224,6 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
 		return Object.values(newErrors).some((error) => error !== "");
 	};
 
-	// const handleFormSubmit = (e) => {
-	//   e.preventDefault();
-	//   setShowErrors(true);
-	//   if (validateForm()) {
-	//     return;
-	//   } else {
-	//     dispatch(
-	//       patchEmployerData({
-	//         user_id: useUserId('access_token'),
-	//         data: formData,
-	//         logo: formData.logo,
-	//       })
-	//     );
-	//     // if (typeof formData.logo === 'object') {
-	//     //   dispatch(
-	//     //     patchEmployerLogo({
-	//     //       user_id: useUserId('access_token'),
-	//     //       data: formData.logo,
-	//     //     })
-	//     //   );
-	//     // }
-	//     dispatch(
-	//       updateAccountUser({
-	//         user: 'employer',
-	//         data: formData,
-	//       })
-	//     );
-	//   }
-
-	//   handleNext();
-	// };
 
 	const handleFormSubmit = (e) => {
 		e.preventDefault();
