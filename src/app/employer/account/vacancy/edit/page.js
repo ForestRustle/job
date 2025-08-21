@@ -5,15 +5,26 @@ import { linkHrefAccountVacancy, linkHrefEmployerAccount } from '@/Links';
 import VacancyForm from '@/components/VacancyForm/VacancyForm';
 import Link from 'next/link';
 import { useDispatch, useSelector } from 'react-redux';
+import { useEffect } from 'react';
 
 import styles from './page.module.scss';
 import BackButton from '@/components/UI/BackButton/BackButton';
 import LoadingSpinner from '@/components/UI/LoadingSpinner/LoadingSpinner';
+import { setFirstPageForm } from '@/store/pageSlice';
+import { setStep } from '@/store/progressSlice';
 
 const EditVacancyPage = () => {
-
+  const dispatch = useDispatch();
   const openPublish = useSelector((state) => state.form.openPublish);
   const isLoading = useSelector((state) => state.vacancies.isLoading);
+
+  // Сброс состояний при размонтировании компонента
+  useEffect(() => {
+    return () => {
+      dispatch(setFirstPageForm()); // Сбрасываем page в 0
+      dispatch(setStep(0)); // Сбрасываем currentStep в 0
+    };
+  }, [dispatch]);
 
   return (
     <main className={styles.main}>
