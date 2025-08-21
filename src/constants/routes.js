@@ -32,7 +32,11 @@ export const isVacancyRoute = (pathname) => {
   return Boolean(pathname.includes(EMPLOYER_ROUTES.ACCOUNT_VACANCY));
 };
 
-export const isCreateVacancyRoute = (pathname) => {
+export const isVacancyEditMode = (pathname) => {
+  return Boolean(pathname.includes(EMPLOYER_ROUTES.ACCOUNT_VACANCY_EDIT));
+};
+
+export const isVacancyCreateRoute = (pathname) => {
   return Boolean(pathname.includes(EMPLOYER_ROUTES.CREATE_VACANCY));
 };
 
