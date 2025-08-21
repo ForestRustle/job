@@ -22,9 +22,9 @@ const WorkPlaceItem = ({
 }) => {
   
   const dispatch = useDispatch();
-  const [disabledTime, setDisabledTime] = useState(false);
   const resumeStoreData = useSelector((state) => state.resume.resume);
   const experienceItem = resumeStoreData.experience[count] || {};
+  const [disabledTime, setDisabledTime] = useState(experienceItem.to_date? true : false);
   const [expirienceData, setExpirienceData] = useState({
     id: experienceItem.id,
     responsibility: experienceItem.responsibility,
@@ -41,25 +41,41 @@ const WorkPlaceItem = ({
 
 
   const [checkboxValue, setCheckboxValue] = useState({
-    no_experience:
-      expirienceData.to_date === true ? ['по настоящее время'] : [],
+    to_date: expirienceData.to_date === true ? ['по настоящее время'] : [],
   });
+
+  
+  useEffect(() => {
+    setCheckboxValue({
+      to_date:
+      experienceItem.to_date === true ? ['по настоящее время'] : [],
+    });
+  }, [experienceItem.to_date]);
+
   const handleDisabledTime = (e) => {
     const isChecked = e.target.checked;
     setDisabledTime(isChecked);
     const value = e.target.checked ? ['по настоящее время'] : [];
+    
     setExpirienceData((prev) => {
       return {
         ...prev,
         to_date: isChecked,
+        // Сбрасываем даты окончания если "по настоящее время" отмечено
+        ...(isChecked && {
+          end_month: null,
+          end_year: null,
+        }),
       };
     });
+    
     setCheckboxValue((prev) => {
       return {
         ...prev,
         to_date: value,
       };
     });
+    
     dispatch(
       updateExperience({
         index: count,
@@ -67,6 +83,24 @@ const WorkPlaceItem = ({
         value: isChecked,
       })
     );
+    
+    // Обновляем даты окончания в Redux если "по настоящее время" отмечено
+    if (isChecked) {
+      dispatch(
+        updateExperience({
+          index: count,
+          key: 'end_month',
+          value: null,
+        })
+      );
+      dispatch(
+        updateExperience({
+          index: count,
+          key: 'end_year',
+          value: null,
+        })
+      );
+    }
   };
 
   

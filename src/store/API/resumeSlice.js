@@ -1683,8 +1683,8 @@ const resumeSlice = createSlice({
     },
     updateResume: (state, action) => {
       const { key, data } = action.payload;
-      if (state[`${key}`] !== undefined) {
-        state[`${key}`] = data;
+      if (state.resume[`${key}`] !== undefined) {
+        state.resume[`${key}`] = data;
       }
     },
     resetResume(state) {
@@ -1797,13 +1797,13 @@ const resumeSlice = createSlice({
     },
     updateExperience(state, action) {
       const { index, key, value } = action.payload;
-      if (!Array.isArray(state.resume.experience)) {
-        state.resume.experience = [];
+      if (state.resume.experience && 
+          state.resume.experience[index]) {
+        state.resume.experience[index] = {
+          ...state.resume.experience[index],
+          [key]: value
+        };
       }
-      if (!state.resume.experience[index]) {
-        state.resume.experience[index] = {};
-      }
-      state.resume.experience[index][key] = value;
     },
     setExperience(state, action) {
       state.resume.experience = action.payload;
