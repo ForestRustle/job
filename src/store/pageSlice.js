@@ -13,10 +13,13 @@ export const pageSlice = createSlice({
     setFirstPageForm: (state) => {
       return (state = 0);
     },
+    setPage: (state, action) => {
+      return action.payload;
+    },
   },
 });
 
-export const { turnPageBack, turnPageNext, setFirstPageForm } =
+export const { turnPageBack, turnPageNext, setFirstPageForm, setPage } =
   pageSlice.actions;
 
 export default pageSlice.reducer;

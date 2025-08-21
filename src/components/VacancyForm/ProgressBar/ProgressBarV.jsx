@@ -1,15 +1,38 @@
 import React, { useEffect } from 'react';
-import { useSelector } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
+import { usePathname } from 'next/navigation';
+import { setStep } from '@/store/progressSlice';
+import { setPage } from '@/store/pageSlice';
+import { isVacancyEditMode } from '@/constants/routes';
 import styles from './ProgressBarV.module.scss';
 
 const ProgressBar = () => {
+  const dispatch = useDispatch();
+  const pathname = usePathname();
   const { currentStep } = useSelector((state) => state.progress);
+
+  // Проверяем, находимся ли мы в режиме редактирования
+  const isEditMode = isVacancyEditMode(pathname);
 
   const steps = [
     { title: 'Основная информация', subtitle: 'Кого и где Вы ищете' },
     { title: 'Вакансия', subtitle: 'Опишите требования и обязанности' },
     { title: 'Дополнительно', subtitle: 'Добавьте образование и языки' },
   ];
+
+  // Вспомогательная функция для определения CSS класса текста шага
+  const getStepTextClass = (stepIndex, currentStep) => {
+    const isStepCompleted = stepIndex <= currentStep;
+    return isStepCompleted ? styles.completedText : styles.notCompletedText;
+  };
+
+  // Обработчик клика по шагу (только в режиме редактирования)
+  const handleStepClick = (stepIndex) => {
+    if (isEditMode) {
+      dispatch(setStep(stepIndex));
+      dispatch(setPage(stepIndex));
+    }
+  };
   return (
     <div className={styles.container}>
       <div className={styles.progressBar}>
@@ -18,51 +41,63 @@ const ProgressBar = () => {
           className={styles.progressFill}
           style={{ height: `${(currentStep / (steps.length - 1)) * 72}%` }}
         ></div>
-        {steps.map((step, index) => (
-          <div
-            key={index}
-            className={`${styles.step} ${
-              index <= currentStep ? styles.completed : ''
-            } ${index === currentStep ? styles.active : ''} ${
-              index !== currentStep && styles.none
-            }`}
-          >
+        {steps.map((step, index) => {
+          // Определяем состояние шага
+          const isStepCompleted = index <= currentStep;
+          const isStepActive = index === currentStep;
+          const isStepHidden = index !== currentStep; // для мобильной версии
+          
+          // Формируем CSS классы
+          const stepClasses = [
+            styles.step,
+            isStepCompleted && styles.completed,
+            isStepActive && styles.active,
+            isStepHidden && styles.none,
+            isEditMode && styles.clickable
+          ].filter(Boolean).join(' ');
+
+          return (
+            <div
+              key={index}
+              className={stepClasses}
+              onClick={() => handleStepClick(index)}
+            >
             <div className={styles.stepMarker}></div>
+            {/* Мобильный прогресс бар (горизонтальные линии) */}
             <div className={styles.stepMobileProgress}>
-              {[0, 1, 2].map((item, index) => (
-                <div
-                  key={index}
-                  className={`${styles.line} ${
-                    item <= currentStep ? styles.completedStep : ''
-                  } `}
-                ></div>
-              ))}
+              {steps.map((_, progressIndex) => {
+                const isProgressCompleted = progressIndex <= currentStep;
+                const progressLineClass = `${styles.line} ${
+                  isProgressCompleted ? styles.completedStep : ''
+                }`;
+                
+                return (
+                  <div
+                    key={progressIndex}
+                    className={progressLineClass}
+                  />
+                );
+              })}
             </div>
+
+            {/* Контент шага (заголовок и описание) */}
             <div className={styles.stepContent}>
-              <h3
-                className={`${
-                  index <= currentStep
-                    ? styles.completedText
-                    : styles.notCompletedText
-                }`}
-              >
+              {/* Заголовок шага */}
+              <h3 className={getStepTextClass(index, currentStep)}>
                 <span className={styles.numOfStep}>
                   {index + 1} из {steps.length}
                 </span>{' '}
                 {step.title}
               </h3>
-              <p
-                className={`${
-                  index <= currentStep
-                    ? styles.completedText
-                    : styles.notCompletedText
-                }`}
-              >
+              
+              {/* Описание шага */}
+              <p className={getStepTextClass(index, currentStep)}>
                 {step.subtitle}
               </p>
             </div>
           </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );
