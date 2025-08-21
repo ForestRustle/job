@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import styles from './ProgressBarV.module.scss';
 
@@ -10,7 +10,6 @@ const ProgressBar = () => {
     { title: 'Вакансия', subtitle: 'Опишите требования и обязанности' },
     { title: 'Дополнительно', subtitle: 'Добавьте образование и языки' },
   ];
-
   return (
     <div className={styles.container}>
       <div className={styles.progressBar}>

@@ -3,6 +3,7 @@ import styles from './Additional.module.scss';
 import FormButton from '@/components/UI/Form/FormButton/FormButton';
 import FormLanguages from '@/components/UI/Form/FormLanguages/FormLanguages';
 import FormRadio from '@/components/UI/Form/FormRadio/FormRadio';
+import { setFirstPageForm } from '@/store/pageSlice';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {
@@ -20,9 +21,7 @@ const Additional = () => {
   const userData = useSelector((state) => {
     return state.accountUser.employer;
   });
-  // useEffect(() => {
-  //   dispatch(getVacancyForEmployer(id_vacancy));
-  // }, [dispatch]);
+
   const vacancyData = useSelector((state) => state.vacancies.vacancy);
   const [formData, setFormData] = useState({
     id: vacancyData.id || null,
@@ -100,8 +99,10 @@ const Additional = () => {
       dispatch(updateVacancyKey({ key: 'language', data: formData.language }));
       if (vacancyData.id && userData.vacancy_ids.includes(vacancyData.id)) {
         dispatch(patchVacancy({ id: vacancyData.id, data: postData }));
+        dispatch(setFirstPageForm());
+        dispatch(setStep(0));
         router.push(linkHrefEmployerAccount);
-        dispatch(setStep(1));
+    
       } else {
         dispatch(postVacancy(postData));
       }

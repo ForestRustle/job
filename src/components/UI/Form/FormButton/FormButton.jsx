@@ -9,25 +9,19 @@ import ModalPublishVacancy from '@/components/modals/ModalPublish/ModalPublishVa
 import { usePathname } from 'next/navigation';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 import { openPublishModal } from '@/store/formSlice';
+import { isVacancyRoute } from '@/constants/routes';
 
 const FormButton = ({ themeBack, onClickNext, onClickBack }) => {
   const dispatch = useDispatch();
   const pathname = usePathname();
   const { currentStep, totalSteps } = useSelector((state) => state.progress);
   // Определяем, находимся ли мы на странице создания вакансии
-  const isVacansyStep = Boolean(pathname.includes('createVacancy'));
+  const isVacansyStep = isVacancyRoute(pathname);
   // Меняем значение последнего шага в зависивости от страницы
   const lastStep = isVacansyStep ? totalSteps - 4 : totalSteps - 1;
   const { isMobile } = useResponsiveLayout();
   const [isModalOpen, setIsModalOpen] = useState(false); // Состояние для управления видимостью модального окна
 
-  // const handleNext = () => {
-  //   const canProceed = onClickNext();
-  //   if (canProceed) {
-  //     dispatch(nextStep());
-  //     dispatch(turnPageNext());
-  //   }
-  // };
   const handleNext = async () => {
     const canProceed = await onClickNext(); // Ждём handleNext из шага
     if (canProceed) {
@@ -43,22 +37,7 @@ const FormButton = ({ themeBack, onClickNext, onClickBack }) => {
       dispatch(turnPageBack());
     }
   };
-
-  // const handlePublish = () => {
-  //   const canProceed = onClickNext();
-  //   if (canProceed) {
-  //     // console.log(canProceed, isVacansyStep);
-  //     dispatch(publishForm());
-
-  //     if (isMobile) {
-  //       dispatch(openPublishModal());
-  //     } else {
-  //       setIsModalOpen(true);
-  //     }
-  //   }
-  // };
-
-    
+   
   const handlePublish = async () => {
     const canProceed = await onClickNext();
     if (canProceed) {

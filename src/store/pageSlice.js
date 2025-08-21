@@ -1,5 +1,4 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { setPage } from './pageSliceAccount';
 
 export const pageSlice = createSlice({
   name: 'page',

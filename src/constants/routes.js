@@ -1,0 +1,45 @@
+// Константы маршрутов для проверки pathname и навигации
+
+// Маршруты аккаунта работодателя
+export const EMPLOYER_ROUTES = {
+  ACCOUNT_VACANCY: 'account/vacancy',
+  ACCOUNT_VACANCY_EDIT: 'account/vacancy/edit',
+  CREATE_VACANCY: 'createVacancy',
+  ACCOUNT: 'account',
+  CHAT: 'chat',
+};
+
+// Маршруты аккаунта соискателя
+export const APPLICANT_ROUTES = {
+  ACCOUNT: 'account',
+  CREATE_RESUME: 'createResume',
+  FAVORITES: 'favorites',
+  CHAT: 'chat',
+};
+
+// Общие маршруты
+export const COMMON_ROUTES = {
+  VACANCIES: 'vacancies',
+  RESUMES: 'resumes',
+  VACANCIES_FILTER: 'vacancies/filter',
+  RESUMES_FILTER: 'resumes/filter',
+  ABOUT_COMPANY: 'aboutCompany',
+  ABOUT_COMPANY_VACANCIES: 'aboutCompany/companyVacancies',
+};
+
+// Вспомогательные функции для проверки маршрутов
+export const isVacancyRoute = (pathname) => {
+  return Boolean(pathname.includes(EMPLOYER_ROUTES.ACCOUNT_VACANCY));
+};
+
+export const isCreateVacancyRoute = (pathname) => {
+  return Boolean(pathname.includes(EMPLOYER_ROUTES.CREATE_VACANCY));
+};
+
+export const isEmployerRoute = (pathname) => {
+  return Boolean(pathname.includes('/employer/'));
+};
+
+export const isApplicantRoute = (pathname) => {
+  return Boolean(pathname.includes('/applicant/'));
+};
