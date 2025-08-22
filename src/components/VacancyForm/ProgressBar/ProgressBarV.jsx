@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation';
 import { setStep } from '@/store/progressSlice';
 import { setPage } from '@/store/pageSlice';
 import { isVacancyEditMode } from '@/constants/routes';
+import { saveFormState } from '@/utils/formStateStorage';
 import styles from './ProgressBarV.module.scss';
 
 const ProgressBar = () => {
@@ -28,6 +29,9 @@ const ProgressBar = () => {
 
   // Обработчик клика по шагу (только в режиме редактирования)
   const handleStepClick = (stepIndex) => {
+    
+    saveFormState(stepIndex, stepIndex);
+
     if (isEditMode) {
       dispatch(setStep(stepIndex));
       dispatch(setPage(stepIndex));
