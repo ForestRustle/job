@@ -14,6 +14,7 @@ export const pageSlice = createSlice({
       return (state = 0);
     },
     setPage: (state, action) => {
+      state = action.payload;
       return action.payload;
     },
   },
