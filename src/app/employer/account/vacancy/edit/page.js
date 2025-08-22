@@ -13,6 +13,7 @@ import LoadingSpinner from '@/components/UI/LoadingSpinner/LoadingSpinner';
 import { setFirstPageForm, setPage } from '@/store/pageSlice';
 import { setStep } from '@/store/progressSlice';
 import { getVacancyForEmployer } from '@/store/API/vacanciesSlice';
+import { getFormState } from '@/utils/formStateStorage';
 
 const EditVacancyPage = () => {  
   const dispatch = useDispatch();
@@ -23,7 +24,13 @@ const EditVacancyPage = () => {
     // Восстановление данных вакансии после перезагрузки страницы
   useEffect(() => {
     const vacancyId = localStorage.getItem('selectedVacancyId');
- 
+    const { page, step } = getFormState();
+
+    if (page !== null && step !== null) {
+      dispatch(setPage(page));
+      dispatch(setStep(step));
+    }
+
     // Если есть ID в localStorage и вакансия не загружена (или ID не совпадает)
     if (vacancyId && (vacancy.id === null || vacancy.id?.toString() !== vacancyId)) {
       dispatch(getVacancyForEmployer(vacancyId));
