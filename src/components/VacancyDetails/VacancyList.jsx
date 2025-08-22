@@ -7,7 +7,6 @@ import {
 } from "@/store/API/vacanciesSlice";
 import { setIsPatch } from "@/store/CompanyVacanciesSlice";
 import Link from "next/link";
-import { useState } from "react";
 import { useDispatch } from "react-redux";
 
 const VacancyList = ({
@@ -55,6 +54,7 @@ const VacancyList = ({
 
   const hendleRedact = (id, e) => {
     e.stopPropagation();
+    localStorage.setItem("selectedVacancyId", id);
     dispatch(getVacancyForEmployer(id));
   };
 
@@ -131,17 +131,6 @@ const VacancyList = ({
                   onClick={(e) => handleArhivate(vacancy, e)}
                 />
               )}
-            
-              {/* <Link
-                href={linkHrefEditVacancy}
-                onClick={(e) => hendleRedact(vacancy.id, e)}
-              >
-                <img
-                  src="/images/vacancy/edit.svg"
-                  alt="Edit"
-                  className={styles.vacancy__footer__icons__icon}
-                />
-              </Link> */}
               {vacancy.is_moderated === true && (
                 <Link
                   href={linkHrefEditVacancy}

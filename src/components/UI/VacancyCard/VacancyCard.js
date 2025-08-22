@@ -1,9 +1,8 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { useSelector, useDispatch } from "react-redux";
+import React, { useState } from "react";
+import { useDispatch } from "react-redux";
 import styles from "./VacancyCard.module.scss";
-// import { calcDaysLeft } from "@/helpers/ageAndMonthCalculaiter";
 import { dateCreationFormat } from "@/helpers/dateCreationFormated";
 import {
   deleteVacancy,
@@ -19,7 +18,6 @@ import { useRouter } from 'next/navigation';
 const VacancyCard = (props) => {
   const dispatch = useDispatch();
   const router = useRouter();
-  // const modeStep = useSelector((state) => state.vacancies.modeStep);
   const item = props.item;
   const isActive = Boolean(item.is_active === true);
   const isModerated = Boolean(item.is_moderated === true);
@@ -30,7 +28,6 @@ const VacancyCard = (props) => {
     let dateCreate = 0;
     if (item.activated_at === null) dateCreate = new Date(item.created_at);
     else dateCreate = new Date(item.activated_at);
-    // if(item.is_active) return calcDaysLeft(item.created_at); //Возвращает количество дней, оставшихся до архивации
     if (item.is_active === true) return dateCreationFormat(dateCreate);
     if (item.is_archieved === true) return "вакансия в архиве";
     if (item.is_moderated === true) return "вакансия на модерации";
@@ -99,6 +96,7 @@ const VacancyCard = (props) => {
 
   const hendleRedact = (id, e) => {
     e.stopPropagation();
+    localStorage.setItem("selectedVacancyId", id);
     dispatch(getVacancyForEmployer(id));
   };
 
