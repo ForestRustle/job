@@ -10,19 +10,30 @@ import { useEffect } from 'react';
 import styles from './page.module.scss';
 import BackButton from '@/components/UI/BackButton/BackButton';
 import LoadingSpinner from '@/components/UI/LoadingSpinner/LoadingSpinner';
-import { setFirstPageForm } from '@/store/pageSlice';
+import { setFirstPageForm, setPage } from '@/store/pageSlice';
 import { setStep } from '@/store/progressSlice';
+import { getVacancyForEmployer } from '@/store/API/vacanciesSlice';
 
-const EditVacancyPage = () => {
+const EditVacancyPage = () => {  
   const dispatch = useDispatch();
   const openPublish = useSelector((state) => state.form.openPublish);
   const isLoading = useSelector((state) => state.vacancies.isLoading);
+  const vacancy = useSelector((state) => state.vacancies.vacancy);
 
-  // Сброс состояний при размонтировании компонента
+    // Восстановление данных вакансии после перезагрузки страницы
+  useEffect(() => {
+    const vacancyId = localStorage.getItem('selectedVacancyId');
+ 
+    // Если есть ID в localStorage и вакансия не загружена (или ID не совпадает)
+    if (vacancyId && (vacancy.id === null || vacancy.id?.toString() !== vacancyId)) {
+      dispatch(getVacancyForEmployer(vacancyId));
+    }
+  }, [dispatch, vacancy.id]);
+
   useEffect(() => {
     return () => {
-      dispatch(setFirstPageForm()); // Сбрасываем page в 0
-      dispatch(setStep(0)); // Сбрасываем currentStep в 0
+      dispatch(setFirstPageForm());
+      dispatch(setStep(0));   
     };
   }, [dispatch]);
 
