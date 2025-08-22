@@ -44,7 +44,7 @@ const FormButton = ({ themeBack, onClickNext, onClickBack }) => {
     const canProceed = await onClickNext();
     if (canProceed) {
       dispatch(publishForm());
-      if (isMobile) {
+      if (isMobile && !isEditMode) {
         dispatch(openPublishModal());
       } else {
         setIsModalOpen(true);
