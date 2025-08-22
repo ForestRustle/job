@@ -13,7 +13,7 @@ import { switchToApplicant, switchToEmployer } from "@/store/modeSlice";
 import Cookies from "js-cookie";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import Icons from "./Icons/Icons";
 import Filter from "../UI/Filter/Filter";
@@ -23,14 +23,17 @@ import ModalSignUp from "../modals/ModalSignUp/ModalSignUp";
 import styles from "./Header.module.scss";
 import { setCurrentId } from "@/store/favPageSlice";
 import LoginNotification from "../UI/LoginNotification/LoginNotification";
-import { cleanAccountUser } from "@/store/API/accountUserSlice";
+import { cleanAccountUser, getEmployerData, getApplicantData } from "@/store/API/accountUserSlice";
+import { useUserId } from "@/hooks/useUserId";
 
 const Header = () => {
 	const dispatch = useDispatch();
 	const mode = useSelector(({ mode }) => mode);
 	const modal = useSelector(({ modal }) => modal);
 	const authorization = useSelector(({ authorization }) => authorization);
+	const accountUser = useSelector((state) => state.accountUser);
 	const ACCESS_TOKEN = useCookie("access_token");
+	const userId = useUserId("access_token");
 
 	const [filter, setFilter] = useState(false);
 	const [vacancy, setVacancy] = useState(false);
@@ -44,6 +47,31 @@ const Header = () => {
 	const activeIcon = {
 		chat: pathname.includes("chat"),
 	};
+
+	// Восстановление данных пользователя при перезагрузке страницы
+	useEffect(() => {
+		// Проверяем, есть ли токен и ID пользователя
+		if (ACCESS_TOKEN && userId) {
+			// Определяем, нужно ли восстанавливать данные работодателя
+			const isEmployerPage = pathname.includes("employer");
+			const isEmployerDataEmpty = !accountUser.employer.user.email;
+			
+			// Определяем, нужно ли восстанавливать данные соискателя
+			const isApplicantPage = pathname.includes("applicant");
+			const isApplicantDataEmpty = !accountUser.applicant.user.email;
+		
+			// Восстанавливаем данные работодателя
+			if (isEmployerPage && isEmployerDataEmpty) {
+				dispatch(getEmployerData(userId));
+			}
+			
+			// Восстанавливаем данные соискателя
+			if (isApplicantPage && isApplicantDataEmpty) {
+				dispatch(getApplicantData(userId));
+			}
+		}
+	}, [ACCESS_TOKEN, userId, pathname, accountUser.employer.user.email, accountUser.applicant.user.email, dispatch]);
+
 	useEffect(() => {
 		pathname.includes("resumes")
 			? dispatch(switchToEmployer())
@@ -115,23 +143,7 @@ const Header = () => {
 			window.removeEventListener("resize", checkMobile);
 		};
 	}, []);
-	// const selectWrapperRef = useRef(null);
-	// useEffect(() => {
-	//   const handleClickOutside = (event) => {
-	//     if (
-	//       selectWrapperRef.current &&
-	//       !selectWrapperRef.current.contains(event.target)
-	//     ) {
-	//       handleBurgerClick();
-	//     }
-	//   };
-
-	//   document.addEventListener('mousedown', handleClickOutside);
-
-	//   return () => {
-	//     document.removeEventListener('mousedown', handleClickOutside);
-	//   };
-	// }, [selectWrapperRef]);
+	
 	return (
 		<>
 			<header
