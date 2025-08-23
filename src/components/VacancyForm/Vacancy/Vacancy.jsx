@@ -8,6 +8,7 @@ import styles from './Vacancy.module.scss';
 import { errorMaxSymbols, errorMinSymbols, errorXSSDetected } from '@/error';
 import { initXSSProtection, hasXSSPatternsSync } from '@/utils/xssProtection';
 import { updateVacancyKey } from '@/store/API/vacanciesSlice';
+import { saveFormState } from '@/utils/formStateStorage';
 import {
   useDivideIntoInputText,
   useDivideIntoParagraphs,
@@ -18,6 +19,8 @@ const Vacancy = ({ id_vacancy }) => {
 
   const vacancyData = useSelector((state) => state.vacancies.vacancy);
   const [errors, setErrors] = useState([]);
+  const currentPage = useSelector((state) => state.page);
+  const currentStep = useSelector((state) => state.progress.currentStep);
   // Локальное состояние для полей ввода
   const [formData, setFormData] = useState({
     id: vacancyData.id || null,
@@ -36,6 +39,10 @@ const Vacancy = ({ id_vacancy }) => {
       };
       initProtection();
     }, []);
+
+    useEffect(() => {
+      saveFormState(currentPage, currentStep);
+    }, [currentPage, currentStep]);
     
   const handleKeyDown = (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {
@@ -122,6 +129,7 @@ const Vacancy = ({ id_vacancy }) => {
     const isValid = validateForm();
 
     if (isValid) {
+ 
       dispatch(
         updateVacancyKey({
           key: 'description',

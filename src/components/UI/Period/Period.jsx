@@ -47,6 +47,14 @@ function Period({
   );
   const [selectedEndYear, setSelectedEndYear] = useState(value?.end_year || '');
 
+  // Синхронизируем внутреннее состояние с внешними изменениями value
+  useEffect(() => {
+    setSelectedStartMonth(value?.start_month || '');
+    setSelectedStartYear(value?.start_year || '');
+    setSelectedEndMonth(value?.end_month || '');
+    setSelectedEndYear(value?.end_year || '');
+  }, [value?.start_month, value?.start_year, value?.end_month, value?.end_year]);
+
   useEffect(() => {
     validateAndUpdatePeriod();
   }, [
@@ -117,14 +125,22 @@ function Period({
       }
     }
 
-    onChange({
+    const newPeriodData = {
       start_month: selectedStartMonth,
       start_year: selectedStartYear,
       end_month: disabledTime ? '' : selectedEndMonth || '',
       end_year: disabledTime ? '' : selectedEndYear || '',
-      // startDate: startDate ? startDate.toISOString() : '',
-      // endDate: endDate ? endDate.toISOString() : '',
-    });
+    };
+
+    // Вызываем onChange только если данные действительно изменились
+    if (
+      newPeriodData.start_month !== value?.start_month ||
+      newPeriodData.start_year !== value?.start_year ||
+      newPeriodData.end_month !== value?.end_month ||
+      newPeriodData.end_year !== value?.end_year
+    ) {
+      onChange(newPeriodData);
+    }
   };
   return (
     <div className={styles.container}>

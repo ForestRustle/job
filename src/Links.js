@@ -1,63 +1,5 @@
 import { useUserId } from './hooks/useUserId';
-
-// const applicantId = '1';
-// const employerId = '1';
-
-//! нужна функция для автоапдейта индексов
-//! или нужно передавать индекс как аргумент
-
-// export const linkHrefCreateResume = `/applicant/${applicantId}/createResume`;
-// //   = (applicantId) => {
-// //   return `/applicant/${applicantId}/createResume`;
-// // };
-
-// export const linkHrefCreateVacancy = `/employer/${employerId}/createVacancy`;
-// //   = (employerId) => {
-// //   return `/employer/${employerId}/createVacancy`;
-// // };
-
-// export const linkHrefApplicantAccount = `/applicant/${applicantId}/account`;
-// // = (applicantId) => {
-// //   return `/applicant/${applicantId}/account`;
-// // };
-
-// export const linkHrefApplicantFav = `/applicant/${applicantId}/favorites`;
-// //  = (applicantId) => {
-// //   return `/applicant/${applicantId}/favorites`;
-// // };
-
-// export const linkHrefApplicantChat = `/applicant/${applicantId}/chat`;
-// //   = (applicantId) => {
-// //   return `/applicant/${applicantId}/chat`;
-// // };
-
-// export const linkHrefApplicantAboutEmployersVacancies = `/applicant/${applicantId}/chat/aboutEmployer/employerVacancies`;
-// //   = (applicantId) => {
-// //   return `/applicant/${applicantId}/chat/aboutEmployer/employerVacancies`;
-// // };
-
-// export const linkHrefApplicantAboutEmployer = `/applicant/${applicantId}/chat/aboutEmployer`;
-// // = (applicantId) => {
-// //   return `/applicant/${applicantId}/chat/aboutEmployer`;
-// // };
-
-// export const linkHrefEmployerAccount = `/employer/${employerId}/account`;
-// // = (employerId) => {
-// //   return `/employer/${employerId}/account`;
-// // };
-
-// export const linkHrefEmployerChat = `/employer/${employerId}/chat`;
-// //   = (employerId) => {
-// //   return `/employer/${employerId}/chat`;
-// // };
-
-// export const linkHrefVacancies = `/vacancies`;
-
-// export const linkHrefResumes = `/resumes`;
-
-// export const linkHrefVacanciesFilter = `/vacancies/filter`;
-
-// export const linkHrefResumesFilter = `/resumes/filter`;
+import { EMPLOYER_ROUTES, APPLICANT_ROUTES, COMMON_ROUTES } from './constants/routes';
 
 const applicantId = useUserId('access_token');
 const employerId = useUserId('access_token');
@@ -83,16 +25,16 @@ class ApplicantUrls extends UrlBuilder {
   }
 
   get createResume() {
-    return this.createPath('createResume');
+    return this.createPath(APPLICANT_ROUTES.CREATE_RESUME);
   }
   get account() {
-    return this.createPath('account');
+    return this.createPath(APPLICANT_ROUTES.ACCOUNT);
   }
   get favorites() {
-    return this.createPath('favorites');
+    return this.createPath(APPLICANT_ROUTES.FAVORITES);
   }
   get chat() {
-    return this.createPath('chat');
+    return this.createPath(APPLICANT_ROUTES.CHAT);
   }
 }
 
@@ -102,22 +44,22 @@ class EmployerUrls extends UrlBuilder {
   }
 
   get createVacancy() {
-    return this.createPath('createVacancy');
+    return this.createPath(EMPLOYER_ROUTES.CREATE_VACANCY);
   }
   get account() {
-    return this.createPath('account');
+    return this.createPath(EMPLOYER_ROUTES.ACCOUNT);
   }
   get chat() {
-    return this.createPath('chat');
+    return this.createPath(EMPLOYER_ROUTES.CHAT);
   }
   get resume() {
     return this.createPath('chat/resume');
   }
   get editVacancy() {
-    return this.createPath('account/vacancy/edit');
+    return this.createPath(EMPLOYER_ROUTES.ACCOUNT_VACANCY_EDIT);
   }
   get vacancy() {
-    return this.createPath('account/vacancy');
+    return this.createPath(EMPLOYER_ROUTES.ACCOUNT_VACANCY);
   }
 }
 
@@ -125,14 +67,12 @@ const applicantUrls = new ApplicantUrls(applicantId);
 const employerUrls = new EmployerUrls(employerId);
 
 const staticUrls = {
-  vacancies: UrlBuilder.createStaticPath('vacancies'),
-  resumes: UrlBuilder.createStaticPath('resumes'),
-  vacanciesFilter: UrlBuilder.createStaticPath('vacancies/filter'),
-  resumesFilter: UrlBuilder.createStaticPath('resumes/filter'),
-  aboutEmployer: UrlBuilder.createStaticPath('aboutCompany'),
-  aboutEmployersVacancies: UrlBuilder.createStaticPath(
-    'aboutCompany/companyVacancies'
-  ),
+  vacancies: UrlBuilder.createStaticPath(COMMON_ROUTES.VACANCIES),
+  resumes: UrlBuilder.createStaticPath(COMMON_ROUTES.RESUMES),
+  vacanciesFilter: UrlBuilder.createStaticPath(COMMON_ROUTES.VACANCIES_FILTER),
+  resumesFilter: UrlBuilder.createStaticPath(COMMON_ROUTES.RESUMES_FILTER),
+  aboutEmployer: UrlBuilder.createStaticPath(COMMON_ROUTES.ABOUT_COMPANY),
+  aboutEmployersVacancies: UrlBuilder.createStaticPath(COMMON_ROUTES.ABOUT_COMPANY_VACANCIES),
 };
 
 export const {

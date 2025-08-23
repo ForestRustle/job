@@ -8,33 +8,41 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useEffect } from 'react';
 
 import styles from './page.module.scss';
-import { getEmployerData } from '@/store/API/accountUserSlice';
-import { getVacancyForEmployer } from '@/store/API/vacanciesSlice';
 import BackButton from '@/components/UI/BackButton/BackButton';
-import { linkHrefResumes } from '@/Links';
 import LoadingSpinner from '@/components/UI/LoadingSpinner/LoadingSpinner';
+import { setFirstPageForm, setPage } from '@/store/pageSlice';
+import { setStep } from '@/store/progressSlice';
+import { getVacancyForEmployer } from '@/store/API/vacanciesSlice';
+import { getFormState } from '@/utils/formStateStorage';
 
-const EditVacancyPage = () => {
+const EditVacancyPage = () => {  
   const dispatch = useDispatch();
-  // const userData = useSelector((state) => {
-  //   return state.accountUser.employer;
-  // });
-  // useEffect(() => {
-  //   if (userData.resume_ids) {
-  //     userData.resume_ids.forEach((id_vacancy, index) => {
-  //       dispatch(getVacancyForEmployer(id_vacancy));
-  //     });
-  //   }
-  // }, [userData.user.email]);
   const openPublish = useSelector((state) => state.form.openPublish);
-
   const isLoading = useSelector((state) => state.vacancies.isLoading);
-  // const currentVacancy = useSelector((state) => state.vacancies.vacancy);
-  // useEffect(() => {
-  //   if (currentVacancy.id) {
-  //     dispatch(getVacancyForEmployer(currentVacancy.id));
-  //   }
-  // }, [currentVacancy]);
+  const vacancy = useSelector((state) => state.vacancies.vacancy);
+
+    // Восстановление данных вакансии после перезагрузки страницы
+  useEffect(() => {
+    const vacancyId = localStorage.getItem('selectedVacancyId');
+    const { page, step } = getFormState();
+
+    if (page !== null && step !== null) {
+      dispatch(setPage(page));
+      dispatch(setStep(step));
+    }
+
+    // Если есть ID в localStorage и вакансия не загружена (или ID не совпадает)
+    if (vacancyId && (vacancy.id === null || vacancy.id?.toString() !== vacancyId)) {
+      dispatch(getVacancyForEmployer(vacancyId));
+    }
+  }, [dispatch, vacancy.id]);
+
+  useEffect(() => {
+    return () => {
+      dispatch(setFirstPageForm());
+      dispatch(setStep(0));   
+    };
+  }, [dispatch]);
 
   return (
     <main className={styles.main}>

@@ -1,5 +1,4 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { setPage } from './pageSliceAccount';
 
 export const pageSlice = createSlice({
   name: 'page',
@@ -14,10 +13,14 @@ export const pageSlice = createSlice({
     setFirstPageForm: (state) => {
       return (state = 0);
     },
+    setPage: (state, action) => {
+      state = action.payload;
+      return action.payload;
+    },
   },
 });
 
-export const { turnPageBack, turnPageNext, setFirstPageForm } =
+export const { turnPageBack, turnPageNext, setFirstPageForm, setPage } =
   pageSlice.actions;
 
 export default pageSlice.reducer;

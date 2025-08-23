@@ -18,6 +18,7 @@ import {
   patchResumeExperience,
   postResumeExperience,
   updateExperience,
+  updateResume,
 } from '@/store/API/resumeSlice';
 import { useDivideIntoParagraphs } from '@/hooks/useDivideIntoParagraphs';
 
@@ -25,7 +26,6 @@ const Experience = () => {
   const dispatch = useDispatch();
 
   const resumeStoreData = useSelector((state) => state.resume.resume);
-  console.log("RESUME STORE DATA", resumeStoreData)
 
 
   const [formData, setFormData] = useState(null);
@@ -48,7 +48,6 @@ const Experience = () => {
   
   useEffect(() => {
     if (resumeStoreData && typeof resumeStoreData === 'object') {
-      console.log("resumeStoreData", resumeStoreData.id)
       setFormData({
         id: resumeStoreData.id || null,
         no_experience: resumeStoreData.no_experience || false,
@@ -63,7 +62,7 @@ const Experience = () => {
   
 
 
-  const [disabled, setDisabled] = useState(false);
+  const [disabled, setDisabled] = useState(resumeStoreData.experience.to_date? true : false);
   const [errors, setErrors] = useState([]);
   const [periodErrors, setPeriodErrors] = useState({
     start_month: false,
@@ -129,6 +128,8 @@ const Experience = () => {
         no_experience: value,
       };
     });
+
+    dispatch(updateResume({ key: 'no_experience', data: e.target.checked }));
   };
 
 
@@ -317,7 +318,6 @@ const Experience = () => {
     setIsSubmitting(true);
     setRequestErrors([]);
 
-
     if (formData.no_experience === true) {
       setIsSubmitting(false);
       return true;
@@ -325,7 +325,6 @@ const Experience = () => {
 
     const isValid = validateForm();
     if (!isValid) {
-      setIsSubmitting(false);
       return false;
     }
 
@@ -341,12 +340,15 @@ const Experience = () => {
         company_name: item.company_name,
         profession: item.profession,
         resume: formData.id,
-        ...(item.to_date ? {} : {
+        // ✅ При to_date = true отправляем null для очистки базы, при false - реальные значения
+        ...(item.to_date === true ? {
+          end_month: null,
+          end_year: null,
+        } : {
           end_month: item.end_month,
           end_year: item.end_year,
         }),
       };
-
       let res;
       if (item.id) {
         res = await dispatch(patchResumeExperience({ id_resume: item.id, data: fetchData }));
@@ -363,13 +365,18 @@ const Experience = () => {
         }
       }
       if (res?.error) {
+        console.log("res.error", res?.error)
         hasError = true;
         setRequestErrors(prev => [...prev, i]);
       }
     }
 
-    setIsSubmitting(false);
-    return !hasError;
+    if (hasError) {
+      return false;
+    }
+
+    setIsSubmitting(false); 
+    return true;
   };
 
 

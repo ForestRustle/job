@@ -10,6 +10,7 @@ import styles from './page.module.scss';
 import BackButton from '@/components/UI/BackButton/BackButton';
 import { linkHrefResumes } from '@/Links';
 import { setStep } from '@/store/progressSlice';
+import { setFirstPageForm } from '@/store/pageSlice';
 
 const CreateVacancyPage = () => {
   const dispatch = useDispatch();
@@ -23,7 +24,13 @@ const CreateVacancyPage = () => {
   useEffect(() => {
     dispatch(setStep(0));
     dispatch(cleanForm());
-  }, []);
+    
+    // Сброс состояний при размонтировании компонента
+    return () => {
+      dispatch(setFirstPageForm()); // Сбрасываем page в 0
+      dispatch(setStep(0)); // Сбрасываем currentStep в 0
+    };
+  }, [dispatch]);
 
   return (
     <main className={styles.main}>
