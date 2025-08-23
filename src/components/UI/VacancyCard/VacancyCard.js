@@ -16,6 +16,7 @@ import { setIsPatch } from "@/store/CompanyVacanciesSlice";
 import { useRouter } from 'next/navigation';
 import { setFirstPageForm } from "@/store/pageSlice";
 import { setStep } from "@/store/progressSlice";
+import { removeFormState } from "@/utils/formStateStorage";
 
 const VacancyCard = (props) => {
   const dispatch = useDispatch();

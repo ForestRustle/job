@@ -10,6 +10,8 @@ import { usePathname } from 'next/navigation';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 import { openPublishModal } from '@/store/formSlice';
 import { isVacancyEditMode, isVacancyCreateRoute } from '@/constants/routes';
+import { setFirstPageForm } from '@/store/pageSlice';
+import { setStep } from '@/store/progressSlice';
 
 const FormButton = ({ themeBack, onClickNext, onClickBack }) => {
   const dispatch = useDispatch();
@@ -44,6 +46,8 @@ const FormButton = ({ themeBack, onClickNext, onClickBack }) => {
     const canProceed = await onClickNext();
     if (canProceed) {
       dispatch(publishForm());
+      dispatch(setFirstPageForm());
+      dispatch(setStep(0));
       if (isMobile && !isEditMode) {
         dispatch(openPublishModal());
       } else {
