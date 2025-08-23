@@ -3,6 +3,7 @@ import styles from './Additional.module.scss';
 import FormButton from '@/components/UI/Form/FormButton/FormButton';
 import FormLanguages from '@/components/UI/Form/FormLanguages/FormLanguages';
 import FormRadio from '@/components/UI/Form/FormRadio/FormRadio';
+import { setFirstPageForm } from '@/store/pageSlice';
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {
@@ -12,6 +13,7 @@ import {
 } from '@/store/API/vacanciesSlice';
 import { useRouter } from 'next/navigation';
 import { linkHrefEmployerAccount } from '@/Links';
+import { saveFormState } from '@/utils/formStateStorage';
 import { setStep } from '@/store/progressSlice';
 
 const Additional = () => {
@@ -20,10 +22,13 @@ const Additional = () => {
   const userData = useSelector((state) => {
     return state.accountUser.employer;
   });
-  // useEffect(() => {
-  //   dispatch(getVacancyForEmployer(id_vacancy));
-  // }, [dispatch]);
+
   const vacancyData = useSelector((state) => state.vacancies.vacancy);
+  const currentPage = useSelector((state) => state.page);
+  const currentStep = useSelector((state) => state.progress.currentStep); 
+  const [isRadioSelected, setRadioSelected] = useState(false);
+  const [errRadio, setErrRadio] = useState(false);
+  const levels = ['Среднее', 'Среднее специальное', 'Высшее', 'Не требуется'];
   const [formData, setFormData] = useState({
     id: vacancyData.id || null,
     language: vacancyData.language,
@@ -37,9 +42,11 @@ const Additional = () => {
     }));
   }, [vacancyData.language]);
 
-  const [isRadioSelected, setRadioSelected] = useState(false);
-  const [errRadio, setErrRadio] = useState(false);
-  const levels = ['Среднее', 'Среднее специальное', 'Высшее', 'Не требуется'];
+  useEffect(() => {
+    saveFormState(currentPage, currentStep);
+  }, [currentPage, currentStep]);
+
+  
 
   useEffect(() => {
     if (Boolean(formData.education_level)) {
@@ -90,6 +97,7 @@ const Additional = () => {
       no_experience: vacancyData.no_experience,
     };
     if (isRadioSelected) {
+
       setErrRadio(false);
       dispatch(
         updateVacancyKey({
@@ -100,8 +108,9 @@ const Additional = () => {
       dispatch(updateVacancyKey({ key: 'language', data: formData.language }));
       if (vacancyData.id && userData.vacancy_ids.includes(vacancyData.id)) {
         dispatch(patchVacancy({ id: vacancyData.id, data: postData }));
+    
         router.push(linkHrefEmployerAccount);
-        dispatch(setStep(1));
+    
       } else {
         dispatch(postVacancy(postData));
       }

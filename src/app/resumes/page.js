@@ -5,7 +5,7 @@ import styles from './page.module.scss';
 import ApplicantCard from '@/components/UI/ApplicantCard/ApplicantCard';
 import ResumeDescription from '@/components/UI/Descriptions/ResumeDescriptions/ResumeDescription';
 import { useDispatch, useSelector } from 'react-redux';
-import { getResumeDetailById, getResumeList } from '@/store/API/resumeSlice';
+import { getResumeList } from '@/store/API/resumeSlice';
 import ResumeCardSkeleton from '@/components/UI/CardSkeletons/resumeCardSkeletons';
 import ResumeDescriptionSkeleton from '@/components/UI/CardSkeletons/resumeDescriptionSkeletons';
 import { getReactionList } from '@/store/API/reactionSlice';
@@ -16,8 +16,6 @@ import FilterMobilePage from '@/components/UI/Filter/FilterMobilePage/FilterMobi
 import BackButton from '@/components/UI/BackButton/BackButton';
 import { AsideEmptyBlock } from '@/components/UI/EmptyBlocks/AsideEmty';
 import { ContentEmptyBlock } from '@/components/UI/EmptyBlocks/ContentEmpty';
-import { getEmployerData } from '@/store/API/accountUserSlice';
-import { useUserId } from '@/hooks/useUserId';
 
 export default function SearchResume() {
   const dispatch = useDispatch();
@@ -34,23 +32,10 @@ export default function SearchResume() {
   const goBack = () => {
     setAsideVisible(true);
   };
-  // const asideRef = useRef(null);
-  // const prevScrollBottom = useRef(0);
-
-  // const [currentPage, setCurrentPage] = useState(1);
-  // const [isFetching, setIsFetching] = useState(false);
-  // const [isAutoloading, setIsAutoloading] = useState(false);
 
   useEffect(() => {
-    dispatch(getEmployerData(useUserId('access_token')));
-  }, [dispatch]);
-
-  useEffect(() => {
-    // dispatch(getResumeList({}));
     dispatch(getResumeList({ page: currentPage }));
-
     dispatch(getReactionList());
-    // dispatch(getResumeDetailById(currentCardId));
   }, []);
 
   useEffect(() => {
@@ -139,13 +124,6 @@ export default function SearchResume() {
       .unwrap()
       .then(() => {
         setCurrentPage(prev => prev + 1);
-
-        // if (asideRef.current) {
-        //   asideRef.current.scrollTo({
-        //     top: asideRef.current.scrollHeight,
-        //     behavior: 'smooth',
-        //   });
-        // }
       })
       .finally(() => {
         setIsFetching(false);

@@ -23,9 +23,9 @@ import {
 	errorSymbol,
 } from "@/error";
 import {
-	getVacancyForEmployer,
 	updateVacancyKey,
 } from "@/store/API/vacanciesSlice";
+import { saveFormState } from "@/utils/formStateStorage";
 
 const GeneralInfo = ({ id_vacancy }) => {
 	const workFormat = [
@@ -47,12 +47,21 @@ const GeneralInfo = ({ id_vacancy }) => {
 	const lastDeletedAddress = useSelector(
 		(state) => state.addresses.lastDeletedAddress
 	);
+	const currentPage = useSelector((state) => state.page);
+	const currentStep = useSelector((state) => state.progress.currentStep);
 	const vacancyData = useSelector((state) => state.vacancies.vacancy);
 	const [checkboxValue, setCheckboxValue] = useState({
 		remote_is_available:
 			vacancyData.remote_is_available === true ? ["Можно удалённо"] : [],
 		no_experience: vacancyData.no_experience === true ? ["Без опыта"] : [],
 	});
+	const [errors, setErrors] = useState([]);
+	const [disabledCity, setDisabledCity] = useState(
+		vacancyData.remote_is_available !== false ? true : false
+	);
+	const [disabledExperience, setDisabledExperience] = useState(
+		vacancyData.no_experience !== false ? true : false
+	);
 
 	// Функция для форматирования числа с пробелами
 	const formatSalary = (value) => {
@@ -86,17 +95,15 @@ const GeneralInfo = ({ id_vacancy }) => {
 		no_experience: vacancyData.no_experience || false,
 	});
 
-	const [errors, setErrors] = useState([]);
-	const [disabledCity, setDisabledCity] = useState(
-		vacancyData.remote_is_available !== false ? true : false
-	);
-	const [disabledExperience, setDisabledExperience] = useState(
-		vacancyData.no_experience !== false ? true : false
-	);
+	
 
 	useEffect(() => {
 		setShowNotification(lastDeletedAddress !== "");
 	}, [lastDeletedAddress]);
+
+	useEffect(() => {
+		saveFormState(currentPage, currentStep);
+	}, [currentPage, currentStep]);
 
 	const handleCancel = () => {
 		if (lastDeletedAddress) {
@@ -453,6 +460,7 @@ const GeneralInfo = ({ id_vacancy }) => {
 
 		return newErrors.length === 0;
 	};
+
 
 	const handleNext = (e) => {
 		if (e && e.preventDefault) {

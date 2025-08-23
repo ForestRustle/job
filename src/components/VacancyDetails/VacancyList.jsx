@@ -7,8 +7,10 @@ import {
 } from "@/store/API/vacanciesSlice";
 import { setIsPatch } from "@/store/CompanyVacanciesSlice";
 import Link from "next/link";
-import { useState } from "react";
 import { useDispatch } from "react-redux";
+import { setFirstPageForm } from "@/store/pageSlice";
+import { setStep } from "@/store/progressSlice";
+import { removeFormState } from "@/utils/formStateStorage";
 
 const VacancyList = ({
   vacancies,
@@ -54,7 +56,11 @@ const VacancyList = ({
   const isActive = Boolean(vacancies.is_active === true);
 
   const hendleRedact = (id, e) => {
+    removeFormState();
+    dispatch(setFirstPageForm());
+    dispatch(setStep(0));
     e.stopPropagation();
+    localStorage.setItem("selectedVacancyId", id);
     dispatch(getVacancyForEmployer(id));
   };
 
@@ -131,17 +137,6 @@ const VacancyList = ({
                   onClick={(e) => handleArhivate(vacancy, e)}
                 />
               )}
-            
-              {/* <Link
-                href={linkHrefEditVacancy}
-                onClick={(e) => hendleRedact(vacancy.id, e)}
-              >
-                <img
-                  src="/images/vacancy/edit.svg"
-                  alt="Edit"
-                  className={styles.vacancy__footer__icons__icon}
-                />
-              </Link> */}
               {vacancy.is_moderated === true && (
                 <Link
                   href={linkHrefEditVacancy}

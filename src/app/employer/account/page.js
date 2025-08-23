@@ -20,16 +20,11 @@ export default function EmployerAccount() {
   const isLoading = useSelector((state) => state.accountUser.isLoading);
   const page = useSelector((state) => state.pageSave); // находится в pageSliceAccount
   
-  useEffect(() => {
-    dispatch(getEmployerData(useUserId("access_token")));
-  }, [dispatch]);
-
+ 
   const goBack = () => {
     setAsideVisible(true);
   };
 
-
-  
   return (
     <main className={`${page === 1 ? styles.main : styles.main}`}>
       {!isMobile || (isMobile && !isAsideVisible) ? (
