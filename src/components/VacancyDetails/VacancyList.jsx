@@ -8,6 +8,9 @@ import {
 import { setIsPatch } from "@/store/CompanyVacanciesSlice";
 import Link from "next/link";
 import { useDispatch } from "react-redux";
+import { setFirstPageForm } from "@/store/pageSlice";
+import { setStep } from "@/store/progressSlice";
+import { removeFormState } from "@/utils/formStateStorage";
 
 const VacancyList = ({
   vacancies,
@@ -53,6 +56,9 @@ const VacancyList = ({
   const isActive = Boolean(vacancies.is_active === true);
 
   const hendleRedact = (id, e) => {
+    removeFormState();
+    dispatch(setFirstPageForm());
+    dispatch(setStep(0));
     e.stopPropagation();
     localStorage.setItem("selectedVacancyId", id);
     dispatch(getVacancyForEmployer(id));

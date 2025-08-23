@@ -14,6 +14,8 @@ import Link from "next/link";
 import { formatNumWithSpaces } from "@/helpers/formatNumberInput";
 import { setIsPatch } from "@/store/CompanyVacanciesSlice";
 import { useRouter } from 'next/navigation';
+import { setFirstPageForm } from "@/store/pageSlice";
+import { setStep } from "@/store/progressSlice";
 
 const VacancyCard = (props) => {
   const dispatch = useDispatch();
@@ -96,6 +98,9 @@ const VacancyCard = (props) => {
 
   const hendleRedact = (id, e) => {
     e.stopPropagation();
+    dispatch(setFirstPageForm());
+    dispatch(setStep(0));
+    removeFormState();
     localStorage.setItem("selectedVacancyId", id);
     dispatch(getVacancyForEmployer(id));
   };

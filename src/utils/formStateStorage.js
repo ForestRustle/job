@@ -25,3 +25,8 @@ export const getFormState = () => {
     step: step ? Number(step) : null
   };
 };
+
+export const removeFormState = () => {
+  localStorage.removeItem("vacancyEditStep");
+  localStorage.removeItem("vacancyEditPage");
+};
