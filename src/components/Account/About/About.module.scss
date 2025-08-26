@@ -105,8 +105,8 @@
 }
 
 .notification {
-  position: fixed !important;
-  top: 20px !important;
-  right: 20px !important;
-  z-index: 9999 !important;
+  position: absolute;
+  top: -100px;
+  right: -100px;
+  z-index: 9999;
 }
