@@ -482,15 +482,15 @@ const About = () => {
 		await new Promise((r) => setTimeout(r, 1000));
 		setIsSaving(false);
 
-		setDidSubmit(true);
-		setShowNotification(true);
-
 		dispatch(
 			patchApplicantData({ user_id: useUserId("access_token"), data: formData })
 		);
 		dispatch(
 			updateAccountUser({ user: "applicant", data: formData })
 		);
+
+		setDidSubmit(true);
+		setShowNotification(true);
 	};
 
 	// Reset notification flags whenever formData changes after a submit
