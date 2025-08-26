@@ -7,8 +7,7 @@ import FormText from '@/components/UI/Form/FormText/FormText';
 import Period from '@/components/UI/Period/Period';
 import styles from './WorkPlace.module.scss';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
-import { resetResume, updateExperience } from '@/store/API/resumeSlice';
-import { useDivideIntoInputText } from '@/hooks/useDivideIntoParagraphs';
+import { updateExperience } from '@/store/API/resumeSlice';
 
 const WorkPlaceItem = ({
   multiply,
@@ -38,8 +37,6 @@ const WorkPlaceItem = ({
     profession: experienceItem.profession,
     resume: resumeStoreData.id,
   });
-
-
   const [checkboxValue, setCheckboxValue] = useState({
     to_date: expirienceData.to_date === true ? ['по настоящее время'] : [],
   });
@@ -157,7 +154,7 @@ const WorkPlaceItem = ({
     dispatch(
       updateExperience({
         index: count,
-        key: [name],
+        key: name,
         value: updatedValue,
       })
     );
@@ -192,10 +189,11 @@ const WorkPlaceItem = ({
         [name]: updatedValue,
       };
     });
+    
     dispatch(
       updateExperience({
         index: count,
-        key: [name],
+        key: name,
         value: updatedValue,
       })
     );
@@ -271,8 +269,8 @@ const WorkPlaceItem = ({
         </div>
         <FormCheckbox
           array={['по настоящее время']}
-          nameCheckbox="to_date"
-          id="to_date"
+          nameCheckbox={`to_date_${count}`}
+          id={`to_date_${count}`}
           disabled={disabled}
           onChange={handleDisabledTime}
           checked={disabledTime}
