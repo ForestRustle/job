@@ -28,7 +28,7 @@ const VacancyDetails = ({ vacancy }) => {
     }
     return "Опыт не указан";
   };
-  
+
   return (
     <section className={styles.vacancyDetails}>
       <div className={styles.vacancyTitle}>
@@ -51,15 +51,15 @@ const VacancyDetails = ({ vacancy }) => {
           {
             vacancy.activated_at === null
               ? new Date(vacancy.created_at).toLocaleDateString("ru-RU", {
-                  day: "numeric",
-                  month: "long",
-                  year: "numeric",
-                })
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+              })
               : new Date(vacancy.activated_at).toLocaleDateString("ru-RU", {
-                  day: "numeric",
-                  month: "long",
-                  year: "numeric",
-                })
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+              })
             // "Дата не указана"
           }
         </p>
@@ -95,7 +95,7 @@ const VacancyDetails = ({ vacancy }) => {
           <div className={styles.section_header}>
             <h3>Требования</h3>
           </div>
-          <div className={styles.section_text}>
+          <div className={`${styles.section_text} ${styles.main_text}`}>
             {parseText(vacancy.qualification_requirements)}
           </div>
         </>
@@ -106,7 +106,7 @@ const VacancyDetails = ({ vacancy }) => {
           <div className={styles.section_header}>
             <h3>Обязанности</h3>
           </div>
-          <div className={styles.section_text}>
+          <div className={`${styles.section_text} ${styles.main_text}`}>
             {parseText(vacancy.responsibilities)}
           </div>
           {/* <ul className={styles.ul_list}>
@@ -122,7 +122,7 @@ const VacancyDetails = ({ vacancy }) => {
           <div className={styles.section_header}>
             <h3>Условия</h3>
           </div>
-          <div className={styles.section_text}>
+          <div className={`${styles.section_text} ${styles.main_text}`}>
             {parseText(vacancy.conditions)}
           </div>
           {/* <ul className={styles.ul_list}>
@@ -133,7 +133,7 @@ const VacancyDetails = ({ vacancy }) => {
         </>
       )}
       {/* (не удалять) {isModalOpen && <ResponseModalForAccount onClose={handleCloseModal} />} */}
-      
+
     </section>
   );
 };
