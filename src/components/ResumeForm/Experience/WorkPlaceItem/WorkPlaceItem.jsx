@@ -102,6 +102,15 @@ const WorkPlaceItem = ({
 
   
   const handlePeriodChange = (periodData) => {
+    // Проверяем, действительно ли данные изменились
+    const hasChanged = 
+      periodData.start_month !== expirienceData.start_month ||
+      periodData.start_year !== expirienceData.start_year ||
+      periodData.end_month !== expirienceData.end_month ||
+      periodData.end_year !== expirienceData.end_year;
+    
+    if (!hasChanged) return;
+    
     setExpirienceData((prev) => {
       return {
         ...prev,
