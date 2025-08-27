@@ -130,6 +130,7 @@ function FormAddress({
                   </div>
                   {storeData.length !== 0 ? (
                     <button
+                      type='button'
                       className={styles.deletebtn}
                       onClick={(e) => {
                         e.preventDefault();
@@ -158,6 +159,7 @@ function FormAddress({
         </div>
         {createAddress ? null : (
           <button
+            type='button'
             disabled={disabled}
             className={styles.button}
             onClick={() => {
@@ -181,6 +183,7 @@ function FormAddress({
             maxLength={100}
           />
           <button
+            type='button'
             className={`${styles.button} ${styles.cancel_button}`}
             onClick={() => {
               setCreateAddress(false);
@@ -190,11 +193,13 @@ function FormAddress({
             Отменить
           </button>
           <button
+            type='button'
             disabled={errorInputChange.length > 0}
             className={`${styles.button} ${styles.save_button} `}
             onClick={(e) => {
               e.preventDefault();
               if (newAddress.length > 0) {
+                console.log(newAddress, 'saving..');
                 dispatch(addAddress(newAddress));
               }
               setCreateAddress(false);
