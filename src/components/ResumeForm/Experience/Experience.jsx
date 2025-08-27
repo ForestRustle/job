@@ -28,7 +28,7 @@ const Experience = () => {
   const resumeStoreData = useSelector((state) => state.resume.resume);
 
 
-  const [formData, setFormData] = useState(null);
+  const [formData, setFormData] = useState(resumeStoreData || null);
   
   const defaultWorkPlace = {
     id: null,
@@ -44,8 +44,6 @@ const Experience = () => {
     resume: null,
   };
 
-  // const didInit = useRef(false);
-  
   useEffect(() => {
     if (resumeStoreData && typeof resumeStoreData === 'object') {
       setFormData({
@@ -135,15 +133,8 @@ const Experience = () => {
 
   const handleAddWorkPlace = e => {
     e.preventDefault();
-    setFormData(prev => ({
-      ...prev,
-      experience: [
-        ...prev.experience,
-        { ...defaultWorkPlace, tempId: Date.now() }
-      ]
-    }));
+    dispatch(addExperience());
   };
-
 
   const handleDeleteWorkPlace = (count, id) => {
     dispatch(deleteExperience(count));
@@ -158,7 +149,7 @@ const Experience = () => {
       return true;
     }
 
-    if (!formData.no_experience && formData.experience.length === 0) {
+    if (!resumeStoreData.no_experience && resumeStoreData.experience.length === 0) {
       return alert(
         'Добавьте хотя бы одно место работы или выберите "Без опыта"'
       );
@@ -329,8 +320,8 @@ const Experience = () => {
     }
 
     let hasError = false;
-    for (let i = 0; i < formData.experience.length; i++) {
-      const item = formData.experience[i];
+    for (let i = 0; i < resumeStoreData.experience.length; i++) {
+      const item = resumeStoreData.experience[i];
       const fetchData = {
         responsibility: useDivideIntoParagraphs(item.responsibility),
         achievements: useDivideIntoParagraphs(item.achievements),
@@ -408,12 +399,13 @@ const Experience = () => {
           )}
         </div>
 
-        {formData.experience.map((_,  index) => (
+        {resumeStoreData.experience.map((item, index) => {
+          return (
           <WorkPlaceItem
-            key={index}
+            key={item.id || `experience-${index}`}
             count={index}
             disabled={disabled}
-            multiply={formData.experience.length > 1}
+            multiply={resumeStoreData.experience.length > 1}
             errors={errors}
             setErrors={setErrors}
             periodErrors={periodErrors}
@@ -421,7 +413,8 @@ const Experience = () => {
             handleDelete={handleDeleteWorkPlace}
             className={requestErrors.includes(index) ? styles.errorInput : ""}
           />
-        ))}
+          );
+        })}
         <button
           id="addButton"
           onClick={handleAddWorkPlace}

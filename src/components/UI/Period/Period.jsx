@@ -1,5 +1,5 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState, useEffect} from 'react';
 import { useSelector } from 'react-redux';
 import styles from './Period.module.scss';
 import FormSelect from '@/components/UI/Form/FormSelect/FormSelect';
@@ -9,7 +9,6 @@ function Period({
   disabledTime,
   onChange,
   value,
-  className,
   periodErrors,
   setPeriodErrors,
 }) {
@@ -81,16 +80,12 @@ function Period({
 
   const handleEndMonthChange = (selectedValue) => {
     setSelectedEndMonth(selectedValue);
-    if (periodErrors.end_month) {
-      setPeriodErrors((prev) => ({ ...prev, end_month: false }));
-    }
+    // Ошибки будут проверены в validateAndUpdatePeriod
   };
 
   const handleEndYearChange = (selectedValue) => {
     setSelectedEndYear(selectedValue);
-    if (periodErrors.end_year) {
-      setPeriodErrors((prev) => ({ ...prev, end_year: false }));
-    }
+    // Ошибки будут проверены в validateAndUpdatePeriod
   };
 
   const validateAndUpdatePeriod = () => {
@@ -104,13 +99,32 @@ function Period({
       endDate = new Date();
     } else if (selectedEndYear && selectedEndMonth) {
       endDate = new Date(selectedEndYear, months.indexOf(selectedEndMonth));
-      if (startDate > endDate) {
-        setSelectedEndMonth(selectedStartMonth);
-        setSelectedEndYear(selectedStartYear);
-        endDate = new Date(
-          selectedStartYear,
-          months.indexOf(selectedStartMonth)
-        );
+     
+      if (startDate && startDate > endDate) {
+        if (setPeriodErrors) {
+          setPeriodErrors((prev) => ({
+            ...prev,
+            end_month: true,
+            end_year: true,
+          }));
+        }
+        return; 
+      } else {
+        if (setPeriodErrors) {
+          setPeriodErrors((prev) => ({
+            ...prev,
+            end_month: false,
+            end_year: false,
+          }));
+        }
+      }
+    } else {
+      if (setPeriodErrors) {
+        setPeriodErrors((prev) => ({
+          ...prev,
+          end_month: false,
+          end_year: false,
+        }));
       }
     }
 
@@ -133,12 +147,13 @@ function Period({
     };
 
     // Вызываем onChange только если данные действительно изменились
-    if (
-      newPeriodData.start_month !== value?.start_month ||
-      newPeriodData.start_year !== value?.start_year ||
-      newPeriodData.end_month !== value?.end_month ||
-      newPeriodData.end_year !== value?.end_year
-    ) {
+    const hasChanged = 
+      newPeriodData.start_month !== (value?.start_month || '') ||
+      newPeriodData.start_year !== (value?.start_year || '') ||
+      newPeriodData.end_month !== (value?.end_month || '') ||
+      newPeriodData.end_year !== (value?.end_year || '');
+    
+    if (hasChanged && onChange) {
       onChange(newPeriodData);
     }
   };
@@ -153,9 +168,6 @@ function Period({
           onChange={handleStartMonthChange}
           isNumber={true}
           value={selectedStartMonth}
-          // className={`${
-          //   periodErrors.start_month === 'startMonth' ? className : null
-          // }`}
           className={`${periodErrors.start_month ? styles.errorInput : ''}`}
         />
         <FormSelect
@@ -164,7 +176,6 @@ function Period({
           disabled={disabled}
           onChange={handleStartYearChange}
           value={selectedStartYear}
-          // className={className}
           className={`${periodErrors.start_year ? styles.errorInput : ''}`}
         />
       </div>
@@ -178,7 +189,6 @@ function Period({
           onChange={handleEndMonthChange}
           value={selectedEndMonth}
           isNumber={true}
-          // className={className}
           className={`${periodErrors.end_month ? styles.errorInput : ''}`}
         />
         <FormSelect
