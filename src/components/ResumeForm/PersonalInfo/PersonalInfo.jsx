@@ -12,7 +12,7 @@ import {
   useDivideIntoParagraphs,
 } from '@/hooks/useDivideIntoParagraphs';
 
-const PersonalInfo = ({ about }) => {
+const PersonalInfo = () => {
   const dispatch = useDispatch();
 
   const resumeStoreData = useSelector((state) => state.resume.resume);
@@ -130,7 +130,6 @@ const PersonalInfo = ({ about }) => {
       <h2 className={styles.title}>О себе</h2>
       <div className={styles.inputWrapper}>
         <textarea
-          // className={`${styles.textarea} ${getErrorClass('about')}`}
           className={`${styles.textarea} ${getErrorClass('about')} ${requestError ? styles.errorInput : ''}`}
 
           placeholder="Введите не менее 50 символов"
