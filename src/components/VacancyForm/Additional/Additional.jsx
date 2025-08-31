@@ -18,7 +18,7 @@ import { setStep } from '@/store/progressSlice';
 
 const Additional = () => {
   const dispatch = useDispatch();
-  const router = useRouter();
+  
   const userData = useSelector((state) => {
     return state.accountUser.employer;
   });
@@ -108,8 +108,6 @@ const Additional = () => {
       dispatch(updateVacancyKey({ key: 'language', data: formData.language }));
       if (vacancyData.id && userData.vacancy_ids.includes(vacancyData.id)) {
         dispatch(patchVacancy({ id: vacancyData.id, data: postData }));
-    
-        router.push(linkHrefEmployerAccount);
     
       } else {
         dispatch(postVacancy(postData));
