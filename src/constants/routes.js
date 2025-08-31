@@ -12,6 +12,7 @@ export const EMPLOYER_ROUTES = {
 // Маршруты аккаунта соискателя
 export const APPLICANT_ROUTES = {
   ACCOUNT: 'account',
+  ACCOUNT_RESUME_EDIT: 'account/resume/edit',
   CREATE_RESUME: 'createResume',
   FAVORITES: 'favorites',
   CHAT: 'chat',
@@ -38,6 +39,14 @@ export const isVacancyEditMode = (pathname) => {
 
 export const isVacancyCreateRoute = (pathname) => {
   return Boolean(pathname.includes(EMPLOYER_ROUTES.CREATE_VACANCY));
+};
+
+export const isResumeEditMode = (pathname) => {
+  return Boolean(pathname.includes(APPLICANT_ROUTES.ACCOUNT_RESUME_EDIT));
+};
+
+export const isResumeCreateRoute = (pathname) => {
+  return Boolean(pathname.includes(APPLICANT_ROUTES.CREATE_RESUME));
 };
 
 export const isEmployerRoute = (pathname) => {

@@ -9,20 +9,21 @@ import ModalPublishVacancy from '@/components/modals/ModalPublish/ModalPublishVa
 import { usePathname } from 'next/navigation';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 import { openPublishModal } from '@/store/formSlice';
-import { isVacancyEditMode, isVacancyCreateRoute } from '@/constants/routes';
-import { setFirstPageForm } from '@/store/pageSlice';
-import { setStep } from '@/store/progressSlice';
+import { isVacancyEditMode, isVacancyCreateRoute, isResumeCreateRoute } from '@/constants/routes';
+import { useRouter } from 'next/navigation';
+import { linkHrefEmployerAccount } from '@/Links';
 
 const FormButton = ({ themeBack, onClickNext, onClickBack }) => {
+  const router = useRouter();
   const dispatch = useDispatch();
   const pathname = usePathname();
   const { currentStep, totalSteps } = useSelector((state) => state.progress);
-  // Определяем, находимся ли мы на странице создания вакансии
-  // const isVacansyStep = isVacancyRoute(pathname);
-  const isEditMode = isVacancyEditMode(pathname);
-  const isCreateMode = isVacancyCreateRoute(pathname);
+  const isEditVacancyMode = isVacancyEditMode(pathname);
+  const isCreateVacancyMode = isVacancyCreateRoute(pathname);
+  const isCreateResumeMode = isResumeCreateRoute(pathname);
+
   // Меняем значение последнего шага в зависивости от страницы
-  const lastStep = isEditMode || isCreateMode ? totalSteps - 4 : totalSteps - 1;
+  const lastStep = isEditVacancyMode || isCreateVacancyMode ? totalSteps - 4 : totalSteps - 1;
   const { isMobile } = useResponsiveLayout();
   const [isModalOpen, setIsModalOpen] = useState(false); // Состояние для управления видимостью модального окна
 
@@ -46,13 +47,21 @@ const FormButton = ({ themeBack, onClickNext, onClickBack }) => {
     const canProceed = await onClickNext();
     if (canProceed) {
       dispatch(publishForm());
-      dispatch(setFirstPageForm());
-      dispatch(setStep(0));
-      if (isMobile && !isEditMode) {
+      
+      // Для мобильных устройств при создании
+      if (isMobile && (isCreateVacancyMode || isCreateResumeMode)) {
         dispatch(openPublishModal());
-      } else {
+      } 
+      // Для десктопа при создании или редактировании
+      else if (isCreateVacancyMode || isCreateResumeMode) {  
+        console.log('Открываем модальное окно для десктопа');
         setIsModalOpen(true);
+      } 
+      // Для редактирования вакансии - редирект
+      else if (isEditVacancyMode) {
+        router.push(linkHrefEmployerAccount);
       }
+      
     }
   };
 
@@ -91,12 +100,13 @@ const FormButton = ({ themeBack, onClickNext, onClickBack }) => {
           Назад
         </button>
       </div>
-      {!isMobile && (isEditMode || isCreateMode) ? (
+      {!isMobile && isCreateVacancyMode && (
         <ModalPublishVacancy
           open={isModalOpen}
           handleClose={handleCloseModal}
         />
-      ) : (
+      )}
+      {!isMobile && isCreateResumeMode && (
         <ModalPublishResume open={isModalOpen} handleClose={handleCloseModal} />
       )}
     </>
