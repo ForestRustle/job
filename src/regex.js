@@ -30,7 +30,7 @@ export const regexProfessionEducationWork =
 
 	export const regexLetterNumberinAddress = /^[A-Za-zА-Яа-яЁё0-9\s-.,№"()/]+$/;
 
-	export const regexLetterNumberInCompanyName = /^[A-Za-zА-Яа-яЁё0-9\s'"&+\-=><*#%$()\[\]{}\/!?@~|_\-]+$/u;
+	export const regexLetterNumberInCompanyName = /^[A-Za-zА-Яа-яЁё0-9\s'"&+\-=><*#%$()\[\]{}\/!?@~|_\-—]+$/u;
 
 
 
