@@ -39,7 +39,7 @@ const Header = () => {
 	const [vacancy, setVacancy] = useState(false);
 	const [resume, setResume] = useState(false);
 	const [button, setButton] = useState(false);
-	const [enterButton, setEnterButton] = useState(false);
+	const [isAuthorized, setIsAuthorized] = useState(false);
 	const [headerClass, setHeaderClass] = useState(`${styles.header}`);
 	const [isBurgerOpen, setIsBurgerOpen] = useState(false);
 	const pathname = usePathname();
@@ -55,16 +55,16 @@ const Header = () => {
 			// Определяем, нужно ли восстанавливать данные работодателя
 			const isEmployerPage = pathname.includes("employer");
 			const isEmployerDataEmpty = !accountUser.employer.user.email;
-			
+
 			// Определяем, нужно ли восстанавливать данные соискателя
 			const isApplicantPage = pathname.includes("applicant");
 			const isApplicantDataEmpty = !accountUser.applicant.user.email;
-		
+
 			// Восстанавливаем данные работодателя
 			if (isEmployerPage && isEmployerDataEmpty) {
 				dispatch(getEmployerData(userId));
 			}
-			
+
 			// Восстанавливаем данные соискателя
 			if (isApplicantPage && isApplicantDataEmpty) {
 				dispatch(getApplicantData(userId));
@@ -97,8 +97,8 @@ const Header = () => {
 		setHeaderClass(newHeaderClass);
 
 		pathname.includes("vacancies") ||
-		pathname.includes("applicant") ||
-		pathname.includes("aboutCompany")
+			pathname.includes("applicant") ||
+			pathname.includes("aboutCompany")
 			? setVacancy(true)
 			: setVacancy(false);
 		pathname.includes("resumes") || pathname.includes("employer")
@@ -106,9 +106,9 @@ const Header = () => {
 			: setResume(false);
 
 		pathname.includes("createVacancy") ||
-		pathname.includes("chat") ||
-		pathname.includes("favorites") ||
-		pathname.includes("filter")
+			pathname.includes("chat") ||
+			pathname.includes("favorites") ||
+			pathname.includes("filter")
 			? setFilter(true)
 			: setFilter(false);
 		pathname.includes("createVacancy") || pathname.includes("createResume")
@@ -121,7 +121,7 @@ const Header = () => {
 	};
 
 	useEffect(() => {
-		ACCESS_TOKEN ? setEnterButton(true) : setEnterButton(false);
+		ACCESS_TOKEN ? setIsAuthorized(true) : setIsAuthorized(false);
 	}, [ACCESS_TOKEN]);
 
 	const handleBurgerClick = () => {
@@ -143,20 +143,18 @@ const Header = () => {
 			window.removeEventListener("resize", checkMobile);
 		};
 	}, []);
-	
+
 	return (
 		<>
 			<header
-				className={`${headerClass} ${
-					isBurgerOpen ? styles.header_menuOpen : ""
-				}`}
+				className={`${headerClass} ${isBurgerOpen ? styles.header_menuOpen : ""
+					}`}
 			>
 				<div className={styles.header__box}>
 					<Link href={mode ? linkHrefVacancies : linkHrefResumes}>
 						<div
-							className={`${styles.header__logowrap} ${
-								isBurgerOpen ? styles.header__logowrap_hidden : ""
-							}`}
+							className={`${styles.header__logowrap} ${isBurgerOpen ? styles.header__logowrap_hidden : ""
+								}`}
 						>
 							<img
 								className={styles.header__logo}
@@ -170,35 +168,28 @@ const Header = () => {
 					<div className={styles.desktop_mode_switcher}>
 						<HeaderSelectModeButton />
 					</div>
-					{!isBurgerOpen && (
+					{!isBurgerOpen && isAuthorized && (
 						<Link
 							href={mode ? linkHrefApplicantChat : linkHrefEmployerChat}
-							className={styles.mobile_chat_icon}
+							className={activeIcon.chat
+								? `${styles.mobile_chat_icon} ${styles.active}`
+								: `${styles.mobile_chat_icon}`}
 						>
-							<button
-								className={
+							<img
+								className={styles.btn__item}
+								src={
 									activeIcon.chat
-										? `${styles.btniconChat} ${styles.active}`
-										: `${styles.btniconChat}`
+										? "/images/header/chat_active.svg"
+										: "/images/header/chat.svg"
 								}
-							>
-								<img
-									className={styles.btn__item}
-									src={
-										activeIcon.chat
-											? "/images/header/chat_active.svg"
-											: "/images/header/chat.svg"
-									}
-									alt='Chat'
-								/>
-							</button>
+								alt='Chat'
+							/>
 						</Link>
 					)}
 
 					<div
-						className={`${styles.burger} ${
-							isBurgerOpen ? styles.burger_active : ""
-						}`}
+						className={`${styles.burger} ${isBurgerOpen ? styles.burger_active : ""
+							}`}
 						onClick={handleBurgerClick}
 					>
 						<div className={styles.span}>
@@ -215,9 +206,8 @@ const Header = () => {
 
 				<div
 					// ref={selectWrapperRef}
-					className={`${styles.header__btns} ${
-						isBurgerOpen ? styles.header__btns_active : ""
-					}`}
+					className={`${styles.header__btns} ${isBurgerOpen ? styles.header__btns_active : ""
+						}`}
 				>
 					<div className={styles.mobile_mode_switcher}>
 						<HeaderSelectModeButton
@@ -233,7 +223,7 @@ const Header = () => {
 						/>
 					)}
 
-					{enterButton ? (
+					{isAuthorized ? (
 						<Icons
 							selectedMode={mode}
 							isMobile={isMobile}
@@ -269,11 +259,10 @@ const Header = () => {
 			</header>{" "}
 			{pathname.includes("resumes") && !useCookie("access_token") && (
 				<div
-					className={`${styles.notification} ${
-						!modal.isLogModalOpen &&
+					className={`${styles.notification} ${!modal.isLogModalOpen &&
 						!modal.isSignModalOpen &&
 						styles.notification_down
-					}`}
+						}`}
 				>
 					<LoginNotification
 						open={true}
