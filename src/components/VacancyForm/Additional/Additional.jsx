@@ -78,7 +78,6 @@ const Additional = () => {
   const isFilled = (v) => v !== null && v !== undefined && v !== '';
 
   const validateLanguages = (rows = []) => {
-    console.log(rows);
     const next = {};
     rows.forEach((row, index) => {
       const langChosen = isFilled(row && row.language);
@@ -90,11 +89,11 @@ const Additional = () => {
       if (!langChosen && levelChosen) {
         next[index] = { ...(next[index] || {}), language: true };
       }
-      if (!langChosen && !levelChosen) {
-        next[index] = { ...(next[index] || {}), language: true, level: true };
-      }
+      //Валидация на случай, если оба поля присутствуют, но не заполнены. Временно убрана в связи с требованиями документации
+      // if (!langChosen && !levelChosen) {
+      //   next[index] = { ...(next[index] || {}), language: true, level: true };
+      // }
     });
-    console.log(next);
     return next;
   }
 
