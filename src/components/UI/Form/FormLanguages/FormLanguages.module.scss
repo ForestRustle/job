@@ -200,3 +200,21 @@
     }
   }
 }
+
+.label__title_err {
+  font-family: Fira Sans;
+  font-size: 16px;
+  line-height: 19.2px;
+  text-align: left;
+  font-weight: 500;
+  margin-bottom: 10px;
+  color: $colorTextError;
+  @include _screenMobile {
+    font-size: 14px;
+    line-height: 16.8px;
+  }
+}
+
+.errorInput {
+  border: 1px solid $colorTextError !important;
+}
