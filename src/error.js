@@ -1,5 +1,4 @@
 export const errorEmpty = `Заполните поле`;
-// export const errorEmpty = '';
 
 export const errorMinSymbols = (amount) => {
 	return `Введите не менее ${amount} символов`;
@@ -9,7 +8,7 @@ export const errorMaxSymbols = (amount) => {
 };
 export const errorSymbol = `Вы ввели недопустимый символ`;
 export const errorSymbolinAddress = `Допустимые символы в адресе - . , № " ( ) /`;
-export const errorSymbolinCompanyName = `Допустимые символы в названии компании ' " & + = > < * # % $ ( ) [ ] { } / ! ? @ ~ | - _ `;
+export const errorSymbolinCompanyName = `Допустимые символы в названии компании ' " & + = > < * # % $ ( ) [ ] { } / ! ? @ ~ | - _ — `;
 export const errorFileFormat = `Файл данного формата не поддерживается`;
 
 export const errorFileSize = (amount) => {
@@ -42,25 +41,3 @@ export const errorExperienceRange = (firstCount, secondCount, field = "") => {
 export const errorXSSDetected = `Обнаружен потенциально опасный контент. Пожалуйста, удалите скрипты и HTML-теги.`;
 
 
-// import {
-//   errorEmpty,
-//   errorExperienceRange,
-//   errorFileFormat,
-//   errorFileSize,
-//   errorPhoneFormat,
-//   errorEmailFormat,
-//   errorMaxSalary,
-//   errorMaxSymbols,
-//   errorUserAge,
-//   errorMinSymbols,
-//   errorEndYear,
-//   errorChoice,
-//   errorEducationLevel,
-//   errorUrlFormat,
-//   errorTaxNumberFormat,
-//   errorDifference,
-//   errorSymbol,
-//   errorXSSDetected,
-//   errorXSSCleaned,
-//   errorXSSBlocked,
-// } from '@/error';
