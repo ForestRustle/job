@@ -247,8 +247,8 @@
 // 						onClose={() => setShowNotification(false)}
 // 					/>
 // 				</div>
-			
-			
+
+
 // 			<form onSubmit={handleSubmit} className={`${styles.form}`} role='form'>
 // 				<div className={styles.formCard}>
 // 					<div className={styles.formGroup}>
@@ -359,8 +359,8 @@ import {
 	errorSymbol,
 } from "@/error";
 import {
-  patchApplicantData,
-  updateAccountUser,
+	patchApplicantData,
+	updateAccountUser,
 } from "@/store/API/accountUserSlice";
 import { useUserId } from "@/hooks/useUserId";
 import { useFormatePhone } from "@/hooks/useFormatePhone";
@@ -372,14 +372,14 @@ const About = () => {
 
 	useEffect(() => {
 		dispatch(
-		updateNavToBackPage({
-			key: "backPage",
-			data: {
-			link: linkHrefApplicantAccount,
-			title: "Аккаунт",
-			currentPageTitle: "О себе",
-			},
-		})
+			updateNavToBackPage({
+				key: "backPage",
+				data: {
+					link: linkHrefApplicantAccount,
+					title: "Аккаунт",
+					currentPageTitle: "О себе",
+				},
+			})
 		);
 	}, [dispatch]);
 
@@ -389,21 +389,21 @@ const About = () => {
 		first_name: accountUserData.first_name || "",
 		last_name: accountUserData.last_name || "",
 		user: {
-		email: accountUserData.user.email || "",
-		phone: useFormatePhone(accountUserData.user.phone) || "",
+			email: accountUserData.user.email || "",
+			phone: useFormatePhone(accountUserData.user.phone) || "",
 		},
 	});
 
 	useEffect(() => {
 		if (accountUserData) {
-		setFormData({
-			first_name: accountUserData.first_name || "",
-			last_name: accountUserData.last_name || "",
-			user: {
-			email: accountUserData.user.email || "",
-			phone: useFormatePhone(accountUserData.user.phone) || "",
-			},
-		});
+			setFormData({
+				first_name: accountUserData.first_name || "",
+				last_name: accountUserData.last_name || "",
+				user: {
+					email: accountUserData.user.email || "",
+					phone: useFormatePhone(accountUserData.user.phone) || "",
+				},
+			});
 		}
 	}, [accountUserData]);
 
@@ -418,35 +418,35 @@ const About = () => {
 		let updatedValue = value;
 
 		if (name === "first_name" || name === "last_name") {
-		updatedValue = value.replace(/\s{2,}/g, " ").trim();
-		if (updatedValue) {
-			updatedValue = updatedValue
-			.split(/[- ]/)
-			.map(
-				(word) => word.charAt(0).toUpperCase() + word.slice(1)
-			)
-			.join(name === "first_name" || name === "last_name" ? " " : "-");
-		}
+			updatedValue = value.replace(/\s{2,}/g, " ").trim();
+			if (updatedValue) {
+				updatedValue = updatedValue
+					.split(/[- ]/)
+					.map(
+						(word) => word.charAt(0).toUpperCase() + word.slice(1)
+					)
+					.join(name === "first_name" || name === "last_name" ? " " : "-");
+			}
 		}
 
 		if (name === "email") {
-		updatedValue = updatedValue.trim();
+			updatedValue = updatedValue.trim();
 		}
 
 		setFormData((prev) =>
-		name === "email" || name === "phone"
-			? {
-				...prev,
-				user: { ...prev.user, [name]: updatedValue },
-			}
-			: { ...prev, [name]: updatedValue }
+			name === "email" || name === "phone"
+				? {
+					...prev,
+					user: { ...prev.user, [name]: updatedValue },
+				}
+				: { ...prev, [name]: updatedValue }
 		);
 
 		if (errors[name]) {
-		setErrors((prev) => {
-			const { [name]: _omitted, ...rest } = prev;
-			return rest;
-		});
+			setErrors((prev) => {
+				const { [name]: _omitted, ...rest } = prev;
+				return rest;
+			});
 		}
 	};
 
@@ -482,15 +482,15 @@ const About = () => {
 		await new Promise((r) => setTimeout(r, 1000));
 		setIsSaving(false);
 
+		dispatch(
+			patchApplicantData({ user_id: useUserId("access_token"), data: formData })
+		);
+		dispatch(
+			updateAccountUser({ user: "applicant", data: formData })
+		);
+
 		setDidSubmit(true);
 		setShowNotification(true);
-
-		dispatch(
-		patchApplicantData({ user_id: useUserId("access_token"), data: formData })
-		);
-		dispatch(
-		updateAccountUser({ user: "applicant", data: formData })
-		);
 	};
 
 	// Reset notification flags whenever formData changes after a submit
@@ -515,66 +515,66 @@ const About = () => {
 
 			<form onSubmit={handleSubmit} className={styles.form} role="form">
 				<div className={styles.formCard}>
-				<div className={styles.formGroup}>
-					<FormInput
-					label="Имя"
-					type="text"
-					id="first_name"
-					inputName="first_name"
-					value={formData.first_name}
-					onChange={handleChange}
-					className={`${styles.input} ${errors.first_name ? styles.errorBorder : ""}`}
-					/>
-					{errors.first_name && (
-					<ErrorMessage text={errors.first_name} />
-					)}
-				</div>
+					<div className={styles.formGroup}>
+						<FormInput
+							label="Имя"
+							type="text"
+							id="first_name"
+							inputName="first_name"
+							value={formData.first_name}
+							onChange={handleChange}
+							className={`${styles.input} ${errors.first_name ? styles.errorBorder : ""}`}
+						/>
+						{errors.first_name && (
+							<ErrorMessage text={errors.first_name} />
+						)}
+					</div>
 
-				<div className={styles.formGroup}>
-					<FormInput
-					label="Фамилия"
-					type="text"
-					id="last_name"
-					inputName="last_name"
-					value={formData.last_name}
-					onChange={handleChange}
-					className={`${styles.input} ${errors.last_name ? styles.errorBorder : ""}`}
-					/>
-					{errors.last_name && (
-					<ErrorMessage text={errors.last_name} />
-					)}
-				</div>
+					<div className={styles.formGroup}>
+						<FormInput
+							label="Фамилия"
+							type="text"
+							id="last_name"
+							inputName="last_name"
+							value={formData.last_name}
+							onChange={handleChange}
+							className={`${styles.input} ${errors.last_name ? styles.errorBorder : ""}`}
+						/>
+						{errors.last_name && (
+							<ErrorMessage text={errors.last_name} />
+						)}
+					</div>
 
-				<div className={styles.formGroup}>
-					<FormInput
-					label="Email"
-					type="email"
-					id="email"
-					inputName="email"
-					value={formData.user.email}
-					onChange={handleChange}
-					disabled
-					className={`${styles.input} ${errors.email ? styles.errorBorder : ""}`}
-					/>
-					{errors.email && <ErrorMessage text={errors.email} />}
-				</div>
+					<div className={styles.formGroup}>
+						<FormInput
+							label="Email"
+							type="email"
+							id="email"
+							inputName="email"
+							value={formData.user.email}
+							onChange={handleChange}
+							disabled
+							className={`${styles.input} ${errors.email ? styles.errorBorder : ""}`}
+						/>
+						{errors.email && <ErrorMessage text={errors.email} />}
+					</div>
 
-				<div className={styles.formGroup}>
-					<FormInput
-					label="Номер телефона"
-					type="tel"
-					id="phone"
-					inputName="phone"
-					value={formData.user.phone}
-					onChange={handleChange}
-					className={`${styles.input} ${errors.phone ? styles.errorBorder : ""}`}
-					/>
-					{errors.phone && <ErrorMessage text={errors.phone} />}
-				</div>
+					<div className={styles.formGroup}>
+						<FormInput
+							label="Номер телефона"
+							type="tel"
+							id="phone"
+							inputName="phone"
+							value={formData.user.phone}
+							onChange={handleChange}
+							className={`${styles.input} ${errors.phone ? styles.errorBorder : ""}`}
+						/>
+						{errors.phone && <ErrorMessage text={errors.phone} />}
+					</div>
 				</div>
 
 				<button type="submit" className={styles.button} disabled={isSaving}>
-				Сохранить
+					Сохранить
 				</button>
 			</form>
 		</div>

@@ -16,7 +16,7 @@
 // export default function ApplicantAccount() {
 //   const dispatch = useDispatch();
 //   const isLoading = useSelector((state) => state.accountUser.isLoading);
-  
+
 //   useEffect(() => {
 //     dispatch(getApplicantData(useUserId('access_token')));
 //   }, [dispatch]);
@@ -155,9 +155,14 @@ export default function ApplicantAccount() {
                 <AsideSteps setCurrentStepTitle={setCurrentStepTitle} />
               </div>
             </aside>
-            <div>{isLoading ? <LoadingSpinner /> : <Account />}</div>
-
-
+            <div className={styles.content}>
+              <Account />
+              {isLoading && (
+                <div className={styles.loadingOverlay}>
+                  <LoadingSpinner />
+                </div>
+              )}
+            </div>
           </>
         )}
       </div>
