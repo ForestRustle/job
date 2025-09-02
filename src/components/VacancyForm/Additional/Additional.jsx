@@ -18,16 +18,17 @@ import { setStep } from '@/store/progressSlice';
 
 const Additional = () => {
   const dispatch = useDispatch();
-  const router = useRouter();
+
   const userData = useSelector((state) => {
     return state.accountUser.employer;
   });
 
   const vacancyData = useSelector((state) => state.vacancies.vacancy);
   const currentPage = useSelector((state) => state.page);
-  const currentStep = useSelector((state) => state.progress.currentStep); 
+  const currentStep = useSelector((state) => state.progress.currentStep);
   const [isRadioSelected, setRadioSelected] = useState(false);
   const [errRadio, setErrRadio] = useState(false);
+  const [langErrors, setLangErrors] = useState({});
   const levels = ['Среднее', 'Среднее специальное', 'Высшее', 'Не требуется'];
   const [formData, setFormData] = useState({
     id: vacancyData.id || null,
@@ -46,7 +47,7 @@ const Additional = () => {
     saveFormState(currentPage, currentStep);
   }, [currentPage, currentStep]);
 
-  
+
 
   useEffect(() => {
     if (Boolean(formData.education_level)) {
@@ -74,7 +75,56 @@ const Additional = () => {
     return true;
   };
 
+  const isFilled = (v) => v !== null && v !== undefined && v !== '';
+
+  const validateLanguages = (rows = []) => {
+    const next = {};
+    rows.forEach((row, index) => {
+      const langChosen = isFilled(row && row.language);
+      const levelChosen = isFilled(row && row.language_level);
+
+      if (langChosen && !levelChosen) {
+        next[index] = { ...(next[index] || {}), level: true };
+      }
+      if (!langChosen && levelChosen) {
+        next[index] = { ...(next[index] || {}), language: true };
+      }
+      //Валидация на случай, если оба поля присутствуют, но не заполнены. Временно убрана в связи с требованиями документации
+      // if (!langChosen && !levelChosen) {
+      //   next[index] = { ...(next[index] || {}), language: true, level: true };
+      // }
+    });
+    return next;
+  }
+
+  const clearLangError = (index, key) => {
+    setLangErrors((prev) => {
+      if (!prev[index]) return prev;
+      const next = { ...prev };
+      const row = { ...next[index] };
+      delete row[key];
+      if (Object.keys(row).length === 0) delete next[index];
+      else next[index] = row;
+      return next;
+    });
+  };
+
   const handlePublic = () => {
+    const nextLangErrors = validateLanguages(vacancyData.language);
+    setLangErrors(nextLangErrors);
+    const langsOK = Object.keys(nextLangErrors).length === 0;
+
+    const radioOK = isFilled(formData.education_level);
+
+    if (!langsOK || !radioOK) {
+      setErrRadio(!radioOK);
+      return false;
+    }
+
+    setErrRadio(false);
+    dispatch(updateVacancyKey({ key: 'education_level', data: formData.education_level }));
+    dispatch(updateVacancyKey({ key: 'language', data: formData.language }));
+
     const postData = {
       language: formData.language,
       position: vacancyData.position,
@@ -96,29 +146,14 @@ const Additional = () => {
       remote_is_available: vacancyData.remote_is_available,
       no_experience: vacancyData.no_experience,
     };
-    if (isRadioSelected) {
 
-      setErrRadio(false);
-      dispatch(
-        updateVacancyKey({
-          key: 'education_level',
-          data: formData.education_level,
-        })
-      );
-      dispatch(updateVacancyKey({ key: 'language', data: formData.language }));
-      if (vacancyData.id && userData.vacancy_ids.includes(vacancyData.id)) {
-        dispatch(patchVacancy({ id: vacancyData.id, data: postData }));
-    
-        router.push(linkHrefEmployerAccount);
-    
-      } else {
-        dispatch(postVacancy(postData));
-      }
-      return true;
+    if (vacancyData.id && userData.vacancy_ids.includes(vacancyData.id)) {
+      dispatch(patchVacancy({ id: vacancyData.id, data: postData }));
     } else {
-      setErrRadio(true);
-      return false;
+      dispatch(postVacancy(postData));
     }
+
+    return true;
   };
 
   return (
@@ -145,7 +180,7 @@ const Additional = () => {
         </div>
       </div>
       <div className={styles.rightBlock__languages}>
-        <FormLanguages />
+        <FormLanguages langErrors={langErrors} clearLangError={clearLangError} />
       </div>
       <div className={styles.rightBlock__buttons}>
         <FormButton

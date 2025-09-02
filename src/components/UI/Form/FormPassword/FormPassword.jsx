@@ -19,6 +19,7 @@ function FormPassword({
   forEnter,
   disabled, // Новый пропс disabled
   noValidate = false,
+  currentPasswordErrors = []
 }) {
   const [inputValue, setInputValue] = useState(value || '');
   const [errors, setErrors] = useState([]);
@@ -110,9 +111,8 @@ function FormPassword({
               handleHiddenChange(e);
             }}
             placeholder={placeholder}
-            className={`${styles.input} ${
-              errors.length > 0 ? styles.errorBorder : ''
-            } ${className} ${forModalSign && styles.inputModal}`}
+            className={`${styles.input} ${errors.length > 0 ? styles.errorBorder : ''
+              } ${className} ${forModalSign && styles.inputModal}`}
             disabled={disabled} // Передаем пропс disabled
           />
 
@@ -164,6 +164,17 @@ function FormPassword({
               messages={successMessages}
               biggerText={biggerErrorText}
             />
+          </div>
+        )}
+        {currentPasswordErrors.length > 0 && (
+          <div className={styles.errors_wrap}>
+            {currentPasswordErrors.map((item, index) => (
+              <ErrorMessage
+                text={item}
+                key={index}
+                biggerText={biggerErrorText}
+              />
+            ))}
           </div>
         )}
       </div>

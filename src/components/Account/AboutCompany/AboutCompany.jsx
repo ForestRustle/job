@@ -71,7 +71,7 @@ const AboutCompany = () => {
 
 	useEffect(() => {
 		if (accountUserData || formData.user.email === "") {
-			
+
 			setFormData({
 				company_name: accountUserData.company_name,
 				tux_number: accountUserData.tux_number,
@@ -148,7 +148,9 @@ const AboutCompany = () => {
 				: !regexLetterNumberInCompanyName.test(formData.company_name)
 					? errorSymbolinCompanyName
 					: formData.company_name.startsWith("-") ||
-						formData.company_name.endsWith("-")
+						formData.company_name.endsWith("-") ||
+						formData.company_name.startsWith("—") ||
+						formData.company_name.endsWith("—")
 						? errorSymbol + ": дефис в начале или конце"
 						: formData.company_name.length > 100
 							? errorMaxSymbols(100)
@@ -160,10 +162,10 @@ const AboutCompany = () => {
 					: formData.tux_number.length < 10
 						? errorMinSymbols(10)
 						: formData.tux_number.length > 12
-						? errorMaxSymbols(12) 
-						: formData.tux_number.length !== 10 && formData.tux_number.length !== 12
-						? errorInnFormat
-						: "",
+							? errorMaxSymbols(12)
+							: formData.tux_number.length !== 10 && formData.tux_number.length !== 12
+								? errorInnFormat
+								: "",
 			legal_address:
 				!formData.legal_address || formData.legal_address === ""
 					? errorEmpty
@@ -271,9 +273,8 @@ const AboutCompany = () => {
 					<div className={styles.formFields}>
 						<div className={styles.formGroup}>
 							<FormInput
-								className={`${styles.formInput} ${
-									showErrors && errors.company_name ? styles.errorBorder : ""
-								}`}
+								className={`${styles.formInput} ${showErrors && errors.company_name ? styles.errorBorder : ""
+									}`}
 								value={formData.company_name}
 								onChange={handleChange}
 								id='company_name'
@@ -293,9 +294,8 @@ const AboutCompany = () => {
 						</div>
 						<div className={styles.formGroup}>
 							<FormInput
-								className={`${styles.formInput} ${
-									showErrors && errors.url ? styles.errorBorder : ""
-								}`}
+								className={`${styles.formInput} ${showErrors && errors.url ? styles.errorBorder : ""
+									}`}
 								id='tux_number'
 								label='ИНН компании'
 								type='text'
@@ -347,9 +347,8 @@ const AboutCompany = () => {
 						</div>
 						<div className={styles.formGroup}>
 							<FormInput
-								className={`${styles.formInput} ${
-									showErrors && errors.url ? styles.errorBorder : ""
-								}`}
+								className={`${styles.formInput} ${showErrors && errors.url ? styles.errorBorder : ""
+									}`}
 								value={formData.url}
 								onChange={handleChange}
 								id='url'
@@ -365,9 +364,8 @@ const AboutCompany = () => {
 						</div>
 						<div className={styles.formGroup}>
 							<FormInput
-								className={`${styles.formInput} ${
-									showErrors && errors.email ? styles.errorBorder : ""
-								}`}
+								className={`${styles.formInput} ${showErrors && errors.email ? styles.errorBorder : ""
+									}`}
 								type='email'
 								value={formData.user.email}
 								onChange={handleChange}
@@ -392,9 +390,8 @@ const AboutCompany = () => {
 								placeholder='+7 (777) 777 77 77'
 								value={formData.user.phone}
 								onChange={handleChange}
-								className={`${styles.formInput} ${
-									errors.phone ? styles.errorBorder : ""
-								}`}
+								className={`${styles.formInput} ${errors.phone ? styles.errorBorder : ""
+									}`}
 							/>
 							{showErrors && errors.phone && (
 								<ErrorMessage
@@ -404,9 +401,8 @@ const AboutCompany = () => {
 						</div>
 						<div className={styles.formGroup}>
 							<FormText
-								className={`${styles.formInputDescription}  ${
-									showErrors && errors.description ? styles.errorBorder : ""
-								}`}
+								className={`${styles.formInputDescription}  ${showErrors && errors.description ? styles.errorBorder : ""
+									}`}
 								onChange={handleChange}
 								rows={7}
 								name='description'

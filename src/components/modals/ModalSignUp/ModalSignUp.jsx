@@ -612,7 +612,9 @@ const ModalSignUp = ({ open }) => {
 					});
 				} else if (
 					formData.company_name.startsWith("-") ||
-					formData.company_name.endsWith("-")
+					formData.company_name.endsWith("-") ||
+					formData.company_name.startsWith("—") ||
+					formData.company_name.endsWith("—")
 				) {
 					newErrors.push({
 						id: "company_name",

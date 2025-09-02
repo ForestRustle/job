@@ -33,11 +33,6 @@ const ModalPublishResume = ({ open, handleClose }) => {
         <h2 id="alert-dialog-title" className={styles.modalDialogTitle}>
           Резюме создано
         </h2>
-        {/* <div className={styles.modalDialogContent}>
-          <p id="alert-dialog-description" className={styles.modalDialogText}>
-            После модерации Вам придёт уведомление
-          </p>
-        </div> */}
         <div className={styles.modalDialogActions}>
           <Link
             href={linkHrefVacancies}

@@ -1,3 +1,5 @@
+import React from 'react';
+
 // Функция конвертации формата работы из массива чисел в массив строк
 export const format = (arr) => {
    const newFormat = [];
@@ -27,9 +29,17 @@ export const schedule = (arr) => {
 export const expPeriodToString = (item, monthConvert) => {
   const monthStart =  monthConvert(item.start_month);
   const yearStart = item.start_year;
-  const monthEnd = monthConvert(item.end_month);
-  const yearEnd = item.end_year;
+  const monthEnd = item.end_month === null ? '' : monthConvert(item.end_month);
+  const yearEnd = item.end_year === null ? ' по настоящее время' : item.end_year;
 
-  const result = String(monthStart + " " + yearStart + "-" + monthEnd + " " + yearEnd);
+  
+
+  const result = (
+    <>
+      {monthStart + " " + yearStart + "-"}
+      <br />
+      {monthEnd + " " + yearEnd}
+    </>
+  );
   return result
 }

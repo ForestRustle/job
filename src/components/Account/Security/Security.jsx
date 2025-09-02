@@ -20,7 +20,7 @@ const Security = () => {
   // Ключи для сброса компонентов FormPassword
   const [currentPasswordKey, setCurrentPasswordKey] = useState(0);
   const [newPasswordKey, setNewPasswordKey] = useState(0);
-  
+
   const accessToken = useCookie('access_token');
 
   //Сброс всех состояний
@@ -91,20 +91,20 @@ const Security = () => {
       });
 
       const data = await response.json();
-      
+
       if (!response.ok) {
         throw new Error(data.error || 'Неверный текущий пароль');
       }
 
       resetForm();
       setShowNotification(true);
-      
+
       setTimeout(() => {
         setShowNotification(false);
       }, 3000);
 
     } catch (error) {
-      setErrors([error.message]);
+      setCurrentPasswordError([error.message]);
     }
   };
 
@@ -139,16 +139,19 @@ const Security = () => {
             onChange={(e) => setCurrentPassword(e.target.value)}
             className={styles.input}
             disabled={!isChangingPassword}
+            noValidate={true}
+            forEnter={true}
+            currentPasswordErrors={currentPasswordError ? [currentPasswordError] : []}
           />
 
-        {!isChangingPassword && (
-          <button
-            className={styles.changePasswordButton}
-            onClick={handleChangePasswordClick}
-          >
-            Изменить пароль
-          </button>
-        )}
+          {!isChangingPassword && (
+            <button
+              className={styles.changePasswordButton}
+              onClick={handleChangePasswordClick}
+            >
+              Изменить пароль
+            </button>
+          )}
         </div>
         {isChangingPassword && (
           <>
@@ -162,24 +165,9 @@ const Security = () => {
                 biggerErrorText={true}
                 onChange={(e) => setNewPassword(e.target.value)}
                 className={styles.input}
-                noValidate={true}
               />
             </div>
-            {errors.length > 0 && (
-              <div className={styles.errorMessage}>
-                {errors.map((error, index) => (
-                  <ErrorMessage
-                    key={index}
-                    text={error}
-                    noimg={false}
-                    center={true}
-                    biggerText={true}
-                  />
-                ))}
-              </div>
-            )}
 
-          
             <div className={styles.boxBtn}>
               <button
                 className={styles.saveButton}

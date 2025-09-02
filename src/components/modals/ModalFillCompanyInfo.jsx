@@ -158,7 +158,9 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
 				: !regexLetterNumberInCompanyName.test(formData.company_name)
 					? errorSymbolinCompanyName
 					: formData.company_name.startsWith("-") ||
-						  formData.company_name.endsWith("-")
+						  formData.company_name.endsWith("-") ||
+						  formData.company_name.startsWith("—") ||
+						  formData.company_name.endsWith("—")
 						? errorSymbol + ": дефис в начале или конце"
 						: formData.company_name.length < 2
 							? errorMinSymbols(2)

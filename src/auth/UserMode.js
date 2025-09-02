@@ -25,7 +25,8 @@ const UserMode = () => {
   const dispatch = useDispatch();
 
   const [user_id, setUserId] = useState(useUserId('access_token'));
-
+  const currentAddresses = useSelector((state) => state.addresses.addresses);
+  const legalAddress = userData.employer.legal_address?.trim();
   useEffect(() => {
     if (keys) {
       if (useCookie('access_token')) {
@@ -60,10 +61,11 @@ const UserMode = () => {
   }, [userData.applicant.user.email, userData.employer.user.email, user_id]);
 
   useEffect(() => {
-    if (userData.employer.legal_address) {
-      dispatch(addAddress(userData.employer.legal_address));
+    if (!legalAddress) return;
+    if (!currentAddresses.includes(legalAddress)) {
+      dispatch(addAddress(legalAddress));
     }
-  }, [userData.employer.legal_address]);
+  }, [legalAddress, currentAddresses, dispatch]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;

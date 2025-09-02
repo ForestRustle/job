@@ -159,7 +159,7 @@ const Additional = () => {
       //   isValid = false;
       // }
 
-            
+
       // XSS проверка для достижений
       if (portfolio.portfolio_description && hasXSSPatternsSync(portfolio.portfolio_description)) {
         newErrors[`portfolio-description-${index}`] = errorXSSDetected;
@@ -465,7 +465,7 @@ const Additional = () => {
   //   return true;
   // };
 
-  
+
   const handleNext = async (e) => {
     if (e && e.preventDefault) e.preventDefault();
     setIsSubmitting(true);
@@ -606,10 +606,9 @@ const Additional = () => {
       {resumeStoreData.language.map((language, index) => (
         <div
           key={index}
-          className={`${styles.box} ${
-            resumeStoreData.language.length > 1 ? styles.showDelete : ''
-            ? styles.errorInput : ""
-          }`}
+          className={`${styles.box} ${resumeStoreData.language.length > 1 ? styles.showDelete : ''
+              ? styles.errorInput : ""
+            }`}
         >
           <div className={styles.label__wrap}>
             <label>Владение языками</label>
@@ -634,9 +633,8 @@ const Additional = () => {
             <FormSelect
               array={languages}
               label="Язык"
-              className={`${styles.date} ${
-                errors[`language-${index}`] && styles.errorInput
-              }`}
+              className={`${styles.date} ${errors[`language-${index}`] && styles.errorInput
+                }`}
               id={`language-${index}`}
               name={`language-${index}`}
               value={language.language}
@@ -660,9 +658,8 @@ const Additional = () => {
             <FormSelect
               array={languageLevels}
               label="Уровень"
-              className={`${styles.date} ${
-                errors[`language_level-${index}`] && styles.errorInput
-              }`}
+              className={`${styles.date} ${errors[`language_level-${index}`] && styles.errorInput
+                }`}
               id={`language_level-${index}`}
               name={`language_level-${index}`}
               isNumber={true}
@@ -697,10 +694,9 @@ const Additional = () => {
       {resumeStoreData.training.map((course, index) => (
         <div
           key={index}
-          className={`${styles.box} ${
-            resumeStoreData.training.length > 1 ? styles.showDelete : ''
-            ? styles.errorInput : ""
-          }`}
+          className={`${styles.box} ${resumeStoreData.training.length > 1 ? styles.showDelete : ''
+              ? styles.errorInput : ""
+            }`}
         >
           <div className={styles.label__wrap}>
             <label>Повышение квалификации и курсы</label>
@@ -794,9 +790,8 @@ const Additional = () => {
             <div className={styles.year__box}>
               <FormSelect
                 array={years}
-                className={`${styles.year__item} ${
-                  errors[`training_end_year-${index}`] && styles.errorInput
-                }`}
+                className={`${styles.year__item} ${errors[`training_end_year-${index}`] && styles.errorInput
+                  }`}
                 value={course.training_end_year}
                 onChange={(selectedValue) => {
                   if (selectedValue < birthYear) {
@@ -892,10 +887,9 @@ const Additional = () => {
       {resumeStoreData.portfolio.map((portfolio, index) => (
         <div
           key={index}
-          className={`${styles.box} ${
-            resumeStoreData.portfolio.length > 1 ? styles.showDelete : ''
-            ? styles.errorInput : ""
-          }`}
+          className={`${styles.box} ${resumeStoreData.portfolio.length > 1 ? styles.showDelete : ''
+              ? styles.errorInput : ""
+            }`}
         >
           <div className={styles.label__wrap}>
             <label>Портфолио</label>
@@ -1027,9 +1021,8 @@ const Additional = () => {
                 });
               }}
               // className={styles.portfolioDescription}
-              className={`${styles.portfolioDescription} ${
-                errors[`portfolio-description-${index}`] && styles.errorInput
-              }`}
+              className={`${styles.portfolioDescription} ${errors[`portfolio-description-${index}`] && styles.errorInput
+                }`}
             />
             {errors[`portfolio-description-${index}`] && (
               <ErrorMessage
@@ -1051,11 +1044,11 @@ const Additional = () => {
 
       <div>
         <FormButton
-        onClickNext={handleNext} 
-        onClickBack={handleBack} 
-        disabled={isSubmitting || requestErrors.length > 0 || Object.keys(errors).length > 0}
+          onClickNext={handleNext}
+          onClickBack={handleBack}
+          disabled={isSubmitting || requestErrors.length > 0 || Object.keys(errors).length > 0}
 
-        
+
         />
       </div>
     </div>
