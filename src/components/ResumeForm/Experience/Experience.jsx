@@ -172,14 +172,14 @@ const Experience = () => {
         });
         setPeriodErrors((prev) => ({ ...prev, start_year: true }));
       }
-      if (workPeriod.end_month === '' && !workPeriod.to_date) {
+      if (!workPeriod.end_month && !workPeriod.to_date) {
         newErrors.push({
           id: `timePeriod_${index}`,
           text: '',
         });
         setPeriodErrors((prev) => ({ ...prev, end_month: true }));
       }
-      if (workPeriod.end_year === '' && !workPeriod.to_date) {
+      if (!workPeriod.end_year && !workPeriod.to_date) {
         newErrors.push({
           id: `timePeriod_${index}`,
           text: '',
