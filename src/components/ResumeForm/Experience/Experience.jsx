@@ -5,7 +5,7 @@ import FormButton from '@/components/UI/Form/FormButton/FormButton';
 import FormCheckbox from '@/components/UI/Form/FormCheckbox/FormCheckbox';
 import WorkPlaceItem from './WorkPlaceItem/WorkPlaceItem';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import styles from './Experience.module.scss';
 import { regexLetterNumberSymbol, regexText } from '@/regex';
@@ -55,6 +55,22 @@ const Experience = () => {
             : [defaultWorkPlace]
           : [defaultWorkPlace],
       });
+      
+      // Инициализируем periodErrors для каждого элемента experience
+      const experienceArray = Array.isArray(resumeStoreData.experience)
+        ? resumeStoreData.experience.length > 0
+          ? resumeStoreData.experience
+          : [defaultWorkPlace]
+        : [defaultWorkPlace];
+        
+      const initialPeriodErrors = experienceArray.map(() => ({
+        start_month: false,
+        start_year: false,
+        end_month: false,
+        end_year: false,
+      }));
+      
+      setPeriodErrors(initialPeriodErrors);
     }
   }, [resumeStoreData]);
   
@@ -62,12 +78,7 @@ const Experience = () => {
 
   const [disabled, setDisabled] = useState(resumeStoreData.experience.to_date? true : false);
   const [errors, setErrors] = useState([]);
-  const [periodErrors, setPeriodErrors] = useState({
-    start_month: false,
-    start_year: false,
-    end_month: false,
-    end_year: false,
-  });
+  const [periodErrors, setPeriodErrors] = useState([]);
 
   useEffect(() => {
     resumeStoreData.no_experience ? setDisabled(true) : setDisabled(false);
@@ -89,15 +100,16 @@ const Experience = () => {
     setDisabled(e.target.checked);
     const value = e.target.checked ? ['Без опыта'] : [''];
     if (value === '') {
-      validateForm();
+      // Выполняем валидацию в следующем тике, чтобы избежать setState во время рендера
+      setTimeout(() => validateForm(), 0);
     } else {
       setErrors([]);
-      setPeriodErrors({
+      setPeriodErrors([{
         start_month: false,
         start_year: false,
         end_month: false,
         end_year: false,
-      });
+      }]);
     }
     setFormData((prevFormData) => ({
       ...prevFormData,
@@ -134,13 +146,40 @@ const Experience = () => {
   const handleAddWorkPlace = e => {
     e.preventDefault();
     dispatch(addExperience());
+    // Добавляем новый объект periodErrors для нового места работы
+    setPeriodErrors(prev => [...prev, {
+      start_month: false,
+      start_year: false,
+      end_month: false,
+      end_year: false,
+    }]);
   };
 
   const handleDeleteWorkPlace = (count, id) => {
     dispatch(deleteExperience(count));
+    // Удаляем соответствующий элемент из periodErrors
+    setPeriodErrors(prev => prev.filter((_, index) => index !== count));
     if (id !== null && id !== '') {
       dispatch(deleteResumeExperience(id));
     }
+  };
+
+  // Функция для обновления periodErrors конкретного элемента
+  const updatePeriodErrors = (index, errorData) => {
+    setPeriodErrors(prev => {
+      const newErrors = [...prev];
+      if (newErrors[index]) {
+        const updatedItem = { ...newErrors[index], ...errorData };
+        const hasChanges = Object.keys(errorData).some(
+          key => newErrors[index][key] !== updatedItem[key]
+        );
+        if (hasChanges) {
+          newErrors[index] = updatedItem;
+          return newErrors;
+        }
+      }
+      return prev; 
+    });
   };
 
   const validateForm = () => {
@@ -163,28 +202,28 @@ const Experience = () => {
           id: `timePeriod_${index}`,
           text: '',
         });
-        setPeriodErrors((prev) => ({ ...prev, start_month: true }));
+        updatePeriodErrors(index, { start_month: true });
       }
       if (workPeriod.start_year === '') {
         newErrors.push({
           id: `timePeriod_${index}`,
           text: '',
         });
-        setPeriodErrors((prev) => ({ ...prev, start_year: true }));
+        updatePeriodErrors(index, { start_year: true });
       }
       if (!workPeriod.end_month && !workPeriod.to_date) {
         newErrors.push({
           id: `timePeriod_${index}`,
           text: '',
         });
-        setPeriodErrors((prev) => ({ ...prev, end_month: true }));
+        updatePeriodErrors(index, { end_month: true });
       }
       if (!workPeriod.end_year && !workPeriod.to_date) {
         newErrors.push({
           id: `timePeriod_${index}`,
           text: '',
         });
-        setPeriodErrors((prev) => ({ ...prev, end_year: true }));
+        updatePeriodErrors(index, { end_year: true });
       }
       if (!workPeriod.company_name) {
         newErrors.push({
@@ -408,8 +447,13 @@ const Experience = () => {
             multiply={resumeStoreData.experience.length > 1}
             errors={errors}
             setErrors={setErrors}
-            periodErrors={periodErrors}
-            setPeriodErrors={setPeriodErrors}
+            periodErrors={periodErrors[index] || {
+              start_month: false,
+              start_year: false,
+              end_month: false,
+              end_year: false,
+            }}
+            setPeriodErrors={(errorData) => updatePeriodErrors(index, errorData)}
             handleDelete={handleDeleteWorkPlace}
             className={requestErrors.includes(index) ? styles.errorInput : ""}
           />
