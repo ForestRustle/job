@@ -46,34 +46,40 @@ const Vacancy = ({ id_vacancy }) => {
     
   const handleKeyDown = (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {
-      e.preventDefault();
-      const value = e.target.value;
-      const name = e.target.name;
-      const cursorPosition = e.target.selectionStart;
-      const newValue =
-        value.slice(0, cursorPosition) + '\n' + value.slice(cursorPosition);
-
-      setFormData({
-        ...formData,
-        [name]: newValue,
-      });
+      // Разрешаем стандартное поведение браузера для переноса строки
+      // Не вмешиваемся в обработку, чтобы не сбивать курсор
+      return;
     }
   };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
+    
+    // Только устанавливаем значение, никакой дополнительной обработки
+    setFormData({
+      ...formData,
+      [name]: value,
+    });
+  };
+
+  const handleBlur = (e) => {
+    const { name, value } = e.target;
+    
+    // Полная обработка при потере фокуса
     let updatedValue = value
-      .replace(/\s{2,}/g, '  ')
-      .replace(/^\s+|\s+$/g, ' ');
+      .replace(/ {2,}/g, ' ')     // заменяем множественные пробелы на один (только пробелы, не \n)
+      .replace(/^[ \t]+|[ \t]+$/g, ''); // убираем только пробелы и табы в начале и конце, сохраняем \n
 
     if (updatedValue.length > 0) {
       updatedValue = updatedValue[0].toUpperCase() + updatedValue.slice(1);
     }
+    
     setFormData({
       ...formData,
       [name]: updatedValue,
     });
 
+    // Убираем ошибки если текст достаточно длинный после форматирования
     const updatedErrors = errors.filter((error) => error.id !== name);
     if (updatedValue.length >= 50) {
       setErrors(updatedErrors);
@@ -204,6 +210,7 @@ const Vacancy = ({ id_vacancy }) => {
               name="description"
               value={formData.description}
               onChange={handleChange}
+              onBlur={handleBlur}
               placeholder="Введите не менее 50 символов"
               onKeyDown={handleKeyDown}
               className={`${styles.textarea} ${getErrorClass('description')}`}
@@ -231,6 +238,7 @@ const Vacancy = ({ id_vacancy }) => {
               name="qualification_requirements"
               value={formData.qualification_requirements}
               onChange={handleChange}
+              onBlur={handleBlur}
               placeholder="Введите не менее 50 символов"
               onKeyDown={handleKeyDown}
               className={`${styles.textarea} ${getErrorClass(
@@ -263,6 +271,7 @@ const Vacancy = ({ id_vacancy }) => {
               name="responsibilities"
               value={formData.responsibilities}
               onChange={handleChange}
+              onBlur={handleBlur}
               placeholder="Введите не менее 50 символов"
               onKeyDown={handleKeyDown}
               className={`${styles.textarea} ${getErrorClass(
@@ -291,6 +300,7 @@ const Vacancy = ({ id_vacancy }) => {
               name="conditions"
               value={formData.conditions}
               onChange={handleChange}
+              onBlur={handleBlur}
               placeholder="Введите не менее 50 символов"
               onKeyDown={handleKeyDown}
               className={`${styles.textarea} ${getErrorClass('conditions')}`}
