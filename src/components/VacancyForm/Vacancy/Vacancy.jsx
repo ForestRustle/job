@@ -33,17 +33,17 @@ const Vacancy = ({ id_vacancy }) => {
   });
 
   // Инициализация XSS защиты
-    useEffect(() => {
-      const initProtection = async () => {
-        await initXSSProtection();
-      };
-      initProtection();
-    }, []);
+  useEffect(() => {
+    const initProtection = async () => {
+      await initXSSProtection();
+    };
+    initProtection();
+  }, []);
 
-    useEffect(() => {
-      saveFormState(currentPage, currentStep);
-    }, [currentPage, currentStep]);
-    
+  useEffect(() => {
+    saveFormState(currentPage, currentStep);
+  }, [currentPage, currentStep]);
+
   const handleKeyDown = (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
@@ -63,8 +63,8 @@ const Vacancy = ({ id_vacancy }) => {
   const handleChange = (e) => {
     const { name, value } = e.target;
     let updatedValue = value
-      .replace(/\s{2,}/g, '  ')
-      .replace(/^\s+|\s+$/g, ' ');
+      .replace(/\s{2,}/g, ' ')
+      .trim();
 
     if (updatedValue.length > 0) {
       updatedValue = updatedValue[0].toUpperCase() + updatedValue.slice(1);
@@ -106,7 +106,7 @@ const Vacancy = ({ id_vacancy }) => {
       }
       //Проверка на опасные XSS-паттерны вместо ограничения символов
       const hasDangerousContent = hasXSSPatternsSync(item.field);
-      
+
       if (hasDangerousContent) {
         newErrors.push({
           id: `${item.id}`,
@@ -129,7 +129,7 @@ const Vacancy = ({ id_vacancy }) => {
     const isValid = validateForm();
 
     if (isValid) {
- 
+
       dispatch(
         updateVacancyKey({
           key: 'description',
@@ -241,15 +241,15 @@ const Vacancy = ({ id_vacancy }) => {
           {errors.find(
             (error) => error.id === 'qualification_requirements'
           ) && (
-            <ErrorMessage
-              noimg={true}
-              text={
-                errors.find(
-                  (error) => error.id === 'qualification_requirements'
-                ).text
-              }
-            />
-          )}
+              <ErrorMessage
+                noimg={true}
+                text={
+                  errors.find(
+                    (error) => error.id === 'qualification_requirements'
+                  ).text
+                }
+              />
+            )}
         </div>
 
         {/* Поле ввода для обязанностей */}

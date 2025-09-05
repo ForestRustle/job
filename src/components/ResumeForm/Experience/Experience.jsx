@@ -21,6 +21,7 @@ import {
   updateResume,
 } from '@/store/API/resumeSlice';
 import { useDivideIntoParagraphs } from '@/hooks/useDivideIntoParagraphs';
+import { normalizeText } from '@/helpers/normalizeText';
 
 const Experience = () => {
   const dispatch = useDispatch();
@@ -29,7 +30,7 @@ const Experience = () => {
 
 
   const [formData, setFormData] = useState(resumeStoreData || null);
-  
+
   const defaultWorkPlace = {
     id: null,
     responsibility: null,
@@ -57,10 +58,10 @@ const Experience = () => {
       });
     }
   }, [resumeStoreData]);
-  
 
 
-  const [disabled, setDisabled] = useState(resumeStoreData.experience.to_date? true : false);
+
+  const [disabled, setDisabled] = useState(resumeStoreData.experience.to_date ? true : false);
   const [errors, setErrors] = useState([]);
   const [periodErrors, setPeriodErrors] = useState({
     start_month: false,
@@ -104,20 +105,20 @@ const Experience = () => {
       no_experience: e.target.checked,
       experience: value
         ? [
-            {
-              id: null,
-              responsibility: null,
-              achievements: null,
-              start_month: null,
-              start_year: null,
-              end_month: null,
-              end_year: null,
-              to_date: false,
-              company_name: null,
-              profession: null,
-              resume: null,
-            },
-          ]
+          {
+            id: null,
+            responsibility: null,
+            achievements: null,
+            start_month: null,
+            start_year: null,
+            end_month: null,
+            end_year: null,
+            to_date: false,
+            company_name: null,
+            profession: null,
+            resume: null,
+          },
+        ]
         : prevFormData.experience,
     }));
     setCheckboxValue((prev) => {
@@ -192,7 +193,7 @@ const Experience = () => {
           text: '',
         });
       }
-  
+
       if (
         workPeriod.company_name &&
         (workPeriod.company_name.startsWith('-') ||
@@ -229,7 +230,7 @@ const Experience = () => {
           text: '',
         });
       }
-      
+
       if (
         workPeriod.profession &&
         (!regexLetterNumberSymbol.test(workPeriod.profession) ||
@@ -253,7 +254,7 @@ const Experience = () => {
           // text: 'Введите не менее 50 символов',
         });
       }
-      
+
       // XSS проверка для обязанностей
       if (workPeriod.responsibility && hasXSSPatternsSync(workPeriod.responsibility)) {
         newErrors.push({
@@ -261,7 +262,7 @@ const Experience = () => {
           text: errorXSSDetected,
         });
       }
-      
+
       if (
         workPeriod.responsibility &&
         workPeriod.responsibility.length > 1000
@@ -278,7 +279,7 @@ const Experience = () => {
           text: errorMinSymbols(50),
         });
       }
-      
+
       // XSS проверка для достижений
       if (workPeriod.achievements && hasXSSPatternsSync(workPeriod.achievements)) {
         newErrors.push({
@@ -286,14 +287,14 @@ const Experience = () => {
           text: errorXSSDetected,
         });
       }
-      
+
       if (workPeriod.achievements && workPeriod.achievements.length > 1000) {
         newErrors.push({
           id: `achievements_${index}`,
           text: errorMaxSymbols(1000),
         });
       }
-  
+
     });
 
     setErrors(newErrors);
@@ -303,7 +304,7 @@ const Experience = () => {
   const [requestErrors, setRequestErrors] = useState([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  
+
 
   const handleNext = async () => {
     setIsSubmitting(true);
@@ -322,14 +323,19 @@ const Experience = () => {
     let hasError = false;
     for (let i = 0; i < resumeStoreData.experience.length; i++) {
       const item = resumeStoreData.experience[i];
+      const normalizedResponsibility = normalizeText(item.responsibility || '', { preserveLineBreaks: true });
+      const normalizedAchievements = normalizeText(item.achievements || '', { preserveLineBreaks: true });
+      const normalizedCompanyName = normalizeText(item.company_name || '', { preserveLineBreaks: true });
+      const normalizedProfession = normalizeText(item.profession || '', { preserveLineBreaks: true });
+
       const fetchData = {
-        responsibility: useDivideIntoParagraphs(item.responsibility),
-        achievements: useDivideIntoParagraphs(item.achievements),
+        responsibility: useDivideIntoParagraphs(normalizedResponsibility),
+        achievements: useDivideIntoParagraphs(normalizedAchievements),
         start_month: item.start_month,
         start_year: item.start_year,
         to_date: item.to_date,
-        company_name: item.company_name,
-        profession: item.profession,
+        company_name: normalizedCompanyName,
+        profession: normalizedProfession,
         resume: formData.id,
         // ✅ При to_date = true отправляем null для очистки базы, при false - реальные значения
         ...(item.to_date === true ? {
@@ -366,7 +372,7 @@ const Experience = () => {
       return false;
     }
 
-    setIsSubmitting(false); 
+    setIsSubmitting(false);
     return true;
   };
 
@@ -401,18 +407,18 @@ const Experience = () => {
 
         {resumeStoreData.experience.map((item, index) => {
           return (
-          <WorkPlaceItem
-            key={item.id || `experience-${index}`}
-            count={index}
-            disabled={disabled}
-            multiply={resumeStoreData.experience.length > 1}
-            errors={errors}
-            setErrors={setErrors}
-            periodErrors={periodErrors}
-            setPeriodErrors={setPeriodErrors}
-            handleDelete={handleDeleteWorkPlace}
-            className={requestErrors.includes(index) ? styles.errorInput : ""}
-          />
+            <WorkPlaceItem
+              key={item.id || `experience-${index}`}
+              count={index}
+              disabled={disabled}
+              multiply={resumeStoreData.experience.length > 1}
+              errors={errors}
+              setErrors={setErrors}
+              periodErrors={periodErrors}
+              setPeriodErrors={setPeriodErrors}
+              handleDelete={handleDeleteWorkPlace}
+              className={requestErrors.includes(index) ? styles.errorInput : ""}
+            />
           );
         })}
         <button

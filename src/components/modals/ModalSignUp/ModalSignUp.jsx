@@ -50,8 +50,8 @@ import {
 } from "@/store/API/accountUserSlice";
 import { useRouter, usePathname } from "next/navigation";
 import { useUserId } from "@/hooks/useUserId";
+import { normalizeFormText } from "@/utils/normalizeFormText";
 
-// const verifyOtpForTest = '1111';
 
 const ModalSignUp = ({ open }) => {
 	if (!open) return null;
@@ -226,19 +226,20 @@ const ModalSignUp = ({ open }) => {
 
 		if (showedPage.step1) {
 			if (validateForm()) {
+				const normalizedData = normalizeFormText(formData);
 				showedPage.applicant
 					? dispatch(
-							updateRegistrationData({
-								nameKey: "applicant",
-								data: formData,
-							})
-						)
+						updateRegistrationData({
+							nameKey: "applicant",
+							data: normalizedData,
+						})
+					)
 					: dispatch(
-							updateRegistrationData({
-								nameKey: "employer",
-								data: formData,
-							})
-						);
+						updateRegistrationData({
+							nameKey: "employer",
+							data: normalizedData,
+						})
+					);
 
 				let postDataPromise;
 
@@ -371,17 +372,17 @@ const ModalSignUp = ({ open }) => {
 		if (storeData.verified) {
 			const postAuthorization = showedPage.applicant
 				? dispatch(
-						postAutorizationData({
-							email: storeData.applicant.email,
-							password: storeData.applicant.password,
-						})
-					)
+					postAutorizationData({
+						email: storeData.applicant.email,
+						password: storeData.applicant.password,
+					})
+				)
 				: dispatch(
-						postAutorizationData({
-							email: storeData.employer.email,
-							password: storeData.employer.password,
-						})
-					);
+					postAutorizationData({
+						email: storeData.employer.email,
+						password: storeData.employer.password,
+					})
+				);
 			postAuthorization
 				.then((response) => {
 					if (!response.error) {
@@ -799,17 +800,17 @@ const ModalSignUp = ({ open }) => {
 
 										showedPage.applicant
 											? dispatch(
-													updateRegistrationData({
-														nameKey: "applicant",
-														data: formData,
-													})
-												)
+												updateRegistrationData({
+													nameKey: "applicant",
+													data: formData,
+												})
+											)
 											: dispatch(
-													updateRegistrationData({
-														nameKey: "employer",
-														data: formData,
-													})
-												);
+												updateRegistrationData({
+													nameKey: "employer",
+													data: formData,
+												})
+											);
 									}}
 								>
 									<img

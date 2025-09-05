@@ -38,6 +38,7 @@ import {
 	useDivideIntoInputText,
 	useDivideIntoParagraphs,
 } from "@/hooks/useDivideIntoParagraphs";
+import { normalizeText } from "@/helpers/normalizeText";
 
 const AboutCompany = () => {
 	const dispatch = useDispatch();
@@ -225,16 +226,18 @@ const AboutCompany = () => {
 			await new Promise((resolve) => setTimeout(resolve, 1000));
 			setIsSaving(false);
 			setShowNotification(true);
+			const normalizedCompanyName = normalizeText(formData.company_name || '');
+			const normalizedCompanyDescription = normalizeText(formData.description || '', { preserveLineBreaks: true });
 			dispatch(
 				patchEmployerData({
 					user_id: useUserId("access_token"),
 					data: {
-						company_name: formData.company_name,
+						company_name: normalizedCompanyName,
 						tux_number: formData.tux_number,
 						logo: formData.logo,
 						legal_address: formData.legal_address,
 						url: formData.url,
-						description: useDivideIntoParagraphs(formData.description.trim()),
+						description: useDivideIntoParagraphs(normalizedCompanyDescription.trim()),
 						user: {
 							email: formData.user.email,
 							phone: formData.user.phone,
