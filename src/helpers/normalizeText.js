@@ -24,7 +24,7 @@ function normalizeText(input, opts) {
     }
     if (o.mapQuotes) {
         s = s.replace(/[\u2018\u2019\u201A\u201B]/g, "'");
-        s = s.replace(/[\u201C\u201D\u201E\u201F«»„]/g, '"');
+        s = s.replace(/[\u201C\u201D\u201E\u201F\u00AB\u00BB\u201E]/g, '"');
     }
     s = s.replace(
         /([A-Za-zА-Яа-яЁё])[\u00A0\u1680\u2000-\u200A\u202F\u205F\u3000]+([A-Za-zА-Яа-яЁё])/g,
