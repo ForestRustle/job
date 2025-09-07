@@ -50,8 +50,8 @@ import {
 } from "@/store/API/accountUserSlice";
 import { useRouter, usePathname } from "next/navigation";
 import { useUserId } from "@/hooks/useUserId";
+import { normalizeFormText } from "@/utils/normalizeFormText";
 
-// const verifyOtpForTest = '1111';
 
 const ModalSignUp = ({ open }) => {
 	if (!open) return null;
@@ -226,24 +226,25 @@ const ModalSignUp = ({ open }) => {
 
 		if (showedPage.step1) {
 			if (validateForm()) {
+				const normalizedData = normalizeFormText(formData);
 				showedPage.applicant
 					? dispatch(
-							updateRegistrationData({
-								nameKey: "applicant",
-								data: formData,
-							})
-						)
+						updateRegistrationData({
+							nameKey: "applicant",
+							data: normalizedData,
+						})
+					)
 					: dispatch(
-							updateRegistrationData({
-								nameKey: "employer",
-								data: formData,
-							})
-						);
+						updateRegistrationData({
+							nameKey: "employer",
+							data: normalizedData,
+						})
+					);
 
 				let postDataPromise;
 
 				if (showedPage.applicant) {
-					postDataPromise = dispatch(postApplicantData(formData));
+					postDataPromise = dispatch(postApplicantData(normalizedData));
 				} else {
 					// Получаем данные из localStorage (если они есть)
 					const storedEmail = localStorage.getItem("prevEmail");
@@ -255,7 +256,7 @@ const ModalSignUp = ({ open }) => {
 					const shouldSend = tuxChanged || emailChanged;
 
 					if (shouldSend) {
-						postDataPromise = dispatch(postEmployerData(formData)).then(
+						postDataPromise = dispatch(postEmployerData(normalizedData)).then(
 							(response) => {
 								if (!response.error) {
 									setPrevTuxNumber(formData.tux_number);
@@ -371,17 +372,17 @@ const ModalSignUp = ({ open }) => {
 		if (storeData.verified) {
 			const postAuthorization = showedPage.applicant
 				? dispatch(
-						postAutorizationData({
-							email: storeData.applicant.email,
-							password: storeData.applicant.password,
-						})
-					)
+					postAutorizationData({
+						email: storeData.applicant.email,
+						password: storeData.applicant.password,
+					})
+				)
 				: dispatch(
-						postAutorizationData({
-							email: storeData.employer.email,
-							password: storeData.employer.password,
-						})
-					);
+					postAutorizationData({
+						email: storeData.employer.email,
+						password: storeData.employer.password,
+					})
+				);
 			postAuthorization
 				.then((response) => {
 					if (!response.error) {
@@ -461,9 +462,10 @@ const ModalSignUp = ({ open }) => {
 
 	//валидация формы
 	const validateForm = () => {
+		const normalizedData = normalizeFormText(formData);
 		let newErrors = [];
 		if (showedPage.mode) {
-			if (formData.mode === null) {
+			if (normalizedData.mode === null) {
 				newErrors.push({
 					id: "mode",
 					text: errorChoice,
@@ -477,78 +479,78 @@ const ModalSignUp = ({ open }) => {
 					text: passwordErrors,
 				});
 			}
-			if (formData.password === null) {
+			if (normalizedData.password === null) {
 				newErrors.push({
 					id: "password",
 					text: "",
 				});
 			}
-			if (formData.email === null) {
+			if (normalizedData.email === null) {
 				newErrors.push({
 					id: "email",
 					text: "",
 				});
-			} else if (formData.email !== null && formData.email.trim() === "") {
+			} else if (normalizedData.email !== null && normalizedData.email.trim() === "") {
 				newErrors.push({
 					id: "email",
 					text: "",
 				});
-			} else if (formData.email.includes("--")) {
+			} else if (normalizedData.email.includes("--")) {
 				newErrors.push({
 					id: "email",
 					text: errorSymbol + ": подряд два дефиса",
 				});
 			} else if (
-				formData.email.includes("——") ||
-				formData.email.includes("––")
+				normalizedData.email.includes("——") ||
+				normalizedData.email.includes("––")
 			) {
 				newErrors.push({
 					id: "email",
 					text: errorSymbol + ": подряд два тире",
 				});
-			} else if (formData.email.includes("..")) {
+			} else if (normalizedData.email.includes("..")) {
 				newErrors.push({
 					id: "email",
 					text: errorSymbol + ": подряд две точки",
 				});
-			} else if (formData.email.includes("__")) {
+			} else if (normalizedData.email.includes("__")) {
 				newErrors.push({
 					id: "email",
 					text: errorSymbol + ": подряд два __",
 				});
-			} else if (!regexEmail.test(formData.email)) {
+			} else if (!regexEmail.test(normalizedData.email)) {
 				newErrors.push({
 					id: "email",
 					text: errorEmailFormat,
 				});
-			} else if (formData.email.length < 6) {
+			} else if (	normalizedData.email.length < 6) {
 				newErrors.push({
 					id: "email",
 					text: errorMinSymbols(6),
 				});
-			} else if (formData.email.length > 254) {
+			} else if (normalizedData.email.length > 254) {
 				newErrors.push({
 					id: "email",
 					text: errorMaxSymbols(254),
 				});
 			}
 			if (showedPage.applicant) {
-				if (formData.first_name === null) {
+				if (normalizedData.first_name === null) {
 					newErrors.push({
 						id: "first_name",
 						text: "",
 					});
 				} else if (
-					formData.first_name !== null &&
-					formData.first_name.trim() === ""
+					normalizedData.first_name !== null &&
+					normalizedData.first_name.trim() === ""
 				) {
 					newErrors.push({
 						id: "first_name",
 						text: "",
 					});
 				} else if (
-					!regexNameSurname.test(formData.first_name) ||
-					!regexText.test(formData.first_name)
+					!regexNameSurname.test(normalizedData.first_name) ||
+					!regexText.test(normalizedData.first_name)
 				) {
 					newErrors.push({
 						id: "first_name",
@@ -556,100 +558,100 @@ const ModalSignUp = ({ open }) => {
 						// text: 'Некорректное значение в поле',
 					});
 				} else if (
-					formData.first_name.startsWith("-") ||
-					formData.first_name.endsWith("-")
+					normalizedData.first_name.startsWith("-") ||
+					normalizedData.first_name.endsWith("-")
 				) {
 					newErrors.push({
 						id: "first_name",
 						text: errorSymbol + ": дефис вначале или конце строки",
 					});
-				} else if (formData.first_name.length > 30) {
+				} else if (normalizedData.first_name.length > 30) {
 					newErrors.push({
 						id: "first_name",
 						text: errorMaxSymbols(30),
 					});
 				}
-				// проверка поле Фамилия
-				if (formData.last_name === null) {
+			// проверка поле Фамилия
+			if (normalizedData.last_name === null) {
+				newErrors.push({
+					id: "last_name",
+					text: "",
+				});
+			} else if (normalizedData.last_name.trim() === "") {
 					newErrors.push({
 						id: "last_name",
 						text: "",
 					});
-				} else if (formData.last_name.trim() === "") {
-					newErrors.push({
-						id: "last_name",
-						text: "",
-					});
-				} else if (
-					formData.last_name.startsWith("-") ||
-					formData.last_name.endsWith("-")
-				) {
-					newErrors.push({
-						id: "last_name",
-						text: errorSymbol + ": дефис в начале или конце",
-					});
-				} else if (
-					!regexNameSurname.test(formData.last_name) ||
-					!regexText.test(formData.last_name)
-				) {
-					newErrors.push({
-						id: "last_name",
+			} else if (
+				normalizedData.last_name.startsWith("-") ||
+				normalizedData.last_name.endsWith("-")
+			) {
+				newErrors.push({
+					id: "last_name",
+					text: errorSymbol + ": дефис в начале или конце",
+				});
+			} else if (
+				!regexNameSurname.test(normalizedData.last_name) ||
+				!regexText.test(normalizedData.last_name)
+			) {
+				newErrors.push({
+					id: "last_name",
 
-						text: errorSymbol,
-					});
-				} else if (formData.last_name.length > 30) {
+					text: errorSymbol,
+				});
+			} else if (normalizedData.last_name.length > 30) {
 					newErrors.push({
 						id: "last_name",
 						text: errorMaxSymbols(30),
 					});
 				}
 			}
-			if (showedPage.employer) {
-				if (formData.company_name === null) {
-					newErrors.push({
-						id: "company_name",
-						text: "",
-					});
-				} else if (
-					formData.company_name.startsWith("-") ||
-					formData.company_name.endsWith("-") ||
-					formData.company_name.startsWith("—") ||
-					formData.company_name.endsWith("—")
-				) {
-					newErrors.push({
-						id: "company_name",
-						text: errorSymbol + ": дефис вначале или конце строки",
-					});
-				} else if (!regexLetterNumberInCompanyName.test(formData.company_name)) {
-					newErrors.push({
-						id: "company_name",
-						text: errorSymbolinCompanyName,
-					});
-				} else if (formData.company_name.length > 100) {
+		if (showedPage.employer) {
+			if (normalizedData.company_name === null) {
+				newErrors.push({
+					id: "company_name",
+					text: "",
+				});
+			} else if (
+				normalizedData.company_name.startsWith("-") ||
+				normalizedData.company_name.endsWith("-") ||
+				normalizedData.company_name.startsWith("—") ||
+				normalizedData.company_name.endsWith("—")
+			) {
+				newErrors.push({
+					id: "company_name",
+					text: errorSymbol + ": дефис вначале или конце строки",
+				});
+			} else if (!regexLetterNumberInCompanyName.test(normalizedData.company_name)) {
+				newErrors.push({
+					id: "company_name",
+					text: errorSymbolinCompanyName,
+				});
+			} else if (normalizedData.company_name.length > 100) {
 					newErrors.push({
 						id: "company_name",
 						text: errorMaxSymbols(100),
 					});
 				}
-				if (formData.tux_number === null) {
-					newErrors.push({
-						id: "tux_number",
-						text: "",
-					});
-				} else if (formData.tux_number.length < 10) {
-					newErrors.push({
-						id: "tux_number",
-						text: errorMinSymbols(10),
-					});
-				} else if (formData.tux_number.length > 12) {
-					newErrors.push({
-						id: "tux_number",
-						text: errorMaxSymbols(12),
-					});
-				} else if (
-					formData.tux_number.length !== 10 &&
-					formData.tux_number.length !== 12
-				) {
+			if (normalizedData.tux_number === null) {
+				newErrors.push({
+					id: "tux_number",
+					text: "",
+				});
+			} else if (normalizedData.tux_number.length < 10) {
+				newErrors.push({
+					id: "tux_number",
+					text: errorMinSymbols(10),
+				});
+			} else if (normalizedData.tux_number.length > 12) {
+				newErrors.push({
+					id: "tux_number",
+					text: errorMaxSymbols(12),
+				});
+			} else if (
+				normalizedData.tux_number.length !== 10 &&
+				normalizedData.tux_number.length !== 12
+			) {
 					newErrors.push({
 						id: "tux_number",
 						text: errorInnFormat,
@@ -799,17 +801,17 @@ const ModalSignUp = ({ open }) => {
 
 										showedPage.applicant
 											? dispatch(
-													updateRegistrationData({
-														nameKey: "applicant",
-														data: formData,
-													})
-												)
+												updateRegistrationData({
+													nameKey: "applicant",
+													data: formData,
+												})
+											)
 											: dispatch(
-													updateRegistrationData({
-														nameKey: "employer",
-														data: formData,
-													})
-												);
+												updateRegistrationData({
+													nameKey: "employer",
+													data: formData,
+												})
+											);
 									}}
 								>
 									<img

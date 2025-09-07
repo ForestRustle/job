@@ -11,6 +11,7 @@ import {
   useDivideIntoInputText,
   useDivideIntoParagraphs,
 } from '@/hooks/useDivideIntoParagraphs';
+import { normalizeText } from '@/helpers/normalizeText';
 
 const PersonalInfo = () => {
   const dispatch = useDispatch();
@@ -50,14 +51,14 @@ const PersonalInfo = () => {
 
     const newErrors = [];
 
-        // XSS проверка для достижений
-        if (hasXSSPatternsSync(value)) {
-          console.log('XSS detected');
-          newErrors.push({
-            id: `about`,
-            text: errorXSSDetected,
-          });
-        }  
+    // XSS проверка для достижений
+    if (hasXSSPatternsSync(value)) {
+      console.log('XSS detected');
+      newErrors.push({
+        id: `about`,
+        text: errorXSSDetected,
+      });
+    }
 
     if (value.length > 0 && value.length < 50) {
       newErrors.push({
@@ -89,15 +90,16 @@ const PersonalInfo = () => {
     setIsSubmitting(true);
     setRequestError(false);
     if (errors.length === 0) {
+      const normalizedAboutSelf = normalizeText(formData.about_self, { preserveLineBreaks: true });
       let res;
       try {
         await dispatch(
-          updateResumeKey({ key: 'about_self', data: formData.about_self })
+          updateResumeKey({ key: 'about_self', data: normalizedAboutSelf })
         );
         res = await dispatch(
           patchResume({
             id_resume: formData.id,
-            data: { about_self: useDivideIntoParagraphs(formData.about_self) },
+            data: { about_self: useDivideIntoParagraphs(normalizedAboutSelf) },
           })
         );
         if (res?.error) {
@@ -124,7 +126,7 @@ const PersonalInfo = () => {
     dispatch(updateResumeKey({ key: 'about_self', data: formData.about_self }));
     return true;
   };
-  
+
   return (
     <div className={styles.aboutSection}>
       <h2 className={styles.title}>О себе</h2>
@@ -148,10 +150,10 @@ const PersonalInfo = () => {
           />
         )}
       </div>
-      <FormButton 
-      onClickNext={handleNext} 
-      onClickBack={handleBack} 
-      disabled={isSubmitting || requestError || errors.length > 0}
+      <FormButton
+        onClickNext={handleNext}
+        onClickBack={handleBack}
+        disabled={isSubmitting || requestError || errors.length > 0}
 
       />
     </div>
