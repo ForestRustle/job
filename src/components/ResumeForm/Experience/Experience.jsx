@@ -5,7 +5,7 @@ import FormButton from '@/components/UI/Form/FormButton/FormButton';
 import FormCheckbox from '@/components/UI/Form/FormCheckbox/FormCheckbox';
 import WorkPlaceItem from './WorkPlaceItem/WorkPlaceItem';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import styles from './Experience.module.scss';
 import { regexLetterNumberSymbol, regexText } from '@/regex';
@@ -21,6 +21,7 @@ import {
   updateResume,
 } from '@/store/API/resumeSlice';
 import { useDivideIntoParagraphs } from '@/hooks/useDivideIntoParagraphs';
+import { normalizeText } from '@/helpers/normalizeText';
 
 const Experience = () => {
   const dispatch = useDispatch();
@@ -29,7 +30,7 @@ const Experience = () => {
 
 
   const [formData, setFormData] = useState(resumeStoreData || null);
-  
+
   const defaultWorkPlace = {
     id: null,
     responsibility: null,
@@ -55,19 +56,30 @@ const Experience = () => {
             : [defaultWorkPlace]
           : [defaultWorkPlace],
       });
+      
+      // Инициализируем periodErrors для каждого элемента experience
+      const experienceArray = Array.isArray(resumeStoreData.experience)
+        ? resumeStoreData.experience.length > 0
+          ? resumeStoreData.experience
+          : [defaultWorkPlace]
+        : [defaultWorkPlace];
+        
+      const initialPeriodErrors = experienceArray.map(() => ({
+        start_month: false,
+        start_year: false,
+        end_month: false,
+        end_year: false,
+      }));
+      
+      setPeriodErrors(initialPeriodErrors);
     }
   }, [resumeStoreData]);
-  
 
 
-  const [disabled, setDisabled] = useState(resumeStoreData.experience.to_date? true : false);
+
+  const [disabled, setDisabled] = useState(resumeStoreData.experience.to_date ? true : false);
   const [errors, setErrors] = useState([]);
-  const [periodErrors, setPeriodErrors] = useState({
-    start_month: false,
-    start_year: false,
-    end_month: false,
-    end_year: false,
-  });
+  const [periodErrors, setPeriodErrors] = useState([]);
 
   useEffect(() => {
     resumeStoreData.no_experience ? setDisabled(true) : setDisabled(false);
@@ -89,35 +101,36 @@ const Experience = () => {
     setDisabled(e.target.checked);
     const value = e.target.checked ? ['Без опыта'] : [''];
     if (value === '') {
-      validateForm();
+      // Выполняем валидацию в следующем тике, чтобы избежать setState во время рендера
+      setTimeout(() => validateForm(), 0);
     } else {
       setErrors([]);
-      setPeriodErrors({
+      setPeriodErrors([{
         start_month: false,
         start_year: false,
         end_month: false,
         end_year: false,
-      });
+      }]);
     }
     setFormData((prevFormData) => ({
       ...prevFormData,
       no_experience: e.target.checked,
       experience: value
         ? [
-            {
-              id: null,
-              responsibility: null,
-              achievements: null,
-              start_month: null,
-              start_year: null,
-              end_month: null,
-              end_year: null,
-              to_date: false,
-              company_name: null,
-              profession: null,
-              resume: null,
-            },
-          ]
+          {
+            id: null,
+            responsibility: null,
+            achievements: null,
+            start_month: null,
+            start_year: null,
+            end_month: null,
+            end_year: null,
+            to_date: false,
+            company_name: null,
+            profession: null,
+            resume: null,
+          },
+        ]
         : prevFormData.experience,
     }));
     setCheckboxValue((prev) => {
@@ -134,13 +147,40 @@ const Experience = () => {
   const handleAddWorkPlace = e => {
     e.preventDefault();
     dispatch(addExperience());
+    // Добавляем новый объект periodErrors для нового места работы
+    setPeriodErrors(prev => [...prev, {
+      start_month: false,
+      start_year: false,
+      end_month: false,
+      end_year: false,
+    }]);
   };
 
   const handleDeleteWorkPlace = (count, id) => {
     dispatch(deleteExperience(count));
+    // Удаляем соответствующий элемент из periodErrors
+    setPeriodErrors(prev => prev.filter((_, index) => index !== count));
     if (id !== null && id !== '') {
       dispatch(deleteResumeExperience(id));
     }
+  };
+
+  // Функция для обновления periodErrors конкретного элемента
+  const updatePeriodErrors = (index, errorData) => {
+    setPeriodErrors(prev => {
+      const newErrors = [...prev];
+      if (newErrors[index]) {
+        const updatedItem = { ...newErrors[index], ...errorData };
+        const hasChanges = Object.keys(errorData).some(
+          key => newErrors[index][key] !== updatedItem[key]
+        );
+        if (hasChanges) {
+          newErrors[index] = updatedItem;
+          return newErrors;
+        }
+      }
+      return prev; 
+    });
   };
 
   const validateForm = () => {
@@ -163,28 +203,28 @@ const Experience = () => {
           id: `timePeriod_${index}`,
           text: '',
         });
-        setPeriodErrors((prev) => ({ ...prev, start_month: true }));
+        updatePeriodErrors(index, { start_month: true });
       }
       if (workPeriod.start_year === '') {
         newErrors.push({
           id: `timePeriod_${index}`,
           text: '',
         });
-        setPeriodErrors((prev) => ({ ...prev, start_year: true }));
+        updatePeriodErrors(index, { start_year: true });
       }
-      if (workPeriod.end_month === '' && !workPeriod.to_date) {
+      if (!workPeriod.end_month && !workPeriod.to_date) {
         newErrors.push({
           id: `timePeriod_${index}`,
           text: '',
         });
-        setPeriodErrors((prev) => ({ ...prev, end_month: true }));
+        updatePeriodErrors(index, { end_month: true });
       }
-      if (workPeriod.end_year === '' && !workPeriod.to_date) {
+      if (!workPeriod.end_year && !workPeriod.to_date) {
         newErrors.push({
           id: `timePeriod_${index}`,
           text: '',
         });
-        setPeriodErrors((prev) => ({ ...prev, end_year: true }));
+        updatePeriodErrors(index, { end_year: true });
       }
       if (!workPeriod.company_name) {
         newErrors.push({
@@ -192,7 +232,7 @@ const Experience = () => {
           text: '',
         });
       }
-  
+
       if (
         workPeriod.company_name &&
         (workPeriod.company_name.startsWith('-') ||
@@ -229,7 +269,7 @@ const Experience = () => {
           text: '',
         });
       }
-      
+
       if (
         workPeriod.profession &&
         (!regexLetterNumberSymbol.test(workPeriod.profession) ||
@@ -253,7 +293,7 @@ const Experience = () => {
           // text: 'Введите не менее 50 символов',
         });
       }
-      
+
       // XSS проверка для обязанностей
       if (workPeriod.responsibility && hasXSSPatternsSync(workPeriod.responsibility)) {
         newErrors.push({
@@ -261,7 +301,7 @@ const Experience = () => {
           text: errorXSSDetected,
         });
       }
-      
+
       if (
         workPeriod.responsibility &&
         workPeriod.responsibility.length > 1000
@@ -278,7 +318,7 @@ const Experience = () => {
           text: errorMinSymbols(50),
         });
       }
-      
+
       // XSS проверка для достижений
       if (workPeriod.achievements && hasXSSPatternsSync(workPeriod.achievements)) {
         newErrors.push({
@@ -286,14 +326,14 @@ const Experience = () => {
           text: errorXSSDetected,
         });
       }
-      
+
       if (workPeriod.achievements && workPeriod.achievements.length > 1000) {
         newErrors.push({
           id: `achievements_${index}`,
           text: errorMaxSymbols(1000),
         });
       }
-  
+
     });
 
     setErrors(newErrors);
@@ -303,7 +343,7 @@ const Experience = () => {
   const [requestErrors, setRequestErrors] = useState([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  
+
 
   const handleNext = async () => {
     setIsSubmitting(true);
@@ -322,16 +362,20 @@ const Experience = () => {
     let hasError = false;
     for (let i = 0; i < resumeStoreData.experience.length; i++) {
       const item = resumeStoreData.experience[i];
+      const normalizedResponsibility = normalizeText(item.responsibility || '', { preserveLineBreaks: true });
+      const normalizedAchievements = normalizeText(item.achievements || '', { preserveLineBreaks: true });
+      const normalizedCompanyName = normalizeText(item.company_name || '', { preserveLineBreaks: true });
+      const normalizedProfession = normalizeText(item.profession || '', { preserveLineBreaks: true });
+
       const fetchData = {
-        responsibility: useDivideIntoParagraphs(item.responsibility),
-        achievements: useDivideIntoParagraphs(item.achievements),
+        responsibility: useDivideIntoParagraphs(normalizedResponsibility),
+        achievements: useDivideIntoParagraphs(normalizedAchievements),
         start_month: item.start_month,
         start_year: item.start_year,
         to_date: item.to_date,
-        company_name: item.company_name,
-        profession: item.profession,
+        company_name: normalizedCompanyName,
+        profession: normalizedProfession,
         resume: formData.id,
-        // ✅ При to_date = true отправляем null для очистки базы, при false - реальные значения
         ...(item.to_date === true ? {
           end_month: null,
           end_year: null,
@@ -366,7 +410,7 @@ const Experience = () => {
       return false;
     }
 
-    setIsSubmitting(false); 
+    setIsSubmitting(false);
     return true;
   };
 
@@ -408,8 +452,13 @@ const Experience = () => {
             multiply={resumeStoreData.experience.length > 1}
             errors={errors}
             setErrors={setErrors}
-            periodErrors={periodErrors}
-            setPeriodErrors={setPeriodErrors}
+            periodErrors={periodErrors[index] || {
+              start_month: false,
+              start_year: false,
+              end_month: false,
+              end_year: false,
+            }}
+            setPeriodErrors={(errorData) => updatePeriodErrors(index, errorData)}
             handleDelete={handleDeleteWorkPlace}
             className={requestErrors.includes(index) ? styles.errorInput : ""}
           />

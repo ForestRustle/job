@@ -15,6 +15,7 @@ import { useRouter } from 'next/navigation';
 import { linkHrefEmployerAccount } from '@/Links';
 import { saveFormState } from '@/utils/formStateStorage';
 import { setStep } from '@/store/progressSlice';
+import { normalizeText } from '@/helpers/normalizeText';
 
 const Additional = () => {
   const dispatch = useDispatch();
@@ -125,17 +126,22 @@ const Additional = () => {
     dispatch(updateVacancyKey({ key: 'education_level', data: formData.education_level }));
     dispatch(updateVacancyKey({ key: 'language', data: formData.language }));
 
+    const normalizedDescription = normalizeText(vacancyData.description || '', { preserveLineBreaks: true });
+    const normalizedQualificationRequirements = normalizeText(vacancyData.qualification_requirements || '', { preserveLineBreaks: true });
+    const normalizedResponsibilities = normalizeText(vacancyData.responsibilities || '', { preserveLineBreaks: true });
+    const normalizedConditions = normalizeText(vacancyData.conditions || '', { preserveLineBreaks: true });
+
     const postData = {
       language: formData.language,
       position: vacancyData.position,
-      description: vacancyData.description,
-      qualification_requirements: vacancyData.qualification_requirements,
-      responsibilities: vacancyData.responsibilities,
+      description: normalizedDescription,
+      qualification_requirements: normalizedQualificationRequirements,
+      responsibilities: normalizedResponsibilities,
       work_schedule: vacancyData.work_schedule,
       work_format: vacancyData.work_format,
       address: vacancyData.address,
       city: vacancyData.city,
-      conditions: vacancyData.conditions,
+      conditions: normalizedConditions,
       education_level: formData.education_level, //integer
       experience_from: vacancyData.experience_from, //integer
       experience_to: vacancyData.experience_to, //integer
@@ -146,6 +152,8 @@ const Additional = () => {
       remote_is_available: vacancyData.remote_is_available,
       no_experience: vacancyData.no_experience,
     };
+
+    console.log('Отправляемые данные вакансии:', postData);
 
     if (vacancyData.id && userData.vacancy_ids.includes(vacancyData.id)) {
       dispatch(patchVacancy({ id: vacancyData.id, data: postData }));

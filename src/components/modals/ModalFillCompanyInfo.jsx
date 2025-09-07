@@ -37,6 +37,7 @@ import FormInput from "../UI/Form/FormInput/FormInput";
 import FormText from "../UI/Form/FormText/FormText";
 import styles from "./ModalFillCompanyInfo.module.scss";
 import { useFormateINN } from "@/hooks/useFormateINN";
+import { normalizeFormText } from "@/utils/normalizeFormText";
 
 const ModalFillCompanyInfo = ({ open, handleNext }) => {
 	usePreventScroll(open);
@@ -152,73 +153,74 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
 	};
 
 	const validateForm = () => {
+		const normalizedData = normalizeFormText(formData);
 		const newErrors = {
-			company_name: !formData.company_name
-				? errorEmpty
-				: !regexLetterNumberInCompanyName.test(formData.company_name)
-					? errorSymbolinCompanyName
-					: formData.company_name.startsWith("-") ||
-						  formData.company_name.endsWith("-") ||
-						  formData.company_name.startsWith("—") ||
-						  formData.company_name.endsWith("—")
-						? errorSymbol + ": дефис в начале или конце"
-						: formData.company_name.length < 2
-							? errorMinSymbols(2)
-							: formData.company_name.length > 100
-							? errorMaxSymbols(100)
-							: "",
-			tux_number: !formData.tux_number
-				? errorEmpty
-				: !regexINN.test(formData.tux_number)
-					? errorInnFormat
-					: formData.tux_number.length !== 10 &&
-						  formData.tux_number.length !== 12
-						? "ИНН должен содержать 10 или 12 цифр"
+		company_name: !normalizedData.company_name
+			? errorEmpty
+			: !regexLetterNumberInCompanyName.test(normalizedData.company_name)
+				? errorSymbolinCompanyName
+				: normalizedData.company_name.startsWith("-") ||
+					  normalizedData.company_name.endsWith("-") ||
+					  normalizedData.company_name.startsWith("—") ||
+					  normalizedData.company_name.endsWith("—")
+					? errorSymbol + ": дефис в начале или конце"
+					: normalizedData.company_name.length < 2
+						? errorMinSymbols(2)
+						: normalizedData.company_name.length > 100
+						? errorMaxSymbols(100)
 						: "",
-			legal_address:
-				!formData.legal_address || formData.legal_address === ""
-					? errorEmpty
+		tux_number: !normalizedData.tux_number
+			? errorEmpty
+			: !regexINN.test(normalizedData.tux_number)
+				? errorInnFormat
+				: normalizedData.tux_number.length !== 10 &&
+					  normalizedData.tux_number.length !== 12
+					? "ИНН должен содержать 10 или 12 цифр"
 					: "",
-			url: !formData.url
-				? ""
-				: !regexUrl.test(formData.url)
-					? errorUrlFormat
-					: "",
-			email: !formData.user.email
+		legal_address:
+			!normalizedData.legal_address || normalizedData.legal_address === ""
 				? errorEmpty
-				: formData.user.email.includes("--")
-					? errorSymbol + ": подряд два дефиса"
-					: formData.user.email.includes("——")
+				: "",
+		url: !normalizedData.url
+			? ""
+			: !regexUrl.test(normalizedData.url)
+				? errorUrlFormat
+				: "",
+		email: !normalizedData.user.email
+			? errorEmpty
+			: normalizedData.user.email.includes("--")
+				? errorSymbol + ": подряд два дефиса"
+				: normalizedData.user.email.includes("——")
+					? errorSymbol + ": подряд два тире"
+					: normalizedData.user.email.includes("––")
 						? errorSymbol + ": подряд два тире"
-						: formData.user.email.includes("––")
-							? errorSymbol + ": подряд два тире"
-							: formData.user.email.includes("__")
-								? errorSymbol + ": подряд два __"
-								: formData.user.email.includes("..")
-									? errorSymbol + ": подряд две точки"
-									: !regexEmail.test(formData.user.email)
-										? errorEmailFormat
-										: formData.user.email.length < 6
-											? errorMinSymbols(6)
-											: formData.user.email.length > 254
-												? errorMaxSymbols(254)
-												: "",
-			phone: !formData.user.phone
-				? errorEmpty
-				: formData.user.phone.length < 18
-					? errorMinSymbols(11)
-					: formData.user.phone.length > 18
-						? errorMaxSymbols(11)
-						: !regexPhone.test(formData.user.phone)
-							? errorPhoneFormat
-							: "",
-			description: !formData.description
-				? errorEmpty
-				: formData.description.length < 50
-					? errorMinSymbols(50)
-					: formData.description.length > 1000
-						? errorMaxSymbols(1000)
+						: normalizedData.user.email.includes("__")
+							? errorSymbol + ": подряд два __"
+							: normalizedData.user.email.includes("..")
+								? errorSymbol + ": подряд две точки"
+								: !regexEmail.test(normalizedData.user.email)
+									? errorEmailFormat
+									: normalizedData.user.email.length < 6
+										? errorMinSymbols(6)
+										: normalizedData.user.email.length > 254
+											? errorMaxSymbols(254)
+											: "",
+		phone: !normalizedData.user.phone
+			? errorEmpty
+			: normalizedData.user.phone.length < 18
+				? errorMinSymbols(11)
+				: normalizedData.user.phone.length > 18
+					? errorMaxSymbols(11)
+					: !regexPhone.test(normalizedData.user.phone)
+						? errorPhoneFormat
 						: "",
+		description: !normalizedData.description
+			? errorEmpty
+			: normalizedData.description.length < 50
+				? errorMinSymbols(50)
+				: normalizedData.description.length > 1000
+					? errorMaxSymbols(1000)
+					: "",
 		};
 
 		setErrors(newErrors);
@@ -234,17 +236,18 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
 		if (hasErrors) {
 			return;
 		}
+		const normalizedData = normalizeFormText(formData);
 		dispatch(
 			patchEmployerData({
 				user_id: useUserId("access_token"),
-				data: formData,
-				logo: formData.logo,
+				data: normalizedData,
+				logo: normalizedData.logo,
 			})
 		);
 		dispatch(
 			updateAccountUser({
 				user: "employer",
-				data: formData,
+				data: normalizedData,
 			})
 		);
 		handleNext();

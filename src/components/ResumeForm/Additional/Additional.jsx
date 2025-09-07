@@ -41,6 +41,7 @@ import {
   useDivideIntoInputText,
   useDivideIntoParagraphs,
 } from '@/hooks/useDivideIntoParagraphs';
+import { normalizeText } from '@/helpers/normalizeText';
 
 const Additional = () => {
   const dispatch = useDispatch();
@@ -304,167 +305,8 @@ const Additional = () => {
     years.push(i);
   }
 
-  // const handleNext = (e) => {
-  //   if (e && e.preventDefault) {
-  //     e.preventDefault();
-  //   }
-
-  //   const isValid = validateForm();
-
-  //   if (isValid) {
-  //     resumeStoreData.language.forEach((item, index) => {
-  //       let fetchData = {
-  //         language: item.language,
-  //         language_level: item.language_level,
-  //         resume: resumeStoreData.id,
-  //       };
-  //       if (item.id !== null) {
-  //         dispatch(
-  //           patchResumeLanguage({ id_resume: item.id, data: fetchData })
-  //         );
-  //       } else {
-  //         dispatch(postResumeLanguage(fetchData));
-  //       }
-  //     });
-  //     resumeStoreData.training.forEach((item, index) => {
-  //       let fetchData = {
-  //         institute_name: item.institute_name,
-  //         faculty: item.faculty,
-  //         profession: item.profession,
-  //         training_end_year: item.training_end_year,
-  //         // certificate: item.certificate,
-  //         resume: resumeStoreData.id,
-  //       };
-  //       if (item.id !== null) {
-  //         dispatch(
-  //           patchResumeTraining({
-  //             id_resume: item.id,
-  //             data: fetchData,
-  //             file: item.certificate,
-  //           })
-  //         );
-  //         // dispatch(
-  //         //   patchResumeFile({
-  //         //     id_resume: item.id,
-  //         //     data: item.certificate,
-  //         //   })
-  //         // );
-  //       } else {
-  //         dispatch(
-  //           postResumeTraining({ data: fetchData, file: item.certificate })
-  //         );
-  //       }
-  //     });
-  //     resumeStoreData.portfolio.forEach((item, index) => {
-  //       let fetchData = {
-  //         portfolio_description: useDivideIntoParagraphs(
-  //           item.portfolio_description
-  //         ),
-  //         portfolio_link: item.portfolio_link,
-  //         resume: resumeStoreData.id,
-  //       };
-  //       if (item.id !== null) {
-  //         dispatch(
-  //           patchResumePortfolio({
-  //             id_resume: item.id,
-  //             data: fetchData,
-  //             file: item.portfolio_file,
-  //           })
-  //         );
-  //       } else {
-  //         dispatch(
-  //           postResumePortfolio({ data: fetchData, file: item.portfolio_file })
-  //         );
-  //       }
-  //     });
-  //   }
-  //   return isValid;
-  // };
-
   const [requestErrors, setRequestErrors] = useState([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-  // const handleNext = async (e) => {
-  //   if (e && e.preventDefault) e.preventDefault();
-
-  //   const isValid = validateForm();
-  //   if (!isValid) return false;
-
-  //   // Языки
-  //   for (let i = 0; i < resumeStoreData.language.length; i++) {
-  //     const item = resumeStoreData.language[i];
-  //     const fetchData = {
-  //       language: item.language,
-  //       language_level: item.language_level,
-  //       resume: resumeStoreData.id,
-  //     };
-  //     if (item.id) {
-  //       await dispatch(patchResumeLanguage({ id_resume: item.id, data: fetchData }));
-  //     } else {
-  //       const res = await dispatch(postResumeLanguage(fetchData));
-  //       if (res.payload && res.payload.id) {
-  //         dispatch(updateLanguage({ index: i, key: "id", value: res.payload.id }));
-  //       }
-  //     }
-  //   }
-
-  //   // Курсы
-  //   for (let i = 0; i < resumeStoreData.training.length; i++) {
-  //     const item = resumeStoreData.training[i];
-  //     const fetchData = {
-  //       institute_name: item.institute_name,
-  //       faculty: item.faculty,
-  //       profession: item.profession,
-  //       training_end_year: item.training_end_year,
-  //       resume: resumeStoreData.id,
-  //     };
-  //     if (item.id) {
-  //       await dispatch(
-  //         patchResumeTraining({
-  //           id_resume: item.id,
-  //           data: fetchData,
-  //           file: item.certificate,
-  //         })
-  //       );
-  //     } else {
-  //       const res = await dispatch(
-  //         postResumeTraining({ data: fetchData, file: item.certificate })
-  //       );
-  //       if (res.payload && res.payload.id) {
-  //         dispatch(updateCourse({ index: i, key: "id", value: res.payload.id }));
-  //       }
-  //     }
-  //   }
-
-  //   // Портфолио
-  //   for (let i = 0; i < resumeStoreData.portfolio.length; i++) {
-  //     const item = resumeStoreData.portfolio[i];
-  //     const fetchData = {
-  //       portfolio_description: useDivideIntoParagraphs(item.portfolio_description),
-  //       portfolio_link: item.portfolio_link,
-  //       resume: resumeStoreData.id,
-  //     };
-  //     if (item.id) {
-  //       await dispatch(
-  //         patchResumePortfolio({
-  //           id_resume: item.id,
-  //           data: fetchData,
-  //           file: item.portfolio_file,
-  //         })
-  //       );
-  //     } else {
-  //       const res = await dispatch(
-  //         postResumePortfolio({ data: fetchData, file: item.portfolio_file })
-  //       );
-  //       if (res.payload && res.payload.id) {
-  //         dispatch(updatePortfolio({ index: i, key: "id", value: res.payload.id }));
-  //       }
-  //     }
-  //   }
-
-  //   return true;
-  // };
-
 
   const handleNext = async (e) => {
     if (e && e.preventDefault) e.preventDefault();
@@ -561,8 +403,9 @@ const Additional = () => {
     // Портфолио
     for (let i = 0; i < resumeStoreData.portfolio.length; i++) {
       const item = resumeStoreData.portfolio[i];
+      const normalizedDescription = normalizeText(item.portfolio_description || '', { preserveLineBreaks: true });
       const fetchData = {
-        portfolio_description: useDivideIntoParagraphs(item.portfolio_description),
+        portfolio_description: useDivideIntoParagraphs(normalizedDescription),
         portfolio_link: item.portfolio_link,
         resume: resumeStoreData.id,
       };
@@ -607,7 +450,7 @@ const Additional = () => {
         <div
           key={index}
           className={`${styles.box} ${resumeStoreData.language.length > 1 ? styles.showDelete : ''
-              ? styles.errorInput : ""
+            ? styles.errorInput : ""
             }`}
         >
           <div className={styles.label__wrap}>
@@ -695,7 +538,7 @@ const Additional = () => {
         <div
           key={index}
           className={`${styles.box} ${resumeStoreData.training.length > 1 ? styles.showDelete : ''
-              ? styles.errorInput : ""
+            ? styles.errorInput : ""
             }`}
         >
           <div className={styles.label__wrap}>
@@ -888,7 +731,7 @@ const Additional = () => {
         <div
           key={index}
           className={`${styles.box} ${resumeStoreData.portfolio.length > 1 ? styles.showDelete : ''
-              ? styles.errorInput : ""
+            ? styles.errorInput : ""
             }`}
         >
           <div className={styles.label__wrap}>
