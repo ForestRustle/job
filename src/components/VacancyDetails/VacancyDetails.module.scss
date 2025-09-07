@@ -24,8 +24,11 @@
   .linie {
     border: none;
     border-top: 1px solid rgb(92, 117, 206);
-    margin: 20px 0;
+    margin: 32px 0;
     width: 100%;
+    @include _screenMobile {
+      margin: 32px 0 28px;
+    }
   }
   // .icon {
   //   width: 24px;
@@ -70,11 +73,11 @@
     font-size: 18px;
     font-weight: 400;
     text-align: left;
-    margin: 20px 0;
+    margin: 0;
     word-break: break-word;
     @include _screenMobile {
       font-size: 16px;
-      margin: 10px 0;
+      margin: 0;
     }
   }
 
@@ -86,7 +89,10 @@
     display: flex;
     align-items: center;
     gap: 16px;
-    margin: 20px 0;
+    margin: 24px 0 20px;
+    @include _screenMobile {
+      margin: 24px 0 16px;
+    }
 
     h3 {
       font-size: 20px;
@@ -113,7 +119,6 @@
   }
 
   .schedule_item {
-    margin-bottom: 16px;
     display: flex;
     gap: 32px;
 
@@ -162,7 +167,7 @@
     color: rgb(127, 127, 127);
     font-size: 18px;
     font-weight: 400;
-    margin: 8px 0;
+    margin: 8px 0 0;
     @include _screenMobile {
       font-size: 16px;
       line-height: 22.4px;
