@@ -16,8 +16,8 @@ export default function RootLayout({ children }) {
           <div className="app">
             <Header />
             {children}
-            <Footer />
           </div>
+          <Footer />
         </ProviderRedux>
       </body>
     </html>
