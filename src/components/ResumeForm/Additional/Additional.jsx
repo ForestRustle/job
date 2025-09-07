@@ -71,6 +71,9 @@ const Additional = () => {
   }, []);
 
   const validateForm = () => {
+    // Очищаем ошибки перед валидацией
+    setErrors({});
+    
     let newErrors = {};
     let isValid = true;
 
@@ -114,8 +117,8 @@ const Additional = () => {
             newErrors[`faculty-${index}`] = errorSymbol;
             isValid = false;
           }
-          if (faculty.length > 50) {
-            newErrors[`faculty-${index}`] = errorMaxSymbols(50);
+          if (faculty.length > 1000) {
+            newErrors[`faculty-${index}`] = errorMaxSymbols(1000);
             isValid = false;
           }
         }
@@ -127,8 +130,8 @@ const Additional = () => {
             newErrors[`profession-${index}`] = errorSymbol;
             isValid = false;
           }
-          if (profession.length > 50) {
-            newErrors[`profession-${index}`] = errorMaxSymbols(50);
+          if (profession.length > 1000) {
+            newErrors[`profession-${index}`] = errorMaxSymbols(1000);
             isValid = false;
           }
         }
@@ -155,10 +158,6 @@ const Additional = () => {
         newErrors[`portfolio-link-${index}`] = errorUrlFormat;
         isValid = false;
       }
-      // if (!regexLetterNumberSymbol.test(portfolio.portfolio_description)) {
-      //   newErrors[`portfolio-description-${index}`] = errorSymbol;
-      //   isValid = false;
-      // }
 
 
       // XSS проверка для достижений
@@ -543,7 +542,7 @@ const Additional = () => {
               type="text"
               inputName={`institute_name-${index}`}
               value={course.institute_name}
-              maxLength={100}
+              maxLength={101}
               isCleanedInput={true}
               onChange={(e) => handleChange(e, index, 'institute_name')}
               className={
@@ -564,7 +563,7 @@ const Additional = () => {
             <FormInput
               id={`faculty-${index}`}
               label="Факультет"
-              maxLength={1000}
+              maxLength={1001}
               type="text"
               inputName={`faculty-${index}`}
               value={course.faculty}
@@ -585,7 +584,7 @@ const Additional = () => {
           <FormInput
             id={`profession-${index}`}
             label="Специальность"
-            maxLength={1000}
+            maxLength={1001}
             type="text"
             inputName={`profession-${index}`}
             value={course.profession}
