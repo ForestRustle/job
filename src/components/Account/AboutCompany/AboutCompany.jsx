@@ -38,7 +38,7 @@ import {
 	useDivideIntoInputText,
 	useDivideIntoParagraphs,
 } from "@/hooks/useDivideIntoParagraphs";
-import { normalizeText } from "@/helpers/normalizeText";
+import { normalizeFormText } from "@/utils/normalizeFormText";
 
 const AboutCompany = () => {
 	const dispatch = useDispatch();
@@ -143,74 +143,75 @@ const AboutCompany = () => {
 	};
 
 	const validateForm = () => {
+		const normalizedData = normalizeFormText(formData);
 		const newErrors = {
-			company_name: !formData.company_name
-				? errorEmpty
-				: !regexLetterNumberInCompanyName.test(formData.company_name)
-					? errorSymbolinCompanyName
-					: formData.company_name.startsWith("-") ||
-						formData.company_name.endsWith("-") ||
-						formData.company_name.startsWith("—") ||
-						formData.company_name.endsWith("—")
-						? errorSymbol + ": дефис в начале или конце"
-						: formData.company_name.length > 100
-							? errorMaxSymbols(100)
-							: "",
-			tux_number: !formData.tux_number
-				? errorEmpty
-				: !regexINN.test(formData.tux_number)
-					? errorInnFormat
-					: formData.tux_number.length < 10
-						? errorMinSymbols(10)
-						: formData.tux_number.length > 12
-							? errorMaxSymbols(12)
-							: formData.tux_number.length !== 10 && formData.tux_number.length !== 12
-								? errorInnFormat
-								: "",
-			legal_address:
-				!formData.legal_address || formData.legal_address === ""
-					? errorEmpty
-					: "",
-			url: !formData.url
-				? ""
-				: !regexUrl.test(formData.url)
-					? errorUrlFormat
-					: "",
-			email: !formData.user.email
-				? errorEmpty
-				: formData.user.email.includes("--")
-					? errorSymbol + ": подряд два дефиса"
-					: formData.user.email.includes("——")
-						? errorSymbol + ": подряд два тире"
-						: formData.user.email.includes("––")
-							? errorSymbol + ": подряд два тире"
-							: formData.user.email.includes("__")
-								? errorSymbol + ": подряд два __"
-								: formData.user.email.includes("..")
-									? errorSymbol + ": подряд две точки"
-									: !regexEmail.test(formData.user.email)
-										? errorEmailFormat
-										: formData.user.email.length < 6
-											? errorMinSymbols(6)
-											: formData.user.email.length > 254
-												? errorMaxSymbols(254)
-												: "",
-			phone: !formData.user.phone
-				? errorEmpty
-				: formData.user.phone.length < 18
-					? errorMinSymbols(11)
-					: formData.user.phone.length > 18
-						? errorMaxSymbols(11)
-						: !regexPhone.test(formData.user.phone)
-							? errorPhoneFormat
-							: "",
-			description: !formData.description
-				? errorEmpty
-				: formData.description.length < 50
-					? errorMinSymbols(50)
-					: formData.description.length > 1000
-						? errorMaxSymbols(1000)
+		company_name: !normalizedData.company_name
+			? errorEmpty
+			: !regexLetterNumberInCompanyName.test(normalizedData.company_name)
+				? errorSymbolinCompanyName
+				: normalizedData.company_name.startsWith("-") ||
+					normalizedData.company_name.endsWith("-") ||
+					normalizedData.company_name.startsWith("—") ||
+					normalizedData.company_name.endsWith("—")
+					? errorSymbol + ": дефис в начале или конце"
+					: normalizedData.company_name.length > 100
+						? errorMaxSymbols(100)
 						: "",
+		tux_number: !normalizedData.tux_number
+			? errorEmpty
+			: !regexINN.test(normalizedData.tux_number)
+				? errorInnFormat
+				: normalizedData.tux_number.length < 10
+					? errorMinSymbols(10)
+					: normalizedData.tux_number.length > 12
+						? errorMaxSymbols(12)
+						: normalizedData.tux_number.length !== 10 && normalizedData.tux_number.length !== 12
+							? errorInnFormat
+							: "",
+		legal_address:
+			!normalizedData.legal_address || normalizedData.legal_address === ""
+				? errorEmpty
+				: "",
+		url: !normalizedData.url
+			? ""
+			: !regexUrl.test(normalizedData.url)
+				? errorUrlFormat
+				: "",
+		email: !normalizedData.user.email
+			? errorEmpty
+			: normalizedData.user.email.includes("--")
+				? errorSymbol + ": подряд два дефиса"
+				: normalizedData.user.email.includes("——")
+					? errorSymbol + ": подряд два тире"
+					: normalizedData.user.email.includes("––")
+						? errorSymbol + ": подряд два тире"
+						: normalizedData.user.email.includes("__")
+							? errorSymbol + ": подряд два __"
+							: normalizedData.user.email.includes("..")
+								? errorSymbol + ": подряд две точки"
+								: !regexEmail.test(normalizedData.user.email)
+									? errorEmailFormat
+									: normalizedData.user.email.length < 6
+										? errorMinSymbols(6)
+										: normalizedData.user.email.length > 254
+											? errorMaxSymbols(254)
+											: "",
+		phone: !normalizedData.user.phone
+			? errorEmpty
+			: normalizedData.user.phone.length < 18
+				? errorMinSymbols(11)
+				: normalizedData.user.phone.length > 18
+					? errorMaxSymbols(11)
+					: !regexPhone.test(normalizedData.user.phone)
+						? errorPhoneFormat
+						: "",
+		description: !normalizedData.description
+			? errorEmpty
+			: normalizedData.description.length < 50
+				? errorMinSymbols(50)
+				: normalizedData.description.length > 1000
+					? errorMaxSymbols(1000)
+					: "",
 		};
 
 		setErrors(newErrors);
@@ -226,33 +227,32 @@ const AboutCompany = () => {
 			await new Promise((resolve) => setTimeout(resolve, 1000));
 			setIsSaving(false);
 			setShowNotification(true);
-			const normalizedCompanyName = normalizeText(formData.company_name || '');
-			const normalizedCompanyDescription = normalizeText(formData.description || '', { preserveLineBreaks: true });
+			const normalizedData = normalizeFormText(formData);
 			dispatch(
 				patchEmployerData({
 					user_id: useUserId("access_token"),
 					data: {
-						company_name: normalizedCompanyName,
-						tux_number: formData.tux_number,
-						logo: formData.logo,
-						legal_address: formData.legal_address,
-						url: formData.url,
-						description: useDivideIntoParagraphs(normalizedCompanyDescription.trim()),
+						company_name: normalizedData.company_name,
+						tux_number: normalizedData.tux_number,
+						logo: normalizedData.logo,
+						legal_address: normalizedData.legal_address,
+						url: normalizedData.url,
+						description: useDivideIntoParagraphs(normalizedData.description.trim()),
 						user: {
-							email: formData.user.email,
-							phone: formData.user.phone,
+							email: normalizedData.user.email,
+							phone: normalizedData.user.phone,
 						},
 					},
-					logo: formData.logo,
+					logo: normalizedData.logo,
 				})
 			);
 
-			dispatch(
-				updateAccountUser({
-					user: "employer",
-					data: formData,
-				})
-			);
+		dispatch(
+			updateAccountUser({
+				user: "employer",
+				data: normalizedData,
+			})
+		);
 		}
 	};
 
