@@ -184,6 +184,9 @@ const Experience = () => {
   };
 
   const validateForm = () => {
+    // Очищаем ошибки перед валидацией
+    setErrors([]);
+    
     const newErrors = [];
     if (formData.no_experience === true) {
       return true;

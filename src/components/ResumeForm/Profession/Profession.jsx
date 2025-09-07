@@ -175,6 +175,9 @@ const Profession = () => {
 	};
 
 	const validateForm = () => {
+		// Очищаем ошибки перед валидацией
+		setErrors([]);
+		
 		let newErrors = [];
 
 		// Профессия

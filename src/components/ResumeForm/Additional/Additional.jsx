@@ -71,6 +71,9 @@ const Additional = () => {
   }, []);
 
   const validateForm = () => {
+    // Очищаем ошибки перед валидацией
+    setErrors({});
+    
     let newErrors = {};
     let isValid = true;
 
@@ -539,7 +542,7 @@ const Additional = () => {
               type="text"
               inputName={`institute_name-${index}`}
               value={course.institute_name}
-              maxLength={100}
+              maxLength={101}
               isCleanedInput={true}
               onChange={(e) => handleChange(e, index, 'institute_name')}
               className={
@@ -560,7 +563,7 @@ const Additional = () => {
             <FormInput
               id={`faculty-${index}`}
               label="Факультет"
-              maxLength={1000}
+              maxLength={1001}
               type="text"
               inputName={`faculty-${index}`}
               value={course.faculty}
@@ -581,7 +584,7 @@ const Additional = () => {
           <FormInput
             id={`profession-${index}`}
             label="Специальность"
-            maxLength={1000}
+            maxLength={1001}
             type="text"
             inputName={`profession-${index}`}
             value={course.profession}

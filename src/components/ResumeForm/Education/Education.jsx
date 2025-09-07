@@ -170,6 +170,11 @@ const Education = () => {
   };
 
   const validateForm = () => {
+    // Очищаем ошибки перед валидацией
+    setErrors([]);
+    setErrorClass('');
+    setErrorStyle('');
+    
     let newErrors = [];
 
     if (formData.education.length < 1) {
@@ -427,7 +432,7 @@ const Education = () => {
                 <FormInput
                   id={`institute_name-${index}`}
                   label={'Учебное заведение'}
-                  maxLength={100}
+                  maxLength={101}
                   type="text"
                   inputName={'institute_name'}
                   isCleanedInput={true}
@@ -456,7 +461,7 @@ const Education = () => {
                 <FormInput
                   id={`faculty-${index}`}
                   label={'Факультет'}
-                  maxLength={1000}
+                  maxLength={1001}
                   type="text"
                   inputName="faculty"
                   isCleanedInput={true}
@@ -482,7 +487,7 @@ const Education = () => {
                 <FormInput
                   id={`profession-${index}`}
                   label={'Специальность'}
-                  maxLength={1000}
+                  maxLength={1001}
                   type="text"
                   inputName="profession"
                   isCleanedInput={true}
