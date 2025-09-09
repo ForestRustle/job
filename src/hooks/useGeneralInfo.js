@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { addAddress, deleteLastDeletedAddress } from "@/store/addressSlice";
 import { updateVacancyKey, getVacancyForEmployer } from "@/store/API/vacanciesSlice";
-import { saveFormState, getFormState } from "@/utils/formStateStorage";
+import { getFormState } from "@/utils/formStateStorage";
 import { setFirstPageForm, setPage } from "@/store/pageSlice";
 import { setStep } from "@/store/progressSlice";
 import {
@@ -24,8 +24,6 @@ export const useGeneralInfo = () => {
 	
 	// Селекторы
 	const lastDeletedAddress = useSelector((state) => state.addresses.lastDeletedAddress);
-	const currentPage = useSelector((state) => state.page);
-	const currentStep = useSelector((state) => state.progress.currentStep);
 	const vacancyData = useSelector((state) => state.vacancies.vacancy);
 
 	// Константы
@@ -57,6 +55,8 @@ export const useGeneralInfo = () => {
 
 	// Состояния
 	const [showNotification, setShowNotification] = useState(false);
+	const [isDataLoaded, setIsDataLoaded] = useState(false);
+	const [isLoading, setIsLoading] = useState(true);
 	const [checkboxValue, setCheckboxValue] = useState({
 		remote_is_available: [],
 		no_experience: [],
@@ -65,18 +65,18 @@ export const useGeneralInfo = () => {
 	const [disabledCity, setDisabledCity] = useState(true);
 	const [disabledExperience, setDisabledExperience] = useState(true);
 	const [formData, setFormData] = useState({
-		id: null,
-		position: null,
-		work_schedule: [],
-		work_format: [],
-		address: null,
-		city: null,
-		experience_from: null,
-		experience_to: null,
-		salary_from: null,
-		salary_to: null,
-		remote_is_available: false,
-		no_experience: false,
+		id: vacancyData.id,
+		position: vacancyData.position,
+		work_schedule: vacancyData.work_schedule,
+		work_format: vacancyData.work_format,
+		address: vacancyData.address,
+		city: vacancyData.city,
+		experience_from: vacancyData.experience_from,
+		experience_to: vacancyData.experience_to,
+		salary_from: vacancyData.salary_from,
+		salary_to: vacancyData.salary_to,
+		remote_is_available: vacancyData.remote_is_available,
+		no_experience: vacancyData.no_experience,
 	});
 
 	// Эффекты
@@ -84,21 +84,14 @@ export const useGeneralInfo = () => {
 		setShowNotification(lastDeletedAddress !== "");
 	}, [lastDeletedAddress]);
 
-	useEffect(() => {
-		saveFormState(currentPage, currentStep);
-	}, [currentPage, currentStep]);
+	// useEffect(() => {
+	// 	saveFormState(currentPage, currentStep);
+	// }, [currentPage, currentStep]);
 
 	// Восстановление данных вакансии после перезагрузки страницы
 	useEffect(() => {
 		const vacancyId = localStorage.getItem('selectedVacancyId');
 		const { page, step } = getFormState();
-
-		console.log('🔥 Проверяем загрузку данных:', {
-			vacancyId,
-			currentVacancyId: vacancyData.id,
-			page,
-			step
-		});
 
 		if (page !== null && step !== null) {
 			dispatch(setPage(page));
@@ -107,10 +100,27 @@ export const useGeneralInfo = () => {
 
 		// Если есть ID в localStorage и вакансия не загружена (или ID не совпадает)
 		if (vacancyId && (vacancyData.id === null || vacancyData.id?.toString() !== vacancyId)) {
-			console.log('🔥 Загружаем вакансию с ID:', vacancyId);
 			dispatch(getVacancyForEmployer(vacancyId));
+		} else if (!vacancyId) {
+			setIsLoading(false);
 		}
 	}, [dispatch, vacancyData.id]);
+
+	// Определяем готовность данных для отображения
+	useEffect(() => {
+		const vacancyId = localStorage.getItem('selectedVacancyId');
+		
+		// Если редактируем существующую вакансию
+		if (vacancyId && vacancyData?.id) {
+			// Данные загружены, можно показывать форму
+			if (isDataLoaded) {
+				setIsLoading(false);
+			}
+		} else if (!vacancyId) {
+			// Создание новой вакансии - готово сразу
+			setIsLoading(false);
+		}
+	}, [vacancyData, isDataLoaded]);
 
 	// Очистка при размонтировании компонента
 	useEffect(() => {
@@ -122,16 +132,8 @@ export const useGeneralInfo = () => {
 
 	// Синхронизация formData с Redux состоянием
 	useEffect(() => {
-		console.log('🔥 useEffect vacancyData изменился:', {
-			vacancyData,
-			hasId: !!vacancyData?.id,
-			keys: vacancyData ? Object.keys(vacancyData) : [],
-			position: vacancyData?.position
-		});
-		
-		// Проверяем, есть ли объект vacancyData
-		if (vacancyData) {
-			console.log('🔥 Есть данные, обновляем formData');
+		// Проверяем, есть ли данные с ID (для редактирования) и не загружали ли мы их уже
+		if (vacancyData && vacancyData.id && (!isDataLoaded || vacancyData.id !== formData.id)) {
 			
 			const newFormData = {
 				id: vacancyData.id || null,
@@ -148,7 +150,6 @@ export const useGeneralInfo = () => {
 				no_experience: vacancyData.no_experience || false,
 			};
 			
-			console.log('🔥 Новые formData:', newFormData);
 			setFormData(newFormData);
 
 			// Обновляем состояния чекбоксов
@@ -160,10 +161,14 @@ export const useGeneralInfo = () => {
 			// Обновляем состояния блокировки полей
 			setDisabledCity(vacancyData.remote_is_available !== false ? true : false);
 			setDisabledExperience(vacancyData.no_experience !== false ? true : false);
-		} else {
-			console.log('🔥 Данных пока нет, ждем загрузки. vacancyData:', vacancyData);
+			
+			// Помечаем, что данные загружены
+			setIsDataLoaded(true);
+			setIsLoading(false);
+		} else if (!vacancyData?.id && isDataLoaded) {
+			setIsDataLoaded(false);
 		}
-	}, [vacancyData]);
+	}, [vacancyData, formData.id, isDataLoaded, isLoading]);
 
 	// Обработчики
 	const handleCancel = () => {
@@ -242,7 +247,6 @@ export const useGeneralInfo = () => {
 	};
 
 	const handleInputChange = (e) => {
-		console.log('🔥 Вызываем handleInputChange из useGeneralInfo');
 		const { name, value } = e.target;
 
 		const idsToRemove = [];
@@ -294,10 +298,8 @@ export const useGeneralInfo = () => {
 	};
 
 	const validateForm = () => {
-		console.log('🔥 Вызываем validateForm из useGeneralInfo');
 		let newErrors = [];
 
-		console.log('🔥 formData', formData);
 
 		// Профессия
 		if (!formData.position || formData.position === null) {
@@ -464,14 +466,11 @@ export const useGeneralInfo = () => {
 	};
 
 	const handleNext = (e) => {
-		console.log('🔥 Вызываем handleNext из useGeneralInfo');
-		console.log('🔥 Текущее formData:', formData);
 		if (e && e.preventDefault) {
 			e.preventDefault();
 		}
 
 		const isValid = validateForm();
-		console.log('🔥 Результат валидации:', isValid);
 
 		if (isValid) {
 			const dataToSend = {
@@ -508,6 +507,7 @@ export const useGeneralInfo = () => {
 		showNotification,
 		disabledCity,
 		disabledExperience,
+		isLoading,
 		
 		// Константы
 		workFormat,
