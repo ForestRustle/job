@@ -1,14 +1,17 @@
 'use client';
 import { createContext, useContext } from 'react';
+import { useGeneralInfo } from '@/hooks/useGeneralInfo';
 
 // Создаем контекст
 const EditVacancyContext = createContext();
 
 // Провайдер контекста
 export const EditVacancyProvider = ({ children }) => {
-  // Здесь можно добавить состояние и методы для управления
+  // Подключаем хук для GeneralInfo
+  const generalInfo = useGeneralInfo();
+  
   const contextValue = {
-    // Пока пустой объект, можно расширить по необходимости
+    generalInfo,
   };
 
   return (
