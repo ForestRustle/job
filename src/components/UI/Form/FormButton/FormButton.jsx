@@ -13,7 +13,7 @@ import { isVacancyEditMode, isVacancyCreateRoute, isResumeCreateRoute } from '@/
 import { useRouter } from 'next/navigation';
 import { linkHrefEmployerAccount } from '@/Links';
 
-const FormButton = ({ themeBack, onClickNext, onClickBack }) => {
+const FormButton = ({ themeBack, onClickNext, onClickBack, onSaveToArchive }) => {
   const router = useRouter();
   const dispatch = useDispatch();
   const pathname = usePathname();
@@ -68,6 +68,16 @@ const FormButton = ({ themeBack, onClickNext, onClickBack }) => {
   const handleCloseModal = () => {
     setIsModalOpen(false);
   };
+
+  const handleSaveToArchive = async () => {
+    if (onSaveToArchive && typeof onSaveToArchive === 'function') {
+      const success = await onSaveToArchive();
+      if (success) {
+        console.log('Резюме успешно сохранено в архив');
+        // Можно добавить редирект или уведомление
+      }
+    }
+  };
   return (
     <>
       <div className={styles.formBtn}>
@@ -83,13 +93,24 @@ const FormButton = ({ themeBack, onClickNext, onClickBack }) => {
           </button>
         )}
         {currentStep === lastStep && (
-          <button
-            type="button"
-            className={`${styles.btn} ${styles.publish}`}
-            onClick={handlePublish}
-          >
-            Опубликовать
-          </button>
+          <div className={styles.actionButtons}>
+            {onSaveToArchive && (
+              <button
+                type="button"
+                className={`${styles.btn} ${styles.archive}`}
+                onClick={handleSaveToArchive}
+              >
+                Сохранить в архив
+              </button>
+            )}
+            <button
+              type="button"
+              className={`${styles.btn} ${styles.publish}`}
+              onClick={handlePublish}
+            >
+              Опубликовать
+            </button>
+          </div>
         )}
         <button
           type="button"

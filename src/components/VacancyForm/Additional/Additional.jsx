@@ -49,6 +49,7 @@ const Additional = () => {
         <FormButton
           onClickNext={handlePublic}
           onClickBack={handleBack}
+          onSaveToArchive={handlePublic}
         />
       </div>
     </div>
