@@ -168,14 +168,16 @@ function FormInput({
 	const handleBlur = () => {
 		setIsFocused(false);
 
-		const trimmedValue = inputValue.trimEnd();
+		// Проверяем, что inputValue является строкой
+		const stringValue = typeof inputValue === 'string' ? inputValue : String(inputValue || '');
+		const trimmedValue = stringValue.trimEnd();
 		setInputValue(trimmedValue);
 
 		if (inputName === "tel" && trimmedValue === "+7 (") {
 			setInputValue("");
 		}
 
-		if (typeof onChange === "function" && trimmedValue !== inputValue) {
+		if (typeof onChange === "function" && trimmedValue !== stringValue) {
 			onChange({ target: { name: inputName, value: trimmedValue } });
 		}
 	};
