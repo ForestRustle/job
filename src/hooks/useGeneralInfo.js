@@ -62,31 +62,27 @@ export const useGeneralInfo = () => {
 		no_experience: [],
 	});
 	const [errors, setErrors] = useState([]);
-	const [disabledCity, setDisabledCity] = useState(true);
-	const [disabledExperience, setDisabledExperience] = useState(true);
+	const [disabledCity, setDisabledCity] = useState(false);
+	const [disabledExperience, setDisabledExperience] = useState(false);
 	const [formData, setFormData] = useState({
-		id: vacancyData.id,
-		position: vacancyData.position,
-		work_schedule: vacancyData.work_schedule,
-		work_format: vacancyData.work_format,
-		address: vacancyData.address,
-		city: vacancyData.city,
-		experience_from: vacancyData.experience_from,
-		experience_to: vacancyData.experience_to,
-		salary_from: vacancyData.salary_from,
-		salary_to: vacancyData.salary_to,
-		remote_is_available: vacancyData.remote_is_available,
-		no_experience: vacancyData.no_experience,
+		id: null,
+		position: null,
+		work_schedule: [],
+		work_format: [],
+		address: null,
+		city: null,
+		experience_from: null,
+		experience_to: null,
+		salary_from: null,
+		salary_to: null,
+		remote_is_available: false,
+		no_experience: false,
 	});
 
 	// Эффекты
 	useEffect(() => {
 		setShowNotification(lastDeletedAddress !== "");
 	}, [lastDeletedAddress]);
-
-	// useEffect(() => {
-	// 	saveFormState(currentPage, currentStep);
-	// }, [currentPage, currentStep]);
 
 	// Восстановление данных вакансии после перезагрузки страницы
 	useEffect(() => {
@@ -101,26 +97,22 @@ export const useGeneralInfo = () => {
 		// Если есть ID в localStorage и вакансия не загружена (или ID не совпадает)
 		if (vacancyId && (vacancyData.id === null || vacancyData.id?.toString() !== vacancyId)) {
 			dispatch(getVacancyForEmployer(vacancyId));
-		} else if (!vacancyId) {
-			setIsLoading(false);
 		}
+		// Состояние isLoading управляется в отдельном useEffect
 	}, [dispatch, vacancyData.id]);
 
 	// Определяем готовность данных для отображения
 	useEffect(() => {
 		const vacancyId = localStorage.getItem('selectedVacancyId');
-		
-		// Если редактируем существующую вакансию
-		if (vacancyId && vacancyData?.id) {
-			// Данные загружены, можно показывать форму
-			if (isDataLoaded) {
+		if (vacancyId) {
+			// Есть ID в localStorage - значит редактируем
+			if (vacancyData?.id && vacancyData.id.toString() === vacancyId && isDataLoaded) {
 				setIsLoading(false);
-			}
-		} else if (!vacancyId) {
-			// Создание новой вакансии - готово сразу
+			} 
+		} else {
 			setIsLoading(false);
 		}
-	}, [vacancyData, isDataLoaded]);
+	}, [vacancyData?.id, isDataLoaded]);
 
 	// Очистка при размонтировании компонента
 	useEffect(() => {
@@ -132,6 +124,7 @@ export const useGeneralInfo = () => {
 
 	// Синхронизация formData с Redux состоянием
 	useEffect(() => {
+		
 		// Проверяем, есть ли данные с ID (для редактирования) и не загружали ли мы их уже
 		if (vacancyData && vacancyData.id && (!isDataLoaded || vacancyData.id !== formData.id)) {
 			
@@ -159,12 +152,11 @@ export const useGeneralInfo = () => {
 			});
 
 			// Обновляем состояния блокировки полей
-			setDisabledCity(vacancyData.remote_is_available !== false ? true : false);
-			setDisabledExperience(vacancyData.no_experience !== false ? true : false);
+			setDisabledCity(vacancyData.remote_is_available === true);
+			setDisabledExperience(vacancyData.no_experience === true);
 			
 			// Помечаем, что данные загружены
 			setIsDataLoaded(true);
-			setIsLoading(false);
 		} else if (!vacancyData?.id && isDataLoaded) {
 			setIsDataLoaded(false);
 		}
@@ -184,8 +176,12 @@ export const useGeneralInfo = () => {
 		const updatedErrors = errors.filter((error) => error.id !== name);
 		setErrors(updatedErrors);
 		
+		const value = response.target.value;
+		const checkBox = response.target.checked;
+
 		if (name === "remote_is_available") {
-			setDisabledCity(!disabledCity);
+			// Блокируем город и адрес если чекбокс отмечен
+			setDisabledCity(checkBox);
 			const updatedErrors = errors.filter(
 				(error) => error.id !== "city" && error.id !== "address"
 			);
@@ -193,7 +189,8 @@ export const useGeneralInfo = () => {
 		}
 		
 		if (name === "no_experience") {
-			setDisabledExperience(!disabledExperience);
+			// Блокируем опыт если чекбокс отмечен
+			setDisabledExperience(checkBox);
 			const updatedErrors = errors.filter(
 				(error) =>
 					error.id !== "experience" &&
@@ -202,9 +199,6 @@ export const useGeneralInfo = () => {
 			);
 			setErrors(updatedErrors);
 		}
-
-		const value = response.target.value;
-		const checkBox = response.target.checked;
 		
 		setFormData((prevFormData) => {
 			const currentValues = Array.isArray(prevFormData[name]) ? prevFormData[name] : [];
