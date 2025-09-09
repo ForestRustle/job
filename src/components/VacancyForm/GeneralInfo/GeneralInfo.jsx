@@ -34,17 +34,21 @@ const GeneralInfo = ({ id_vacancy }) => {
 
 	return (
 		<div className={styles.form__page_0}>
-			{showNotification && (
-				<div className={styles.notification}>
-					<Notification
-						text='Адрес удалён'
-						btnName='Отменить'
-						onClick={handleCancel}
-						onClose={() => setShowNotification(false)}
-					/>
-				</div>
-			)}
-			<div className={styles.form}>
+			{isLoading ? (
+				<LoadingSpinner />
+			) : (
+				<>
+					{showNotification && (
+						<div className={styles.notification}>
+							<Notification
+								text='Адрес удалён'
+								btnName='Отменить'
+								onClick={handleCancel}
+								onClose={() => setShowNotification(false)}
+							/>
+						</div>
+					)}
+					<div className={styles.form}>
 				<div className={styles.inputWrapper}>
 					<FormInput
 						id='position'
@@ -233,8 +237,10 @@ const GeneralInfo = ({ id_vacancy }) => {
 						className={getErrorClass("work_format") ? styles.errorInput : ""}
 					/>
 				</div>
-			</div>
-			<FormButton themeBack='none' onClickNext={handleNext} />
+					</div>
+					<FormButton themeBack='none' onClickNext={handleNext} />
+				</>
+			)}
 		</div>
 	);
 };
