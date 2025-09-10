@@ -1,17 +1,20 @@
 'use client';
 import { createContext, useContext } from 'react';
 import { useGeneralInfo } from '@/hooks/useGeneralInfo';
+import { useVacancyInfo } from '@/hooks/useVacancyInfo';
 
 // Создаем контекст
 const EditVacancyContext = createContext();
 
 // Провайдер контекста
 export const EditVacancyProvider = ({ children }) => {
-  // Подключаем хук для GeneralInfo
+  // Подключаем хуки для разных блоков формы
   const generalInfo = useGeneralInfo();
+  const vacancyInfo = useVacancyInfo();
   
   const contextValue = {
     generalInfo,
+    vacancyInfo,
   };
 
   return (
