@@ -26,20 +26,6 @@ export const useGeneralInfo = () => {
 	// Селекторы
 	const lastDeletedAddress = useSelector((state) => state.addresses.lastDeletedAddress);
 	const vacancyData = useSelector((state) => state.vacancies.vacancy);
-
-
-	// Функции для работы с зарплатой
-	const formatSalary = (value) => {
-		if (value === null || value === undefined) return null;
-		const numStr = String(value);
-		return numStr.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-	};
-
-	const parseSalary = (value) => {
-		if (!value) return null;
-		return parseInt(value.replace(/\s/g, ""), 10);
-	};
-
 	// Состояния
 	const [showNotification, setShowNotification] = useState(false);
 	const [isDataLoaded, setIsDataLoaded] = useState(false);
@@ -148,6 +134,18 @@ export const useGeneralInfo = () => {
 			setIsDataLoaded(false);
 		}
 	}, [vacancyData, formData.id, isDataLoaded, isLoading]);
+
+	// Функции для работы с зарплатой
+	const formatSalary = (value) => {
+		if (value === null || value === undefined) return null;
+		const numStr = String(value);
+		return numStr.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+	};
+
+	const parseSalary = (value) => {
+		if (!value) return null;
+		return parseInt(value.replace(/\s/g, ""), 10);
+	};
 
 	// Обработчики
 	const handleCancel = () => {
