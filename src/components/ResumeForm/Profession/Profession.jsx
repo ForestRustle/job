@@ -9,6 +9,7 @@ import styles from "./Profession.module.scss";
 import ErrorMessage from "@/components/UI/ErrorMessage/ErrorMessage";
 import { regexLetterNumberSymbol, regexText, regexSalary } from "@/regex";
 import { errorMaxSymbols, errorSymbol } from "@/error";
+import { formatOptions, scheduleOptions } from "@/constants/sorterConstants";
 import { getApplicantData } from "@/store/API/accountUserSlice";
 import {
 	addCourse,
@@ -303,13 +304,7 @@ const Profession = () => {
 				<div className={styles.checkbox}>
 					<FormCheckbox
 						label='График работы'
-						array={[
-							"Полный день",
-							"Гибкий график",
-							"Удалённая работа",
-							"Сменный график",
-							"Вахта",
-						]}
+						array={scheduleOptions}
 						nameCheckbox='schedule'
 						id='schedule'
 						selectedValues={formData.schedule}
@@ -318,12 +313,7 @@ const Profession = () => {
 					/>
 					<FormCheckbox
 						label='Формат работы'
-						array={[
-							"Полная занятость",
-							"Частичная занятость",
-							"Стажировка",
-							"Проектная работа",
-						]}
+						array={formatOptions}
 						nameCheckbox='work_format'
 						id='work_format'
 						selectedValues={formData.work_format}

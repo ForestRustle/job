@@ -18,6 +18,7 @@ import {
 	errorDifference,
 	errorSymbol,
 } from "@/error";
+import { formatOptions, scheduleOptions } from "@/constants/sorterConstants";
 
 export const useGeneralInfo = () => {
 	const dispatch = useDispatch();
@@ -26,20 +27,6 @@ export const useGeneralInfo = () => {
 	const lastDeletedAddress = useSelector((state) => state.addresses.lastDeletedAddress);
 	const vacancyData = useSelector((state) => state.vacancies.vacancy);
 
-	// Константы
-	const workFormat = [
-		"Полная занятость",
-		"Частичная занятость",
-		"Стажировка",
-		"Проектная работа",
-	];
-	const workSchedule = [
-		"Полный день",
-		"Гибкий график",
-		"Удалённая работа",
-		"Сменный график",
-		"Вахта",
-	];
 
 	// Функции для работы с зарплатой
 	const formatSalary = (value) => {
@@ -504,8 +491,8 @@ export const useGeneralInfo = () => {
 		isLoading,
 		
 		// Константы
-		workFormat,
-		workSchedule,
+		workFormat: formatOptions,
+		workSchedule: scheduleOptions,
 		
 		// Методы
 		handleInputChange,
