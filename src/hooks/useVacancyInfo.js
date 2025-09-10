@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { updateVacancyKey } from "@/store/API/vacanciesSlice";
-import { saveFormState } from "@/utils/formStateStorage";
 import { errorMaxSymbols, errorMinSymbols, errorXSSDetected } from "@/error";
 import { initXSSProtection, hasXSSPatternsSync } from "@/utils/xssProtection";
 import {
@@ -14,8 +13,6 @@ export const useVacancyInfo = () => {
   
   // Селекторы
   const vacancyData = useSelector((state) => state.vacancies.vacancy);
-  const currentPage = useSelector((state) => state.page);
-  const currentStep = useSelector((state) => state.progress.currentStep);
   
   // Состояния
   const [errors, setErrors] = useState([]);
@@ -36,11 +33,6 @@ export const useVacancyInfo = () => {
     };
     initProtection();
   }, []);
-
-  // Сохранение состояния формы
-  useEffect(() => {
-    saveFormState(currentPage, currentStep);
-  }, [currentPage, currentStep]);
 
   // Синхронизация с Redux состоянием
   useEffect(() => {

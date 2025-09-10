@@ -1,9 +1,8 @@
 import { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { addAddress, deleteLastDeletedAddress } from "@/store/addressSlice";
-import { updateVacancyKey, getVacancyForEmployer } from "@/store/API/vacanciesSlice";
-import { getFormState } from "@/utils/formStateStorage";
-import { setFirstPageForm, setPage } from "@/store/pageSlice";
+import { updateVacancyKey} from "@/store/API/vacanciesSlice";
+import { setFirstPageForm } from "@/store/pageSlice";
 import { setStep } from "@/store/progressSlice";
 import {
 	regexText,
@@ -56,23 +55,6 @@ export const useGeneralInfo = () => {
 	useEffect(() => {
 		setShowNotification(lastDeletedAddress !== "");
 	}, [lastDeletedAddress]);
-
-	// Восстановление данных вакансии после перезагрузки страницы
-	useEffect(() => {
-		const vacancyId = localStorage.getItem('selectedVacancyId');
-		const { page, step } = getFormState();
-
-		if (page !== null && step !== null) {
-			dispatch(setPage(page));
-			dispatch(setStep(step));
-		}
-
-		// Если есть ID в localStorage и вакансия не загружена (или ID не совпадает)
-		if (vacancyId && (vacancyData.id === null || vacancyData.id?.toString() !== vacancyId)) {
-			dispatch(getVacancyForEmployer(vacancyId));
-		}
-		// Состояние isLoading управляется в отдельном useEffect
-	}, [dispatch, vacancyData.id]);
 
 	// Определяем готовность данных для отображения
 	useEffect(() => {
