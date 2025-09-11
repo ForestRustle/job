@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
+import { usePathname } from "next/navigation";
+import { isVacancyEditMode } from "@/constants/routes";
 import { addAddress, deleteLastDeletedAddress } from "@/store/addressSlice";
 import { updateVacancyKey} from "@/store/API/vacanciesSlice";
 import { setFirstPageForm } from "@/store/pageSlice";
@@ -21,6 +23,10 @@ import { formatOptions, scheduleOptions } from "@/constants/sorterConstants";
 
 export const useGeneralInfo = () => {
 	const dispatch = useDispatch();
+	const pathname = usePathname();
+	
+	// Определяем режим (создание или редактирование)
+	const isEditMode = isVacancyEditMode(pathname);
 	
 	// Селекторы
 	const lastDeletedAddress = useSelector((state) => state.addresses.lastDeletedAddress);
@@ -59,15 +65,17 @@ export const useGeneralInfo = () => {
 	// Определяем готовность данных для отображения
 	useEffect(() => {
 		const vacancyId = localStorage.getItem('selectedVacancyId');
-		if (vacancyId) {
-			// Есть ID в localStorage - значит редактируем
-			if (vacancyData?.id && vacancyData.id.toString() === vacancyId && isDataLoaded) {
+		
+		if (isEditMode) {
+			// Режим редактирования - ждем загрузки данных
+			if (vacancyId && vacancyData?.id && vacancyData.id.toString() === vacancyId && isDataLoaded) {
 				setIsLoading(false);
-			} 
+			}
 		} else {
+			// Режим создания - не ждем загрузки данных
 			setIsLoading(false);
 		}
-	}, [vacancyData?.id, isDataLoaded]);
+	}, [vacancyData?.id, isDataLoaded, isEditMode]);
 
 	// Очистка при размонтировании компонента
 	useEffect(() => {
