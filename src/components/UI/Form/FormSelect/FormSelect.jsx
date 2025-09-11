@@ -1,4 +1,5 @@
 import { usePathname } from 'next/navigation';
+import { isVacancyEditMode, isVacancyCreateRoute } from '@/constants/routes';
 import styles from './FormSelect.module.scss';
 import { useState, useEffect, useRef } from 'react';
 
@@ -22,7 +23,7 @@ function FormSelect({
 
   useEffect(() => {
     const newSelectClass =
-      pathname.includes('createVacancy') || pathname.includes('edit')
+      isVacancyCreateRoute(pathname) || isVacancyEditMode(pathname)
         ? `${styles.select__wrapper_vacancy}`
         : `${styles.select__wrapper}`;
 
