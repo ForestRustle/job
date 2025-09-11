@@ -2,6 +2,7 @@
 import { createContext, useContext } from 'react';
 import { useGeneralInfo } from '@/hooks/useGeneralInfo';
 import { useVacancyInfo } from '@/hooks/useVacancyInfo';
+import { useAdditional } from '@/hooks/useAdditional';
 
 // Создаем контекст
 const EditVacancyContext = createContext();
@@ -11,10 +12,12 @@ export const EditVacancyProvider = ({ children }) => {
   // Подключаем хуки для разных блоков формы
   const generalInfo = useGeneralInfo();
   const vacancyInfo = useVacancyInfo();
+  const additionalInfo = useAdditional();
   
   const contextValue = {
     generalInfo,
     vacancyInfo,
+    additionalInfo,
   };
 
   return (

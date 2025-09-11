@@ -15,7 +15,7 @@ const ProgressBar = () => {
   const currentPage = useSelector((state) => state.page);
   
   // Получаем контекст для доступа к методам
-  const { generalInfo, vacancyInfo } = useEditVacancy();
+  const { generalInfo, vacancyInfo, additionalInfo } = useEditVacancy();
 
   // Проверяем, находимся ли мы в режиме редактирования
   const isEditMode = isVacancyEditMode(pathname);
@@ -46,6 +46,15 @@ const ProgressBar = () => {
     // Валидация для раздела "Vacancy" (page === 1)
     if (currentPage === 1) {
       const isValid = vacancyInfo.handleNext();
+      
+      if (!isValid) {
+        return;
+      }
+    }
+    
+    // Валидация для раздела "Дополнительно" (page === 2)
+    if (currentPage === 2) {
+      const isValid = additionalInfo.handleNext();
       
       if (!isValid) {
         return;
