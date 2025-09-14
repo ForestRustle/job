@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { useDispatch } from "react-redux";
 import styles from "./VacancyCard.module.scss";
-import { dateCreationFormat } from "@/helpers/dateCreationFormated";
+import { dateFormat } from "@/helpers/dateCreationFormated";
 import {
   deleteVacancy,
   getVacancyForEmployer,
@@ -28,13 +28,27 @@ const VacancyCard = (props) => {
   // Стэйт для открытия/закрытия карточки удаления вакансии
   const [isDelCard, setIsDelCard] = useState(false);
 
-  const publicationStatus = (item) => {
+  const statusInfo = (item) => {
     let dateCreate = 0;
     if (item.activated_at === null) dateCreate = new Date(item.created_at);
     else dateCreate = new Date(item.activated_at);
-    if (item.is_active === true) return dateCreationFormat(dateCreate);
-    if (item.is_archieved === true) return "вакансия в архиве";
+    if (item.is_active === true) return `Осталось ${calcDaysLeft(dateCreate)} дней`;
+    if (item.is_archieved === true) return "Вакансия в архиве";
     if (item.is_moderated === true) return "вакансия на модерации";
+  };
+
+  const statusDate = (item) => {
+    let dateCreate = 0;
+    if (item.activated_at === null) dateCreate = new Date(item.created_at);
+    else dateCreate = new Date(item.activated_at);
+    return dateFormat(dateCreate);
+  };
+
+  const calcDaysLeft = (date) => {
+    let currentDate = Date.parse(new Date());
+    let days = (currentDate - Date.parse(date)) / 86400000; //86400000 - ms в дне
+    let result = 30 - Math.round(days);
+    return result;
   };
 
   const years = () => {
@@ -255,12 +269,21 @@ const VacancyCard = (props) => {
             <div className={styles.card__options}>
               <p
                 className={
-                  isActive
+                  isActive 
                     ? styles.card__options__days
                     : `${styles.card__options__days} ${styles.card__options__archive}`
                 }
               >
-                {publicationStatus(item)}
+                {statusInfo(item)}
+              </p>
+              <p
+                className={
+                  isActive || isArchieved || isModerated
+                    ? styles.card__options__days
+                    : `${styles.card__options__days} ${styles.card__options__archive}`
+                }
+              >
+                {statusDate(item)}
               </p>
             </div>
           </div>

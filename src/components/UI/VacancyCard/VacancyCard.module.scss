@@ -143,13 +143,14 @@
     width: 344px;
     height: 24px;
     display: flex;
-    justify-items: space-between;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
     @include _screenMobile {
       width: 280px;
       height: 24px;
     }
     .card__options__days {
-      width: 280px;
       height: 24px;
       font-family: Fira Sans;
       font-size: 16px;
@@ -157,7 +158,6 @@
       line-height: 19.2px;
       color: $colorTextUnactive;
       @include _screenMobile {
-        width: 216px;
         height: 24px;
         font-size: 14px;
         line-height: 16.8px;
