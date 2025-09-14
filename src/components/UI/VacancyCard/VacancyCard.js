@@ -24,6 +24,7 @@ const VacancyCard = (props) => {
   const item = props.item;
   const isActive = Boolean(item.is_active === true);
   const isModerated = Boolean(item.is_moderated === true);
+  const isArchieved = Boolean(item.is_archieved === true);
   // Стэйт для открытия/закрытия карточки удаления вакансии
   const [isDelCard, setIsDelCard] = useState(false);
 
@@ -42,7 +43,7 @@ const VacancyCard = (props) => {
     if (item.experience_to >= 5) return "лет";
   };
 
-  const handleArhivate = (item, e) => {
+  const handleArhivate = async (item, e) => {
     e.stopPropagation();
     let id = item.id;
     let data = {
@@ -61,11 +62,16 @@ const VacancyCard = (props) => {
       // is_moderated: false,
       no_experience: item.no_experience,
     };
-    dispatch(patchVacancy({ id, data }));
-    dispatch(setIsPatch());
+    
+    try {
+      await dispatch(patchVacancy({ id, data })).unwrap();
+      dispatch(setIsPatch());
+    } catch (error) {
+      console.error('Ошибка при архивации вакансии:', error);
+    }
   };
 
-  const handleActivate = (item, e) => {
+  const handleActivate = async (item, e) => {
     e.stopPropagation();
     let data = {
       is_active: true,
@@ -84,8 +90,13 @@ const VacancyCard = (props) => {
       no_experience: item.no_experience,
     };
     let id = item.id;
-    dispatch(patchVacancy({ id, data }));
-    dispatch(setIsPatch());
+    
+    try {
+      await dispatch(patchVacancy({ id, data })).unwrap();
+      dispatch(setIsPatch());
+    } catch (error) {
+      console.error('Ошибка при активации вакансии:', error);
+    }
   };
 
   const openDeleteModal = (e) => {
@@ -217,7 +228,17 @@ const VacancyCard = (props) => {
                 />
               )}
 
-              {isModerated && (
+              {isArchieved && (
+                <img
+                  src="/images/card/active.png"
+                  alt="active"
+                  className={styles.card__options__icons__img}
+                  onClick={(e) => handleActivate(item, e)}
+                />
+              )}
+
+              {/* Кнопка редактирования для активных и архивированных вакансий */}
+              {(isActive || isArchieved) && (
                 <Link
                   href={linkHrefEditVacancy}
                   onClick={(e) => hendleRedact(item.id, e)}
@@ -230,21 +251,14 @@ const VacancyCard = (props) => {
                 </Link>
               )}
 
-              {!isActive && !isModerated && (
-                <>
-                  <img
-                    src="/images/card/restore_trash.svg"
-                    alt="archive"
-                    className={styles.card__options__icons__img}
-                    onClick={(e) => handleActivate(item, e)}
-                  />
-                  <img
-                    src="/images/card/trash.svg"
-                    alt="delete"
-                    className={styles.card__options__icons__img}
-                    onClick={(e) => openDeleteModal(e)}
-                  />
-                </>
+              {/* Кнопка удаления для всех статусов кроме неактивных */}
+              {(isActive || isArchieved || isModerated) && (
+                <img
+                  src="/images/card/trash.svg"
+                  alt="delete"
+                  className={styles.card__options__icons__img}
+                  onClick={(e) => openDeleteModal(e)}
+                />
               )}
             </div>
           </div>
