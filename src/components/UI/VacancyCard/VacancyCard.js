@@ -165,13 +165,58 @@ const VacancyCard = (props) => {
         //   className={styles.link}
         // >
           <div className={styles.card} onClick={(e) => hendlelink(item.id, e)}>
-            <h2
-              className={`${styles.card__title} ${
-                !isActive ? styles.card__archive : ""
-              }`}
-            >
-              {item.position}
-            </h2>
+            <div className={styles.card__header}>
+              <h2
+                className={`${styles.card__title} ${
+                  !isActive ? styles.card__archive : ""
+                }`}
+              >
+                {item.position}
+              </h2>
+              <div className={styles.card__actions}>
+                {isActive && (
+                  <img
+                    src="/images/card/archive.svg"
+                    alt="archive"
+                    className={styles.card__options__icons__img}
+                    onClick={(e) => handleArhivate(item, e)}
+                  />
+                )}
+
+                {isArchieved && (
+                  <img
+                    src="/images/card/active.png"
+                    alt="active"
+                    className={styles.card__options__icons__img}
+                    onClick={(e) => handleActivate(item, e)}
+                  />
+                )}
+
+                {/* Кнопка редактирования для активных и архивированных вакансий */}
+                {(isActive || isArchieved) && (
+                  <Link
+                    href={linkHrefEditVacancy}
+                    onClick={(e) => hendleRedact(item.id, e)}
+                  >
+                    <img
+                      src="/images/card/redact.svg"
+                      alt="redact"
+                      className={styles.card__options__icons__img}
+                    />
+                  </Link>
+                )}
+
+                {/* Кнопка удаления для всех статусов кроме неактивных */}
+                {(isActive || isArchieved || isModerated) && (
+                  <img
+                    src="/images/card/trash.svg"
+                    alt="delete"
+                    className={styles.card__options__icons__img}
+                    onClick={(e) => openDeleteModal(e)}
+                  />
+                )}
+              </div>
+            </div>
             <div className={styles.card__content}>
               <div className={styles.data}>
                 <img
@@ -217,49 +262,6 @@ const VacancyCard = (props) => {
               >
                 {publicationStatus(item)}
               </p>
-              
-
-              {isActive && (
-                <img
-                  src="/images/card/archive.svg"
-                  alt="archive"
-                  className={styles.card__options__icons__img}
-                  onClick={(e) => handleArhivate(item, e)}
-                />
-              )}
-
-              {isArchieved && (
-                <img
-                  src="/images/card/active.png"
-                  alt="active"
-                  className={styles.card__options__icons__img}
-                  onClick={(e) => handleActivate(item, e)}
-                />
-              )}
-
-              {/* Кнопка редактирования для активных и архивированных вакансий */}
-              {(isActive || isArchieved) && (
-                <Link
-                  href={linkHrefEditVacancy}
-                  onClick={(e) => hendleRedact(item.id, e)}
-                >
-                  <img
-                    src="/images/card/redact.svg"
-                    alt="redact"
-                    className={styles.card__options__icons__img}
-                  />
-                </Link>
-              )}
-
-              {/* Кнопка удаления для всех статусов кроме неактивных */}
-              {(isActive || isArchieved || isModerated) && (
-                <img
-                  src="/images/card/trash.svg"
-                  alt="delete"
-                  className={styles.card__options__icons__img}
-                  onClick={(e) => openDeleteModal(e)}
-                />
-              )}
             </div>
           </div>
         // </Link>
