@@ -1,8 +1,12 @@
 import { createSlice } from '@reduxjs/toolkit';
+import { disableAutorization } from './authorizationSlice';
+
+
+const initialState = { addresses: [], lastDeletedAddress: '' };
 
 const addressSlice = createSlice({
   name: 'addresses',
-  initialState: { addresses: [], lastDeletedAddress: '' },
+  initialState,
   reducers: {
     addAddress: (state, action) => {
       state.addresses.push(action.payload);
@@ -16,6 +20,10 @@ const addressSlice = createSlice({
       state.lastDeletedAddress = '';
     },
   },
+  extraReducers: (builder) => {
+    builder
+      .addCase(disableAutorization, () => initialState);
+  }
 });
 
 export const { addAddress, deleteAddress, deleteLastDeletedAddress } =
