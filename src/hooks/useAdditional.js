@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
+import { usePathname } from "next/navigation";
 import {
   patchVacancy,
   postVacancy,
@@ -8,11 +9,12 @@ import {
 import { useRouter } from "next/navigation";
 import { saveFormState } from "@/utils/formStateStorage";
 import { normalizeText } from "@/helpers/normalizeText";
+import { isVacancyCreateRoute } from "@/constants/routes";
 
 export const useAdditional = (openWarningModal, setOpenWarningModal) => {
   const dispatch = useDispatch();
   const router = useRouter();
-
+  const pathname = usePathname();
   // Селекторы
   const userData = useSelector((state) => state.accountUser.employer);
   const vacancyData = useSelector((state) => state.vacancies.vacancy);
@@ -179,12 +181,21 @@ export const useAdditional = (openWarningModal, setOpenWarningModal) => {
       dispatch(postVacancy(postData));
     }
 
+  
+
     return true;
   };
 
   const handlePublic = () => {
-    setOpenWarningModal(!openWarningModal);
-    return false;
+    if (isVacancyCreateRoute(pathname)) {
+      // Если создаем новую вакансию, сразу публикуем
+      publishVacancy();
+      return true;
+    } else {
+      // Если редактируем существующую, показываем warning modal
+      setOpenWarningModal(!openWarningModal);
+      return false;
+    }
   };
 
   return {
