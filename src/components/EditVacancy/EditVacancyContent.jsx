@@ -13,6 +13,7 @@ import { getVacancyForEmployer } from '@/store/API/vacanciesSlice';
 import ModalModerationWarning from '@/components/modals/ModalModerationWarning/ModalModerationWarning';
 import ModalPublishVacancy from '@/components/modals/ModalPublish/ModalPublishVacancy';
 import { useEditVacancy } from '@/contexts/EditVacancyContext';
+import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 
 
 import styles from '@/app/employer/account/vacancy/edit/page.module.scss';
@@ -29,9 +30,16 @@ const EditVacancyContent = () => {
     setOpenWarningModal, 
     openPublishSuccessModal, 
     setOpenPublishSuccessModal, 
-    additionalInfo 
+    additionalInfo,
   } = useEditVacancy();
   const { publishVacancy } = additionalInfo;
+  
+  // Получаем информацию о мобильной версии
+  const { isMobile } = useResponsiveLayout();
+  
+  // Проверяем, открыто ли любое из модальных окон
+  const isAnyModalOpen = openWarningModal || openPublishSuccessModal;
+  
   	// Восстановление данных вакансии после перезагрузки страницы
 
 	useEffect(() => {
@@ -51,30 +59,36 @@ const EditVacancyContent = () => {
 	}, [dispatch, vacancyData.id]);
 
   return (
-    <main className={styles.main}>
-      <nav className={styles.nav}>
-        <Nav page="Редактирование вакансии" isEditVacancy={true} />
-        <Link className={styles.nav__btn} href={linkHrefAccountVacancy}>
-          Отменить редактирование
-        </Link>
-      </nav>
-      <div className={styles.container}>
-        <div className={styles.back}>
-          {!openPublish && (
-            <BackButton
-              nameLink={'Редактирование вакансии'}
-              linkToBack={linkHrefEmployerAccount}
-              isMobile={true}
-            />
-          )}
-        </div>
-        <aside>
-          <div className={styles.sidebarContainer}>
-            {!openPublish && <ProgressBarV />}
+    <main className={`${styles.main}`}>
+      {/* Показываем контент только если НЕ открыто модальное окно ИЛИ это НЕ мобильная версия */}
+      {(!isAnyModalOpen || !isMobile) && (
+        <>
+          <nav className={styles.nav}>
+            <Nav page="Редактирование вакансии" isEditVacancy={true} />
+            <Link className={styles.nav__btn} href={linkHrefAccountVacancy}>
+              Отменить редактирование
+            </Link>
+          </nav>
+          <div className={styles.container}>
+            <div className={styles.back}>
+              {!openPublish && !isAnyModalOpen && (
+                <BackButton
+                  nameLink={'Редактирование вакансии'}
+                  linkToBack={linkHrefEmployerAccount}
+                  isMobile={true}
+                />
+              )}
+            </div>
+            <aside>
+              <div className={styles.sidebarContainer}>
+                {!openPublish && !isAnyModalOpen && <ProgressBarV />}
+              </div>
+            </aside>
+            {isLoading ? <LoadingSpinner /> : <VacancyForm />}
           </div>
-        </aside>
-        {isLoading ? <LoadingSpinner /> : <VacancyForm />}
-      </div>
+        </>
+      )}
+     
        {/* Модальное окно предупреждения о модерации */}
        <ModalModerationWarning
         open={openWarningModal}
