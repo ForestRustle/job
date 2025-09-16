@@ -4,6 +4,7 @@ import styles from "./FormInput.module.scss";
 import { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
 import { useFormateINN } from "@/hooks/useFormateINN";
+import { formatTelInput } from "@/helpers/formatNumberInput";
 
 function FormInput({
 	value,
@@ -116,21 +117,7 @@ function FormInput({
 		}
 
 		if (type === "tel") {
-			const phonePattern = "+7 (777) 777 77 77";
-			const inputValue = newValue.replace(/\D/g, "");
-			let formattedValue = "+7 (";
-
-			for (let i = 1; i < phonePattern.length; i++) {
-				if (inputValue[i]) {
-					if (i === 4) formattedValue += ") ";
-					else if (i === 7 || i === 9) formattedValue += " ";
-					formattedValue += inputValue[i];
-				} else {
-					break;
-				}
-			}
-
-			newValue = formattedValue;
+			newValue = formatTelInput(newValue, inputValue);
 		}
 		if (inputName === "tux_number") {
 			const formattedValue = useFormateINN(newValue);
@@ -160,9 +147,6 @@ function FormInput({
 
 	const handleFocus = () => {
 		setIsFocused(true);
-		if (inputName === "tel" && !inputValue) {
-			setInputValue("+7 (");
-		}
 	};
 
 	const handleBlur = () => {
@@ -173,7 +157,7 @@ function FormInput({
 		const trimmedValue = stringValue.trimEnd();
 		setInputValue(trimmedValue);
 
-		if (inputName === "tel" && trimmedValue === "+7 (") {
+		if (inputName === "tel") {
 			setInputValue("");
 		}
 
@@ -209,12 +193,10 @@ function FormInput({
 
 	const inputProps = {
 		className: isClean
-			? `${styles.input} ${styles.padding} ${className} ${
-					(type === "number" || type === "textsalary") && styles.number_input
-				}`
-			: `${styles.input} ${className} ${
-					(type === "number" || type === "textsalary") && styles.number_input
-				}`,
+			? `${styles.input} ${styles.padding} ${className} ${(type === "number" || type === "textsalary") && styles.number_input
+			}`
+			: `${styles.input} ${className} ${(type === "number" || type === "textsalary") && styles.number_input
+			}`,
 		id,
 		type: type === "tel" ? "tel" : type === "textsalary" ? "text" : type,
 		name: inputName,
@@ -229,7 +211,7 @@ function FormInput({
 		onChange: handleInputChange,
 		onFocus: handleFocus,
 		onBlur: handleBlur,
-		maxLength: type === "tel" ? 18 : undefined,
+		maxLength: type === "tel" && undefined,
 		onKeyDown: handleKeyDown,
 		inputMode: type === "number" || type === "textsalary",
 	};
@@ -267,9 +249,8 @@ function FormInput({
 					htmlFor={id}
 					className={
 						disabled && inputValue.length === 0
-							? `${styles.label} ${styles.disabled} ${
-									forModalSign && styles.labelModal
-								}`
+							? `${styles.label} ${styles.disabled} ${forModalSign && styles.labelModal
+							}`
 							: `${styles.label} ${forModalSign && styles.labelModal}`
 					}
 				>
@@ -297,11 +278,9 @@ function FormInput({
 						}
 						inputMode={type === "number" ? "numeric" : undefined}
 						pattern={type === "number" ? "[0-9]*" : undefined}
-						className={`${inputProps.className} ${styles.inputCustom} ${
-							forFilter && inputName.includes("experience") && styles.experience
-						} ${
-							forFilter && filterData.salary_from.length === 0 && styles.salary
-						} ${forModalSign && styles.inputModal}`}
+						className={`${inputProps.className} ${styles.inputCustom} ${forFilter && inputName.includes("experience") && styles.experience
+							} ${forFilter && filterData.salary_from.length === 0 && styles.salary
+							} ${forModalSign && styles.inputModal}`}
 					/>
 					<span className={styles.customPlaceholder}>{limit}</span>
 					{isClean && (
@@ -312,6 +291,9 @@ function FormInput({
 								alt='clean'
 							/>
 						</button>
+					)}
+					{type === "tel" && isFocused && (
+						<p className={styles.hint}>Допустимые символы: цифры, пробелы, +, -, ()</p>
 					)}
 				</div>
 			) : (
@@ -335,14 +317,16 @@ function FormInput({
 						}
 						inputMode={type === "number" ? "numeric" : undefined}
 						pattern={type === "number" ? "[0-9]*" : undefined}
-						className={`${inputProps.className} ${
-							forModalSign && styles.inputModal
-						}`}
+						className={`${inputProps.className} ${forModalSign && styles.inputModal
+							}`}
 					/>
 					{isClean && (
 						<button onClick={clean} className={styles.clean}>
 							<img src='/images/form/clean-input.svg' alt='clean' />
 						</button>
+					)}
+					{type === "tel" && isFocused && (
+						<p className={styles.hint}>Допустимые символы: цифры, пробелы, +, -, ()</p>
 					)}
 				</div>
 			)}

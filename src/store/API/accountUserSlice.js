@@ -20,7 +20,7 @@ export const getApplicantData = createAsyncThunk(
 					Authorization: `Bearer ${useCookie("access_token")}`,
 				},
 			});
-			
+
 
 			if (!response.ok) {
 				const errorText = await response.text();
@@ -60,7 +60,7 @@ export const getEmployerData = createAsyncThunk(
 						: {}),
 				},
 			});
-			
+
 
 			if (!response.ok) {
 				const errorText = await response.text();
@@ -103,7 +103,7 @@ export const getEmployerDataForApplicant = createAsyncThunk(
 						: {}),
 				},
 			});
-			
+
 
 			if (!response.ok) {
 				const errorText = await response.text();
@@ -140,7 +140,7 @@ export const patchApplicantData = createAsyncThunk(
 				},
 				body: JSON.stringify(data),
 			});
-			
+
 
 			if (!response.ok) {
 				const errorText = await response.text();
@@ -169,30 +169,30 @@ export const patchEmployerData = createAsyncThunk(
 			const sendData =
 				logo === null
 					? {
-							company_name: data.company_name,
-							tux_number: data.tux_number,
-							legal_address: data.legal_address,
-							logo: logo,
-							url: data.url,
-							description: data.description,
-							user: {
-								email: data.user.email,
-								phone: data.user.phone,
-								// phone: unformattedPhone,
-							},
-						}
+						company_name: data.company_name,
+						tux_number: data.tux_number,
+						legal_address: data.legal_address,
+						logo: logo,
+						url: data.url,
+						description: data.description,
+						user: {
+							email: data.user.email,
+							phone: data.user.phone,
+							// phone: unformattedPhone,
+						},
+					}
 					: {
-							company_name: data.company_name,
-							tux_number: data.tux_number,
-							legal_address: data.legal_address,
-							url: data.url,
-							description: data.description,
-							user: {
-								email: data.user.email,
-								phone: data.user.phone,
-								// phone: unformattedPhone,
-							},
-						};
+						company_name: data.company_name,
+						tux_number: data.tux_number,
+						legal_address: data.legal_address,
+						url: data.url,
+						description: data.description,
+						user: {
+							email: data.user.email,
+							phone: data.user.phone,
+							// phone: unformattedPhone,
+						},
+					};
 			console.log(sendData);
 			// First request with JSON data
 			const jsonResponse = await fetch(`${BASE_URL}/employer/${user_id}/`, {
@@ -215,7 +215,7 @@ export const patchEmployerData = createAsyncThunk(
 			console.log("Data updated:", employerData);
 
 			// Second request with logo if provided
-			if(typeof logo !== 'string' && logo !== null) {
+			if (typeof logo !== 'string' && logo !== null) {
 				const logoFormData = new FormData();
 				logoFormData.append("logo", logo);
 
@@ -268,7 +268,7 @@ export const patchEmployerLogo = createAsyncThunk(
 				},
 				body: formData,
 			});
-			
+
 
 			if (!response.ok) {
 				const errorText = await response.text();
@@ -305,7 +305,7 @@ export const deleteApplicantData = createAsyncThunk(
 				},
 				body: JSON.stringify(data),
 			});
-			
+
 
 			if (!response.ok) {
 				const errorText = await response.text();
@@ -338,7 +338,7 @@ export const deleteEmployerData = createAsyncThunk(
 				},
 				body: JSON.stringify(data),
 			});
-			
+
 
 			if (!response.ok) {
 				const errorText = await response.text();
@@ -393,7 +393,7 @@ const initialState = {
 		vacancy_ids: [],
 	},
 	isLoading: false,
-	responseErrors: [],
+	responseErrors: []
 };
 
 const accountUserSlice = createSlice({
@@ -502,7 +502,7 @@ const accountUserSlice = createSlice({
 			state.responseErrors = [];
 			state.responseErrors.push(action.payload);
 			state.isLoading = false;
-			console.log("Fail to get user data");
+			console.log("Fail to get user data", action.payload);
 		});
 		builder.addCase(patchEmployerLogo.pending, (state, action) => {
 			state.isLoading = true;
