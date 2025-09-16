@@ -14,7 +14,7 @@ const ModalModerationWarning = ({ open, handleClose, handleConfirm }) => {
         <h2 className={styles.modal_title}>Предупреждение</h2>
         <div className={styles.modal_content}>
           <p className={styles.modal_content_text}>
-            Вакансия будет отправлена на модерацию. После проверки вам придет уведомление. Продолжить?
+            Вакансия будет отправлена на модерацию. Продолжить?
           </p>
         </div>
         <div className={styles.modal_actions}>
