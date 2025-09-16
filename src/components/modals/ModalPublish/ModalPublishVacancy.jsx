@@ -6,12 +6,14 @@ import Link from 'next/link';
 import { setPage } from '@/store/pageSliceAccount';
 import { useDispatch } from 'react-redux';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
-import { useEditVacancy } from '@/contexts/EditVacancyContext';
+import { isVacancyEditMode } from '@/constants/routes';
+import { usePathname } from 'next/navigation';
 
 const ModalPublishVacancy = ({ open, handleClose}) => {
   const dispatch = useDispatch();
   const { isMobile } = useResponsiveLayout();
-  const { isEditMode } = useEditVacancy();
+  const pathname = usePathname();
+  const isEditMode = isVacancyEditMode(pathname);
   useEffect(() => {
     if (open && !isMobile) {
       document.body.style.overflow = 'hidden';
