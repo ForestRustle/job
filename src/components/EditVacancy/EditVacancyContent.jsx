@@ -10,6 +10,9 @@ import { getFormState } from "@/utils/formStateStorage";
 import { setPage } from '@/store/pageSlice';
 import { setStep } from '@/store/progressSlice';
 import { getVacancyForEmployer } from '@/store/API/vacanciesSlice';
+import ModalModerationWarning from '@/components/modals/ModalModerationWarning/ModalModerationWarning';
+import { useEditVacancy } from '@/contexts/EditVacancyContext';
+
 
 import styles from '@/app/employer/account/vacancy/edit/page.module.scss';
 import BackButton from '@/components/UI/BackButton/BackButton';
@@ -20,8 +23,9 @@ const EditVacancyContent = () => {
   const openPublish = useSelector((state) => state.form.openPublish);
   const isLoading = useSelector((state) => state.vacancies.isLoading);
   const vacancyData = useSelector((state) => state.vacancies.vacancy);
-
+  const { openWarningModal, setOpenWarningModal } = useEditVacancy();
   	// Восстановление данных вакансии после перезагрузки страницы
+
 	useEffect(() => {
 		const vacancyId = localStorage.getItem('selectedVacancyId');
 		const { page, step } = getFormState();
@@ -63,6 +67,15 @@ const EditVacancyContent = () => {
         </aside>
         {isLoading ? <LoadingSpinner /> : <VacancyForm />}
       </div>
+       {/* Модальное окно предупреждения о модерации */}
+       <ModalModerationWarning
+        open={openWarningModal}
+        handleClose={() => setOpenWarningModal(false)}
+        handleConfirm={() => {
+          setOpenWarningModal(false);
+          // Здесь можно добавить логику для подтверждения
+        }}
+      />
     </main>
   );
 };
