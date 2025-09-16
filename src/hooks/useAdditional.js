@@ -9,7 +9,7 @@ import { useRouter } from "next/navigation";
 import { saveFormState } from "@/utils/formStateStorage";
 import { normalizeText } from "@/helpers/normalizeText";
 
-export const useAdditional = () => {
+export const useAdditional = (openWarningModal, setOpenWarningModal) => {
   const dispatch = useDispatch();
   const router = useRouter();
 
@@ -121,11 +121,13 @@ export const useAdditional = () => {
     return true;
   };
 
-  const handlePublic = () => {
+  const publishVacancy = () => {
+    // Валидация языков
     const nextLangErrors = validateLanguages(vacancyData.language);
     setLangErrors(nextLangErrors);
     const langsOK = Object.keys(nextLangErrors).length === 0;
 
+    // Валидация уровня образования
     const radioOK = isFilled(formData.education_level);
 
     if (!langsOK || !radioOK) {
@@ -134,14 +136,18 @@ export const useAdditional = () => {
     }
 
     setErrRadio(false);
+    
+    // Обновляем данные в Redux
     dispatch(updateVacancyKey({ key: 'education_level', data: formData.education_level }));
     dispatch(updateVacancyKey({ key: 'language', data: formData.language }));
 
+    // Нормализация текстовых полей
     const normalizedDescription = normalizeText(vacancyData.description || '', { preserveLineBreaks: true });
     const normalizedQualificationRequirements = normalizeText(vacancyData.qualification_requirements || '', { preserveLineBreaks: true });
     const normalizedResponsibilities = normalizeText(vacancyData.responsibilities || '', { preserveLineBreaks: true });
     const normalizedConditions = normalizeText(vacancyData.conditions || '', { preserveLineBreaks: true });
 
+    // Подготовка данных для отправки
     const postData = {
       language: formData.language,
       position: vacancyData.position,
@@ -166,6 +172,7 @@ export const useAdditional = () => {
 
     console.log('Отправляемые данные вакансии:', postData);
 
+    // Отправка данных
     if (vacancyData.id && userData.vacancy_ids.includes(vacancyData.id)) {
       dispatch(patchVacancy({ id: vacancyData.id, data: postData }));
     } else {
@@ -175,6 +182,11 @@ export const useAdditional = () => {
     return true;
   };
 
+  const handlePublic = () => {
+    setOpenWarningModal(!openWarningModal);
+    return false;
+  };
+
   return {
     // Данные
     formData,
@@ -182,12 +194,14 @@ export const useAdditional = () => {
     langErrors,
     errRadio,
     isRadioSelected,
-    
+    openWarningModal,
     // Методы
     handleRadioChange,
+    setOpenWarningModal,
     clearLangError,
     handleBack,
     handleNext,
     handlePublic,
+    publishVacancy,
   };
 };
