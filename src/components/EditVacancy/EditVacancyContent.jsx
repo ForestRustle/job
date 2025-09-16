@@ -11,6 +11,7 @@ import { setPage } from '@/store/pageSlice';
 import { setStep } from '@/store/progressSlice';
 import { getVacancyForEmployer } from '@/store/API/vacanciesSlice';
 import ModalModerationWarning from '@/components/modals/ModalModerationWarning/ModalModerationWarning';
+import ModalPublishVacancy from '@/components/modals/ModalPublish/ModalPublishVacancy';
 import { useEditVacancy } from '@/contexts/EditVacancyContext';
 
 
@@ -23,7 +24,14 @@ const EditVacancyContent = () => {
   const openPublish = useSelector((state) => state.form.openPublish);
   const isLoading = useSelector((state) => state.vacancies.isLoading);
   const vacancyData = useSelector((state) => state.vacancies.vacancy);
-  const { openWarningModal, setOpenWarningModal } = useEditVacancy();
+  const { 
+    openWarningModal, 
+    setOpenWarningModal, 
+    openPublishSuccessModal, 
+    setOpenPublishSuccessModal, 
+    additionalInfo 
+  } = useEditVacancy();
+  const { publishVacancy } = additionalInfo;
   	// Восстановление данных вакансии после перезагрузки страницы
 
 	useEffect(() => {
@@ -73,8 +81,15 @@ const EditVacancyContent = () => {
         handleClose={() => setOpenWarningModal(false)}
         handleConfirm={() => {
           setOpenWarningModal(false);
-          // Здесь можно добавить логику для подтверждения
+          publishVacancy(); // Вызываем функцию публикации вакансии
+          setOpenPublishSuccessModal(true); // Открываем модальное окно успешной публикации
         }}
+      />
+      
+      {/* Модальное окно успешной публикации вакансии */}
+      <ModalPublishVacancy
+        open={openPublishSuccessModal}
+        handleClose={() => setOpenPublishSuccessModal(false)}
       />
     </main>
   );
