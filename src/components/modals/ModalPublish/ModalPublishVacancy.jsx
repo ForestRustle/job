@@ -6,10 +6,12 @@ import Link from 'next/link';
 import { setPage } from '@/store/pageSliceAccount';
 import { useDispatch } from 'react-redux';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
+import { useEditVacancy } from '@/contexts/EditVacancyContext';
 
-const ModalPublishVacancy = ({ open, handleClose }) => {
+const ModalPublishVacancy = ({ open, handleClose}) => {
   const dispatch = useDispatch();
   const { isMobile } = useResponsiveLayout();
+  const { isEditMode } = useEditVacancy();
   useEffect(() => {
     if (open && !isMobile) {
       document.body.style.overflow = 'hidden';
@@ -34,7 +36,7 @@ const ModalPublishVacancy = ({ open, handleClose }) => {
     <div className={styles.modalOverlay} onClick={handleClose}>
       <div className={styles.modalDialog} onClick={(e) => e.stopPropagation()}>
         <h2 id="alert-dialog-title" className={styles.modalDialogTitle}>
-          Вакансия создана
+          {isEditMode ? 'Вакансия изменена' : 'Вакансия создана'}
         </h2>
         <div className={styles.modalDialogContent}>
           <p id="alert-dialog-description" className={styles.modalDialogText}>
