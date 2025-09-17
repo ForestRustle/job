@@ -35,8 +35,5 @@ export const formatTelInput = (raw, prevValue) => {
 
 export const normalizeTelForSubmit = (phone) => {
     if (!phone) return phone;
-    const digits = phone.replace(/\D/g, '');
-    return digits.startsWith('7') || digits.startsWith('8')
-        ? '+7' + digits.slice(1)
-        : '+' + digits;
+    return '+' + phone.replace(/[^\d]/g, '');
 }
