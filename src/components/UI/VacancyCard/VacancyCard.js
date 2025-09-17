@@ -17,6 +17,8 @@ import { useRouter } from 'next/navigation';
 import { setFirstPageForm } from "@/store/pageSlice";
 import { setStep } from "@/store/progressSlice";
 import { removeFormState } from "@/utils/formStateStorage";
+import ModalModerationWarning from '@/components/modals/ModalModerationWarning/ModalModerationWarning';
+
 
 const VacancyCard = (props) => {
   const dispatch = useDispatch();
@@ -27,6 +29,7 @@ const VacancyCard = (props) => {
   const isArchieved = Boolean(item.is_archieved === true);
   // Стэйт для открытия/закрытия карточки удаления вакансии
   const [isDelCard, setIsDelCard] = useState(false);
+  const [openWarningModal, setOpenWarningModal] = useState(false);
 
   const statusInfo = (item) => {
     let dateCreate = 0;
@@ -85,8 +88,15 @@ const VacancyCard = (props) => {
     }
   };
 
-  const handleActivate = async (item, e) => {
+  const handleActivate = (e) => {
     e.stopPropagation();
+    setOpenWarningModal(true);
+  };
+
+  // Функция для подтверждения активации вакансии
+  const handleConfirmActivate = async () => {
+    setOpenWarningModal(false);
+    
     let data = {
       is_active: true,
       is_archieved: false,
@@ -150,6 +160,14 @@ const VacancyCard = (props) => {
 
   return (
     <>
+      {/* Модальное окно предупреждения о модерации */}
+      <ModalModerationWarning
+        open={openWarningModal}
+        handleClose={() => setOpenWarningModal(false)}
+        handleConfirm={handleConfirmActivate}
+        isArchived={isArchieved}
+      />
+      
       {isDelCard ? (
         <div className={styles.delCard}>
           <h2 className={styles.delCard__header}>Удалить вакансию</h2>
