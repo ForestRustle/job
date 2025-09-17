@@ -32,7 +32,7 @@ const EditVacancyContent = () => {
     setOpenPublishSuccessModal, 
     additionalInfo,
   } = useEditVacancy();
-  const { publishVacancy } = additionalInfo;
+  const { handleConfirmPublish } = additionalInfo;
   
   // Получаем информацию о мобильной версии
   const { isMobile } = useResponsiveLayout();
@@ -93,11 +93,7 @@ const EditVacancyContent = () => {
        <ModalModerationWarning
         open={openWarningModal}
         handleClose={() => setOpenWarningModal(false)}
-        handleConfirm={() => {
-          setOpenWarningModal(false);
-          publishVacancy(); // Вызываем функцию публикации вакансии
-          setOpenPublishSuccessModal(true); // Открываем модальное окно успешной публикации
-        }}
+        handleConfirm={handleConfirmPublish}
       />
       
       {/* Модальное окно успешной публикации вакансии */}

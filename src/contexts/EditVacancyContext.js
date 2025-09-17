@@ -14,7 +14,7 @@ export const EditVacancyProvider = ({ children }) => {
   const [openPublishSuccessModal, setOpenPublishSuccessModal] = useState(false);
   const generalInfo = useGeneralInfo();
   const vacancyInfo = useVacancyInfo();
-  const additionalInfo = useAdditional(openWarningModal, setOpenWarningModal);
+  const additionalInfo = useAdditional(openWarningModal, setOpenWarningModal, setOpenPublishSuccessModal);
   
   const contextValue = {
     generalInfo,

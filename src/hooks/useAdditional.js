@@ -11,7 +11,7 @@ import { saveFormState } from "@/utils/formStateStorage";
 import { normalizeText } from "@/helpers/normalizeText";
 import { isVacancyCreateRoute } from "@/constants/routes";
 
-export const useAdditional = (openWarningModal, setOpenWarningModal) => {
+export const useAdditional = (openWarningModal, setOpenWarningModal, setOpenPublishSuccessModal) => {
   const dispatch = useDispatch();
   const router = useRouter();
   const pathname = usePathname();
@@ -123,7 +123,7 @@ export const useAdditional = (openWarningModal, setOpenWarningModal) => {
     return true;
   };
 
-  const publishVacancy = () => {
+  const publishVacancy = async () => {
     // Валидация языков
     const nextLangErrors = validateLanguages(vacancyData.language);
     setLangErrors(nextLangErrors);
@@ -174,27 +174,49 @@ export const useAdditional = (openWarningModal, setOpenWarningModal) => {
 
     console.log('Отправляемые данные вакансии:', postData);
 
-    // Отправка данных
-    if (vacancyData.id && userData.vacancy_ids.includes(vacancyData.id)) {
-      dispatch(patchVacancy({ id: vacancyData.id, data: postData }));
-    } else {
-      dispatch(postVacancy(postData));
+    try {
+      // Отправка данных с ожиданием результата
+      let result;
+      if (vacancyData.id && userData.vacancy_ids.includes(vacancyData.id)) {
+        result = await dispatch(patchVacancy({ id: vacancyData.id, data: postData })).unwrap();
+      } else {
+        result = await dispatch(postVacancy(postData)).unwrap();
+      }
+      
+      console.log('Вакансия успешно опубликована:', result);
+      return true;
+    } catch (error) {
+      console.error('Ошибка при публикации вакансии:', error);
+      return false;
     }
-
-  
-
-    return true;
   };
 
-  const handlePublic = () => {
+  const handlePublic = async () => {
     if (isVacancyCreateRoute(pathname)) {
       // Если создаем новую вакансию, сразу публикуем
-      publishVacancy();
-      return true;
+      const success = await publishVacancy();
+      if (success) {
+        // Открываем success modal только после успешной публикации
+        setOpenWarningModal(false); // Закрываем warning modal если был открыт
+        if (setOpenPublishSuccessModal) {
+          setOpenPublishSuccessModal(true);
+        }
+        return true;
+      }
+      return false;
     } else {
       // Если редактируем существующую, показываем warning modal
       setOpenWarningModal(!openWarningModal);
       return false;
+    }
+  };
+
+  // Функция для обработки подтверждения публикации
+  const handleConfirmPublish = async () => {
+    setOpenWarningModal(false); // Закрываем warning modal (он был открыт при редактировании)
+    const success = await publishVacancy();
+    if (success && setOpenPublishSuccessModal) {
+      setOpenPublishSuccessModal(true);
     }
   };
 
@@ -214,5 +236,6 @@ export const useAdditional = (openWarningModal, setOpenWarningModal) => {
     handleNext,
     handlePublic,
     publishVacancy,
+    handleConfirmPublish,
   };
 };
