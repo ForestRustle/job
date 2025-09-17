@@ -47,7 +47,7 @@ const Additional = () => {
       </div>
       <div className={styles.rightBlock__buttons}>
         <FormButton
-          onClickNext={() => handlePublic()}
+          onClickNext={handlePublic}
           onClickBack={handleBack}
         />
       </div>

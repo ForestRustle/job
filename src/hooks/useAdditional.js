@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
+import { usePathname } from "next/navigation";
 import {
   patchVacancy,
   postVacancy,
@@ -8,11 +9,12 @@ import {
 import { useRouter } from "next/navigation";
 import { saveFormState } from "@/utils/formStateStorage";
 import { normalizeText } from "@/helpers/normalizeText";
+import { isVacancyCreateRoute } from "@/constants/routes";
 
-export const useAdditional = () => {
+export const useAdditional = (openWarningModal, setOpenWarningModal, setOpenPublishSuccessModal) => {
   const dispatch = useDispatch();
   const router = useRouter();
-
+  const pathname = usePathname();
   // Селекторы
   const userData = useSelector((state) => state.accountUser.employer);
   const vacancyData = useSelector((state) => state.vacancies.vacancy);
@@ -121,11 +123,13 @@ export const useAdditional = () => {
     return true;
   };
 
-  const handlePublic = () => {
+  const publishVacancy = async () => {
+    // Валидация языков
     const nextLangErrors = validateLanguages(vacancyData.language);
     setLangErrors(nextLangErrors);
     const langsOK = Object.keys(nextLangErrors).length === 0;
 
+    // Валидация уровня образования
     const radioOK = isFilled(formData.education_level);
 
     if (!langsOK || !radioOK) {
@@ -134,14 +138,18 @@ export const useAdditional = () => {
     }
 
     setErrRadio(false);
+    
+    // Обновляем данные в Redux
     dispatch(updateVacancyKey({ key: 'education_level', data: formData.education_level }));
     dispatch(updateVacancyKey({ key: 'language', data: formData.language }));
 
+    // Нормализация текстовых полей
     const normalizedDescription = normalizeText(vacancyData.description || '', { preserveLineBreaks: true });
     const normalizedQualificationRequirements = normalizeText(vacancyData.qualification_requirements || '', { preserveLineBreaks: true });
     const normalizedResponsibilities = normalizeText(vacancyData.responsibilities || '', { preserveLineBreaks: true });
     const normalizedConditions = normalizeText(vacancyData.conditions || '', { preserveLineBreaks: true });
 
+    // Подготовка данных для отправки
     const postData = {
       language: formData.language,
       position: vacancyData.position,
@@ -166,13 +174,50 @@ export const useAdditional = () => {
 
     console.log('Отправляемые данные вакансии:', postData);
 
-    if (vacancyData.id && userData.vacancy_ids.includes(vacancyData.id)) {
-      dispatch(patchVacancy({ id: vacancyData.id, data: postData }));
-    } else {
-      dispatch(postVacancy(postData));
+    try {
+      // Отправка данных с ожиданием результата
+      let result;
+      if (vacancyData.id && userData.vacancy_ids.includes(vacancyData.id)) {
+        result = await dispatch(patchVacancy({ id: vacancyData.id, data: postData })).unwrap();
+      } else {
+        result = await dispatch(postVacancy(postData)).unwrap();
+      }
+      
+      console.log('Вакансия успешно опубликована:', result);
+      return true;
+    } catch (error) {
+      console.error('Ошибка при публикации вакансии:', error);
+      return false;
     }
+  };
 
-    return true;
+  const handlePublic = async () => {
+    if (isVacancyCreateRoute(pathname)) {
+      // Если создаем новую вакансию, сразу публикуем
+      const success = await publishVacancy();
+      if (success) {
+        // Открываем success modal только после успешной публикации
+        setOpenWarningModal(false); // Закрываем warning modal если был открыт
+        if (setOpenPublishSuccessModal) {
+          setOpenPublishSuccessModal(true);
+        }
+        return true;
+      }
+      return false;
+    } else {
+      // Если редактируем существующую, показываем warning modal
+      setOpenWarningModal(!openWarningModal);
+      return false;
+    }
+  };
+
+  // Функция для обработки подтверждения публикации
+  const handleConfirmPublish = async () => {
+    setOpenWarningModal(false); // Закрываем warning modal (он был открыт при редактировании)
+    const success = await publishVacancy();
+    if (success && setOpenPublishSuccessModal) {
+      setOpenPublishSuccessModal(true);
+    }
   };
 
   return {
@@ -182,12 +227,15 @@ export const useAdditional = () => {
     langErrors,
     errRadio,
     isRadioSelected,
-    
+    openWarningModal,
     // Методы
     handleRadioChange,
+    setOpenWarningModal,
     clearLangError,
     handleBack,
     handleNext,
     handlePublic,
+    publishVacancy,
+    handleConfirmPublish,
   };
 };
