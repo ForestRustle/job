@@ -1,5 +1,5 @@
 import styles from "@/components/VacancyDetails/VacancyList.module.scss";
-import { dateCreationFormat } from "@/helpers/dateCreationFormated";
+import { dateFormat } from "@/helpers/dateCreationFormated";
 import { linkHrefEditVacancy } from "@/Links";
 import {
   getVacancyForEmployer,
@@ -48,7 +48,7 @@ const VacancyList = ({
     let dateCreate = 0;
     if (vacancy.activated_at === null) dateCreate = new Date(vacancy.created_at);
     else dateCreate = new Date(vacancy.activated_at);
-    if (vacancy.is_active === true) return dateCreationFormat(dateCreate);
+    if (vacancy.is_active === true) return dateFormat(dateCreate);
     if (vacancy.is_archieved === true) return "вакансия в архиве";
     if (vacancy.is_moderated === true) return "вакансия на модерации";
   }
