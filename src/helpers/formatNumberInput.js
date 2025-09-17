@@ -14,38 +14,21 @@ export const removeNumSpaces = (str) => {
 export const filterDigitsOnly = (value) => String(value).replace(/\D/g, '');
 
 export const formatTelInput = (raw, prevValue) => {
-    let v = raw.replace(/[^\d+\-() ]/g, '').replace(/\s+/g, ' ');
+    let v = raw.replace(/[^\d+\-() ]/g, '').replace(/\s+/g, ' ').trim();
 
     if ((prevValue ?? '') === '' && v === '8') {
         v = '+7 ';
     }
 
-    if (v.startsWith('+7')) {
-        if (!v.includes('(')) {
-            v = v.replace(/^\+7\s*/, '+7 (');
-        }
-        const match = v.match(/^\+7 \((\d{3})$/);
-        if (match) {
-            v += ') ';
-        }
-        return v.trimStart();
-    }
-
     if (v.startsWith('8')) {
-        v = v.replace(/^8/, '+7');
-        if (!v.includes('(')) {
-            v = v.replace(/^\+7\s*/, '+7 (');
-        }
-        const match = v.match(/^\+7 \((\d{3})$/);
-        if (match) {
-            v += ') ';
-        }
-        return v.trimStart();
+        v = '+7' + v.slice(1);
     }
 
     if (v.startsWith('+')) {
         return v.trimStart();
     }
+
+    if (v === '') return '';
 
     return '+' + v.trimStart();
 };

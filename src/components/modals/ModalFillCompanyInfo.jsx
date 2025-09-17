@@ -38,13 +38,14 @@ import FormText from "../UI/Form/FormText/FormText";
 import styles from "./ModalFillCompanyInfo.module.scss";
 import { useFormateINN } from "@/hooks/useFormateINN";
 import { normalizeFormText } from "@/utils/normalizeFormText";
+import { normalizeTelForSubmit } from "@/helpers/formatNumberInput";
 
 const ModalFillCompanyInfo = ({ open, handleNext }) => {
 	usePreventScroll(open);
 	const dispatch = useDispatch();
 
 	const accountUserData = useSelector((state) => state.accountUser.employer);
-
+	const accountPatchErrors = useSelector((state) => state.accountUser.responseErrors);
 	const token = useUserId("access_token");
 
 	useEffect(() => {
@@ -94,6 +95,19 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
 	});
 
 	const fileInputRef = useRef(null);
+
+	useEffect(() => {
+		const serverPhoneMsg = accountPatchErrors?.[0]?.user?.phone[0];
+		if (serverPhoneMsg) {
+			console.log("Server phone error message:", serverPhoneMsg);
+			setErrors((prevErrors) => ({
+				...prevErrors,
+				phone: serverPhoneMsg,
+			}));
+			setShowErrors(true);
+			console.log("Updated phone error state:", errors.phone, showErrors);
+		}
+	}, [accountPatchErrors, setErrors]);
 
 	const handleChange = (e) => {
 		let value = e.target.value;
@@ -155,72 +169,68 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
 	const validateForm = () => {
 		const normalizedData = normalizeFormText(formData);
 		const newErrors = {
-		company_name: !normalizedData.company_name
-			? errorEmpty
-			: !regexLetterNumberInCompanyName.test(normalizedData.company_name)
-				? errorSymbolinCompanyName
-				: normalizedData.company_name.startsWith("-") ||
-					  normalizedData.company_name.endsWith("-") ||
-					  normalizedData.company_name.startsWith("—") ||
-					  normalizedData.company_name.endsWith("—")
-					? errorSymbol + ": дефис в начале или конце"
-					: normalizedData.company_name.length < 2
-						? errorMinSymbols(2)
-						: normalizedData.company_name.length > 100
-						? errorMaxSymbols(100)
-						: "",
-		tux_number: !normalizedData.tux_number
-			? errorEmpty
-			: !regexINN.test(normalizedData.tux_number)
-				? errorInnFormat
-				: normalizedData.tux_number.length !== 10 &&
-					  normalizedData.tux_number.length !== 12
-					? "ИНН должен содержать 10 или 12 цифр"
-					: "",
-		legal_address:
-			!normalizedData.legal_address || normalizedData.legal_address === ""
+			company_name: !normalizedData.company_name
 				? errorEmpty
-				: "",
-		url: !normalizedData.url
-			? ""
-			: !regexUrl.test(normalizedData.url)
-				? errorUrlFormat
-				: "",
-		email: !normalizedData.user.email
-			? errorEmpty
-			: normalizedData.user.email.includes("--")
-				? errorSymbol + ": подряд два дефиса"
-				: normalizedData.user.email.includes("——")
-					? errorSymbol + ": подряд два тире"
-					: normalizedData.user.email.includes("––")
-						? errorSymbol + ": подряд два тире"
-						: normalizedData.user.email.includes("__")
-							? errorSymbol + ": подряд два __"
-							: normalizedData.user.email.includes("..")
-								? errorSymbol + ": подряд две точки"
-								: !regexEmail.test(normalizedData.user.email)
-									? errorEmailFormat
-									: normalizedData.user.email.length < 6
-										? errorMinSymbols(6)
-										: normalizedData.user.email.length > 254
-											? errorMaxSymbols(254)
-											: "",
-		phone: !normalizedData.user.phone
-			? errorEmpty
-			: normalizedData.user.phone.length < 18
-				? errorMinSymbols(11)
-				: normalizedData.user.phone.length > 18
-					? errorMaxSymbols(11)
-					: !regexPhone.test(normalizedData.user.phone)
-						? errorPhoneFormat
+				: !regexLetterNumberInCompanyName.test(normalizedData.company_name)
+					? errorSymbolinCompanyName
+					: normalizedData.company_name.startsWith("-") ||
+						normalizedData.company_name.endsWith("-") ||
+						normalizedData.company_name.startsWith("—") ||
+						normalizedData.company_name.endsWith("—")
+						? errorSymbol + ": дефис в начале или конце"
+						: normalizedData.company_name.length < 2
+							? errorMinSymbols(2)
+							: normalizedData.company_name.length > 100
+								? errorMaxSymbols(100)
+								: "",
+			tux_number: !normalizedData.tux_number
+				? errorEmpty
+				: !regexINN.test(normalizedData.tux_number)
+					? errorInnFormat
+					: normalizedData.tux_number.length !== 10 &&
+						normalizedData.tux_number.length !== 12
+						? "ИНН должен содержать 10 или 12 цифр"
 						: "",
-		description: !normalizedData.description
-			? errorEmpty
-			: normalizedData.description.length < 50
-				? errorMinSymbols(50)
-				: normalizedData.description.length > 1000
-					? errorMaxSymbols(1000)
+			legal_address:
+				!normalizedData.legal_address || normalizedData.legal_address === ""
+					? errorEmpty
 					: "",
+			url: !normalizedData.url
+				? ""
+				: !regexUrl.test(normalizedData.url)
+					? errorUrlFormat
+					: "",
+			email: !normalizedData.user.email
+				? errorEmpty
+				: normalizedData.user.email.includes("--")
+					? errorSymbol + ": подряд два дефиса"
+					: normalizedData.user.email.includes("——")
+						? errorSymbol + ": подряд два тире"
+						: normalizedData.user.email.includes("––")
+							? errorSymbol + ": подряд два тире"
+							: normalizedData.user.email.includes("__")
+								? errorSymbol + ": подряд два __"
+								: normalizedData.user.email.includes("..")
+									? errorSymbol + ": подряд две точки"
+									: !regexEmail.test(normalizedData.user.email)
+										? errorEmailFormat
+										: normalizedData.user.email.length < 6
+											? errorMinSymbols(6)
+											: normalizedData.user.email.length > 254
+												? errorMaxSymbols(254)
+												: "",
+			phone: !normalizedData.user.phone
+				? errorEmpty
+				: !regexPhone.test(normalizedData.user.phone)
+					? errorPhoneFormat
+					: "",
+			description: !normalizedData.description
+				? errorEmpty
+				: normalizedData.description.length < 50
+					? errorMinSymbols(50)
+					: normalizedData.description.length > 1000
+						? errorMaxSymbols(1000)
+						: "",
 		};
 
 		setErrors(newErrors);
@@ -229,7 +239,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
 	};
 
 
-	const handleFormSubmit = (e) => {
+	const handleFormSubmit = async (e) => {
 		e.preventDefault();
 		const hasErrors = validateForm();
 		setShowErrors(true);
@@ -237,20 +247,27 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
 			return;
 		}
 		const normalizedData = normalizeFormText(formData);
-		dispatch(
-			patchEmployerData({
-				user_id: useUserId("access_token"),
-				data: normalizedData,
-				logo: normalizedData.logo,
-			})
-		);
-		dispatch(
-			updateAccountUser({
-				user: "employer",
-				data: normalizedData,
-			})
-		);
-		handleNext();
+		const normalizedTel = normalizeTelForSubmit(normalizedData.user.phone);
+
+		try {
+			await dispatch(
+				patchEmployerData({
+					user_id: useUserId("access_token"),
+					data: { ...normalizedData, user: { ...normalizedData.user, phone: normalizedTel } },
+					logo: normalizedData.logo,
+				})
+			).unwrap();
+
+			dispatch(
+				updateAccountUser({
+					user: "employer",
+					data: normalizedData,
+				})
+			);
+			handleNext();
+		} catch (error) {
+			console.log("Failed to update employer data:", error);
+		}
 	};
 
 	const handleButtonClick = () => {
@@ -287,9 +304,8 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
 						<div className={styles.formFields}>
 							<div className={styles.formGroup}>
 								<FormInput
-									className={`${styles.formInput} ${
-										showErrors && errors.company_name ? styles.errorBorder : ""
-									}`}
+									className={`${styles.formInput} ${showErrors && errors.company_name ? styles.errorBorder : ""
+										}`}
 									value={formData.company_name}
 									onChange={handleChange}
 									id='company_name'
@@ -315,9 +331,8 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
 									value={useFormateINN(formData.tux_number)}
 									disabled={true}
 									onChange={handleChange}
-									className={`${styles.formInput} ${
-										showErrors && errors.tux_number ? styles.errorBorder : ""
-									}`}
+									className={`${styles.formInput} ${showErrors && errors.tux_number ? styles.errorBorder : ""
+										}`}
 								/>
 								{showErrors && errors.tux_number && (
 									<ErrorMessage
@@ -364,9 +379,8 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
 							</div>
 							<div className={styles.formGroup}>
 								<FormInput
-									className={`${styles.formInput} ${
-										showErrors && errors.url ? styles.errorBorder : ""
-									}`}
+									className={`${styles.formInput} ${showErrors && errors.url ? styles.errorBorder : ""
+										}`}
 									value={formData.url}
 									onChange={handleChange}
 									id='url'
@@ -382,9 +396,8 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
 							</div>
 							<div className={styles.formGroup}>
 								<FormInput
-									className={`${styles.formInput} ${
-										showErrors && errors.email ? styles.errorBorder : ""
-									}`}
+									className={`${styles.formInput} ${showErrors && errors.email ? styles.errorBorder : ""
+										}`}
 									type='email'
 									value={formData.user.email}
 									onChange={handleChange}
@@ -409,9 +422,8 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
 									placeholder='+7 (777) 777 77 77'
 									value={formData.user.phone}
 									onChange={handleChange}
-									className={`${styles.formInput} ${
-										errors.phone ? styles.errorBorder : ""
-									}`}
+									className={`${styles.formInput} ${errors.phone ? styles.errorBorder : ""
+										}`}
 								/>
 								{showErrors && errors.phone && (
 									<ErrorMessage
@@ -421,9 +433,8 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
 							</div>
 							<div className={styles.formGroup}>
 								<FormText
-									className={`${styles.formInputDescription}  ${
-										showErrors && errors.description ? styles.errorBorder : ""
-									}`}
+									className={`${styles.formInputDescription}  ${showErrors && errors.description ? styles.errorBorder : ""
+										}`}
 									onChange={handleChange}
 									rows={7}
 									name='description'
