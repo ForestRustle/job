@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import styles from './ModalModerationWarning.module.scss';
 import usePreventScroll from '@/hooks/usePreventScroll';
 
-const ModalModerationWarning = ({ open, handleClose, handleConfirm }) => {
+const ModalModerationWarning = ({ open, handleClose, handleConfirm, isArchived = false }) => {
   usePreventScroll(open);
 
   if (!open) return null;
@@ -14,7 +14,10 @@ const ModalModerationWarning = ({ open, handleClose, handleConfirm }) => {
         <h2 className={styles.modal_title}>Предупреждение</h2>
         <div className={styles.modal_content}>
           <p className={styles.modal_content_text}>
-          После внесения изменений вакансия будет снята с публикации и отправлена на модерацию. Вы уверены, что хотите продолжить?
+            {isArchived 
+              ? "После внесения изменений вакансия будет восстановлена из архива и отправлена на модерацию. Продолжить?"
+              : "После внесения изменений вакансия будет снята с публикации и отправлена на модерацию.  Продолжить?"
+            }
           </p>
         </div>
         <div className={styles.modal_actions}>
