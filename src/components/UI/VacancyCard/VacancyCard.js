@@ -220,7 +220,7 @@ const VacancyCard = (props) => {
                     src="/images/card/active.png"
                     alt="active"
                     className={styles.card__options__icons__img}
-                    onClick={(e) => handleActivate(item, e)}
+                    onClick={(e) => handleActivate(e)}
                   />
                 )}
 
