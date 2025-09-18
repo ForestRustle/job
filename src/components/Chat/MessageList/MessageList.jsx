@@ -1,20 +1,4 @@
-// import Message from "@/components/Message/Message";
-// import styles from "./MessageList.module.scss";
 
-// const MessageList = ({ messages }) => {
-//   return (
-//     <div className={styles.chatBody}>
-//       {messages.map((message, index) => (
-//         <div key={index}>
-//           {index === 0 || messages[index - 1].date !== message.date ? (
-//             <div className={styles.messageDate}>{message.date}</div>
-//           ) : null}
-//           <Message message={message} />
-//         </div>
-//       ))}
-//     </div>
-//   );
-// };
 
 // export default MessageList;
 import Message from '@/components/Chat/Message/Message';
@@ -189,42 +173,68 @@ const MessageList = ({ messages, currentUserId }) => {
     return groups;
   };
 
-  const onClickReset = (e) => {
+  const onClickReset = async (e) => {
     e.preventDefault();
-    pathname.includes('applicant')
-      ? dispatch(
+    
+    try {
+      // Сначала обновляем реакцию
+      if (pathname.includes('applicant')) {
+        await dispatch(
           patchReaction({
             id: currentReaction.id,
             data: { reaction_to_vacancy: 1 },
           })
-        )
-      : dispatch(
+        ).unwrap();
+      } else {
+        await dispatch(
           patchReaction({
             id: currentReaction.id,
             data: { reaction_to_resume: 1 },
           })
-        );
-    dispatch(getChatMessages(currentChat.id));
-    dispatch(getChat());
+        ).unwrap();
+      }
+      
+      // Затем обновляем сообщения чата
+      await dispatch(getChatMessages(currentChat.id)).unwrap();
+      
+      // И наконец обновляем сам чат
+      await dispatch(getChat()).unwrap();
+      
+    } catch (error) {
+      console.error('Ошибка при сбросе реакции:', error);
+    }
   };
 
-  const onClickAgree = (e) => {
+  const onClickAgree = async (e) => {
     e.preventDefault();
-    pathname.includes('applicant')
-      ? dispatch(
+    
+    try {
+      // Сначала обновляем реакцию
+      if (pathname.includes('applicant')) {
+        await dispatch(
           patchReaction({
             id: currentReaction.id,
             data: { reaction_to_vacancy: 2 },
           })
-        )
-      : dispatch(
+        ).unwrap();
+      } else {
+        await dispatch(
           patchReaction({
             id: currentReaction.id,
             data: { reaction_to_resume: 2 },
           })
-        );
-    dispatch(getChatMessages(currentChat.id));
-    dispatch(getChat());
+        ).unwrap();
+      }
+      
+      // Затем обновляем сообщения чата
+      await dispatch(getChatMessages(currentChat.id)).unwrap();
+      
+      // И наконец обновляем сам чат
+      await dispatch(getChat()).unwrap();
+      
+    } catch (error) {
+      console.error('Ошибка при обновлении реакции:', error);
+    }
   };
   const groupedMessages = groupMessagesByDate(messages);
   return (
