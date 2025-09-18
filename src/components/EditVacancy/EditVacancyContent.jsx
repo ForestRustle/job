@@ -98,6 +98,7 @@ const EditVacancyContent = () => {
         handleClose={() => setOpenWarningModal(false)}
         handleConfirm={handleConfirmPublish}
         isArchived={isArchived}
+        changed={true}
       />
       
       {/* Модальное окно успешной публикации вакансии */}
