@@ -1,15 +1,13 @@
 export const useFormatePhone = (number) => {
   if (!number) return '';
 
-  const cleaned = number.replace(/\D/g, '');
+  const digits = number.replace(/\D/g, '');
 
-  // if (cleaned.length !== 11) return number;
-  // if (cleaned[0] !== '7' && cleaned[0] !== '8') return number;
+  if ((digits.startsWith('7') || digits.startsWith('8')) && digits.length === 11) {
+    const normalized = digits.startsWith('8') ? '7' + digits.slice(1) : digits;
 
-  const cleanedNumber = `+7 (${cleaned.slice(1, 4)}) ${cleaned.slice(
-    4,
-    7
-  )} ${cleaned.slice(7, 9)} ${cleaned.slice(9)}`;
+    return `+7 (${normalized.slice(1, 4)}) ${normalized.slice(4, 7)} ${normalized.slice(7, 9)} ${normalized.slice(9, 11)}`;
+  }
 
-  return cleanedNumber;
+  return number.startsWith('+') ? number : `+${digits}`;
 };

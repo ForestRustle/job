@@ -12,3 +12,28 @@ export const removeNumSpaces = (str) => {
 };
 
 export const filterDigitsOnly = (value) => String(value).replace(/\D/g, '');
+
+export const formatTelInput = (raw, prevValue) => {
+    let v = raw.replace(/[^\d+\-() ]/g, '').replace(/\s+/g, ' ').trim();
+
+    if ((prevValue ?? '') === '' && v === '8') {
+        v = '+7 ';
+    }
+
+    if (v.startsWith('8')) {
+        v = '+7' + v.slice(1);
+    }
+
+    if (v.startsWith('+')) {
+        return v.trimStart();
+    }
+
+    if (v === '') return '';
+
+    return '+' + v.trimStart();
+};
+
+export const normalizeTelForSubmit = (phone) => {
+    if (!phone) return phone;
+    return '+' + phone.replace(/[^\d]/g, '');
+}
