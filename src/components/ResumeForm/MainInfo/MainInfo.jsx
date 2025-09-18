@@ -366,11 +366,11 @@ const MainInfo = () => {
         id: 'phone',
         text: '',
       });
-    } else if (formData.phone.length < 18) {
-      newErrors.push({
-        id: 'phone',
-        text: errorMinSymbols(11),
-      });
+    // } else if (formData.phone.length < 18) {
+    //   newErrors.push({
+    //     id: 'phone',
+    //     text: errorMinSymbols(11),
+    //   });
     } else if (formData.phone.length > 18) {
       newErrors.push({
         id: 'phone',
