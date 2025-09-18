@@ -40,6 +40,9 @@ const EditVacancyContent = () => {
   // Проверяем, открыто ли любое из модальных окон
   const isAnyModalOpen = openWarningModal || openPublishSuccessModal;
   
+  // Проверяем, является ли вакансия архивной
+  const isArchived = vacancyData.is_archieved;
+  
   	// Восстановление данных вакансии после перезагрузки страницы
 
 	useEffect(() => {
@@ -94,6 +97,8 @@ const EditVacancyContent = () => {
         open={openWarningModal}
         handleClose={() => setOpenWarningModal(false)}
         handleConfirm={handleConfirmPublish}
+        isArchived={isArchived}
+        changed={true}
       />
       
       {/* Модальное окно успешной публикации вакансии */}
