@@ -618,7 +618,12 @@ const vacanciesSlice = createSlice({
     builder.addCase(getVacanciesListForApplicant.fulfilled, (state, action) => {
       state.responseErrors = [];
       state.isLoading = false;
-      state.vacanciesList = action.payload;
+      // Фильтруем вакансии: исключаем только те, где ВСЕ ТРИ статуса одновременно false
+      state.vacanciesList = action.payload.filter(vacancy => 
+        !(vacancy.is_active === false && 
+          vacancy.is_archieved === false && 
+          vacancy.is_moderated === false)
+      );
     });
     builder.addCase(getVacanciesListForApplicant.rejected, (state, action) => {
       state.responseErrors = [];
@@ -646,7 +651,12 @@ const vacanciesSlice = createSlice({
     builder.addCase(getVacanciesListForEmployer.fulfilled, (state, action) => {
       state.responseErrors = [];
       state.isLoading = false;
-      state.vacanciesList = action.payload;
+      // Фильтруем вакансии: исключаем только те, где ВСЕ ТРИ статуса одновременно false
+      state.vacanciesList = action.payload.filter(vacancy => 
+        !(vacancy.is_active === false && 
+          vacancy.is_archieved === false && 
+          vacancy.is_moderated === false)
+      );
     });
     builder.addCase(getVacanciesListForEmployer.rejected, (state, action) => {
       state.responseErrors = [];
