@@ -515,7 +515,7 @@ export const deleteVacancyFromApplicantFavorite = createAsyncThunk(
 const initialState = {
   vacancy: {
     id: null,
-    language: [{ language: '', language_level: '' }],
+    language: [{ language: null, language_level: null }],
     position: null,
     description: null,
     qualification_requirements: null,
@@ -552,7 +552,7 @@ const vacanciesSlice = createSlice({
       if (state.vacancy.id !== null || state.vacancy.position !== null) {
         state.vacancy = {
           id: null,
-          language: [{ language: '', language_level: '' }],
+          language: [{ language: null, language_level: null }],
           position: null,
           description: null,
           qualification_requirements: null,
