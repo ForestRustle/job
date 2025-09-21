@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { useDispatch } from "react-redux";
 import styles from "./VacancyCard.module.scss";
-import { dateCreationFormat } from "@/helpers/dateCreationFormated";
+import { dateFormat } from "@/helpers/dateCreationFormated";
 import {
   deleteVacancy,
   getVacancyForEmployer,
@@ -17,6 +17,8 @@ import { useRouter } from 'next/navigation';
 import { setFirstPageForm } from "@/store/pageSlice";
 import { setStep } from "@/store/progressSlice";
 import { removeFormState } from "@/utils/formStateStorage";
+import ModalModerationWarning from '@/components/modals/ModalModerationWarning/ModalModerationWarning';
+
 
 const VacancyCard = (props) => {
   const dispatch = useDispatch();
@@ -24,16 +26,32 @@ const VacancyCard = (props) => {
   const item = props.item;
   const isActive = Boolean(item.is_active === true);
   const isModerated = Boolean(item.is_moderated === true);
+  const isArchieved = Boolean(item.is_archieved === true);
   // Стэйт для открытия/закрытия карточки удаления вакансии
   const [isDelCard, setIsDelCard] = useState(false);
+  const [openWarningModal, setOpenWarningModal] = useState(false);
 
-  const publicationStatus = (item) => {
+  const statusInfo = (item) => {
     let dateCreate = 0;
     if (item.activated_at === null) dateCreate = new Date(item.created_at);
     else dateCreate = new Date(item.activated_at);
-    if (item.is_active === true) return dateCreationFormat(dateCreate);
-    if (item.is_archieved === true) return "вакансия в архиве";
+    if (item.is_active === true) return `Осталось ${calcDaysLeft(dateCreate)} дней`;
+    if (item.is_archieved === true) return "Вакансия в архиве";
     if (item.is_moderated === true) return "вакансия на модерации";
+  };
+
+  const statusDate = (item) => {
+    let dateCreate = 0;
+    if (item.activated_at === null) dateCreate = new Date(item.created_at);
+    else dateCreate = new Date(item.activated_at);
+    return dateFormat(dateCreate);
+  };
+
+  const calcDaysLeft = (date) => {
+    let currentDate = Date.parse(new Date());
+    let days = (currentDate - Date.parse(date)) / 86400000; //86400000 - ms в дне
+    let result = 30 - Math.round(days);
+    return result;
   };
 
   const years = () => {
@@ -42,7 +60,7 @@ const VacancyCard = (props) => {
     if (item.experience_to >= 5) return "лет";
   };
 
-  const handleArhivate = (item, e) => {
+  const handleArhivate = async (item, e) => {
     e.stopPropagation();
     let id = item.id;
     let data = {
@@ -56,21 +74,29 @@ const VacancyCard = (props) => {
       education_level: item.education_level,
       experience_from: item.experience_from,
       experience_to: item.experience_to,
-      is_active: false,
-      is_archieved: true,
-      // is_moderated: false,
+      publish: 0,
       no_experience: item.no_experience,
     };
-    dispatch(patchVacancy({ id, data }));
-    dispatch(setIsPatch());
+    
+    try {
+      await dispatch(patchVacancy({ id, data })).unwrap();
+      dispatch(setIsPatch());
+    } catch (error) {
+      console.error('Ошибка при архивации вакансии:', error);
+    }
   };
 
-  const handleActivate = (item, e) => {
+  const handleActivate = (e) => {
     e.stopPropagation();
+    setOpenWarningModal(true);
+  };
+
+  // Функция для подтверждения активации вакансии
+  const handleConfirmActivate = async () => {
+    setOpenWarningModal(false);
+    
     let data = {
-      is_active: true,
-      is_archieved: false,
-      // is_moderated: false,
+      publish: 1,
       position: item.position,
       description: item.description,
       qualification_requirements: item.qualification_requirements,
@@ -84,8 +110,13 @@ const VacancyCard = (props) => {
       no_experience: item.no_experience,
     };
     let id = item.id;
-    dispatch(patchVacancy({ id, data }));
-    dispatch(setIsPatch());
+    
+    try {
+      await dispatch(patchVacancy({ id, data })).unwrap();
+      dispatch(setIsPatch());
+    } catch (error) {
+      console.error('Ошибка при активации вакансии:', error);
+    }
   };
 
   const openDeleteModal = (e) => {
@@ -125,6 +156,14 @@ const VacancyCard = (props) => {
 
   return (
     <>
+      {/* Модальное окно предупреждения о модерации */}
+      <ModalModerationWarning
+        open={openWarningModal}
+        handleClose={() => setOpenWarningModal(false)}
+        handleConfirm={handleConfirmActivate}
+        isArchived={isArchieved}
+      />
+      
       {isDelCard ? (
         <div className={styles.delCard}>
           <h2 className={styles.delCard__header}>Удалить вакансию</h2>
@@ -154,13 +193,58 @@ const VacancyCard = (props) => {
         //   className={styles.link}
         // >
           <div className={styles.card} onClick={(e) => hendlelink(item.id, e)}>
-            <h2
-              className={`${styles.card__title} ${
-                !isActive ? styles.card__archive : ""
-              }`}
-            >
-              {item.position}
-            </h2>
+            <div className={styles.card__header}>
+              <h2
+                className={`${styles.card__title} ${
+                  !isActive ? styles.card__archive : ""
+                }`}
+              >
+                {item.position}
+              </h2>
+              <div className={styles.card__actions}>
+                {isActive && (
+                  <img
+                    src="/images/card/archive.svg"
+                    alt="archive"
+                    className={styles.card__options__icons__img}
+                    onClick={(e) => handleArhivate(item, e)}
+                  />
+                )}
+
+                {isArchieved && (
+                  <img
+                    src="/images/card/active.png"
+                    alt="active"
+                    className={styles.card__options__icons__img}
+                    onClick={(e) => handleActivate(e)}
+                  />
+                )}
+
+                {/* Кнопка редактирования для активных и архивированных вакансий */}
+                {(isActive || isArchieved) && (
+                  <Link
+                    href={linkHrefEditVacancy}
+                    onClick={(e) => hendleRedact(item.id, e)}
+                  >
+                    <img
+                      src="/images/card/redact.svg"
+                      alt="redact"
+                      className={styles.card__options__icons__img}
+                    />
+                  </Link>
+                )}
+
+                {/* Кнопка удаления для всех статусов кроме неактивных */}
+                {(isActive || isArchieved || isModerated) && (
+                  <img
+                    src="/images/card/trash.svg"
+                    alt="delete"
+                    className={styles.card__options__icons__img}
+                    onClick={(e) => openDeleteModal(e)}
+                  />
+                )}
+              </div>
+            </div>
             <div className={styles.card__content}>
               <div className={styles.data}>
                 <img
@@ -199,53 +283,22 @@ const VacancyCard = (props) => {
             <div className={styles.card__options}>
               <p
                 className={
-                  isActive
+                  isActive 
                     ? styles.card__options__days
                     : `${styles.card__options__days} ${styles.card__options__archive}`
                 }
               >
-                {publicationStatus(item)}
+                {statusInfo(item)}
               </p>
-              
-
-              {isActive && (
-                <img
-                  src="/images/card/archive.svg"
-                  alt="archive"
-                  className={styles.card__options__icons__img}
-                  onClick={(e) => handleArhivate(item, e)}
-                />
-              )}
-
-              {isModerated && (
-                <Link
-                  href={linkHrefEditVacancy}
-                  onClick={(e) => hendleRedact(item.id, e)}
-                >
-                  <img
-                    src="/images/card/redact.svg"
-                    alt="redact"
-                    className={styles.card__options__icons__img}
-                  />
-                </Link>
-              )}
-
-              {!isActive && !isModerated && (
-                <>
-                  <img
-                    src="/images/card/restore_trash.svg"
-                    alt="archive"
-                    className={styles.card__options__icons__img}
-                    onClick={(e) => handleActivate(item, e)}
-                  />
-                  <img
-                    src="/images/card/trash.svg"
-                    alt="delete"
-                    className={styles.card__options__icons__img}
-                    onClick={(e) => openDeleteModal(e)}
-                  />
-                </>
-              )}
+              <p
+                className={
+                  isActive || isArchieved || isModerated
+                    ? styles.card__options__days
+                    : `${styles.card__options__days} ${styles.card__options__archive}`
+                }
+              >
+                {statusDate(item)}
+              </p>
             </div>
           </div>
         // </Link>

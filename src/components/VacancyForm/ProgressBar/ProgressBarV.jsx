@@ -5,12 +5,17 @@ import { setStep } from '@/store/progressSlice';
 import { setPage } from '@/store/pageSlice';
 import { isVacancyEditMode } from '@/constants/routes';
 import { saveFormState } from '@/utils/formStateStorage';
+import { useEditVacancy } from '@/contexts/EditVacancyContext';
 import styles from './ProgressBarV.module.scss';
 
 const ProgressBar = () => {
   const dispatch = useDispatch();
   const pathname = usePathname();
   const { currentStep } = useSelector((state) => state.progress);
+  const currentPage = useSelector((state) => state.page);
+  
+  // Получаем контекст для доступа к методам
+  const { generalInfo, vacancyInfo, additionalInfo } = useEditVacancy();
 
   // Проверяем, находимся ли мы в режиме редактирования
   const isEditMode = isVacancyEditMode(pathname);
@@ -29,6 +34,32 @@ const ProgressBar = () => {
 
   // Обработчик клика по шагу (только в режиме редактирования)
   const handleStepClick = (stepIndex) => {
+    // Валидация для раздела "Основная информация" (page === 0)
+    if (currentPage === 0) {
+      const isValid = generalInfo.handleNext();
+      
+      if (!isValid) {
+        return;
+      } 
+    }
+    
+    // Валидация для раздела "Vacancy" (page === 1)
+    if (currentPage === 1) {
+      const isValid = vacancyInfo.handleNext();
+      
+      if (!isValid) {
+        return;
+      }
+    }
+    
+    // Валидация для раздела "Дополнительно" (page === 2)
+    if (currentPage === 2) {
+      const isValid = additionalInfo.handleNext();
+      
+      if (!isValid) {
+        return;
+      }
+    }
     
     saveFormState(stepIndex, stepIndex);
 

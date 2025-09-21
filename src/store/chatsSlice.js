@@ -1,4 +1,5 @@
 import { createSlice, current } from '@reduxjs/toolkit';
+import { getChat } from './API/chatsSlice';
 
 const initialState = {
    allChats: [],
@@ -23,6 +24,21 @@ const UserChatsSlice = createSlice({
     setCurrentChatsList: (state, action) => {
       state.currentChatsList = action.payload;
     },
+  },
+  extraReducers: (builder) => {
+    // Синхронизация с API слайсом
+    builder.addCase(getChat.fulfilled, (state, action) => {
+      // Обновляем allChats данными из API
+      state.allChats = action.payload;
+      
+      // Если есть currentChat, обновляем его данными из API
+      if (state.currentChat.id) {
+        const updatedChat = action.payload.find(chat => chat.id === state.currentChat.id);
+        if (updatedChat) {
+          state.currentChat = updatedChat;
+        }
+      }
+    });
   },
 });
 

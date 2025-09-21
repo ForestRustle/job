@@ -9,18 +9,15 @@ import styles from "./Profession.module.scss";
 import ErrorMessage from "@/components/UI/ErrorMessage/ErrorMessage";
 import { regexLetterNumberSymbol, regexText, regexSalary } from "@/regex";
 import { errorMaxSymbols, errorSymbol } from "@/error";
-import { getApplicantData } from "@/store/API/accountUserSlice";
+import { formatOptions, scheduleOptions } from "@/constants/sorterConstants";
 import {
 	addCourse,
 	addEducation,
 	addExperience,
 	addLanguage,
 	addPortfolio,
-	getResumeDetailById,
-	resetResume,
 	updateResumeKey,
 } from "@/store/API/resumeSlice";
-import { useUserId } from "@/hooks/useUserId";
 import { setDay, setMonth, setYear } from "@/store/calendarSlice";
 import { formatNumWithSpaces } from "@/helpers/formatNumberInput";
 
@@ -31,9 +28,6 @@ const Profession = () => {
 	const dispatch = useDispatch();
 
 	const resumeStoreData = useSelector((state) => state.resume.resume);
-
-	console.log("userData:", userData);
-	console.log("resumeStoreData:", resumeStoreData);
 
 	useEffect(() => {
 		if (!resumeStoreData.id) {
@@ -73,23 +67,7 @@ const Profession = () => {
 		}
 	}, [dispatch, resumeStoreData.birth_date]);
 
-	// useEffect(() => {
-	//   if (resumeStoreData.experience.length === 0) {
-	//     dispatch(addExperience());
-	//   }
-	//   if (resumeStoreData.language.length === 0) {
-	//     dispatch(addLanguage());
-	//   }
-	//   if (resumeStoreData.training.length === 0) {
-	//     dispatch(addCourse());
-	//   }
-	//   if (resumeStoreData.portfolio.length === 0) {
-	//     dispatch(addPortfolio());
-	//   }
-	//   if (resumeStoreData.education.length === 0) {
-	//     dispatch(addEducation());
-	//   }
-	// }, [resumeStoreData]);
+
 
 	const didInit = useRef(false);
 
@@ -303,13 +281,7 @@ const Profession = () => {
 				<div className={styles.checkbox}>
 					<FormCheckbox
 						label='График работы'
-						array={[
-							"Полный день",
-							"Гибкий график",
-							"Удалённая работа",
-							"Сменный график",
-							"Вахта",
-						]}
+						array={scheduleOptions}
 						nameCheckbox='schedule'
 						id='schedule'
 						selectedValues={formData.schedule}
@@ -318,12 +290,7 @@ const Profession = () => {
 					/>
 					<FormCheckbox
 						label='Формат работы'
-						array={[
-							"Полная занятость",
-							"Частичная занятость",
-							"Стажировка",
-							"Проектная работа",
-						]}
+						array={formatOptions}
 						nameCheckbox='work_format'
 						id='work_format'
 						selectedValues={formData.work_format}

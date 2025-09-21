@@ -1,5 +1,5 @@
 import styles from "@/components/VacancyDetails/VacancyList.module.scss";
-import { dateCreationFormat } from "@/helpers/dateCreationFormated";
+import { dateFormat } from "@/helpers/dateCreationFormated";
 import { linkHrefEditVacancy } from "@/Links";
 import {
   getVacancyForEmployer,
@@ -11,6 +11,7 @@ import { useDispatch } from "react-redux";
 import { setFirstPageForm } from "@/store/pageSlice";
 import { setStep } from "@/store/progressSlice";
 import { removeFormState } from "@/utils/formStateStorage";
+import { useSelector } from "react-redux";
 
 const VacancyList = ({
   vacancies,
@@ -19,6 +20,10 @@ const VacancyList = ({
   onOptionClick,
 }) => {
   const dispatch = useDispatch();
+
+  const vacancy = useSelector((state) => state.vacancies.vacancy);
+
+const isModerated = Boolean(vacancy.is_moderated === true);
 
   
   const handleArhivate = (item, e) => {
@@ -35,9 +40,7 @@ const VacancyList = ({
       education_level: item.education_level,
       experience_from: item.experience_from,
       experience_to: item.experience_to,
-      is_active: false,
-      is_archieved: true,
-      //is_moderated: false,
+      publish: 0,
       no_experience: item.no_experience,
     };
     dispatch(patchVacancy({ id, data }));
@@ -48,7 +51,7 @@ const VacancyList = ({
     let dateCreate = 0;
     if (vacancy.activated_at === null) dateCreate = new Date(vacancy.created_at);
     else dateCreate = new Date(vacancy.activated_at);
-    if (vacancy.is_active === true) return dateCreationFormat(dateCreate);
+    if (vacancy.is_active === true) return dateFormat(dateCreate);
     if (vacancy.is_archieved === true) return "вакансия в архиве";
     if (vacancy.is_moderated === true) return "вакансия на модерации";
   }
@@ -128,6 +131,8 @@ const VacancyList = ({
           </p>
           <div className={styles.vacancy__footer}>
             <p className={styles.vacancy__footer__txt}>{publicationStatus(vacancy)}</p>
+            {!isModerated && (
+            
             <div className={styles.vacancy__footer__icons}>
               {vacancy.is_archieved === false && (
                 <img
@@ -137,6 +142,7 @@ const VacancyList = ({
                   onClick={(e) => handleArhivate(vacancy, e)}
                 />
               )}
+              
               {vacancy.is_moderated === true && (
                 <Link
                   href={linkHrefEditVacancy}
@@ -150,6 +156,7 @@ const VacancyList = ({
                 </Link>
               )}
             </div>
+            )}
           </div>
         </div>
       ))}

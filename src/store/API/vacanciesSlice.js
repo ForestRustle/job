@@ -515,7 +515,7 @@ export const deleteVacancyFromApplicantFavorite = createAsyncThunk(
 const initialState = {
   vacancy: {
     id: null,
-    language: [{ language: '', language_level: '' }],
+    language: [{ language: null, language_level: null }],
     position: null,
     description: null,
     qualification_requirements: null,
@@ -552,7 +552,7 @@ const vacanciesSlice = createSlice({
       if (state.vacancy.id !== null || state.vacancy.position !== null) {
         state.vacancy = {
           id: null,
-          language: [{ language: '', language_level: '' }],
+          language: [{ language: null, language_level: null }],
           position: null,
           description: null,
           qualification_requirements: null,
@@ -618,7 +618,12 @@ const vacanciesSlice = createSlice({
     builder.addCase(getVacanciesListForApplicant.fulfilled, (state, action) => {
       state.responseErrors = [];
       state.isLoading = false;
-      state.vacanciesList = action.payload;
+      // Фильтруем вакансии: исключаем только те, где ВСЕ ТРИ статуса одновременно false
+      state.vacanciesList = action.payload.filter(vacancy => 
+        !(vacancy.is_active === false && 
+          vacancy.is_archieved === false && 
+          vacancy.is_moderated === false)
+      );
     });
     builder.addCase(getVacanciesListForApplicant.rejected, (state, action) => {
       state.responseErrors = [];
@@ -646,7 +651,12 @@ const vacanciesSlice = createSlice({
     builder.addCase(getVacanciesListForEmployer.fulfilled, (state, action) => {
       state.responseErrors = [];
       state.isLoading = false;
-      state.vacanciesList = action.payload;
+      // Фильтруем вакансии: исключаем только те, где ВСЕ ТРИ статуса одновременно false
+      state.vacanciesList = action.payload.filter(vacancy => 
+        !(vacancy.is_active === false && 
+          vacancy.is_archieved === false && 
+          vacancy.is_moderated === false)
+      );
     });
     builder.addCase(getVacanciesListForEmployer.rejected, (state, action) => {
       state.responseErrors = [];
@@ -714,6 +724,12 @@ const vacanciesSlice = createSlice({
       state.responseErrors = [];
       state.isLoading = false;
       state.vacancy = action.payload;
+      
+      // Обновляем вакансию в списке
+      const index = state.vacanciesList.findIndex(vacancy => vacancy.id === action.payload.id);
+      if (index !== -1) {
+        state.vacanciesList[index] = action.payload;
+      }
     });
     builder.addCase(patchVacancy.rejected, (state, action) => {
       state.responseErrors = [];
@@ -758,7 +774,9 @@ const vacanciesSlice = createSlice({
     builder.addCase(deleteAllArchivedVacancies.fulfilled, (state, action) => {
       state.responseErrors = [];
       state.isLoading = false;
-      // state.vacanciesList = action.payload;
+      
+      // Удаляем все архивированные вакансии из списка
+      state.vacanciesList = state.vacanciesList.filter(vacancy => !vacancy.is_archieved);
     });
     builder.addCase(deleteAllArchivedVacancies.rejected, (state, action) => {
       state.responseErrors = [];
@@ -774,6 +792,10 @@ const vacanciesSlice = createSlice({
       state.responseErrors = [];
       state.isLoading = false;
       state.vacancy = action.payload;
+      
+      // Удаляем вакансию из списка
+      const deletedVacancyId = action.meta.arg; // ID удаленной вакансии
+      state.vacanciesList = state.vacanciesList.filter(vacancy => vacancy.id !== deletedVacancyId);
     });
     builder.addCase(deleteVacancy.rejected, (state, action) => {
       state.responseErrors = [];

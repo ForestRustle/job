@@ -14,7 +14,7 @@ export const errorFileFormat = `Файл данного формата не по
 export const errorFileSize = (amount) => {
 	return `Файл не должен превышать ${amount} Мб`;
 };
-export const errorPhoneFormat = `Введите телефон в формате +7 (777) 777 77 77`;
+export const errorPhoneFormat = `Допустимые символы: цифры, пробелы, +, -, ()`;
 
 export const errorEmailFormat = `Введите адрес почты в формате example@domain.com`;
 
