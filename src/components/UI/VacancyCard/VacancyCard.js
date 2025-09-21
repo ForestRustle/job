@@ -74,9 +74,7 @@ const VacancyCard = (props) => {
       education_level: item.education_level,
       experience_from: item.experience_from,
       experience_to: item.experience_to,
-      is_active: false,
-      is_archieved: true,
-      // is_moderated: false,
+      publish: 0,
       no_experience: item.no_experience,
     };
     
@@ -98,9 +96,7 @@ const VacancyCard = (props) => {
     setOpenWarningModal(false);
     
     let data = {
-      is_active: true,
-      is_archieved: false,
-      // is_moderated: false,
+      publish: 1,
       position: item.position,
       description: item.description,
       qualification_requirements: item.qualification_requirements,
