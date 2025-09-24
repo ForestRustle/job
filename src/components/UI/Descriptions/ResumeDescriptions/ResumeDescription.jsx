@@ -29,7 +29,7 @@ const ResumeDescription = () => {
 		useState(false);
 	const reactionList = useSelector((state) => state.reaction.reactionList);
 	const data = useSelector((state) => state.resume.resume);
-	
+
 	const currentCardId = useSelector((state) => state.resumeCard.currentId);
 
 	const [isReaction, setIsReaction] = useState(
@@ -163,7 +163,7 @@ const ResumeDescription = () => {
 							data.photo !== null
 								? `${data.photo}`
 								: // : (data.sex === "FEMALE" ? '/images/card/avatars_def/ava_def_woman.svg'
-									"/images/card/avatars_def/logo_def_company2.svg"
+								"/images/card/avatars_def/logo_def_company2.svg"
 							// )
 						}
 						alt='avatar'
@@ -514,7 +514,7 @@ const ResumeDescription = () => {
 											// href="#"
 											href={item.portfolio_file}
 										>
-											Прикрепленный файл 
+											Прикрепленный файл
 										</a>
 									)}
 								</div>
