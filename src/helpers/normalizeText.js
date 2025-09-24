@@ -1,4 +1,4 @@
-function normalizeText(input, opts) {
+export function normalizeText(input, opts) {
     const o = Object.assign(
         {
             form: 'NFKC',
@@ -57,10 +57,8 @@ function normalizeText(input, opts) {
     return s;
 }
 
-function normalizeMessageText(message) {
+export function normalizeMessageText(message) {
     if (!message) return "";
     let s = message.normalize('NFC').replace(/\r\n?/g, '\n');
     return s;
 }
-
-export { normalizeText, normalizeMessageText };
