@@ -71,7 +71,7 @@ const Education = () => {
   useEffect(() => {
     if (resumeStoreData.education.length > 0) {
       resumeStoreData.education.forEach((item, index) => {
-        item.education_level === '4' || item.education_level === '1'
+        item.education_level === 4 || item.education_level === 1
           ? setDisabled(true)
           : setDisabled(false);
       });
@@ -84,7 +84,7 @@ const Education = () => {
   };
 
   const handleRadioChange = (response, index) => {
-    const value = response.target.value;
+    const value = Number(response.target.value);
     setErrorClass('');
     setErrorStyle('');
     setErrors([]);
@@ -174,7 +174,7 @@ const Education = () => {
     setErrors([]);
     setErrorClass('');
     setErrorStyle('');
-    
+
     let newErrors = [];
 
     if (formData.education.length < 1) {
@@ -187,7 +187,9 @@ const Education = () => {
     }
 
     formData.education.forEach((education, index) => {
-      if (!education.education_level) {
+      const level = Number(education?.education_level);
+
+      if (!level) {
         newErrors.push({
           id: `education_level-${index}`,
           text: errorEmpty,
@@ -196,9 +198,7 @@ const Education = () => {
       }
 
       if (
-        // education.education_level &&
-        education.education_level !== '4' &&
-        education.education_level !== '1'
+        level !== 4 && level !== 1
       ) {
         if (!education.institute_name) {
           newErrors.push({
@@ -285,21 +285,21 @@ const Education = () => {
     return newErrors.length === 0;
   };
 
-  
+
 
   // локальный массив, чтобы отслеживать сохранённые элементы
   const savedItems = useRef(new Set());
 
-  
+
 
   const [requestErrors, setRequestErrors] = useState([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
 
 
- 
 
-  
+
+
   const handleNext = async (e) => {
     if (e && e.preventDefault) e.preventDefault();
     setIsSubmitting(true);
@@ -313,12 +313,10 @@ const Education = () => {
     let hasError = false;
     for (let i = 0; i < resumeStoreData.education.length; i++) {
       const item = { ...resumeStoreData.education[i] };
-
+      const level = Number(item.education_level);
       if (
-        item.education_level === '1' ||
-        item.education_level === 1 ||
-        item.education_level === '4' ||
-        item.education_level === 4
+        level === 1 ||
+        level === 4
       ) {
         item.institute_name = null;
         item.faculty = null;
@@ -375,10 +373,10 @@ const Education = () => {
       <div className={styles.box}>
         {resumeStoreData.education.map((item, index) => {
           return (
-            <div 
-            className={`${styles.place} ${requestErrors.includes(index) ? styles.errorInput : ""}`}
-            key={index} 
-            id={index}>
+            <div
+              className={`${styles.place} ${requestErrors.includes(index) ? styles.errorInput : ""}`}
+              key={index}
+              id={index}>
               <div className={styles.radio}>
                 <div className={styles.radio__education}>
                   {resumeStoreData.education.length > 1 ? (
@@ -448,14 +446,14 @@ const Education = () => {
                 {errors.find(
                   (error) => error.id === `institute_name-${index}`
                 ) && (
-                  <ErrorMessage
-                    text={
-                      errors.find(
-                        (error) => error.id === `institute_name-${index}`
-                      ).text
-                    }
-                  />
-                )}
+                    <ErrorMessage
+                      text={
+                        errors.find(
+                          (error) => error.id === `institute_name-${index}`
+                        ).text
+                      }
+                    />
+                  )}
               </div>
               <div className={styles.inputWrapper}>
                 <FormInput
@@ -512,9 +510,8 @@ const Education = () => {
               <div className={styles.year}>
                 <label
                   htmlFor={`education_end_year-${index}`}
-                  className={`${styles.year__label} ${
-                    disabled && styles.year_disabled
-                  }`}
+                  className={`${styles.year__label} ${disabled && styles.year_disabled
+                    }`}
                 >
                   Год окончания
                 </label>
