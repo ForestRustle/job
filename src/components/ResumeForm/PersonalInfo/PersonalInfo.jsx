@@ -67,10 +67,10 @@ const PersonalInfo = () => {
       });
     }
 
-    if (value.length > 1000) {
+    if (value.length > 3000) {
       newErrors.push({
         id: 'about',
-        text: errorMaxSymbols(1000),
+        text: errorMaxSymbols(3000),
       });
     }
 

@@ -56,21 +56,21 @@ const Experience = () => {
             : [defaultWorkPlace]
           : [defaultWorkPlace],
       });
-      
+
       // Инициализируем periodErrors для каждого элемента experience
       const experienceArray = Array.isArray(resumeStoreData.experience)
         ? resumeStoreData.experience.length > 0
           ? resumeStoreData.experience
           : [defaultWorkPlace]
         : [defaultWorkPlace];
-        
+
       const initialPeriodErrors = experienceArray.map(() => ({
         start_month: false,
         start_year: false,
         end_month: false,
         end_year: false,
       }));
-      
+
       setPeriodErrors(initialPeriodErrors);
     }
   }, [resumeStoreData]);
@@ -179,14 +179,14 @@ const Experience = () => {
           return newErrors;
         }
       }
-      return prev; 
+      return prev;
     });
   };
 
   const validateForm = () => {
     // Очищаем ошибки перед валидацией
     setErrors([]);
-    
+
     const newErrors = [];
     if (formData.no_experience === true) {
       return true;
@@ -307,11 +307,11 @@ const Experience = () => {
 
       if (
         workPeriod.responsibility &&
-        workPeriod.responsibility.length > 1000
+        workPeriod.responsibility.length > 3000
       ) {
         newErrors.push({
           id: `responsibility_${index}`,
-          text: errorMaxSymbols(1000),
+          text: errorMaxSymbols(3000),
         });
       }
 
@@ -330,10 +330,10 @@ const Experience = () => {
         });
       }
 
-      if (workPeriod.achievements && workPeriod.achievements.length > 1000) {
+      if (workPeriod.achievements && workPeriod.achievements.length > 3000) {
         newErrors.push({
           id: `achievements_${index}`,
-          text: errorMaxSymbols(1000),
+          text: errorMaxSymbols(3000),
         });
       }
 
@@ -448,23 +448,23 @@ const Experience = () => {
 
         {resumeStoreData.experience.map((item, index) => {
           return (
-          <WorkPlaceItem
-            key={item.id || `experience-${index}`}
-            count={index}
-            disabled={disabled}
-            multiply={resumeStoreData.experience.length > 1}
-            errors={errors}
-            setErrors={setErrors}
-            periodErrors={periodErrors[index] || {
-              start_month: false,
-              start_year: false,
-              end_month: false,
-              end_year: false,
-            }}
-            setPeriodErrors={(errorData) => updatePeriodErrors(index, errorData)}
-            handleDelete={handleDeleteWorkPlace}
-            className={requestErrors.includes(index) ? styles.errorInput : ""}
-          />
+            <WorkPlaceItem
+              key={item.id || `experience-${index}`}
+              count={index}
+              disabled={disabled}
+              multiply={resumeStoreData.experience.length > 1}
+              errors={errors}
+              setErrors={setErrors}
+              periodErrors={periodErrors[index] || {
+                start_month: false,
+                start_year: false,
+                end_month: false,
+                end_year: false,
+              }}
+              setPeriodErrors={(errorData) => updatePeriodErrors(index, errorData)}
+              handleDelete={handleDeleteWorkPlace}
+              className={requestErrors.includes(index) ? styles.errorInput : ""}
+            />
           );
         })}
         <button
