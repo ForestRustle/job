@@ -1,68 +1,3 @@
-// "use client";
-// import MessageList from "@/components/MessageList/MessageList";
-// import MessageInput from "@/components/UI/MessageInput/MessageInput";
-// import UserStatus from "@/components/UserStatus/UserStatus";
-// import { useEffect, useState } from "react";
-// import styles from "./ChatWindow.module.scss";
-// import { useSelector } from "react-redux";
-
-// const ChatWindow = () => {
-//   const [messages, setMessages] = useState([]);
-
-//   const handleSendMessage = (formData) => {
-//     const message = formData.get("message");
-//     const files = formData.getAll("file");
-
-//     const userMessage = {
-//       text: message,
-//       time: new Date().toLocaleTimeString("ru-RU", {
-//         hour: "2-digit",
-//         minute: "2-digit",
-//         hour12: false,
-//       }),
-//       sender: "me",
-//       date: new Date().toLocaleDateString("ru-RU", {
-//         day: "numeric",
-//         month: "long",
-//       }),
-//       avatar: "/images/chats/user.svg",
-//       files,
-//     };
-
-//     setMessages((prevMessages) => [...prevMessages, userMessage]);
-
-//     setTimeout(() => {
-//       const botMessage = {
-//         text: "Это ответ от бота!",
-//         time: new Date().toLocaleTimeString("ru-RU", {
-//           hour: "2-digit",
-//           minute: "2-digit",
-//           hour12: false,
-//         }),
-//         sender: "other",
-//         date: new Date().toLocaleDateString("ru-RU", {
-//           day: "numeric",
-//           month: "long",
-//         }),
-//         avatar: "/images/chats/company.svg",
-//       };
-//       setMessages((prevMessages) => [...prevMessages, botMessage]);
-//     }, 1000);
-//   };
-
-//   return (
-//     <div className={styles.chatContainer}>
-//       <UserStatus />
-//       <hr />
-//       <MessageList messages={messages} />
-//       <hr />
-//       <MessageInput onSend={handleSendMessage} />
-//     </div>
-//   );
-// };
-
-// export default ChatWindow;
-
 'use client';
 import MessageList from '@/components/Chat/MessageList/MessageList';
 import MessageInput from '@/components/UI/MessageInput/MessageInput';
@@ -91,11 +26,6 @@ const ChatWindow = ({ isMobile, isAsideVisible, onGoBack }) => {
       dispatch(getChatMessages(currentChat.id));
     }
   }, [currentChat?.id, dispatch]);
-
-  //!interval
-  // setInterval(() => {
-  //   dispatch(getChatMessages(currentChat.id));
-  // }, 15000);
 
   const handleSendMessage = async (sendText) => {
     const messageText = sendText.get('text');
@@ -144,20 +74,11 @@ const ChatWindow = ({ isMobile, isAsideVisible, onGoBack }) => {
         const apiFormData = new FormData();
         apiFormData.append('chat.resume', currentChat.resume.toString());
         apiFormData.append('chat.vacancy', currentChat.vacancy.toString());
-        // Альтернативный вариант - отправить как один JSON-строку
-        // const chatData = JSON.stringify({
-        //   resume: currentChat.resume,
-        //   vacancy: currentChat.vacancy
-        // });
-        // apiFormData.append('chat', chatData);
-
         apiFormData.append('text', messageText);
         apiFormData.append('receiver', receiverId);
         apiFormData.append('file', file);
-
         // Выведем содержимое FormData для проверки
         for (let pair of apiFormData.entries()) {
-          // console.log(pair[0] + ': ' + pair[1]);
         }
 
         response = await dispatch(
@@ -176,9 +97,6 @@ const ChatWindow = ({ isMobile, isAsideVisible, onGoBack }) => {
           text: messageText,
           receiver: receiverId,
         };
-
-        // console.log('Отправляемые данные:', messageData);
-
         response = await dispatch(
           postChatMessage({
             data: messageData,
@@ -187,16 +105,14 @@ const ChatWindow = ({ isMobile, isAsideVisible, onGoBack }) => {
           })
         ).unwrap();
       }
-
-      // console.log('Успешная отправка:', response);
       dispatch(getChatMessages(currentChat.id));
       dispatch(getChat());
     } catch (error) {
       console.error('Ошибка отправки:', error);
       setError(
         error.non_field_errors?.[0] ||
-          error.file?.[0] ||
-          'Не удалось отправить сообщение'
+        error.file?.[0] ||
+        'Не удалось отправить сообщение'
       );
     }
   };
