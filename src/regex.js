@@ -16,3 +16,4 @@ export const regexLetterNumberSymbol =
 	/^[A-Za-zА-Яа-яЁё0-9\s\-,.!@#$%^&*()_+=[\]{};:'"<>?–—\/№]*$/;
 export const regexLetterNumberinAddress = /^[A-Za-zА-Яа-яЁё0-9\s-.,№"()/]+$/;
 export const regexLetterNumberInCompanyName = /^[A-Za-zА-Яа-яЁё0-9 '"“”‘’‚‛„«»&+=><*#%$()[\]{}\/!?@~|\-–—_. \u00A0\u202F]+$/u;
+export const regexProfessionName = /^[A-Za-zА-Яа-яЁё0-9 '"“”‘’‚‛„«»&+=><*#%$()[\]{}\/!?@~|\-–—_. \u00A0\u202F]+$/u
