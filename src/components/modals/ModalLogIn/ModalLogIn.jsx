@@ -29,6 +29,7 @@ import {
 import { useUserId } from '@/hooks/useUserId';
 import { linkHrefCreateResume, linkHrefCreateVacancy, linkHrefResumes, linkHrefVacancies } from '@/Links';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
+import { normalizeEmail } from '@/utils/normalizeFormText';
 
 const ModalLogIn = ({ open }) => {
   usePreventScroll(open);
@@ -53,10 +54,6 @@ const ModalLogIn = ({ open }) => {
     email: '' || storeData.email,
     password: '' || storeData.password,
   });
-  // if (ACCESS_TOKEN) {
-  //   dispatch(switchToAutorization());
-  //   dispatch(hideModalLog());
-  // }
 
   useEffect(() => {
     if (useCookie('access_token')) {
@@ -68,20 +65,6 @@ const ModalLogIn = ({ open }) => {
   //! ошибки сервера
   useEffect(() => {
     if (responseErrors.length > 0) {
-      // const newErrors = responseErrors
-      //   .map((element) => {
-      //     const keys = Object.keys(element);
-      //     if (keys.length > 0) {
-      //       if (element[keys[0]].includes('Unexpected')) {
-      //         return 'Ошибка сервера. Проверьте вводимые данные';
-      //       } else {
-      //         return element[keys[0]];
-      //       }
-      //     }
-      //     return null;
-      //   })
-      //   .filter((error) => error !== null);
-
       setErrors((prev) => [
         ...prev,
         {
@@ -112,47 +95,48 @@ const ModalLogIn = ({ open }) => {
   //валидация
   const validateForm = () => {
     let newErrors = [];
-    if (formData.email === null) {
+    let normalizedEmail = normalizeEmail(formData.email);
+    if (normalizedEmail === null) {
       newErrors.push({
         id: 'email',
         text: '',
       });
-    } else if (formData.email !== null && formData.email.trim() === '') {
+    } else if (normalizedEmail !== null && normalizedEmail.trim() === '') {
       newErrors.push({
         id: 'email',
         text: '',
       });
-    } else if (formData.email.includes('--')) {
+    } else if (normalizedEmail.includes('--')) {
       newErrors.push({
         id: 'email',
         text: errorSymbol + ': подряд два дефиса',
       });
-    } else if (formData.email.includes('——') || formData.email.includes('––')) {
+    } else if (normalizedEmail.includes('——') || normalizedEmail.includes('––')) {
       newErrors.push({
         id: 'email',
         text: errorSymbol + ': подряд два тире',
       });
-    } else if (formData.email.includes('..')) {
+    } else if (normalizedEmail.includes('..')) {
       newErrors.push({
         id: 'email',
         text: errorSymbol + ': подряд две точки',
       });
-    } else if (formData.email.includes('__')) {
+    } else if (normalizedEmail.includes('__')) {
       newErrors.push({
         id: 'email',
         text: errorSymbol + ': подряд два __',
       });
-    } else if (!regexEmail.test(formData.email)) {
+    } else if (!regexEmail.test(normalizedEmail)) {
       newErrors.push({
         id: 'email',
         text: errorEmailFormat,
       });
-    } else if (formData.email.length < 6) {
+    } else if (normalizedEmail.length < 6) {
       newErrors.push({
         id: 'email',
         text: errorMinSymbols(6),
       });
-    } else if (formData.email.length > 254) {
+    } else if (normalizedEmail.length > 254) {
       newErrors.push({
         id: 'email',
         text: errorMaxSymbols(254),
@@ -200,7 +184,11 @@ const ModalLogIn = ({ open }) => {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (validateForm()) {
-      const postDataPromise = dispatch(postAutorizationData(formData));
+      const normalizedFormData = {
+        ...formData,
+        email: normalizeEmail(formData.email),
+      };
+      const postDataPromise = dispatch(postAutorizationData(normalizedFormData));
       postDataPromise
         .then((response) => {
           if (!response.error) {

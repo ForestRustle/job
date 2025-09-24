@@ -23,6 +23,4 @@ function normalizeFormText(form) {
     return next;
 }
 
-
-
-module.exports = { normalizeFormText };
+module.exports = { normalizeFormText, normalizeEmail };
