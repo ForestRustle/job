@@ -29,7 +29,7 @@ const ResumeDescription = () => {
 		useState(false);
 	const reactionList = useSelector((state) => state.reaction.reactionList);
 	const data = useSelector((state) => state.resume.resume);
-	
+
 	const currentCardId = useSelector((state) => state.resumeCard.currentId);
 
 	const [isReaction, setIsReaction] = useState(
@@ -126,11 +126,27 @@ const ResumeDescription = () => {
 	};
 
 	const isPrtfolio = () => {
-		if (data.portfolio.length <= 0) return false;
-		else {
-			if (data.portfolio[0].portfolio_description === "") return false;
-			else return true;
-		}
+		if (!Array.isArray(data.portfolio) || data.portfolio.length === 0) return false;
+		return data.portfolio.some((item) => {
+			if (!item || typeof item !== 'object') return false;
+			const { portfolio_link, portfolio_file, portfolio_description } = item;
+			const hasLink = portfolio_link !== null && String(portfolio_link).trim() !== '';
+			const hasFile = portfolio_file !== null && String(portfolio_file).trim() !== '';
+			const hasDesc = portfolio_description !== null && String(portfolio_description).trim() !== '';
+			return hasLink || hasFile || hasDesc;
+		});
+	};
+
+	const getFilledPortfolio = () => {
+		if (!Array.isArray(data.portfolio) || data.portfolio.length === 0) return [];
+		return data.portfolio.filter((item) => {
+			if (!item || typeof item !== 'object') return false;
+			const { portfolio_link, portfolio_file, portfolio_description } = item;
+			const hasLink = portfolio_link !== null && String(portfolio_link).trim() !== '';
+			const hasFile = portfolio_file !== null && String(portfolio_file).trim() !== '';
+			const hasDesc = portfolio_description !== null && String(portfolio_description).trim() !== '';
+			return hasLink || hasFile || hasDesc;
+		});
 	};
 
 	const hendleReaction = (id) => {
@@ -147,7 +163,7 @@ const ResumeDescription = () => {
 							data.photo !== null
 								? `${data.photo}`
 								: // : (data.sex === "FEMALE" ? '/images/card/avatars_def/ava_def_woman.svg'
-									"/images/card/avatars_def/logo_def_company2.svg"
+								"/images/card/avatars_def/logo_def_company2.svg"
 							// )
 						}
 						alt='avatar'
@@ -475,12 +491,14 @@ const ResumeDescription = () => {
 							<h2 className={styles.smallBox__header__title}>Портфолио</h2>
 							<span className={styles.smallBox__header__period}></span>
 						</div>
-						{data.portfolio.map((item) => {
+						{getFilledPortfolio().map((item) => {
 							return (
 								<div className={styles.smallBox__container} key={item.id}>
-									<div className={styles.smallBox__container__txt}>
-										{parseText(item.portfolio_description)}
-									</div>
+									{item.portfolio_description && (
+										<div className={styles.smallBox__container__txt}>
+											{parseText(item.portfolio_description)}
+										</div>
+									)}
 									{item.portfolio_link && (
 										<a
 											className={styles.smallBox__link}
@@ -496,7 +514,7 @@ const ResumeDescription = () => {
 											// href="#"
 											href={item.portfolio_file}
 										>
-											Ссылка на портфолио
+											Прикрепленный файл
 										</a>
 									)}
 								</div>
@@ -504,7 +522,7 @@ const ResumeDescription = () => {
 						})}
 					</div>
 				) : (
-					""
+					null
 				)}
 				{data.about_self && data.about_self.length > 0 ? (
 					<div className={styles.smallBox}>

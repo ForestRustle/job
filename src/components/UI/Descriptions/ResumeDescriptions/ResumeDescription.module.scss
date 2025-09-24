@@ -534,6 +534,7 @@
         // text-underline-position: from-font;
         // text-decoration-skip-ink: none;
         text-decoration: none;
+        cursor: pointer;
         @include _screenMobile {
           width: 100%;
           max-width: fit-content;
