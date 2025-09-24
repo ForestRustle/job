@@ -73,7 +73,7 @@ const Additional = () => {
   const validateForm = () => {
     // Очищаем ошибки перед валидацией
     setErrors({});
-    
+
     let newErrors = {};
     let isValid = true;
 
@@ -175,9 +175,9 @@ const Additional = () => {
       }
       if (
         portfolio.portfolio_description &&
-        portfolio.portfolio_description.length > 1000
+        portfolio.portfolio_description.length > 3000
       ) {
-        newErrors[`portfolio-description-${index}`] = errorMaxSymbols(1000);
+        newErrors[`portfolio-description-${index}`] = errorMaxSymbols(3000);
         isValid = false;
       }
     });

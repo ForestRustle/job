@@ -219,8 +219,8 @@ const AboutCompany = () => {
 				? errorEmpty
 				: normalizedData.description.length < 50
 					? errorMinSymbols(50)
-					: normalizedData.description.length > 1000
-						? errorMaxSymbols(1000)
+					: normalizedData.description.length > 3000
+						? errorMaxSymbols(3000)
 						: "",
 		};
 
