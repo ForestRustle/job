@@ -174,7 +174,7 @@ function FormAddress({
         <div className={styles.input__wrap}>
           <FormInput
             id="newAddress"
-            placeholder="ул. Рабочая, д. 25"
+            placeholder="ул. Рабочая, д. 25/2"
             type="text"
             inputName="address"
             onChange={handleInputChange}
