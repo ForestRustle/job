@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import styles from './MessageInput.module.scss';
 import { useSelector } from 'react-redux';
 import { useDivideIntoParagraphs } from '@/hooks/useDivideIntoParagraphs';
+import { normalizeMessageText } from '@/helpers/normalizeText';
 
 const MessageInput = ({ onSend }) => {
   const [message, setMessage] = useState('');
@@ -50,10 +51,13 @@ const MessageInput = ({ onSend }) => {
   const handleSend = () => {
     if (message.trim() || file) {
       const formData = new FormData();
-      formData.append('text', useDivideIntoParagraphs(message.trim()));
+      const normalizedMessage = normalizeMessageText(message);
+      console.log('normalizedMessage', normalizedMessage);
+      formData.append('text', normalizedMessage);
       if (file) {
         formData.append('file', file);
       }
+      console.log('formData', formData.get('text'));
       onSend(formData);
       setMessage('');
       setFile(null);
@@ -70,7 +74,6 @@ const MessageInput = ({ onSend }) => {
     setMessage(e.target.value);
     e.target.style.height = 'auto';
     e.target.style.height = `${e.target.scrollHeight}px`;
-    console.log(e.target.value.length)
   };
 
   const handleKeyPress = (e) => {
@@ -79,9 +82,6 @@ const MessageInput = ({ onSend }) => {
       handleSend();
     }
   };
-  useEffect(() => {
-    console.log(message);
-  }, [message]);
 
   return (
     <div className={styles.containerForInput}>
@@ -124,8 +124,6 @@ const MessageInput = ({ onSend }) => {
             </div>
           )}{' '}
         </div>
-
-        {/* )} */}
         <button onClick={handleSend} className={styles.sendButton}>
           <img
             src="/images/chats/sendMessage.svg"

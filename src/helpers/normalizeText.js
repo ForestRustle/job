@@ -57,4 +57,10 @@ function normalizeText(input, opts) {
     return s;
 }
 
-module.exports = { normalizeText };
+function normalizeMessageText(message) {
+    if (!message) return "";
+    let s = message.normalize('NFC').replace(/\r\n?/g, '\n');
+    return s;
+}
+
+export { normalizeText, normalizeMessageText };

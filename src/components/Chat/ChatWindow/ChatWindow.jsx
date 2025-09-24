@@ -29,6 +29,7 @@ const ChatWindow = ({ isMobile, isAsideVisible, onGoBack }) => {
 
   const handleSendMessage = async (sendText) => {
     const messageText = sendText.get('text');
+    console.log('sendText', sendText);
     const file = sendText.get('file');
     setError('');
 
