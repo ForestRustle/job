@@ -523,7 +523,7 @@ const ModalSignUp = ({ open }) => {
 					id: "email",
 					text: errorEmailFormat,
 				});
-			} else if (	normalizedData.email.length < 6) {
+			} else if (normalizedData.email.length < 6) {
 				newErrors.push({
 					id: "email",
 					text: errorMinSymbols(6),
@@ -571,87 +571,87 @@ const ModalSignUp = ({ open }) => {
 						text: errorMaxSymbols(30),
 					});
 				}
-			// проверка поле Фамилия
-			if (normalizedData.last_name === null) {
-				newErrors.push({
-					id: "last_name",
-					text: "",
-				});
-			} else if (normalizedData.last_name.trim() === "") {
+				// проверка поле Фамилия
+				if (normalizedData.last_name === null) {
 					newErrors.push({
 						id: "last_name",
 						text: "",
 					});
-			} else if (
-				normalizedData.last_name.startsWith("-") ||
-				normalizedData.last_name.endsWith("-")
-			) {
-				newErrors.push({
-					id: "last_name",
-					text: errorSymbol + ": дефис в начале или конце",
-				});
-			} else if (
-				!regexNameSurname.test(normalizedData.last_name) ||
-				!regexText.test(normalizedData.last_name)
-			) {
-				newErrors.push({
-					id: "last_name",
+				} else if (normalizedData.last_name.trim() === "") {
+					newErrors.push({
+						id: "last_name",
+						text: "",
+					});
+				} else if (
+					normalizedData.last_name.startsWith("-") ||
+					normalizedData.last_name.endsWith("-")
+				) {
+					newErrors.push({
+						id: "last_name",
+						text: errorSymbol + ": дефис в начале или конце",
+					});
+				} else if (
+					!regexNameSurname.test(normalizedData.last_name) ||
+					!regexText.test(normalizedData.last_name)
+				) {
+					newErrors.push({
+						id: "last_name",
 
-					text: errorSymbol,
-				});
-			} else if (normalizedData.last_name.length > 30) {
+						text: errorSymbol,
+					});
+				} else if (normalizedData.last_name.length > 30) {
 					newErrors.push({
 						id: "last_name",
 						text: errorMaxSymbols(30),
 					});
 				}
 			}
-		if (showedPage.employer) {
-			if (normalizedData.company_name === null) {
-				newErrors.push({
-					id: "company_name",
-					text: "",
-				});
-			} else if (
-				normalizedData.company_name.startsWith("-") ||
-				normalizedData.company_name.endsWith("-") ||
-				normalizedData.company_name.startsWith("—") ||
-				normalizedData.company_name.endsWith("—")
-			) {
-				newErrors.push({
-					id: "company_name",
-					text: errorSymbol + ": дефис вначале или конце строки",
-				});
-			} else if (!regexLetterNumberInCompanyName.test(normalizedData.company_name)) {
-				newErrors.push({
-					id: "company_name",
-					text: errorSymbolinCompanyName,
-				});
-			} else if (normalizedData.company_name.length > 100) {
+			if (showedPage.employer) {
+				if (normalizedData.company_name === null) {
+					newErrors.push({
+						id: "company_name",
+						text: "",
+					});
+				} else if (
+					normalizedData.company_name.startsWith("-") ||
+					normalizedData.company_name.endsWith("-") ||
+					normalizedData.company_name.startsWith("—") ||
+					normalizedData.company_name.endsWith("—")
+				) {
+					newErrors.push({
+						id: "company_name",
+						text: errorSymbol + ": дефис вначале или конце строки",
+					});
+				} else if (!regexLetterNumberInCompanyName.test(normalizedData.company_name)) {
+					newErrors.push({
+						id: "company_name",
+						text: errorSymbolinCompanyName,
+					});
+				} else if (normalizedData.company_name.length > 100) {
 					newErrors.push({
 						id: "company_name",
 						text: errorMaxSymbols(100),
 					});
 				}
-			if (normalizedData.tux_number === null) {
-				newErrors.push({
-					id: "tux_number",
-					text: "",
-				});
-			} else if (normalizedData.tux_number.length < 10) {
-				newErrors.push({
-					id: "tux_number",
-					text: errorMinSymbols(10),
-				});
-			} else if (normalizedData.tux_number.length > 12) {
-				newErrors.push({
-					id: "tux_number",
-					text: errorMaxSymbols(12),
-				});
-			} else if (
-				normalizedData.tux_number.length !== 10 &&
-				normalizedData.tux_number.length !== 12
-			) {
+				if (normalizedData.tux_number === null) {
+					newErrors.push({
+						id: "tux_number",
+						text: "",
+					});
+				} else if (normalizedData.tux_number.length < 10) {
+					newErrors.push({
+						id: "tux_number",
+						text: errorMinSymbols(10),
+					});
+				} else if (normalizedData.tux_number.length > 12) {
+					newErrors.push({
+						id: "tux_number",
+						text: errorMaxSymbols(12),
+					});
+				} else if (
+					normalizedData.tux_number.length !== 10 &&
+					normalizedData.tux_number.length !== 12
+				) {
 					newErrors.push({
 						id: "tux_number",
 						text: errorInnFormat,
