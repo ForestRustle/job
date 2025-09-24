@@ -51,12 +51,12 @@ export const postChatMessage = createAsyncThunk(
         method: 'POST',
         headers: isFormData
           ? {
-              Authorization: `Bearer ${useCookie('access_token')}`,
-            }
+            Authorization: `Bearer ${useCookie('access_token')}`,
+          }
           : {
-              'Content-Type': 'application/json',
-              Authorization: `Bearer ${useCookie('access_token')}`,
-            },
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${useCookie('access_token')}`,
+          },
         body: isFormData ? formData : JSON.stringify(data),
       });
 
@@ -68,7 +68,7 @@ export const postChatMessage = createAsyncThunk(
       }
 
       const responseJson = await response.json();
-      
+
       return responseJson;
     } catch (error) {
       console.error('Get data error:', error);

@@ -1,40 +1,3 @@
-// import styles from "./Message.module.scss";
-
-// const Message = ({ message }) => {
-//   const isUserMessage = message.sender === "me";
-
-//   return (
-//     <div
-//       className={`${styles.message} ${
-//         isUserMessage ? styles.myMessage : styles.otherMessage
-//       }`}
-//     >
-//       <img src={message.avatar} alt="avatar" className={styles.avatar} />
-//       <div className={styles.messageContent}>
-//         <p>{message.text}</p>
-//         {message.files && message.files.length > 0 && (
-//           <div className={styles.attachedFiles}>
-//             <img
-//               src="/images/chats/attach.svg"
-//               alt="Attached_file"
-//               className={styles.icon}
-//             />
-//             {message.files.map((file, fileIndex) => (
-//               <p key={fileIndex} className={styles.fileName}>
-//                 {file.name}
-//               </p>
-//             ))}
-//           </div>
-//         )}
-//         <div className={styles.timeContainer}>
-//           <span className={styles.messageTime}>{message.time}</span>
-//         </div>
-//       </div>
-//     </div>
-//   );
-// };
-
-// export default Message;
 'use client';
 import styles from './Message.module.scss';
 import { useSelector } from 'react-redux';
@@ -65,8 +28,8 @@ const Message = ({ message, isOwnMessage, employer, applicant }) => {
       ? coverLetterForEmpty.applicantMessage
       : coverLetterForEmpty.employerMessage
     : isNotReceiver
-    ? coverLetterForEmpty.employerMessage
-    : coverLetterForEmpty.applicantMessage;
+      ? coverLetterForEmpty.employerMessage
+      : coverLetterForEmpty.applicantMessage;
 
   const currentChat = useSelector((state) => state.userChats.currentChat);
 
@@ -85,41 +48,29 @@ const Message = ({ message, isOwnMessage, employer, applicant }) => {
     : '/images/card/avatars_def/logo_def_company2.svg';
 
   const getAvatar = () => {
-    // if (isOwnMessage && pathname.includes('employer')) {
-    //   currentChat.applicant;
-    // } else if (!isOwnMessage && pathname.includes('applicant')) {
-    //   return employerData?.logo || '';
-    // }
     if (pathname.includes('applicant')) {
       return isOwnMessage ? avatarApplicant : avatarEmployer;
     }
     if (pathname.includes('employer')) {
       return isOwnMessage ? avatarEmployer : avatarApplicant;
     }
-
     return '';
   };
 
   const avatar = getAvatar();
-
-  // console.log('UserMode:', userMode);
-  // console.log('isOwnMessage:', isOwnMessage);
-  // console.log('Avatar:', avatar);
-
   return !file &&
     !message.text &&
     message.id !== firstMessagefromChat ? null : (
     <div
-      className={`${styles.message} ${
-        isOwnMessage ? styles.myMessage : styles.otherMessage
-      }`}
+      className={`${styles.message} ${isOwnMessage ? styles.myMessage : styles.otherMessage
+        }`}
     >
       <div className={styles.avatarContainer}>
         <img src={avatar} alt="avatar" className={styles.avatar} />
       </div>
 
       <div className={styles.messageContent}>
-        <div>
+        <div className={styles.messageText}>
           {message.id === firstMessagefromChat && !message.text
             ? parseText(firstMessage)
             : parseText(message.text)}
