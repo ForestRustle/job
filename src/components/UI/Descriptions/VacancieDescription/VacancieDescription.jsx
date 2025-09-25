@@ -287,7 +287,7 @@ const VacancieDescription = () => {
 				<div className={styles.card__description__info}>
 					{parseText(data.description)}
 				</div>
-				{data.work_schedule.length > 0 || data.work_format.length > 0 && (
+				{(data.work_schedule.length > 0 || data.work_format.length > 0) && (
 				<div className={styles.smallBox}>
 					<div className={styles.smallBox__header}>
 						<h2 className={styles.smallBox__header__title}>График и формат</h2>
