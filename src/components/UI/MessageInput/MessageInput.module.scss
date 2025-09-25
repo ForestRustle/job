@@ -59,6 +59,9 @@
     line-height: 19.6px;
     text-align: left;
   }
+  &:disabled {
+    cursor: not-allowed;
+  }
 }
 
 .fileName {
@@ -98,6 +101,10 @@
   border: none;
   background-color: transparent;
   cursor: pointer;
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
 }
 
 .icon {
@@ -115,7 +122,7 @@
 }
 .attachButton {
   position: relative;
-  &:hover .tooltiptext {
+  &:hover:not(:disabled) .tooltiptext {
     visibility: visible;
     opacity: 1;
   }
