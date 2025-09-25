@@ -287,12 +287,14 @@ const VacancieDescription = () => {
 				<div className={styles.card__description__info}>
 					{parseText(data.description)}
 				</div>
+				{(data.work_schedule.length > 0 || data.work_format.length > 0) && (
 				<div className={styles.smallBox}>
 					<div className={styles.smallBox__header}>
 						<h2 className={styles.smallBox__header__title}>График и формат</h2>
 						<span className={styles.smallBox__header__period}></span>
 					</div>
 					<div className={styles.smallBox__content}>
+						{data.work_schedule.length > 0 && (
 						<div
 							className={` ${styles.smallBox__content__str} ${styles.smallBox__content__format_schedule}`}
 						>
@@ -303,6 +305,8 @@ const VacancieDescription = () => {
 								{schedule(data.work_schedule)}
 							</p>
 						</div>
+						)}
+						{data.work_format.length > 0 && (
 						<div
 							className={` ${styles.smallBox__content__str} ${styles.smallBox__content__format_schedule}`}
 						>
@@ -313,8 +317,10 @@ const VacancieDescription = () => {
 								{format(data.work_format)}
 							</p>
 						</div>
+						)}
 					</div>
 				</div>
+)}
 				<div className={styles.bigBox}>
 					<div className={styles.bigBox__header}>
 						<h2 className={styles.bigBox__header__title}>Требования</h2>
