@@ -12,9 +12,10 @@ export const EditVacancyProvider = ({ children }) => {
   // Подключаем хуки для разных блоков формы
   const [openWarningModal, setOpenWarningModal] = useState(false);
   const [openPublishSuccessModal, setOpenPublishSuccessModal] = useState(false);
+  const [publish, setPublish] = useState(1);
   const generalInfo = useGeneralInfo();
   const vacancyInfo = useVacancyInfo();
-  const additionalInfo = useAdditional(openWarningModal, setOpenWarningModal, setOpenPublishSuccessModal);
+  const additionalInfo = useAdditional(openWarningModal, setOpenWarningModal, setOpenPublishSuccessModal, publish, setPublish);
   
   const contextValue = {
     generalInfo,
@@ -24,6 +25,8 @@ export const EditVacancyProvider = ({ children }) => {
     setOpenWarningModal,
     openPublishSuccessModal,
     setOpenPublishSuccessModal,
+    publish,
+    setPublish,
   };
 
   return (
