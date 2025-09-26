@@ -23,7 +23,7 @@ const ChatWindow = ({ isMobile, isAsideVisible, onGoBack }) => {
   const currentReaction = useSelector(
     (state) => state.userChats.currentChat.reactions
   );
-  const isDisable = currentReaction?.reaction_to_resume === 1 || currentReaction?.reaction_to_vacancy === 1;
+  const isDisabled = currentReaction?.reaction_to_resume === 1 || currentReaction?.reaction_to_vacancy === 1;
 
   useEffect(() => {
     if (currentChat?.id) {
@@ -144,7 +144,7 @@ const ChatWindow = ({ isMobile, isAsideVisible, onGoBack }) => {
       {error && <div className={styles.errorMessage}>{error}</div>}
       <MessageList messages={messages} currentUserId={currentUserId} />
       <hr className={styles.hr} />
-      <MessageInput onSend={handleSendMessage} disable={isDisable} />
+      <MessageInput onSend={handleSendMessage} isDisabled={isDisabled} />
     </div>
   );
 };

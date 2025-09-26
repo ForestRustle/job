@@ -3,7 +3,7 @@ import styles from './MessageInput.module.scss';
 import { useSelector } from 'react-redux';
 import { normalizeMessageText } from '@/helpers/normalizeText';
 
-const MessageInput = ({ onSend, disable }) => {
+const MessageInput = ({ onSend, isDisabled }) => {
   const [message, setMessage] = useState('');
   const [file, setFile] = useState(null);
   const [error, setError] = useState('');
@@ -89,7 +89,7 @@ const MessageInput = ({ onSend, disable }) => {
         <button
           onClick={() => fileInputRef.current?.click()}
           className={styles.attachButton}
-          disabled={disable}
+          disabled={isDisabled}
         >
           <img
             src="/images/chats/attach.svg"
@@ -106,10 +106,10 @@ const MessageInput = ({ onSend, disable }) => {
             ref={textareaRef}
             value={message}
             onChange={handleTextareaChange}
-            placeholder={disable ? "Чат заблокирован" : "Введите сообщение"}
+            placeholder={isDisabled ? "Чат заблокирован" : "Введите сообщение"}
             className={styles.textInput}
             rows={1}
-            disabled={disable}
+            disabled={isDisabled}
           />
           {file && (
             <div className={styles.fileInfo}>
@@ -125,7 +125,7 @@ const MessageInput = ({ onSend, disable }) => {
             </div>
           )}{' '}
         </div>
-        <button onClick={handleSend} className={styles.sendButton} disabled={disable}>
+        <button onClick={handleSend} className={styles.sendButton} disabled={isDisabled}>
           <img
             src="/images/chats/sendMessage.svg"
             alt="Отправить"
@@ -133,7 +133,7 @@ const MessageInput = ({ onSend, disable }) => {
           />
         </button>
       </div>
-      
+
     </div>
   );
 };
