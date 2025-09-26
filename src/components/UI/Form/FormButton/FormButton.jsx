@@ -50,6 +50,7 @@ const FormButton = ({ themeBack, onClickNext, onClickBack, onSaveToArchive }) =>
       
       // Для мобильных устройств при создании
       if (isMobile && (isCreateVacancyMode || isCreateResumeMode)) {
+        console.log('Мобильная версия - открываем модальное окно');
         dispatch(openPublishModal());
       } 
       // Для десктопа при создании или редактировании
@@ -59,9 +60,38 @@ const FormButton = ({ themeBack, onClickNext, onClickBack, onSaveToArchive }) =>
       } 
       // Для редактирования вакансии - редирект
       else if (isEditVacancyMode) {
-        router.push(linkHrefEmployerAccount);
       }
       
+    } else {
+      console.log('canProceed = false, модальное окно не открывается');
+    }
+  };
+
+  const handleSaveToArchive = async () => {
+    // Вызываем функцию сохранения в архив
+    if (onSaveToArchive && typeof onSaveToArchive === 'function') {
+      const canProceed = await onSaveToArchive();
+      if (canProceed) {
+        dispatch(publishForm());
+        
+        // Для мобильных устройств при создании
+        if (isMobile && (isCreateVacancyMode || isCreateResumeMode)) {
+          console.log('Мобильная версия - открываем модальное окно');
+          dispatch(openPublishModal());
+        } 
+        // Для десктопа при создании или редактировании
+        else if (isCreateVacancyMode || isCreateResumeMode) {  
+          console.log('Открываем модальное окно для десктопа');
+          setIsModalOpen(true);
+        } 
+        // Для редактирования вакансии - редирект
+        else if (isEditVacancyMode) {
+          console.log('Редактирование - редирект');
+        }
+        
+      } else {
+        console.log('canProceed = false, модальное окно не открывается');
+      }
     }
   };
 
@@ -69,15 +99,6 @@ const FormButton = ({ themeBack, onClickNext, onClickBack, onSaveToArchive }) =>
     setIsModalOpen(false);
   };
 
-  const handleSaveToArchive = async () => {
-    if (onSaveToArchive && typeof onSaveToArchive === 'function') {
-      const success = await onSaveToArchive();
-      if (success) {
-        console.log('Резюме успешно сохранено в архив');
-        // Можно добавить редирект или уведомление
-      }
-    }
-  };
   return (
     <>
       <div className={styles.formBtn}>

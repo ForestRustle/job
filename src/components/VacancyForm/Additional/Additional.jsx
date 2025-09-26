@@ -17,6 +17,7 @@ const Additional = () => {
     clearLangError,
     handleBack,
     handlePublic,
+    handleSaveToArchive,
   } = additionalInfo;
 
   return (
@@ -49,7 +50,7 @@ const Additional = () => {
         <FormButton
           onClickNext={handlePublic}
           onClickBack={handleBack}
-          onSaveToArchive={handlePublic}
+          onSaveToArchive={handleSaveToArchive}
         />
       </div>
     </div>
