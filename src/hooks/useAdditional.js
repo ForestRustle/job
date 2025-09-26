@@ -11,7 +11,7 @@ import { saveFormState } from "@/utils/formStateStorage";
 import { normalizeText } from "@/helpers/normalizeText";
 import { isVacancyCreateRoute } from "@/constants/routes";
 
-export const useAdditional = (openWarningModal, setOpenWarningModal, setOpenPublishSuccessModal) => {
+export const useAdditional = (openWarningModal, setOpenWarningModal, setOpenPublishSuccessModal, publish, setPublish) => {
   const dispatch = useDispatch();
   const router = useRouter();
   const pathname = usePathname();
@@ -123,7 +123,7 @@ export const useAdditional = (openWarningModal, setOpenWarningModal, setOpenPubl
     return true;
   };
 
-  const publishVacancy = async () => {
+  const publishVacancy = async (publishValue = publish) => {
     // Валидация языков
     const nextLangErrors = validateLanguages(vacancyData.language);
     setLangErrors(nextLangErrors);
@@ -166,14 +166,12 @@ export const useAdditional = (openWarningModal, setOpenWarningModal, setOpenPubl
       experience_to: vacancyData.experience_to,
       // is_active: vacancyData.is_active,
       // is_archieved: vacancyData.is_archieved,
-      publish: 1,
+      publish: publishValue,
       salary_from: vacancyData.salary_from,
       salary_to: vacancyData.salary_to,
       remote_is_available: vacancyData.remote_is_available,
       no_experience: vacancyData.no_experience,
     };
-
-    console.log('Отправляемые данные вакансии:', postData);
 
     try {
       // Отправка данных с ожиданием результата
@@ -184,7 +182,6 @@ export const useAdditional = (openWarningModal, setOpenWarningModal, setOpenPubl
         result = await dispatch(postVacancy(postData)).unwrap();
       }
       
-      console.log('Вакансия успешно опубликована:', result);
       return true;
     } catch (error) {
       console.error('Ошибка при публикации вакансии:', error);
@@ -221,6 +218,18 @@ export const useAdditional = (openWarningModal, setOpenWarningModal, setOpenPubl
     }
   };
 
+  const handleSaveToArchive = async () => {
+    // Устанавливаем publish в 0 для сохранения в архив
+    setPublish(0);
+    
+    // Передаем значение 0 напрямую в publishVacancy
+    const success = await publishVacancy(0);
+    if (success) {
+      setOpenPublishSuccessModal(true);
+    }
+    return success;
+  };
+
   return {
     // Данные
     formData,
@@ -238,5 +247,6 @@ export const useAdditional = (openWarningModal, setOpenWarningModal, setOpenPubl
     handlePublic,
     publishVacancy,
     handleConfirmPublish,
+    handleSaveToArchive,
   };
 };
