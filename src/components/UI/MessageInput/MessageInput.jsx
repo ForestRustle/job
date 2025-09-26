@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import styles from './MessageInput.module.scss';
 import { useSelector } from 'react-redux';
-import { useDivideIntoParagraphs } from '@/hooks/useDivideIntoParagraphs';
 import { normalizeMessageText } from '@/helpers/normalizeText';
 
-const MessageInput = ({ onSend }) => {
+const MessageInput = ({ onSend, isDisabled }) => {
   const [message, setMessage] = useState('');
   const [file, setFile] = useState(null);
   const [error, setError] = useState('');
@@ -90,6 +89,7 @@ const MessageInput = ({ onSend }) => {
         <button
           onClick={() => fileInputRef.current?.click()}
           className={styles.attachButton}
+          disabled={isDisabled}
         >
           <img
             src="/images/chats/attach.svg"
@@ -106,9 +106,10 @@ const MessageInput = ({ onSend }) => {
             ref={textareaRef}
             value={message}
             onChange={handleTextareaChange}
-            placeholder="Введите сообщение"
+            placeholder={isDisabled ? "Чат заблокирован" : "Введите сообщение"}
             className={styles.textInput}
             rows={1}
+            disabled={isDisabled}
           />
           {file && (
             <div className={styles.fileInfo}>
@@ -124,7 +125,7 @@ const MessageInput = ({ onSend }) => {
             </div>
           )}{' '}
         </div>
-        <button onClick={handleSend} className={styles.sendButton}>
+        <button onClick={handleSend} className={styles.sendButton} disabled={isDisabled}>
           <img
             src="/images/chats/sendMessage.svg"
             alt="Отправить"
@@ -133,14 +134,6 @@ const MessageInput = ({ onSend }) => {
         </button>
       </div>
 
-      <input
-        type="file"
-        ref={fileInputRef}
-        onChange={handleFileChange}
-        className={styles.fileInput}
-        accept=".pdf,.jpg,.jpeg,.doc,.docx,.png"
-        hidden
-      />
     </div>
   );
 };
