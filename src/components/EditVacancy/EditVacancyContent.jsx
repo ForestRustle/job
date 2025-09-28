@@ -101,11 +101,6 @@ const EditVacancyContent = () => {
         changed={true}
       />
       
-      {/* Модальное окно успешной публикации вакансии */}
-      <ModalPublishVacancy
-        open={openPublishSuccessModal}
-        handleClose={() => setOpenPublishSuccessModal(false)}
-      />
     </main>
   );
 };
