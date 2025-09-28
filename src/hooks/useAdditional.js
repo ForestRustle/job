@@ -9,10 +9,10 @@ import {
 import { saveFormState } from "@/utils/formStateStorage";
 import { normalizeText } from "@/helpers/normalizeText";
 import { isVacancyCreateRoute } from "@/constants/routes";
-import { openPublishModal } from "@/store/formSlice";
+import { openPublishModal, openWarningModal, closeWarningModal } from "@/store/formSlice";
 
 
-export const useAdditional = (openWarningModal, setOpenWarningModal, publish, setPublish) => {
+export const useAdditional = (publish, setPublish) => {
   const dispatch = useDispatch();
   const pathname = usePathname();
   // Селекторы
@@ -197,13 +197,13 @@ export const useAdditional = (openWarningModal, setOpenWarningModal, publish, se
           dispatch(openPublishModal());
       }
     } else {
-      setOpenWarningModal(true);
+      dispatch(openWarningModal());
     }
   };
 
   // Функция для обработки подтверждения публикации
   const handleConfirmPublish = async () => {
-    setOpenWarningModal(false);
+    dispatch(closeWarningModal());
     const success = await publishVacancy();
     if (success) {  
       dispatch(openPublishModal());
@@ -231,7 +231,6 @@ export const useAdditional = (openWarningModal, setOpenWarningModal, publish, se
     openWarningModal,
     // Методы
     handleRadioChange,
-    setOpenWarningModal,
     clearLangError,
     handleBack,
     handleNext,

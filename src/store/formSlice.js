@@ -7,6 +7,7 @@ const formSlice = createSlice({
     openPublish: false,
     openInfoVacancy: false,
     openInfoVacancyFill: false,
+    openWarningModal: false,
   },
   reducers: {
     publishForm: (state) => {
@@ -30,6 +31,12 @@ const formSlice = createSlice({
     closeInfoVacancyFillModal: (state, action) => {
       state.openInfoVacancyFill = false;
     },
+    openWarningModal: (state, action) => {
+      state.openWarningModal = true;
+    },
+    closeWarningModal: (state, action) => {
+      state.openWarningModal = false;
+    },
   },
 });
 
@@ -41,5 +48,7 @@ export const {
   closeInfoVacancyFillModal,
   openInfoVacancyModal,
   closeInfoVacancyModal,
+  openWarningModal,
+  closeWarningModal,
 } = formSlice.actions;
 export default formSlice.reducer;

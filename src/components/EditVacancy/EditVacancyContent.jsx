@@ -14,6 +14,7 @@ import ModalModerationWarning from '@/components/modals/ModalModerationWarning/M
 import { useEditVacancy } from '@/contexts/EditVacancyContext';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 import ModalPublishVacancy from '@/components/modals/ModalPublish/ModalPublishVacancy';
+import { closeWarningModal, closePublishModal } from '@/store/formSlice';
 
 
 import styles from '@/app/employer/account/vacancy/edit/page.module.scss';
@@ -23,15 +24,13 @@ import LoadingSpinner from '@/components/UI/LoadingSpinner/LoadingSpinner';
 const EditVacancyContent = () => {
   const dispatch = useDispatch();
   const openPublish = useSelector((state) => state.form.openPublish);
+  const openWarningModal = useSelector((state) => state.form.openWarningModal);
   const isLoading = useSelector((state) => state.vacancies.isLoading);
   const vacancyData = useSelector((state) => state.vacancies.vacancy);
   const { 
-    openWarningModal, 
-    setOpenWarningModal, 
     additionalInfo,
   } = useEditVacancy();
   const { handleConfirmPublish } = additionalInfo;
-  const { closePublishModal } = useEditVacancy();
   
   // Получаем информацию о мобильной версии
   const { isMobile } = useResponsiveLayout();
@@ -97,14 +96,14 @@ const EditVacancyContent = () => {
             dispatch(closePublishModal());
           }}
         />
-       {/* Модальное окно предупреждения о модерации */}
-       <ModalModerationWarning
-        open={openWarningModal}
-        handleClose={() => setOpenWarningModal(false)}
-        handleConfirm={handleConfirmPublish}
-        isArchived={isArchived}
-        changed={true}
-      /> 
+        {/* Модальное окно предупреждения о модерации */}
+        <ModalModerationWarning
+          open={openWarningModal}
+          handleClose={() => dispatch(closeWarningModal())}
+          handleConfirm={handleConfirmPublish}
+          isArchived={isArchived}
+          changed={true}
+        />
     </main>
   );
 };
