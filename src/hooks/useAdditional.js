@@ -6,16 +6,14 @@ import {
   postVacancy,
   updateVacancyKey,
 } from "@/store/API/vacanciesSlice";
-import { useRouter } from "next/navigation";
 import { saveFormState } from "@/utils/formStateStorage";
 import { normalizeText } from "@/helpers/normalizeText";
 import { isVacancyCreateRoute } from "@/constants/routes";
 import { openPublishModal } from "@/store/formSlice";
 
 
-export const useAdditional = (openWarningModal, setOpenWarningModal, setOpenPublishSuccessModal, publish, setPublish) => {
+export const useAdditional = (openWarningModal, setOpenWarningModal, publish, setPublish) => {
   const dispatch = useDispatch();
-  const router = useRouter();
   const pathname = usePathname();
   // Селекторы
   const userData = useSelector((state) => state.accountUser.employer);
@@ -196,25 +194,18 @@ export const useAdditional = (openWarningModal, setOpenWarningModal, setOpenPubl
       // Если создаем новую вакансию, сразу публикуем
       const success = await publishVacancy();
       if (success) {
-        // Открываем success modal только после успешной публикации
-        setOpenWarningModal(false); // Закрываем warning modal если был открыт
-          // setOpenPublishSuccessModal(true);
           dispatch(openPublishModal());
-        return true;
       }
-      return false;
     } else {
-      // Если редактируем существующую, показываем warning modal
       setOpenWarningModal(true);
-      return false;
     }
   };
 
   // Функция для обработки подтверждения публикации
   const handleConfirmPublish = async () => {
-    setOpenWarningModal(false); // Закрываем warning modal (он был открыт при редактировании)
+    setOpenWarningModal(false);
     const success = await publishVacancy();
-    if (success && setOpenPublishSuccessModal) {
+    if (success) {  
       dispatch(openPublishModal());
     }
   };
@@ -226,9 +217,8 @@ export const useAdditional = (openWarningModal, setOpenWarningModal, setOpenPubl
     // Передаем значение 0 напрямую в publishVacancy
     const success = await publishVacancy(0);
     if (success) {
-      setOpenPublishSuccessModal(true);
+      dispatch(openPublishModal());
     }
-    return success;
   };
 
   return {
