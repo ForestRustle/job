@@ -1,4 +1,3 @@
-import { publishForm } from '@/store/formSlice';
 import { turnPageBack, turnPageNext } from '@/store/pageSlice';
 import { nextStep, prevStep } from '@/store/progressSlice';
 import { useState } from 'react';
@@ -7,9 +6,8 @@ import styles from './FormButton.module.scss';
 import ModalPublishResume from '@/components/modals/ModalPublish/ModalPublishResume';
 import { usePathname } from 'next/navigation';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
-import { openPublishModal } from '@/store/formSlice';
 import { isVacancyEditMode, isVacancyCreateRoute, isResumeCreateRoute } from '@/constants/routes';
-import { useRouter } from 'next/navigation';
+
 
 const FormButton = ({ themeBack, onClickNext, onClickBack, onSaveToArchive }) => {
   const dispatch = useDispatch();
@@ -41,38 +39,15 @@ const FormButton = ({ themeBack, onClickNext, onClickBack, onSaveToArchive }) =>
   };
    
   const handlePublish = async () => {
-    const canProceed = await onClickNext();
-    if (canProceed) {
-      // dispatch(publishForm());
-      
-      // Для мобильных устройств при создании
-      if (isMobile && (isCreateVacancyMode || isCreateResumeMode)) {
-        console.log('Мобильная версия - открываем модальное окно');
-        dispatch(openPublishModal());
-      } 
-    } else {
-      console.log('canProceed = false, модальное окно не открывается');
+    if(onClickNext && typeof onClickNext === 'function') {
+      await onClickNext();
     }
   };
 
   const handleSaveToArchive = async () => {
-    // Вызываем функцию сохранения в архив
     if (onSaveToArchive && typeof onSaveToArchive === 'function') {
-      const canProceed = await onSaveToArchive();
-      if (canProceed) {
-        // Для мобильных устройств при создании
-        if (isMobile && (isCreateVacancyMode || isCreateResumeMode)) {
-          console.log('Мобильная версия - открываем модальное окно');
-          dispatch(openPublishModal());
-        } 
-        // Для десктопа при создании или редактировании
-        else if (isCreateVacancyMode || isCreateResumeMode) {  
-          setIsModalOpen(true);
-        } 
-       
-      } else {
-        console.log('canProceed = false, модальное окно не открывается');
-      }
+       await onSaveToArchive();
+      
     }
   };
 
@@ -123,7 +98,6 @@ const FormButton = ({ themeBack, onClickNext, onClickBack, onSaveToArchive }) =>
           Назад
         </button>
       </div>
-  
       {!isMobile && isCreateResumeMode && (
         <ModalPublishResume open={isModalOpen} handleClose={handleCloseModal} />
       )}
