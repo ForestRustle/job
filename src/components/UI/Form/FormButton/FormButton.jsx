@@ -5,16 +5,13 @@ import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import styles from './FormButton.module.scss';
 import ModalPublishResume from '@/components/modals/ModalPublish/ModalPublishResume';
-import ModalPublishVacancy from '@/components/modals/ModalPublish/ModalPublishVacancy';
 import { usePathname } from 'next/navigation';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 import { openPublishModal } from '@/store/formSlice';
 import { isVacancyEditMode, isVacancyCreateRoute, isResumeCreateRoute } from '@/constants/routes';
 import { useRouter } from 'next/navigation';
-import { linkHrefEmployerAccount } from '@/Links';
 
 const FormButton = ({ themeBack, onClickNext, onClickBack, onSaveToArchive }) => {
-  const router = useRouter();
   const dispatch = useDispatch();
   const pathname = usePathname();
   const { currentStep, totalSteps } = useSelector((state) => state.progress);
@@ -46,17 +43,12 @@ const FormButton = ({ themeBack, onClickNext, onClickBack, onSaveToArchive }) =>
   const handlePublish = async () => {
     const canProceed = await onClickNext();
     if (canProceed) {
-      dispatch(publishForm());
+      // dispatch(publishForm());
       
       // Для мобильных устройств при создании
       if (isMobile && (isCreateVacancyMode || isCreateResumeMode)) {
         console.log('Мобильная версия - открываем модальное окно');
         dispatch(openPublishModal());
-      } 
-      // Для десктопа при создании или редактировании
-      else if (isCreateVacancyMode || isCreateResumeMode) {  
-        console.log('Открываем модальное окно для десктопа');
-        setIsModalOpen(true);
       } 
     } else {
       console.log('canProceed = false, модальное окно не открывается');
@@ -68,8 +60,6 @@ const FormButton = ({ themeBack, onClickNext, onClickBack, onSaveToArchive }) =>
     if (onSaveToArchive && typeof onSaveToArchive === 'function') {
       const canProceed = await onSaveToArchive();
       if (canProceed) {
-        dispatch(publishForm());
-        
         // Для мобильных устройств при создании
         if (isMobile && (isCreateVacancyMode || isCreateResumeMode)) {
           console.log('Мобильная версия - открываем модальное окно');
@@ -133,12 +123,7 @@ const FormButton = ({ themeBack, onClickNext, onClickBack, onSaveToArchive }) =>
           Назад
         </button>
       </div>
-      {!isMobile && isCreateVacancyMode && (
-        <ModalPublishVacancy
-          open={isModalOpen}
-          handleClose={handleCloseModal}
-        />
-      )}
+  
       {!isMobile && isCreateResumeMode && (
         <ModalPublishResume open={isModalOpen} handleClose={handleCloseModal} />
       )}
