@@ -89,22 +89,17 @@ const VacancyForm = () => {
           }}
         />
       )}
-      {openPublish && (
         <ModalPublishVacancy
           open={openPublish}
           handleClose={(e) => {
-            e.preventDefault();
             dispatch(closePublishModal());
           }}
         />
-      )}
-      {!openPublish && !openInfoVacancy && !openInfoVacancyFill && (
         <form className={styles.form}>
           {page === 0 && <GeneralInfo />}
           {page === 1 && <Vacancy />}
           {page === 2 && <Additional />}
         </form>
-      )}
     </>
   );
 };
