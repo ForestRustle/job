@@ -10,6 +10,8 @@ import { useRouter } from "next/navigation";
 import { saveFormState } from "@/utils/formStateStorage";
 import { normalizeText } from "@/helpers/normalizeText";
 import { isVacancyCreateRoute } from "@/constants/routes";
+import { openPublishModal } from "@/store/formSlice";
+
 
 export const useAdditional = (openWarningModal, setOpenWarningModal, setOpenPublishSuccessModal, publish, setPublish) => {
   const dispatch = useDispatch();
@@ -196,15 +198,14 @@ export const useAdditional = (openWarningModal, setOpenWarningModal, setOpenPubl
       if (success) {
         // Открываем success modal только после успешной публикации
         setOpenWarningModal(false); // Закрываем warning modal если был открыт
-        if (setOpenPublishSuccessModal) {
-          setOpenPublishSuccessModal(true);
-        }
+          // setOpenPublishSuccessModal(true);
+          dispatch(openPublishModal());
         return true;
       }
       return false;
     } else {
       // Если редактируем существующую, показываем warning modal
-      setOpenWarningModal(!openWarningModal);
+      setOpenWarningModal(true);
       return false;
     }
   };
@@ -214,7 +215,7 @@ export const useAdditional = (openWarningModal, setOpenWarningModal, setOpenPubl
     setOpenWarningModal(false); // Закрываем warning modal (он был открыт при редактировании)
     const success = await publishVacancy();
     if (success && setOpenPublishSuccessModal) {
-      setOpenPublishSuccessModal(true);
+      dispatch(openPublishModal());
     }
   };
 
