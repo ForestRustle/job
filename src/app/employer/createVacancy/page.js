@@ -52,9 +52,7 @@ const CreateVacancyPage = () => {
         <div className={styles.container}>
           <aside>
             <div className={styles.sidebarContainer}>
-              {!openPublish && !openInfoVacancy && !openInfoVacancyFill && (
                 <ProgressBarV />
-              )}
             </div>
           </aside>
           <VacancyForm />
