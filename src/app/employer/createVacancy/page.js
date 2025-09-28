@@ -12,6 +12,9 @@ import BackButton from '@/components/UI/BackButton/BackButton';
 import { linkHrefResumes } from '@/Links';
 import { setStep } from '@/store/progressSlice';
 import { setFirstPageForm } from '@/store/pageSlice';
+import ModalPublishVacancy from '@/components/modals/ModalPublish/ModalPublishVacancy';
+import { closePublishModal } from '@/store/formSlice';  
+import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 
 const CreateVacancyPage = () => {
   const dispatch = useDispatch();
@@ -21,6 +24,9 @@ const CreateVacancyPage = () => {
   const openInfoVacancyFill = useSelector(
     (state) => state.form.openInfoVacancyFill
   );
+  const { isMobile } = useResponsiveLayout();
+  // Проверяем, открыто ли любое из модальных окон
+  const isAnyModalOpen = openPublish || openInfoVacancy || openInfoVacancyFill;
 
   useEffect(() => {
     dispatch(setStep(0));
@@ -39,7 +45,7 @@ const CreateVacancyPage = () => {
         <nav className={styles.nav}>
           <Nav page="Создание вакансии" />
         </nav>
-        {!openPublish && !openInfoVacancy && !openInfoVacancyFill && (
+        {!isAnyModalOpen && (
           <div className={styles.back}>
             <BackButton
               nameLink={'Создание вакансии'}
@@ -52,11 +58,17 @@ const CreateVacancyPage = () => {
         <div className={styles.container}>
           <aside>
             <div className={styles.sidebarContainer}>
-                <ProgressBarV />
+              {(!isAnyModalOpen || !isMobile) && <ProgressBarV />}
             </div>
           </aside>
           <VacancyForm />
         </div>
+        <ModalPublishVacancy
+          open={openPublish}
+          handleClose={() => {
+            dispatch(closePublishModal());
+          }}
+      />
       </main>
     </EditVacancyProvider>
   );
