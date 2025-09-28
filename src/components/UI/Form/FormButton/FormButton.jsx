@@ -1,12 +1,9 @@
 import { turnPageBack, turnPageNext } from '@/store/pageSlice';
 import { nextStep, prevStep } from '@/store/progressSlice';
-import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import styles from './FormButton.module.scss';
-import ModalPublishResume from '@/components/modals/ModalPublish/ModalPublishResume';
 import { usePathname } from 'next/navigation';
-import useResponsiveLayout from '@/hooks/useResponsiveLayout';
-import { isVacancyEditMode, isVacancyCreateRoute, isResumeCreateRoute } from '@/constants/routes';
+import { isVacancyEditMode, isVacancyCreateRoute } from '@/constants/routes';
 
 
 const FormButton = ({ themeBack, onClickNext, onClickBack, onSaveToArchive }) => {
@@ -15,12 +12,9 @@ const FormButton = ({ themeBack, onClickNext, onClickBack, onSaveToArchive }) =>
   const { currentStep, totalSteps } = useSelector((state) => state.progress);
   const isEditVacancyMode = isVacancyEditMode(pathname);
   const isCreateVacancyMode = isVacancyCreateRoute(pathname);
-  const isCreateResumeMode = isResumeCreateRoute(pathname);
 
   // Меняем значение последнего шага в зависивости от страницы
   const lastStep = isEditVacancyMode || isCreateVacancyMode ? totalSteps - 4 : totalSteps - 1;
-  const { isMobile } = useResponsiveLayout();
-  const [isModalOpen, setIsModalOpen] = useState(false); // Состояние для управления видимостью модального окна
 
   const handleNext = async () => {
     const canProceed = await onClickNext(); // Ждём handleNext из шага
@@ -49,10 +43,6 @@ const FormButton = ({ themeBack, onClickNext, onClickBack, onSaveToArchive }) =>
        await onSaveToArchive();
       
     }
-  };
-
-  const handleCloseModal = () => {
-    setIsModalOpen(false);
   };
 
   return (
@@ -98,9 +88,7 @@ const FormButton = ({ themeBack, onClickNext, onClickBack, onSaveToArchive }) =>
           Назад
         </button>
       </div>
-      {!isMobile && isCreateResumeMode && (
-        <ModalPublishResume open={isModalOpen} handleClose={handleCloseModal} />
-      )}
+     
     </>
   );
 };
