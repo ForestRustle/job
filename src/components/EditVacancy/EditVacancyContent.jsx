@@ -11,9 +11,9 @@ import { setPage } from '@/store/pageSlice';
 import { setStep } from '@/store/progressSlice';
 import { getVacancyForEmployer } from '@/store/API/vacanciesSlice';
 import ModalModerationWarning from '@/components/modals/ModalModerationWarning/ModalModerationWarning';
-import ModalPublishVacancy from '@/components/modals/ModalPublish/ModalPublishVacancy';
 import { useEditVacancy } from '@/contexts/EditVacancyContext';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
+import ModalPublishVacancy from '@/components/modals/ModalPublish/ModalPublishVacancy';
 
 
 import styles from '@/app/employer/account/vacancy/edit/page.module.scss';
@@ -28,17 +28,16 @@ const EditVacancyContent = () => {
   const { 
     openWarningModal, 
     setOpenWarningModal, 
-    openPublishSuccessModal, 
-    setOpenPublishSuccessModal, 
     additionalInfo,
   } = useEditVacancy();
   const { handleConfirmPublish } = additionalInfo;
+  const { closePublishModal } = useEditVacancy();
   
   // Получаем информацию о мобильной версии
   const { isMobile } = useResponsiveLayout();
   
   // Проверяем, открыто ли любое из модальных окон
-  const isAnyModalOpen = openWarningModal || openPublishSuccessModal;
+  const isAnyModalOpen = openPublish || openWarningModal;
   
   // Проверяем, является ли вакансия архивной
   const isArchived = vacancyData.is_archieved;
@@ -74,7 +73,7 @@ const EditVacancyContent = () => {
           </nav>
           <div className={styles.container}>
             <div className={styles.back}>
-              {!openPublish && !isAnyModalOpen && (
+              {!isAnyModalOpen && (
                 <BackButton
                   nameLink={'Редактирование вакансии'}
                   linkToBack={linkHrefEmployerAccount}
@@ -84,14 +83,20 @@ const EditVacancyContent = () => {
             </div>
             <aside>
               <div className={styles.sidebarContainer}>
-                {!openPublish && !isAnyModalOpen && <ProgressBarV />}
+                {(!isAnyModalOpen || !isMobile ) && <ProgressBarV />}
               </div>
             </aside>
             {isLoading ? <LoadingSpinner /> : <VacancyForm />}
           </div>
         </>
       )}
-     
+
+        <ModalPublishVacancy
+          open={openPublish}
+          handleClose={(e) => {
+            dispatch(closePublishModal());
+          }}
+        />
        {/* Модальное окно предупреждения о модерации */}
        <ModalModerationWarning
         open={openWarningModal}
@@ -99,8 +104,7 @@ const EditVacancyContent = () => {
         handleConfirm={handleConfirmPublish}
         isArchived={isArchived}
         changed={true}
-      />
-      
+      /> 
     </main>
   );
 };
