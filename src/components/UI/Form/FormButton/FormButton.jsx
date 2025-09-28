@@ -58,10 +58,6 @@ const FormButton = ({ themeBack, onClickNext, onClickBack, onSaveToArchive }) =>
         console.log('Открываем модальное окно для десктопа');
         setIsModalOpen(true);
       } 
-      // Для редактирования вакансии - редирект
-      else if (isEditVacancyMode) {
-      }
-      
     } else {
       console.log('canProceed = false, модальное окно не открывается');
     }
@@ -81,14 +77,9 @@ const FormButton = ({ themeBack, onClickNext, onClickBack, onSaveToArchive }) =>
         } 
         // Для десктопа при создании или редактировании
         else if (isCreateVacancyMode || isCreateResumeMode) {  
-          console.log('Открываем модальное окно для десктопа');
           setIsModalOpen(true);
         } 
-        // Для редактирования вакансии - редирект
-        else if (isEditVacancyMode) {
-          console.log('Редактирование - редирект');
-        }
-        
+       
       } else {
         console.log('canProceed = false, модальное окно не открывается');
       }
