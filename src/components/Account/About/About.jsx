@@ -23,6 +23,7 @@ import { useUserId } from "@/hooks/useUserId";
 import { updateNavToBackPage } from "@/store/navigationSlice";
 import { linkHrefApplicantAccount } from "@/Links";
 import { normalizeFormText } from "@/utils/normalizeFormText";
+import { normalizeTelForSubmit } from "@/helpers/formatNumberInput";
 
 const About = () => {
 	const dispatch = useDispatch();
@@ -140,9 +141,17 @@ const About = () => {
 		setIsSaving(false);
 
 		const normalizedData = normalizeFormText(formData);
+		const normalizedTel = normalizeTelForSubmit(normalizedData.user.phone);
+		const payload = {
+			...normalizedData,
+			user: {
+				...normalizedData.user,
+				phone: normalizedTel,
+			},
+		};
 		try {
 			const updatedData = await dispatch(
-				patchApplicantData({ user_id: useUserId("access_token"), data: normalizedData })
+				patchApplicantData({ user_id: useUserId("access_token"), data: payload })
 			).unwrap();
 			console.log("Updated applicant data:", updatedData);
 			setFormData({
@@ -157,7 +166,11 @@ const About = () => {
 			setShowNotification(true);
 		}
 		catch (error) {
-			console.log("Failed to update applicant data:", error);
+			console.log(error.user.phone);
+			setErrors((prevErrors) => ({
+				...prevErrors,
+				phone: error.user?.phone ? error.user.phone[0] : undefined,
+			}));
 		}
 	};
 
