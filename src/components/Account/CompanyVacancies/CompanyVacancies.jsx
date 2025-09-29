@@ -23,6 +23,7 @@ import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 import ModalModerationWarning from '@/components/modals/ModalModerationWarning/ModalModerationWarning';
 import { closeWarningModal } from "@/store/formSlice";
 import { patchVacancy } from "@/store/API/vacanciesSlice";
+import { useEditVacancy } from "@/contexts/EditVacancyContext";
 
 const CompanyVacancies = () => {
   const dispatch = useDispatch();
@@ -39,7 +40,7 @@ const CompanyVacancies = () => {
   // Стэйт для открытия/закрытия модального окна удаления всех архивных вакансий
   const [isOpen, setIsOpen] = useState(false);
   const [selectedCardId, setSelectedCardId] = useState(null);
-  const [publish, setPublish] = useState(1);
+  const {publish, setPublish} = useEditVacancy();
   const openWarningModal = useSelector((state) => state.form.openWarningModal);
 
   // Стэйт для отображения скелетонов
