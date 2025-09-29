@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import styles from "./VacancyCard.module.scss";
 import { dateFormat } from "@/helpers/dateCreationFormated";
 import {
@@ -20,6 +20,7 @@ import { removeFormState } from "@/utils/formStateStorage";
 import ModalModerationWarning from '@/components/modals/ModalModerationWarning/ModalModerationWarning';
 import { useEditVacancy } from "@/contexts/EditVacancyContext";
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
+import { openWarningModal, closeWarningModal } from "@/store/formSlice";
 
 
 const VacancyCard = (props) => {
@@ -29,9 +30,8 @@ const VacancyCard = (props) => {
   const isActive = Boolean(item.is_active === true);
   const isModerated = Boolean(item.is_moderated === true);
   const isArchieved = Boolean(item.is_archieved === true);
-  // Стэйт для открытия/закрытия карточки удаления вакансии
   const [isDelCard, setIsDelCard] = useState(false);
-  const [openWarningModal, setOpenWarningModal] = useState(false);
+  const openWarning = useSelector((state) => state.form.openWarningModal);
   const {publish, setPublish} = useEditVacancy();
   const { isMobile } = useResponsiveLayout();
 
@@ -66,13 +66,13 @@ const VacancyCard = (props) => {
 
   const handleToggleStatus = (item, e, publishValue) => {
     e.stopPropagation();
-    setOpenWarningModal(true);
+    dispatch(openWarningModal());
     setPublish(publishValue);
   };
 
   const handleConfirm = async () => {
-    setOpenWarningModal(false);
-    
+    dispatch(closeWarningModal());
+
     const id = item.id;
     const data = {
       position: item.position,
@@ -96,9 +96,6 @@ const VacancyCard = (props) => {
       console.error(`Ошибка при ${publish === 0 ? 'архивации' : 'публикации'} вакансии:`, error);
     }
   };
-
-  // Функция для подтверждения активации вакансии
-  
 
   const openDeleteModal = (e) => {
     e.stopPropagation();
@@ -138,10 +135,10 @@ const VacancyCard = (props) => {
   return (
     <>
       {/* Модальное окно предупреждения о модерации */}
-      {openWarningModal && (
+      {openWarning && (
       <ModalModerationWarning
-        open={openWarningModal}
-        handleClose={() => setOpenWarningModal(false)}
+        open={openWarning}
+        handleClose={() => dispatch(closeWarningModal())}
         handleConfirm={handleConfirm}
         isArchived={isArchieved}
       />
@@ -171,11 +168,7 @@ const VacancyCard = (props) => {
         </div>
       ) : (
         // Показываем карточку только если НЕ мобильная версия ИЛИ НЕ открыто модальное окно
-        (!isMobile || !openWarningModal) && (
-        // <Link
-        //   href={item.is_active ? linkHrefAccountVacancy : "#"}
-        //   className={styles.link}
-        // >
+        (!isMobile || !openWarning) && (
           <div className={styles.card} onClick={(e) => hendlelink(item.id, e)}>
             <div className={styles.card__header}>
               <h2
