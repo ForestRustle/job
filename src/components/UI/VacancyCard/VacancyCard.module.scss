@@ -5,7 +5,7 @@
 }
 .card {
   width: 392px;
-  min-height: 265px;
+  max-height: 265px;
   padding: 24px;
   @include font(16px, $colorText, 400);
   text-align: left;
@@ -44,7 +44,6 @@
   
   .card__title {
     width: 280px;
-    margin-bottom: 25px;
     max-height: 58px;
     font-family: Fira Sans;
     font-size: 24px;
