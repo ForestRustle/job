@@ -38,7 +38,6 @@ import {
   resetResume,
 } from '@/store/API/resumeSlice';
 import { useUserId } from '@/hooks/useUserId';
-import { useFormatePhone } from '@/hooks/useFormatePhone';
 
 const MainInfo = () => {
   const dispatch = useDispatch();
@@ -69,7 +68,7 @@ const MainInfo = () => {
     city: resumeStoreData.city || null,
     remote_is_available: resumeStoreData.remote_is_available || false,
     email: accountUserData.user.email || null,
-    phone: useFormatePhone(accountUserData.user.phone) || null,
+    phone: accountUserData.user.phone || null,
   });
 
   useEffect(() => {
@@ -84,10 +83,10 @@ const MainInfo = () => {
       city: resumeStoreData.city || null,
       remote_is_available: resumeStoreData.remote_is_available || false,
       email: accountUserData.user.email || null,
-      phone: useFormatePhone(accountUserData.user.phone) || null,
+      phone: accountUserData.user.phone || null,
     });
   }, [resumeStoreData, accountUserData]);
-  
+
   // состояние для ошибок
   const [errors, setErrors] = useState([]);
 
@@ -212,7 +211,7 @@ const MainInfo = () => {
   const validateForm = () => {
     // Очищаем ошибки перед валидацией
     setErrors([]);
-    
+
     // ошибки:
     let newErrors = [];
     // проверка поле Имя
@@ -366,16 +365,11 @@ const MainInfo = () => {
         id: 'phone',
         text: '',
       });
-    // } else if (formData.phone.length < 18) {
-    //   newErrors.push({
-    //     id: 'phone',
-    //     text: errorMinSymbols(11),
-    //   });
-    } else if (formData.phone.length > 18) {
-      newErrors.push({
-        id: 'phone',
-        text: errorMaxSymbols(11),
-      });
+      // } else if (formData.phone.length < 18) {
+      //   newErrors.push({
+      //     id: 'phone',
+      //     text: errorMinSymbols(11),
+      //   });
     } else if (!regexPhone.test(formData.phone)) {
       newErrors.push({
         id: 'phone',
@@ -512,12 +506,12 @@ const MainInfo = () => {
       : '';
   };
 
-  
+
   const [requestError, setRequestError] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
 
-  
+
 
 
   const handleNext = async (e) => {
@@ -657,7 +651,7 @@ const MainInfo = () => {
               onChange={handleInputChange}
               // className={getErrorClass('first_name')}
               className={`${getErrorClass('first_name')} ${requestError ? styles.errorInput : ''}`}
-              // добавить и изменить для реакции на изменения FormInput (между этими комментариями)
+            // добавить и изменить для реакции на изменения FormInput (между этими комментариями)
             />
             {/* обертка для добавления ошибки после элемента */}
             {errors.find((error) => error.id === 'first_name') && (
@@ -696,7 +690,7 @@ const MainInfo = () => {
               // добавить и изменить для реакции на изменения FormRadioButton (между этими комментариями)
               selectedValue={formData.sex}
               onChange={(value) => handleRadioChange('sex', value)}
-              // добавить и изменить для реакции на изменения FormRadioButton (между этими комментариями)
+            // добавить и изменить для реакции на изменения FormRadioButton (между этими комментариями)
             />
             {errors.find((error) => error.id === 'sex') && (
               <ErrorMessage
@@ -727,7 +721,7 @@ const MainInfo = () => {
               selectedValues={checkboxValue.only_year}
               onChange={(value) => handleCheckboxChange('only_year', value)}
               className={getErrorClass('only_year')}
-              // добавить и изменить для реакции на изменения FormCheckbox (между этими комментариями)
+            // добавить и изменить для реакции на изменения FormCheckbox (между этими комментариями)
             />
           </div>
           <div className={styles.group}>

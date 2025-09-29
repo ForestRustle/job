@@ -20,7 +20,6 @@ import {
 	updateAccountUser,
 } from "@/store/API/accountUserSlice";
 import { useUserId } from "@/hooks/useUserId";
-import { useFormatePhone } from "@/hooks/useFormatePhone";
 import { updateNavToBackPage } from "@/store/navigationSlice";
 import { linkHrefApplicantAccount } from "@/Links";
 import { normalizeFormText } from "@/utils/normalizeFormText";
@@ -48,7 +47,7 @@ const About = () => {
 		last_name: accountUserData.last_name || "",
 		user: {
 			email: accountUserData.user.email || "",
-			phone: useFormatePhone(accountUserData.user.phone) || "",
+			phone: accountUserData.user.phone || "",
 		},
 	});
 
@@ -59,7 +58,7 @@ const About = () => {
 				last_name: accountUserData.last_name || "",
 				user: {
 					email: accountUserData.user.email || "",
-					phone: useFormatePhone(accountUserData.user.phone) || "",
+					phone: accountUserData.user.phone || "",
 				},
 			});
 		}
@@ -125,9 +124,8 @@ const About = () => {
 		else if (normalizedData.user.email.length < 6) newErrors.email = errorMinSymbols(6);
 		else if (normalizedData.user.email.length > 254) newErrors.email = errorMaxSymbols(254);
 
-		const formattedPhone = useFormatePhone(normalizedData.user.phone);
 		if (!normalizedData.user.phone) newErrors.phone = errorEmpty;
-		else if (!regexPhone.test(formattedPhone)) newErrors.phone = errorPhoneFormat;
+		else if (!regexPhone.test(normalizedData.user.phone)) newErrors.phone = errorPhoneFormat;
 
 		setErrors(newErrors);
 		return Object.keys(newErrors).length === 0;
@@ -142,15 +140,25 @@ const About = () => {
 		setIsSaving(false);
 
 		const normalizedData = normalizeFormText(formData);
-		dispatch(
-			patchApplicantData({ user_id: useUserId("access_token"), data: normalizedData })
-		);
-		dispatch(
-			updateAccountUser({ user: "applicant", data: normalizedData })
-		);
-
-		setDidSubmit(true);
-		setShowNotification(true);
+		try {
+			const updatedData = await dispatch(
+				patchApplicantData({ user_id: useUserId("access_token"), data: normalizedData })
+			).unwrap();
+			console.log("Updated applicant data:", updatedData);
+			setFormData({
+				first_name: updatedData.first_name || "",
+				last_name: updatedData.last_name || "",
+				user: {
+					email: updatedData.user.email || "",
+					phone: updatedData.user.phone || "",
+				},
+			});
+			setDidSubmit(true);
+			setShowNotification(true);
+		}
+		catch (error) {
+			console.log("Failed to update applicant data:", error);
+		}
 	};
 
 	// Reset notification flags whenever formData changes after a submit
