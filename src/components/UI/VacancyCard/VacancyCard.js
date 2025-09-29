@@ -177,13 +177,13 @@ const VacancyCard = (props) => {
                 src="/images/card/trash.svg"
                 alt="delete"
               />
-              <p className={styles.delCard__footer__left__txt}>Удалить</p>
+              <p className={styles.delCard__footer__left__txt}>удалить</p>
             </div>
             <button
               className={styles.delCard__footer__right}
               onClick={() => closeDeleteModal()}
             >
-              Отмена
+              отмена
             </button>
           </div>
         </div>
