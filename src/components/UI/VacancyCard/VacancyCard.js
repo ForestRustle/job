@@ -19,6 +19,7 @@ import { setStep } from "@/store/progressSlice";
 import { removeFormState } from "@/utils/formStateStorage";
 import ModalModerationWarning from '@/components/modals/ModalModerationWarning/ModalModerationWarning';
 import { useEditVacancy } from "@/contexts/EditVacancyContext";
+import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 
 
 const VacancyCard = (props) => {
@@ -32,6 +33,7 @@ const VacancyCard = (props) => {
   const [isDelCard, setIsDelCard] = useState(false);
   const [openWarningModal, setOpenWarningModal] = useState(false);
   const {publish, setPublish} = useEditVacancy();
+  const { isMobile } = useResponsiveLayout();
 
   const statusInfo = (item) => {
     let dateCreate = 0;
@@ -168,6 +170,8 @@ const VacancyCard = (props) => {
           </div>
         </div>
       ) : (
+        // Показываем карточку только если НЕ мобильная версия ИЛИ НЕ открыто модальное окно
+        (!isMobile || !openWarningModal) && (
         // <Link
         //   href={item.is_active ? linkHrefAccountVacancy : "#"}
         //   className={styles.link}
@@ -282,6 +286,7 @@ const VacancyCard = (props) => {
             </div>
           </div>
         // </Link>
+        )
       )}
     </>
   );
