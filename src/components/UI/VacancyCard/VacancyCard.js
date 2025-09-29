@@ -17,23 +17,16 @@ import { useRouter } from 'next/navigation';
 import { setFirstPageForm } from "@/store/pageSlice";
 import { setStep } from "@/store/progressSlice";
 import { removeFormState } from "@/utils/formStateStorage";
-import ModalModerationWarning from '@/components/modals/ModalModerationWarning/ModalModerationWarning';
-import { useEditVacancy } from "@/contexts/EditVacancyContext";
-import useResponsiveLayout from '@/hooks/useResponsiveLayout';
-import { openWarningModal, closeWarningModal } from "@/store/formSlice";
+import { openWarningModal } from "@/store/formSlice";
 
 
-const VacancyCard = (props) => {
+const VacancyCard = ({item, setPublish, onCardSelect }) => {
   const dispatch = useDispatch();
   const router = useRouter();
-  const item = props.item;
   const isActive = Boolean(item.is_active === true);
   const isModerated = Boolean(item.is_moderated === true);
   const isArchieved = Boolean(item.is_archieved === true);
   const [isDelCard, setIsDelCard] = useState(false);
-  const openWarning = useSelector((state) => state.form.openWarningModal);
-  const {publish, setPublish} = useEditVacancy();
-  const { isMobile } = useResponsiveLayout();
 
   const statusInfo = (item) => {
     let dateCreate = 0;
@@ -66,36 +59,16 @@ const VacancyCard = (props) => {
 
   const handleToggleStatus = (item, e, publishValue) => {
     e.stopPropagation();
-    dispatch(openWarningModal());
-    setPublish(publishValue);
-  };
-
-  const handleConfirm = async () => {
-    dispatch(closeWarningModal());
-
-    const id = item.id;
-    const data = {
-      position: item.position,
-      description: item.description,
-      qualification_requirements: item.qualification_requirements,
-      responsibilities: item.responsibilities,
-      address: item.address,
-      city: item.city,
-      conditions: item.conditions,
-      education_level: item.education_level,
-      experience_from: item.experience_from,
-      experience_to: item.experience_to,
-      publish: publish,
-      no_experience: item.no_experience,
-    };
-    
-    try {
-      await dispatch(patchVacancy({ id, data })).unwrap();
-      dispatch(setIsPatch());
-    } catch (error) {
-      console.error(`Ошибка при ${publish === 0 ? 'архивации' : 'публикации'} вакансии:`, error);
+    if (onCardSelect) {
+      onCardSelect(item.id);
     }
+    if (setPublish) {
+      setPublish(publishValue);
+    }
+    dispatch(openWarningModal());
   };
+
+ 
 
   const openDeleteModal = (e) => {
     e.stopPropagation();
@@ -134,15 +107,6 @@ const VacancyCard = (props) => {
 
   return (
     <>
-      {/* Модальное окно предупреждения о модерации */}
-      {openWarning && (
-      <ModalModerationWarning
-        open={openWarning}
-        handleClose={() => dispatch(closeWarningModal())}
-        handleConfirm={handleConfirm}
-        isArchived={isArchieved}
-      />
-      )}
       {isDelCard ? (
         <div className={styles.delCard}>
           <h2 className={styles.delCard__header}>Удалить вакансию</h2>
@@ -167,9 +131,7 @@ const VacancyCard = (props) => {
           </div>
         </div>
       ) : (
-        // Показываем карточку только если НЕ мобильная версия ИЛИ НЕ открыто модальное окно
-        (!isMobile || !openWarning) && (
-          <div className={styles.card} onClick={(e) => hendlelink(item.id, e)}>
+        <div className={styles.card} onClick={(e) => hendlelink(item.id, e)}>
             <div className={styles.card__header}>
               <h2
                 className={`${styles.card__title} ${
@@ -278,9 +240,7 @@ const VacancyCard = (props) => {
               </p>
             </div>
           </div>
-        // </Link>
-        )
-      )}
+        )}
     </>
   );
 };
