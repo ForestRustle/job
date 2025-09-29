@@ -260,6 +260,7 @@
       all: unset;
       width: 54px;
       height: 19px;
+      white-space: nowrap;
       @include font(16px, $colorTextChangeInfo, 400);
       line-height: 19.2px;
       text-align: center;
