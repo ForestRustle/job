@@ -18,14 +18,19 @@ const ModalModerationWarning = ({ open, handleClose, handleConfirm, isArchived =
                 ARCHIVE: "восстановлена из архива",
                 PUBLISH: "снята с публикации"
               };
+              const SUFFIXES = {
+                ARCHIVE: "и отправлена в архив",
+                PUBLISH: "и отправлена на модерацию"
+              };
               const PREFIXES = {
                 CHANGED: "После внесения изменений вакансия будет",
                 DEFAULT: "Вакансия будет"
               };
               
               const action = isArchived ? ACTIONS.ARCHIVE : ACTIONS.PUBLISH;
+              const suffix = isArchived ? SUFFIXES.PUBLISH :changed ? SUFFIXES.PUBLISH : SUFFIXES.ARCHIVE;
               const prefix = changed ? PREFIXES.CHANGED : PREFIXES.DEFAULT;
-              return `${prefix} ${action} и отправлена на модерацию. Продолжить?`;
+              return `${prefix} ${action} ${suffix}. Продолжить?`;
             })()}
           </p>
         </div>
