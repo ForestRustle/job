@@ -192,9 +192,6 @@ const Footer = () => {
 						</div>
 					</div>
 					<div className={styles.button_contacts}>
-						<a className={styles.contact} href='tel:+74951441495'>
-							+7 (495) 144 14 95
-						</a>
 						<a className={styles.contact} href='mailto:rabota@ktsf.ru'>
 							rabota@ktsf.ru
 						</a>
