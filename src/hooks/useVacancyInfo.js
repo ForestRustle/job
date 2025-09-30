@@ -17,13 +17,11 @@ export const useVacancyInfo = () => {
   // Состояния
   const [errors, setErrors] = useState([]);
   const [formData, setFormData] = useState({
-    id: vacancyData.id || null,
-    description: useDivideIntoInputText(vacancyData.description) || '',
-    qualification_requirements:
-      useDivideIntoInputText(vacancyData.qualification_requirements) || '',
-    responsibilities:
-      useDivideIntoInputText(vacancyData.responsibilities) || '',
-    conditions: useDivideIntoInputText(vacancyData.conditions) || '',
+    id: null,
+    description: '',
+    qualification_requirements: '',
+    responsibilities: '',
+    conditions: '',
   });
 
   // Инициализация XSS защиты
@@ -36,15 +34,15 @@ export const useVacancyInfo = () => {
 
   // Синхронизация с Redux состоянием
   useEffect(() => {
-    if (vacancyData && vacancyData.id) {
+    if (vacancyData && vacancyData?.id) {
       setFormData({
-        id: vacancyData.id || null,
-        description: useDivideIntoInputText(vacancyData.description) || '',
+        id: vacancyData.id ?? null,
+        description: useDivideIntoInputText(vacancyData.description ?? '') ?? '',
         qualification_requirements:
-          useDivideIntoInputText(vacancyData.qualification_requirements) || '',
+          useDivideIntoInputText(vacancyData.qualification_requirements ?? '') ?? '',
         responsibilities:
-          useDivideIntoInputText(vacancyData.responsibilities) || '',
-        conditions: useDivideIntoInputText(vacancyData.conditions) || '',
+          useDivideIntoInputText(vacancyData.responsibilities ?? '') ?? '',
+        conditions: useDivideIntoInputText(vacancyData.conditions ?? '') ?? '',
       });
     }
   }, [vacancyData]);

@@ -5,8 +5,6 @@ import VacancyForm from '@/components/VacancyForm/VacancyForm';
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { EditVacancyProvider } from '@/contexts/EditVacancyContext';
-
-import { cleanForm } from '@/store/API/vacanciesSlice';
 import styles from './page.module.scss';
 import BackButton from '@/components/UI/BackButton/BackButton';
 import { linkHrefResumes } from '@/Links';
@@ -24,14 +22,15 @@ const CreateVacancyPage = () => {
   const openInfoVacancyFill = useSelector(
     (state) => state.form.openInfoVacancyFill
   );
+
+  const formResetVersion = useSelector((state) => state.vacancies.formResetVersion);
   const { isMobile } = useResponsiveLayout();
   // Проверяем, открыто ли любое из модальных окон
   const isAnyModalOpen = openPublish || openInfoVacancy || openInfoVacancyFill;
 
+
   useEffect(() => {
     dispatch(setStep(0));
-    dispatch(cleanForm());
-    
     // Сброс состояний при размонтировании компонента
     return () => {
       dispatch(setFirstPageForm()); // Сбрасываем page в 0
@@ -40,7 +39,7 @@ const CreateVacancyPage = () => {
   }, [dispatch]);
 
   return (
-    <EditVacancyProvider>
+    <EditVacancyProvider key={`edit-${formResetVersion}`}>
       <main className={styles.main}>
         <nav className={styles.nav}>
           <Nav page="Создание вакансии" />
@@ -61,7 +60,7 @@ const CreateVacancyPage = () => {
               {(!isAnyModalOpen || !isMobile) && <ProgressBarV />}
             </div>
           </aside>
-          <VacancyForm />
+          <VacancyForm key={`form-${formResetVersion}`} />
         </div>
         <ModalPublishVacancy
           open={openPublish}
