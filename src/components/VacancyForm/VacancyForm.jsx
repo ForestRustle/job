@@ -17,6 +17,7 @@ import ModalPublishVacancy from '../modals/ModalPublish/ModalPublishVacancy';
 import { setFirstPageForm } from '@/store/pageSlice';
 import ModalCompanyInfo from '../modals/ModalCompanyInfo';
 import ModalFillCompanyInfo from '../modals/ModalFillCompanyInfo';
+import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 
 const VacancyForm = () => {
   const page = useSelector((state) => state.page);
@@ -26,8 +27,12 @@ const VacancyForm = () => {
   const openInfoVacancyFill = useSelector(
     (state) => state.form.openInfoVacancyFill
   );
+  const { isMobile } = useResponsiveLayout();
   const { currentStep } = useSelector((state) => state.progress);
   const accountUserData = useSelector((state) => state.accountUser.employer);
+
+  // Проверяем, открыто ли любое из модальных окон
+  const isAnyModalOpen = openPublish || openInfoVacancy || openInfoVacancyFill;
 
   useEffect(() => {
     if (currentStep === 0) {
@@ -89,22 +94,20 @@ const VacancyForm = () => {
           }}
         />
       )}
-      {openPublish && (
         <ModalPublishVacancy
           open={openPublish}
           handleClose={(e) => {
-            e.preventDefault();
             dispatch(closePublishModal());
           }}
         />
-      )}
-      {!openPublish && !openInfoVacancy && !openInfoVacancyFill && (
-        <form className={styles.form}>
-          {page === 0 && <GeneralInfo />}
-          {page === 1 && <Vacancy />}
-          {page === 2 && <Additional />}
-        </form>
-      )}
+        {/* Показываем форму только если НЕ открыто модальное окно ИЛИ это НЕ мобильная версия */}
+        {(!isAnyModalOpen || !isMobile) && (
+          <form className={styles.form}>
+            {page === 0 && <GeneralInfo />}
+            {page === 1 && <Vacancy />}
+            {page === 2 && <Additional />}
+          </form>
+        )}
     </>
   );
 };
