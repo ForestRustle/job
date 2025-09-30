@@ -1,7 +1,6 @@
 import { useCookie } from "@/hooks/useCookie";
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { BASE_URL } from "./path";
-import { useFormatePhone } from "@/hooks/useFormatePhone";
 
 const ACCESS_TOKEN = useCookie("access_token");
 
@@ -139,7 +138,7 @@ export const postApplicantResume = createAsyncThunk(
             city: applicantResume.page2.city, //стр 2!
             remote_is_available:
               applicantResume.page2.remoteWork === //стр 2!      //меняем String на Boolean!
-              "Показывать только год рождения"
+                "Показывать только год рождения"
                 ? true
                 : false,
             birth_date: applicantResume.page2.birthDate, //стр 2!
@@ -156,16 +155,16 @@ export const postApplicantResume = createAsyncThunk(
         }),
       });
 
-      
+
 
       if (!response.ok) {
         const errorText = await response.text();
-        
+
         throw new Error(`HTTP error! status: ${response.status}`);
       }
 
       const responseApplicantResume = await response.json();
-      
+
       return responseApplicantResume;
     } catch (error) {
       console.error("Registration error:", error);
@@ -175,25 +174,25 @@ export const postApplicantResume = createAsyncThunk(
 );
 
 const initialState = {
-    postApplicantResume: {
-      ResumeCreate: {
-          id: null,
-          schedule: [],
-          work_format: [],
-          about_self: '',
-          job_title: '', 
-          salary: null, 
-          sex: '', 
-          city: '', 
-          remote_is_available: false,
-          birth_date: '',
-          only_year: false,
-          no_experience: false,
-          date_of_creation: '',
-          applicant: '',
-          photo: '',
-      },
+  postApplicantResume: {
+    ResumeCreate: {
+      id: null,
+      schedule: [],
+      work_format: [],
+      about_self: '',
+      job_title: '',
+      salary: null,
+      sex: '',
+      city: '',
+      remote_is_available: false,
+      birth_date: '',
+      only_year: false,
+      no_experience: false,
+      date_of_creation: '',
+      applicant: '',
+      photo: '',
     },
+  },
   education: {
     education_level: null,
     institute_name: "",
@@ -275,23 +274,23 @@ const resumeApiSlice = createSlice({
   name: "resumeApi",
   initialState,
   reducers: {
-    updateEducation: (state, action) => {},
-    updateExperience: (state, action) => {},
+    updateEducation: (state, action) => { },
+    updateExperience: (state, action) => { },
   },
   extraReducers: (builder) => {
-   //  //! post applicant Detail
-   //  builder.addCase(postApplicantDetail.fulfilled, (state, action) => {
-   //    
-   //  });
-   //  builder.addCase(postApplicantDetail.rejected, (state, action) => {
-   //    
-   //  });
+    //  //! post applicant Detail
+    //  builder.addCase(postApplicantDetail.fulfilled, (state, action) => {
+    //    
+    //  });
+    //  builder.addCase(postApplicantDetail.rejected, (state, action) => {
+    //    
+    //  });
     //! post applicant Resume
     builder.addCase(postApplicantResume.fulfilled, (state, action) => {
-      
+
     });
     builder.addCase(postApplicantResume.rejected, (state, action) => {
-      
+
     });
   },
 });

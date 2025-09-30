@@ -1,7 +1,6 @@
 import { useCookie } from "@/hooks/useCookie";
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { BASE_URL } from "./path";
-import { useFormatePhone } from "@/hooks/useFormatePhone";
 import { useUnformatePhone } from "@/hooks/useUnformatePhone";
 import Cookies from "js-cookie";
 import { validateTokenSecurity } from "@/auth/TokenSecurity";
@@ -71,7 +70,7 @@ export const getEmployerData = createAsyncThunk(
 
 			const employerData = await response.json();
 			if (employerData.user.phone) {
-				employerData.user.phone = useFormatePhone(employerData.user.phone);
+				employerData.user.phone = employerData.user.phone;
 			}
 			console.log("Received data:", employerData);
 			console.log(response, employerData);
@@ -114,7 +113,7 @@ export const getEmployerDataForApplicant = createAsyncThunk(
 
 			const employerData = await response.json();
 			if (employerData.user.phone) {
-				employerData.user.phone = useFormatePhone(employerData.user.phone);
+				employerData.user.phone = employerData.user.phone;
 			}
 			return employerData;
 		} catch (error) {
@@ -239,7 +238,7 @@ export const patchEmployerData = createAsyncThunk(
 			}
 
 			if (employerData.user.phone) {
-				employerData.user.phone = useFormatePhone(employerData.user.phone);
+				employerData.user.phone = employerData.user.phone;
 			}
 
 			return employerData;
@@ -279,7 +278,7 @@ export const patchEmployerLogo = createAsyncThunk(
 
 			const employerData = await response.json();
 			if (employerData.user.phone) {
-				employerData.user.phone = useFormatePhone(employerData.user.phone);
+				employerData.user.phone = employerData.user.phone;
 			}
 			console.log(response, employerData);
 			return employerData;
