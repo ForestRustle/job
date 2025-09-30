@@ -8,12 +8,14 @@ import { useDispatch } from 'react-redux';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 import { isVacancyEditMode } from '@/constants/routes';
 import { usePathname } from 'next/navigation';
+import { useEditVacancy } from '@/contexts/EditVacancyContext';
 
 const ModalPublishVacancy = ({ open, handleClose}) => {
   const dispatch = useDispatch();
   const { isMobile } = useResponsiveLayout();
   const pathname = usePathname();
   const isEditMode = isVacancyEditMode(pathname);
+  const { publish } = useEditVacancy();
   useEffect(() => {
     if (open && !isMobile) {
       document.body.style.overflow = 'hidden';
@@ -38,11 +40,11 @@ const ModalPublishVacancy = ({ open, handleClose}) => {
     <div className={styles.modalOverlay} onClick={handleClose}>
       <div className={styles.modalDialog} onClick={(e) => e.stopPropagation()}>
         <h2 id="alert-dialog-title" className={styles.modalDialogTitle}>
-          {isEditMode ? 'Вакансия изменена' : 'Вакансия создана'}
+          {publish === 0 ? 'Вакансия сохранена в архив' : isEditMode ? 'Вакансия изменена' : 'Вакансия создана'}
         </h2>
         <div className={styles.modalDialogContent}>
           <p id="alert-dialog-description" className={styles.modalDialogText}>
-            После модерации Вам придёт уведомление
+           {publish === 1 &&  'После модерации Вам придёт уведомление'}
           </p>
         </div>
         <div className={styles.modalDialogActions}>

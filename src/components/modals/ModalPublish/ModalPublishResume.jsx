@@ -6,9 +6,9 @@ import { linkHrefVacancies } from '@/Links';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 
 const ModalPublishResume = ({ open, handleClose }) => {
-  const { isMobule } = useResponsiveLayout();
+  const { isMobile } = useResponsiveLayout();
   useEffect(() => {
-    if (open && !isMobule) {
+    if (open && !isMobile) {
       document.body.style.overflow = 'hidden';
       document.body.style.position = 'fixed';
       document.body.style.width = '100%';
