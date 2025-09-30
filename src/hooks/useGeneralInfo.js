@@ -26,7 +26,7 @@ import { normalizeText } from "@/helpers/normalizeText";
 export const useGeneralInfo = () => {
 	const dispatch = useDispatch();
 	const pathname = usePathname();
-
+	const formResetVersion = useSelector(state => state.vacancies.formResetVersion);
 	// Определяем режим (создание или редактирование)
 	const isEditMode = isVacancyEditMode(pathname);
 

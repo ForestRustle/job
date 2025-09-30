@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { linkHrefCreateResume, linkHrefCreateVacancy } from '@/Links';
 import { useRouter } from 'next/navigation';
+import { cleanForm } from '@/store/API/vacanciesSlice';
 
 const HeaderButton = ({ selectedMode, authorized, closeMobileMenu }) => {
   const dispatch = useDispatch();
@@ -22,22 +23,30 @@ const HeaderButton = ({ selectedMode, authorized, closeMobileMenu }) => {
 
   const resumeText = windowWidth <= 580 ? 'Мое Резюме' : 'Резюме';
 
+  const onCreateVacancy = () => {
+    console.log('Create Vacancy Clicked');
+    localStorage.removeItem('selectedVacancyId');
+    closeMobileMenu();
+    dispatch(cleanForm());
+    router.push(linkHrefCreateVacancy);
+  }
+
   return selectedMode ? (
     <>
       {authorized ? (
-        <button className={styles.btn} 
+        <button className={styles.btn}
           onClick={() => {
-            closeMobileMenu
+            closeMobileMenu();
             router.push(linkHrefCreateResume);
           }}
         >
           <span className={styles.btn_resumeSpan}>{resumeText}</span>
         </button>
       ) : (
-        <button 
+        <button
           onClick={() => {
             dispatch(showModalLog());
-          }} 
+          }}
           className={styles.btn}
         >
           Создать резюме
@@ -47,17 +56,14 @@ const HeaderButton = ({ selectedMode, authorized, closeMobileMenu }) => {
   ) : (
     <>
       {authorized ? (
-        <button className={styles.btn} onClick={() => {
-              closeMobileMenu
-              router.push(linkHrefCreateVacancy);
-            }}>
+        <button className={styles.btn} onClick={onCreateVacancy}>
           <span className={styles.btn_span}>Новая вакансия</span>
         </button>
       ) : (
-        <button 
+        <button
           onClick={() => {
             dispatch(showModalLog());
-          }} 
+          }}
           className={styles.btn}
         >
           Новая вакансия
