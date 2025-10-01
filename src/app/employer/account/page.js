@@ -1,20 +1,17 @@
 "use client";
 import Account from "@/components/Account/AccountEmployer";
 import AsideSteps from "@/components/Account/AsideSteps/AsideSteps";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import Nav from "@/components/Nav/Nav";
 import styles from "./page.module.scss";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import useResponsiveLayout from "@/hooks/useResponsiveLayout";
 import BackButton from "@/components/UI/BackButton/BackButton";
 import { linkHrefCreateVacancy, linkHrefResumes } from "@/Links";
-import { getEmployerData } from "@/store/API/accountUserSlice";
-import { useUserId } from "@/hooks/useUserId";
 import LoadingSpinner from "@/components/UI/LoadingSpinner/LoadingSpinner";
-import Link from "next/link";
+import { EditVacancyProvider } from "@/contexts/EditVacancyContext";
 
 export default function EmployerAccount() {
-  const dispatch = useDispatch();
   const { isAsideVisible, setAsideVisible, isMobile } = useResponsiveLayout();
   const [currentStepTitle, setCurrentStepTitle] = useState("");
   const isLoading = useSelector((state) => state.accountUser.isLoading);
@@ -26,6 +23,7 @@ export default function EmployerAccount() {
   };
 
   return (
+    <EditVacancyProvider>
     <main className={`${page === 1 ? styles.main : styles.main}`}>
       {!isMobile || (isMobile && !isAsideVisible) ? (
         <nav className={styles.nav}>
@@ -85,5 +83,6 @@ export default function EmployerAccount() {
         )}
       </div>
     </main>
+    </EditVacancyProvider>
   );
 }

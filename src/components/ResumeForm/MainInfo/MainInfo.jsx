@@ -38,11 +38,11 @@ import {
   resetResume,
 } from '@/store/API/resumeSlice';
 import { useUserId } from '@/hooks/useUserId';
-import { useFormatePhone } from '@/hooks/useFormatePhone';
+import { normalizeTelForSubmit } from '@/helpers/formatNumberInput';
 
 const MainInfo = () => {
   const dispatch = useDispatch();
-
+  const [initialized, setInitialized] = useState(false);
   const [errorDate, setErrorDate] = useState({ day: '', month: '', year: '' });
   // достаем дату из стора для календаря
   const storeDate = useSelector((state) => {
@@ -69,10 +69,11 @@ const MainInfo = () => {
     city: resumeStoreData.city || null,
     remote_is_available: resumeStoreData.remote_is_available || false,
     email: accountUserData.user.email || null,
-    phone: useFormatePhone(accountUserData.user.phone) || null,
+    phone: accountUserData.user.phone || null,
   });
 
   useEffect(() => {
+    if (initialized) return;
     setFormData({
       id: resumeStoreData.id || null,
       photo: resumeStoreData.photo || null,
@@ -84,10 +85,11 @@ const MainInfo = () => {
       city: resumeStoreData.city || null,
       remote_is_available: resumeStoreData.remote_is_available || false,
       email: accountUserData.user.email || null,
-      phone: useFormatePhone(accountUserData.user.phone) || null,
+      phone: accountUserData.user.phone || null,
     });
-  }, [resumeStoreData, accountUserData]);
-  
+    setInitialized(true);
+  }, [resumeStoreData, accountUserData, initialized]);
+
   // состояние для ошибок
   const [errors, setErrors] = useState([]);
 
@@ -212,7 +214,7 @@ const MainInfo = () => {
   const validateForm = () => {
     // Очищаем ошибки перед валидацией
     setErrors([]);
-    
+
     // ошибки:
     let newErrors = [];
     // проверка поле Имя
@@ -366,17 +368,12 @@ const MainInfo = () => {
         id: 'phone',
         text: '',
       });
-    // } else if (formData.phone.length < 18) {
-    //   newErrors.push({
-    //     id: 'phone',
-    //     text: errorMinSymbols(11),
-    //   });
-    } else if (formData.phone.length > 18) {
-      newErrors.push({
-        id: 'phone',
-        text: errorMaxSymbols(11),
-      });
-    } else if (!regexPhone.test(formData.phone)) {
+      // } else if (formData.phone.length < 18) {
+      //   newErrors.push({
+      //     id: 'phone',
+      //     text: errorMinSymbols(11),
+      //   });
+    } else if (!regexPhone.test(normalizeTelForSubmit(formData.phone))) {
       newErrors.push({
         id: 'phone',
         text: errorPhoneFormat,
@@ -512,13 +509,9 @@ const MainInfo = () => {
       : '';
   };
 
-  
+
   const [requestError, setRequestError] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-
-  
-
 
   const handleNext = async (e) => {
     if (e && e.preventDefault) {
@@ -526,10 +519,19 @@ const MainInfo = () => {
     }
     setIsSubmitting(true);
     setRequestError(false);
+
+    const isValid = validateForm();
+    if (!isValid) {
+      setIsSubmitting(false);
+      return false;
+    }
+
+    const normalizedTel = normalizeTelForSubmit(formData.phone);
+
     const accountData = {
       first_name: formData.first_name,
       last_name: formData.last_name,
-      user: { email: formData.email, phone: formData.phone },
+      user: { email: formData.email, phone: normalizedTel },
     };
     const fetchResumeData = {
       job_title: resumeStoreData.job_title,
@@ -542,12 +544,12 @@ const MainInfo = () => {
       city: formData.city,
       remote_is_available: formData.remote_is_available,
     };
-    const isValid = validateForm();
+    let ok = true;
     if (isValid) {
       try {
         await dispatch(updateResumeKey({ key: 'first_name', data: formData.first_name }));
         await dispatch(updateResumeKey({ key: 'last_name', data: formData.last_name }));
-        await dispatch(updateResumeKey({ key: 'phone', data: formData.phone }));
+        await dispatch(updateResumeKey({ key: 'phone', data: normalizedTel }));
         await dispatch(updateResumeKey({ key: 'email', data: formData.email }));
         await dispatch(updateResumeKey({ key: 'photo', data: formData.photo }));
         await dispatch(updateResumeKey({ key: 'sex', data: formData.sex }));
@@ -576,25 +578,31 @@ const MainInfo = () => {
           return false;
         }
         await dispatch(
+          patchApplicantData({
+            user_id: useUserId('access_token'),
+            data: accountData,
+          })
+        ).unwrap();
+
+        await dispatch(
           updateAccountUser({
             user: 'applicant',
             data: accountData,
           })
         );
-        await dispatch(
-          patchApplicantData({
-            user_id: useUserId('access_token'),
-            data: accountData,
-          })
-        );
-      } catch {
+      } catch (error) {
+        ok = false;
+        setErrors(prev => [
+          ...prev.filter(e => e.id !== 'phone'),
+          { id: 'phone', text: error.user?.phone[0] },
+        ]);
         setRequestError(true);
         setIsSubmitting(false);
         return false;
       }
     }
     setIsSubmitting(false);
-    return isValid && !requestError;
+    return ok;
   };
 
 
@@ -602,14 +610,16 @@ const MainInfo = () => {
     if (e && e.preventDefault) {
       e.preventDefault();
     }
+
+    const normalizedTel = normalizeTelForSubmit(formData.phone);
     const accountData = {
       first_name: formData.first_name,
       last_name: formData.last_name,
-      user: { email: formData.email, phone: formData.phone },
+      user: { email: formData.email, phone: normalizedTel },
     };
     dispatch(updateResumeKey({ key: 'first_name', data: formData.first_name }));
     dispatch(updateResumeKey({ key: 'last_name', data: formData.last_name }));
-    dispatch(updateResumeKey({ key: 'phone', data: formData.phone }));
+    dispatch(updateResumeKey({ key: 'phone', data: normalizedTel }));
     dispatch(updateResumeKey({ key: 'email', data: formData.email }));
     dispatch(updateResumeKey({ key: 'photo', data: formData.photo }));
     dispatch(updateResumeKey({ key: 'sex', data: formData.sex }));
@@ -656,8 +666,8 @@ const MainInfo = () => {
               value={formData.first_name}
               onChange={handleInputChange}
               // className={getErrorClass('first_name')}
-              className={`${getErrorClass('first_name')} ${requestError ? styles.errorInput : ''}`}
-              // добавить и изменить для реакции на изменения FormInput (между этими комментариями)
+              className={getErrorClass('first_name')}
+            // добавить и изменить для реакции на изменения FormInput (между этими комментариями)
             />
             {/* обертка для добавления ошибки после элемента */}
             {errors.find((error) => error.id === 'first_name') && (
@@ -696,7 +706,7 @@ const MainInfo = () => {
               // добавить и изменить для реакции на изменения FormRadioButton (между этими комментариями)
               selectedValue={formData.sex}
               onChange={(value) => handleRadioChange('sex', value)}
-              // добавить и изменить для реакции на изменения FormRadioButton (между этими комментариями)
+            // добавить и изменить для реакции на изменения FormRadioButton (между этими комментариями)
             />
             {errors.find((error) => error.id === 'sex') && (
               <ErrorMessage
@@ -727,7 +737,7 @@ const MainInfo = () => {
               selectedValues={checkboxValue.only_year}
               onChange={(value) => handleCheckboxChange('only_year', value)}
               className={getErrorClass('only_year')}
-              // добавить и изменить для реакции на изменения FormCheckbox (между этими комментариями)
+            // добавить и изменить для реакции на изменения FormCheckbox (между этими комментариями)
             />
           </div>
           <div className={styles.group}>
@@ -807,6 +817,3 @@ const MainInfo = () => {
 };
 
 export default MainInfo;
-
-
-

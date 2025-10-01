@@ -7,7 +7,7 @@ import FormCheckbox from "@/components/UI/Form/FormCheckbox/FormCheckbox";
 import { useDispatch, useSelector } from "react-redux";
 import styles from "./Profession.module.scss";
 import ErrorMessage from "@/components/UI/ErrorMessage/ErrorMessage";
-import { regexLetterNumberSymbol, regexText, regexSalary } from "@/regex";
+import { regexLetterNumberSymbol, regexText, regexSalary, regexProfessionName } from "@/regex";
 import { errorMaxSymbols, errorSymbol } from "@/error";
 import { formatOptions, scheduleOptions } from "@/constants/sorterConstants";
 import {
@@ -155,7 +155,7 @@ const Profession = () => {
 	const validateForm = () => {
 		// Очищаем ошибки перед валидацией
 		setErrors([]);
-		
+
 		let newErrors = [];
 
 		// Профессия
@@ -170,9 +170,9 @@ const Profession = () => {
 				text: "",
 			});
 		} else if (
-			!regexLetterNumberSymbol.test(formData.job_title) ||
-			!regexText.test(formData.job_title)
+			!regexProfessionName.test(formData.job_title)
 		) {
+			console.log("Error in regexProfessionName", formData.job_title);
 			newErrors.push({
 				id: "job_title",
 				text: errorSymbol,
@@ -246,7 +246,6 @@ const Profession = () => {
 					<FormInput
 						id='job_title'
 						label='Профессия'
-						pattern={regexLetterNumberSymbol}
 						type='text'
 						inputName='job_title'
 						value={formData.job_title}

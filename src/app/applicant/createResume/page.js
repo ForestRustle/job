@@ -8,22 +8,25 @@ import { getApplicantData } from '@/store/API/accountUserSlice';
 import { getResumeDetailById, resetResume } from '@/store/API/resumeSlice';
 import { useUserId } from '@/hooks/useUserId';
 import { useDispatch, useSelector } from 'react-redux';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import LoadingSpinner from '@/components/UI/LoadingSpinner/LoadingSpinner';
 import { linkHrefVacancies } from '@/Links';
 import BackButton from '@/components/UI/BackButton/BackButton';
 import { setStep } from '@/store/progressSlice';
 import { setFirstPageForm } from '@/store/pageSlice';
+import ModalPublishResume from '@/components/modals/ModalPublish/ModalPublishResume';
+import { closePublishModal } from '@/store/formSlice';
+import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 
 export default function CreateResume() {
   const dispatch = useDispatch();
   const applicant = useSelector(s => s.accountUser.applicant);
   const isLoadingApplicant = useSelector(s => s.accountUser.isLoading);
-  const isLoadingResume   = useSelector(s => s.resume.isLoading);
-  const openPublish       = useSelector(s => s.form.openPublish);
+  const isLoadingResume = useSelector(s => s.resume.isLoading);
+  const openPublish = useSelector(s => s.form.openPublish);
+  const { isMobile } = useResponsiveLayout();
+
   const isLoading = useSelector((state) => state.resume.isLoading);
-  const [formVersion, setFormVersion] = useState(0);
-  const [initialized, setInitialized] = useState(false);
 
   const userData = useSelector((state) => {
     return state.accountUser.applicant;
@@ -69,11 +72,15 @@ export default function CreateResume() {
       <div className={styles.container}>
         <aside>
           <div className={styles.sidebarContainer}>
-            {!openPublish && <ProgressBar />}
+            {(!openPublish || !isMobile) && <ProgressBar />}
           </div>
         </aside>
-        {isLoading ? <LoadingSpinner /> : <ResumeForm />}
+        {isLoading ? <LoadingSpinner /> : (!isMobile || !openPublish) && <ResumeForm />}
       </div>
+      <ModalPublishResume 
+        open={openPublish} 
+        handleClose={() => dispatch(closePublishModal())} 
+      />
     </main>
   );
 }

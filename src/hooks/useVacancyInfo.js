@@ -10,20 +10,18 @@ import {
 
 export const useVacancyInfo = () => {
   const dispatch = useDispatch();
-  
+
   // Селекторы
   const vacancyData = useSelector((state) => state.vacancies.vacancy);
-  
+
   // Состояния
   const [errors, setErrors] = useState([]);
   const [formData, setFormData] = useState({
-    id: vacancyData.id || null,
-    description: useDivideIntoInputText(vacancyData.description) || '',
-    qualification_requirements:
-      useDivideIntoInputText(vacancyData.qualification_requirements) || '',
-    responsibilities:
-      useDivideIntoInputText(vacancyData.responsibilities) || '',
-    conditions: useDivideIntoInputText(vacancyData.conditions) || '',
+    id: null,
+    description: '',
+    qualification_requirements: '',
+    responsibilities: '',
+    conditions: '',
   });
 
   // Инициализация XSS защиты
@@ -36,15 +34,15 @@ export const useVacancyInfo = () => {
 
   // Синхронизация с Redux состоянием
   useEffect(() => {
-    if (vacancyData && vacancyData.id) {
+    if (vacancyData && vacancyData?.id) {
       setFormData({
-        id: vacancyData.id || null,
-        description: useDivideIntoInputText(vacancyData.description) || '',
+        id: vacancyData.id ?? null,
+        description: useDivideIntoInputText(vacancyData.description ?? '') ?? '',
         qualification_requirements:
-          useDivideIntoInputText(vacancyData.qualification_requirements) || '',
+          useDivideIntoInputText(vacancyData.qualification_requirements ?? '') ?? '',
         responsibilities:
-          useDivideIntoInputText(vacancyData.responsibilities) || '',
-        conditions: useDivideIntoInputText(vacancyData.conditions) || '',
+          useDivideIntoInputText(vacancyData.responsibilities ?? '') ?? '',
+        conditions: useDivideIntoInputText(vacancyData.conditions ?? '') ?? '',
       });
     }
   }, [vacancyData]);
@@ -59,7 +57,7 @@ export const useVacancyInfo = () => {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    
+
     setFormData({
       ...formData,
       [name]: value,
@@ -68,7 +66,7 @@ export const useVacancyInfo = () => {
 
   const handleBlur = (e) => {
     const { name, value } = e.target;
-    
+
     // Полная обработка при потере фокуса
     let updatedValue = value
       .replace(/ {2,}/g, ' ')     // заменяем множественные пробелы на один
@@ -77,7 +75,7 @@ export const useVacancyInfo = () => {
     if (updatedValue.length > 0) {
       updatedValue = updatedValue[0].toUpperCase() + updatedValue.slice(1);
     }
-    
+
     setFormData({
       ...formData,
       [name]: updatedValue,
@@ -107,13 +105,13 @@ export const useVacancyInfo = () => {
           text: errorMinSymbols(50),
         });
       }
-      if (item.field.length > 1000) {
+      if (item.field.length > 3000) {
         newErrors.push({
           id: item.id,
-          text: errorMaxSymbols(1000),
+          text: errorMaxSymbols(3000),
         });
       }
-      
+
       // Проверка на опасные XSS-паттерны
       const hasDangerousContent = hasXSSPatternsSync(item.field);
       if (hasDangerousContent) {
@@ -168,7 +166,7 @@ export const useVacancyInfo = () => {
     if (e && e.preventDefault) {
       e.preventDefault();
     }
-    
+
     dispatch(
       updateVacancyKey({ key: 'description', data: formData.description })
     );
@@ -199,7 +197,7 @@ export const useVacancyInfo = () => {
     // Состояния
     formData,
     errors,
-    
+
     // Методы
     handleChange,
     handleBlur,

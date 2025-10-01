@@ -3,7 +3,7 @@ import { useSelector, useDispatch } from "react-redux";
 import { usePathname } from "next/navigation";
 import { isVacancyEditMode } from "@/constants/routes";
 import { addAddress, deleteLastDeletedAddress } from "@/store/addressSlice";
-import { updateVacancyKey} from "@/store/API/vacanciesSlice";
+import { updateVacancyKey } from "@/store/API/vacanciesSlice";
 import { setFirstPageForm } from "@/store/pageSlice";
 import { setStep } from "@/store/progressSlice";
 import {
@@ -11,6 +11,7 @@ import {
 	regexCity,
 	regexSalary,
 	regexLetterNumberSymbol,
+	regexProfessionName
 } from "@/regex";
 import {
 	errorExperienceRange,
@@ -20,14 +21,15 @@ import {
 	errorSymbol,
 } from "@/error";
 import { formatOptions, scheduleOptions } from "@/constants/sorterConstants";
+import { normalizeText } from "@/helpers/normalizeText";
 
 export const useGeneralInfo = () => {
 	const dispatch = useDispatch();
 	const pathname = usePathname();
-	
+	const formResetVersion = useSelector(state => state.vacancies.formResetVersion);
 	// Определяем режим (создание или редактирование)
 	const isEditMode = isVacancyEditMode(pathname);
-	
+
 	// Селекторы
 	const lastDeletedAddress = useSelector((state) => state.addresses.lastDeletedAddress);
 	const vacancyData = useSelector((state) => state.vacancies.vacancy);
@@ -65,7 +67,7 @@ export const useGeneralInfo = () => {
 	// Определяем готовность данных для отображения
 	useEffect(() => {
 		const vacancyId = localStorage.getItem('selectedVacancyId');
-		
+
 		if (isEditMode) {
 			// Режим редактирования - ждем загрузки данных
 			if (vacancyId && vacancyData?.id && vacancyData.id.toString() === vacancyId && isDataLoaded) {
@@ -81,19 +83,19 @@ export const useGeneralInfo = () => {
 	useEffect(() => {
 		return () => {
 			dispatch(setFirstPageForm());
-			dispatch(setStep(0));   
+			dispatch(setStep(0));
 		};
 	}, [dispatch]);
 
 	// Синхронизация formData с Redux состоянием
 	useEffect(() => {
-		
+
 		// Проверяем, есть ли данные с ID (для редактирования) и не загружали ли мы их уже
 		if (vacancyData && vacancyData.id && (!isDataLoaded || vacancyData.id !== formData.id)) {
-			
+			const normalizedPosition = normalizeText(vacancyData.position || "");
 			const newFormData = {
 				id: vacancyData.id || null,
-				position: vacancyData.position || null,
+				position: normalizedPosition || null,
 				work_schedule: vacancyData.work_schedule || [],
 				work_format: vacancyData.work_format || [],
 				address: vacancyData.address || null,
@@ -105,7 +107,7 @@ export const useGeneralInfo = () => {
 				remote_is_available: vacancyData.remote_is_available || false,
 				no_experience: vacancyData.no_experience || false,
 			};
-			
+
 			setFormData(newFormData);
 
 			// Обновляем состояния чекбоксов
@@ -117,7 +119,7 @@ export const useGeneralInfo = () => {
 			// Обновляем состояния блокировки полей
 			setDisabledCity(vacancyData.remote_is_available === true);
 			setDisabledExperience(vacancyData.no_experience === true);
-			
+
 			// Помечаем, что данные загружены
 			setIsDataLoaded(true);
 		} else if (!vacancyData?.id && isDataLoaded) {
@@ -150,7 +152,7 @@ export const useGeneralInfo = () => {
 	const handleCheckboxChange = (name, response) => {
 		const updatedErrors = errors.filter((error) => error.id !== name);
 		setErrors(updatedErrors);
-		
+
 		const value = response.target.value;
 		const checkBox = response.target.checked;
 
@@ -162,7 +164,7 @@ export const useGeneralInfo = () => {
 			);
 			setErrors(updatedErrors);
 		}
-		
+
 		if (name === "no_experience") {
 			// Блокируем опыт если чекбокс отмечен
 			setDisabledExperience(checkBox);
@@ -174,7 +176,7 @@ export const useGeneralInfo = () => {
 			);
 			setErrors(updatedErrors);
 		}
-		
+
 		setFormData((prevFormData) => {
 			const currentValues = Array.isArray(prevFormData[name]) ? prevFormData[name] : [];
 			const updatedValues = currentValues.includes(Number(value))
@@ -202,7 +204,7 @@ export const useGeneralInfo = () => {
 				experience_to: null,
 			}));
 		}
-		
+
 		setCheckboxValue((prev) => {
 			const currentValues = Array.isArray(prev[name]) ? prev[name] : [];
 			const updatedValues = currentValues.includes(value)
@@ -276,8 +278,7 @@ export const useGeneralInfo = () => {
 		} else if (formData.position.length > 0 && formData.position.trim() === "") {
 			newErrors.push({ id: "position", text: "" });
 		} else if (
-			!regexLetterNumberSymbol.test(formData.position) ||
-			!regexText.test(formData.position)
+			!regexProfessionName.test(formData.position)
 		) {
 			newErrors.push({ id: "position", text: errorSymbol });
 		} else if (formData.position.length > 100) {
@@ -307,7 +308,7 @@ export const useGeneralInfo = () => {
 				});
 			}
 		}
-		
+
 		if (formData.salary_to !== null && String(formData.salary_to).trim() !== "") {
 			const salaryToNum = parseSalary(formData.salary_to);
 
@@ -330,7 +331,7 @@ export const useGeneralInfo = () => {
 				});
 			}
 		}
-		
+
 		if (formData.salary_from !== null && formData.salary_to !== null) {
 			const salaryFromNum = parseSalary(formData.salary_from);
 			const salaryToNum = parseSalary(formData.salary_to);
@@ -397,7 +398,7 @@ export const useGeneralInfo = () => {
 					});
 				}
 			}
-			
+
 			if (
 				parseInt(formData.experience_from) < 1 ||
 				parseInt(formData.experience_from) > 5
@@ -407,7 +408,7 @@ export const useGeneralInfo = () => {
 					text: errorExperienceRange(1, 5, '"от"'),
 				});
 			}
-			
+
 			if (
 				parseInt(formData.experience_to) < 1 ||
 				parseInt(formData.experience_to) > 10
@@ -417,7 +418,7 @@ export const useGeneralInfo = () => {
 					text: errorExperienceRange(1, 10, '"до"'),
 				});
 			}
-			
+
 			if (formData.experience_from !== null && formData.experience_to !== null) {
 				if (
 					String(formData.experience_from).trim() !== "" &&
@@ -460,7 +461,7 @@ export const useGeneralInfo = () => {
 			dispatch(updateVacancyKey({ key: "remote_is_available", data: dataToSend.remote_is_available }));
 			dispatch(updateVacancyKey({ key: "no_experience", data: dataToSend.no_experience }));
 		}
-		
+
 		return isValid;
 	};
 
@@ -477,11 +478,11 @@ export const useGeneralInfo = () => {
 		disabledCity,
 		disabledExperience,
 		isLoading,
-		
+
 		// Константы
 		workFormat: formatOptions,
 		workSchedule: scheduleOptions,
-		
+
 		// Методы
 		handleInputChange,
 		handleCheckboxChange,
@@ -489,11 +490,11 @@ export const useGeneralInfo = () => {
 		handleNext,
 		handleCancel,
 		getErrorClass,
-		
+
 		// Вспомогательные функции
 		formatSalary,
 		parseSalary,
-		
+
 		// Уведомления
 		setShowNotification,
 	};

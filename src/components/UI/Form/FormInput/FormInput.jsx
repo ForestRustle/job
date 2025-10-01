@@ -44,6 +44,11 @@ function FormInput({
 		}
 	};
 
+	useEffect(() => {
+		setInputValue(value ?? "");
+		if (isCleanedInput) setIsClean(Boolean(value));
+	}, [value, isCleanedInput]);
+
 	const handlePaste = (e) => {
 		e.preventDefault();
 		const pastedText = e.clipboardData.getData("text");

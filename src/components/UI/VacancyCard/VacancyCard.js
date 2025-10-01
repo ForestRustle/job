@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import styles from "./VacancyCard.module.scss";
 import { dateFormat } from "@/helpers/dateCreationFormated";
 import {
@@ -17,19 +17,16 @@ import { useRouter } from 'next/navigation';
 import { setFirstPageForm } from "@/store/pageSlice";
 import { setStep } from "@/store/progressSlice";
 import { removeFormState } from "@/utils/formStateStorage";
-import ModalModerationWarning from '@/components/modals/ModalModerationWarning/ModalModerationWarning';
+import { openWarningModal } from "@/store/formSlice";
 
 
-const VacancyCard = (props) => {
+const VacancyCard = ({item, setPublish, onCardSelect }) => {
   const dispatch = useDispatch();
   const router = useRouter();
-  const item = props.item;
   const isActive = Boolean(item.is_active === true);
   const isModerated = Boolean(item.is_moderated === true);
   const isArchieved = Boolean(item.is_archieved === true);
-  // Стэйт для открытия/закрытия карточки удаления вакансии
   const [isDelCard, setIsDelCard] = useState(false);
-  const [openWarningModal, setOpenWarningModal] = useState(false);
 
   const statusInfo = (item) => {
     let dateCreate = 0;
@@ -60,64 +57,18 @@ const VacancyCard = (props) => {
     if (item.experience_to >= 5) return "лет";
   };
 
-  const handleArhivate = async (item, e) => {
+  const handleToggleStatus = (item, e, publishValue) => {
     e.stopPropagation();
-    let id = item.id;
-    let data = {
-      position: item.position,
-      description: item.description,
-      qualification_requirements: item.qualification_requirements,
-      responsibilities: item.responsibilities,
-      address: item.address,
-      city: item.city,
-      conditions: item.conditions,
-      education_level: item.education_level,
-      experience_from: item.experience_from,
-      experience_to: item.experience_to,
-      publish: 0,
-      no_experience: item.no_experience,
-    };
-    
-    try {
-      await dispatch(patchVacancy({ id, data })).unwrap();
-      dispatch(setIsPatch());
-    } catch (error) {
-      console.error('Ошибка при архивации вакансии:', error);
+    if (onCardSelect) {
+      onCardSelect(item.id);
     }
+    if (setPublish) {
+      setPublish(publishValue);
+    }
+    dispatch(openWarningModal());
   };
 
-  const handleActivate = (e) => {
-    e.stopPropagation();
-    setOpenWarningModal(true);
-  };
-
-  // Функция для подтверждения активации вакансии
-  const handleConfirmActivate = async () => {
-    setOpenWarningModal(false);
-    
-    let data = {
-      publish: 1,
-      position: item.position,
-      description: item.description,
-      qualification_requirements: item.qualification_requirements,
-      responsibilities: item.responsibilities,
-      address: item.address,
-      city: item.city,
-      conditions: item.conditions,
-      education_level: item.education_level,
-      experience_from: item.experience_from,
-      experience_to: item.experience_to,
-      no_experience: item.no_experience,
-    };
-    let id = item.id;
-    
-    try {
-      await dispatch(patchVacancy({ id, data })).unwrap();
-      dispatch(setIsPatch());
-    } catch (error) {
-      console.error('Ошибка при активации вакансии:', error);
-    }
-  };
+ 
 
   const openDeleteModal = (e) => {
     e.stopPropagation();
@@ -156,14 +107,6 @@ const VacancyCard = (props) => {
 
   return (
     <>
-      {/* Модальное окно предупреждения о модерации */}
-      <ModalModerationWarning
-        open={openWarningModal}
-        handleClose={() => setOpenWarningModal(false)}
-        handleConfirm={handleConfirmActivate}
-        isArchived={isArchieved}
-      />
-      
       {isDelCard ? (
         <div className={styles.delCard}>
           <h2 className={styles.delCard__header}>Удалить вакансию</h2>
@@ -177,22 +120,18 @@ const VacancyCard = (props) => {
                 src="/images/card/trash.svg"
                 alt="delete"
               />
-              <p className={styles.delCard__footer__left__txt}>Удалить</p>
+              <p className={styles.delCard__footer__left__txt}>удалить</p>
             </div>
             <button
               className={styles.delCard__footer__right}
               onClick={() => closeDeleteModal()}
             >
-              Отмена
+              отмена
             </button>
           </div>
         </div>
       ) : (
-        // <Link
-        //   href={item.is_active ? linkHrefAccountVacancy : "#"}
-        //   className={styles.link}
-        // >
-          <div className={styles.card} onClick={(e) => hendlelink(item.id, e)}>
+        <div className={styles.card} onClick={(e) => hendlelink(item.id, e)}>
             <div className={styles.card__header}>
               <h2
                 className={`${styles.card__title} ${
@@ -207,7 +146,7 @@ const VacancyCard = (props) => {
                     src="/images/card/archive.svg"
                     alt="archive"
                     className={styles.card__options__icons__img}
-                    onClick={(e) => handleArhivate(item, e)}
+                    onClick={(e) => handleToggleStatus(item, e, 0)}
                   />
                 )}
 
@@ -216,7 +155,7 @@ const VacancyCard = (props) => {
                     src="/images/card/active.png"
                     alt="active"
                     className={styles.card__options__icons__img}
-                    onClick={(e) => handleActivate(e)}
+                    onClick={(e) => handleToggleStatus(item, e, 1)}
                   />
                 )}
 
@@ -301,8 +240,7 @@ const VacancyCard = (props) => {
               </p>
             </div>
           </div>
-        // </Link>
-      )}
+        )}
     </>
   );
 };

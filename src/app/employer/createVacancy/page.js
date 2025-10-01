@@ -5,13 +5,14 @@ import VacancyForm from '@/components/VacancyForm/VacancyForm';
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { EditVacancyProvider } from '@/contexts/EditVacancyContext';
-
-import { cleanForm } from '@/store/API/vacanciesSlice';
 import styles from './page.module.scss';
 import BackButton from '@/components/UI/BackButton/BackButton';
 import { linkHrefResumes } from '@/Links';
 import { setStep } from '@/store/progressSlice';
 import { setFirstPageForm } from '@/store/pageSlice';
+import ModalPublishVacancy from '@/components/modals/ModalPublish/ModalPublishVacancy';
+import { closePublishModal } from '@/store/formSlice';  
+import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 
 const CreateVacancyPage = () => {
   const dispatch = useDispatch();
@@ -22,10 +23,14 @@ const CreateVacancyPage = () => {
     (state) => state.form.openInfoVacancyFill
   );
 
+  const formResetVersion = useSelector((state) => state.vacancies.formResetVersion);
+  const { isMobile } = useResponsiveLayout();
+  // Проверяем, открыто ли любое из модальных окон
+  const isAnyModalOpen = openPublish || openInfoVacancy || openInfoVacancyFill;
+
+
   useEffect(() => {
     dispatch(setStep(0));
-    dispatch(cleanForm());
-    
     // Сброс состояний при размонтировании компонента
     return () => {
       dispatch(setFirstPageForm()); // Сбрасываем page в 0
@@ -34,12 +39,12 @@ const CreateVacancyPage = () => {
   }, [dispatch]);
 
   return (
-    <EditVacancyProvider>
+    <EditVacancyProvider key={`edit-${formResetVersion}`}>
       <main className={styles.main}>
         <nav className={styles.nav}>
           <Nav page="Создание вакансии" />
         </nav>
-        {!openPublish && !openInfoVacancy && !openInfoVacancyFill && (
+        {!isAnyModalOpen && (
           <div className={styles.back}>
             <BackButton
               nameLink={'Создание вакансии'}
@@ -52,13 +57,17 @@ const CreateVacancyPage = () => {
         <div className={styles.container}>
           <aside>
             <div className={styles.sidebarContainer}>
-              {!openPublish && !openInfoVacancy && !openInfoVacancyFill && (
-                <ProgressBarV />
-              )}
+              {(!isAnyModalOpen || !isMobile) && <ProgressBarV />}
             </div>
           </aside>
-          <VacancyForm />
+          <VacancyForm key={`form-${formResetVersion}`} />
         </div>
+        <ModalPublishVacancy
+          open={openPublish}
+          handleClose={() => {
+            dispatch(closePublishModal());
+          }}
+      />
       </main>
     </EditVacancyProvider>
   );

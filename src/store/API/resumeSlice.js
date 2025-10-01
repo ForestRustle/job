@@ -1264,7 +1264,7 @@ const resumeSlice = createSlice({
       portfolio: [
         {
           id: null, //integer
-          portfolio_description: '',
+          portfolio_description: null,
 
           portfolio_link: null,
           portfolio_file: null,
@@ -1355,7 +1355,7 @@ const resumeSlice = createSlice({
         }],
         portfolio: [{
           id: null,
-          portfolio_description: '',
+          portfolio_description: null,
           portfolio_link: null,
           portfolio_file: null,
           resume: null,
@@ -1468,7 +1468,7 @@ const resumeSlice = createSlice({
     addPortfolio(state) {
       state.resume.portfolio.push({
         id: null, //integer
-        portfolio_description: '',
+        portfolio_description: null,
 
         portfolio_link: null,
         portfolio_file: null,

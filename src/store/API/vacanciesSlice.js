@@ -3,67 +3,6 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { BASE_URL } from './path';
 import { validateTokenSecurity } from '@/auth/TokenSecurity';
 
-//!ниже правильная функция С учетом параметров
-// export const getVacanciesList = createAsyncThunk(
-//   'vacancy/getVacancyListForApplicant',
-//   async (params, thunkAPI) => {
-//     try {
-//       const query = new URLSearchParams(params).toString();
-//       const response = await fetch(`${BASE_URL}/vacancies/applicant/?${query}`, {
-//         headers: {
-//           'Content-Type': 'application/json',
-//           Authorization: `Bearer ${useCookie('access_token')}`,
-//         },
-//       });
-//       console.log('Response status:', response.status);
-
-//       if (!response.ok) {
-//         const errorText = await response.text();
-//         const errorObject = JSON.parse(errorText);
-//         console.log('Error response:', errorObject);
-//         return thunkAPI.rejectWithValue(errorObject);
-//       }
-
-//       const vacancyListForApplicant = await response.json();
-//       console.log(response, vacancyListForApplicant);
-//       return vacancyListForApplicant;
-//     } catch (error) {
-//       console.error('Get data error:', error);
-//       return thunkAPI.rejectWithValue({ message: error.message });
-//     }
-//   }
-// );
-//! get
-//!ниже неправильная функция БЕЗ учетом параметров
-// export const getVacanciesListForApplicant = createAsyncThunk(
-//   'vacancy/getVacancyListForApplicant',
-//   async (_, thunkAPI) => {
-//     try {
-//       const response = await fetch(`${BASE_URL}/vacancies/applicant/`, {
-//         headers: {
-//           'Content-Type': 'application/json',
-//           // Authorization: `Bearer ${useCookie('access_token')}`,
-//         },
-//       });
-//       
-
-//       if (!response.ok) {
-//         const errorText = await response.text();
-//         const errorObject = JSON.parse(errorText);
-//         
-//         return thunkAPI.rejectWithValue(errorObject);
-//       }
-
-//       const vacancyListForApplicant = await response.json();
-//       
-//       return vacancyListForApplicant;
-//     } catch (error) {
-//       console.error('Get data error:', error);
-//       return thunkAPI.rejectWithValue({ message: error.message });
-//     }
-//   }
-// );
-//!ниже правильная функция С учетом параметров
 export const getVacanciesListForApplicant = createAsyncThunk(
   'vacancy/getVacancyListForApplicant',
   async (params, thunkAPI) => {
@@ -100,17 +39,17 @@ export const getVacanciesListForApplicant = createAsyncThunk(
         },
       });
 
-      
+
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        
+
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const vacancyListForApplicant = await response.json();
-      
+
       return vacancyListForApplicant;
     } catch (error) {
       console.error('Get data error:', error);
@@ -125,7 +64,7 @@ export const getVacancyForApplicant = createAsyncThunk(
     if (!validateTokenSecurity()) {
       return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
     }
-    
+
 
     try {
       const response = await fetch(
@@ -139,17 +78,17 @@ export const getVacancyForApplicant = createAsyncThunk(
           },
         }
       );
-      
+
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        
+
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const vacancyForApplicant = await response.json();
-      
+
       setIsLoading(false);
       return vacancyForApplicant;
     } catch (error) {
@@ -173,17 +112,17 @@ export const getVacanciesListForEmployer = createAsyncThunk(
           Authorization: `Bearer ${useCookie('access_token')}`,
         },
       });
-      
+
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        
+
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const vacancyListForEmployer = await response.json();
-      
+
       return vacancyListForEmployer;
     } catch (error) {
       console.error('Get data error:', error);
@@ -208,17 +147,17 @@ export const getVacancyForEmployer = createAsyncThunk(
           },
         }
       );
-      
+
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        
+
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const vacancyForEmployer = await response.json();
-      
+
       return vacancyForEmployer;
     } catch (error) {
       console.error('Get data error:', error);
@@ -243,17 +182,17 @@ export const postVacancy = createAsyncThunk(
         },
         body: JSON.stringify(data),
       });
-      
+
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        
+
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const vacancyData = await response.json();
-      
+
       return vacancyData;
     } catch (error) {
       console.error('Get data error:', error);
@@ -281,17 +220,17 @@ export const postVacancyToApplicantFavorite = createAsyncThunk(
           // body: JSON.stringify(data),
         }
       );
-      
+
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        
+
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const favVacancy = await response.json();
-      
+
       return favVacancy;
     } catch (error) {
       console.error('Get data error:', error);
@@ -318,17 +257,17 @@ export const patchVacancy = createAsyncThunk(
         body: newData,
         id,
       });
-      
+
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        
+
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const vacancyData = await response.json();
-      
+
       return vacancyData;
     } catch (error) {
       console.error('Get data error:', error);
@@ -353,17 +292,17 @@ export const putVacancy = createAsyncThunk(
         },
         body: JSON.stringify(data),
       });
-      
+
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        
+
         return thunkAPI.rejectWithValue(errorObject);
       }
 
       const vacancyData = await response.json();
-      
+
       return vacancyData;
     } catch (error) {
       console.error('Get data error:', error);
@@ -388,16 +327,16 @@ export const deleteAllVacancies = createAsyncThunk(
           Authorization: `Bearer ${useCookie('access_token')}`,
         },
       });
-      
+
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        
+
         return thunkAPI.rejectWithValue(errorObject);
       }
 
-      
+
       return;
     } catch (error) {
       console.error('Get data error:', error);
@@ -457,16 +396,16 @@ export const deleteVacancy = createAsyncThunk(
           },
         }
       );
-      
+
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        
+
         return thunkAPI.rejectWithValue(errorObject);
       }
 
-      
+
       return;
     } catch (error) {
       console.error('Get data error:', error);
@@ -494,12 +433,12 @@ export const deleteVacancyFromApplicantFavorite = createAsyncThunk(
           },
         }
       );
-      
+
 
       if (!response.ok) {
         const errorText = await response.text();
         const errorObject = JSON.parse(errorText);
-        
+
         return thunkAPI.rejectWithValue(errorObject);
       }
 
@@ -542,41 +481,16 @@ const initialState = {
   vacanciesList: [],
   responseErrors: [],
   isLoading: true,
+  formResetVersion: 0,
 };
 
 const vacanciesSlice = createSlice({
   name: 'vacancies',
   initialState,
   reducers: {
-    cleanForm: (state, action) => {
-      if (state.vacancy.id !== null || state.vacancy.position !== null) {
-        state.vacancy = {
-          id: null,
-          language: [{ language: null, language_level: null }],
-          position: null,
-          description: null,
-          qualification_requirements: null,
-          responsibilities: null,
-          work_schedule: [],
-          work_format: [],
-          address: null,
-          city: null,
-          conditions: null,
-          education_level: null, //integer
-          experience_from: null, //integer
-          experience_to: null, //integer
-          is_active: true,
-          is_archieved: false,
-          salary_from: null, //integer
-          salary_to: null, //integer
-          remote_is_available: false,
-          no_experience: false,
-          created_at: null,
-          is_moderated: false,
-          is_favorited: false,
-          employer: { company_name: null, logo: null },
-        };
-      }
+    cleanForm: (state) => {
+      state.vacancy = JSON.parse(JSON.stringify(initialState.vacancy));
+      state.formResetVersion += 1;
     },
     updateVacancyKey: (state, action) => {
       const { key, data } = action.payload;
@@ -604,7 +518,7 @@ const vacanciesSlice = createSlice({
       state.vacancy.language = action.payload;
     },
     setIsLoading(state, action) {
-      state.vacancy.isLoading = action.payload;
+      state.isLoading = action.payload;
     },
     resetVacancy: (state) => {
       return initialState;
@@ -619,9 +533,9 @@ const vacanciesSlice = createSlice({
       state.responseErrors = [];
       state.isLoading = false;
       // Фильтруем вакансии: исключаем только те, где ВСЕ ТРИ статуса одновременно false
-      state.vacanciesList = action.payload.filter(vacancy => 
-        !(vacancy.is_active === false && 
-          vacancy.is_archieved === false && 
+      state.vacanciesList = action.payload.filter(vacancy =>
+        !(vacancy.is_active === false &&
+          vacancy.is_archieved === false &&
           vacancy.is_moderated === false)
       );
     });
@@ -629,7 +543,7 @@ const vacanciesSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      
+
     });
     builder.addCase(getVacancyForApplicant.pending, (state, action) => {
       state.isLoading = true;
@@ -643,7 +557,7 @@ const vacanciesSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      
+
     });
     builder.addCase(getVacanciesListForEmployer.pending, (state, action) => {
       state.isLoading = true;
@@ -652,9 +566,9 @@ const vacanciesSlice = createSlice({
       state.responseErrors = [];
       state.isLoading = false;
       // Фильтруем вакансии: исключаем только те, где ВСЕ ТРИ статуса одновременно false
-      state.vacanciesList = action.payload.filter(vacancy => 
-        !(vacancy.is_active === false && 
-          vacancy.is_archieved === false && 
+      state.vacanciesList = action.payload.filter(vacancy =>
+        !(vacancy.is_active === false &&
+          vacancy.is_archieved === false &&
           vacancy.is_moderated === false)
       );
     });
@@ -662,7 +576,7 @@ const vacanciesSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      
+
     });
     builder.addCase(getVacancyForEmployer.pending, (state, action) => {
       state.isLoading = true;
@@ -676,17 +590,17 @@ const vacanciesSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      
+
     });
     //! post
     builder.addCase(postVacancy.fulfilled, (state, action) => {
       state.responseErrors = [];
-      
+
     });
     builder.addCase(postVacancy.rejected, (state, action) => {
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
-      
+
     });
     builder.addCase(
       postVacancyToApplicantFavorite.fulfilled,
@@ -724,7 +638,7 @@ const vacanciesSlice = createSlice({
       state.responseErrors = [];
       state.isLoading = false;
       state.vacancy = action.payload;
-      
+
       // Обновляем вакансию в списке
       const index = state.vacanciesList.findIndex(vacancy => vacancy.id === action.payload.id);
       if (index !== -1) {
@@ -735,7 +649,7 @@ const vacanciesSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      
+
     });
     //! put
     builder.addCase(putVacancy.pending, (state, action) => {
@@ -750,7 +664,7 @@ const vacanciesSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      
+
     });
     //!Delete 
     builder.addCase(deleteAllVacancies.pending, (state, action) => {
@@ -765,16 +679,16 @@ const vacanciesSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      
+
     });
 
     builder.addCase(deleteAllArchivedVacancies.pending, (state, action) => {
-       state.isLoading = true;
+      state.isLoading = true;
     });
     builder.addCase(deleteAllArchivedVacancies.fulfilled, (state, action) => {
       state.responseErrors = [];
       state.isLoading = false;
-      
+
       // Удаляем все архивированные вакансии из списка
       state.vacanciesList = state.vacanciesList.filter(vacancy => !vacancy.is_archieved);
     });
@@ -792,7 +706,7 @@ const vacanciesSlice = createSlice({
       state.responseErrors = [];
       state.isLoading = false;
       state.vacancy = action.payload;
-      
+
       // Удаляем вакансию из списка
       const deletedVacancyId = action.meta.arg; // ID удаленной вакансии
       state.vacanciesList = state.vacanciesList.filter(vacancy => vacancy.id !== deletedVacancyId);
@@ -801,7 +715,7 @@ const vacanciesSlice = createSlice({
       state.responseErrors = [];
       state.responseErrors.push(action.payload);
       state.isLoading = false;
-      
+
     });
     builder.addCase(
       deleteVacancyFromApplicantFavorite.pending,
@@ -832,7 +746,7 @@ const vacanciesSlice = createSlice({
       deleteVacancyFromApplicantFavorite.rejected,
       (state, action) => {
         state.isLoading = false;
-        
+
       }
     );
   },

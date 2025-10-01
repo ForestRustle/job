@@ -1,5 +1,4 @@
 'use client';
-import { useEffect } from 'react';
 import styles from './ModalModerationWarning.module.scss';
 import usePreventScroll from '@/hooks/usePreventScroll';
 
@@ -14,12 +13,25 @@ const ModalModerationWarning = ({ open, handleClose, handleConfirm, isArchived =
         <h2 className={styles.modal_title}>Предупреждение</h2>
         <div className={styles.modal_content}>
           <p className={styles.modal_content_text}>
-            {isArchived 
-              ? changed 
-                ? "После внесения изменений вакансия будет восстановлена из архива и отправлена на модерацию. Продолжить?"
-                : "Вакансия будет восстановлена из архива и отправлена на модерацию. Продолжить?"
-              : "После внесения изменений вакансия будет снята с публикации и отправлена на модерацию.  Продолжить?"
-            }
+            {(() => {
+              const ACTIONS = {
+                ARCHIVE: "восстановлена из архива",
+                PUBLISH: "снята с публикации"
+              };
+              const SUFFIXES = {
+                ARCHIVE: "и отправлена в архив",
+                PUBLISH: "и отправлена на модерацию"
+              };
+              const PREFIXES = {
+                CHANGED: "После внесения изменений вакансия будет",
+                DEFAULT: "Вакансия будет"
+              };
+              
+              const action = isArchived ? ACTIONS.ARCHIVE : ACTIONS.PUBLISH;
+              const suffix = isArchived ? SUFFIXES.PUBLISH :changed ? SUFFIXES.PUBLISH : SUFFIXES.ARCHIVE;
+              const prefix = changed ? PREFIXES.CHANGED : PREFIXES.DEFAULT;
+              return `${prefix} ${action} ${suffix}. Продолжить?`;
+            })()}
           </p>
         </div>
         <div className={styles.modal_actions}>

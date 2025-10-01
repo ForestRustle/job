@@ -11,9 +11,10 @@ import { setPage } from '@/store/pageSlice';
 import { setStep } from '@/store/progressSlice';
 import { getVacancyForEmployer } from '@/store/API/vacanciesSlice';
 import ModalModerationWarning from '@/components/modals/ModalModerationWarning/ModalModerationWarning';
-import ModalPublishVacancy from '@/components/modals/ModalPublish/ModalPublishVacancy';
 import { useEditVacancy } from '@/contexts/EditVacancyContext';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
+import ModalPublishVacancy from '@/components/modals/ModalPublish/ModalPublishVacancy';
+import { closeWarningModal, closePublishModal } from '@/store/formSlice';
 
 
 import styles from '@/app/employer/account/vacancy/edit/page.module.scss';
@@ -23,13 +24,10 @@ import LoadingSpinner from '@/components/UI/LoadingSpinner/LoadingSpinner';
 const EditVacancyContent = () => {
   const dispatch = useDispatch();
   const openPublish = useSelector((state) => state.form.openPublish);
+  const openWarningModal = useSelector((state) => state.form.openWarningModal);
   const isLoading = useSelector((state) => state.vacancies.isLoading);
   const vacancyData = useSelector((state) => state.vacancies.vacancy);
   const { 
-    openWarningModal, 
-    setOpenWarningModal, 
-    openPublishSuccessModal, 
-    setOpenPublishSuccessModal, 
     additionalInfo,
   } = useEditVacancy();
   const { handleConfirmPublish } = additionalInfo;
@@ -38,7 +36,7 @@ const EditVacancyContent = () => {
   const { isMobile } = useResponsiveLayout();
   
   // Проверяем, открыто ли любое из модальных окон
-  const isAnyModalOpen = openWarningModal || openPublishSuccessModal;
+  const isAnyModalOpen = openPublish || openWarningModal;
   
   // Проверяем, является ли вакансия архивной
   const isArchived = vacancyData.is_archieved;
@@ -74,7 +72,7 @@ const EditVacancyContent = () => {
           </nav>
           <div className={styles.container}>
             <div className={styles.back}>
-              {!openPublish && !isAnyModalOpen && (
+              {!isAnyModalOpen && (
                 <BackButton
                   nameLink={'Редактирование вакансии'}
                   linkToBack={linkHrefEmployerAccount}
@@ -84,28 +82,28 @@ const EditVacancyContent = () => {
             </div>
             <aside>
               <div className={styles.sidebarContainer}>
-                {!openPublish && !isAnyModalOpen && <ProgressBarV />}
+                {(!isAnyModalOpen || !isMobile ) && <ProgressBarV />}
               </div>
             </aside>
             {isLoading ? <LoadingSpinner /> : <VacancyForm />}
           </div>
         </>
       )}
-     
-       {/* Модальное окно предупреждения о модерации */}
-       <ModalModerationWarning
-        open={openWarningModal}
-        handleClose={() => setOpenWarningModal(false)}
-        handleConfirm={handleConfirmPublish}
-        isArchived={isArchived}
-        changed={true}
-      />
-      
-      {/* Модальное окно успешной публикации вакансии */}
-      <ModalPublishVacancy
-        open={openPublishSuccessModal}
-        handleClose={() => setOpenPublishSuccessModal(false)}
-      />
+
+        <ModalPublishVacancy
+          open={openPublish}
+          handleClose={(e) => {
+            dispatch(closePublishModal());
+          }}
+        />
+        {/* Модальное окно предупреждения о модерации */}
+        <ModalModerationWarning
+          open={openWarningModal}
+          handleClose={() => dispatch(closeWarningModal())}
+          handleConfirm={handleConfirmPublish}
+          isArchived={isArchived}
+          changed={true}
+        />
     </main>
   );
 };

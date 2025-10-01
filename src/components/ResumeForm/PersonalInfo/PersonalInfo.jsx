@@ -12,22 +12,18 @@ import {
   useDivideIntoParagraphs,
 } from '@/hooks/useDivideIntoParagraphs';
 import { normalizeText } from '@/helpers/normalizeText';
+import { openPublishModal } from '@/store/formSlice';
 
 const PersonalInfo = () => {
   const dispatch = useDispatch();
 
   const resumeStoreData = useSelector((state) => state.resume.resume);
-
-
-
   const [formData, setFormData] = useState({
     id: resumeStoreData.id || null,
     about_self: useDivideIntoInputText(resumeStoreData.about_self) || '',
   });
 
   const [errors, setErrors] = useState([]);
-
-
   // Инициализация XSS защиты
   useEffect(() => {
     const initProtection = async () => {
@@ -67,10 +63,10 @@ const PersonalInfo = () => {
       });
     }
 
-    if (value.length > 1000) {
+    if (value.length > 3000) {
       newErrors.push({
         id: 'about',
-        text: errorMaxSymbols(1000),
+        text: errorMaxSymbols(3000),
       });
     }
 
@@ -107,6 +103,8 @@ const PersonalInfo = () => {
           setIsSubmitting(false);
           return false;
         }
+        dispatch(openPublishModal());
+
       } catch {
         setRequestError(true);
         setIsSubmitting(false);
