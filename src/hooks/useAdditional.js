@@ -25,9 +25,9 @@ export const useAdditional = (publish, setPublish) => {
   const levels = ['Среднее', 'Среднее специальное', 'Высшее', 'Не требуется'];
 
   // Состояния
-  const [isRadioSelected, setRadioSelected] = useState(false);
   const [errRadio, setErrRadio] = useState(false);
   const [langErrors, setLangErrors] = useState({});
+  const [isDeleteLanguageSelected, setIsDeleteLanguageSelected] = useState(false);
   const [formData, setFormData] = useState({
     id: vacancyData.id || null,
     language: vacancyData.language,
@@ -35,22 +35,19 @@ export const useAdditional = (publish, setPublish) => {
   });
 
   // Эффекты
+  // Синхронизация локального состояния с Redux
   useEffect(() => {
-    setFormData((formData) => ({
-      ...formData,
+    setFormData({
+      id: vacancyData.id || null,
       language: vacancyData.language,
-    }));
-  }, [vacancyData.language]);
+      education_level: vacancyData.education_level ?? null,
+    });
+  }, [vacancyData.id, vacancyData.language, vacancyData.education_level]);
 
   useEffect(() => {
     saveFormState(currentPage, currentStep);
   }, [currentPage, currentStep]);
 
-  useEffect(() => {
-    if (Boolean(formData.education_level)) {
-      setRadioSelected(true);
-    }
-  }, [formData.education_level]);
 
   // Вспомогательные функции
   const isFilled = (v) => v !== null && v !== undefined && v !== '';
@@ -227,8 +224,9 @@ export const useAdditional = (publish, setPublish) => {
     levels,
     langErrors,
     errRadio,
-    isRadioSelected,
     openWarningModal,
+    isDeleteLanguageSelected,
+    setIsDeleteLanguageSelected,
     // Методы
     handleRadioChange,
     clearLangError,
