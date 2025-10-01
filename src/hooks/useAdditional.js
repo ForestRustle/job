@@ -38,11 +38,12 @@ export const useAdditional = (publish, setPublish) => {
   // Синхронизация локального состояния с Redux
   useEffect(() => {
     setFormData((formData) => ({
-      id: vacancyData?.id ? vacancyData.id : null,
-      language: vacancyData?.language ? vacancyData.language : [],
-      education_level: vacancyData?.education_level ? vacancyData.education_level : null,
+      ...formData,
+      id: vacancyData?.id ?? null,
+      language: vacancyData?.language ?? [],
+      education_level: vacancyData?.education_level ?? null,
     }));
-  }, [vacancyData?.id, vacancyData?.language, vacancyData?.education_level]);
+  }, [vacancyData]);
 
 
   useEffect(() => {
@@ -76,7 +77,6 @@ export const useAdditional = (publish, setPublish) => {
       ...prevFormData,
       education_level: updatedValue,
     }));
-    setRadioSelected(true);
   };
 
   const clearLangError = (index, key) => {
