@@ -41,26 +41,12 @@ function FormLanguages({ langErrors = {}, clearLangError }) {
   ];
 
   const removeLanguage = (index) => {
-    if (languagesStore.length > 1) {
       clearLangError && clearLangError(index, 'language');
       clearLangError && clearLangError(index, 'level');
       dispatch(deleteLanguage(index));
-    }
   };
 
-  const handleResetLanguage = (event) => {
-    const isChecked = event.target.checked;
-    
-    // Вызываем resetLanguage только при установке галочки (переходе с false на true)
-    if (isChecked && !isDeleteLanguageSelected) {
-      dispatch(resetLanguage());
-    }
-    
-    setIsDeleteLanguageSelected(isChecked);
-  };
-
-  const shouldShowDeleteCheckbox = languagesStore.length === 1 && 
-    (languagesStore[0]?.language && languagesStore[0]?.language_level || isDeleteLanguageSelected);
+  
 
   return (
     <div className={styles.container}>
@@ -115,24 +101,6 @@ function FormLanguages({ langErrors = {}, clearLangError }) {
                   }}
                 />
               </div>
-              {
-                shouldShowDeleteCheckbox && (
-                  <div className={styles.deleteBox}>
-                    <div className={styles.line}></div>
-                    <FormCheckbox 
-                    className={styles.deletebtn} 
-                    onChange={handleResetLanguage}
-                     array={['Удалить язык']} 
-                     nameCheckbox="deleteLanguage" 
-                     id="deleteLanguage"
-                     disabled={false}
-                     selectedValues={isDeleteLanguageSelected ? ['Удалить язык'] : []}
-                     />
-                  </div>
-                )
-              }
-
-              {languagesStore.length > 1 && (
                 <div className={styles.deleteBox}>
                   <div className={styles.line}></div>
                   <button
@@ -148,7 +116,7 @@ function FormLanguages({ langErrors = {}, clearLangError }) {
                   </button>
                   <div className={styles.line}></div>
                 </div>
-              )}
+              
             </div>
           </div>
         ))}
