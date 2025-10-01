@@ -16,8 +16,8 @@ export const useAdditional = (publish, setPublish) => {
   const dispatch = useDispatch();
   const pathname = usePathname();
   // Селекторы
-  const userData = useSelector((state) => state.accountUser.employer);
-  const vacancyData = useSelector((state) => state.vacancies.vacancy);
+  const userData = useSelector((state) => state.accountUser?.employer ?? {});
+  const vacancyData = useSelector((state) => state.vacancies?.vacancy ?? {});
   const currentPage = useSelector((state) => state.page);
   const currentStep = useSelector((state) => state.progress.currentStep);
 
@@ -29,20 +29,21 @@ export const useAdditional = (publish, setPublish) => {
   const [langErrors, setLangErrors] = useState({});
   const [isDeleteLanguageSelected, setIsDeleteLanguageSelected] = useState(false);
   const [formData, setFormData] = useState({
-    id: vacancyData.id || null,
-    language: vacancyData.language,
-    education_level: vacancyData.education_level || null,
+    id: vacancyData?.id ?? null,
+    language: vacancyData?.language ? vacancyData.language : [],
+    education_level: vacancyData?.education_level ?? null,
   });
 
   // Эффекты
   // Синхронизация локального состояния с Redux
   useEffect(() => {
-    setFormData({
-      id: vacancyData.id || null,
-      language: vacancyData.language,
-      education_level: vacancyData.education_level ?? null,
-    });
-  }, [vacancyData.id, vacancyData.language, vacancyData.education_level]);
+    setFormData((formData) => ({
+      id: vacancyData?.id ? vacancyData.id : null,
+      language: vacancyData?.language ? vacancyData.language : [],
+      education_level: vacancyData?.education_level ? vacancyData.education_level : null,
+    }));
+  }, [vacancyData?.id, vacancyData?.language, vacancyData?.education_level]);
+
 
   useEffect(() => {
     saveFormState(currentPage, currentStep);
@@ -135,7 +136,7 @@ export const useAdditional = (publish, setPublish) => {
     }
 
     setErrRadio(false);
-    
+
     // Обновляем данные в Redux
     dispatch(updateVacancyKey({ key: 'education_level', data: formData.education_level }));
     dispatch(updateVacancyKey({ key: 'language', data: formData.language }));
@@ -178,7 +179,7 @@ export const useAdditional = (publish, setPublish) => {
       } else {
         result = await dispatch(postVacancy(postData)).unwrap();
       }
-      
+
       return true;
     } catch (error) {
       console.error('Ошибка при публикации вакансии:', error);
@@ -191,7 +192,7 @@ export const useAdditional = (publish, setPublish) => {
       // Если создаем новую вакансию, сразу публикуем
       const success = await publishVacancy();
       if (success) {
-          dispatch(openPublishModal());
+        dispatch(openPublishModal());
       }
     } else {
       dispatch(openWarningModal());
@@ -202,7 +203,7 @@ export const useAdditional = (publish, setPublish) => {
   const handleConfirmPublish = async () => {
     dispatch(closeWarningModal());
     const success = await publishVacancy();
-    if (success) {  
+    if (success) {
       dispatch(openPublishModal());
     }
   };
@@ -210,7 +211,7 @@ export const useAdditional = (publish, setPublish) => {
   const handleSaveToArchive = async () => {
     // Устанавливаем publish в 0 для сохранения в архив
     setPublish(0);
-    
+
     // Передаем значение 0 напрямую в publishVacancy
     const success = await publishVacancy(0);
     if (success) {
