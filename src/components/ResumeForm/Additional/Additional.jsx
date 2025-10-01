@@ -1,5 +1,5 @@
 'use client';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import FormButton from '@/components/UI/Form/FormButton/FormButton';
 import FormInput from '@/components/UI/Form/FormInput/FormInput';
 import FormSelect from '@/components/UI/Form/FormSelect/FormSelect';
@@ -46,6 +46,7 @@ import { normalizeText } from '@/helpers/normalizeText';
 const Additional = () => {
   const dispatch = useDispatch();
   const resumeStoreData = useSelector((state) => state.resume.resume);
+  const isClearedLanguageErrors = useRef(false);
 
   // const resumeStoreData = useSelector((state) => state.resumeStoreData);
 
@@ -61,6 +62,37 @@ const Additional = () => {
     'image/png',
   ];
   const birthYear = new Date(birthDate).getFullYear();
+  const clearAllLanguageErrors = (prev) => {
+    const errors = { ...prev };
+    Object.keys(errors).forEach((k) => {
+      if (/^language(?:_level)?-/.test(k)) {
+        delete errors[k];
+      }
+    });
+    return errors;
+  };
+
+  const validateLanguages = (languages) => {
+    const languageErrors = {};
+    languages.forEach((language, index) => {
+      const hasLanguage = !!language.language;
+      const hasLevel = !!language.language_level;
+      if (!hasLanguage && !hasLevel) {
+        const errorMessage = 'Пожалуйста, выберите язык и уровень';
+        languageErrors[`language-${index}`] = errorMessage;
+        languageErrors[`language_level-${index}`] = errorMessage;
+        return;
+      }
+      if (hasLevel && !hasLanguage) {
+        languageErrors[`language-${index}`] = 'Пожалуйста, выберите язык';
+      }
+      if (hasLanguage && !hasLevel) {
+        languageErrors[`language_level-${index}`] =
+          'Пожалуйста, выберите уровень языка';
+      }
+    });
+    return languageErrors;
+  }
 
   // Инициализация XSS защиты
   useEffect(() => {
@@ -69,6 +101,17 @@ const Additional = () => {
     };
     initProtection();
   }, []);
+
+  useEffect(() => {
+    if (!isClearedLanguageErrors.current) return;
+    isClearedLanguageErrors.current = false;
+    setErrors((prevErrors) => {
+      const clearedErrors = clearAllLanguageErrors(prevErrors);
+      const newLanguageErrors = validateLanguages(resumeStoreData.language);
+      return { ...clearedErrors, ...newLanguageErrors };
+    })
+
+  }, [resumeStoreData.language, isClearedLanguageErrors]);
 
   const validateForm = () => {
     // Очищаем ошибки перед валидацией
@@ -79,11 +122,20 @@ const Additional = () => {
 
     // Валидация языков
     resumeStoreData.language.forEach((language, index) => {
-      if (language.language_level && !language.language) {
+      const hasLanguage = !!language.language;
+      const hasLevel = !!language.language_level;
+      if (!hasLanguage && !hasLevel) {
+        const errorMessage = 'Пожалуйста, выберите язык и уровень';
+        newErrors[`language-${index}`] = errorMessage;
+        newErrors[`language_level-${index}`] = errorMessage;
+        isValid = false;
+        return;
+      }
+      if (hasLevel && !hasLanguage) {
         newErrors[`language-${index}`] = 'Пожалуйста, выберите язык';
         isValid = false;
       }
-      if (language.language && !language.language_level) {
+      if (hasLanguage && !hasLevel) {
         newErrors[`language_level-${index}`] =
           'Пожалуйста, выберите уровень языка';
         isValid = false;
@@ -223,6 +275,8 @@ const Additional = () => {
   };
 
   const handleDeleteLanguage = (index, id) => {
+    setErrors((prevErrors) => clearAllLanguageErrors(prevErrors));
+    isClearedLanguageErrors.current = true;
     if (resumeStoreData.language.length > 1) {
       dispatch(deleteLanguage(index));
       if (id) {
