@@ -105,7 +105,13 @@
 				line-height: 16.8px;
 			}
 
+		.vacancy_info {
+			display: flex;
+			max-width: 376px;
+		}
+
 			input[type='radio'] {
+				accent-color: $colorInputBorderActive;
 				margin-right: 10px;
 			}
 			a {
@@ -113,7 +119,6 @@
 				all: unset;
 				margin-left: auto;
 				color: $colorTextChangeInfo;
-				padding: 5px 10px 5px 24px;
 				cursor: pointer;
 				font-family: $font;
 				font-size: 16px;

@@ -17,16 +17,16 @@ const FirstEmployerModal = ({
 }) => {
 	const dispatch = useDispatch();
 	const { vacanciesList, isLoading } = useSelector((state) => state.vacancies);
-	
+
 	// Фильтруем только активные вакансии
 	const activeVacancies = filterByActiveStatus(vacanciesList || [], true);
-	
+
 	usePreventScroll(true);
 
 	useEffect(() => {
 		dispatch(getVacanciesListForEmployer());
 	}, [dispatch]);
-	
+
 	// Функция для форматирования числа с пробелами
 	const formatSalary = (value) => {
 		if (value === null || value === undefined) return null;
@@ -38,13 +38,13 @@ const FirstEmployerModal = ({
 		setSelectedVacancy(id);
 		dispatch(setIdVacancyForReaction(id));
 	};
-	
+
 	const handleClose = () => {
 		setSelectedVacancy(null);
 		dispatch(setIdVacancyForReaction(null));
 		onClose();
 	};
-	
+
 	const isMobile = window.innerWidth <= 580;
 
 	// Показываем загрузку пока данные загружаются
@@ -76,17 +76,19 @@ const FirstEmployerModal = ({
 						<ul>
 							{activeVacancies.map((vacancy) => (
 								<li key={vacancy.id}>
-									<input
-										type='radio'
-										name='vacancy'
-										value={vacancy.id}
-										checked={selectedVacancy === vacancy.id}
-										onChange={() => handleChange(vacancy.id)}
-									/>
-									{vacancy.position}, {vacancy.city || 'Город не указан'},
-									{vacancy.salary_from && vacancy.salary_to
-										? ` ${formatSalary(vacancy.salary_from)} - ${formatSalary(vacancy.salary_to)} ₽`
-										: ' Зарплата не указана'}
+									<div className={styles.vacancy_info}>
+										<input
+											type='radio'
+											name='vacancy'
+											value={vacancy.id}
+											checked={selectedVacancy === vacancy.id}
+											onChange={() => handleChange(vacancy.id)}
+										/>
+										{vacancy.position}, {vacancy.city || 'Город не указан'},
+										{vacancy.salary_from && vacancy.salary_to
+											? ` ${formatSalary(vacancy.salary_from)} - ${formatSalary(vacancy.salary_to)} ₽`
+											: ' Зарплата не указана'}</div>
+
 									<Link
 										href={`${linkHrefAccountVacancy}?vacancyId=${vacancy.id}`}
 									>
