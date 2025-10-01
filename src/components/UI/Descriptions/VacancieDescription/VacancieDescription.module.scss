@@ -309,7 +309,6 @@
     .card__description__info {
       width: 100%;
       max-width: 646px;
-      height: 216px;
       height: fit-content;
       @include font(18px, $colorText, 400);
       line-height: 25.2px;
@@ -392,7 +391,6 @@
           width: 100%;
           max-width: 320px;
           height: fit-content;
-          // height: 52px;
           display: flex;
           @include flex(column, flex-start, center);
           gap: 8px;
@@ -412,7 +410,6 @@
 
             width: 100%;
             max-width: 320px;
-            // height: 22px;
             height: fit-content;
             display: flex;
             @include flex(row, flex-start, center);
@@ -421,15 +418,14 @@
           .smallBox__content__str__title {
             width: 100%;
             max-width: 144px;
-            // height: 22px;
-            height: fit-content;
+            height: 25px;
             @include font(16px, $colorTextUnactive, 400);
             line-height: 22.4px;
             text-align: left;
             @include _screenMobile {
               width: 100%;
               max-width: 83px;
-              height: 20px;
+              height: 22px;
               @include font(14px, $colorTextUnactive, 400);
               line-height: 19.6px;
             }
