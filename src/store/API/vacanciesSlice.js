@@ -523,6 +523,9 @@ const vacanciesSlice = createSlice({
     resetVacancy: (state) => {
       return initialState;
     },
+    resetLanguage(state) {
+      state.vacancy.language = initialState.vacancy.language;
+    },
   },
   extraReducers: (builder) => {
     //!get
@@ -762,6 +765,7 @@ export const {
   setIsLoading,
   cleanForm,
   resetVacancy,
+  resetLanguage,
 } = vacanciesSlice.actions;
 
 export default vacanciesSlice.reducer;

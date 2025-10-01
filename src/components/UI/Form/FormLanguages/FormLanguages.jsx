@@ -3,13 +3,17 @@ import {
   addLanguage,
   deleteLanguage,
   updateLanguage,
+  resetLanguage,
 } from '@/store/API/vacanciesSlice';
 import styles from './FormLanguages.module.scss';
 import { useDispatch, useSelector } from 'react-redux';
+import { useState } from 'react';
 import FormSelect from '../FormSelect/FormSelect';
+import FormCheckbox from '../FormCheckbox/FormCheckbox';
 
 function FormLanguages({ langErrors = {}, clearLangError }) {
   const dispatch = useDispatch();
+  const [isDeleteLanguageSelected, setIsDeleteLanguageSelected] = useState(false);
   const languagesStore = useSelector(
     (state) => state.vacancies.vacancy.language
   );
@@ -44,6 +48,20 @@ function FormLanguages({ langErrors = {}, clearLangError }) {
     }
   };
 
+  const handleResetLanguage = (event) => {
+    const isChecked = event.target.checked;
+    
+    // Вызываем resetLanguage только при установке галочки (переходе с false на true)
+    if (isChecked && !isDeleteLanguageSelected) {
+      dispatch(resetLanguage());
+    }
+    
+    setIsDeleteLanguageSelected(isChecked);
+  };
+
+  const shouldShowDeleteCheckbox = languagesStore.length === 1 && 
+    (languagesStore[0]?.language && languagesStore[0]?.language_level || isDeleteLanguageSelected);
+
   return (
     <div className={styles.container}>
       <div className={styles.languageWrap}>
@@ -66,6 +84,7 @@ function FormLanguages({ langErrors = {}, clearLangError }) {
                   name={`language-${index}`}
                   value={language.language}
                   isNumber={true}
+                  disabled={isDeleteLanguageSelected}
                   aria-invalid={langErrors[index] && langErrors[index].language ? true : undefined}
                   onChange={(selectedValue) => {
                     dispatch(updateLanguage({
@@ -84,6 +103,7 @@ function FormLanguages({ langErrors = {}, clearLangError }) {
                   name={`level-${index}`}
                   value={language.language_level}
                   isNumber={true}
+                  disabled={isDeleteLanguageSelected}
                   aria-invalid={langErrors[index] && langErrors[index].level ? true : undefined}
                   onChange={(selectedValue) => {
                     dispatch(updateLanguage({
@@ -95,6 +115,22 @@ function FormLanguages({ langErrors = {}, clearLangError }) {
                   }}
                 />
               </div>
+              {
+                shouldShowDeleteCheckbox && (
+                  <div className={styles.deleteBox}>
+                    <div className={styles.line}></div>
+                    <FormCheckbox 
+                    className={styles.deletebtn} 
+                    onChange={handleResetLanguage}
+                     array={['Удалить язык']} 
+                     nameCheckbox="deleteLanguage" 
+                     id="deleteLanguage"
+                     disabled={false}
+                     selectedValues={isDeleteLanguageSelected ? ['Удалить язык'] : []}
+                     />
+                  </div>
+                )
+              }
 
               {languagesStore.length > 1 && (
                 <div className={styles.deleteBox}>
