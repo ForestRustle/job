@@ -3,34 +3,12 @@ import styles from "./FilterExperience.module.scss";
 import FormInput from "@/components/UI/Form/FormInput/FormInput";
 import FormCheckbox from "@/components/UI/Form/FormCheckbox/FormCheckbox";
 import { useState, useEffect } from "react";
-import { useSelector, useDispatch } from "react-redux";
 import ErrorMessage from "@/components/UI/ErrorMessage/ErrorMessage";
 import {
-	regexEmail,
-	regexText,
-	regexNameSurname,
-	regexCity,
-	regexPhone,
 	regexSalary,
-	regexProfessionEducationWork,
 } from "@/regex";
 import {
-	errorEmpty,
 	errorExperienceRange,
-	errorFileFormat,
-	errorFileSize,
-	errorPhoneFormat,
-	errorEmailFormat,
-	errorMaxSalary,
-	errorMaxSymbols,
-	errorUserAge,
-	errorMinSymbols,
-	errorEndYear,
-	errorChoice,
-	errorEducationLevel,
-	errorUrlFormat,
-	// errorTaxNumberFormat,
-	errorInnFormat,
 	errorDifference,
 	errorSymbol,
 } from "@/error";
@@ -46,12 +24,7 @@ const FilterExperience = ({ currentExperience, onSelect }) => {
 		experience_to: currentExperience.experience_to || "",
 		no_experience: currentExperience.no_experience || false,
 	});
-	// const [formData, setFormData] = useState({
-	//   experience_from: '',
-	//   experience_to: '',
-	//   no_experience: [],
-	// });
-
+	
 	const [disabledExperience, setDisabledExperience] = useState(
 		currentExperience.no_experience
 	);
@@ -77,7 +50,7 @@ const FilterExperience = ({ currentExperience, onSelect }) => {
 			const currentValues = Array.isArray(prevFormData[name])
 				? prevFormData[name]
 				: [];
-			const updatedValues = currentValues.includes(value)
+			currentValues.includes(value)
 				? currentValues.filter((item) => item !== value)
 				: [...currentValues, value];
 
