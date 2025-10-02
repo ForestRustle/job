@@ -3,6 +3,8 @@ import styles from "./FilterExperience.module.scss";
 import FormInput from "@/components/UI/Form/FormInput/FormInput";
 import FormCheckbox from "@/components/UI/Form/FormCheckbox/FormCheckbox";
 import { useState, useEffect } from "react";
+import { useDispatch } from "react-redux";
+import { setSearchDisabled } from "@/store/filterSlice";
 import ErrorMessage from "@/components/UI/ErrorMessage/ErrorMessage";
 import {
 	regexSalary,
@@ -14,6 +16,7 @@ import {
 } from "@/error";
 
 const FilterExperience = ({ currentExperience, onSelect }) => {
+    const dispatch = useDispatch();
 	const [errors, setErrors] = useState([]);
 	const [checkboxValue, setCheckboxValue] = useState({
 		no_experience:
@@ -168,6 +171,8 @@ const FilterExperience = ({ currentExperience, onSelect }) => {
 		}
 
 		setErrors(newErrors);
+		// если есть ошибки по опыту, дизейблим поиск
+		dispatch(setSearchDisabled(newErrors.length > 0));
 
 		return newErrors.length === 0;
 	};
