@@ -17,26 +17,13 @@ import Link from 'next/link';
 import { linkHrefResumesFilter, linkHrefVacanciesFilter } from '@/Links';
 import { getVacanciesListForApplicant } from '@/store/API/vacanciesSlice';
 import { getResumeList, resetResume } from '@/store/API/resumeSlice';
-import { useRouter, usePathname } from 'next/navigation';
-//  - props
+import { useRouter } from 'next/navigation';
 const Filter = ({ isBig, forResume, forVacancy }) => {
-  const pathname = usePathname();
-  // const forResume =
-  //   pathname.includes('resumes') || pathname.includes('employer');
-  // const forVacancy =
-  //   pathname.includes('vacancies') ||
-  //   pathname.includes('applicant') ||
-  //   pathname.includes('aboutCompany');
-  // const pathname = usePathname();
-  // const [forVacancy, setForVacancy] = useState(true);
-  // const [forResume, setForResume] = useState(false);
-  // useEffect(() => {
-  //   pathname.includes('vacancies') ? setForVacancy(true) : setForVacancy(false);
-  //   pathname.includes('resumes') ? setForResume(true) : setForResume(false);
-  // }, [pathname]);
+  
   const dispatch = useDispatch();
   const router = useRouter();
   const filterData = useSelector((state) => state.filter.filterParams);
+  const isSearchDisabled = useSelector((state) => state.filter.isSearchDisabled);
   const filterRef = useRef(null);
   const [activeForm, setActiveForm] = useState(false);
   const [activeInput, setActiveInput] = useState({
@@ -211,7 +198,6 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
       schedule: schedule,
     }));
 
-    // setActiveWindow((prev) => ({ ...prev, third: false }));
   };
   const handleExperienceSelect = (experience) => {
     setFilterDataForResume((prev) => ({
@@ -219,7 +205,6 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
       experience: experience,
     }));
 
-    // setActiveWindow((prev) => ({ ...prev, third: false }));
   };
   useEffect(() => {
     dispatch(
@@ -472,8 +457,14 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
           </form>
           <Link
             href={forVacancy ? linkHrefVacanciesFilter : linkHrefResumesFilter}
-            className={`${styles.filter__search}`}
-            onClick={handleSubmit}
+            className={`${styles.filter__search} ${isSearchDisabled ? styles.filter__search.disabled : ''}`}
+            onClick={(e) => {
+              if (isSearchDisabled) {
+                e.preventDefault();
+                return;
+              }
+              handleSubmit(e);
+            }}
           >
             <img
               className={styles.filter__img}
@@ -539,16 +530,7 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
                 type="text"
                 className={styles.filter__input}
                 placeholder="Выберите"
-                // value={
-                //   forVacancy
-                //     ? filterDataForVacancy.schedule
-                //     : // : filterDataForResume.experience
-                //       showExperience(
-                //         filterDataForResume.experience.experience_from,
-                //         filterDataForResume.experience.experience_to,
-                //         filterDataForResume.experience.no_experience
-                //       )
-                // }
+                
                 value={
                   forVacancy
                     ? schedule(filterDataForVacancy.schedule)
@@ -568,7 +550,11 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
               />
             </div>
           </form>
-          <button className={styles.filter__search} onClick={handleSubmit}>
+          <button
+            className={styles.filter__search}
+            onClick={handleSubmit}
+            disabled={isSearchDisabled}
+          >
             <img
               className={styles.filter__img}
               src="/images/header/search.svg"
