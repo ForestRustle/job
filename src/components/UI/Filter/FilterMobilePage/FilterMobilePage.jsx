@@ -5,12 +5,10 @@ import { closeMobileFilter, updateFilterState } from '@/store/filterSlice';
 import { getVacanciesListForApplicant } from '@/store/API/vacanciesSlice';
 import { getResumeList } from '@/store/API/resumeSlice';
 import styles from './FilterMobilePage.module.scss';
-import Link from 'next/link';
 import FilterSectionMobile from '@/components/UI/Filter/FilterSectionMobile/FilterSectionMobile';
 import FilterExperience from '../FilterExperience/FilterExperience';
 import FilterProfession from '../FilterProfession/FilterProfession';
 import FilterRegion from '../FilterRegion/FilterRegion';
-import FilterSchedule from '../FilterSchedule/FilterSchedule';
 import FormCheckbox from '../../Form/FormCheckbox/FormCheckbox';
 import { regexCity, regexLetterNumberSymbol, regexSalary } from '@/regex';
 import FormRadio from '../../Form/FormRadio/FormRadio';
@@ -34,6 +32,7 @@ const FilterMobilePage = () => {
   const dispatch = useDispatch();
   const router = useRouter();
   const filterData = useSelector((state) => state.filter.filterParams);
+  const isSearchDisabled = useSelector((state) => state.filter.isSearchDisabled);
   const [anycity, setAnycity] = useState(['']);
   const [filterEmpty, setFilterEmpty] = useState(false);
 
@@ -269,8 +268,6 @@ const FilterMobilePage = () => {
     dispatch(closeMobileFilter());
     if (forVacancy) {
       if (filterEmpty) {
-        // if (Object.keys(params).length === 0) {
-        //если фильтр пустой, то переведет на главную страницу
         router.push(linkHrefVacancies);
       } else {
         dispatch(getVacanciesListForApplicant(params));
@@ -278,8 +275,6 @@ const FilterMobilePage = () => {
       }
     } else {
       if (filterEmpty) {
-        // if (Object.keys(params).length === 0) {
-        //если фильтр пустой, то переведет на главную страницу
         router.push(linkHrefResumes);
       } else {
         dispatch(getResumeList(params));
@@ -444,14 +439,7 @@ const FilterMobilePage = () => {
             onReset={resetHandlers.salary}
             hasValue={hasValue.salary()}
           >
-            {/* <input
-              type="number"
-              name="salary_from"
-              placeholder="от, &#8381;"
-              className={styles.filterInput}
-              value={filterFormData.salary_from}
-              onChange={(e) => handleInputChange(e, 'salary_from')}
-            /> */}
+       
             <FormInput
               limit={filterFormData.salary_from.length > 0 ? 'от' : 'от, ₽'}
               id="salary_from"
@@ -513,7 +501,11 @@ const FilterMobilePage = () => {
           </div>
         ) : null}
         <div className={styles.filterActions}>
-          <button className={styles.applyButton} onClick={handleSubmit}>
+          <button
+            className={styles.applyButton}
+            onClick={handleSubmit}
+            disabled={isSearchDisabled}
+          >
             {filterEmpty
               ? `Показать все ${forVacancy ? 'вакансии' : 'резюме'}`
               : 'Искать'}
