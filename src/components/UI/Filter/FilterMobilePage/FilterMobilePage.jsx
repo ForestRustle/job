@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { closeMobileFilter, updateFilterState } from '@/store/filterSlice';
+import { closeMobileFilter, updateFilterState, setSearchDisabled } from '@/store/filterSlice';
 import { getVacanciesListForApplicant } from '@/store/API/vacanciesSlice';
 import { getResumeList } from '@/store/API/resumeSlice';
 import styles from './FilterMobilePage.module.scss';
@@ -51,6 +51,7 @@ const FilterMobilePage = () => {
   });
 
   const [activeFilter, setActiveFilter] = useState(null);
+  const [experienceResetKey, setExperienceResetKey] = useState(0);
 
   const resetHandlers = {
     profession: () => {
@@ -424,10 +425,14 @@ const FilterMobilePage = () => {
         <div className={styles.sectionWrap}>
           <FilterSectionMobile
             label="Опыт работы"
-            onReset={resetHandlers.experience}
+            onReset={() => {
+              resetHandlers.experience();
+              setExperienceResetKey(prev => prev + 1)
+            }}
             hasValue={hasValue.experience()}
           >
             <FilterExperience
+              key={experienceResetKey}
               currentExperience={filterFormData.experience}
               onSelect={handleExperienceSelect}
             />
