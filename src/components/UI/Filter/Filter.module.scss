@@ -52,6 +52,13 @@
       display: block;
       margin: 0px auto;
     }
+    &.disabled,
+    &[disabled]
+    {
+      background-color: $colorButtonDisabled;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
   }
 }
 

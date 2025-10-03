@@ -457,7 +457,7 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
           </form>
           <Link
             href={forVacancy ? linkHrefVacanciesFilter : linkHrefResumesFilter}
-            className={`${styles.filter__search} ${isSearchDisabled ? styles.filter__search.disabled : ''}`}
+            className={`${styles.filter__search} ${isSearchDisabled ? styles.disabled : ''}`}
             onClick={(e) => {
               if (isSearchDisabled) {
                 e.preventDefault();
