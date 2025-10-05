@@ -47,7 +47,6 @@ const Experience = () => {
   };
 
   useEffect(() => {
-    console.log("resumeStoreData changed:", resumeStoreData.no_experience, formData.no_experience);
     if (resumeStoreData && typeof resumeStoreData === 'object') {
       setFormData({
         id: resumeStoreData.id || null,
@@ -394,7 +393,6 @@ const Experience = () => {
     }
 
     if (formData.id) {
-      console.log("Updating no_experience to false");
       try {
         await dispatch(patchResume({
           id_resume: formData.id,
