@@ -520,6 +520,7 @@ const FilterMobilePage = () => {
             onClick={(e) => {
               e.preventDefault();
               Object.values(resetHandlers).forEach((handler) => handler());
+              setExperienceResetKey(prev => prev + 1);
             }}
           >
             Сбросить все фильтры
