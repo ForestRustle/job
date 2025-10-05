@@ -3,13 +3,17 @@ import {
   addLanguage,
   deleteLanguage,
   updateLanguage,
+  resetLanguage,
 } from '@/store/API/vacanciesSlice';
 import styles from './FormLanguages.module.scss';
 import { useDispatch, useSelector } from 'react-redux';
+import { useState } from 'react';
 import FormSelect from '../FormSelect/FormSelect';
+import FormCheckbox from '../FormCheckbox/FormCheckbox';
 
 function FormLanguages({ langErrors = {}, clearLangError }) {
   const dispatch = useDispatch();
+  const [isDeleteLanguageSelected, setIsDeleteLanguageSelected] = useState(false);
   const languagesStore = useSelector(
     (state) => state.vacancies.vacancy.language
   );
@@ -37,12 +41,12 @@ function FormLanguages({ langErrors = {}, clearLangError }) {
   ];
 
   const removeLanguage = (index) => {
-    if (languagesStore.length > 1) {
       clearLangError && clearLangError(index, 'language');
       clearLangError && clearLangError(index, 'level');
       dispatch(deleteLanguage(index));
-    }
   };
+
+  
 
   return (
     <div className={styles.container}>
@@ -66,6 +70,7 @@ function FormLanguages({ langErrors = {}, clearLangError }) {
                   name={`language-${index}`}
                   value={language.language}
                   isNumber={true}
+                  disabled={isDeleteLanguageSelected}
                   aria-invalid={langErrors[index] && langErrors[index].language ? true : undefined}
                   onChange={(selectedValue) => {
                     dispatch(updateLanguage({
@@ -84,6 +89,7 @@ function FormLanguages({ langErrors = {}, clearLangError }) {
                   name={`level-${index}`}
                   value={language.language_level}
                   isNumber={true}
+                  disabled={isDeleteLanguageSelected}
                   aria-invalid={langErrors[index] && langErrors[index].level ? true : undefined}
                   onChange={(selectedValue) => {
                     dispatch(updateLanguage({
@@ -95,8 +101,6 @@ function FormLanguages({ langErrors = {}, clearLangError }) {
                   }}
                 />
               </div>
-
-              {languagesStore.length > 1 && (
                 <div className={styles.deleteBox}>
                   <div className={styles.line}></div>
                   <button
@@ -112,7 +116,7 @@ function FormLanguages({ langErrors = {}, clearLangError }) {
                   </button>
                   <div className={styles.line}></div>
                 </div>
-              )}
+              
             </div>
           </div>
         ))}
