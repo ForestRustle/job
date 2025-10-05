@@ -4,7 +4,6 @@
 .filter {
   width: 100%;
   max-width: 438px;
-  // max-width: 461px;
   height: 48px;
   display: flex;
   @include flex(row, space-between, center);
@@ -17,10 +16,6 @@
   .filter__box {
     display: grid;
     width: 100%;
-    // grid-template-columns:
-    //   calc((145px / 405px) * 100%) 1px calc((139px / 405px) * 100%)
-    //   1px calc((105px / 405px) * 100%);
-
     grid-template-columns:
       calc((145px / 382px) * 100%) 1px calc((116px / 382px) * 100%)
       1px calc((105px / 382px) * 100%);
@@ -56,6 +51,13 @@
       max-height: 18.68px;
       display: block;
       margin: 0px auto;
+    }
+    &.disabled,
+    &[disabled]
+    {
+      background-color: $colorButtonDisabled;
+      cursor: not-allowed;
+      pointer-events: none;
     }
   }
 }
@@ -147,6 +149,12 @@
 
       display: block;
       margin: 0 auto;
+    }
+    &.disabled,
+    &[disabled] {
+      background-color: $colorButtonDisabled;
+      cursor: not-allowed;
+      pointer-events: none;
     }
   }
 }

@@ -83,23 +83,7 @@ function FormInput({
 		}
 
 		if (type === "number") {
-			if (newValue.length > 0 && !/[0-9]/.test(newValue[newValue.length - 1])) {
-				newValue = newValue.slice(0, -1);
-			}
-			newValue = newValue.replace(/[^0-9]/g, "");
-			if (newValue.startsWith("-") || newValue.startsWith("+")) {
-				newValue = newValue.slice(1);
-			}
-			if (newValue.endsWith("-") || newValue.endsWith("+")) {
-				newValue = newValue.slice(0, -1);
-			}
-
-			if (inputName.includes("experience")) {
-				const validExperiences = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-				if (!validExperiences.includes(Number(newValue))) {
-					newValue = "";
-				}
-			}
+		newValue = newValue.replace(/\D/g, "");
 		}
 
 		// Обработка для типа textsalary

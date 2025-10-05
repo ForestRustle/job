@@ -3,39 +3,20 @@ import styles from "./FilterExperience.module.scss";
 import FormInput from "@/components/UI/Form/FormInput/FormInput";
 import FormCheckbox from "@/components/UI/Form/FormCheckbox/FormCheckbox";
 import { useState, useEffect } from "react";
-import { useSelector, useDispatch } from "react-redux";
+import { useDispatch } from "react-redux";
+import { setSearchDisabled } from "@/store/filterSlice";
 import ErrorMessage from "@/components/UI/ErrorMessage/ErrorMessage";
 import {
-	regexEmail,
-	regexText,
-	regexNameSurname,
-	regexCity,
-	regexPhone,
 	regexSalary,
-	regexProfessionEducationWork,
 } from "@/regex";
 import {
-	errorEmpty,
 	errorExperienceRange,
-	errorFileFormat,
-	errorFileSize,
-	errorPhoneFormat,
-	errorEmailFormat,
-	errorMaxSalary,
-	errorMaxSymbols,
-	errorUserAge,
-	errorMinSymbols,
-	errorEndYear,
-	errorChoice,
-	errorEducationLevel,
-	errorUrlFormat,
-	// errorTaxNumberFormat,
-	errorInnFormat,
 	errorDifference,
 	errorSymbol,
 } from "@/error";
 
 const FilterExperience = ({ currentExperience, onSelect }) => {
+    const dispatch = useDispatch();
 	const [errors, setErrors] = useState([]);
 	const [checkboxValue, setCheckboxValue] = useState({
 		no_experience:
@@ -46,12 +27,7 @@ const FilterExperience = ({ currentExperience, onSelect }) => {
 		experience_to: currentExperience.experience_to || "",
 		no_experience: currentExperience.no_experience || false,
 	});
-	// const [formData, setFormData] = useState({
-	//   experience_from: '',
-	//   experience_to: '',
-	//   no_experience: [],
-	// });
-
+	
 	const [disabledExperience, setDisabledExperience] = useState(
 		currentExperience.no_experience
 	);
@@ -77,7 +53,7 @@ const FilterExperience = ({ currentExperience, onSelect }) => {
 			const currentValues = Array.isArray(prevFormData[name])
 				? prevFormData[name]
 				: [];
-			const updatedValues = currentValues.includes(value)
+			currentValues.includes(value)
 				? currentValues.filter((item) => item !== value)
 				: [...currentValues, value];
 
@@ -107,24 +83,10 @@ const FilterExperience = ({ currentExperience, onSelect }) => {
 
 	const handleInputChange = (e) => {
 		let { name, value } = e.target;
-		const validExperiences = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-		console.log(value, validExperiences.includes(value));
 		const idsToRemove = [];
 
 		if (name === "experience_from" || name === "experience_to") {
-			if (value.startsWith("-") || value.startsWith("+")) {
-				value = value.slice(1);
-			}
-			if (value.endsWith("-") || value.endsWith("+")) {
-				value = value.slice(0, -1);
-			}
-			if (
-				!validExperiences.includes(Number(value)) ||
-				value.includes("-") ||
-				value.includes("+")
-			) {
-				value = "";
-			}
+			
 			idsToRemove.push(
 				"experience",
 				name === "experience_from" ? "experience_from" : "experience_to"
@@ -209,6 +171,8 @@ const FilterExperience = ({ currentExperience, onSelect }) => {
 		}
 
 		setErrors(newErrors);
+		// если есть ошибки по опыту, дизейблим поиск
+		dispatch(setSearchDisabled(newErrors.length > 0));
 
 		return newErrors.length === 0;
 	};
