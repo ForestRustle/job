@@ -15,6 +15,7 @@ import {
   addExperience,
   deleteExperience,
   deleteResumeExperience,
+  patchResume,
   patchResumeExperience,
   postResumeExperience,
   updateExperience,
@@ -49,20 +50,24 @@ const Experience = () => {
     if (resumeStoreData && typeof resumeStoreData === 'object') {
       setFormData({
         id: resumeStoreData.id || null,
-        no_experience: resumeStoreData.no_experience || false,
-        experience: Array.isArray(resumeStoreData.experience)
-          ? resumeStoreData.experience.length > 0
-            ? resumeStoreData.experience
-            : [defaultWorkPlace]
-          : [defaultWorkPlace],
+        no_experience: !!resumeStoreData.no_experience,
+        experience: resumeStoreData.no_experience
+          ? []
+          : Array.isArray(resumeStoreData.experience)
+            ? resumeStoreData.experience.length > 0
+              ? resumeStoreData.experience
+              : [defaultWorkPlace]
+            : [defaultWorkPlace],
       });
 
       // Инициализируем periodErrors для каждого элемента experience
-      const experienceArray = Array.isArray(resumeStoreData.experience)
-        ? resumeStoreData.experience.length > 0
-          ? resumeStoreData.experience
-          : [defaultWorkPlace]
-        : [defaultWorkPlace];
+      const experienceArray = resumeStoreData.no_experience
+        ? []
+        : Array.isArray(resumeStoreData.experience)
+          ? resumeStoreData.experience.length > 0
+            ? resumeStoreData.experience
+            : [defaultWorkPlace]
+          : [defaultWorkPlace];
 
       const initialPeriodErrors = experienceArray.map(() => ({
         start_month: false,
@@ -77,13 +82,13 @@ const Experience = () => {
 
 
 
-  const [disabled, setDisabled] = useState(resumeStoreData.experience.to_date ? true : false);
+  const [disabled, setDisabled] = useState(!!resumeStoreData.no_experience);
   const [errors, setErrors] = useState([]);
   const [periodErrors, setPeriodErrors] = useState([]);
 
   useEffect(() => {
-    resumeStoreData.no_experience ? setDisabled(true) : setDisabled(false);
-  }, []);
+    setDisabled(!!resumeStoreData.no_experience);
+  }, [resumeStoreData.no_experience]);
 
   // Инициализация XSS защиты
   useEffect(() => {
@@ -94,8 +99,14 @@ const Experience = () => {
   }, []);
 
   const [checkboxValue, setCheckboxValue] = useState({
-    no_experience: resumeStoreData.no_experience === true ? ['Без опыта'] : [],
+    no_experience: resumeStoreData.no_experience ? ['Без опыта'] : [],
   });
+
+  useEffect(() => {
+    setCheckboxValue({
+      no_experience: resumeStoreData.no_experience ? ['Без опыта'] : [],
+    });
+  }, [resumeStoreData.no_experience]);
 
   const handleDisabled = (e) => {
     setDisabled(e.target.checked);
@@ -352,7 +363,26 @@ const Experience = () => {
     setIsSubmitting(true);
     setRequestErrors([]);
 
-    if (formData.no_experience === true) {
+    if (formData.no_experience) {
+      const hasPreviousExperience = Array.isArray(resumeStoreData.experience) && resumeStoreData.experience.some(item => Boolean(item?.id));
+      if (!hasPreviousExperience) {
+        setIsSubmitting(false);
+        return true;
+      }
+      try {
+        await dispatch(patchResume({
+          id_resume: formData.id,
+          data: { no_experience: true }
+        }))
+          .unwrap();
+      }
+      catch (error) {
+        console.log("Error patching resume:", error);
+        setIsSubmitting(false);
+        return false;
+      }
+      dispatch(updateResume({ key: 'no_experience', data: true }));
+      dispatch(updateResume({ key: 'experience', data: [] }));
       setIsSubmitting(false);
       return true;
     }
@@ -360,6 +390,20 @@ const Experience = () => {
     const isValid = validateForm();
     if (!isValid) {
       return false;
+    }
+
+    if (formData.id) {
+      try {
+        await dispatch(patchResume({
+          id_resume: formData.id,
+          data: { no_experience: false }
+        })).unwrap();
+        dispatch(updateResume({ key: 'no_experience', data: false }));
+      }
+      catch (error) {
+        console.log("Error patching resume:", error);
+        return false;
+      }
     }
 
     let hasError = false;
