@@ -64,6 +64,7 @@ const filterSlice = createSlice({
     setSearchDisabled: (state, action) => {
       state.isSearchDisabled = Boolean(action.payload);
     },
+    resetFilterState: () => initialState,
   },
 });
 
@@ -73,6 +74,7 @@ export const {
   closeMobileFilter,
   updateFilterExperienceState,
   setSearchDisabled,
+  resetFilterState,
 } = filterSlice.actions;
 
 export default filterSlice.reducer;
