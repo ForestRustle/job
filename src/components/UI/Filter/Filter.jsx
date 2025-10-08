@@ -9,8 +9,8 @@ import { regexCity, regexLetterNumberSymbol } from '@/regex';
 import { useSelector, useDispatch } from 'react-redux';
 import { schedule } from '@/helpers/formatAndScheduleCalculater';
 import {
-  updateFilterExperienceState,
   updateFilterState,
+  resetFilterState,
 } from '@/store/filterSlice';
 import { resetFavPage } from '@/store/favPageSlice';
 import Link from 'next/link';
@@ -64,6 +64,14 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
       no_experience: filterData.experience.no_experience || false,
     },
   });
+
+  // Очистка Redux состояния при размонтировании компонента
+  useEffect(() => {
+    return () => {
+      // Сбрасываем всё состояние фильтра до initial
+      dispatch(resetFilterState());
+    };
+  }, [dispatch]);
 
   const showExperience = (from, to, no_experience) => {
     no_experience ? 'Без опыта' : '';
@@ -206,6 +214,7 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
     }));
 
   };
+
   useEffect(() => {
     dispatch(
       updateFilterState({
@@ -229,6 +238,7 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
       })
     );
   }, [filterDataForVacancy]);
+
   useEffect(() => {
     dispatch(
       updateFilterState({
@@ -260,50 +270,16 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
   const handleSubmit = () => {
     dispatch(resetFavPage());
     dispatch(resetResume());
-    let params = {};
-    dispatch(
-      updateFilterState({
-        page: 'filterParams',
-        key: 'work_format',
-        data: [],
-      })
-    );
-    dispatch(
-      updateFilterState({
-        page: 'filterParams',
-        key: 'salary_from',
-        data: '',
-      })
-    );
-    if (forVacancy) {
-      dispatch(
-        updateFilterExperienceState({
-          key: 'experience_to',
-          data: '',
-        })
-      );
-      dispatch(
-        updateFilterExperienceState({
-          key: 'experience_from',
-          data: '',
-        })
-      );
-    } else {
-      dispatch(
-        updateFilterState({
-          page: 'filterParams',
-          key: 'education',
-          data: '',
-        })
-      );
-      dispatch(
-        updateFilterState({
-          page: 'filterParams',
-          key: 'schedule',
-          data: [],
-        })
-      );
-    }
+    const params = {
+      salary_from: filterData.salary_from,
+      work_format: filterData.work_format,
+      education: filterData.education,
+      experience_from: filterData.experience.experience_from,
+      experience_to: filterData.experience.experience_to,
+      no_experience: filterData.experience.no_experience,
+   
+    };
+   
     if (filterData.profession) {
       forVacancy
         ? (params.position = filterData.profession)
@@ -328,11 +304,9 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
     }
 
     if (forVacancy) {
-      console.log(params);
       dispatch(getVacanciesListForApplicant(params));
       router.push(linkHrefVacanciesFilter);
     } else {
-      console.log(params);
       dispatch(getResumeList(params));
       router.push(linkHrefResumesFilter);
     }
