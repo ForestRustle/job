@@ -93,7 +93,7 @@ export const getResumeList = createAsyncThunk(
             value.forEach((item) => {
               searchParams.append(key, item);
             });
-          } else {
+          } else if (value !== "" && value !== null && value !== undefined) {
             searchParams.append(key, value);
           }
         });
