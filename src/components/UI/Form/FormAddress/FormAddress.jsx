@@ -69,7 +69,7 @@ function FormAddress({
     if (value.length > 100) {
       newErrors.push(errorMaxSymbols(100));
     }
-    if (!regexLetterNumberinAddress.test(value) || !regexText.test(value)) {
+    if (!regexLetterNumberinAddress.test(value)) {
       newErrors.push(errorSymbolinAddress);
     }
     if (value.length === 0) {
