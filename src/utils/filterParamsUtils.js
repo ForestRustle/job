@@ -28,14 +28,14 @@ export const buildFilterParamsFromRedux = (filterData, forVacancy) => {
   }
 
   // Опыт работы
-  if (filterData.experience_from) {
-    params.experience_from = filterData.experience_from;
+  if (filterData.experience.experience_from) {
+    params.experience_from = filterData.experience.experience_from;
   }
-  if (filterData.experience_to) {
-    params.experience_to = filterData.experience_to;
+  if (filterData.experience.experience_to) {
+    params.experience_to = filterData.experience.experience_to;
   }
-  if (filterData.no_experience !== undefined) {
-    params.no_experience = filterData.no_experience;
+  if (filterData.experience.no_experience !== undefined) {
+    params.no_experience = filterData.experience.no_experience;
   }
 
   // Зарплата
