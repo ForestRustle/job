@@ -5,6 +5,7 @@ import {
   updateFilterState,
   updateFilterExperienceState,
 } from '@/store/filterSlice';
+import { resetFilterState } from '@/store/filterSlice';
 import { getVacanciesListForApplicant } from '@/store/API/vacanciesSlice';
 import { getResumeList } from '@/store/API/resumeSlice';
 import {
@@ -227,63 +228,7 @@ export const useSorter = () => {
       education: [],
     });
     dispatch(updateSortCriteria("date"));
-    dispatch(
-      updateFilterState({
-        page: "filterParams",
-        key: "profession",
-        data: "",
-      })
-    );
-    dispatch(
-      updateFilterState({
-        page: "filterParams",
-        key: "city",
-        data: "",
-      })
-    );
-    dispatch(
-      updateFilterState({
-        page: "filterParams",
-        key: "work_format",
-        data: [],
-      })
-    );
-    dispatch(
-      updateFilterState({
-        page: "filterParams",
-        key: "salary_from",
-        data: "",
-      })
-    );
-    if (forVacancy) {
-      dispatch(
-        updateFilterExperienceState({
-          key: "experience_to",
-          data: "",
-        })
-      );
-      dispatch(
-        updateFilterExperienceState({
-          key: "experience_from",
-          data: "",
-        })
-      );
-    } else {
-      dispatch(
-        updateFilterState({
-          page: "filterParams",
-          key: "education",
-          data: "",
-        })
-      );
-      dispatch(
-        updateFilterState({
-          page: "filterParams",
-          key: "schedule",
-          data: [],
-        })
-      );
-    }
+    dispatch(resetFilterState());
   };
 
   return {
