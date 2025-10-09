@@ -12,8 +12,8 @@ import {
   setSortedVacancies,
   setSortedResumes,
 } from '@/store/sortSlice';
-import { sortData } from '@/utils/sorterUtils';
-import { selectedOptions } from '@/utils/sorterUtils';
+import { sortData, selectedOptions } from '@/utils/sorterUtils';
+import { buildFilterParamsFromRedux } from '@/utils/filterParamsUtils';
 import {
   scheduleOptions,
   formatOptions,
@@ -169,7 +169,7 @@ export const useSorter = () => {
     );
   }, [selectedFilters, forVacancy, forResume, dispatch]);
 
-  // Загрузка данных после обновления Redux
+  // Загрузка данных на странице резюме после обновления Redux
   useEffect(() => {
     // Пропускаем первый рендер, когда тип страницы еще не определен
     if (forVacancy === false && forResume === false) {
@@ -184,47 +184,21 @@ export const useSorter = () => {
   }, [filterData.salary_from, filterData.work_format, filterData.education, filterData.schedule, forVacancy, forResume, dispatch]);
 
 
-  // Функция для формирования параметров из Redux store (filterData)
-  const buildFilterParamsFromRedux = (filterData, forVacancy) => {
-    let params = {};
+  // Загрузка данных на странице вакансии после обновления Redux
+  useEffect(() => {
+    // Пропускаем первый рендер, когда тип страницы еще не определен
+    if (forVacancy === false && forResume === false) {
+      return;
+    }
+    const params = buildFilterParamsFromRedux(filterData, forVacancy);
 
-    // Используем данные напрямую из Redux store
-    if (filterData.profession) {
-      forVacancy
-        ? (params.position = filterData.profession)
-        : (params.job_title = filterData.profession);
+    // Загружаем данные в зависимости от типа страницы
+    if (forVacancy) {
+      dispatch(getResumeList(params));
     }
-    if (filterData.city && filterData.city !== "Любой город") {
-      params.city = filterData.city;
-    }
-    if (filterData.schedule && filterData.schedule.length > 0) {
-      forVacancy
-        ? (params.work_schedule = filterData.schedule)
-        : (params.schedule = filterData.schedule);
-    }
-    if (filterData.experience_from) {
-      params.experience_from = filterData.experience_from;
-    }
-    if (filterData.experience_to) {
-      params.experience_to = filterData.experience_to;
-    }
-    if (filterData.no_experience !== undefined) {
-      params.no_experience = filterData.no_experience;
-    }
-    if (filterData.salary_from) {
-      forVacancy
-        ? (params.salary_from = filterData.salary_from)
-        : (params.salary = filterData.salary_from);
-    }
-    if (filterData.work_format && filterData.work_format.length > 0) {
-      params.work_format = filterData.work_format;
-    }
-    if (filterData.education && filterData.education.length > 0) {
-      params.education = filterData.education;
-    }
-    
-    return params;
-  };
+  }, [filterData.salary_from, filterData.work_format, filterData.experience_from, filterData.experience_to, filterData.no_experience, forVacancy, forResume, dispatch]);
+
+
 
   // Обработчики
   const handleSort = (value) => {
