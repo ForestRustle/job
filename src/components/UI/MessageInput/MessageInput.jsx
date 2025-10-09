@@ -86,26 +86,40 @@ const MessageInput = ({ onSend, isDisabled }) => {
     <div className={styles.containerForInput}>
       {error && <div className={styles.errorMessage}>{error}</div>}
       <div className={styles.inputWrapper}>
-        <button
-          onClick={() => fileInputRef.current?.click()}
-          className={styles.attachButton}
-          disabled={isDisabled}
-        >
-          <img
-            src="/images/chats/attach.svg"
-            alt="Прикрепить файл"
-            className={`${styles.icon} ${styles.tooltipicon}`}
+        <div>
+          <button
+            type="button"
+            onClick={() => fileInputRef.current?.click()}
+            className={styles.attachButton}
+            disabled={isDisabled}
+          >
+            <img
+              src="/images/chats/attach.svg"
+              alt="Прикрепить файл"
+              className={`${styles.icon} ${styles.tooltipicon}`}
+            />
+            <div className={`${styles.tooltiptext}`}>
+              Можно прикрепить файл размером не более 10 МБ в pdf, word или jpg
+            </div>
+          </button>
+          <input
+            ref={fileInputRef}
+            type="file"
+            onChange={handleFileChange}
+            accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+            className={styles.fileInput}
+            tabIndex={-1}
           />
-          <div className={`${styles.tooltiptext}`}>
-            Можно прикрепить файл размером не более 20 МБ в pdf, word или jpg
-          </div>
-        </button>
+
+        </div>
+
         <div>
           {' '}
           <textarea
             ref={textareaRef}
             value={message}
             onChange={handleTextareaChange}
+            onKeyDown={handleKeyPress}
             placeholder={isDisabled ? "Чат заблокирован" : "Введите сообщение"}
             className={styles.textInput}
             rows={1}
@@ -117,6 +131,7 @@ const MessageInput = ({ onSend, isDisabled }) => {
                 <span className={styles.fileName}>{file.name}</span>
               </div>
               <button
+                type="button"
                 onClick={handleRemoveFile}
                 className={styles.removeFileButton}
               >
@@ -125,7 +140,7 @@ const MessageInput = ({ onSend, isDisabled }) => {
             </div>
           )}{' '}
         </div>
-        <button onClick={handleSend} className={styles.sendButton} disabled={isDisabled}>
+        <button type="button" onClick={handleSend} className={styles.sendButton} disabled={isDisabled}>
           <img
             src="/images/chats/sendMessage.svg"
             alt="Отправить"
