@@ -18,6 +18,7 @@ import { linkHrefResumesFilter, linkHrefVacanciesFilter } from '@/Links';
 import { getVacanciesListForApplicant } from '@/store/API/vacanciesSlice';
 import { getResumeList, resetResume } from '@/store/API/resumeSlice';
 import { useRouter } from 'next/navigation';
+import { buildFilterParamsFromRedux } from '@/utils/filterParamsUtils';
 const Filter = ({ isBig, forResume, forVacancy }) => {
   
   const dispatch = useDispatch();
@@ -270,38 +271,8 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
   const handleSubmit = () => {
     dispatch(resetFavPage());
     dispatch(resetResume());
-    const params = {
-      salary_from: filterData.salary_from,
-      work_format: filterData.work_format,
-      education: filterData.education,
-      experience_from: filterData.experience.experience_from,
-      experience_to: filterData.experience.experience_to,
-      no_experience: filterData.experience.no_experience,
-   
-    };
-   
-    if (filterData.profession) {
-      forVacancy
-        ? (params.position = filterData.profession)
-        : (params.job_title = filterData.profession);
-    }
-    if (filterData.city && filterData.city !== 'Любой город') {
-      params.city = filterData.city;
-    }
-    if (filterData.schedule.length > 0) {
-      forVacancy
-        ? (params.work_schedule = filterData.schedule)
-        : (params.schedule = filterData.schedule);
-    }
-    if (filterData.experience.experience_from) {
-      params.experience_from = filterData.experience.experience_from;
-    }
-    if (filterData.experience.experience_to) {
-      params.experience_to = filterData.experience.experience_to;
-    }
-    if (filterData.experience.no_experience === true) {
-      params.no_experience = filterData.experience.no_experience;
-    }
+
+    const params = buildFilterParamsFromRedux(filterData, forVacancy);
 
     if (forVacancy) {
       dispatch(getVacanciesListForApplicant(params));
