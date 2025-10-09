@@ -312,8 +312,8 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
                 maxLength={100}
                 value={
                   forVacancy
-                    ? filterDataForVacancy.profession
-                    : filterDataForResume.profession
+                    ? filterData.profession
+                    : filterData.profession
                 }
                 placeholder="Введите название"
                 onBlur={() => {
@@ -342,8 +342,8 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
                 maxLength={50}
                 value={
                   forVacancy
-                    ? filterDataForVacancy.region
-                    : filterDataForResume.region
+                    ? filterData.city
+                    : filterData.city
                 }
                 placeholder="Введите название"
                 onBlur={() => {
@@ -371,24 +371,15 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
                 type="text"
                 className={styles.filter__input}
                 placeholder="Выберите"
-                // value={
-                //   forVacancy
-                //     ? filterDataForVacancy.schedule
-                //     : // : filterDataForResume.experience
-                //       showExperience(
-                //         filterDataForResume.experience.experience_from,
-                //         filterDataForResume.experience.experience_to,
-                //         filterDataForResume.experience.no_experience
-                //       )
-                // }
+         
                 value={
                   forVacancy
-                    ? schedule(filterDataForVacancy.schedule)
-                    : // : filterDataForResume.experience
+                    ? schedule(filterData.schedule)
+                    :
                       showExperience(
-                        filterDataForResume.experience.experience_from,
-                        filterDataForResume.experience.experience_to,
-                        filterDataForResume.experience.no_experience
+                        filterData.experience.experience_from,
+                        filterData.experience.experience_to,
+                        filterData.experience.no_experience
                       )
                 }
                 onBlur={() => {
@@ -431,8 +422,8 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
                 maxLength={100}
                 value={
                   forVacancy
-                    ? filterDataForVacancy.profession
-                    : filterDataForResume.profession
+                    ? filterData.profession
+                    : filterData.profession
                 }
                 placeholder="Введите название"
                 onBlur={() => {
@@ -453,8 +444,8 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
                 maxLength={50}
                 value={
                   forVacancy
-                    ? filterDataForVacancy.region
-                    : filterDataForResume.region
+                    ? filterData.city
+                    : filterData.city
                 }
                 placeholder="Введите название"
                 onBlur={() => {
@@ -478,12 +469,12 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
                 
                 value={
                   forVacancy
-                    ? schedule(filterDataForVacancy.schedule)
-                    : // : filterDataForResume.experience
+                    ? schedule(filterData.schedule)
+                    : 
                       showExperience(
-                        filterDataForResume.experience.experience_from,
-                        filterDataForResume.experience.experience_to,
-                        filterDataForResume.experience.no_experience
+                        filterData.experience.experience_from,
+                        filterData.experience.experience_to,
+                        filterData.experience.no_experience
                       )
                 }
                 onBlur={() => {
@@ -514,8 +505,8 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
             <FilterProfession
               currentProfession={
                 forVacancy
-                  ? filterDataForVacancy.profession
-                  : filterDataForResume.profession
+                  ? filterData.profession
+                  : filterData.profession
               }
               onSelect={handleProfessionSelect}
             />
@@ -528,8 +519,8 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
             <FilterRegion
               currentRegion={
                 forVacancy
-                  ? filterDataForVacancy.region
-                  : filterDataForResume.region
+                  ? filterData.city
+                  : filterData.city
               }
               onSelect={handleRegionSelect}
             />
@@ -541,12 +532,12 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
           >
             {forVacancy ? (
               <FilterSchedule
-                currentSchedule={filterDataForVacancy.schedule}
+                currentSchedule={filterData.schedule}
                 onSelect={handleScheduleSelect}
               />
             ) : (
               <FilterExperience
-                currentExperience={filterDataForResume.experience}
+                currentExperience={filterData.experience}
                 onSelect={handleExperienceSelect}
               />
             )}
