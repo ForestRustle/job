@@ -71,7 +71,7 @@ const filterSlice = createSlice({
       
       // Обновляем общие поля
       state.filterParams.profession = formData.profession;
-      state.filterParams.city = formData.region;
+      state.filterParams.city = formData.city;
       
       if (forVacancy) {
         // Для вакансий обновляем schedule

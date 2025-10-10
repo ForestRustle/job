@@ -9,7 +9,6 @@ import { regexCity, regexLetterNumberSymbol } from '@/regex';
 import { useSelector, useDispatch } from 'react-redux';
 import { schedule } from '@/helpers/formatAndScheduleCalculater';
 import {
-  updateFilterState,
   resetFilterState,
   commitFilter,
 } from '@/store/filterSlice';
@@ -53,7 +52,7 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
   };
   const [formData, setFormData] = useState({
     profession: filterData.profession || '',
-    region: filterData.city || '',
+    city: filterData.city || '',
     schedule: filterData.schedule || [],
     experience: {
       experience_from: filterData.experience?.experience_from || '',
@@ -133,7 +132,7 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
       }
     }
 
-    if (name === 'region' && !regexCity.test(value)) {
+    if (name === 'city' && !regexCity.test(value)) {
       value = value.slice(0, -1);
     }
 
@@ -141,14 +140,10 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
       value = value.slice(0, -1);
     }
 
-    if (forVacancy) {
-      setFilterDataForVacancy((prev) => ({ ...prev, [nameField]: value }));
-    } else {
-      setFilterDataForResume((prev) => ({ ...prev, [nameField]: value }));
-    }
+    setFormData((prev) => ({ ...prev, [nameField]: value }));
     setActiveWindow({
       first: nameField === 'profession' && value.length > 0,
-      second: nameField === 'region' && value.length > 0,
+      second: nameField === 'city' && value.length > 0,
       third: nameField === 'experience' || nameField === 'schedule',
     });
   };
@@ -186,8 +181,8 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
     setActiveWindow((prev) => ({ ...prev, first: false }));
   };
   
-  const handleRegionSelect = (region) => {
-    setFormData((prev) => ({ ...prev, region: region }));
+  const handleRegionSelect = (city) => {
+    setFormData((prev) => ({ ...prev, city: city }));
     setActiveWindow((prev) => ({ ...prev, second: false }));
   };
   
@@ -274,8 +269,8 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
               </label>
               <input
                 id="secondField"
-                name="region"
-                onChange={(e) => handleInputChange(e, 'region')}
+                name="city"
+                onChange={(e) => handleInputChange(e, 'city')}
                 type="text"
                 className={styles.filter__input}
                 maxLength={50}
@@ -376,8 +371,8 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
             <div className={styles.filter__item}>
               <input
                 id="secondField"
-                name="region"
-                onChange={(e) => handleInputChange(e, 'region')}
+                name="city"
+                onChange={(e) => handleInputChange(e, 'city')}
                 type="text"
                 className={styles.filter__input}
                 maxLength={50}
