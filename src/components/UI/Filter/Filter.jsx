@@ -11,14 +11,11 @@ import { schedule } from '@/helpers/formatAndScheduleCalculater';
 import {
   resetFilterState,
   commitFilter,
+  applyFiltersAndSearch,
 } from '@/store/filterSlice';
-import { resetFavPage } from '@/store/favPageSlice';
 import Link from 'next/link';
 import { linkHrefResumesFilter, linkHrefVacanciesFilter } from '@/Links';
-import { getVacanciesListForApplicant } from '@/store/API/vacanciesSlice';
-import { getResumeList, resetResume } from '@/store/API/resumeSlice';
 import { useRouter } from 'next/navigation';
-import { buildFilterParamsFromRedux } from '@/utils/filterParamsUtils';
 const Filter = ({ isBig, forResume, forVacancy }) => {
   
   const dispatch = useDispatch();
@@ -202,20 +199,30 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
 
 
   const handleSubmit = () => {
-    dispatch(resetFavPage());
-    dispatch(resetResume());
+    // Сначала коммитим данные в Redux store
     dispatch(commitFilter({ formData, forVacancy }));
-
-    const params = buildFilterParamsFromRedux(formData, forVacancy);
-
-    if (forVacancy) {
-      dispatch(getVacanciesListForApplicant(params));
-      router.push(linkHrefVacanciesFilter);
-    } else {
-      dispatch(getResumeList(params));
-      router.push(linkHrefResumesFilter);
-    }
+    
+    // Затем применяем фильтры и выполняем поиск с актуальным состоянием
+    dispatch(applyFiltersAndSearch({ 
+      forVacancy, 
+      router, 
+      linkHrefVacanciesFilter, 
+      linkHrefResumesFilter 
+    }));
   };
+  // Синхронизация formData с Redux store при изменении filterData
+  useEffect(() => {
+    setFormData({
+      profession: filterData.profession || '',
+      city: filterData.city || '',
+      schedule: filterData.schedule || [],
+      experience: {
+        experience_from: filterData.experience?.experience_from || '',
+        experience_to: filterData.experience?.experience_to || '',
+        no_experience: filterData.experience?.no_experience || false,
+      },
+    });
+  }, [filterData.profession, filterData.city, filterData.schedule, filterData.experience]);
 
   return (
     <div
@@ -245,9 +252,7 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
                 className={styles.filter__input}
                 maxLength={100}
                 value={
-                  forVacancy
-                    ? filterData.profession
-                    : filterData.profession
+                  formData.profession
                 }
                 placeholder="Введите название"
                 onBlur={() => {
@@ -276,8 +281,8 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
                 maxLength={50}
                 value={
                   forVacancy
-                    ? filterData.city
-                    : filterData.city
+                    ? formData.city
+                    : formData.city
                 }
                 placeholder="Введите название"
                 onBlur={() => {
@@ -308,12 +313,12 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
          
                 value={
                   forVacancy
-                    ? schedule(filterData.schedule)
+                    ? schedule(formData.schedule)
                     :
                       showExperience(
-                        filterData.experience.experience_from,
-                        filterData.experience.experience_to,
-                        filterData.experience.no_experience
+                        formData.experience.experience_from,
+                        formData.experience.experience_to,
+                        formData.experience.no_experience
                       )
                 }
                 onBlur={() => {
@@ -355,9 +360,7 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
                 className={styles.filter__input}
                 maxLength={100}
                 value={
-                  forVacancy
-                    ? filterData.profession
-                    : filterData.profession
+                  formData.profession
                 }
                 placeholder="Введите название"
                 onBlur={() => {
@@ -378,8 +381,8 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
                 maxLength={50}
                 value={
                   forVacancy
-                    ? filterData.city
-                    : filterData.city
+                    ? formData.city
+                    : formData.city
                 }
                 placeholder="Введите название"
                 onBlur={() => {
@@ -403,12 +406,12 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
                 
                 value={
                   forVacancy
-                    ? schedule(filterData.schedule)
+                    ? schedule(formData.schedule)
                     : 
                       showExperience(
-                        filterData.experience.experience_from,
-                        filterData.experience.experience_to,
-                        filterData.experience.no_experience
+                        formData.experience.experience_from,
+                        formData.experience.experience_to,
+                        formData.experience.no_experience
                       )
                 }
                 onBlur={() => {
@@ -439,8 +442,8 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
             <FilterProfession
               currentProfession={
                 forVacancy
-                  ? filterData.profession
-                  : filterData.profession
+                  ? formData.profession
+                  : formData.profession
               }
               onSelect={handleProfessionSelect}
             />
@@ -453,8 +456,8 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
             <FilterRegion
               currentRegion={
                 forVacancy
-                  ? filterData.city
-                  : filterData.city
+                  ? formData.city
+                  : formData.city
               }
               onSelect={handleRegionSelect}
             />
@@ -466,12 +469,12 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
           >
             {forVacancy ? (
               <FilterSchedule
-                currentSchedule={filterData.schedule}
+                currentSchedule={formData.schedule}
                 onSelect={handleScheduleSelect}
               />
             ) : (
               <FilterExperience
-                currentExperience={filterData.experience}
+                currentExperience={formData.experience}
                 onSelect={handleExperienceSelect}
               />
             )}

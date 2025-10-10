@@ -1,4 +1,7 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
+import { buildFilterParamsFromRedux } from '@/utils/filterParamsUtils';
+import { getVacanciesListForApplicant } from './API/vacanciesSlice';
+import { getResumeList } from './API/resumeSlice';
 
 const initialState = {
   filterParams: {
@@ -60,6 +63,7 @@ const filterSlice = createSlice({
     },
     closeMobileFilter: (state) => {
       state.visibleMobileFilter = false;
+    
     },
     setSearchDisabled: (state, action) => {
       state.isSearchDisabled = Boolean(action.payload);
@@ -82,7 +86,9 @@ const filterSlice = createSlice({
         state.filterParams.experience.experience_to = formData.experience.experience_to;
         state.filterParams.experience.no_experience = formData.experience.no_experience;
       }
+      
     },
+    
   },
 });
 
@@ -95,5 +101,29 @@ export const {
   resetFilterState,
   commitFilter,
 } = filterSlice.actions;
+
+// Thunk для применения фильтров с получением актуального состояния
+export const applyFiltersAndSearch = createAsyncThunk(
+  'filter/applyFiltersAndSearch',
+  async ({ forVacancy, router, linkHrefVacanciesFilter, linkHrefResumesFilter }, { dispatch, getState }) => {
+    // Получаем актуальное состояние из store
+    const state = getState();
+    const filterData = state.filter.filterParams;
+    
+    // Формируем параметры из актуального состояния
+    const params = buildFilterParamsFromRedux(filterData, forVacancy);
+    
+    // Выполняем поиск в зависимости от типа страницы
+    if (forVacancy) {
+      await dispatch(getVacanciesListForApplicant(params));
+      router.push(linkHrefVacanciesFilter);
+    } else {
+      await dispatch(getResumeList(params));
+      router.push(linkHrefResumesFilter);
+    }
+    
+    return params;
+  }
+);
 
 export default filterSlice.reducer;
