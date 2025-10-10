@@ -7,10 +7,10 @@ import {
   errorSymbol,
 } from '@/error';
 import { regexEmail } from '@/regex';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import classes from '../PasswordRecovery.module.scss';
 import styles from './ModalStep1.module.scss';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { showModalSign } from '@/store/modalSlice';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 
@@ -19,6 +19,14 @@ const ModalStep1 = ({ isOpen, onClose, onNext }) => {
   const { isMobile } = useResponsiveLayout();
   const [email, setEmail] = useState('');
   const [errors, setErrors] = useState([]);
+
+  const extractError = (err) =>
+    err?.email?.[0] ??
+    err?.message ??
+    err?.data?.message ??
+    err?.response?.data?.email?.[0] ??
+    err?.response?.data?.message ??
+    'Ошибка сервера. Попробуйте ещё раз.';
 
   const handleInputChange = (e) => {
     const { value } = e.target;
@@ -84,15 +92,19 @@ const ModalStep1 = ({ isOpen, onClose, onNext }) => {
     return newErrors;
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     const validationErrors = validateEmail();
 
     if (validationErrors.length > 0) {
       setErrors(validationErrors);
       return;
     }
-
-    onNext(email);
+    try {
+      await onNext(email).unwrap();
+    } catch (error) {
+      const serverError = extractError(error);
+      setErrors(prev => [...prev.filter(e => e.id !== 'email'), { id: 'email', text: serverError }]);
+    }
   };
 
   if (!isOpen) return null;

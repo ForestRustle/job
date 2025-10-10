@@ -73,10 +73,7 @@ export const useAdditional = (publish, setPublish) => {
   // Обработчики
   const handleRadioChange = (response) => {
     const updatedValue = Number(response.target.value);
-    setFormData((prevFormData) => ({
-      ...prevFormData,
-      education_level: updatedValue,
-    }));
+    dispatch(updateVacancyKey({ key: 'education_level', data: updatedValue }));
   };
 
   const clearLangError = (index, key) => {
@@ -115,9 +112,6 @@ export const useAdditional = (publish, setPublish) => {
     }
 
     setErrRadio(false);
-    dispatch(updateVacancyKey({ key: 'education_level', data: formData.education_level }));
-    dispatch(updateVacancyKey({ key: 'language', data: formData.language }));
-
     return true;
   };
 
@@ -137,9 +131,6 @@ export const useAdditional = (publish, setPublish) => {
 
     setErrRadio(false);
 
-    // Обновляем данные в Redux
-    dispatch(updateVacancyKey({ key: 'education_level', data: formData.education_level }));
-    dispatch(updateVacancyKey({ key: 'language', data: formData.language }));
 
     // Нормализация текстовых полей
     const normalizedDescription = normalizeText(vacancyData.description || '', { preserveLineBreaks: true });
