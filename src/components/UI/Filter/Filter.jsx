@@ -11,6 +11,7 @@ import { schedule } from '@/helpers/formatAndScheduleCalculater';
 import {
   updateFilterState,
   resetFilterState,
+  commitFilter,
 } from '@/store/filterSlice';
 import { resetFavPage } from '@/store/favPageSlice';
 import Link from 'next/link';
@@ -52,7 +53,6 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
   };
   const [formData, setFormData] = useState({
     profession: filterData.profession || '',
-    salary: filterData.salary_from || '', 
     region: filterData.city || '',
     schedule: filterData.schedule || [],
     experience: {
@@ -205,59 +205,13 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
     }));
   };
 
-  useEffect(() => {
-    dispatch(
-      updateFilterState({
-        page: 'filterParams',
-        key: 'profession',
-        data: formData.profession,
-      })
-    );
-    dispatch(
-      updateFilterState({
-        page: 'filterParams',
-        key: 'city',
-        data: formData.region,
-      })
-    );
-    dispatch(
-      updateFilterState({
-        page: 'filterParams',
-        key: 'salary_from',
-        data: formData.salary,
-      })
-    );
-    
-    if (forVacancy) {
-      dispatch(
-        updateFilterState({
-          page: 'filterParams',
-          key: 'schedule',
-          data: formData.schedule,
-        })
-      );
-    } else {
-      dispatch(
-        updateFilterState({
-          page: 'filterParams',
-          key: 'experience',
-          data: {
-            experience_from: formData.experience.experience_from,
-            experience_to: formData.experience.experience_to,
-            no_experience: formData.experience.no_experience,
-          },
-        })
-      );
-    }
-  }, [formData, forVacancy]);
 
   const handleSubmit = () => {
     dispatch(resetFavPage());
     dispatch(resetResume());
+    dispatch(commitFilter({ formData, forVacancy }));
 
-    
-
-    const params = buildFilterParamsFromRedux(filterData, forVacancy);
+    const params = buildFilterParamsFromRedux(formData, forVacancy);
 
     if (forVacancy) {
       dispatch(getVacanciesListForApplicant(params));

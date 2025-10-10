@@ -65,6 +65,24 @@ const filterSlice = createSlice({
       state.isSearchDisabled = Boolean(action.payload);
     },
     resetFilterState: () => initialState,
+    
+    commitFilter: (state, action) => {
+      const { formData, forVacancy } = action.payload;
+      
+      // Обновляем общие поля
+      state.filterParams.profession = formData.profession;
+      state.filterParams.city = formData.region;
+      
+      if (forVacancy) {
+        // Для вакансий обновляем schedule
+        state.filterParams.schedule = formData.schedule;
+      } else {
+        // Для резюме обновляем experience
+        state.filterParams.experience.experience_from = formData.experience.experience_from;
+        state.filterParams.experience.experience_to = formData.experience.experience_to;
+        state.filterParams.experience.no_experience = formData.experience.no_experience;
+      }
+    },
   },
 });
 
@@ -75,6 +93,7 @@ export const {
   updateFilterExperienceState,
   setSearchDisabled,
   resetFilterState,
+  commitFilter,
 } = filterSlice.actions;
 
 export default filterSlice.reducer;
