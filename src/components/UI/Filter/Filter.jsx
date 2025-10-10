@@ -50,19 +50,15 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
       ? 'Опыт сотрудника'
       : '',
   };
-  const [filterDataForVacancy, setFilterDataForVacancy] = useState({
+  const [formData, setFormData] = useState({
     profession: filterData.profession || '',
-    salary: filterData.salary || '', 
+    salary: filterData.salary_from || '', 
     region: filterData.city || '',
     schedule: filterData.schedule || [],
-  });
-  const [filterDataForResume, setFilterDataForResume] = useState({
-    profession: filterData.profession || '',
-    region: filterData.city || '',
     experience: {
-      experience_from: filterData.experience.experience_from || '',
-      experience_to: filterData.experience.experience_to || '',
-      no_experience: filterData.experience.no_experience || false,
+      experience_from: filterData.experience?.experience_from || '',
+      experience_to: filterData.experience?.experience_to || '',
+      no_experience: filterData.experience?.no_experience || false,
     },
   });
 
@@ -186,34 +182,27 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
     });
   };
   const handleProfessionSelect = (profession) => {
-    if (forVacancy) {
-      setFilterDataForVacancy((prev) => ({ ...prev, profession: profession }));
-    } else {
-      setFilterDataForResume((prev) => ({ ...prev, profession: profession }));
-    }
+    setFormData((prev) => ({ ...prev, profession: profession }));
     setActiveWindow((prev) => ({ ...prev, first: false }));
   };
+  
   const handleRegionSelect = (region) => {
-    if (forVacancy) {
-      setFilterDataForVacancy((prev) => ({ ...prev, region: region }));
-    } else {
-      setFilterDataForResume((prev) => ({ ...prev, region: region }));
-    }
+    setFormData((prev) => ({ ...prev, region: region }));
     setActiveWindow((prev) => ({ ...prev, second: false }));
   };
+  
   const handleScheduleSelect = (schedule) => {
-    setFilterDataForVacancy((prev) => ({
+    setFormData((prev) => ({
       ...prev,
       schedule: schedule,
     }));
-
   };
+  
   const handleExperienceSelect = (experience) => {
-    setFilterDataForResume((prev) => ({
+    setFormData((prev) => ({
       ...prev,
       experience: experience,
     }));
-
   };
 
   useEffect(() => {
@@ -221,56 +210,52 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
       updateFilterState({
         page: 'filterParams',
         key: 'profession',
-        data: filterDataForVacancy.profession,
+        data: formData.profession,
       })
     );
     dispatch(
       updateFilterState({
         page: 'filterParams',
         key: 'city',
-        data: filterDataForVacancy.region,
+        data: formData.region,
       })
     );
     dispatch(
       updateFilterState({
         page: 'filterParams',
-        key: 'schedule',
-        data: filterDataForVacancy.schedule,
+        key: 'salary_from',
+        data: formData.salary,
       })
     );
-  }, [filterDataForVacancy]);
-
-  useEffect(() => {
-    dispatch(
-      updateFilterState({
-        page: 'filterParams',
-        key: 'profession',
-        data: filterDataForResume.profession,
-      })
-    );
-    dispatch(
-      updateFilterState({
-        page: 'filterParams',
-        key: 'city',
-        data: filterDataForResume.region,
-      })
-    );
-    dispatch(
-      updateFilterState({
-        page: 'filterParams',
-        key: 'experience',
-        data: {
-          experience_from: filterDataForResume.experience.experience_from,
-          experience_to: filterDataForResume.experience.experience_to,
-          no_experience: filterDataForResume.experience.no_experience,
-        },
-      })
-    );
-  }, [filterDataForResume]);
+    
+    if (forVacancy) {
+      dispatch(
+        updateFilterState({
+          page: 'filterParams',
+          key: 'schedule',
+          data: formData.schedule,
+        })
+      );
+    } else {
+      dispatch(
+        updateFilterState({
+          page: 'filterParams',
+          key: 'experience',
+          data: {
+            experience_from: formData.experience.experience_from,
+            experience_to: formData.experience.experience_to,
+            no_experience: formData.experience.no_experience,
+          },
+        })
+      );
+    }
+  }, [formData, forVacancy]);
 
   const handleSubmit = () => {
     dispatch(resetFavPage());
     dispatch(resetResume());
+
+    
 
     const params = buildFilterParamsFromRedux(filterData, forVacancy);
 
