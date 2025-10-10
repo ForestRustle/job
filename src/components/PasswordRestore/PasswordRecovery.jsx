@@ -235,7 +235,7 @@ const PasswordRecovery = ({ isOpen, onClose }) => {
   const [step, setStep] = useState(1);
 
   const handleEmailSubmit = (enteredEmail) => {
-    dispatch(postRestorePasswordInitiate({ email: enteredEmail }));
+    return dispatch(postRestorePasswordInitiate({ email: enteredEmail }));
     // dispatch(
     //   updateRestorePasswordData({
     //     nameKey: 'email',
