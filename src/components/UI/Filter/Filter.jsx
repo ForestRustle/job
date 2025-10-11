@@ -12,6 +12,7 @@ import {
   resetFilterState,
   commitFilter,
   applyFiltersAndSearch,
+  setFilterSize,
 } from '@/store/filterSlice';
 import Link from 'next/link';
 import { linkHrefResumesFilter, linkHrefVacanciesFilter } from '@/Links';
@@ -58,14 +59,7 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
     },
   });
 
-  // Очистка Redux состояния при размонтировании компонента
-  useEffect(() => {
-    return () => {
-      // Сбрасываем всё состояние фильтра до initial
-      dispatch(resetFilterState());
-    };
-  }, [dispatch]);
-
+ 
   const showExperience = (from, to, no_experience) => {
     no_experience ? 'Без опыта' : '';
     if (from.length === 0 && to.length === 0 && no_experience.length === 0) {
@@ -202,6 +196,9 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
     // Сначала коммитим данные в Redux store
     dispatch(commitFilter({ formData, forVacancy }));
     
+    // Сохраняем размер фильтра перед переходом
+    dispatch(setFilterSize(isBig));
+    
     // Затем применяем фильтры и выполняем поиск с актуальным состоянием
     dispatch(applyFiltersAndSearch({ 
       forVacancy, 
@@ -334,8 +331,8 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
             href={forVacancy ? linkHrefVacanciesFilter : linkHrefResumesFilter}
             className={`${styles.filter__search} ${isSearchDisabled ? styles.disabled : ''}`}
             onClick={(e) => {
+              e.preventDefault();
               if (isSearchDisabled) {
-                e.preventDefault();
                 return;
               }
               handleSubmit(e);
