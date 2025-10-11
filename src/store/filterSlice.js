@@ -2,6 +2,8 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { buildFilterParamsFromRedux } from '@/utils/filterParamsUtils';
 import { getVacanciesListForApplicant } from './API/vacanciesSlice';
 import { getResumeList } from './API/resumeSlice';
+import { selectedOptions } from '@/utils/sorterUtils';
+import { formatOptions, scheduleOptions, educationOptions } from '@/constants/sorterConstants';
 
 const initialState = {
   filterParams: {
@@ -86,9 +88,31 @@ const filterSlice = createSlice({
         state.filterParams.experience.experience_to = formData.experience.experience_to;
         state.filterParams.experience.no_experience = formData.experience.no_experience;
       }
-      
     },
-    
+
+    commitSorter: (state, action) => {
+      const { formData, forVacancy } = action.payload;
+      state.filterParams.salary_from = formData.salary_from;
+      
+      // Преобразуем текстовые значения в ID
+      
+      state.filterParams.work_format = formData.format?.length > 0 
+        ? selectedOptions(formatOptions, formData.format) 
+        : [];
+
+      if (forVacancy) {
+        state.filterParams.experience.experience_from = formData.experienceFrom;
+        state.filterParams.experience.experience_to = formData.experienceTo;
+        state.filterParams.experience.no_experience = formData.noExperience;
+      } else {
+        state.filterParams.schedule = formData.schedule?.length > 0 
+          ? selectedOptions(scheduleOptions, formData.schedule) 
+          : [];
+        state.filterParams.education = formData.education?.length > 0 
+          ? selectedOptions(educationOptions, formData.education) 
+          : [];
+      }
+    }
   },
 });
 
@@ -100,6 +124,7 @@ export const {
   setSearchDisabled,
   resetFilterState,
   commitFilter,
+  commitSorter,
 } = filterSlice.actions;
 
 // Thunk для применения фильтров с получением актуального состояния
@@ -109,7 +134,6 @@ export const applyFiltersAndSearch = createAsyncThunk(
     // Получаем актуальное состояние из store
     const state = getState();
     const filterData = state.filter.filterParams;
-    
     // Формируем параметры из актуального состояния
     const params = buildFilterParamsFromRedux(filterData, forVacancy);
     
