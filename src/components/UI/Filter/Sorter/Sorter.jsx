@@ -28,7 +28,6 @@ const Sorter = (props) => {
 	const {
 		forVacancy,
 		forResume,
-		filterData,
 		vacancies,
 		resumes,
 		sortOption,
