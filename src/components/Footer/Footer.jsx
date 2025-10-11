@@ -17,6 +17,7 @@ import { useCookie } from "@/hooks/useCookie";
 import { switchToFalseKeys } from "@/store/API/autorizationAndRegistrationSlice";
 import { disableAutorization } from "@/store/authorizationSlice";
 import { switchToApplicant, switchToEmployer } from "@/store/modeSlice";
+import { clearFilterData } from "@/store/filterSlice";
 import Cookies from "js-cookie";
 import { setPage } from "@/store/pageSliceAccount";
 
@@ -29,6 +30,8 @@ const Footer = () => {
 	const currentYear = new Date().getFullYear();
 	const handleChangeMode = (selectedItem) => {
 		if (selectedItem === "applicant") {
+			// Очищаем фильтр при смене на соискателя
+			dispatch(clearFilterData());
 			dispatch(disableAutorization);
 			dispatch(switchToApplicant);
 			router.push("/vacancies");
@@ -38,6 +41,8 @@ const Footer = () => {
 			dispatch(switchToFalseKeys());
 		}
 		if (selectedItem === "employer") {
+			// Очищаем фильтр при смене на работодателя
+			dispatch(clearFilterData());
 			dispatch(disableAutorization);
 			dispatch(switchToEmployer);
 			router.push("/resumes");
