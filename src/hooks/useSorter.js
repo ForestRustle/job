@@ -99,7 +99,7 @@ export const useSorter = () => {
     if (forVacancy === false && forResume === false) {
       return;
     }
-    if (isBig) {
+    if (!forVacancy && isBig) {
       return;
     }
     dispatch(commitSorter({ formData: selectedFilters, forVacancy }));
