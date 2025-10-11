@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation';
 import {
   commitSorter,
 } from '@/store/filterSlice';
-import { resetFilterState } from '@/store/filterSlice';
+import { clearFilterData } from '@/store/filterSlice';
 import {
   updateSortCriteria,
   setSortedVacancies,
@@ -35,6 +35,7 @@ export const useSorter = () => {
   const vacancies = useSelector((state) => state.vacancies.vacanciesList);
   const resumes = useSelector((state) => state.resume.resumeList.results);
   const sortOption = useSelector((state) => state.sort.sortCriteria);
+  const isBig = useSelector((state) => state.filter.isBigfilterSize);
 
   // Состояние фильтров
   const [selectedFilters, setSelectedFilters] = useState({
@@ -98,7 +99,9 @@ export const useSorter = () => {
     if (forVacancy === false && forResume === false) {
       return;
     }
-    
+    if (isBig) {
+      return;
+    }
     dispatch(commitSorter({ formData: selectedFilters, forVacancy }));
 
     dispatch(applyFiltersAndSearch({ forVacancy, router, linkHrefVacanciesFilter, linkHrefResumesFilter }));
@@ -133,7 +136,7 @@ export const useSorter = () => {
       education: [],
     });
     dispatch(updateSortCriteria("date"));
-    dispatch(resetFilterState());
+    dispatch(clearFilterData());
   };
 
   return {

@@ -26,6 +26,7 @@ const initialState = {
 
   visibleMobileFilter: false,
   isSearchDisabled: false,
+  isBigfilterSize: true,
 };
 
 const filterSlice = createSlice({
@@ -70,7 +71,26 @@ const filterSlice = createSlice({
     setSearchDisabled: (state, action) => {
       state.isSearchDisabled = Boolean(action.payload);
     },
+    setFilterSize: (state, action) => {
+      state.isBigfilterSize = action.payload;
+    },
     resetFilterState: () => initialState,
+    clearFilterData: (state) => {
+      // Очищаем только данные фильтра, но сохраняем настройки UI
+      state.filterParams = {
+        profession: '',
+        city: '',
+        schedule: [],
+        experience: {
+          experience_from: '',
+          experience_to: '',
+          no_experience: false,
+        },
+        salary_from: '',
+        work_format: [],
+        education: [],
+      };
+    },
     
     commitFilter: (state, action) => {
       const { formData, forVacancy } = action.payload;
@@ -122,7 +142,9 @@ export const {
   closeMobileFilter,
   updateFilterExperienceState,
   setSearchDisabled,
+  setFilterSize,
   resetFilterState,
+  clearFilterData,
   commitFilter,
   commitSorter,
 } = filterSlice.actions;
