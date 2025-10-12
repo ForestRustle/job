@@ -9,10 +9,8 @@ import { regexCity, regexLetterNumberSymbol } from '@/regex';
 import { useSelector, useDispatch } from 'react-redux';
 import { schedule } from '@/helpers/formatAndScheduleCalculater';
 import {
-  resetFilterState,
   commitFilter,
   applyFiltersAndSearch,
-  setFilterSize,
 } from '@/store/filterSlice';
 import Link from 'next/link';
 import { linkHrefResumesFilter, linkHrefVacanciesFilter } from '@/Links';
@@ -195,10 +193,6 @@ const Filter = ({ isBig, forResume, forVacancy }) => {
   const handleSubmit = () => {
     // Сначала коммитим данные в Redux store
     dispatch(commitFilter({ formData, forVacancy }));
-    
-    // Сохраняем размер фильтра перед переходом
-    dispatch(setFilterSize(isBig));
-    
     // Затем применяем фильтры и выполняем поиск с актуальным состоянием
     dispatch(applyFiltersAndSearch({ 
       forVacancy, 

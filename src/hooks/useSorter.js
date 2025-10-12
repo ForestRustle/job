@@ -35,7 +35,6 @@ export const useSorter = () => {
   const vacancies = useSelector((state) => state.vacancies.vacanciesList);
   const resumes = useSelector((state) => state.resume.resumeList.results);
   const sortOption = useSelector((state) => state.sort.sortCriteria);
-  const isBig = useSelector((state) => state.filter.isBigfilterSize);
 
   // Состояние фильтров
   const [selectedFilters, setSelectedFilters] = useState({
@@ -99,9 +98,7 @@ export const useSorter = () => {
     if (forVacancy === false && forResume === false) {
       return;
     }
-    if (!forVacancy && isBig) {
-      return;
-    }
+   
     dispatch(commitSorter({ formData: selectedFilters, forVacancy }));
 
     dispatch(applyFiltersAndSearch({ forVacancy, router, linkHrefVacanciesFilter, linkHrefResumesFilter }));

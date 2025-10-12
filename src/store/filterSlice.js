@@ -26,7 +26,6 @@ const initialState = {
 
   visibleMobileFilter: false,
   isSearchDisabled: false,
-  isBigfilterSize: true,
 };
 
 const filterSlice = createSlice({
@@ -66,14 +65,11 @@ const filterSlice = createSlice({
     },
     closeMobileFilter: (state) => {
       state.visibleMobileFilter = false;
-    
     },
     setSearchDisabled: (state, action) => {
       state.isSearchDisabled = Boolean(action.payload);
     },
-    setFilterSize: (state, action) => {
-      state.isBigfilterSize = action.payload;
-    },
+    
     resetFilterState: () => initialState,
     clearFilterData: (state) => {
       // Очищаем только данные фильтра, но сохраняем настройки UI
@@ -142,7 +138,6 @@ export const {
   closeMobileFilter,
   updateFilterExperienceState,
   setSearchDisabled,
-  setFilterSize,
   resetFilterState,
   clearFilterData,
   commitFilter,
