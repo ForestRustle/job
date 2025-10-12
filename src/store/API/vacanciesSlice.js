@@ -26,6 +26,8 @@ export const getVacanciesListForApplicant = createAsyncThunk(
         });
 
         query = searchParams.toString();
+      }else{
+        query = '';
       }
       // const query = new URLSearchParams(params).toString();
       // console.log('Params get', params);
