@@ -1,3 +1,5 @@
+'use client';
+
 import {
 	linkHrefCreateResume,
 	linkHrefCreateVacancy,
@@ -39,8 +41,7 @@ import {
 } from "@/store/authorizationSlice";
 import { hideModalSign, showModalLog } from "@/store/modalSlice";
 import { switchToApplicant, switchToEmployer } from "@/store/modeSlice";
-import Link from "next/link";
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useEffect, useState, useCallback, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import usePreventScroll from "../../../hooks/usePreventScroll";
 import styles from "./ModalSignUp.module.scss";
@@ -52,10 +53,25 @@ import { useRouter, usePathname } from "next/navigation";
 import { useUserId } from "@/hooks/useUserId";
 import { normalizeFormText } from "@/utils/normalizeFormText";
 
+const defaultPageState = {
+	mode: true,
+	step1: false,
+	applicant: false,
+	employer: false,
+	step2: false,
+	verified: false,
+}
+
+const safeParse = (value, defaultValue) => {
+	try {
+		return value ? { ...defaultValue, ...JSON.parse(value) } : defaultValue;
+	} catch (error) {
+		console.error("Error parsing JSON:", error);
+		return defaultValue;
+	}
+}
 
 const ModalSignUp = ({ open }) => {
-	if (!open) return null;
-
 	const router = useRouter();
 	const { isMobile } = useResponsiveLayout();
 	const pathname = usePathname();
@@ -78,14 +94,11 @@ const ModalSignUp = ({ open }) => {
 	// ошибка верификации
 	const [errorOtp, setErrorOtp] = useState(false);
 	// отслеживает состояние страниц окна
-	const [showedPage, setShowedPage] = useState({
-		mode: true,
-		step1: false,
-		applicant: false,
-		employer: false,
-		step2: false,
-		verified: false,
-	});
+	const [showedPage, setShowedPage] = useState(
+		typeof window === 'undefined' ? defaultPageState : safeParse(localStorage.getItem("modalCurrentState"), defaultPageState)
+	);
+
+	const hasMounted = useRef(false);
 	// данные формы
 	const [formData, setFormData] = useState({
 		mode: storeData.mode.mode || null,
@@ -97,20 +110,22 @@ const ModalSignUp = ({ open }) => {
 	const [seconds, setSeconds] = useState(0);
 	const [isActive, setIsActive] = useState(false);
 
+	const timerRef = useRef(false);
+
 	useEffect(() => {
-		if (open) {
-			setShowedPage({
-				mode: true,
-				step1: false,
-				applicant: false,
-				employer: false,
-				step2: false,
-				verified: false,
-			});
-			setErrors([]);
-			setErrorOtp(false);
-		}
+		if (!open) return;
+		setErrors([]);
+		setErrorOtp(false);
 	}, [open]);
+
+	useEffect(() => {
+		if (!hasMounted.current) {
+			hasMounted.current = true;
+			return;
+		}
+		if (!open) return;
+		localStorage.setItem("modalCurrentState", JSON.stringify(showedPage));
+	}, [showedPage, open]);
 
 	useEffect(() => {
 		let timer;
@@ -162,14 +177,23 @@ const ModalSignUp = ({ open }) => {
 		}
 	}, []);
 
+	useEffect(() => {
+		if (showedPage.step1 || showedPage.step2) {
+			const savedData = localStorage.getItem("signupData");
+			if (savedData) {
+				setFormData(prev => ({ ...prev, ...JSON.parse(savedData) }));
+			}
+		}
+	}, [showedPage.step1, showedPage.step2]);
+
 	// отслеживает почту для верификационного кода
 	useEffect(() => {
-		if (showedPage.step2)
+		if (showedPage.step2 && storeData.verify.email)
 			setFormData((prevFormData) => ({
 				...prevFormData,
 				email: storeData.verify.email,
 			}));
-	}, [storeData.verify.email]);
+	}, [storeData.verify.email, showedPage.step2]);
 
 	// отслеживает ввод 4-хзначного верификационного кода
 	useEffect(() => {
@@ -281,6 +305,9 @@ const ModalSignUp = ({ open }) => {
 								step1: false,
 								step2: true,
 							}));
+							if (formData) {
+								localStorage.setItem("signupData", JSON.stringify(formData));
+							}
 							startTimer();
 
 							const updatedSent = {
@@ -341,6 +368,8 @@ const ModalSignUp = ({ open }) => {
 						step2: false,
 						verified: true,
 					}));
+					localStorage.removeItem("signupData");
+					localStorage.removeItem("modalCurrentState");
 					setErrorOtp(false);
 					dispatch(switchToAutorization());
 					showedPage.applicant
@@ -418,6 +447,13 @@ const ModalSignUp = ({ open }) => {
 		setDisabled(true);
 		setIsActive(true);
 	};
+
+	useEffect(() => {
+		if (showedPage.step2 && !isActive && !timerRef.current) {
+			startTimer();
+			timerRef.current = true;
+		}
+	}, [showedPage.step2, isActive]);
 
 	const handleResend = () => {
 		if (!disabled) {
@@ -708,6 +744,8 @@ const ModalSignUp = ({ open }) => {
 			e.preventDefault();
 
 			dispatch(hideModalSign());
+			localStorage.removeItem("modalCurrentState");
+			localStorage.removeItem("signupData");
 
 			const isApplicantMode =
 				formData.mode === "Я ищу работу" || showedPage.applicant;
@@ -722,7 +760,7 @@ const ModalSignUp = ({ open }) => {
 		},
 		[dispatch, router, formData.mode, showedPage.applicant]
 	);
-
+	if (!open) return null;
 	return (
 		<div className={styles.modal_overlay}>
 			<div
