@@ -4,6 +4,7 @@ import { useCookie } from '@/hooks/useCookie';
 import { switchToFalseKeys } from '@/store/API/autorizationAndRegistrationSlice';
 import { disableAutorization } from '@/store/authorizationSlice';
 import { switchToApplicant, switchToEmployer } from '@/store/modeSlice';
+import { clearFilterData } from '@/store/filterSlice';
 import Cookies from 'js-cookie';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
@@ -65,6 +66,8 @@ function HeaderSelectModeButton({
     if (selectedItem === modes[0].label) {
       dispatch(disableAutorization);
       dispatch(switchToApplicant);
+      // Очищаем фильтр при смене на соискателя
+      dispatch(clearFilterData());
       router.push('/vacancies');
       Cookies.remove('access_token');
       Cookies.remove('refresh_token');
@@ -76,6 +79,8 @@ function HeaderSelectModeButton({
     if (selectedItem === modes[1].label) {
       dispatch(disableAutorization);
       dispatch(switchToEmployer);
+      // Очищаем фильтр при смене на работодателя
+      dispatch(clearFilterData());
       router.push('/resumes');
       Cookies.remove('access_token');
       Cookies.remove('refresh_token');

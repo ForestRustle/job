@@ -7,12 +7,12 @@ const SalaryFilter = memo(({
   applyFilter 
 }) => {
   // Локальное состояние для поля ввода
-  const [localSalary, setLocalSalary] = useState(selectedFilters.salaryFrom || "");
+  const [localSalary, setLocalSalary] = useState(selectedFilters.salary_from || "");
 
   // Синхронизация локального состояния с глобальным при изменении selectedFilters
   useEffect(() => {
-    setLocalSalary(selectedFilters.salaryFrom || "");
-  }, [selectedFilters.salaryFrom]);
+    setLocalSalary(selectedFilters.salary_from || "");
+  }, [selectedFilters.salary_from]);
 
   const handleSalaryChange = useCallback((e) => {
     const formattedValue = formatSalary(e.target.value);
@@ -20,8 +20,9 @@ const SalaryFilter = memo(({
   }, []);
 
   const handleApply = useCallback(() => {
-    // Применяем фильтр с локальным значением
-    applyFilter("salaryFrom", localSalary);
+    // Применяем фильтр с локальным значением (убираем пробелы для отправки)
+    const cleanSalary = localSalary.replace(/\s/g, "");
+    applyFilter("salary_from", cleanSalary);
     
   }, [applyFilter, localSalary]);
 
