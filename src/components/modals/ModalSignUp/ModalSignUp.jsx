@@ -81,8 +81,8 @@ const ModalSignUp = ({ open }) => {
 	const [showedPage, setShowedPage] = useState({
 		mode: true,
 		step1: false,
-		applicant: false,
-		employer: false,
+		applicant: storeData.mode.mode === "Я ищу работу",
+		employer: storeData.mode.mode === "Я ищу сотрудников",
 		step2: false,
 		verified: false,
 	});
@@ -99,14 +99,13 @@ const ModalSignUp = ({ open }) => {
 
 	useEffect(() => {
 		if (open) {
-			setShowedPage({
+			setShowedPage((prev) => ({
+				...prev,
 				mode: true,
 				step1: false,
-				applicant: false,
-				employer: false,
 				step2: false,
 				verified: false,
-			});
+			}));
 			setErrors([]);
 			setErrorOtp(false);
 		}
@@ -206,20 +205,22 @@ const ModalSignUp = ({ open }) => {
 					})
 				);
 				if (showedPage.applicant) {
-					setFormData({
+					setFormData((prevFormData) => ({
+						...prevFormData,
 						email: storeData.applicant.email || null,
 						first_name: storeData.applicant.first_name || null,
 						last_name: storeData.applicant.last_name || null,
 						password: storeData.applicant.password || null,
-					});
+					}));
 				}
 				if (showedPage.employer) {
-					setFormData({
+					setFormData((prevFormData) => ({
+						...prevFormData,
 						email: storeData.employer.email || null,
 						company_name: storeData.employer.company_name || null,
 						tux_number: storeData.employer.tux_number || null,
 						password: storeData.employer.password || null,
-					});
+					}));
 				}
 			}
 		}
@@ -432,6 +433,7 @@ const ModalSignUp = ({ open }) => {
 	//изменение радиокнопки
 	const handleRadioChange = (response) => {
 		const value = response.target.value;
+
 		setShowedPage((prev) => ({
 			...prev,
 			applicant: value === "Я ищу работу",
