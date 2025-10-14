@@ -86,18 +86,12 @@ export const parseSalary = (item) => {
 };
 
 // Форматирование зарплаты с валидацией и ограничениями
-export const formatSalary = (inputValue) => {
-  // Убираем все нецифровые символы
-  let value = inputValue.replace(/\D/g, "");
-
-  // Ограничиваем длину до 6 цифр
-  if (value.length > 6) {
-    value = value.slice(0, 6);
-  }
-
-  // Форматируем с пробелами
-  return value.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+export const formatSalary = (value) => {
+  if (value === null || value === undefined) return '';
+  const str = String(value).replace(/\s/g, ''); // убрать пробелы перед форматированием
+  return str.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 };
+
 
 // Функция сортировки данных
 export const sortData = (data, value) => {

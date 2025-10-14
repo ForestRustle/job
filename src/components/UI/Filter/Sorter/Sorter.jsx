@@ -28,7 +28,6 @@ const Sorter = (props) => {
 	const {
 		forVacancy,
 		forResume,
-		filterData,
 		vacancies,
 		resumes,
 		sortOption,
@@ -84,8 +83,8 @@ const Sorter = (props) => {
 	const getFilterLabel = useCallback((filter) => {
 		switch (filter) {
 			case "Зарплата":
-				return selectedFilters.salaryFrom
-					? `от ${selectedFilters.salaryFrom}`
+				return selectedFilters.salary_from
+					? `от ${selectedFilters.salary_from}`
 					: filter;
 			case "Опыт":
 				if (selectedFilters.experienceFrom || selectedFilters.experienceTo) {
@@ -103,13 +102,13 @@ const Sorter = (props) => {
 			default:
 				return filter;
 		}
-	}, [selectedFilters.salaryFrom, selectedFilters.experienceFrom, selectedFilters.experienceTo]);
+	}, [selectedFilters.salary_from, selectedFilters.experienceFrom, selectedFilters.experienceTo]);
 
 	// Проверка активности фильтра
 	const isFilterActive = useCallback((filter) => {
 		switch (filter) {
 			case "Зарплата":
-				return !!selectedFilters.salaryFrom;
+				return !!selectedFilters.salary_from;
 			case "Опыт":
 				return (
 					!!selectedFilters.experienceFrom || !!selectedFilters.experienceTo

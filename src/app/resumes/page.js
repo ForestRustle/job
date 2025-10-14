@@ -16,6 +16,7 @@ import FilterMobilePage from '@/components/UI/Filter/FilterMobilePage/FilterMobi
 import BackButton from '@/components/UI/BackButton/BackButton';
 import { AsideEmptyBlock } from '@/components/UI/EmptyBlocks/AsideEmty';
 import { ContentEmptyBlock } from '@/components/UI/EmptyBlocks/ContentEmpty';
+import { resetFilterState } from '@/store/filterSlice';
 
 export default function SearchResume() {
   const dispatch = useDispatch();
@@ -34,6 +35,7 @@ export default function SearchResume() {
   };
 
   useEffect(() => {
+    dispatch(resetFilterState());
     dispatch(getResumeList({ page: currentPage }));
     dispatch(getReactionList());
   }, []);

@@ -268,7 +268,7 @@ function FormInput({
 						inputMode={type === "number" ? "numeric" : undefined}
 						pattern={type === "number" ? "[0-9]*" : undefined}
 						className={`${inputProps.className} ${styles.inputCustom} ${forFilter && inputName.includes("experience") && styles.experience
-							} ${forFilter && filterData.salary_from.length === 0 && styles.salary
+							} ${forFilter && filterData.salary_from?.length === 0 && styles.salary
 							} ${forModalSign && styles.inputModal}`}
 					/>
 					<span className={styles.customPlaceholder}>{limit}</span>

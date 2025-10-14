@@ -22,6 +22,7 @@ import BackButton from '@/components/UI/BackButton/BackButton';
 import Link from 'next/link';
 import { AsideEmptyBlock } from '@/components/UI/EmptyBlocks/AsideEmty';
 import { ContentEmptyBlock } from '@/components/UI/EmptyBlocks/ContentEmpty';
+import { clearFilterData } from '@/store/filterSlice';
 
 export default function SearchVacancy() {
   // usePreventScroll(true);
@@ -45,6 +46,7 @@ export default function SearchVacancy() {
   // const router = useRouter();
 
   useEffect(() => {
+    dispatch(clearFilterData());
     // Получаем все реакции пользователя
     dispatch(getReactionList());
     // Получаем все вакансии
