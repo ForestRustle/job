@@ -81,8 +81,8 @@ const ModalSignUp = ({ open }) => {
 	const [showedPage, setShowedPage] = useState({
 		mode: true,
 		step1: false,
-		applicant: false,
-		employer: false,
+		applicant: storeData.mode.mode === "Я ищу работу",
+		employer: storeData.mode.mode === "Я ищу сотрудников",
 		step2: false,
 		verified: false,
 	});
@@ -99,14 +99,13 @@ const ModalSignUp = ({ open }) => {
 
 	useEffect(() => {
 		if (open) {
-			setShowedPage({
+			setShowedPage((prev) => ({
+				...prev,
 				mode: true,
 				step1: false,
-				applicant: false,
-				employer: false,
 				step2: false,
 				verified: false,
-			});
+			}));
 			setErrors([]);
 			setErrorOtp(false);
 		}
@@ -432,6 +431,7 @@ const ModalSignUp = ({ open }) => {
 	//изменение радиокнопки
 	const handleRadioChange = (response) => {
 		const value = response.target.value;
+
 		setShowedPage((prev) => ({
 			...prev,
 			applicant: value === "Я ищу работу",
