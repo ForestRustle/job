@@ -205,22 +205,20 @@ const ModalSignUp = ({ open }) => {
 					})
 				);
 				if (showedPage.applicant) {
-					setFormData((prevFormData) => ({
-						...prevFormData,
+					setFormData({
 						email: storeData.applicant.email || null,
 						first_name: storeData.applicant.first_name || null,
 						last_name: storeData.applicant.last_name || null,
 						password: storeData.applicant.password || null,
-					}));
+					});
 				}
 				if (showedPage.employer) {
-					setFormData((prevFormData) => ({
-						...prevFormData,
+					setFormData({
 						email: storeData.employer.email || null,
 						company_name: storeData.employer.company_name || null,
 						tux_number: storeData.employer.tux_number || null,
 						password: storeData.employer.password || null,
-					}));
+					});
 				}
 			}
 		}
