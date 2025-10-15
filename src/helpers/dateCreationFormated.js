@@ -1,9 +1,12 @@
 export const dateFormat = (date) => {
-   const day = date.getDate();
-   let x = date.getMonth()+1;
-   let month = 0;
-   if (x > 10) month = x;
-   if (x < 10) month = `0${x}`
-   const year = date.getFullYear();
-return `${day}. ${month}. ${year}`
-}
+  if (!date) return "";
+
+  const parsedDate = date instanceof Date ? date : new Date(date);
+  if (Number.isNaN(parsedDate.getTime())) return "";
+
+  const day = String(parsedDate.getDate()).padStart(2, "0");
+  const month = String(parsedDate.getMonth() + 1).padStart(2, "0");
+  const year = parsedDate.getFullYear();
+
+  return `${day}.${month}.${year}`;
+};
