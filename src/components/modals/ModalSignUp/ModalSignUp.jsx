@@ -4,6 +4,7 @@ import {
 	linkHrefResumes,
 	linkHrefVacancies,
 } from "@/Links";
+import { toUnicode } from 'punycode/';
 import ErrorMessage from "@/components/UI/ErrorMessage/ErrorMessage";
 import FormInput from "@/components/UI/Form/FormInput/FormInput";
 import FormOtp from "@/components/UI/Form/FormOtp/FormOtp";
@@ -460,6 +461,37 @@ const ModalSignUp = ({ open }) => {
 		}));
 	};
 
+	// npm i punycode
+	function hasDoubleDashErrorWhenPunycodeInTarget(normalizedMail) {
+		if (typeof normalizedMail !== 'string') return false;
+
+		const [local = '', domainAscii = ''] = normalizedMail?.split('@');
+
+		const ddLocal = local.includes('--');
+		const ddAscii = domainAscii.includes('--');
+
+		// 0) если нигде нет `--` — точно ок
+		if (!ddLocal && !ddAscii) return false;
+
+		// 1) локаль — всегда ошибка (пользователь набрал сам)
+		if (ddLocal) return true;
+
+		// 2) домен: декодируем каждую метку punycode обратно в Unicode
+		const unicodeDomain = domainAscii
+			.split('.')
+			.map(label => label.startsWith('xn--') ? toUnicode(label) : label)
+			.join('.');
+
+		const ddUnicode = unicodeDomain.includes('--');
+
+		// 2a) Если в Unicode-домене есть `--` → пользователь действительно набрал двойной дефис (в кириллице) → ошибка
+		if (ddUnicode) return true;
+
+		// 2b) Иначе (в ASCII были `--`, но в Unicode их нет) → это служебные дефисы punycode → не ошибка
+		return false;
+	}
+
+
 	//валидация формы
 	const validateForm = () => {
 		const normalizedData = normalizeFormText(formData);
@@ -495,12 +527,13 @@ const ModalSignUp = ({ open }) => {
 					id: "email",
 					text: "",
 				});
-			} else if (normalizedData.email.includes("--")) {
+			} else if (hasDoubleDashErrorWhenPunycodeInTarget(normalizedData.email)) {
 				newErrors.push({
 					id: "email",
 					text: errorSymbol + ": подряд два дефиса",
 				});
-			} else if (
+			}
+			else if (
 				normalizedData.email.includes("——") ||
 				normalizedData.email.includes("––")
 			) {
@@ -1057,7 +1090,7 @@ const ModalSignUp = ({ open }) => {
 									<div className={styles.otp_form_text}>
 										Введите код, отправленный на почту
 									</div>
-									<div className={styles.otp_form_email}>{formData.email}</div>
+									<div className={styles.otp_form_email}>{toUnicode(formData.email)}</div>
 									<div className={styles.wrap_otp_input}>
 										<FormOtp
 											value={formData.otp}

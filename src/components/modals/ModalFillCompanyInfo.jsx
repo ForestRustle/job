@@ -1,5 +1,6 @@
 "use client";
 import ErrorMessage from "@/components/UI/ErrorMessage/ErrorMessage";
+import { toUnicode } from 'punycode/';
 import {
 	errorEmailFormat,
 	errorEmpty,
@@ -399,7 +400,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
 									className={`${styles.formInput} ${showErrors && errors.email ? styles.errorBorder : ""
 										}`}
 									type='email'
-									value={formData.user.email}
+									value={toUnicode(formData.user.email)}
 									onChange={handleChange}
 									placeholder='example@gmail.com'
 									id='email'
