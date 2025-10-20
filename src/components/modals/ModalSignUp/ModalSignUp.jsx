@@ -339,20 +339,35 @@ const ModalSignUp = ({ open }) => {
 								]);
 							});
 					} else if (nextStep === "VERIFY_OTP") {
-						const timeTillNextOTP = payload.resend_available_in;
+						const hasValidOTP = !!payload.has_valid_otp;
+						const timeTillNextOTP = Number(payload?.resend_available_in ?? 0);
 						setShowedPage((prev) => ({ ...prev, step1: false, step2: true }));
 						localStorage.setItem("signupData", JSON.stringify(formData));
-						if (timeTillNextOTP > 0) {
-							setSeconds(timeTillNextOTP);
-							setDisabled(true);
-							setIsActive(true);
-							timerRef.current = true;
-						} else if (timeTillNextOTP === 0) {
-							startTimer(0)
-						} else {
-							startTimer();
-						}
 						setErrors([]);
+
+						if (hasValidOTP) {
+							if (timeTillNextOTP > 0) {
+								setSeconds(timeTillNextOTP);
+							} else if (timeTillNextOTP === 0) {
+								startTimer(0)
+							} else {
+								startTimer();
+							}
+							return;
+						}
+
+						if (!hasValidOTP) {
+							if (timeTillNextOTP <= 0) {
+								try {
+									await dispatch(postResendEmailData(formData.email)).unwrap();
+								} catch {
+									startTimer();
+								}
+							} else {
+								startTimer();
+							}
+						}
+
 					} else if (nextStep === "LOGIN") {
 						setErrors((prev) => [
 							...prev.filter((e) => e.id !== "email"),
@@ -486,15 +501,31 @@ const ModalSignUp = ({ open }) => {
 			if (localParsedData && localParsedData.email) {
 				dispatch(getNextStepData(localParsedData.email)).then(async res => {
 					const payload = res.payload;
-					const timeTillNextOTP = payload.resend_available_in;
-					if (timeTillNextOTP > 0) {
-						startTimer(timeTillNextOTP);
-						setDisabled(true);
-						setIsActive(true);
-					} else if (timeTillNextOTP === 0) {
-						startTimer(0)
-					} else {
-						startTimer();
+					const hasValidOTP = !!payload.has_valid_otp;
+					const timeTillNextOTP = Number(payload?.resend_available_in ?? 0)
+
+					if (hasValidOTP) {
+						if (timeTillNextOTP > 0) {
+							setSeconds(timeTillNextOTP);
+						} else if (timeTillNextOTP === 0) {
+							startTimer(0)
+						} else {
+							startTimer();
+						}
+						return;
+					}
+
+					if (!hasValidOTP) {
+						if (timeTillNextOTP <= 0) {
+							try {
+								await dispatch(postResendEmailData(localParsedData.email)).unwrap();
+								startTimer();
+							} catch {
+								startTimer();
+							}
+						} else {
+							startTimer();
+						}
 					}
 				})
 			} else {
