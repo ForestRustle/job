@@ -34,6 +34,7 @@ import {
 	postResendEmailData,
 	postVerifyData,
 	updateRegistrationData,
+	getNextStepData
 } from "@/store/API/autorizationAndRegistrationSlice";
 import {
 	disableAutorization,
@@ -86,6 +87,7 @@ const ModalSignUp = ({ open }) => {
 		({ autorizationAndRegistration }) =>
 			autorizationAndRegistration.responseErrors
 	);
+	const isLoading = useSelector(state => state.autorizationAndRegistration.isLoading)
 
 	// ошибки пароля
 	const [passwordErrors, setPasswordErrors] = useState([]);
@@ -266,77 +268,103 @@ const ModalSignUp = ({ open }) => {
 					);
 
 				let postDataPromise;
+				dispatch(getNextStepData(formData.email)).then(async (res) => {
+					const payload = res.payload;
+					if (!payload) return;
+					const nextStep = payload.next_step
+					if (nextStep === 'REGISTER') {
+						if (showedPage.applicant) {
+							postDataPromise = dispatch(postApplicantData(normalizedData));
+						} else {
+							// Получаем данные из localStorage (если они есть)
+							const storedEmail = localStorage.getItem("prevEmail");
+							const storedTux = localStorage.getItem("prevTuxNumber");
+							const tuxChanged = formData.tux_number !== storedTux;
+							const emailChanged = formData.email !== storedEmail;
+							const shouldSend = tuxChanged || emailChanged;
 
-				if (showedPage.applicant) {
-					postDataPromise = dispatch(postApplicantData(normalizedData));
-				} else {
-					// Получаем данные из localStorage (если они есть)
-					const storedEmail = localStorage.getItem("prevEmail");
-					const storedTux = localStorage.getItem("prevTuxNumber");
+							if (shouldSend) {
+								postDataPromise = dispatch(postEmployerData(normalizedData)).then(
+									(response) => {
+										if (!response.error) {
+											setPrevTuxNumber(formData.tux_number);
+											setPrevEmail(formData.email);
 
-					const tuxChanged = formData.tux_number !== storedTux;
-					const emailChanged = formData.email !== storedEmail;
-
-					const shouldSend = tuxChanged || emailChanged;
-
-					if (shouldSend) {
-						postDataPromise = dispatch(postEmployerData(normalizedData)).then(
-							(response) => {
-								if (!response.error) {
-									setPrevTuxNumber(formData.tux_number);
-									setPrevEmail(formData.email);
-
-									localStorage.setItem("prevEmail", formData.email);
-									localStorage.setItem("prevTuxNumber", formData.tux_number);
-								}
-								return response;
+											localStorage.setItem("prevEmail", formData.email);
+											localStorage.setItem("prevTuxNumber", formData.tux_number);
+										}
+										return response;
+									}
+								);
+							} else {
+								postDataPromise = Promise.resolve({ error: false });
 							}
-						);
-					} else {
-						postDataPromise = Promise.resolve({ error: false });
-					}
-				}
-
-				postDataPromise
-					.then((response) => {
-						if (!response.error) {
-							setShowedPage((prev) => ({
-								...prev,
-								step1: false,
-								step2: true,
-							}));
-							if (formData) {
-								localStorage.setItem("signupData", JSON.stringify(formData));
-							}
-							startTimer();
-
-							const updatedSent = {
-								tux_number: true,
-								email: true,
-							};
-							setSentFields(updatedSent);
-
-							localStorage.setItem("sentFields", JSON.stringify(updatedSent));
 						}
-					})
-					.catch((error) => {
-						const errorMessage = error.message || "An error occurred";
+
+						postDataPromise
+							.then((response) => {
+								if (!response.error) {
+									setShowedPage((prev) => ({
+										...prev,
+										step1: false,
+										step2: true,
+									}));
+									if (formData) {
+										localStorage.setItem("signupData", JSON.stringify(formData));
+									}
+									startTimer();
+
+									const updatedSent = {
+										tux_number: true,
+										email: true,
+									};
+									setSentFields(updatedSent);
+
+									localStorage.setItem("sentFields", JSON.stringify(updatedSent));
+									setErrors([]);
+								}
+							})
+							.catch((error) => {
+								const errorMessage = error.message || "An error occurred";
+								setErrors((prev) => [
+									...prev,
+									{
+										id: "email",
+										text: errorMessage,
+									},
+									{
+										id: "tux_number",
+										text: errorMessage,
+									},
+								]);
+							});
+					} else if (nextStep === "VERIFY_OTP") {
+						const timeTillNextOTP = payload.resend_available_in;
+						setShowedPage((prev) => ({ ...prev, step1: false, step2: true }));
+						localStorage.setItem("signupData", JSON.stringify(formData));
+						if (timeTillNextOTP > 0) {
+							setSeconds(timeTillNextOTP);
+							setDisabled(true);
+							setIsActive(true);
+							timerRef.current = true;
+						} else if (timeTillNextOTP === 0) {
+							startTimer(0)
+						} else {
+							startTimer();
+						}
+						setErrors([]);
+					} else if (nextStep === "LOGIN") {
 						setErrors((prev) => [
-							...prev,
-							{
-								id: "email",
-								text: errorMessage,
-							},
-							{
-								id: "tux_number",
-								text: errorMessage,
-							},
+							...prev.filter((e) => e.id !== "email"),
+							{ id: "email", text: "Пользователь с таким email уже существует." },
 						]);
-					});
+					} else {
+						console.log("something went wrong, going to fallback")
+					}
+				})
 			}
 		}
 	};
-	//
 
 	useEffect(() => {
 		if (responseErrors.length > 0) {
@@ -444,18 +472,43 @@ const ModalSignUp = ({ open }) => {
 	}, [storeData.verified]);
 
 	// Функции-обработчики
-	const startTimer = () => {
-		setSeconds(60);
+	const startTimer = (initial = 60) => {
+		setSeconds(initial);
 		setDisabled(true);
 		setIsActive(true);
+		timerRef.current = true;
 	};
 
 	useEffect(() => {
-		if (showedPage.step2 && !isActive && !timerRef.current) {
-			startTimer();
-			timerRef.current = true;
+		if (showedPage.step2 && !timerRef.current && seconds === 0) {
+			const localRawData = localStorage.getItem('signupData');
+			const localParsedData = localRawData ? JSON.parse(localRawData) : null;
+			if (localParsedData && localParsedData.email) {
+				dispatch(getNextStepData(localParsedData.email)).then(async res => {
+					const payload = res.payload;
+					const timeTillNextOTP = payload.resend_available_in;
+					if (timeTillNextOTP > 0) {
+						startTimer(timeTillNextOTP);
+						setDisabled(true);
+						setIsActive(true);
+					} else if (timeTillNextOTP === 0) {
+						startTimer(0)
+					} else {
+						startTimer();
+					}
+				})
+			} else {
+				startTimer();
+			}
+
 		}
-	}, [showedPage.step2, isActive]);
+		if (!showedPage.step2) {
+			timerRef.current = false;
+			setIsActive(false);
+			setSeconds(0);
+			setDisabled(false);
+		}
+	}, [showedPage.step2, seconds]);
 
 	const handleResend = () => {
 		if (!disabled) {
@@ -1017,6 +1070,7 @@ const ModalSignUp = ({ open }) => {
 									<button
 										className={`${styles.btn} ${styles.top}`}
 										onClick={onClickNext}
+										disabled={isLoading}
 									>
 										Зарегистрироваться
 									</button>
