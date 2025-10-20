@@ -420,6 +420,8 @@ const ModalSignUp = ({ open }) => {
 						} else {
 							dispatch(getEmployerData(useUserId("access_token")));
 						}
+						localStorage.removeItem("modalCurrentState");
+						localStorage.removeItem("signupData")
 						localStorage.removeItem("sentFields");
 						localStorage.removeItem("prevEmail");
 						localStorage.removeItem("prevTuxNumber");
@@ -709,6 +711,8 @@ const ModalSignUp = ({ open }) => {
 
 	// Обработчик создания резюме
 	const handleCreateResume = useCallback(() => {
+		localStorage.removeItem("modalCurrentState");
+		localStorage.removeItem("signupData");
 		dispatch(hideModalSign());
 		setFormData({ mode: storeData.mode.mode || null });
 		setShowedPage((prev) => ({
@@ -724,6 +728,8 @@ const ModalSignUp = ({ open }) => {
 
 	// Обработчик создания вакансии
 	const handleCreateVacancy = useCallback(() => {
+		localStorage.removeItem("modalCurrentState");
+		localStorage.removeItem("signupData");
 		dispatch(hideModalSign());
 		setFormData({ mode: storeData.mode.mode || null });
 		setShowedPage((prev) => ({
@@ -1022,6 +1028,8 @@ const ModalSignUp = ({ open }) => {
 									className={`${styles.link} ${styles.underline} `}
 									onClick={(e) => {
 										e.preventDefault();
+										localStorage.removeItem("modalCurrentState");
+										localStorage.removeItem("signupData");
 										dispatch(hideModalSign());
 										dispatch(showModalLog());
 										setFormData({ mode: storeData.mode.mode || null });
@@ -1186,6 +1194,8 @@ const ModalSignUp = ({ open }) => {
 								className={`${styles.link} ${styles.underline}`}
 								onClick={(e) => {
 									e.preventDefault();
+									localStorage.removeItem("modalCurrentState");
+									localStorage.removeItem("signupData");
 									dispatch(hideModalSign());
 									setFormData({ mode: storeData.mode.mode || null });
 									setShowedPage((prev) => ({
