@@ -523,6 +523,7 @@ const ModalSignUp = ({ open }) => {
 	//изменение радиокнопки
 	const handleRadioChange = (response) => {
 		const value = response.target.value;
+
 		setShowedPage((prev) => ({
 			...prev,
 			applicant: value === "Я ищу работу",

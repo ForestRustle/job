@@ -44,6 +44,13 @@ const VacancyCard = ({item, setPublish, onCardSelect }) => {
     return dateFormat(dateCreate);
   };
 
+  const leftDays = (date) => {
+    let currentDate = Date.parse(new Date());
+    let days = (currentDate - Date.parse(date)) / 86400000; //86400000 - ms в дне
+    let result = 30 - Math.round(days);
+    return result;
+  };
+
   const calcDaysLeft = (date) => {
     let currentDate = Date.parse(new Date());
     let days = (currentDate - Date.parse(date)) / 86400000; //86400000 - ms в дне
@@ -235,8 +242,8 @@ const VacancyCard = ({item, setPublish, onCardSelect }) => {
                     ? styles.card__options__days
                     : `${styles.card__options__days} ${styles.card__options__archive}`
                 }
-              >
-                {statusDate(item)}
+              >         
+                { isArchieved ?<span>до удаления: {leftDays(item.archived_at ?? item.created_at)} дней</span> : statusDate(item)}
               </p>
             </div>
           </div>
