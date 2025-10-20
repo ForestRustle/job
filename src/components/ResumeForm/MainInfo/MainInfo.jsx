@@ -1,4 +1,5 @@
 'use client';
+import { toUnicode } from 'punycode/';
 import FormButton from '@/components/UI/Form/FormButton/FormButton';
 import FormInput from '@/components/UI/Form/FormInput/FormInput';
 import FormCheckbox from '@/components/UI/Form/FormCheckbox/FormCheckbox';
@@ -775,7 +776,7 @@ const MainInfo = () => {
               type="email"
               inputName="email"
               placeholder="example@gmail.com"
-              value={formData.email}
+              value={toUnicode(formData.email)}
               onChange={handleInputChange}
               className={getErrorClass('email')}
               disabled={true}

@@ -1,5 +1,5 @@
-
 import { useEffect, useState } from "react";
+import { toUnicode } from 'punycode/';
 import { useSelector, useDispatch } from "react-redux";
 import Notification from "@/components/UI/Notification/Notification";
 import { updatePageApplicant } from "@/store/accountApplicantDataSlice";
@@ -232,7 +232,7 @@ const About = () => {
 							type="email"
 							id="email"
 							inputName="email"
-							value={formData.user.email}
+							value={toUnicode(formData.user.email)}
 							onChange={handleChange}
 							disabled
 							className={`${styles.input} ${errors.email ? styles.errorBorder : ""}`}

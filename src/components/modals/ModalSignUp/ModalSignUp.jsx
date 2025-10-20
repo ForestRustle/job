@@ -462,34 +462,34 @@ const ModalSignUp = ({ open }) => {
 	};
 
 	// npm i punycode
-function hasDoubleDashErrorWhenPunycodeInTarget(normalizedMail) {
-  if (typeof normalizedMail !== 'string') return false;
+	function hasDoubleDashErrorWhenPunycodeInTarget(normalizedMail) {
+		if (typeof normalizedMail !== 'string') return false;
 
-  const [local = '', domainAscii = ''] = normalizedMail?.split('@');
+		const [local = '', domainAscii = ''] = normalizedMail?.split('@');
 
-  const ddLocal  = local.includes('--');
-  const ddAscii  = domainAscii.includes('--'); 
+		const ddLocal = local.includes('--');
+		const ddAscii = domainAscii.includes('--');
 
-  // 0) если нигде нет `--` — точно ок
-  if (!ddLocal && !ddAscii) return false;
+		// 0) если нигде нет `--` — точно ок
+		if (!ddLocal && !ddAscii) return false;
 
-  // 1) локаль — всегда ошибка (пользователь набрал сам)
-  if (ddLocal) return true;
+		// 1) локаль — всегда ошибка (пользователь набрал сам)
+		if (ddLocal) return true;
 
-  // 2) домен: декодируем каждую метку punycode обратно в Unicode
-  const unicodeDomain = domainAscii
-    .split('.')
-    .map(label => label.startsWith('xn--') ? toUnicode(label) : label)
-    .join('.');
+		// 2) домен: декодируем каждую метку punycode обратно в Unicode
+		const unicodeDomain = domainAscii
+			.split('.')
+			.map(label => label.startsWith('xn--') ? toUnicode(label) : label)
+			.join('.');
 
-  const ddUnicode = unicodeDomain.includes('--');
+		const ddUnicode = unicodeDomain.includes('--');
 
-  // 2a) Если в Unicode-домене есть `--` → пользователь действительно набрал двойной дефис (в кириллице) → ошибка
-  if (ddUnicode) return true;
+		// 2a) Если в Unicode-домене есть `--` → пользователь действительно набрал двойной дефис (в кириллице) → ошибка
+		if (ddUnicode) return true;
 
-  // 2b) Иначе (в ASCII были `--`, но в Unicode их нет) → это служебные дефисы punycode → не ошибка
-  return false;
-}
+		// 2b) Иначе (в ASCII были `--`, но в Unicode их нет) → это служебные дефисы punycode → не ошибка
+		return false;
+	}
 
 
 	//валидация формы
@@ -528,10 +528,10 @@ function hasDoubleDashErrorWhenPunycodeInTarget(normalizedMail) {
 					text: "",
 				});
 			} else if (hasDoubleDashErrorWhenPunycodeInTarget(normalizedData.email)) {
-					newErrors.push({
-						id: "email",
-						text: errorSymbol + ": подряд два дефиса",
-					});
+				newErrors.push({
+					id: "email",
+					text: errorSymbol + ": подряд два дефиса",
+				});
 			}
 			else if (
 				normalizedData.email.includes("——") ||
@@ -1090,7 +1090,7 @@ function hasDoubleDashErrorWhenPunycodeInTarget(normalizedMail) {
 									<div className={styles.otp_form_text}>
 										Введите код, отправленный на почту
 									</div>
-									<div className={styles.otp_form_email}>{formData.email}</div>
+									<div className={styles.otp_form_email}>{toUnicode(formData.email)}</div>
 									<div className={styles.wrap_otp_input}>
 										<FormOtp
 											value={formData.otp}
