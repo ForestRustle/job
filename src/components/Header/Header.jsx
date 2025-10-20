@@ -146,10 +146,9 @@ const Header = () => {
 
 	useEffect(() => {
 		try {
-			const savedState = localStorage.getItem("modalState");
+			const savedState = sessionStorage.getItem("modalState");
 			if (!savedState) return;
 			const { isLogModalOpen, isSignModalOpen } = JSON.parse(savedState);
-			console.log('From localStorage:', isLogModalOpen, isSignModalOpen);
 			if (isLogModalOpen) {
 				dispatch(showModalLog());
 			}
@@ -165,7 +164,7 @@ const Header = () => {
 			isSignModalOpen: modal.isSignModalOpen,
 		}
 		try {
-			localStorage.setItem("modalState", JSON.stringify(payload));
+			sessionStorage.setItem("modalState", JSON.stringify(payload));
 		} catch (error) { }
 	}, [modal.isLogModalOpen, modal.isSignModalOpen]);
 

@@ -97,7 +97,7 @@ const ModalSignUp = ({ open }) => {
 	const [errorOtp, setErrorOtp] = useState(false);
 	// отслеживает состояние страниц окна
 	const [showedPage, setShowedPage] = useState(
-		typeof window === 'undefined' ? defaultPageState : safeParse(localStorage.getItem("modalCurrentState"), defaultPageState)
+		typeof window === 'undefined' ? defaultPageState : safeParse(sessionStorage.getItem("modalCurrentState"), defaultPageState)
 	);
 
 	const hasMounted = useRef(false);
@@ -126,7 +126,7 @@ const ModalSignUp = ({ open }) => {
 			return;
 		}
 		if (!open) return;
-		localStorage.setItem("modalCurrentState", JSON.stringify(showedPage));
+		sessionStorage.setItem("modalCurrentState", JSON.stringify(showedPage));
 	}, [showedPage, open]);
 
 	useEffect(() => {
@@ -181,7 +181,7 @@ const ModalSignUp = ({ open }) => {
 
 	useEffect(() => {
 		if (showedPage.step1 || showedPage.step2) {
-			const savedData = localStorage.getItem("signupData");
+			const savedData = sessionStorage.getItem("signupData");
 			if (savedData) {
 				setFormData(prev => ({ ...prev, ...JSON.parse(savedData) }));
 			}
@@ -310,7 +310,7 @@ const ModalSignUp = ({ open }) => {
 										step2: true,
 									}));
 									if (formData) {
-										localStorage.setItem("signupData", JSON.stringify(formData));
+										sessionStorage.setItem("signupData", JSON.stringify(formData));
 									}
 									startTimer();
 
@@ -342,11 +342,14 @@ const ModalSignUp = ({ open }) => {
 						const hasValidOTP = !!payload.has_valid_otp;
 						const timeTillNextOTP = Number(payload?.resend_available_in ?? 0);
 						setShowedPage((prev) => ({ ...prev, step1: false, step2: true }));
-						localStorage.setItem("signupData", JSON.stringify(formData));
+						sessionStorage.setItem("signupData", JSON.stringify(formData));
 						setErrors([]);
 
 						if (hasValidOTP) {
 							if (timeTillNextOTP > 0) {
+								timerRef.current = true;
+								setDisabled(true);
+								setIsActive(true);
 								setSeconds(timeTillNextOTP);
 							} else if (timeTillNextOTP === 0) {
 								startTimer(0)
@@ -411,8 +414,8 @@ const ModalSignUp = ({ open }) => {
 						step2: false,
 						verified: true,
 					}));
-					localStorage.removeItem("signupData");
-					localStorage.removeItem("modalCurrentState");
+					sessionStorage.removeItem("signupData");
+					sessionStorage.removeItem("modalCurrentState");
 					setErrorOtp(false);
 					dispatch(switchToAutorization());
 					showedPage.applicant
@@ -463,8 +466,8 @@ const ModalSignUp = ({ open }) => {
 						} else {
 							dispatch(getEmployerData(useUserId("access_token")));
 						}
-						localStorage.removeItem("modalCurrentState");
-						localStorage.removeItem("signupData")
+						sessionStorage.removeItem("modalCurrentState");
+						sessionStorage.removeItem("signupData")
 						localStorage.removeItem("sentFields");
 						localStorage.removeItem("prevEmail");
 						localStorage.removeItem("prevTuxNumber");
@@ -496,7 +499,9 @@ const ModalSignUp = ({ open }) => {
 
 	useEffect(() => {
 		if (showedPage.step2 && !timerRef.current && seconds === 0) {
-			const localRawData = localStorage.getItem('signupData');
+			setDisabled(true);
+
+			const localRawData = sessionStorage.getItem('signupData');
 			const localParsedData = localRawData ? JSON.parse(localRawData) : null;
 			if (localParsedData && localParsedData.email) {
 				dispatch(getNextStepData(localParsedData.email)).then(async res => {
@@ -506,6 +511,9 @@ const ModalSignUp = ({ open }) => {
 
 					if (hasValidOTP) {
 						if (timeTillNextOTP > 0) {
+							timerRef.current = true;
+							setDisabled(true);
+							setIsActive(true);
 							setSeconds(timeTillNextOTP);
 						} else if (timeTillNextOTP === 0) {
 							startTimer(0)
@@ -796,8 +804,8 @@ const ModalSignUp = ({ open }) => {
 
 	// Обработчик создания резюме
 	const handleCreateResume = useCallback(() => {
-		localStorage.removeItem("modalCurrentState");
-		localStorage.removeItem("signupData");
+		sessionStorage.removeItem("modalCurrentState");
+		sessionStorage.removeItem("signupData");
 		dispatch(hideModalSign());
 		setFormData({ mode: storeData.mode.mode || null });
 		setShowedPage((prev) => ({
@@ -813,8 +821,8 @@ const ModalSignUp = ({ open }) => {
 
 	// Обработчик создания вакансии
 	const handleCreateVacancy = useCallback(() => {
-		localStorage.removeItem("modalCurrentState");
-		localStorage.removeItem("signupData");
+		sessionStorage.removeItem("modalCurrentState");
+		sessionStorage.removeItem("signupData");
 		dispatch(hideModalSign());
 		setFormData({ mode: storeData.mode.mode || null });
 		setShowedPage((prev) => ({
@@ -835,8 +843,8 @@ const ModalSignUp = ({ open }) => {
 			e.preventDefault();
 
 			dispatch(hideModalSign());
-			localStorage.removeItem("modalCurrentState");
-			localStorage.removeItem("signupData");
+			sessionStorage.removeItem("modalCurrentState");
+			sessionStorage.removeItem("signupData");
 
 			const isApplicantMode =
 				formData.mode === "Я ищу работу" || showedPage.applicant;
@@ -1114,8 +1122,8 @@ const ModalSignUp = ({ open }) => {
 									className={`${styles.link} ${styles.underline} `}
 									onClick={(e) => {
 										e.preventDefault();
-										localStorage.removeItem("modalCurrentState");
-										localStorage.removeItem("signupData");
+										sessionStorage.removeItem("modalCurrentState");
+										sessionStorage.removeItem("signupData");
 										dispatch(hideModalSign());
 										dispatch(showModalLog());
 										setFormData({ mode: storeData.mode.mode || null });
@@ -1280,8 +1288,8 @@ const ModalSignUp = ({ open }) => {
 								className={`${styles.link} ${styles.underline}`}
 								onClick={(e) => {
 									e.preventDefault();
-									localStorage.removeItem("modalCurrentState");
-									localStorage.removeItem("signupData");
+									sessionStorage.removeItem("modalCurrentState");
+									sessionStorage.removeItem("signupData");
 									dispatch(hideModalSign());
 									setFormData({ mode: storeData.mode.mode || null });
 									setShowedPage((prev) => ({
