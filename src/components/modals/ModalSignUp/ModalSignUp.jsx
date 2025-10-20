@@ -533,12 +533,12 @@ const ModalSignUp = ({ open }) => {
 			}
 
 		}
-		if (!showedPage.step2) {
-			timerRef.current = false;
-			setIsActive(false);
-			setSeconds(0);
-			setDisabled(false);
-		}
+		// if (!showedPage.step2) {
+		// 	timerRef.current = false;
+		// 	setIsActive(false);
+		// 	setSeconds(0);
+		// 	setDisabled(false);
+		// }
 	}, [showedPage.step2, seconds]);
 
 	const handleResend = () => {
