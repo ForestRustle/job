@@ -142,7 +142,7 @@ const ModalSignUp = ({ open }) => {
 		}
 
 		return () => clearInterval(timer);
-	}, [isActive, seconds]);
+	}, [isActive]);
 
 	useEffect(() => {
 		if (seconds > 0) {
