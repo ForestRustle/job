@@ -232,7 +232,7 @@ const About = () => {
 							type="email"
 							id="email"
 							inputName="email"
-							value={toUnicode(formData.user.email)}
+							value={formData.user.email ? toUnicode(formData.user.email) : ''}
 							onChange={handleChange}
 							disabled
 							className={`${styles.input} ${errors.email ? styles.errorBorder : ""}`}

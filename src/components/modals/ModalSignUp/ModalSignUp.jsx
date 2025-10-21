@@ -1239,7 +1239,7 @@ const ModalSignUp = ({ open }) => {
 									<div className={styles.otp_form_text}>
 										Введите код, отправленный на почту
 									</div>
-									<div className={styles.otp_form_email}>{toUnicode(formData.email)}</div>
+									<div className={styles.otp_form_email}>{formData.email ? toUnicode(formData.email) : ''}</div>
 									<div className={styles.wrap_otp_input}>
 										<FormOtp
 											value={formData.otp}

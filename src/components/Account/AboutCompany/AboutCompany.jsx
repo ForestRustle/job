@@ -382,7 +382,7 @@ const AboutCompany = () => {
 								className={`${styles.formInput} ${showErrors && errors.email ? styles.errorBorder : ""
 									}`}
 								type='email'
-								value={toUnicode(formData.user.email)}
+								value={formData.user.email ? toUnicode(formData.user.email) : ''}
 								onChange={handleChange}
 								placeholder='example@gmail.com'
 								id='email'
