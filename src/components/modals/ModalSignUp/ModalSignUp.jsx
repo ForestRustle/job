@@ -1119,7 +1119,7 @@ const ModalSignUp = ({ open }) => {
 									<button
 										className={`${styles.btn} ${styles.top}`}
 										onClick={onClickNext}
-										disabled={isLoading}
+										// disabled={isLoading}
 									>
 										Зарегистрироваться
 									</button>
