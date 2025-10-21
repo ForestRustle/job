@@ -8,7 +8,7 @@ import {
 import HeaderSelectModeButton from "./HeaderSelectModeButton/HeaderSelectModeButton";
 import { useCookie } from "@/hooks/useCookie";
 import { disableAutorization } from "@/store/authorizationSlice";
-import { showModalLog } from "@/store/modalSlice";
+import { showModalLog, showModalSign } from "@/store/modalSlice";
 import { switchToApplicant, switchToEmployer } from "@/store/modeSlice";
 import Cookies from "js-cookie";
 import Link from "next/link";
@@ -143,6 +143,32 @@ const Header = () => {
 			window.removeEventListener("resize", checkMobile);
 		};
 	}, []);
+
+	useEffect(() => {
+		try {
+			const savedState = sessionStorage.getItem("modalState");
+			if (!savedState) return;
+			const { isLogModalOpen, isSignModalOpen } = JSON.parse(savedState);
+			if (isLogModalOpen) {
+				dispatch(showModalLog());
+			}
+			if (isSignModalOpen) {
+				dispatch(showModalSign());
+			}
+		} catch (error) { }
+	}, [dispatch]);
+
+	useEffect(() => {
+		const payload = {
+			isLogModalOpen: modal.isLogModalOpen,
+			isSignModalOpen: modal.isSignModalOpen,
+		}
+		try {
+			sessionStorage.setItem("modalState", JSON.stringify(payload));
+		} catch (error) { }
+	}, [modal.isLogModalOpen, modal.isSignModalOpen]);
+
+
 
 	return (
 		<>

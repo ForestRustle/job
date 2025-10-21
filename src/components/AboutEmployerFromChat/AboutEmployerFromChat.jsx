@@ -15,7 +15,7 @@ const AboutEmployerFromChat = () => {
   const navigation = useSelector(({ navigation }) => navigation.backPage);
   const router = useRouter();
   const dispatch = useDispatch();
-  const [employerVacancies, setEmployerVacancies] = useState([]);
+  const [employerVacancies, setEmployerVacancies] = useState(null);
   const [loading, setLoading] = useState(true);
 
   const vacancy_ids = useSelector(
@@ -23,31 +23,39 @@ const AboutEmployerFromChat = () => {
   );
 
   useEffect(() => {
-    const fetchVacancies = async () => {
-      const fetchedVacancies = [];
-      for (const id of vacancy_ids) {
-        const vacancy = await dispatch(getVacancyForApplicant(id));
+    let cancelled = false;
 
-        if (vacancy.payload.id) {
-          fetchedVacancies.push(vacancy.payload);
+    const fetchVacancies = async () => {
+      setLoading(true);
+      if (!Array.isArray(vacancy_ids) || vacancy_ids.length === 0) {
+        if (!cancelled) {
+          setEmployerVacancies([]);
+          setLoading(false);
         }
+        return;
       }
 
-      // await dispatch(getVacancyForApplicant(employerVacancies[0].id));
-      setEmployerVacancies(fetchedVacancies);
-      setLoading(false);
+      try {
+        const result = await Promise.all(
+          vacancy_ids.map((id) => dispatch(getVacancyForApplicant(id)).unwrap().catch(() => null))
+        );
+        const fetchedVacancies = result.filter(vacancy => vacancy && vacancy.id);
+        if (!cancelled) {
+          setEmployerVacancies(fetchedVacancies);
+          setLoading(false);
+        }
+      } catch {
+        if (!cancelled) {
+          setEmployerVacancies([]);
+          setLoading(false);
+        }
 
-      
+      }
     };
     fetchVacancies();
-
-    // dispatch(setCurrentId(null));
+    return () => { cancelled = true; };
   }, [dispatch, vacancy_ids]);
-
-
-
   
-
   function declineVacancy(count) {
     if (count === 1) {
       return `${count} вакансия`;
@@ -98,12 +106,11 @@ const AboutEmployerFromChat = () => {
         <div className={styles.sidebarContent}>
           <h2 className={styles.heading}>Вакансии компании</h2>
           <button
-            onClick={() => {
-              router.push(linkHrefApplicantAboutEmployersVacancies);
-            }}
+            onClick={() => router.push(linkHrefApplicantAboutEmployersVacancies)}
             className={styles.link}
+            disabled={loading || !Array.isArray(employerVacancies) || employerVacancies.length === 0}
           >
-            {declineVacancy(employerVacancies.length)}
+            {loading ? 'Загрузка...' : Array.isArray(employerVacancies) ? declineVacancy(employerVacancies.length) : ''}
           </button>
         </div>
       </aside>

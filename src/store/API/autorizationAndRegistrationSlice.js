@@ -3,6 +3,36 @@ import { useUnformateTaxNumber } from "@/hooks/useUnformateTaxNumber";
 import { BASE_URL } from "./path";
 import { validateTokenSecurityBeforeSet } from "@/auth/TokenSecurity";
 
+
+export const getNextStepData = createAsyncThunk(
+	"autorizationAndRegistration/getNextStepData",
+	async (emailData, thunkAPI) => {
+		console.log('Data: ', emailData)
+		try {
+			const response = await fetch(`${BASE_URL}/auth/next-step/`, {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json",
+				},
+				body: JSON.stringify({ email: emailData })
+			})
+			if (!response.ok) {
+				const errorText = await response.text();
+				const errorObject = JSON.parse(errorText);
+				console.log("Error response:", errorObject);
+				return thunkAPI.rejectWithValue(errorObject);
+			}
+
+			const responseData = await response.json();
+			console.log(response, responseData);
+			return responseData;
+		} catch (error) {
+			console.log("Error on nextStepData: ", error);
+			return thunkAPI.rejectWithValue({ message: error.message })
+		}
+	}
+);
+
 export const postApplicantData = createAsyncThunk(
 	"autorizationAndRegistration/postApplicantData",
 	async (applicantData, thunkAPI) => {
@@ -275,16 +305,21 @@ const autorizationAndRegistrationSlice = createSlice({
 		//! post applicant
 		builder.addCase(postApplicantData.fulfilled, (state, action) => {
 			state.responseErrors = [];
+			state.isLoading = false;
 			console.log("Post applicant registration data");
 		});
 		builder.addCase(postApplicantData.rejected, (state, action) => {
 			state.responseErrors = [];
 			state.responseErrors.push(action.payload);
+			state.isLoading = false;
 			console.log(
 				"Fetch error to post applicant registration data",
 				action.payload
 			);
 		});
+		builder.addCase(postApplicantData.pending, (state) => {
+			state.isLoading = true;
+		})
 		//! post employer
 		builder.addCase(postEmployerData.fulfilled, (state, action) => {
 			state.responseErrors = [];

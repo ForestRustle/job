@@ -5,6 +5,7 @@ import FormAddress from "@/components/UI/Form/FormAddress/FormAddress";
 import FormAvatar from "@/components/UI/Form/FormAvatar/FormAvatar";
 import FormInput from "@/components/UI/Form/FormInput/FormInput";
 import Notification from "@/components/UI/Notification/Notification";
+import { toUnicode } from 'punycode/';
 import {
 	errorEmailFormat,
 	errorEmpty,
@@ -381,7 +382,7 @@ const AboutCompany = () => {
 								className={`${styles.formInput} ${showErrors && errors.email ? styles.errorBorder : ""
 									}`}
 								type='email'
-								value={formData.user.email}
+								value={toUnicode(formData.user.email)}
 								onChange={handleChange}
 								placeholder='example@gmail.com'
 								id='email'
