@@ -331,6 +331,9 @@
     background-color: $colorButtonDarkActive;
     cursor: pointer;
   }
+  &:disabled {
+    background-color: $colorButtonDisabled;
+  }
 }
 .last_header {
   display: flex;

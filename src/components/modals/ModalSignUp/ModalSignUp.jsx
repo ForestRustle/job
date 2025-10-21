@@ -1,3 +1,5 @@
+'use client';
+
 import {
 	linkHrefCreateResume,
 	linkHrefCreateVacancy,
@@ -33,6 +35,7 @@ import {
 	postResendEmailData,
 	postVerifyData,
 	updateRegistrationData,
+	getNextStepData
 } from "@/store/API/autorizationAndRegistrationSlice";
 import {
 	disableAutorization,
@@ -40,8 +43,7 @@ import {
 } from "@/store/authorizationSlice";
 import { hideModalSign, showModalLog } from "@/store/modalSlice";
 import { switchToApplicant, switchToEmployer } from "@/store/modeSlice";
-import Link from "next/link";
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useEffect, useState, useCallback, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import usePreventScroll from "../../../hooks/usePreventScroll";
 import styles from "./ModalSignUp.module.scss";
@@ -53,10 +55,25 @@ import { useRouter, usePathname } from "next/navigation";
 import { useUserId } from "@/hooks/useUserId";
 import { normalizeFormText } from "@/utils/normalizeFormText";
 
+const defaultPageState = {
+	mode: true,
+	step1: false,
+	applicant: false,
+	employer: false,
+	step2: false,
+	verified: false,
+}
+
+const safeParse = (value, defaultValue) => {
+	try {
+		return value ? { ...defaultValue, ...JSON.parse(value) } : defaultValue;
+	} catch (error) {
+		console.error("Error parsing JSON:", error);
+		return defaultValue;
+	}
+}
 
 const ModalSignUp = ({ open }) => {
-	if (!open) return null;
-
 	const router = useRouter();
 	const { isMobile } = useResponsiveLayout();
 	const pathname = usePathname();
@@ -71,6 +88,7 @@ const ModalSignUp = ({ open }) => {
 		({ autorizationAndRegistration }) =>
 			autorizationAndRegistration.responseErrors
 	);
+	const isLoading = useSelector(state => state.autorizationAndRegistration.isLoading)
 
 	// ошибки пароля
 	const [passwordErrors, setPasswordErrors] = useState([]);
@@ -79,14 +97,11 @@ const ModalSignUp = ({ open }) => {
 	// ошибка верификации
 	const [errorOtp, setErrorOtp] = useState(false);
 	// отслеживает состояние страниц окна
-	const [showedPage, setShowedPage] = useState({
-		mode: true,
-		step1: false,
-		applicant: storeData.mode.mode === "Я ищу работу",
-		employer: storeData.mode.mode === "Я ищу сотрудников",
-		step2: false,
-		verified: false,
-	});
+	const [showedPage, setShowedPage] = useState(
+		typeof window === 'undefined' ? defaultPageState : safeParse(sessionStorage.getItem("modalCurrentState"), defaultPageState)
+	);
+
+	const hasMounted = useRef(false);
 	// данные формы
 	const [formData, setFormData] = useState({
 		mode: storeData.mode.mode || null,
@@ -98,34 +113,41 @@ const ModalSignUp = ({ open }) => {
 	const [seconds, setSeconds] = useState(0);
 	const [isActive, setIsActive] = useState(false);
 
+	const timerRef = useRef(false);
+
 	useEffect(() => {
-		if (open) {
-			setShowedPage((prev) => ({
-				...prev,
-				mode: true,
-				step1: false,
-				step2: false,
-				verified: false,
-			}));
-			setErrors([]);
-			setErrorOtp(false);
-		}
+		if (!open) return;
+		setErrors([]);
+		setErrorOtp(false);
 	}, [open]);
 
 	useEffect(() => {
-		let timer;
-		if (isActive && seconds > 0) {
-			timer = setInterval(() => {
-				setSeconds((prevSeconds) => prevSeconds - 1);
-			}, 1000);
-		} else if (seconds === 0 && isActive) {
-			setIsActive(false);
-			setSendMoreTime("Отправить снова");
-			setDisabled(false);
+		if (!hasMounted.current) {
+			hasMounted.current = true;
+			return;
 		}
+		if (!open) return;
+		sessionStorage.setItem("modalCurrentState", JSON.stringify(showedPage));
+	}, [showedPage, open]);
+
+	useEffect(() => {
+		if (!isActive) return;
+
+		const timer = setInterval(() => {
+			setSeconds((prev) => {
+				if (prev <= 1) {
+					clearInterval(timer);
+					setIsActive(false);
+					setSendMoreTime("Отправить снова");
+					setDisabled(false);
+					return 0;
+				}
+				return prev - 1;
+			});
+		}, 1000);
 
 		return () => clearInterval(timer);
-	}, [isActive, seconds]);
+	}, [isActive]);
 
 	useEffect(() => {
 		if (seconds > 0) {
@@ -162,14 +184,23 @@ const ModalSignUp = ({ open }) => {
 		}
 	}, []);
 
+	useEffect(() => {
+		if (showedPage.step1 || showedPage.step2) {
+			const savedData = sessionStorage.getItem("signupData");
+			if (savedData) {
+				setFormData(prev => ({ ...prev, ...JSON.parse(savedData) }));
+			}
+		}
+	}, [showedPage.step1, showedPage.step2]);
+
 	// отслеживает почту для верификационного кода
 	useEffect(() => {
-		if (showedPage.step2)
+		if (showedPage.step2 && storeData.verify.email)
 			setFormData((prevFormData) => ({
 				...prevFormData,
 				email: storeData.verify.email,
 			}));
-	}, [storeData.verify.email]);
+	}, [storeData.verify.email, showedPage.step2]);
 
 	// отслеживает ввод 4-хзначного верификационного кода
 	useEffect(() => {
@@ -242,74 +273,124 @@ const ModalSignUp = ({ open }) => {
 					);
 
 				let postDataPromise;
+				dispatch(getNextStepData(formData.email)).then(async (res) => {
+					const payload = res.payload;
+					if (!payload) return;
+					const nextStep = payload.next_step
+					if (nextStep === 'REGISTER') {
+						if (showedPage.applicant) {
+							postDataPromise = dispatch(postApplicantData(normalizedData));
+						} else {
+							// Получаем данные из localStorage (если они есть)
+							const storedEmail = localStorage.getItem("prevEmail");
+							const storedTux = localStorage.getItem("prevTuxNumber");
+							const tuxChanged = formData.tux_number !== storedTux;
+							const emailChanged = formData.email !== storedEmail;
+							const shouldSend = tuxChanged || emailChanged;
 
-				if (showedPage.applicant) {
-					postDataPromise = dispatch(postApplicantData(normalizedData));
-				} else {
-					// Получаем данные из localStorage (если они есть)
-					const storedEmail = localStorage.getItem("prevEmail");
-					const storedTux = localStorage.getItem("prevTuxNumber");
+							if (shouldSend) {
+								postDataPromise = dispatch(postEmployerData(normalizedData)).then(
+									(response) => {
+										if (!response.error) {
+											setPrevTuxNumber(formData.tux_number);
+											setPrevEmail(formData.email);
 
-					const tuxChanged = formData.tux_number !== storedTux;
-					const emailChanged = formData.email !== storedEmail;
-
-					const shouldSend = tuxChanged || emailChanged;
-
-					if (shouldSend) {
-						postDataPromise = dispatch(postEmployerData(normalizedData)).then(
-							(response) => {
-								if (!response.error) {
-									setPrevTuxNumber(formData.tux_number);
-									setPrevEmail(formData.email);
-
-									localStorage.setItem("prevEmail", formData.email);
-									localStorage.setItem("prevTuxNumber", formData.tux_number);
-								}
-								return response;
+											localStorage.setItem("prevEmail", formData.email);
+											localStorage.setItem("prevTuxNumber", formData.tux_number);
+										}
+										return response;
+									}
+								);
+							} else {
+								postDataPromise = Promise.resolve({ error: false });
 							}
-						);
-					} else {
-						postDataPromise = Promise.resolve({ error: false });
-					}
-				}
-
-				postDataPromise
-					.then((response) => {
-						if (!response.error) {
-							setShowedPage((prev) => ({
-								...prev,
-								step1: false,
-								step2: true,
-							}));
-							startTimer();
-
-							const updatedSent = {
-								tux_number: true,
-								email: true,
-							};
-							setSentFields(updatedSent);
-
-							localStorage.setItem("sentFields", JSON.stringify(updatedSent));
 						}
-					})
-					.catch((error) => {
-						const errorMessage = error.message || "An error occurred";
+
+						postDataPromise
+							.then((response) => {
+								if (!response.error) {
+									setShowedPage((prev) => ({
+										...prev,
+										step1: false,
+										step2: true,
+									}));
+									if (formData) {
+										sessionStorage.setItem("signupData", JSON.stringify(formData));
+									}
+									startTimer();
+
+									const updatedSent = {
+										tux_number: true,
+										email: true,
+									};
+									setSentFields(updatedSent);
+
+									localStorage.setItem("sentFields", JSON.stringify(updatedSent));
+									setErrors([]);
+								}
+							})
+							.catch((error) => {
+								const errorMessage = error.message || "An error occurred";
+								setErrors((prev) => [
+									...prev,
+									{
+										id: "email",
+										text: errorMessage,
+									},
+									{
+										id: "tux_number",
+										text: errorMessage,
+									},
+								]);
+							});
+					} else if (nextStep === "VERIFY_OTP") {
+						const hasValidOTP = !!payload.has_valid_otp;
+						const timeTillNextOTP = Number(payload?.resend_available_in ?? 0);
+						setShowedPage((prev) => ({ ...prev, step1: false, step2: true }));
+						sessionStorage.setItem("signupData", JSON.stringify(formData));
+						setErrors([]);
+
+						if (hasValidOTP) {
+							if (timeTillNextOTP > 0) {
+								timerRef.current = true;
+								setDisabled(true);
+								setIsActive(true);
+								setSeconds(timeTillNextOTP);
+							} else {
+								timerRef.current = false;
+								setIsActive(false);
+								setSeconds(0);
+								setDisabled(false);
+								setSendMoreTime("Отправить снова");
+							}
+							return;
+						}
+
+						if (!hasValidOTP) {
+							if (timeTillNextOTP <= 0) {
+								try {
+									await dispatch(postResendEmailData(formData.email)).unwrap();
+									startTimer();
+								} catch {
+									startTimer();
+								}
+							} else {
+								startTimer();
+							}
+						}
+
+					} else if (nextStep === "LOGIN") {
 						setErrors((prev) => [
-							...prev,
-							{
-								id: "email",
-								text: errorMessage,
-							},
-							{
-								id: "tux_number",
-								text: errorMessage,
-							},
+							...prev.filter((e) => e.id !== "email"),
+							{ id: "email", text: "Пользователь с таким email уже существует." },
 						]);
-					});
+					} else {
+						console.log("something went wrong, going to fallback")
+					}
+				})
 			}
 		}
 	};
-	//
 
 	useEffect(() => {
 		if (responseErrors.length > 0) {
@@ -341,6 +422,8 @@ const ModalSignUp = ({ open }) => {
 						step2: false,
 						verified: true,
 					}));
+					sessionStorage.removeItem("signupData");
+					sessionStorage.removeItem("modalCurrentState");
 					setErrorOtp(false);
 					dispatch(switchToAutorization());
 					showedPage.applicant
@@ -391,6 +474,8 @@ const ModalSignUp = ({ open }) => {
 						} else {
 							dispatch(getEmployerData(useUserId("access_token")));
 						}
+						sessionStorage.removeItem("modalCurrentState");
+						sessionStorage.removeItem("signupData")
 						localStorage.removeItem("sentFields");
 						localStorage.removeItem("prevEmail");
 						localStorage.removeItem("prevTuxNumber");
@@ -413,11 +498,66 @@ const ModalSignUp = ({ open }) => {
 	}, [storeData.verified]);
 
 	// Функции-обработчики
-	const startTimer = () => {
-		setSeconds(60);
+	const startTimer = (initial = 60) => {
+		setSeconds(initial);
 		setDisabled(true);
 		setIsActive(true);
+		timerRef.current = true;
 	};
+
+	useEffect(() => {
+		if (showedPage.step2 && !timerRef.current && seconds === 0) {
+
+			const localRawData = sessionStorage.getItem('signupData');
+			const localParsedData = localRawData ? JSON.parse(localRawData) : null;
+			if (localParsedData && localParsedData.email) {
+				dispatch(getNextStepData(localParsedData.email)).then(async res => {
+					const payload = res.payload;
+					const hasValidOTP = !!payload.has_valid_otp;
+					const timeTillNextOTP = Number(payload?.resend_available_in ?? 0)
+
+					if (hasValidOTP) {
+						if (timeTillNextOTP > 0) {
+							timerRef.current = true;
+							setDisabled(true);
+							setIsActive(true);
+							setSeconds(timeTillNextOTP);
+						} else {
+							timerRef.current = false;
+							setIsActive(false);
+							setSeconds(0);
+							setDisabled(false);
+							setSendMoreTime("Отправить снова");
+						}
+						return;
+					}
+
+					if (!hasValidOTP) {
+						if (timeTillNextOTP <= 0) {
+							try {
+								await dispatch(postResendEmailData(localParsedData.email)).unwrap();
+								startTimer();
+							} catch {
+								startTimer();
+							}
+						} else {
+							startTimer();
+						}
+					}
+				})
+			} else {
+				startTimer();
+			}
+
+		}
+		if (!showedPage.step2) {
+			timerRef.current = false;
+			setIsActive(false);
+			setSeconds(0);
+			setDisabled(false);
+			setSendMoreTime("Отправить снова");
+		}
+	}, [showedPage.step2, seconds]);
 
 	const handleResend = () => {
 		if (!disabled) {
@@ -706,6 +846,8 @@ const ModalSignUp = ({ open }) => {
 
 	// Обработчик создания резюме
 	const handleCreateResume = useCallback(() => {
+		sessionStorage.removeItem("modalCurrentState");
+		sessionStorage.removeItem("signupData");
 		dispatch(hideModalSign());
 		setFormData({ mode: storeData.mode.mode || null });
 		setShowedPage((prev) => ({
@@ -721,6 +863,8 @@ const ModalSignUp = ({ open }) => {
 
 	// Обработчик создания вакансии
 	const handleCreateVacancy = useCallback(() => {
+		sessionStorage.removeItem("modalCurrentState");
+		sessionStorage.removeItem("signupData");
 		dispatch(hideModalSign());
 		setFormData({ mode: storeData.mode.mode || null });
 		setShowedPage((prev) => ({
@@ -741,6 +885,8 @@ const ModalSignUp = ({ open }) => {
 			e.preventDefault();
 
 			dispatch(hideModalSign());
+			sessionStorage.removeItem("modalCurrentState");
+			sessionStorage.removeItem("signupData");
 
 			const isApplicantMode =
 				formData.mode === "Я ищу работу" || showedPage.applicant;
@@ -755,7 +901,7 @@ const ModalSignUp = ({ open }) => {
 		},
 		[dispatch, router, formData.mode, showedPage.applicant]
 	);
-
+	if (!open) return null;
 	return (
 		<div className={styles.modal_overlay}>
 			<div
@@ -1006,6 +1152,7 @@ const ModalSignUp = ({ open }) => {
 									<button
 										className={`${styles.btn} ${styles.top}`}
 										onClick={onClickNext}
+										// disabled={isLoading}
 									>
 										Зарегистрироваться
 									</button>
@@ -1017,6 +1164,8 @@ const ModalSignUp = ({ open }) => {
 									className={`${styles.link} ${styles.underline} `}
 									onClick={(e) => {
 										e.preventDefault();
+										sessionStorage.removeItem("modalCurrentState");
+										sessionStorage.removeItem("signupData");
 										dispatch(hideModalSign());
 										dispatch(showModalLog());
 										setFormData({ mode: storeData.mode.mode || null });
@@ -1181,6 +1330,8 @@ const ModalSignUp = ({ open }) => {
 								className={`${styles.link} ${styles.underline}`}
 								onClick={(e) => {
 									e.preventDefault();
+									sessionStorage.removeItem("modalCurrentState");
+									sessionStorage.removeItem("signupData");
 									dispatch(hideModalSign());
 									setFormData({ mode: storeData.mode.mode || null });
 									setShowedPage((prev) => ({
