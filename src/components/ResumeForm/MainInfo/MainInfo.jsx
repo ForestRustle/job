@@ -776,7 +776,7 @@ const MainInfo = () => {
               type="email"
               inputName="email"
               placeholder="example@gmail.com"
-              value={toUnicode(formData.email)}
+              value={formData.email ? toUnicode(formData.email) : ''}
               onChange={handleInputChange}
               className={getErrorClass('email')}
               disabled={true}
