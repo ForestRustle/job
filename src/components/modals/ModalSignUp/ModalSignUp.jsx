@@ -130,16 +130,20 @@ const ModalSignUp = ({ open }) => {
 	}, [showedPage, open]);
 
 	useEffect(() => {
-		let timer;
-		if (isActive && seconds > 0) {
-			timer = setInterval(() => {
-				setSeconds((prevSeconds) => prevSeconds - 1);
-			}, 1000);
-		} else if (seconds === 0 && isActive) {
-			setIsActive(false);
-			setSendMoreTime("Отправить снова");
-			setDisabled(false);
-		}
+		if (!isActive) return;
+
+		const timer = setInterval(() => {
+			setSeconds((prev) => {
+				if (prev <= 1) {
+					clearInterval(timer);
+					setIsActive(false);
+					setSendMoreTime("Отправить снова");
+					setDisabled(false);
+					return 0;
+				}
+				return prev - 1;
+			});
+		}, 1000);
 
 		return () => clearInterval(timer);
 	}, [isActive]);
