@@ -55,7 +55,7 @@ const AboutEmployerFromChat = () => {
     fetchVacancies();
     return () => { cancelled = true; };
   }, [dispatch, vacancy_ids]);
-
+  
   function declineVacancy(count) {
     if (count === 1) {
       return `${count} вакансия`;

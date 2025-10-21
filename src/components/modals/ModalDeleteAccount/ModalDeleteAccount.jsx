@@ -58,6 +58,7 @@ const ModalDeleteAccount = ({ open, handleClose, handleNext, goToSupport }) => {
 		}
 
 		const userType = mode === true ? "applicant" : "employer";
+
 		const deleteUrl = `${BASE_URL}/${userType}/${userId}/delete/`;
 
 		const requestBody = {
