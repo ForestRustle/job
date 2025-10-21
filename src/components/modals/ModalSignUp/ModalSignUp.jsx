@@ -355,10 +355,12 @@ const ModalSignUp = ({ open }) => {
 								setDisabled(true);
 								setIsActive(true);
 								setSeconds(timeTillNextOTP);
-							} else if (timeTillNextOTP === 0) {
-								startTimer(0)
 							} else {
-								startTimer();
+								timerRef.current = false;
+								setIsActive(false);
+								setSeconds(0);
+								setDisabled(false);
+								setSendMoreTime("Отправить снова");
 							}
 							return;
 						}
@@ -367,6 +369,7 @@ const ModalSignUp = ({ open }) => {
 							if (timeTillNextOTP <= 0) {
 								try {
 									await dispatch(postResendEmailData(formData.email)).unwrap();
+									startTimer();
 								} catch {
 									startTimer();
 								}
@@ -503,7 +506,6 @@ const ModalSignUp = ({ open }) => {
 
 	useEffect(() => {
 		if (showedPage.step2 && !timerRef.current && seconds === 0) {
-			setDisabled(true);
 
 			const localRawData = sessionStorage.getItem('signupData');
 			const localParsedData = localRawData ? JSON.parse(localRawData) : null;
@@ -519,10 +521,12 @@ const ModalSignUp = ({ open }) => {
 							setDisabled(true);
 							setIsActive(true);
 							setSeconds(timeTillNextOTP);
-						} else if (timeTillNextOTP === 0) {
-							startTimer(0)
 						} else {
-							startTimer();
+							timerRef.current = false;
+							setIsActive(false);
+							setSeconds(0);
+							setDisabled(false);
+							setSendMoreTime("Отправить снова");
 						}
 						return;
 					}
@@ -550,6 +554,7 @@ const ModalSignUp = ({ open }) => {
 			setIsActive(false);
 			setSeconds(0);
 			setDisabled(false);
+			setSendMoreTime("Отправить снова");
 		}
 	}, [showedPage.step2, seconds]);
 
