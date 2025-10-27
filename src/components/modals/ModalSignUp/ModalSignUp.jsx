@@ -631,6 +631,24 @@ const ModalSignUp = ({ open }) => {
 		return false;
 	}
 
+	function hasCyrilicCharacter(normalizedMail) {
+		if (typeof normalizedMail !== 'string') return false;
+
+		const [local= '', domain= ''] = normalizedMail.split('@');
+
+		// Проверяем кириллические символы в local части
+		const cyrillicRegex = /[а-яё]/i;
+		if (cyrillicRegex.test(local)) {
+			return true;
+		}
+
+		// Проверяем punycode в domain части
+		if(domain.includes('xn--')) {
+			return true;
+		}
+		return false;
+	}
+
 
 	//валидация формы
 	const validateForm = () => {
@@ -657,54 +675,55 @@ const ModalSignUp = ({ open }) => {
 					text: "",
 				});
 			}
+			// Собираем все ошибки email в массив
+			const emailErrors = [];
+			
 			if (normalizedData.email === null) {
-				newErrors.push({
-					id: "email",
-					text: "",
-				});
+				emailErrors.push(errorEmpty);
 			} else if (normalizedData.email !== null && normalizedData.email.trim() === "") {
-				newErrors.push({
-					id: "email",
-					text: "",
-				});
-			} else if (hasDoubleDashErrorWhenPunycodeInTarget(normalizedData.email)) {
-				newErrors.push({
-					id: "email",
-					text: errorSymbol + ": подряд два дефиса",
-				});
+				emailErrors.push(errorEmpty);
 			}
-			else if (
+			
+			if (normalizedData.email && hasDoubleDashErrorWhenPunycodeInTarget(normalizedData.email)) {
+				emailErrors.push(errorSymbol + ": подряд два дефиса");
+			}
+
+			if (normalizedData.email && hasCyrilicCharacter(normalizedData.email)) {
+				emailErrors.push("Это поле не поддерживает кириллические символы. Введите данные латиницей.");
+			}
+
+			if (normalizedData.email && (
 				normalizedData.email.includes("——") ||
 				normalizedData.email.includes("––")
-			) {
+			)) {
+				emailErrors.push(errorSymbol + ": подряд два тире");
+			}
+			
+			if (normalizedData.email && normalizedData.email.includes("..")) {
+				emailErrors.push(errorSymbol + ": подряд две точки");
+			}
+			
+			if (normalizedData.email && normalizedData.email.includes("__")) {
+				emailErrors.push(errorSymbol + ": подряд два __");
+			}
+			
+			if (normalizedData.email && !regexEmail.test(normalizedData.email)) {
+				emailErrors.push(errorEmailFormat);
+			}
+			
+			if (normalizedData.email && normalizedData.email.length < 6) {
+				emailErrors.push(errorMinSymbols(6));
+			}
+			
+			if (normalizedData.email && normalizedData.email.length > 254) {
+				emailErrors.push(errorMaxSymbols(254));
+			}
+			
+			// Добавляем все ошибки email в newErrors
+			if (emailErrors.length > 0) {
 				newErrors.push({
 					id: "email",
-					text: errorSymbol + ": подряд два тире",
-				});
-			} else if (normalizedData.email.includes("..")) {
-				newErrors.push({
-					id: "email",
-					text: errorSymbol + ": подряд две точки",
-				});
-			} else if (normalizedData.email.includes("__")) {
-				newErrors.push({
-					id: "email",
-					text: errorSymbol + ": подряд два __",
-				});
-			} else if (!regexEmail.test(normalizedData.email)) {
-				newErrors.push({
-					id: "email",
-					text: errorEmailFormat,
-				});
-			} else if (normalizedData.email.length < 6) {
-				newErrors.push({
-					id: "email",
-					text: errorMinSymbols(6),
-				});
-			} else if (normalizedData.email.length > 254) {
-				newErrors.push({
-					id: "email",
-					text: errorMaxSymbols(254),
+					text: emailErrors,
 				});
 			}
 			if (showedPage.applicant) {
