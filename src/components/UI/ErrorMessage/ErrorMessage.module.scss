@@ -24,7 +24,43 @@
       @include font(12px, $colorTextError, 400);
       line-height: 14.4px;
     }
+    
+    .errorList {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      width: 100%;
+      
+      .errorItem {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 6px;
+        padding: 4px 0;
+        gap: 8px;
+        
+        &:last-child {
+          margin-bottom: 0;
+        }
+        
+        .errorText {
+          flex: 1;
+        }
+      }
+    }
   }
+  
+  @include _screenMobile {
+    .errortext {
+      .errorList {
+        .errorItem {
+          margin-bottom: 4px;
+          padding: 2px 0;
+          gap: 6px;
+        }
+      }
+    }
+  }
+  
   .biggerText {
     display: flex;
     @include flex(row, flex-start, center);

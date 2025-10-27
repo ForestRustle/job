@@ -32,7 +32,7 @@ const VacancyCard = ({item, setPublish, onCardSelect }) => {
     let dateCreate = 0;
     if (item.activated_at === null) dateCreate = new Date(item.created_at);
     else dateCreate = new Date(item.activated_at);
-    if (item.is_active === true) return `Осталось ${calcDaysLeft(dateCreate)} дней`;
+    if (item.is_active === true) return `Осталось ${leftDays(dateCreate)} дней`;
     if (item.is_archieved === true) return "Вакансия в архиве";
     if (item.is_moderated === true) return "вакансия на модерации";
   };
@@ -48,15 +48,10 @@ const VacancyCard = ({item, setPublish, onCardSelect }) => {
     let currentDate = Date.parse(new Date());
     let days = (currentDate - Date.parse(date)) / 86400000; //86400000 - ms в дне
     let result = 30 - Math.round(days);
+    if (result < 0) return 0;
     return result;
   };
 
-  const calcDaysLeft = (date) => {
-    let currentDate = Date.parse(new Date());
-    let days = (currentDate - Date.parse(date)) / 86400000; //86400000 - ms в дне
-    let result = 30 - Math.round(days);
-    return result;
-  };
 
   const years = () => {
     if (item.experience_to == 1) return "год";
