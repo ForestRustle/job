@@ -20,6 +20,7 @@
   padding: 60px 20px;
   max-width: 500px;
   width: 100%;
+  hyphens: none;
 
   .modal_content {
     display: flex;
@@ -35,6 +36,7 @@
       text-align: center;
       max-width: 400px;
       line-height: 1.4;
+      hyphens: none;
     }
   }
 
@@ -126,6 +128,7 @@
     position: relative;
     overflow-y: auto;
     gap: 16px;
+    hyphens: none;
     
     .modal_title {
       font-size: 22px;

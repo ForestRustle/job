@@ -2,11 +2,12 @@
 @import '@/template';
 
 .box {
-  width: 432px;
+  width: 450px;
   // height: 159px;
   height: fit-content;
   padding: 12px 20px 12px 20px;
   display: flex;
+  hyphens: none;
   @include flex(row, flex-start, flex-start);
   gap: 16px;
   border-radius: 10px;

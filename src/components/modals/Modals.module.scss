@@ -18,10 +18,9 @@
   background-color: $colorBackgroundForm;
   border-radius: 14px;
   padding: 60px 20px;
-
   max-width: 500px;
   width: 100%;
-
+  hyphens: none;
   .modal_content {
     display: flex;
     flex-direction: column;
