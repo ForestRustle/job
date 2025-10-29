@@ -140,8 +140,8 @@ const VacancieDescription = () => {
 								className={styles.title__logo__img}
 								src={
 									data &&
-									data.employer.logo !== null &&
-									data.employer.logo !== undefined
+									data?.employer?.logo !== null &&
+									data?.employer?.logo !== undefined
 										? `${data.employer.logo}`
 										: "/images/card/avatars_def/logo_def_company1.svg"
 								}

@@ -23,6 +23,7 @@
   padding: 60px;
   max-width: 604px;
   width: 100%;
+  hyphens: none;
   @include _screenMobile {
     height: 100%;
     border-radius: 0px;
