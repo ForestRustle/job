@@ -71,7 +71,6 @@ const ModalStep2 = ({
   const handleOtpChange = useCallback((e) => {
     const input = e.target.value;
     setOtp(input);
-  
     if (input.length === 4) {
       dispatch(postRestorePasswordConfirm({ email, otp: input }))
         .then((response) => {
@@ -82,7 +81,7 @@ const ModalStep2 = ({
         });
     }
   }, [dispatch, email]);
-  
+
   if (!isOpen) return null;
 
   return (
