@@ -137,8 +137,6 @@ const About = () => {
 		if (!validateForm()) return;
 
 		setIsSaving(true);
-		await new Promise((r) => setTimeout(r, 1000));
-		setIsSaving(false);
 
 		const normalizedData = normalizeFormText(formData);
 		const normalizedTel = normalizeTelForSubmit(normalizedData.user.phone);
@@ -153,7 +151,7 @@ const About = () => {
 			const updatedData = await dispatch(
 				patchApplicantData({ user_id: useUserId("access_token"), data: payload })
 			).unwrap();
-			console.log("Updated applicant data:", updatedData);
+
 			setFormData({
 				first_name: updatedData.first_name || "",
 				last_name: updatedData.last_name || "",
@@ -166,11 +164,12 @@ const About = () => {
 			setShowNotification(true);
 		}
 		catch (error) {
-			console.log(error.user.phone);
 			setErrors((prevErrors) => ({
 				...prevErrors,
-				phone: error.user?.phone ? error.user.phone[0] : undefined,
+				phone: error.user?.phone || error.phone || 'Ошибка сервера',
 			}));
+		} finally {
+			setIsSaving(false);
 		}
 	};
 

@@ -595,7 +595,7 @@ const MainInfo = () => {
         ok = false;
         setErrors(prev => [
           ...prev.filter(e => e.id !== 'phone'),
-          { id: 'phone', text: error.user?.phone[0] },
+          { id: 'phone', text: error.user?.phone[0] || error.phone || 'Ошибка сервера' },
         ]);
         setRequestError(true);
         setIsSubmitting(false);
