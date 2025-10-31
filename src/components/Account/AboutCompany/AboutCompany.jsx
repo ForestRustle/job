@@ -34,6 +34,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useFormateINN } from "@/hooks/useFormateINN";
 
 import FormText from "@/components/UI/Form/FormText/FormText";
+import { getServerPhoneError } from "@/helpers/getServerPhoneError";
 
 import {
 	useDivideIntoInputText,
@@ -58,6 +59,7 @@ const AboutCompany = () => {
 		description: "",
 	});
 	const [showErrors, setShowErrors] = useState(false);
+	const [serverErrors, setServerErrors] = useState({ phone: "" });
 
 	const [formData, setFormData] = useState({
 		company_name: accountUserData.company_name || null,
@@ -73,42 +75,44 @@ const AboutCompany = () => {
 	});
 
 	useEffect(() => {
+		if (accountPatchErrors && accountPatchErrors[0]) {
+			const msg = getServerPhoneError(accountPatchErrors[0]);
+			if (msg) {
+				setServerErrors(prev => ({ ...prev, phone: msg }));
+				setShowErrors(true);
+			}
+		}
+	}, [accountPatchErrors]);
+
+	useEffect(() => {
 		if (accountUserData || formData.user.email === "") {
 
 			setFormData({
-				company_name: accountUserData.company_name,
-				tux_number: accountUserData.tux_number,
-				logo: accountUserData.logo,
-				legal_address: accountUserData.legal_address,
-				url: accountUserData.url,
-				description: useDivideIntoInputText(accountUserData.description),
+				company_name: accountUserData.company_name ?? "",
+				tux_number: accountUserData.tux_number ?? "",
+				logo: accountUserData.logo ?? "",
+				legal_address: accountUserData.legal_address ?? "",
+				url: accountUserData.url ?? "",
+				description: useDivideIntoInputText(accountUserData.description) ?? "",
 				user: {
-					email: accountUserData.user.email,
-					phone: accountUserData.user.phone,
+					email: accountUserData.user.email ?? "",
+					phone: accountUserData.user.phone ?? "",
 				},
 			});
 		}
 	}, [accountUserData, formData.user.email]);
 
-	useEffect(() => {
-		const serverPhoneMsg = accountPatchErrors?.[0]?.user?.phone[0];
-		if (serverPhoneMsg) {
-			console.log("Server phone error message:", serverPhoneMsg);
-			setErrors((prevErrors) => ({
-				...prevErrors,
-				phone: serverPhoneMsg,
-			}));
-			setShowErrors(true);
-			console.log("Updated phone error state:", errors.phone, showErrors);
-		}
-	}, [accountPatchErrors, setErrors]);
+	const phoneErrorToShow = serverErrors.phone || (showErrors ? errors.phone : "");
 
 	const handleChange = (e) => {
 		let value = e.target.value;
 		const name = e.target.name;
-
 		setErrors((prevErrors) => ({
 			...prevErrors,
+			[name]: "",
+		}));
+		setServerErrors(prev => ({
+			...prev,
 			[name]: "",
 		}));
 		if (name === "email") {
@@ -235,36 +239,45 @@ const AboutCompany = () => {
 		setShowErrors(true);
 		if (!validateForm()) {
 			setIsSaving(true);
-			await new Promise((resolve) => setTimeout(resolve, 1000));
-			setIsSaving(false);
-			setShowNotification(true);
 			const normalizedData = normalizeFormText(formData);
 			const normalizedTel = normalizeTelForSubmit(normalizedData.user.phone);
-			dispatch(
-				patchEmployerData({
-					user_id: useUserId("access_token"),
-					data: {
-						company_name: normalizedData.company_name,
-						tux_number: normalizedData.tux_number,
-						logo: normalizedData.logo,
-						legal_address: normalizedData.legal_address,
-						url: normalizedData.url,
-						description: useDivideIntoParagraphs(normalizedData.description.trim()),
-						user: {
-							email: normalizedData.user.email,
-							phone: normalizedTel,
+			try {
+				await dispatch(
+					patchEmployerData({
+						user_id: useUserId("access_token"),
+						data: {
+							company_name: normalizedData.company_name,
+							tux_number: normalizedData.tux_number,
+							logo: normalizedData.logo,
+							legal_address: normalizedData.legal_address,
+							url: normalizedData.url,
+							description: useDivideIntoParagraphs(normalizedData.description.trim()),
+							user: {
+								email: normalizedData.user.email,
+								phone: normalizedTel,
+							},
 						},
-					},
-					logo: normalizedData.logo,
-				})
-			);
-
-			dispatch(
-				updateAccountUser({
-					user: "employer",
-					data: normalizedData,
-				})
-			);
+						logo: normalizedData.logo,
+					})
+				).unwrap();
+				dispatch(
+					updateAccountUser({
+						user: "employer",
+						data: normalizedData,
+					})
+				);
+				setShowNotification(true);
+			}
+			catch (error) {
+				const errorMsg = getServerPhoneError(error);
+				setServerErrors((prevErrors) => ({
+					...prevErrors,
+					phone: errorMsg,
+				}));
+				setShowErrors(true);
+			} finally {
+				setIsSaving(false);
+			}
 		}
 	};
 
@@ -405,12 +418,12 @@ const AboutCompany = () => {
 								placeholder='+7 (777) 777 77 77'
 								value={formData.user.phone}
 								onChange={handleChange}
-								className={`${styles.formInput} ${errors.phone ? styles.errorBorder : ""
+								className={`${styles.formInput} ${phoneErrorToShow ? styles.errorBorder : ""
 									}`}
 							/>
-							{showErrors && errors.phone && (
+							{phoneErrorToShow && (
 								<ErrorMessage
-									text={errors.phone === errorEmpty ? "" : errors.phone}
+									text={phoneErrorToShow}
 								/>
 							)}
 						</div>
