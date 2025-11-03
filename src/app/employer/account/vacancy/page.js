@@ -1,6 +1,5 @@
 "use client";
 
-import { linkHrefEditVacancy } from "@/Links";
 import Nav from "@/components/Nav/Nav";
 import VacancyDetails from "@/components/VacancyDetails/VacancyDetails";
 import VacancyList from "@/components/VacancyDetails/VacancyList";
@@ -8,7 +7,6 @@ import {
   getVacanciesListForEmployer,
   getVacancyForEmployer,
 } from "@/store/API/vacanciesSlice";
-import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { shallowEqual, useDispatch, useSelector } from "react-redux";
 import styles from "./page.module.scss";
@@ -21,10 +19,6 @@ import { setCurrentId } from "@/store/favPageSlice";
 
 const VacancyPage = () => {
   const dispatch = useDispatch();
-  // const isLoading = useSelector((state) => state.vacancies.isLoading);
-  // const vacanciesList = useSelector((state) =>
-  //   state.vacancies.vacanciesList.filter((item) => item.is_active === true)
-  // );
 
   const isLoading = useSelector((state) => state.vacancies.isLoading);
   const isPatch = useSelector((state) => state.companyVacancies.isPatch);
@@ -41,11 +35,8 @@ const VacancyPage = () => {
     }
   }, [currentId, vacanciesList]);
 
-  const filteredVacancies = useMemo(() => {
-    return vacanciesList.filter((item) => item.is_active === true);
-  }, [vacanciesList]);
+
     
-  // const isPatch = useSelector((state) => state.companyVacancies.isPatch);
 
   const [selectedVacancy, setSelectedVacancy] = useState(null);
 
@@ -97,9 +88,7 @@ const VacancyPage = () => {
     <main className={styles.main}>
       <nav className={styles.nav}>
         <Nav page="Вакансия" isVacancy={true} />
-        {/* <Link className={styles.nav__btn} href={linkHrefEditVacancy}>
-          Редактировать
-        </Link> */}
+       
       </nav>
       <>
         {isMobile ? (
