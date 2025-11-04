@@ -18,9 +18,8 @@ import { setStep } from "@/store/progressSlice";
 import { removeFormState } from "@/utils/formStateStorage";
 import { openWarningModal } from "@/store/formSlice";
 import { setPublish, setSelectedVacancyStore } from "@/store/API/vacanciesSlice";
-import { setCurrentId } from "@/store/favPageSlice";
 
-const VacancyCard = ({item, onCardSelect, onCardClick, isSelected = false, setAsideVisible, isMobile }) => {
+const VacancyCard = ({item, isSelected = false, setAsideVisible, isMobile }) => {
   const dispatch = useDispatch();
   const router = useRouter();
   const pathname = usePathname();
@@ -60,19 +59,38 @@ const VacancyCard = ({item, onCardSelect, onCardClick, isSelected = false, setAs
     if (item.experience_to >= 5) return "лет";
   };
 
+
+  const handlelink = (id, e) => {
+    e.stopPropagation();
+    if(id !== selectedVacancy?.id) {
+      dispatch(setSelectedVacancyStore(item));
+      dispatch(getVacancyForEmployer(id));
+      localStorage.setItem("selectedVacancyId", id);
+    }
+
+    // Закрываем сайдбар на мобильной версии, если функция передана
+    if (isMobile && setAsideVisible) {
+      setAsideVisible(false);
+    }
+     // Переходим только если мы не на целевой странице
+     if (pathname !== linkHrefAccountVacancy) {
+       router.push(linkHrefAccountVacancy);
+     }    
+  };
+
   const handleToggleStatus = (item, e, publishValue) => {
     e.stopPropagation();
-      if (onCardSelect) {
-        onCardSelect(item);
-      }
-      if (onCardClick) {
-        onCardClick(item);
-      }
       if (setPublish) {
       dispatch(setPublish(publishValue));
       }
+      dispatch(setSelectedVacancyStore(item));
+      localStorage.setItem("selectedVacancyId", item.id);
+
+
       dispatch(openWarningModal());
   };
+
+  
 
  
 
@@ -103,26 +121,6 @@ const VacancyCard = ({item, onCardSelect, onCardClick, isSelected = false, setAs
 
 
 
-  const handlelink = (id, e) => {
-    e.stopPropagation();
-    if(id !== selectedVacancy?.id) {
-      dispatch(setCurrentId(id)); 
-      dispatch(setSelectedVacancyStore(item));
-      dispatch(getVacancyForEmployer(id));
-      localStorage.setItem("selectedVacancyId", id);
-    }
-
-    // Закрываем сайдбар на мобильной версии, если функция передана
-    if (isMobile && setAsideVisible) {
-      setAsideVisible(false);
-    }
-     // Переходим только если мы не на целевой странице
-     if (pathname !== linkHrefAccountVacancy) {
-       router.push(linkHrefAccountVacancy);
-     }  
-     
-     
-  };
 
 
   return (
