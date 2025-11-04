@@ -22,29 +22,20 @@ import VacancyCard from "@/components/UI/VacancyCard/VacancyCard.js";
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 import ModalModerationWarning from '@/components/modals/ModalModerationWarning/ModalModerationWarning';
 import { closeWarningModal } from "@/store/formSlice";
-import { patchVacancy } from "@/store/API/vacanciesSlice";
-import { useEditVacancy } from "@/contexts/EditVacancyContext";
+import { patchVacancy, setPublish } from "@/store/API/vacanciesSlice";
 
 const CompanyVacancies = () => {
   const dispatch = useDispatch();
   const { isMobile } = useResponsiveLayout();
-  // Получаем из store modeStep - название активной вкладки
-
-  // const modeStep = useSelector((state) => state.companyVacancies.modeStep);
-  // const isPatch = useSelector((state) => state.companyVacancies.isPatch);
-  // const vacanciesList = useSelector((state) => state.vacancies.vacanciesList);
-
   const buttonsList = ["Все вакансии", "Активные", "Архивные", "На модерации"];
   const n = 5;
 
   // Стэйт для открытия/закрытия модального окна удаления всех архивных вакансий
   const [isOpen, setIsOpen] = useState(false);
   const [selectedCardId, setSelectedCardId] = useState(null);
-  const {publish, setPublish} = useEditVacancy();
+  const publish = useSelector((state) => state.vacancies.publish);
   const openWarningModal = useSelector((state) => state.form.openWarningModal);
 
-  // Стэйт для отображения скелетонов
-  // const isLoading = useSelector((state) => state.vacancies.isLoading);
 
   const selectedState = useSelector((state) => ({
     modeStep: state.companyVacancies.modeStep,
@@ -199,7 +190,7 @@ const CompanyVacancies = () => {
                       key={item.id}
                       item={item}
                       onCardSelect={setSelectedCardId}
-                      setPublish={setPublish}
+                      setPublish={(value) => dispatch(setPublish(value))}
                     />
                   ))}
                 </>
