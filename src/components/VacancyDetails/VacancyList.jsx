@@ -9,10 +9,8 @@ const VacancyList = ({
   onVacancySelect,
   selectedVacancy,
   onOptionClick,
-  setAsideVisible,
   isMobile,
 }) => {
-  const dispatch = useDispatch();
   
   const hendleClickCard = (vacancy) => {
     onVacancySelect(vacancy);
@@ -37,7 +35,6 @@ const VacancyList = ({
           onCardClick={hendleClickCard}
           isSelected={selectedVacancy?.id === vacancy.id}
           onCardSelect={onVacancySelect}
-          setAsideVisible={setAsideVisible}
           isMobile={isMobile}
         />
 

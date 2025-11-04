@@ -17,6 +17,7 @@ import ModalModerationWarning from "@/components/modals/ModalModerationWarning/M
 import { closeWarningModal } from "@/store/formSlice";
 import { patchVacancy } from "@/store/API/vacanciesSlice";
 import { setIsPatch } from "@/store/CompanyVacanciesSlice";
+import { setAsideVisible } from "@/store/uiSlice";
 
 
 const VacancyPage = () => {
@@ -50,10 +51,11 @@ const VacancyPage = () => {
     setSelectedVacancy(selectedVacancyStore);
   }, [selectedVacancyStore]);
 
-  const { isMobile, isAsideVisible, setAsideVisible } = useResponsiveLayout();
+  const { isMobile } = useResponsiveLayout();
+  const isAsideVisible = useSelector((state) => state.ui.isAsideVisible);
 
   const goBack = () => {
-    setAsideVisible(true);
+    dispatch(setAsideVisible(true));
   };
 
   useEffect(() => {
@@ -132,9 +134,8 @@ const VacancyPage = () => {
                     vacancies={vacanciesList}
                     selectedVacancy={selectedVacancy}
                     onOptionClick={() => {
-                      setAsideVisible(false);
+                      dispatch(setAsideVisible(false));
                     }}
-                    setAsideVisible={setAsideVisible}
                     isMobile={isMobile}
                   />
                 )}
@@ -168,6 +169,7 @@ const VacancyPage = () => {
                 <VacancyList
                   vacancies={vacanciesList}
                   selectedVacancy={selectedVacancy}
+                  isMobile={isMobile}
                 />
               )}
             </aside>
