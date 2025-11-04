@@ -5,7 +5,6 @@ import VacancyDetails from "@/components/VacancyDetails/VacancyDetails";
 import VacancyList from "@/components/VacancyDetails/VacancyList";
 import {
   getVacanciesListForEmployer,
-  getVacancyForEmployer,
 } from "@/store/API/vacanciesSlice";
 import { useEffect, useState } from "react";
 import { shallowEqual, useDispatch, useSelector } from "react-redux";
@@ -14,7 +13,6 @@ import useResponsiveLayout from "@/hooks/useResponsiveLayout";
 import BackButton from "@/components/UI/BackButton/BackButton";
 import VacancyDetailSkeleton from "@/components/VacancyDetails/Skeletones/VacancyDetailsSkeletones";
 import VacancyListSkeleton from "@/components/VacancyDetails/Skeletones/VacancyListSkeletones";
-import { setCurrentId } from "@/store/favPageSlice";
 import ModalModerationWarning from "@/components/modals/ModalModerationWarning/ModalModerationWarning";
 import { closeWarningModal } from "@/store/formSlice";
 import { patchVacancy } from "@/store/API/vacanciesSlice";
@@ -75,14 +73,6 @@ const VacancyPage = () => {
   }, [isPatch]);
 
 
-  const handleVacancySelect = (vacancy) => {
-    if (vacancy.id !== selectedVacancy?.id) {
-      setSelectedVacancy(vacancy);
-      localStorage.setItem("selectedVacancyId", vacancy.id);
-      dispatch(setCurrentId(vacancy.id));    
-      dispatch(getVacancyForEmployer(vacancy.id));
-    }
-  };
 
   useEffect(() => {
     const id = localStorage.getItem("selectedVacancyId");
@@ -141,10 +131,11 @@ const VacancyPage = () => {
                   <VacancyList
                     vacancies={vacanciesList}
                     selectedVacancy={selectedVacancy}
-                    onVacancySelect={handleVacancySelect}
                     onOptionClick={() => {
                       setAsideVisible(false);
                     }}
+                    setAsideVisible={setAsideVisible}
+                    isMobile={isMobile}
                   />
                 )}
               </aside>
@@ -177,7 +168,6 @@ const VacancyPage = () => {
                 <VacancyList
                   vacancies={vacanciesList}
                   selectedVacancy={selectedVacancy}
-                  onVacancySelect={handleVacancySelect}
                 />
               )}
             </aside>

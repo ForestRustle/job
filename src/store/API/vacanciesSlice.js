@@ -482,6 +482,7 @@ const initialState = {
   },
   publish: 0,
   vacanciesList: [],
+  selectedVacancy: null,
   responseErrors: [],
   isLoading: true,
   formResetVersion: 0,
@@ -528,6 +529,9 @@ const vacanciesSlice = createSlice({
     },
     setPublish: (state, action) => {
       state.publish = action.payload;
+    },
+    setSelectedVacancyStore: (state, action) => {
+      state.selectedVacancy = action.payload;
     }
   },
   extraReducers: (builder) => {
@@ -769,6 +773,7 @@ export const {
   cleanForm,
   resetVacancy,
   setPublish,
+  setSelectedVacancyStore,
 } = vacanciesSlice.actions;
 
 export default vacanciesSlice.reducer;

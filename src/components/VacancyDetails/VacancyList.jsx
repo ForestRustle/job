@@ -1,6 +1,5 @@
 import styles from "@/components/VacancyDetails/VacancyList.module.scss";
 import {
-  getVacancyForEmployer,
 } from "@/store/API/vacanciesSlice";
 import { useDispatch } from "react-redux";
 import VacancyCard from "@/components/UI/VacancyCard/VacancyCard";
@@ -10,13 +9,15 @@ const VacancyList = ({
   onVacancySelect,
   selectedVacancy,
   onOptionClick,
+  setAsideVisible,
+  isMobile,
 }) => {
   const dispatch = useDispatch();
   
   const hendleClickCard = (vacancy) => {
     onVacancySelect(vacancy);
     if (onOptionClick) onOptionClick();
-    dispatch(getVacancyForEmployer(vacancy.id));
+    // dispatch(getVacancyForEmpleoyer(vacancy.id));
   };
 
   // Сортируем вакансии так, чтобы выбранная была первой
@@ -36,6 +37,8 @@ const VacancyList = ({
           onCardClick={hendleClickCard}
           isSelected={selectedVacancy?.id === vacancy.id}
           onCardSelect={onVacancySelect}
+          setAsideVisible={setAsideVisible}
+          isMobile={isMobile}
         />
 
       ))}

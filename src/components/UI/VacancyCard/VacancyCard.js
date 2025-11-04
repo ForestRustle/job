@@ -12,21 +12,23 @@ import { linkHrefAccountVacancy, linkHrefEditVacancy } from "@/Links";
 import Link from "next/link";
 import { formatNumWithSpaces } from "@/helpers/formatNumberInput";
 import { setIsPatch } from "@/store/CompanyVacanciesSlice";
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import { setFirstPageForm } from "@/store/pageSlice";
 import { setStep } from "@/store/progressSlice";
 import { removeFormState } from "@/utils/formStateStorage";
 import { openWarningModal } from "@/store/formSlice";
-import { setPublish } from "@/store/API/vacanciesSlice";
+import { setPublish, setSelectedVacancyStore } from "@/store/API/vacanciesSlice";
+import { setCurrentId } from "@/store/favPageSlice";
 
-const VacancyCard = ({item, onCardSelect, onCardClick, isSelected = false }) => {
+const VacancyCard = ({item, onCardSelect, onCardClick, isSelected = false, setAsideVisible, isMobile }) => {
   const dispatch = useDispatch();
   const router = useRouter();
+  const pathname = usePathname();
   const isActive = Boolean(item.is_active === true);
   const isModerated = Boolean(item.is_moderated === true);
   const isArchieved = Boolean(item.is_archieved === true);
   const [isDelCard, setIsDelCard] = useState(false);
-
+  const selectedVacancy = useSelector((state) => state.vacancies.selectedVacancy);
   const statusInfo = (item) => {
     let dateCreate = 0;
     if (item.activated_at === null) dateCreate = new Date(item.created_at);
@@ -68,8 +70,8 @@ const VacancyCard = ({item, onCardSelect, onCardClick, isSelected = false }) => 
       }
       if (setPublish) {
       dispatch(setPublish(publishValue));
-    }
-    dispatch(openWarningModal());
+      }
+      dispatch(openWarningModal());
   };
 
  
@@ -103,13 +105,23 @@ const VacancyCard = ({item, onCardSelect, onCardClick, isSelected = false }) => 
 
   const handlelink = (id, e) => {
     e.stopPropagation();
-    if (onCardClick) {
-      onCardClick(item);
-    } else {
+    if(id !== selectedVacancy?.id) {
+      dispatch(setCurrentId(id)); 
+      dispatch(setSelectedVacancyStore(item));
       dispatch(getVacancyForEmployer(id));
       localStorage.setItem("selectedVacancyId", id);
-      router.push(linkHrefAccountVacancy);
     }
+
+    // Закрываем сайдбар на мобильной версии, если функция передана
+    if (isMobile && setAsideVisible) {
+      setAsideVisible(false);
+    }
+     // Переходим только если мы не на целевой странице
+     if (pathname !== linkHrefAccountVacancy) {
+       router.push(linkHrefAccountVacancy);
+     }  
+     
+     
   };
 
 
