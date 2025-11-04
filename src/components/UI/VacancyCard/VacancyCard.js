@@ -7,7 +7,6 @@ import { dateFormat } from "@/helpers/dateCreationFormated";
 import {
   deleteVacancy,
   getVacancyForEmployer,
-  patchVacancy,
 } from "@/store/API/vacanciesSlice";
 import { linkHrefAccountVacancy, linkHrefEditVacancy } from "@/Links";
 import Link from "next/link";
@@ -18,9 +17,9 @@ import { setFirstPageForm } from "@/store/pageSlice";
 import { setStep } from "@/store/progressSlice";
 import { removeFormState } from "@/utils/formStateStorage";
 import { openWarningModal } from "@/store/formSlice";
+import { setPublish } from "@/store/API/vacanciesSlice";
 
-
-const VacancyCard = ({item, setPublish, onCardSelect }) => {
+const VacancyCard = ({item, onCardSelect, onCardClick, isSelected = false }) => {
   const dispatch = useDispatch();
   const router = useRouter();
   const isActive = Boolean(item.is_active === true);
@@ -61,11 +60,14 @@ const VacancyCard = ({item, setPublish, onCardSelect }) => {
 
   const handleToggleStatus = (item, e, publishValue) => {
     e.stopPropagation();
-    if (onCardSelect) {
-      onCardSelect(item.id);
-    }
-    if (setPublish) {
-      setPublish(publishValue);
+      if (onCardSelect) {
+        onCardSelect(item);
+      }
+      if (onCardClick) {
+        onCardClick(item);
+      }
+      if (setPublish) {
+      dispatch(setPublish(publishValue));
     }
     dispatch(openWarningModal());
   };
@@ -99,11 +101,15 @@ const VacancyCard = ({item, setPublish, onCardSelect }) => {
 
 
 
-  const hendlelink = (id, e) => {
+  const handlelink = (id, e) => {
     e.stopPropagation();
-    dispatch(getVacancyForEmployer(id));
-    localStorage.setItem("selectedVacancyId", id);
-    router.push(linkHrefAccountVacancy);
+    if (onCardClick) {
+      onCardClick(item);
+    } else {
+      dispatch(getVacancyForEmployer(id));
+      localStorage.setItem("selectedVacancyId", id);
+      router.push(linkHrefAccountVacancy);
+    }
   };
 
 
@@ -133,7 +139,7 @@ const VacancyCard = ({item, setPublish, onCardSelect }) => {
           </div>
         </div>
       ) : (
-        <div className={styles.card} onClick={(e) => hendlelink(item.id, e)}>
+        <div className={`${styles.card} ${isActive ? styles.card_active : ""} ${isArchieved ? styles.card_archive : ""} ${isSelected ? styles.selected : ""}`} onClick={(e) => handlelink(item.id, e)}>
             <div className={styles.card__header}>
               <h2
                 className={`${styles.card__title} ${
@@ -142,49 +148,49 @@ const VacancyCard = ({item, setPublish, onCardSelect }) => {
               >
                 {item.position}
               </h2>
-              <div className={styles.card__actions}>
-                {isActive && (
-                  <img
-                    src="/images/card/archive.svg"
-                    alt="archive"
-                    className={styles.card__options__icons__img}
-                    onClick={(e) => handleToggleStatus(item, e, 0)}
-                  />
-                )}
-
-                {isArchieved && (
-                  <img
-                    src="/images/card/active.png"
-                    alt="active"
-                    className={styles.card__options__icons__img}
-                    onClick={(e) => handleToggleStatus(item, e, 1)}
-                  />
-                )}
-
-                {/* Кнопка редактирования для активных и архивированных вакансий */}
-                {(isActive || isArchieved) && (
-                  <Link
-                    href={linkHrefEditVacancy}
-                    onClick={(e) => hendleRedact(item.id, e)}
-                  >
+                <div className={styles.card__actions}>
+                  {isActive && (
                     <img
-                      src="/images/card/redact.svg"
-                      alt="redact"
+                      src="/images/card/archive.svg"
+                      alt="archive"
                       className={styles.card__options__icons__img}
+                      onClick={(e) => handleToggleStatus(item, e, 0)}
                     />
-                  </Link>
-                )}
+                  )}
 
-                {/* Кнопка удаления для всех статусов кроме неактивных */}
-                {(isActive || isArchieved || isModerated) && (
-                  <img
-                    src="/images/card/trash.svg"
-                    alt="delete"
-                    className={styles.card__options__icons__img}
-                    onClick={(e) => openDeleteModal(e)}
-                  />
-                )}
-              </div>
+                  {isArchieved && (
+                    <img
+                      src="/images/card/active.png"
+                      alt="active"
+                      className={styles.card__options__icons__img}
+                      onClick={(e) => handleToggleStatus(item, e, 1)}
+                    />
+                  )}
+
+                  {/* Кнопка редактирования для активных и архивированных вакансий */}
+                  {(isActive || isArchieved) && (
+                    <Link
+                      href={linkHrefEditVacancy}
+                      onClick={(e) => hendleRedact(item.id, e)}
+                    >
+                      <img
+                        src="/images/card/redact.svg"
+                        alt="redact"
+                        className={styles.card__options__icons__img}
+                      />
+                    </Link>
+                  )}
+
+                  {/* Кнопка удаления для всех статусов кроме неактивных */}
+                  {(isActive || isArchieved || isModerated) && (
+                    <img
+                      src="/images/card/trash.svg"
+                      alt="delete"
+                      className={styles.card__options__icons__img}
+                      onClick={(e) => openDeleteModal(e)}
+                    />
+                  )}
+                </div>
             </div>
             <div className={styles.card__content}>
               <div className={styles.data}>
