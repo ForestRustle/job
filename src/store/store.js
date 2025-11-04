@@ -38,6 +38,7 @@ import filterSlice from "./filterSlice";
 import navigationSlice from "./navigationSlice";
 import chatsAndMessagesReducer from "@/store/API/chatsSlice";
 import sortReducer from "./sortSlice";
+import uiSlice from "./uiSlice";
 
 
 
@@ -86,6 +87,7 @@ export const store = configureStore({
     filter: filterSlice,
     navigation: navigationSlice,
     chatsAndMessages: chatsAndMessagesReducer,
+    ui: uiSlice,
   },
 
   middleware: (getDefaultMiddleware) =>
