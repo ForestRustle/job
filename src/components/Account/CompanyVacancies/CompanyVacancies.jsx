@@ -35,6 +35,7 @@ const CompanyVacancies = () => {
   const [selectedCardId, setSelectedCardId] = useState(null);
   const publish = useSelector((state) => state.vacancies.publish);
   const openWarningModal = useSelector((state) => state.form.openWarningModal);
+  const selectedVacancy = useSelector((state) => state.vacancies.selectedVacancy);
 
 
   const selectedState = useSelector((state) => ({
@@ -91,30 +92,29 @@ const CompanyVacancies = () => {
   };
 
   // Находим выбранную карточку для получения её данных
-  const selectedItem = currentVacancies.find(item => item.id === selectedCardId);
   
   const handleConfirm = async () => {
-    if (selectedItem) {
+    if (selectedVacancy) {
       dispatch(closeWarningModal());
       setSelectedCardId(null);
       
       const data = {
-        position: selectedItem.position,
-        description: selectedItem.description,
-        qualification_requirements: selectedItem.qualification_requirements,
-        responsibilities: selectedItem.responsibilities,
-        address: selectedItem.address,
-        city: selectedItem.city,
-        conditions: selectedItem.conditions,
-        education_level: selectedItem.education_level,
-        experience_from: selectedItem.experience_from,
-        experience_to: selectedItem.experience_to,
+        position: selectedVacancy.position,
+        description: selectedVacancy.description,
+        qualification_requirements: selectedVacancy.qualification_requirements,
+        responsibilities: selectedVacancy.responsibilities,
+        address: selectedVacancy.address,
+        city: selectedVacancy.city,
+        conditions: selectedVacancy.conditions,
+        education_level: selectedVacancy.education_level,
+        experience_from: selectedVacancy.experience_from,
+        experience_to: selectedVacancy.experience_to,
         publish: publish,
-        no_experience: selectedItem.no_experience,
+        no_experience: selectedVacancy.no_experience,
       };
       
       try {
-        await dispatch(patchVacancy({ id: selectedItem.id, data })).unwrap();
+        await dispatch(patchVacancy({ id: selectedVacancy.id, data })).unwrap();
         dispatch(setIsPatch());
       } catch (error) {
         console.error('Ошибка при обновлении вакансии:', error);
@@ -207,7 +207,7 @@ const CompanyVacancies = () => {
           setSelectedCardId(null);
         }}
         handleConfirm={handleConfirm}
-        isArchived={selectedItem?.is_archieved || false}
+        isArchived={selectedVacancy?.is_archieved || false}
       />
     </>
   );
