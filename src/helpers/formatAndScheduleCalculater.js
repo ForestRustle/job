@@ -4,7 +4,7 @@ import { formatOptions, scheduleOptions } from "@/constants/sorterConstants";
 // Функция конвертации формата работы из массива чисел в массив строк
 export const format = (arr) => {
    const newFormat = [];
-   for (let i = 0; i < arr.length; i++) {
+   for (let i = 0; i < arr?.length; i++) {
      const index = Number(arr[i]) - 1; // Преобразуем из 1-based в 0-based индекс
      if (index >= 0 && index < formatOptions.length) {
        newFormat.push(formatOptions[index]);
@@ -16,7 +16,7 @@ export const format = (arr) => {
 // Функция конвертации графика работы из массива чисел в массив строк
 export const schedule = (arr) => {
    const newSchedule = [];
-   for (let i = 0; i < arr.length; i++) {
+   for (let i = 0; i < arr?.length; i++) {
      const index = Number(arr[i]) - 1; // Преобразуем из 1-based в 0-based индекс
      if (index >= 0 && index < scheduleOptions.length) {
        newSchedule.push(scheduleOptions[index]);
