@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { store } from "@/store/store";
 import styles from "./VacancyCard.module.scss";
 import { dateFormat } from "@/helpers/dateCreationFormated";
 import {
@@ -18,9 +19,12 @@ import { setStep } from "@/store/progressSlice";
 import { removeFormState } from "@/utils/formStateStorage";
 import { openWarningModal } from "@/store/formSlice";
 import { setPublish, setSelectedVacancyStore } from "@/store/API/vacanciesSlice";
+import { setAsideVisible } from "@/store/uiSlice";
+import useResponsiveLayout from "@/hooks/useResponsiveLayout";
 
-const VacancyCard = ({item, isSelected = false, setAsideVisible, isMobile }) => {
+const VacancyCard = ({item, isSelected = false }) => {
   const dispatch = useDispatch();
+  const { isMobile } = useResponsiveLayout();
   const router = useRouter();
   const pathname = usePathname();
   const isActive = Boolean(item.is_active === true);
@@ -68,14 +72,21 @@ const VacancyCard = ({item, isSelected = false, setAsideVisible, isMobile }) => 
       localStorage.setItem("selectedVacancyId", id);
     }
 
-    // Закрываем сайдбар на мобильной версии, если функция передана
-    if (isMobile && setAsideVisible) {
-      setAsideVisible(false);
-    }
-     // Переходим только если мы не на целевой странице
-     if (pathname !== linkHrefAccountVacancy) {
-       router.push(linkHrefAccountVacancy);
-     }    
+     if (isMobile) {
+       dispatch(setAsideVisible(false));
+       setTimeout(() => {
+         const currentState = store.getState();
+         console.log("asideVisible in setTimeout:", currentState.ui.isAsideVisible);
+         if (pathname !== linkHrefAccountVacancy) {
+           router.push(linkHrefAccountVacancy);
+         }
+       }, 0);
+     } else {
+       // Для desktop версии переходим сразу
+       if (pathname !== linkHrefAccountVacancy) {
+         router.push(linkHrefAccountVacancy);
+       }
+     }
   };
 
   const handleToggleStatus = (item, e, publishValue) => {
