@@ -15,6 +15,7 @@ import FormRadio from "@/components/UI/Form/FormRadio/FormRadio";
 import useResponsiveLayout from "@/hooks/useResponsiveLayout";
 import {
 	errorChoice,
+	errorEmpty,
 	errorEmailFormat,
 	errorMaxSymbols,
 	errorMinSymbols,
@@ -634,7 +635,7 @@ const ModalSignUp = ({ open }) => {
 	function hasCyrilicCharacter(normalizedMail) {
 		if (typeof normalizedMail !== 'string') return false;
 
-		const [local= '', domain= ''] = normalizedMail.split('@');
+		const [local = '', domain = ''] = normalizedMail.split('@');
 
 		// Проверяем кириллические символы в local части
 		const cyrillicRegex = /[а-яё]/i;
@@ -643,7 +644,7 @@ const ModalSignUp = ({ open }) => {
 		}
 
 		// Проверяем punycode в domain части
-		if(domain.includes('xn--')) {
+		if (domain.includes('xn--')) {
 			return true;
 		}
 		return false;
@@ -663,27 +664,27 @@ const ModalSignUp = ({ open }) => {
 			}
 		}
 		if (showedPage.step1) {
-			if (passwordErrors.length > 0) {
+			if (normalizedData.password == null || normalizedData.password.trim() === "") {
+				newErrors.push({
+					id: "password",
+					text: errorEmpty,
+				});
+			} else if (passwordErrors.length > 0) {
 				newErrors.push({
 					id: "password",
 					text: passwordErrors,
 				});
 			}
-			if (normalizedData.password === null) {
-				newErrors.push({
-					id: "password",
-					text: "",
-				});
-			}
+
 			// Собираем все ошибки email в массив
 			const emailErrors = [];
-			
+
 			if (normalizedData.email === null) {
 				emailErrors.push(errorEmpty);
 			} else if (normalizedData.email !== null && normalizedData.email.trim() === "") {
 				emailErrors.push(errorEmpty);
 			}
-			
+
 			if (normalizedData.email && hasDoubleDashErrorWhenPunycodeInTarget(normalizedData.email)) {
 				emailErrors.push(errorSymbol + ": подряд два дефиса");
 			}
@@ -698,27 +699,27 @@ const ModalSignUp = ({ open }) => {
 			)) {
 				emailErrors.push(errorSymbol + ": подряд два тире");
 			}
-			
+
 			if (normalizedData.email && normalizedData.email.includes("..")) {
 				emailErrors.push(errorSymbol + ": подряд две точки");
 			}
-			
+
 			if (normalizedData.email && normalizedData.email.includes("__")) {
 				emailErrors.push(errorSymbol + ": подряд два __");
 			}
-			
+
 			if (normalizedData.email && !regexEmail.test(normalizedData.email)) {
 				emailErrors.push(errorEmailFormat);
 			}
-			
+
 			if (normalizedData.email && normalizedData.email.length < 6) {
 				emailErrors.push(errorMinSymbols(6));
 			}
-			
+
 			if (normalizedData.email && normalizedData.email.length > 254) {
 				emailErrors.push(errorMaxSymbols(254));
 			}
-			
+
 			// Добавляем все ошибки email в newErrors
 			if (emailErrors.length > 0) {
 				newErrors.push({
@@ -730,7 +731,7 @@ const ModalSignUp = ({ open }) => {
 				if (normalizedData.first_name === null) {
 					newErrors.push({
 						id: "first_name",
-						text: "",
+						text: errorEmpty,
 					});
 				} else if (
 					normalizedData.first_name !== null &&
@@ -738,7 +739,7 @@ const ModalSignUp = ({ open }) => {
 				) {
 					newErrors.push({
 						id: "first_name",
-						text: "",
+						text: errorEmpty,
 					});
 				} else if (
 					!regexNameSurname.test(normalizedData.first_name) ||
@@ -767,12 +768,12 @@ const ModalSignUp = ({ open }) => {
 				if (normalizedData.last_name === null) {
 					newErrors.push({
 						id: "last_name",
-						text: "",
+						text: errorEmpty,
 					});
 				} else if (normalizedData.last_name.trim() === "") {
 					newErrors.push({
 						id: "last_name",
-						text: "",
+						text: errorEmpty,
 					});
 				} else if (
 					normalizedData.last_name.startsWith("-") ||
@@ -799,10 +800,10 @@ const ModalSignUp = ({ open }) => {
 				}
 			}
 			if (showedPage.employer) {
-				if (normalizedData.company_name === null) {
+				if (normalizedData.company_name === null || normalizedData.company_name.trim() === "") {
 					newErrors.push({
 						id: "company_name",
-						text: "",
+						text: errorEmpty,
 					});
 				} else if (
 					normalizedData.company_name.startsWith("-") ||
@@ -828,7 +829,7 @@ const ModalSignUp = ({ open }) => {
 				if (normalizedData.tux_number === null) {
 					newErrors.push({
 						id: "tux_number",
-						text: "",
+						text: errorEmpty,
 					});
 				} else if (normalizedData.tux_number.length < 10) {
 					newErrors.push({
@@ -1135,16 +1136,24 @@ const ModalSignUp = ({ open }) => {
 										/>
 									)}
 								</div>
-								<FormPassword
-									forModalSign={true}
-									label={"Пароль"}
-									value={formData.password}
-									inputName={"password"}
-									onError={(errors) => setPasswordErrors(errors)}
-									onChange={handleInputChange}
-									className={getErrorClass("password")}
-									biggerErrorText={true}
-								/>
+								<div className={styles.inputWrapper}>
+									<FormPassword
+										forModalSign={true}
+										label={"Пароль"}
+										value={formData.password}
+										inputName={"password"}
+										onError={(errors) => setPasswordErrors(errors)}
+										onChange={handleInputChange}
+										className={getErrorClass("password")}
+										biggerErrorText={true}
+									/>
+									{errors.find((error) => error.id === "password" && error.text === "Заполните поле") && (
+										<ErrorMessage
+											biggerText={true}
+											text={errorEmpty}
+										/>
+									)}
+								</div>
 								<div className={styles.btn_wrap}>
 									<div className={styles.agree_block}>
 										Нажимая Зарегистрироваться, Вы соглашаетесь
@@ -1171,7 +1180,7 @@ const ModalSignUp = ({ open }) => {
 									<button
 										className={`${styles.btn} ${styles.top}`}
 										onClick={onClickNext}
-										// disabled={isLoading}
+									// disabled={isLoading}
 									>
 										Зарегистрироваться
 									</button>
