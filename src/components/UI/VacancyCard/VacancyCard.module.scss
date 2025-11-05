@@ -27,10 +27,15 @@
   &:hover {
     background: #F4F7FF;
   }
-  &:active {
-    cursor: default;
-    background: #E7EDFF;
-
+  &.selected {
+    background: $colorItemActive !important;
+  }
+  
+  &.card_active {
+    border: 1px solid $colorItemBorder;
+  }
+  &.card_archive {
+    background: $colorBackgroundArchiveCard;
   }
   .card__header {
     width: 344px;
@@ -179,7 +184,7 @@
     }
   }
   .card__archive {
-    color: $colorTextUnactive;
+    color: $colorTextUnactive;   
   }
 }
 .delCard {

@@ -480,7 +480,9 @@ const initialState = {
     is_favorited: false,
     employer: { user: null, company_name: null, logo: null },
   },
+  publish: 0,
   vacanciesList: [],
+  selectedVacancy: null,
   responseErrors: [],
   isLoading: true,
   formResetVersion: 0,
@@ -525,6 +527,12 @@ const vacanciesSlice = createSlice({
     resetVacancy: (state) => {
       return initialState;
     },
+    setPublish: (state, action) => {
+      state.publish = action.payload;
+    },
+    setSelectedVacancyStore: (state, action) => {
+      state.selectedVacancy = action.payload;
+    }
   },
   extraReducers: (builder) => {
     //!get
@@ -764,6 +772,8 @@ export const {
   setIsLoading,
   cleanForm,
   resetVacancy,
+  setPublish,
+  setSelectedVacancyStore,
 } = vacanciesSlice.actions;
 
 export default vacanciesSlice.reducer;

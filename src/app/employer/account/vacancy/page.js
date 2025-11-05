@@ -1,36 +1,37 @@
 "use client";
 
-import { linkHrefEditVacancy } from "@/Links";
 import Nav from "@/components/Nav/Nav";
 import VacancyDetails from "@/components/VacancyDetails/VacancyDetails";
 import VacancyList from "@/components/VacancyDetails/VacancyList";
 import {
   getVacanciesListForEmployer,
-  getVacancyForEmployer,
 } from "@/store/API/vacanciesSlice";
-import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { shallowEqual, useDispatch, useSelector } from "react-redux";
 import styles from "./page.module.scss";
 import useResponsiveLayout from "@/hooks/useResponsiveLayout";
 import BackButton from "@/components/UI/BackButton/BackButton";
 import VacancyDetailSkeleton from "@/components/VacancyDetails/Skeletones/VacancyDetailsSkeletones";
 import VacancyListSkeleton from "@/components/VacancyDetails/Skeletones/VacancyListSkeletones";
-import { setCurrentId } from "@/store/favPageSlice";
+import ModalModerationWarning from "@/components/modals/ModalModerationWarning/ModalModerationWarning";
+import { closeWarningModal } from "@/store/formSlice";
+import { patchVacancy } from "@/store/API/vacanciesSlice";
+import { setIsPatch } from "@/store/CompanyVacanciesSlice";
+import { setAsideVisible } from "@/store/uiSlice";
 
 
 const VacancyPage = () => {
   const dispatch = useDispatch();
-  // const isLoading = useSelector((state) => state.vacancies.isLoading);
-  // const vacanciesList = useSelector((state) =>
-  //   state.vacancies.vacanciesList.filter((item) => item.is_active === true)
-  // );
 
   const isLoading = useSelector((state) => state.vacancies.isLoading);
   const isPatch = useSelector((state) => state.companyVacancies.isPatch);
   const vacanciesList = useSelector((state) => state.vacancies.vacanciesList, shallowEqual);
+  const publish = useSelector((state)=>state.vacancies.publish);
 
   const currentId = useSelector((state) => state.favPage.currentId);
+  const selectedVacancyStore = useSelector((state) => state.vacancies.selectedVacancy);
+  const openWarning = useSelector((state) => state.form.openWarningModal);
+
 
   useEffect(() => {
     if (currentId && vacanciesList.length > 0) {
@@ -41,18 +42,20 @@ const VacancyPage = () => {
     }
   }, [currentId, vacanciesList]);
 
-  const filteredVacancies = useMemo(() => {
-    return vacanciesList.filter((item) => item.is_active === true);
-  }, [vacanciesList]);
+
     
-  // const isPatch = useSelector((state) => state.companyVacancies.isPatch);
 
-  const [selectedVacancy, setSelectedVacancy] = useState(null);
+  const [selectedVacancy, setSelectedVacancy] = useState(() => selectedVacancyStore);
 
-  const { isMobile, isAsideVisible, setAsideVisible } = useResponsiveLayout();
+  useEffect(() => {
+    setSelectedVacancy(selectedVacancyStore);
+  }, [selectedVacancyStore]);
+
+  const { isMobile } = useResponsiveLayout();
+  const isAsideVisible = useSelector((state) => state.ui.isAsideVisible);
 
   const goBack = () => {
-    setAsideVisible(true);
+    dispatch(setAsideVisible(true));
   };
 
   useEffect(() => {
@@ -72,14 +75,6 @@ const VacancyPage = () => {
   }, [isPatch]);
 
 
-  const handleVacancySelect = (vacancy) => {
-    if (vacancy.id !== selectedVacancy?.id) {
-      setSelectedVacancy(vacancy);
-      localStorage.setItem("selectedVacancyId", vacancy.id);
-      dispatch(setCurrentId(vacancy.id));    
-      dispatch(getVacancyForEmployer(vacancy.id));
-    }
-  };
 
   useEffect(() => {
     const id = localStorage.getItem("selectedVacancyId");
@@ -93,13 +88,39 @@ const VacancyPage = () => {
     }
   }, [vacanciesList, selectedVacancy?.id]);
 
+  const handleConfirm = async () => {
+    if (selectedVacancy) {
+      dispatch(closeWarningModal());
+      dispatch(getVacanciesListForEmployer(selectedVacancy.id));
+      
+      const data = {
+        position: selectedVacancy.position,
+        description: selectedVacancy.description,
+        qualification_requirements: selectedVacancy.qualification_requirements,
+        responsibilities: selectedVacancy.responsibilities,
+        address: selectedVacancy.address,
+        city: selectedVacancy.city,
+        conditions: selectedVacancy.conditions,
+        education_level: selectedVacancy.education_level,
+        experience_from: selectedVacancy.experience_from,
+        experience_to: selectedVacancy.experience_to,
+        publish: publish,
+        no_experience: selectedVacancy.no_experience,
+      };
+      
+      try {
+        await dispatch(patchVacancy({ id: selectedVacancy.id, data })).unwrap();
+        dispatch(setIsPatch());
+      } catch (error) {
+        console.error('Ошибка при обновлении вакансии:', error);
+      }
+    }
+  };
   return (
-    <main className={styles.main}>
+      <main className={styles.main}>
       <nav className={styles.nav}>
         <Nav page="Вакансия" isVacancy={true} />
-        {/* <Link className={styles.nav__btn} href={linkHrefEditVacancy}>
-          Редактировать
-        </Link> */}
+       
       </nav>
       <>
         {isMobile ? (
@@ -112,10 +133,10 @@ const VacancyPage = () => {
                   <VacancyList
                     vacancies={vacanciesList}
                     selectedVacancy={selectedVacancy}
-                    onVacancySelect={handleVacancySelect}
                     onOptionClick={() => {
-                      setAsideVisible(false);
+                      dispatch(setAsideVisible(false));
                     }}
+                    isMobile={isMobile}
                   />
                 )}
               </aside>
@@ -148,7 +169,7 @@ const VacancyPage = () => {
                 <VacancyList
                   vacancies={vacanciesList}
                   selectedVacancy={selectedVacancy}
-                  onVacancySelect={handleVacancySelect}
+                  isMobile={isMobile}
                 />
               )}
             </aside>
@@ -172,8 +193,16 @@ const VacancyPage = () => {
             </div>
           </div>
         )}
+        
       </>
+      <ModalModerationWarning
+          open={openWarning}
+          handleClose={() => dispatch(closeWarningModal())}
+          handleConfirm={handleConfirm}
+          isArchived={Boolean(selectedVacancy?.is_archieved)}
+        />
     </main>
+    
   );
 };
 

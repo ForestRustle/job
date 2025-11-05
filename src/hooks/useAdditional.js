@@ -10,12 +10,14 @@ import { saveFormState } from "@/utils/formStateStorage";
 import { normalizeText } from "@/helpers/normalizeText";
 import { isVacancyCreateRoute } from "@/constants/routes";
 import { openPublishModal, openWarningModal, closeWarningModal } from "@/store/formSlice";
+import { setPublish } from "@/store/API/vacanciesSlice";
 
 
-export const useAdditional = (publish, setPublish) => {
+export const useAdditional = () => {
   const dispatch = useDispatch();
   const pathname = usePathname();
   // Селекторы
+  const publish = useSelector((state) => state.vacancies.publish);
   const userData = useSelector((state) => state.accountUser?.employer ?? {});
   const vacancyData = useSelector((state) => state.vacancies?.vacancy ?? {});
   const currentPage = useSelector((state) => state.page);
@@ -192,6 +194,7 @@ export const useAdditional = (publish, setPublish) => {
 
   // Функция для обработки подтверждения публикации
   const handleConfirmPublish = async () => {
+    dispatch(setPublish(1));
     dispatch(closeWarningModal());
     const success = await publishVacancy();
     if (success) {
@@ -201,7 +204,7 @@ export const useAdditional = (publish, setPublish) => {
 
   const handleSaveToArchive = async () => {
     // Устанавливаем publish в 0 для сохранения в архив
-    setPublish(0);
+    dispatch(setPublish(0));
 
     // Передаем значение 0 напрямую в publishVacancy
     const success = await publishVacancy(0);

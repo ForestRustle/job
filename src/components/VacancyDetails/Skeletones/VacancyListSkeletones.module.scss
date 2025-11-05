@@ -4,7 +4,6 @@
 .cardList {
   display: flex;
   flex-direction: column;
-  width: 498px;
   height: fit-content;
   gap: 16px;
   @include _screenMobile {
@@ -13,8 +12,8 @@
     margin: 10px 20px 40px 20px;
   }
   .card {
-    width: 498px;
-    height: 241px;
+    width: 392px;
+    height: 265px;
     padding: 24px;
     border-radius: 14px;
     border: 0.5px solid $colorItemOnHover;
@@ -38,6 +37,7 @@
       }
     }
     .card__content {
+      // flex-grow: 1;
       width: 226px;
       height: 44px;
       gap: 12px;
