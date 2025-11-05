@@ -100,7 +100,7 @@ const ModalStep1 = ({ isOpen, onClose, onNext }) => {
       return;
     }
     try {
-      await onNext(email).unwrap();
+      await onNext(email);
     } catch (error) {
       const serverError = extractError(error);
       setErrors(prev => [...prev.filter(e => e.id !== 'email'), { id: 'email', text: serverError }]);

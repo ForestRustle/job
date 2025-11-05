@@ -17,6 +17,7 @@ const ModalStep2 = ({
   errors,
   restorePasswordData,
   onCodeChange,
+  initialSeconds
 }) => {
   const { isMobile } = useResponsiveLayout();
   const [disabled, setDisabled] = useState(false);
@@ -29,10 +30,13 @@ const ModalStep2 = ({
 
   useEffect(() => {
     if (isOpen) {
+      const startSeconds = initialSeconds ? initialSeconds : 60;
+      console.log('Initial seconds:', initialSeconds);
+      setSeconds(startSeconds);
       setIsActive(true);
       setDisabled(true);
     }
-  }, [isOpen]);
+  }, [isOpen, initialSeconds]);
 
   useEffect(() => {
     let timer;
