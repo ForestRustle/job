@@ -8,14 +8,14 @@ import { useDispatch } from 'react-redux';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 import { isVacancyEditMode } from '@/constants/routes';
 import { usePathname } from 'next/navigation';
-import { useEditVacancy } from '@/contexts/EditVacancyContext';
+import { useSelector } from 'react-redux';
 
 const ModalPublishVacancy = ({ open, handleClose}) => {
   const dispatch = useDispatch();
   const { isMobile } = useResponsiveLayout();
   const pathname = usePathname();
   const isEditMode = isVacancyEditMode(pathname);
-  const { publish } = useEditVacancy();
+  const publish = useSelector((state) => state.vacancies.publish);
   useEffect(() => {
     if (open && !isMobile) {
       document.body.style.overflow = 'hidden';

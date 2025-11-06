@@ -38,14 +38,15 @@
     }
   }
   .container {
-    display: grid;
-    grid-template-columns: 41.5% 58.5%;
-    //  31.61% 65.8%;
+    display: flex;
     gap: 32px;
     width: 100%;
     @include _screenMobile {
       display: block;
       background-color: $colorBackgroundForm;
+    }
+    .detailsBlock {
+      flex: 1 1 clamp(360px, 50vw, 70ch);
     }
     .empty {
       width: 710px;
@@ -71,11 +72,7 @@
         }
       }
     }
-    // .asaid {
-    //   width: 498px;
-    //   height: fit-content;
-    //   @include flex(column, flex-start, flex-start);
-    //   gap: 16px;
-    // }
   }
 }
+
+

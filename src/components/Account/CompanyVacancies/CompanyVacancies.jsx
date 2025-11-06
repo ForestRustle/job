@@ -22,29 +22,21 @@ import VacancyCard from "@/components/UI/VacancyCard/VacancyCard.js";
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 import ModalModerationWarning from '@/components/modals/ModalModerationWarning/ModalModerationWarning';
 import { closeWarningModal } from "@/store/formSlice";
-import { patchVacancy } from "@/store/API/vacanciesSlice";
-import { useEditVacancy } from "@/contexts/EditVacancyContext";
+import { patchVacancy, setPublish } from "@/store/API/vacanciesSlice";
 
 const CompanyVacancies = () => {
   const dispatch = useDispatch();
   const { isMobile } = useResponsiveLayout();
-  // Получаем из store modeStep - название активной вкладки
-
-  // const modeStep = useSelector((state) => state.companyVacancies.modeStep);
-  // const isPatch = useSelector((state) => state.companyVacancies.isPatch);
-  // const vacanciesList = useSelector((state) => state.vacancies.vacanciesList);
-
   const buttonsList = ["Все вакансии", "Активные", "Архивные", "На модерации"];
   const n = 5;
 
   // Стэйт для открытия/закрытия модального окна удаления всех архивных вакансий
   const [isOpen, setIsOpen] = useState(false);
   const [selectedCardId, setSelectedCardId] = useState(null);
-  const {publish, setPublish} = useEditVacancy();
+  const publish = useSelector((state) => state.vacancies.publish);
   const openWarningModal = useSelector((state) => state.form.openWarningModal);
+  const selectedVacancy = useSelector((state) => state.vacancies.selectedVacancy);
 
-  // Стэйт для отображения скелетонов
-  // const isLoading = useSelector((state) => state.vacancies.isLoading);
 
   const selectedState = useSelector((state) => ({
     modeStep: state.companyVacancies.modeStep,
@@ -100,30 +92,29 @@ const CompanyVacancies = () => {
   };
 
   // Находим выбранную карточку для получения её данных
-  const selectedItem = currentVacancies.find(item => item.id === selectedCardId);
   
   const handleConfirm = async () => {
-    if (selectedItem) {
+    if (selectedVacancy) {
       dispatch(closeWarningModal());
       setSelectedCardId(null);
       
       const data = {
-        position: selectedItem.position,
-        description: selectedItem.description,
-        qualification_requirements: selectedItem.qualification_requirements,
-        responsibilities: selectedItem.responsibilities,
-        address: selectedItem.address,
-        city: selectedItem.city,
-        conditions: selectedItem.conditions,
-        education_level: selectedItem.education_level,
-        experience_from: selectedItem.experience_from,
-        experience_to: selectedItem.experience_to,
+        position: selectedVacancy.position,
+        description: selectedVacancy.description,
+        qualification_requirements: selectedVacancy.qualification_requirements,
+        responsibilities: selectedVacancy.responsibilities,
+        address: selectedVacancy.address,
+        city: selectedVacancy.city,
+        conditions: selectedVacancy.conditions,
+        education_level: selectedVacancy.education_level,
+        experience_from: selectedVacancy.experience_from,
+        experience_to: selectedVacancy.experience_to,
         publish: publish,
-        no_experience: selectedItem.no_experience,
+        no_experience: selectedVacancy.no_experience,
       };
       
       try {
-        await dispatch(patchVacancy({ id: selectedItem.id, data })).unwrap();
+        await dispatch(patchVacancy({ id: selectedVacancy.id, data })).unwrap();
         dispatch(setIsPatch());
       } catch (error) {
         console.error('Ошибка при обновлении вакансии:', error);
@@ -199,7 +190,7 @@ const CompanyVacancies = () => {
                       key={item.id}
                       item={item}
                       onCardSelect={setSelectedCardId}
-                      setPublish={setPublish}
+                      setPublish={(value) => dispatch(setPublish(value))}
                     />
                   ))}
                 </>
@@ -216,7 +207,7 @@ const CompanyVacancies = () => {
           setSelectedCardId(null);
         }}
         handleConfirm={handleConfirm}
-        isArchived={selectedItem?.is_archieved || false}
+        isArchived={selectedVacancy?.is_archieved || false}
       />
     </>
   );

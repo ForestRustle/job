@@ -10,17 +10,14 @@ const EditVacancyContext = createContext();
 // Провайдер контекста
 export const EditVacancyProvider = ({ children }) => {
   // Подключаем хуки для разных блоков формы
-  const [publish, setPublish] = useState(1);
   const generalInfo = useGeneralInfo();
   const vacancyInfo = useVacancyInfo();
-  const additionalInfo = useAdditional(publish, setPublish);
+  const additionalInfo = useAdditional();
   
   const contextValue = {
     generalInfo,
     vacancyInfo,
     additionalInfo,
-    publish,
-    setPublish,
   };
 
   return (
