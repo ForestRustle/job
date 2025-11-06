@@ -45,6 +45,9 @@
       display: block;
       background-color: $colorBackgroundForm;
     }
+    .detailsBlock {
+      flex: 1 1 clamp(360px, 50vw, 70ch);
+    }
     .empty {
       width: 710px;
       height: 810px;
@@ -69,11 +72,7 @@
         }
       }
     }
-    // .asaid {
-    //   width: 498px;
-    //   height: fit-content;
-    //   @include flex(column, flex-start, flex-start);
-    //   gap: 16px;
-    // }
   }
 }
+
+

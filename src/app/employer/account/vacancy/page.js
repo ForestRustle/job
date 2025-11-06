@@ -174,7 +174,7 @@ const VacancyPage = () => {
               )}
             </aside>
 
-            <div>
+            <div className={styles.detailsBlock}>
               {isLoading ? (
                 <VacancyDetailSkeleton />
               ) : (
