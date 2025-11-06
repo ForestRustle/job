@@ -44,7 +44,11 @@ const ModalPublishResume = ({ open, handleClose }) => {
             <span className={styles.firstLetter}>Н</span>а главную
           </Link>
           <button
-            onClick={handleClose}
+            // onClick={handleClose}
+            onClick={() => {
+              handleClose();
+              // router.push(linkHrefResumes);
+            }}
             className={`${styles.modalDialogButton} ${styles.resumeButton}`}
           >
             <span className={styles.firstLetter}>С</span>мотреть резюме
