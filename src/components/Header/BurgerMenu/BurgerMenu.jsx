@@ -36,6 +36,7 @@ const BurgerMenu = forwardRef((props, ref) => {
   const applicantMenuItems = [
     'О себе',
     // 'Уведомления',
+    'Мои Резюме',
     'Безопасность',
     'Поддержка',
     '',
@@ -67,6 +68,7 @@ const BurgerMenu = forwardRef((props, ref) => {
     } else {
       if (item === 'О себе') step = 0;
       // if (item === "Уведомления") step = 1;
+      if (item === 'Мои Резюме') step = 1;
       if (item === 'Безопасность') step = 2;
       if (item === 'Поддержка') step = 3;
     }
