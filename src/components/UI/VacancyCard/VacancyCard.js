@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { store } from "@/store/store";
 import styles from "./VacancyCard.module.scss";
@@ -62,14 +62,21 @@ const VacancyCard = ({item, isSelected = false, isResume = false }) => {
     if (item.experience_to <= 4) return "года";
     if (item.experience_to >= 5) return "лет";
     if (isResume) {
-      if (item.exp_total == 1) return "год";
-      if (item.exp_total <= 4) return "года";
-      if (item.exp_total >= 5  && item.exp_total <= 20) return "лет";
-      if (item.exp_total > 20 && item.exp_total % 10 == 1) return "год";
-      if (item.exp_total > 20 && item.exp_total % 10 <= 4) return "года";
-      if (item.exp_total > 20 && item.exp_total % 10 >= 5) return "лет";
+      if (item.exp_total.years == 1) return "год";
+      if (item.exp_total.years <= 4) return "года";
+      if (item.exp_total.years >= 5  && item.exp_total.years <= 20) return "лет";
+      if (item.exp_total.years > 20 && item.exp_total.years % 10 == 1) return "год";
+      if (item.exp_total.years > 20 && item.exp_total.years % 10 <= 4) return "года";
+      if (item.exp_total.years > 20 && item.exp_total.years % 10 >= 5) return "лет";
     }
   };
+
+  const months = () => {
+      if (item.exp_total.months == 1) return "месяц";
+      if (item.exp_total.months <= 4) return "месяца";
+      if (item.exp_total.months >= 5) return "месяцев";
+  };
+
 
 
   const handlelink = (id, e) => {
@@ -84,7 +91,6 @@ const VacancyCard = ({item, isSelected = false, isResume = false }) => {
        dispatch(setAsideVisible(false));
        setTimeout(() => {
          const currentState = store.getState();
-         console.log("asideVisible in setTimeout:", currentState.ui.isAsideVisible);
          if (pathname !== linkHrefAccountVacancy) {
            router.push(linkHrefAccountVacancy);
          }
@@ -243,7 +249,7 @@ const VacancyCard = ({item, isSelected = false, isResume = false }) => {
                   {item.no_experience
                     ? (isResume ? "Нет опыта" : "Можно без опыта")
                     : (isResume 
-                        ? `${item.exp_total} ${years()}` 
+                        ? `${item.exp_total.years} ${years() } ${item.exp_total.months} ${months()}` 
                         : `${item.experience_from}-${item.experience_to} ${years()}`)}
                 </p>
               </div>
