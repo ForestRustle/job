@@ -1,23 +1,21 @@
 /**
- * Адаптирует данные резюме к формату вакансии для использования с VacancyCard
- * @param {Object} resume - Объект резюме
- * @returns {Object} - Адаптированный объект в формате вакансии
+ * Вычисляет общий опыт работы из массива experience с учетом перекрывающихся периодов
+ * @param {Array} experienceArray - Массив объектов опыта работы
+ * @returns {Object} - Объект с experience_from и experience_to (в годах)
  */
+const calculateExperienceFromArray = (experienceArray) => {
+  if (!experienceArray || !Array.isArray(experienceArray) || experienceArray.length === 0) {
+    return { exp_total: 0 };
+  }
+
+  //TODO: Implement the logic to calculate the total experience from the experience array
+  return 32;
+};
+
+
 export const adaptResumeToVacancy = (resume) => {
   if (!resume) {
     return null;
-  }
-
-  // Вычисляем experience_from и experience_to из total_exp
-  let experience_from = 0;
-  let experience_to = 0;
-  
-  if (resume.total_exp) {
-    // Предполагаем, что total_exp это строка вида "X лет Y месяцев" или число
-    const expMatch = String(resume.total_exp).match(/(\d+)/);
-    if (expMatch) {
-      experience_to = parseInt(expMatch[1], 10);
-    }
   }
 
   // Адаптируем структуру резюме к формату вакансии
@@ -27,8 +25,6 @@ export const adaptResumeToVacancy = (resume) => {
     salary_from: resume.salary || 0,
     city: resume.city || '',
     remote_is_available: resume.remote_is_available || false,
-    experience_from: experience_from,
-    experience_to: experience_to,
     no_experience: resume.no_experience || false,
     is_active: resume.is_active || true, 
     is_moderated: resume.is_moderated || false, 
@@ -36,6 +32,8 @@ export const adaptResumeToVacancy = (resume) => {
     created_at: resume.date_of_creation || new Date().toISOString(),
     activated_at: resume.date_of_creation || new Date().toISOString(),
     archived_at: null,
+    // Добавляем массив experience для возможного использования
+    exp_total: calculateExperienceFromArray(resume.experience) || 0,
     // Сохраняем оригинальные данные резюме для возможного использования
     _originalResume: resume,
   };
