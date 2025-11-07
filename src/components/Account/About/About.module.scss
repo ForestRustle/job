@@ -1,8 +1,8 @@
 @import '@/template';
 @import '@/variables';
 .form {
-  // без необходимости лучше не использовать абсолютное позиционирование - это выбивает из общего потока
-  // position: relative;
+  background-color: $colorBackgroundForm;
+  padding: 40px 32px;
   display: flex;
   flex-direction: column;
 
@@ -12,7 +12,6 @@
   .formCard {
     display: flex;
     flex-direction: column;
-    // gap: 24 -  не работал, так как не было рх
     gap: 24px;
     margin-bottom: 32px;
 
@@ -20,12 +19,9 @@
       display: flex;
       flex-direction: column;
 
-      //Паддинг сильно смещает в сторону - не соответствует макету
-      // padding: 0.5rem 1rem;
     }
 
     .label {
-      //  не $colorTextUnactive, здесь просто $colorText
       color: $colorText;
       margin-bottom: 8px;
     }
@@ -79,8 +75,6 @@
 }
 
 .button {
-  // position: absolute;
-  // right: 0px;
   align-self: flex-end;
   background-color: $colorButtonDark;
   color: $colorTextLight;
