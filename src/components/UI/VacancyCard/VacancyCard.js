@@ -28,7 +28,7 @@ const VacancyCard = ({item, isSelected = false, isResume = false }) => {
   const router = useRouter();
   const pathname = usePathname();
   const isActive = Boolean(item.is_active === true);
-  const isModerated = Boolean(item.is_moderated === true);
+  const isModerated = !isResume && Boolean(item.is_moderated === true);
   const isArchieved = Boolean(item.is_archieved === true);
   const [isDelCard, setIsDelCard] = useState(false);
   const selectedVacancy = useSelector((state) => state.vacancies.selectedVacancy);
@@ -36,6 +36,9 @@ const VacancyCard = ({item, isSelected = false, isResume = false }) => {
     let dateCreate = 0;
     if (item.activated_at === null) dateCreate = new Date(item.created_at);
     else dateCreate = new Date(item.activated_at);
+    if (isResume) {
+      return  "25 просмотров  3 приглашения"
+    }
     if (item.is_active === true) return `Осталось ${leftDays(dateCreate)} дней`;
     if (item.is_archieved === true) return "Вакансия в архиве";
     if (item.is_moderated === true) return "вакансия на модерации";
@@ -184,7 +187,7 @@ const VacancyCard = ({item, isSelected = false, isResume = false }) => {
                 {item.position}
               </h2>
                 <div className={styles.card__actions}>
-                  {isActive && (
+                  {isActive && !isResume && (
                     <img
                       src="/images/card/archive.svg"
                       alt="archive"
@@ -193,13 +196,39 @@ const VacancyCard = ({item, isSelected = false, isResume = false }) => {
                     />
                   )}
 
-                  {isArchieved && (
+                  {isArchieved && !isResume && (
                     <img
                       src="/images/card/active.png"
                       alt="active"
                       className={styles.card__options__icons__img}
                       onClick={(e) => handleToggleStatus(item, e, 1)}
                     />
+                  )}
+
+                  {isActive && isResume && (
+                    <Link
+                      href={linkHrefEditVacancy}
+                      onClick={(e) => hendleRedact(item.id, e)}
+                    >
+                      <img
+                        src="/images/card/visibility.svg"
+                        alt="visibility"
+                        className={styles.card__options__icons__img}
+                      />
+                    </Link>
+                  )}
+
+                  { isResume && (
+                    <Link
+                      href={linkHrefEditVacancy}
+                      onClick={(e) => hendleRedact(item.id, e)}
+                    >
+                      <img
+                        src="/images/card/note.svg"
+                        alt="note"
+                        className={styles.card__options__icons__img}
+                      />
+                    </Link>
                   )}
 
                   {/* Кнопка редактирования для активных и архивированных вакансий */}
