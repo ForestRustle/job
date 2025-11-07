@@ -1,0 +1,55 @@
+@import "@/variables";
+@import "@/template";
+
+.container {
+  width: 816px;
+  min-height: 105px;
+  @include font(16px, $colorText, 400);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+  
+  @include _screenMobile {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: fit-content;
+    gap: 24px;
+  }
+
+  .content {
+    width: 816px;
+    min-height: 19px;
+    height: fit-content;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    justify-content: center;
+    gap: 32px;
+    
+    @include _screenMobile {
+      
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      width: 360px;
+      height: fit-content;
+      gap: 16px;
+    }
+  }
+
+  .loading,
+  .emptyMessage {
+    width: 816px;
+    height: fit-content;
+    @include font(16px, $colorTextUnactive, 400);
+    line-height: 19.2px;
+    text-align: center;
+    padding-bottom: 32px;
+    
+    @include _screenMobile {
+      width: 360px;
+    }
+  }
+}
+
