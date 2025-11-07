@@ -1688,7 +1688,23 @@ const resumeSlice = createSlice({
     builder.addCase(patchResume.fulfilled, (state, action) => {
       state.responseErrors = [];
       state.isLoading = false;
-      // state.resume = action.payload;
+      if (action.payload) {
+        state.resume = {
+          ...state.resume,
+          ...action.payload,
+          experience: action.payload.experience?.map((exp) => ({
+            ...exp,
+            responsibility: useDivideIntoInputText(exp.responsibility),
+            achievements: useDivideIntoInputText(exp.achievements),
+          })) || state.resume.experience,
+          portfolio: action.payload.portfolio?.map((portfolio) => ({
+            ...portfolio,
+            portfolio_description: useDivideIntoInputText(
+              portfolio.portfolio_description
+            ),
+          })) || state.resume.portfolio,
+        };
+      }
     });
     builder.addCase(patchResume.rejected, (state, action) => {
       state.responseErrors = [];
