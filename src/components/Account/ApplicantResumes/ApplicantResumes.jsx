@@ -15,7 +15,6 @@ const ApplicantResumes = () => {
   // Получаем список ID резюме из аккаунта соискателя
   const resumeIds = useSelector((state) => state.accountUser.applicant.resume_ids || []);
   
-  // Состояние для хранения загруженных резюме
   const [loadedResumes, setLoadedResumes] = useState([]);
   // Локальное состояние для отслеживания загрузки всех резюме
   const [isLoadingResumes, setIsLoadingResumes] = useState(false);
@@ -74,6 +73,7 @@ const ApplicantResumes = () => {
             key={adaptedResume.id}
             item={adaptedResume}
             isMobile={isMobile}
+            isResume={true}
           />
         ))}
       </div>

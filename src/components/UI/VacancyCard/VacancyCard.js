@@ -22,7 +22,7 @@ import { setPublish, setSelectedVacancyStore } from "@/store/API/vacanciesSlice"
 import { setAsideVisible } from "@/store/uiSlice";
 import useResponsiveLayout from "@/hooks/useResponsiveLayout";
 
-const VacancyCard = ({item, isSelected = false }) => {
+const VacancyCard = ({item, isSelected = false, isResume = false }) => {
   const dispatch = useDispatch();
   const { isMobile } = useResponsiveLayout();
   const router = useRouter();
@@ -61,6 +61,14 @@ const VacancyCard = ({item, isSelected = false }) => {
     if (item.experience_to == 1) return "год";
     if (item.experience_to <= 4) return "года";
     if (item.experience_to >= 5) return "лет";
+    if (isResume) {
+      if (item.exp_total == 1) return "год";
+      if (item.exp_total <= 4) return "года";
+      if (item.exp_total >= 5  && item.exp_total <= 20) return "лет";
+      if (item.exp_total > 20 && item.exp_total % 10 == 1) return "год";
+      if (item.exp_total > 20 && item.exp_total % 10 <= 4) return "года";
+      if (item.exp_total > 20 && item.exp_total % 10 >= 5) return "лет";
+    }
   };
 
 
@@ -233,10 +241,10 @@ const VacancyCard = ({item, isSelected = false }) => {
                 />
                 <p className={styles.data__title}>
                   {item.no_experience
-                    ? "Можно без опыта"
-                    : `${item.experience_from}-${
-                        item.experience_to
-                      } ${years()}`}
+                    ? (isResume ? "Нет опыта" : "Можно без опыта")
+                    : (isResume 
+                        ? `${item.exp_total} ${years()}` 
+                        : `${item.experience_from}-${item.experience_to} ${years()}`)}
                 </p>
               </div>
             </div>
