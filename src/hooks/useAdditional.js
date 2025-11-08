@@ -185,7 +185,7 @@ export const useAdditional = () => {
       // Если создаем новую вакансию, сразу публикуем
       const success = await publishVacancy();
       if (success) {
-        dispatch(openPublishModal());
+        dispatch(openWarningModal());
       }
     } else {
       dispatch(openWarningModal());
