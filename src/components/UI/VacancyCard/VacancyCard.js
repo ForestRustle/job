@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState} from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { store } from "@/store/store";
 import styles from "./VacancyCard.module.scss";
@@ -21,6 +21,8 @@ import { openWarningModal } from "@/store/formSlice";
 import { setPublish, setSelectedVacancyStore } from "@/store/API/vacanciesSlice";
 import { setAsideVisible } from "@/store/uiSlice";
 import useResponsiveLayout from "@/hooks/useResponsiveLayout";
+import { isApplicantRoute, isEmployerRoute } from "@/constants/routes";
+import { linkHrefAccountResumes } from "@/Links";
 
 const VacancyCard = ({item, isSelected = false, isResume = false }) => {
   const dispatch = useDispatch();
@@ -99,11 +101,13 @@ const VacancyCard = ({item, isSelected = false, isResume = false }) => {
          }
        }, 0);
      } else {
-       // Для desktop версии переходим сразу
-       if (pathname !== linkHrefAccountVacancy) {
-         router.push(linkHrefAccountVacancy);
-       }
+      // Для desktop версии переходим сразу
+      if ( isEmployerRoute(pathname) && pathname !== linkHrefAccountVacancy ) {
+        router.push(linkHrefAccountVacancy);
+     } else if (isApplicantRoute(pathname) && pathname !== linkHrefAccountResumes) {
+        router.push(linkHrefAccountResumes);
      }
+    }
   };
 
   const handleToggleStatus = (item, e, publishValue) => {

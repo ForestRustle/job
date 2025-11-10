@@ -12,6 +12,7 @@ export const EMPLOYER_ROUTES = {
 // Маршруты аккаунта соискателя
 export const APPLICANT_ROUTES = {
   ACCOUNT: 'account',
+  ACCOUNT_RESUMES: 'account/resumes',
   ACCOUNT_RESUME_EDIT: 'account/resume/edit',
   CREATE_RESUME: 'createResume',
   FAVORITES: 'favorites',

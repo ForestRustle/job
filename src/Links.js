@@ -36,6 +36,9 @@ class ApplicantUrls extends UrlBuilder {
   get chat() {
     return this.createPath(APPLICANT_ROUTES.CHAT);
   }
+  get resumes() {
+    return this.createPath(APPLICANT_ROUTES.ACCOUNT_RESUMES);
+  }
 }
 
 class EmployerUrls extends UrlBuilder {
@@ -80,6 +83,7 @@ export const {
   account: linkHrefApplicantAccount,
   favorites: linkHrefApplicantFav,
   chat: linkHrefApplicantChat,
+  resumes: linkHrefAccountResumes,
 } = applicantUrls;
 
 export const {
