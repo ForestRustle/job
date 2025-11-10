@@ -181,21 +181,14 @@ export const useAdditional = () => {
   };
 
   const handlePublic = async () => {
-    if (isVacancyCreateRoute(pathname)) {
-      // Если создаем новую вакансию, сразу публикуем
-      const success = await publishVacancy();
-      if (success) {
-        dispatch(openWarningModal());
-      }
-    } else {
-      dispatch(openWarningModal());
-    }
+    dispatch(setPublish(1));
+    dispatch(openWarningModal());
   };
 
   // Функция для обработки подтверждения публикации
   const handleConfirmPublish = async () => {
-    dispatch(setPublish(1));
     dispatch(closeWarningModal());
+    
     const success = await publishVacancy();
     if (success) {
       dispatch(openPublishModal());
