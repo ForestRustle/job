@@ -60,7 +60,7 @@ const CreateVacancyPage = () => {
               {(!isAnyModalOpen || !isMobile) && <ProgressBarV />}
             </div>
           </aside>
-          <VacancyForm key={`form-${formResetVersion}`} />
+          <VacancyForm key={`form-${formResetVersion}`} isCreate={true} />
         </div>
         <ModalPublishVacancy
           open={openPublish}
