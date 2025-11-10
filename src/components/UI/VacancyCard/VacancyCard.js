@@ -23,6 +23,7 @@ import { setAsideVisible } from "@/store/uiSlice";
 import useResponsiveLayout from "@/hooks/useResponsiveLayout";
 import { isApplicantRoute, isEmployerRoute } from "@/constants/routes";
 import { linkHrefAccountResumes } from "@/Links";
+import { getResumeDetailById } from "@/store/API/resumeSlice";
 
 const VacancyCard = ({item, isSelected = false, isResume = false }) => {
   const dispatch = useDispatch();
@@ -34,6 +35,7 @@ const VacancyCard = ({item, isSelected = false, isResume = false }) => {
   const isArchieved = Boolean(item.is_archieved === true);
   const [isDelCard, setIsDelCard] = useState(false);
   const selectedVacancy = useSelector((state) => state.vacancies.selectedVacancy);
+  const selectedResume = useSelector((state) => state.resume.selectedResume);
   const statusInfo = (item) => {
     let dateCreate = 0;
     if (item.activated_at === null) dateCreate = new Date(item.created_at);
@@ -84,12 +86,14 @@ const VacancyCard = ({item, isSelected = false, isResume = false }) => {
 
 
 
-  const handlelink = (id, e) => {
-    e.stopPropagation();
-    if(id !== selectedVacancy?.id) {
+  const handlelink = (id) => {
+    if(!isResume && id !== selectedVacancy?.id) {
       dispatch(setSelectedVacancyStore(item));
       dispatch(getVacancyForEmployer(id));
       localStorage.setItem("selectedVacancyId", id);
+    } else if (isResume && id !== selectedResume?.id) {
+      dispatch(getResumeDetailById(id));
+      localStorage.setItem("selectedResumeId", id);
     }
 
      if (isMobile) {
@@ -109,7 +113,7 @@ const VacancyCard = ({item, isSelected = false, isResume = false }) => {
      }
     }
   };
-
+ 
   const handleToggleStatus = (item, e, publishValue) => {
     e.stopPropagation();
       if (setPublish) {

@@ -1291,6 +1291,7 @@ const resumeSlice = createSlice({
       previous: null,
       results: [],
     },
+    selectedResume: null,
     responseErrors: [],
     isLoading: false,
     isResumeReset: false
@@ -1378,6 +1379,9 @@ const resumeSlice = createSlice({
     },
     setResumeList: (state, action) => {
       state.resumeList = action.payload;
+    },
+    setSelectedResumeStore: (state, action) => {
+      state.selectedResume = action.payload;
     },
     addLanguage(state) {
       state.resume.language.push({
@@ -1930,7 +1934,7 @@ export const {
   addEducation,
   updateEducation,
   deleteEducation,
-  setResumeList
+  setSelectedResumeStore
 } = resumeSlice.actions;
 
 export default resumeSlice.reducer;
