@@ -2,7 +2,7 @@
 import styles from './ModalModerationWarning.module.scss';
 import usePreventScroll from '@/hooks/usePreventScroll';
 
-const ModalModerationWarning = ({ open, handleClose, handleConfirm, isArchived = false, changed = false }) => {
+const ModalModerationWarning = ({ open, handleClose, handleConfirm, isArchived = false, changed = false, isCreate = false }) => {
   usePreventScroll(open);
 
   if (!open) return null;
@@ -14,22 +14,27 @@ const ModalModerationWarning = ({ open, handleClose, handleConfirm, isArchived =
         <div className={styles.modal_content}>
           <p className={styles.modal_content_text}>
             {(() => {
-              const ACTIONS = {
+
+              const PREFIXES = {
+                CHANGED: "После внесения изменений вакансия будет",
+                CREATE: "После создания вакансия будет",
+                DEFAULT: "Вакансия будет"
+              };
+
+               const ACTIONS = {
                 ARCHIVE: "восстановлена из архива",
                 PUBLISH: "снята с публикации"
               };
               const SUFFIXES = {
                 ARCHIVE: "и отправлена в архив",
-                PUBLISH: "и отправлена на модерацию"
-              };
-              const PREFIXES = {
-                CHANGED: "После внесения изменений вакансия будет",
-                DEFAULT: "Вакансия будет"
+                PUBLISH: "и отправлена на модерацию",
+                PUBLISH_AFTER_CREATE: " отправлена на модерацию",
               };
               
-              const action = isArchived ? ACTIONS.ARCHIVE : ACTIONS.PUBLISH;
-              const suffix = isArchived ? SUFFIXES.PUBLISH :changed ? SUFFIXES.PUBLISH : SUFFIXES.ARCHIVE;
-              const prefix = changed ? PREFIXES.CHANGED : PREFIXES.DEFAULT;
+ 
+              const prefix = isCreate ? PREFIXES.CREATE : changed ? PREFIXES.CHANGED : PREFIXES.DEFAULT;
+              const action = isCreate ? '' : isArchived ? ACTIONS.ARCHIVE : ACTIONS.PUBLISH;
+              const suffix = isCreate ? SUFFIXES.PUBLISH_AFTER_CREATE : isArchived ? SUFFIXES.PUBLISH :changed ? SUFFIXES.PUBLISH : SUFFIXES.ARCHIVE;
               return `${prefix} ${action} ${suffix}. Продолжить?`;
             })()}
           </p>

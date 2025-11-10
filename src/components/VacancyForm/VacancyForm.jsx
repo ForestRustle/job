@@ -10,16 +10,19 @@ import {
   closeInfoVacancyFillModal,
   closeInfoVacancyModal,
   closePublishModal,
+  closeWarningModal,
   openInfoVacancyFillModal,
   openInfoVacancyModal,
 } from '@/store/formSlice';
 import ModalPublishVacancy from '../modals/ModalPublish/ModalPublishVacancy';
+import ModalModerationWarning from '../modals/ModalModerationWarning/ModalModerationWarning';
 import { setFirstPageForm } from '@/store/pageSlice';
 import ModalCompanyInfo from '../modals/ModalCompanyInfo';
 import ModalFillCompanyInfo from '../modals/ModalFillCompanyInfo';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
+import { useEditVacancy } from '@/contexts/EditVacancyContext';
 
-const VacancyForm = () => {
+const VacancyForm = ({ isCreate = false }) => {
   const page = useSelector((state) => state.page);
   const dispatch = useDispatch();
   const openPublish = useSelector((state) => state.form.openPublish);
@@ -27,12 +30,14 @@ const VacancyForm = () => {
   const openInfoVacancyFill = useSelector(
     (state) => state.form.openInfoVacancyFill
   );
+  const openWarningModal = useSelector((state) => state.form.openWarningModal);
   const { isMobile } = useResponsiveLayout();
   const { currentStep } = useSelector((state) => state.progress);
   const accountUserData = useSelector((state) => state.accountUser.employer);
+  const { additionalInfo } = useEditVacancy();
 
   // Проверяем, открыто ли любое из модальных окон
-  const isAnyModalOpen = openPublish || openInfoVacancy || openInfoVacancyFill;
+  const isAnyModalOpen = openPublish || openInfoVacancy || openInfoVacancyFill || openWarningModal;
 
   useEffect(() => {
     if (currentStep === 0) {
@@ -99,6 +104,13 @@ const VacancyForm = () => {
           handleClose={(e) => {
             dispatch(closePublishModal());
           }}
+        />
+        <ModalModerationWarning
+          open={openWarningModal}
+          handleClose={() => dispatch(closeWarningModal())}
+          handleConfirm={additionalInfo?.handleConfirmPublish}
+          isArchived={false}
+          isCreate={isCreate}
         />
         {/* Показываем форму только если НЕ открыто модальное окно ИЛИ это НЕ мобильная версия */}
         {(!isAnyModalOpen || !isMobile) && (
