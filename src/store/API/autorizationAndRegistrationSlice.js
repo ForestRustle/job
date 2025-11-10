@@ -387,6 +387,13 @@ const autorizationAndRegistrationSlice = createSlice({
 			state.responseErrors.push(action.payload);
 			console.log("Fetch error to post autorization data", action.payload);
 		});
+		builder.addCase(getNextStepData.fulfilled, (state, action) => {
+			state.responseErrors = [];
+		});
+		builder.addCase(getNextStepData.rejected, (state, action) => {
+			state.responseErrors = [];
+			state.responseErrors.push(action.payload);
+		});
 	},
 });
 
