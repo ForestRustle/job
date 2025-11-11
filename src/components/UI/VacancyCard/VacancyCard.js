@@ -24,14 +24,16 @@ import useResponsiveLayout from "@/hooks/useResponsiveLayout";
 import { isApplicantRoute, isEmployerRoute } from "@/constants/routes";
 import { linkHrefAccountResumes } from "@/Links";
 import { getResumeDetailById } from "@/store/API/resumeSlice";
+import { useUserRole } from "@/hooks/useUserRole";
 
-const VacancyCard = ({item, isSelected = false, isResume = false }) => {
+const VacancyCard = ({item, isSelected = false }) => {
   const dispatch = useDispatch();
   const { isMobile } = useResponsiveLayout();
   const router = useRouter();
   const pathname = usePathname();
   const isActive = Boolean(item.is_active === true);
-  const isModerated = !isResume && Boolean(item.is_moderated === true);
+  const { isApplicant } = useUserRole();
+  const isModerated = !isApplicant && Boolean(item.is_moderated === true);
   const isArchieved = Boolean(item.is_archieved === true);
   const [isDelCard, setIsDelCard] = useState(false);
   const selectedVacancy = useSelector((state) => state.vacancies.selectedVacancy);
@@ -40,7 +42,7 @@ const VacancyCard = ({item, isSelected = false, isResume = false }) => {
     let dateCreate = 0;
     if (item.activated_at === null) dateCreate = new Date(item.created_at);
     else dateCreate = new Date(item.activated_at);
-    if (isResume) {
+    if (isApplicant) {
       return  "25 просмотров  3 приглашения"
     }
     if (item.is_active === true) return `Осталось ${leftDays(dateCreate)} дней`;
@@ -68,7 +70,7 @@ const VacancyCard = ({item, isSelected = false, isResume = false }) => {
     if (item.experience_to == 1) return "год";
     if (item.experience_to <= 4) return "года";
     if (item.experience_to >= 5) return "лет";
-    if (isResume) {
+    if (isApplicant) {
       if (item.exp_total.years == 1) return "год";
       if (item.exp_total.years <= 4) return "года";
       if (item.exp_total.years >= 5  && item.exp_total.years <= 20) return "лет";
@@ -87,11 +89,11 @@ const VacancyCard = ({item, isSelected = false, isResume = false }) => {
 
 
   const handlelink = (id) => {
-    if(!isResume && id !== selectedVacancy?.id) {
+    if(!isApplicant && id !== selectedVacancy?.id) {
       dispatch(setSelectedVacancyStore(item));
       dispatch(getVacancyForEmployer(id));
       localStorage.setItem("selectedVacancyId", id);
-    } else if (isResume && id !== selectedResume?.id) {
+    } else if (isApplicant && id !== selectedResume?.id) {
       dispatch(getResumeDetailById(id));
       localStorage.setItem("selectedResumeId", id);
     }
@@ -195,7 +197,7 @@ const VacancyCard = ({item, isSelected = false, isResume = false }) => {
                 {item.position}
               </h2>
                 <div className={styles.card__actions}>
-                  {isActive && !isResume && (
+                  {isActive && !isApplicant && (
                     <img
                       src="/images/card/archive.svg"
                       alt="archive"
@@ -204,7 +206,7 @@ const VacancyCard = ({item, isSelected = false, isResume = false }) => {
                     />
                   )}
 
-                  {isArchieved && !isResume && (
+                  {isArchieved && !isApplicant && (
                     <img
                       src="/images/card/active.png"
                       alt="active"
@@ -213,7 +215,7 @@ const VacancyCard = ({item, isSelected = false, isResume = false }) => {
                     />
                   )}
 
-                  {isActive && isResume && (
+                  {isActive && isApplicant && (
                     <Link
                       href={linkHrefEditVacancy}
                       onClick={(e) => hendleRedact(item.id, e)}
@@ -226,7 +228,7 @@ const VacancyCard = ({item, isSelected = false, isResume = false }) => {
                     </Link>
                   )}
 
-                  { isResume && (
+                  { isApplicant && (
                     <Link
                       href={linkHrefEditVacancy}
                       onClick={(e) => hendleRedact(item.id, e)}
@@ -284,8 +286,8 @@ const VacancyCard = ({item, isSelected = false, isResume = false }) => {
                 />
                 <p className={styles.data__title}>
                   {item.no_experience
-                    ? (isResume ? "Нет опыта" : "Можно без опыта")
-                    : (isResume 
+                    ? (isApplicant ? "Нет опыта" : "Можно без опыта")
+                    : (isApplicant 
                         ? `${item.exp_total.years} ${years() } ${item.exp_total.months} ${months()}` 
                         : `${item.experience_from}-${item.experience_to} ${years()}`)}
                 </p>
