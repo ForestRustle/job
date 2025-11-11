@@ -1526,6 +1526,7 @@ const resumeSlice = createSlice({
           ),
         })),
       };
+      state.selectedResume = state.resume;
       state.isLoading = false;
     });
     builder.addCase(getResumeDetailById.rejected, (state, action) => {
