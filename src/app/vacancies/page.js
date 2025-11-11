@@ -36,8 +36,10 @@ export default function SearchVacancy() {
   const vacanciesList = useSelector((state) => state.vacancies.vacanciesList) ?? [];
   const isAuthorization = Boolean(useSelector((state) => state.accountUser.applicant.user.email));
   const { isAsideVisible, setAsideVisible, isMobile } = useResponsiveLayout();
-  const handleOptionClick = isMobile ? () => setAsideVisible(false) : undefined;
-  //const { isMobile } = useResponsiveLayout();
+
+  const handleOptionClick =  () => {
+    setAsideVisible(!isMobile);
+  };
 
   const goBack = () => {
     setAsideVisible(true);
