@@ -12,8 +12,10 @@
   border-radius: 10px;
   background-color: $colorBackgroundForm;
   @include _screenMobile {
-    padding: 50px 0px 32px;
-    margin: 0px 20px;
+    padding: 50px 10px 32px;
+    margin: 20px;
+    min-width: 290px;
+    width: 90%;
   }
 
   .vacancyTitle {
