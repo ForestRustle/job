@@ -2,7 +2,7 @@
 
 import styles from "./VacancyListSkeletones.module.scss";
 
-const VacancyListSkeleton = () => {
+const CardListSkeleton = () => {
   const n = 5;
 
   return (
@@ -30,4 +30,4 @@ const VacancyListSkeleton = () => {
   );
 };
 
-export default VacancyListSkeleton;
+export default CardListSkeleton;

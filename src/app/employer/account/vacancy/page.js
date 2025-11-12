@@ -2,7 +2,7 @@
 
 import Nav from "@/components/Nav/Nav";
 import VacancyDetails from "@/components/VacancyDetails/VacancyDetails";
-import VacancyList from "@/components/VacancyDetails/VacancyList";
+import CardList from "@/components/VacancyDetails/VacancyList";
 import {
   getVacanciesListForEmployer,
 } from "@/store/API/vacanciesSlice";
@@ -12,7 +12,7 @@ import styles from "./page.module.scss";
 import useResponsiveLayout from "@/hooks/useResponsiveLayout";
 import BackButton from "@/components/UI/BackButton/BackButton";
 import VacancyDetailSkeleton from "@/components/VacancyDetails/Skeletones/VacancyDetailsSkeletones";
-import VacancyListSkeleton from "@/components/VacancyDetails/Skeletones/VacancyListSkeletones";
+import CardListSkeleton from "@/components/VacancyDetails/Skeletones/VacancyListSkeletones";
 import ModalModerationWarning from "@/components/modals/ModalModerationWarning/ModalModerationWarning";
 import { closeWarningModal } from "@/store/formSlice";
 import { patchVacancy } from "@/store/API/vacanciesSlice";
@@ -128,9 +128,9 @@ const VacancyPage = () => {
             <div className={styles.container}>
               <aside>
                 {isLoading ? (
-                  <VacancyListSkeleton />
+                  <CardListSkeleton />
                 ) : (
-                  <VacancyList
+                  <CardList
                     vacancies={vacanciesList}
                     selectedVacancy={selectedVacancy}
                   />
@@ -160,9 +160,9 @@ const VacancyPage = () => {
           <div className={styles.container}>
             <aside>
               {isLoading ? (
-                <VacancyListSkeleton />
+                <CardListSkeleton />
               ) : (
-                <VacancyList
+                <CardList
                   vacancies={vacanciesList}
                   selectedVacancy={selectedVacancy}
                   // isMobile={isMobile}

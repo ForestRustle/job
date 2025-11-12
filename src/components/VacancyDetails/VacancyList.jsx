@@ -4,7 +4,7 @@ import {
 import { useDispatch } from "react-redux";
 import VacancyCard from "@/components/UI/VacancyCard/VacancyCard";
 
-const VacancyList = ({
+const CardList = ({
   vacancies,
   selectedVacancy,
 }) => {
@@ -31,4 +31,4 @@ const VacancyList = ({
   );
 };
 
-export default VacancyList;
+export default CardList;
