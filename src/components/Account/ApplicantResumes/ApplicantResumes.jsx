@@ -76,7 +76,6 @@ const ApplicantResumes = () => {
           <VacancyCard
             key={adaptedResume.id}
             item={adaptedResume}
-            isMobile={isMobile}
           />
         ))}
 

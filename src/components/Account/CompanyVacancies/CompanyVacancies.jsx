@@ -189,8 +189,6 @@ const CompanyVacancies = () => {
                     <VacancyCard
                       key={item.id}
                       item={item}
-                      onCardSelect={setSelectedCardId}
-                      setPublish={(value) => dispatch(setPublish(value))}
                     />
                   ))}
                 </>

@@ -81,7 +81,7 @@ const VacancyPage = () => {
   
     if (id && vacanciesList.length > 0) {
 
-      const vacancy = vacanciesList.find((v) => v.id.toString() === id);
+      const vacancy = vacanciesList.find((v) => v?.id?.toString() === id);
       if (vacancy && vacancy.id !== selectedVacancy?.id) {
         setSelectedVacancy(vacancy); 
       }
@@ -133,10 +133,6 @@ const VacancyPage = () => {
                   <VacancyList
                     vacancies={vacanciesList}
                     selectedVacancy={selectedVacancy}
-                    onOptionClick={() => {
-                      dispatch(setAsideVisible(false));
-                    }}
-                    isMobile={isMobile}
                   />
                 )}
               </aside>
@@ -169,7 +165,7 @@ const VacancyPage = () => {
                 <VacancyList
                   vacancies={vacanciesList}
                   selectedVacancy={selectedVacancy}
-                  isMobile={isMobile}
+                  // isMobile={isMobile}
                 />
               )}
             </aside>

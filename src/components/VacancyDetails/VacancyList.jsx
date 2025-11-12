@@ -6,17 +6,9 @@ import VacancyCard from "@/components/UI/VacancyCard/VacancyCard";
 
 const VacancyList = ({
   vacancies,
-  onVacancySelect,
   selectedVacancy,
-  onOptionClick,
-  isMobile,
 }) => {
   
-  const hendleClickCard = (vacancy) => {
-    onVacancySelect(vacancy);
-    if (onOptionClick) onOptionClick();
-    // dispatch(getVacancyForEmpleoyer(vacancy.id));
-  };
 
   // Сортируем вакансии так, чтобы выбранная была первой
   const sortedVacancies = [...vacancies].sort((a, b) => {
@@ -25,17 +17,13 @@ const VacancyList = ({
     return 0;
   });
 
-
   return (
     <div className={styles.vacancyList}>
       {sortedVacancies.map((vacancy) => (
         <VacancyCard
           key={vacancy.id}
           item={vacancy}
-          onCardClick={hendleClickCard}
           isSelected={selectedVacancy?.id === vacancy.id}
-          onCardSelect={onVacancySelect}
-          isMobile={isMobile}
         />
 
       ))}
