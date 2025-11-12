@@ -29,7 +29,7 @@ export default function SearchResume() {
   );
   const resumeList = useSelector((state) => state.resume.resumeList.results);
   const idResume = useSelector((state) => state.resume.resume.id);
-  const data = resumeList.length > 0 ? resumeList : [];
+  const data = resumeList?.length > 0 ? resumeList : [];
   const goBack = () => {
     setAsideVisible(true);
   };
