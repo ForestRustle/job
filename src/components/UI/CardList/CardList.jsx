@@ -1,5 +1,5 @@
 import styles from "./CardList.module.scss";
-import VacancyCard from "@/components/UI/VacancyCard/VacancyCard";
+import Card from "@/components/UI/VacancyCard/VacancyCard";
 
 const CardList = ({
   vacancies,
@@ -17,7 +17,7 @@ const CardList = ({
   return (
     <div className={styles.vacancyList}>
       {sortedVacancies.map((vacancy) => (
-        <VacancyCard
+        <Card
           key={vacancy.id}
           item={vacancy}
           isSelected={selectedVacancy?.id === vacancy.id}

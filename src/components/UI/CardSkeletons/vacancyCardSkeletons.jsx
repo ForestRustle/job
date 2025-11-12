@@ -2,7 +2,7 @@
 
 import styles from "./vacancyCardSkeletons.module.scss";
 
-const VacansyCardSkeleton = () => {
+const CardSkeleton = () => {
   return (
     <div className={styles.card}>
       <div className={styles.card__subtitle}>
@@ -22,4 +22,4 @@ const VacansyCardSkeleton = () => {
   );
 };
 
-export default VacansyCardSkeleton;
+export default CardSkeleton;

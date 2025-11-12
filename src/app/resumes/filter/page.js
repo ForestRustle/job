@@ -14,7 +14,7 @@ import FilterPage from '@/components/UI/Filter/FilterMobilePage/FilterMobilePage
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 import FilterForMobile from '@/components/UI/Filter/FilterForMobile/FilterForMobile';
 import FilterMobilePage from '@/components/UI/Filter/FilterMobilePage/FilterMobilePage';
-import VacansyCardSkeleton from '@/components/UI/CardSkeletons/vacancyCardSkeletons';
+import CardSkeleton from '@/components/UI/CardSkeletons/vacancyCardSkeletons';
 import VacansyCompanyCardSkeleton from '@/components/UI/VacancyCard/Skelertons/VacancyCompanyCardSkeletons';
 import BackButton from '@/components/UI/BackButton/BackButton';
 import { AsideEmptyBlock } from '@/components/UI/EmptyBlocks/AsideEmty';

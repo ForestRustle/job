@@ -4,7 +4,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import Link from 'next/link';
 import styles from './ApplicantResumes.module.scss';
-import VacancyCard from '@/components/UI/VacancyCard/VacancyCard';
+import Card from '@/components/UI/VacancyCard/VacancyCard';
 import { getResumeDetailById } from '@/store/API/resumeSlice';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 import { adaptResumesToVacancies } from '@/utils/resumeAdapter';
@@ -73,7 +73,7 @@ const ApplicantResumes = () => {
     <div className={styles.container}>
       <div className={styles.content}>
         {adaptedResumes.map((adaptedResume) => (
-          <VacancyCard
+          <Card
             key={adaptedResume.id}
             item={adaptedResume}
           />

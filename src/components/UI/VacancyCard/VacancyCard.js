@@ -26,7 +26,7 @@ import { linkHrefAccountResumes } from "@/Links";
 import { getResumeDetailById } from "@/store/API/resumeSlice";
 import { useUserRole } from "@/hooks/useUserRole";
 
-const VacancyCard = ({item, isSelected = false }) => {
+const Card = ({item, isSelected = false }) => {
   const dispatch = useDispatch();
   const { isMobile } = useResponsiveLayout();
   const router = useRouter();
@@ -327,4 +327,4 @@ const VacancyCard = ({item, isSelected = false }) => {
   );
 };
 
-export default VacancyCard;
+export default Card;

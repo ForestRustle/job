@@ -11,7 +11,7 @@ import {
 	setIsLoading,
 } from "@/store/API/vacanciesSlice";
 import { useDispatch, useSelector } from "react-redux";
-import VacansyCardSkeleton from "@/components/UI/CardSkeletons/vacancyCardSkeletons";
+import CardSkeleton from "@/components/UI/CardSkeletons/vacancyCardSkeletons";
 import VacancyDescriptionSkeleton from "@/components/UI/CardSkeletons/vacancyDescriptionSkeletons";
 import VacancieDescription from "@/components/UI/Descriptions/VacancieDescription/VacancieDescription";
 
@@ -107,7 +107,7 @@ export default function FilterVacancy() {
 									<aside className={styles.aside}>
 										{isLoading ? (
 											[...Array(n)].map((_, index) => (
-												<VacansyCardSkeleton key={index} />
+												<CardSkeleton key={index} />
 											))
 										) : (
 											<>
@@ -136,7 +136,7 @@ export default function FilterVacancy() {
 								<aside className={styles.aside}>
 									{isLoading ? (
 										[...Array(n)].map((_, index) => (
-											<VacansyCardSkeleton key={index} />
+											<CardSkeleton key={index} />
 										))
 									) : (
 										<>

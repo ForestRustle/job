@@ -9,7 +9,7 @@ import {
   getVacanciesListForApplicant,
   getVacancyForApplicant,
 } from "@/store/API/vacanciesSlice";
-import VacansyCardSkeleton from "@/components/UI/CardSkeletons/vacancyCardSkeletons";
+import CardSkeleton from "@/components/UI/CardSkeletons/vacancyCardSkeletons";
 import VacancyDescriptionSkeleton from "@/components/UI/CardSkeletons/vacancyDescriptionSkeletons";
 import useResponsiveLayout from "@/hooks/useResponsiveLayout";
 import BackButton from "@/components/UI/BackButton/BackButton";
@@ -75,7 +75,7 @@ export default function Favorites() {
           isAsideVisible ? (
             <aside className={styles.container__aside}>
               {isLoading ? (
-                [...Array(n)].map((_, index) => <VacansyCardSkeleton key={index} />)
+                [...Array(n)].map((_, index) => <CardSkeleton key={index} />)
               ) : (
                 <>
                   <div className={styles.backBtn_container}>
@@ -148,7 +148,7 @@ export default function Favorites() {
             <>
               <aside className={styles.container__aside}>
                 {isLoading ? (
-                  [...Array(n)].map((_, index) => <VacansyCardSkeleton key={index} />)
+                  [...Array(n)].map((_, index) => <CardSkeleton key={index} />)
                 ) : (
                   <>
                     {vacanciesList.length > 0 ? (
