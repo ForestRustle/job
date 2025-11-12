@@ -17,13 +17,16 @@ import styles from './BurgerMenu.module.scss';
 import { switchToFalseKeys } from '@/store/API/autorizationAndRegistrationSlice';
 import { useRemoveAllCookies } from '@/hooks/useRemoveAllCookie';
 import { cleanAccountUser } from '@/store/API/accountUserSlice';
+import { useUserRole } from '@/hooks/useUserRole';
 
 const BurgerMenu = forwardRef((props, ref) => {
   const pathname = usePathname();
   const dispatch = useDispatch();
+  const { isEmployer } = useUserRole();
   const router = useRouter();
-  const isEmployerAuthorizate =
-    pathname.includes('employer') || pathname.includes('resumes');
+
+  const isEmployerAuthorizate = isEmployer;
+
   const employerMenuItems = [
     'О компании',
     'Вакансии компании',
