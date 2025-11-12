@@ -1,5 +1,5 @@
 import styles from "./CardList.module.scss";
-import Card from "@/components/UI/VacancyCard/VacancyCard";
+import Card from "@/components/UI/Card/Card";
 
 const CardList = ({
   vacancies,

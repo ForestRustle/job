@@ -9,7 +9,7 @@ import {
   getVacanciesList,
   getVacanciesListForApplicant,
 } from "@/store/API/vacanciesSlice";
-import CardSkeleton from "@/components/UI/CardSkeletons/vacancyCardSkeletons";
+import CardSkeleton from "@/components/UI/CardSkeleton/CardSkeleton";
 import VacancyDescriptionSkeleton from "@/components/UI/CardSkeletons/vacancyDescriptionSkeletons";
 
 export default function Favorites() {

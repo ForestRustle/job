@@ -4,7 +4,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import Link from 'next/link';
 import styles from './ApplicantResumes.module.scss';
-import Card from '@/components/UI/VacancyCard/VacancyCard';
+import Card from '@/components/UI/Card/Card';
 import { getResumeDetailById } from '@/store/API/resumeSlice';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 import { adaptResumesToVacancies } from '@/utils/resumeAdapter';

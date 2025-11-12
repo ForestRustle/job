@@ -11,7 +11,7 @@ import {
 	setIsLoading,
 } from "@/store/API/vacanciesSlice";
 import { useDispatch, useSelector } from "react-redux";
-import CardSkeleton from "@/components/UI/CardSkeletons/vacancyCardSkeletons";
+import CardSkeleton from "@/components/UI/CardSkeleton/CardSkeleton";
 import VacancyDescriptionSkeleton from "@/components/UI/CardSkeletons/vacancyDescriptionSkeletons";
 import VacancieDescription from "@/components/UI/Descriptions/VacancieDescription/VacancieDescription";
 

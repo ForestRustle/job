@@ -3,7 +3,7 @@
 import React, { useState} from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { store } from "@/store/store";
-import styles from "./VacancyCard.module.scss";
+import styles from "./Card.module.scss";
 import { dateFormat } from "@/helpers/dateCreationFormated";
 import {
   deleteVacancy,
@@ -328,3 +328,4 @@ const Card = ({item, isSelected = false }) => {
 };
 
 export default Card;
+

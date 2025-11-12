@@ -9,7 +9,7 @@ import {
   getVacanciesListForApplicant,
   getVacancyForApplicant,
 } from "@/store/API/vacanciesSlice";
-import CardSkeleton from "@/components/UI/CardSkeletons/vacancyCardSkeletons";
+import CardSkeleton from "@/components/UI/CardSkeleton/CardSkeleton";
 import VacancyDescriptionSkeleton from "@/components/UI/CardSkeletons/vacancyDescriptionSkeletons";
 import useResponsiveLayout from "@/hooks/useResponsiveLayout";
 import BackButton from "@/components/UI/BackButton/BackButton";

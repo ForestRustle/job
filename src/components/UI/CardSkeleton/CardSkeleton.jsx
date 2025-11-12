@@ -1,6 +1,6 @@
 "use client";
 
-import styles from "./vacancyCardSkeletons.module.scss";
+import styles from "./CardSkeleton.module.scss";
 
 const CardSkeleton = () => {
   return (
@@ -23,3 +23,4 @@ const CardSkeleton = () => {
 };
 
 export default CardSkeleton;
+
