@@ -1935,7 +1935,8 @@ export const {
   addEducation,
   updateEducation,
   deleteEducation,
-  setSelectedResumeStore
+  setSelectedResumeStore,
+  setResumeList
 } = resumeSlice.actions;
 
 export default resumeSlice.reducer;

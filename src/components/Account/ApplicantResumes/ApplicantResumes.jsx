@@ -9,6 +9,7 @@ import { getResumeDetailById } from '@/store/API/resumeSlice';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 import { adaptResumesToVacancies } from '@/utils/resumeAdapter';
 import { linkHrefCreateResume } from '@/Links';
+import { setResumeList } from '@/store/API/resumeSlice';
 
 const ApplicantResumes = () => {
   const dispatch = useDispatch();
@@ -38,6 +39,7 @@ const ApplicantResumes = () => {
           }
         }
         setLoadedResumes(resumes);
+        dispatch(setResumeList(resumes));
         setIsLoadingResumes(false);
       };
       loadResumes();
@@ -75,7 +77,6 @@ const ApplicantResumes = () => {
             key={adaptedResume.id}
             item={adaptedResume}
             isMobile={isMobile}
-            isResume={true}
           />
         ))}
 
