@@ -1,7 +1,4 @@
-import styles from "@/components/VacancyDetails/VacancyList.module.scss";
-import {
-} from "@/store/API/vacanciesSlice";
-import { useDispatch } from "react-redux";
+import styles from "./CardList.module.scss";
 import VacancyCard from "@/components/UI/VacancyCard/VacancyCard";
 
 const CardList = ({
@@ -32,3 +29,4 @@ const CardList = ({
 };
 
 export default CardList;
+

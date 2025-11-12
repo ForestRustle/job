@@ -1,6 +1,6 @@
 "use client";
 
-import styles from "./VacancyListSkeletones.module.scss";
+import styles from "./CardListSkeleton.module.scss";
 
 const CardListSkeleton = () => {
   const n = 5;
@@ -31,3 +31,4 @@ const CardListSkeleton = () => {
 };
 
 export default CardListSkeleton;
+

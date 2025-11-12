@@ -2,7 +2,7 @@
 
 import Nav from "@/components/Nav/Nav";
 import VacancyDetails from "@/components/VacancyDetails/VacancyDetails";
-import CardList from "@/components/VacancyDetails/VacancyList";
+import CardList from "@/components/UI/CardList/CardList";
 import {
   getVacanciesListForEmployer,
 } from "@/store/API/vacanciesSlice";
@@ -12,7 +12,7 @@ import styles from "./page.module.scss";
 import useResponsiveLayout from "@/hooks/useResponsiveLayout";
 import BackButton from "@/components/UI/BackButton/BackButton";
 import VacancyDetailSkeleton from "@/components/VacancyDetails/Skeletones/VacancyDetailsSkeletones";
-import CardListSkeleton from "@/components/VacancyDetails/Skeletones/VacancyListSkeletones";
+import CardListSkeleton from "@/components/UI/CardListSkeleton/CardListSkeleton";
 import ModalModerationWarning from "@/components/modals/ModalModerationWarning/ModalModerationWarning";
 import { closeWarningModal } from "@/store/formSlice";
 import { patchVacancy } from "@/store/API/vacanciesSlice";
