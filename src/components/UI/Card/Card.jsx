@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState} from "react";
+import React, { useState, useRef} from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { store } from "@/store/store";
 import styles from "./Card.module.scss";
@@ -25,12 +25,14 @@ import { isApplicantRoute, isEmployerRoute } from "@/constants/routes";
 import { linkHrefAccountResumes } from "@/Links";
 import { getResumeDetailById } from "@/store/API/resumeSlice";
 import { useUserRole } from "@/hooks/useUserRole";
+import DevelopmentNotification from "@/components/UI/DevelopmentNotification/DevelopmentNotification";
 
 const Card = ({item, isSelected = false }) => {
   const dispatch = useDispatch();
   const { isMobile } = useResponsiveLayout();
   const router = useRouter();
   const pathname = usePathname();
+  const notificationRef = useRef(null);
   const isActive = Boolean(item.is_active === true);
   const { isApplicant } = useUserRole();
   const isModerated = !isApplicant && Boolean(item.is_moderated === true);
@@ -157,6 +159,11 @@ const Card = ({item, isSelected = false }) => {
     setIsDelCard(false);
   };
 
+  const handleShowNotification = (e) => {
+    e.stopPropagation();
+    notificationRef.current?.show();
+  };
+
 
 
 
@@ -189,6 +196,7 @@ const Card = ({item, isSelected = false }) => {
       ) : (
         <div className={`${styles.card} ${isActive ? styles.card_active : ""} ${isArchieved ? styles.card_archive : ""} ${isSelected ? styles.selected : ""}`} onClick={(e) => handlelink(item.id, e)}>
             <div className={styles.card__header}>
+              <DevelopmentNotification ref={notificationRef} />
               <h2
                 className={`${styles.card__title} ${
                   !isActive ? styles.card__archive : ""
@@ -216,29 +224,28 @@ const Card = ({item, isSelected = false }) => {
                   )}
 
                   {isActive && isApplicant && (
-                    <Link
-                      href={linkHrefEditVacancy}
-                      onClick={(e) => hendleRedact(item.id, e)}
+                    <div
+                      onClick={handleShowNotification}
                     >
                       <img
                         src="/images/card/visibility.svg"
                         alt="visibility"
                         className={styles.card__options__icons__img}
+                        
                       />
-                    </Link>
+                    </div>
                   )}
 
                   { isApplicant && (
-                    <Link
-                      href={linkHrefEditVacancy}
-                      onClick={(e) => hendleRedact(item.id, e)}
+                    <div
+                      onClick={handleShowNotification}
                     >
                       <img
                         src="/images/card/note.svg"
                         alt="note"
                         className={styles.card__options__icons__img}
                       />
-                    </Link>
+                    </div>
                   )}
 
                   {/* Кнопка редактирования для активных и архивированных вакансий */}
