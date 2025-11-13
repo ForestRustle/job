@@ -2,13 +2,12 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import Link from 'next/link';
 import styles from './ApplicantResumes.module.scss';
 import Card from '@/components/UI/Card/Card';
+import AddCardBlock from '@/components/UI/AddCardBlock/AddCardBlock';
 import { getResumeDetailById } from '@/store/API/resumeSlice';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 import { adaptResumesToVacancies } from '@/utils/resumeAdapter';
-import { linkHrefCreateResume } from '@/Links';
 import { setResumeList } from '@/store/API/resumeSlice';
 
 const ApplicantResumes = () => {
@@ -79,16 +78,7 @@ const ApplicantResumes = () => {
           />
         ))}
 
-        <div className={styles.addBlock}>
-          <p className={styles.addBlock__title}>Добавить новое резюме</p>
-          <Link className={styles.addBlock__button} href={linkHrefCreateResume}>
-            <img
-              src="/images/card/plus.png"
-              alt="add resume"
-              className={styles.addBlock__button}
-            />
-          </Link>
-        </div>
+        <AddCardBlock />
       </div>
     </div>
   );

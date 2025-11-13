@@ -1,11 +1,13 @@
 import styles from "./CardList.module.scss";
 import Card from "@/components/UI/Card/Card";
+import AddCardBlock from "@/components/UI/AddCardBlock/AddCardBlock";
+import { useUserRole } from "@/hooks/useUserRole";
 
 const CardList = ({
   vacancies,
   selectedVacancy,
 }) => {
-  
+  const { isApplicant } = useUserRole();
 
   // Сортируем вакансии так, чтобы выбранная была первой
   const sortedVacancies = [...vacancies].sort((a, b) => {
@@ -24,6 +26,7 @@ const CardList = ({
         />
 
       ))}
+      {isApplicant && <AddCardBlock />}
     </div>
   );
 };
