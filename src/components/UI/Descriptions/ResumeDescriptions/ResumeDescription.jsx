@@ -1,8 +1,9 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import styles from "./ResumeDescription.module.scss";
 import ResponseModalForEmployer from "@/components/Response/ResponseModalForEmployer/ResponseModalForEmployer";
+import DevelopmentNotification from "@/components/UI/DevelopmentNotification/DevelopmentNotification";
 import { getYearString, monthConvert } from "@/helpers/ageAndMonthCalculaiter";
 import {
 	expPeriodToString,
@@ -17,14 +18,16 @@ import {
 import { setIdForReaction } from "@/store/favPageSlice";
 import { linkHrefEmployerChat } from "@/Links";
 import { parseText } from "@/hooks/useDivideIntoParagraphs";
-import Link from "next/link";
 import { getChat, getChatMessages } from "@/store/API/chatsSlice";
 import { useRouter } from "next/navigation";
 import { setCurrentChat } from "@/store/chatsSlice";
+import { useUserRole } from "@/hooks/useUserRole";
+import { formatNumWithSpaces } from "@/helpers/formatNumberInput";
 
 const ResumeDescription = () => {
 	const dispatch = useDispatch();
 	const router = useRouter();
+	const { isApplicant, isEmployer } = useUserRole();
 	const [showResponseModalAccount, setShowResponseModalAccount] =
 		useState(false);
 	const reactionList = useSelector((state) => state.reaction.reactionList);
@@ -43,6 +46,7 @@ const ResumeDescription = () => {
 			)
 		)
 	);
+	const notificationRef = useRef(null);
 
 	// Прокрутка страницы резюме вверх
 	useEffect(() => {
@@ -153,8 +157,41 @@ const ResumeDescription = () => {
 		setShowResponseModalAccount(true);
 		dispatch(setIdForReaction(id));
 	};
+	
+	const handleShowNotification = () => {
+		notificationRef.current?.show();
+	};
+	
 	return (
 		<div className={styles.card}>
+			{isApplicant && (
+			<div className={styles.card__headerActions}>
+				<div className={styles.card__headerActions__wrapper}>
+					<DevelopmentNotification ref={notificationRef} />
+					<button 
+						className={styles.card__visibilityDropdown}
+						onClick={handleShowNotification}
+					>
+						<span className={styles.card__visibilityDropdown__text}>Открыто для всех</span>
+						<img
+							className={styles.card__visibilityDropdown__chevron}
+							src='/images/card/chevron.svg'
+							alt='arrow'
+						/>
+					</button>
+					<button 
+						className={styles.card__downloadBtn}
+						onClick={handleShowNotification}
+					>
+						<img
+							src="/images/download-rounded.svg"
+							alt="download"
+							className={styles.card__downloadBtn__icon}
+						/>
+					</button>
+				</div>
+			</div>
+			)}
 			<div className={styles.card__info}>
 				<div className={styles.card__img_wrap}>
 					<img
@@ -171,11 +208,11 @@ const ResumeDescription = () => {
 				</div>
 				<div className={styles.card__info__data}>
 					<div className={styles.head}>
-						<div className={styles.head__title}>
-							<p className={styles.head__title__name}>
-								{data.first_name} {data.last_name}
-							</p>
-							<p className={styles.head__title__position}>{data.job_title}</p>
+							<div className={styles.head__title}>
+								<p className={styles.head__title__name}>
+									{data.first_name} {data.last_name}
+								</p>
+								<p className={styles.head__title__position}>{data.job_title}</p>
 						</div>
 						<div className={styles.head__extra}>
 							<p className={styles.head__extra__txt}>
@@ -185,6 +222,11 @@ const ResumeDescription = () => {
 								Опыт работы: {expString}
 							</p>
 						</div>
+						{data.salary && (
+							<p className={styles.head__salary}>
+								{formatNumWithSpaces(data.salary)} ₽
+							</p>
+						)}
 					</div>
 					<div className={styles.card__info__bottom}>
 						{isReaction ? (
@@ -229,7 +271,7 @@ const ResumeDescription = () => {
 								</div>
 							</>
 						) : (
-							<>
+							<>	{isEmployer && (
 								<div className={styles.card__info__bottom__btnblock}>
 									<button
 										className={styles.card__info__bottom__btnblock__btn}
@@ -242,8 +284,9 @@ const ResumeDescription = () => {
 											onClose={() => setShowResponseModalAccount(false)}
 										/>
 									)}
-								</div>
-							</>
+									</div>
+									)}
+								</>
 						)}
 					</div>
 				</div>
