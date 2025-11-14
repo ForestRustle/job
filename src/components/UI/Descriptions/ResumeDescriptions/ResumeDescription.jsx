@@ -94,10 +94,6 @@ const ResumeDescription = () => {
 		}
 	}, [data.id, currentChatsList]);
 
-	// useEffect(() => {
-	//   dispatch(getChat());
-	// }, [isReaction]);
-
 	const handleChat = () => {
 		dispatch(getChatMessages(currentChatId));
 		router.push(linkHrefEmployerChat);
@@ -108,27 +104,16 @@ const ResumeDescription = () => {
 
 	// Проверяем выбран ли формат работы и возврвщаем строку с ответом
 	const workFormat = () => {
-		if (!data.work_format) return "любой формат";
-		else return format(data.work_format);
-		// if (!data || !data.work_format || data.work_format.length <= 0) {
-		//   return 'любой формат';
-		// } else {
-		//   return format(data.work_format);
-		// }
+		return data.work_format.length > 0 ? format(data.work_format) : "любой формат";
 	};
 
 	// Проверяем выбран ли график работы и возвращаем строку с ответом
 	const workSchedule = () => {
-		if (!data.schedule) return "любой график";
-		else return schedule(data.schedule);
+		return data.schedule.length > 0 ? schedule(data.schedule) : "любой график";
 	};
 
 	const isTraining = () => {
-		if (data.training.length <= 0) return false;
-		else {
-			if (data.training[0].profession === null) return false;
-			else return true;
-		}
+		return data.training.length > 0;
 	};
 
 	const isPrtfolio = () => {
