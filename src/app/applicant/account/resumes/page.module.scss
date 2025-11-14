@@ -44,6 +44,7 @@
     @include _screenMobile {
       display: block;
       background-color: $colorBackgroundForm;
+      padding-left: 20px;
     }
     .detailsBlock {
       flex: 1 1 clamp(360px, 50vw, 70ch);
