@@ -22,8 +22,8 @@ import { setPublish, setSelectedVacancyStore } from "@/store/API/vacanciesSlice"
 import { setAsideVisible } from "@/store/uiSlice";
 import useResponsiveLayout from "@/hooks/useResponsiveLayout";
 import { isApplicantRoute, isEmployerRoute } from "@/constants/routes";
-import { linkHrefAccountResumes } from "@/Links";
-import { getResumeDetailById } from "@/store/API/resumeSlice";
+import { linkHrefAccountResumes, linkHrefCreateResume } from "@/Links";
+import { getResumeDetailById, deleteResume } from "@/store/API/resumeSlice";
 import { useUserRole } from "@/hooks/useUserRole";
 import DevelopmentNotification from "@/components/UI/DevelopmentNotification/DevelopmentNotification";
 
@@ -34,7 +34,7 @@ const Card = ({item, isSelected = false }) => {
   const pathname = usePathname();
   const notificationRef = useRef(null);
   const isActive = Boolean(item.is_active === true);
-  const { isApplicant } = useUserRole();
+  const { isApplicant, isEmployer } = useUserRole();
   const isModerated = !isApplicant && Boolean(item.is_moderated === true);
   const isArchieved = Boolean(item.is_archieved === true);
   const [isDelCard, setIsDelCard] = useState(false);
@@ -135,8 +135,12 @@ const Card = ({item, isSelected = false }) => {
  
 
   const openDeleteModal = (e) => {
-    e.stopPropagation();
-    setIsDelCard(true);
+    if (isApplicant) {
+      handleShowNotification(e);
+    } else {  
+      e.stopPropagation();
+      setIsDelCard(true);
+    }
   };
 
   const closeDeleteModal = () => {
@@ -147,9 +151,15 @@ const Card = ({item, isSelected = false }) => {
     e.stopPropagation();
     dispatch(setFirstPageForm());
     dispatch(setStep(0));
-    removeFormState();
-    localStorage.setItem("selectedVacancyId", id);
-    dispatch(getVacancyForEmployer(id));
+    if (isEmployer) {
+      removeFormState(); 
+      localStorage.setItem("selectedVacancyId", id);
+      dispatch(getVacancyForEmployer(id));
+    } else if (isApplicant) {
+      localStorage.setItem("selectedResumeId", id);
+      dispatch(getResumeDetailById(id));
+    }
+   
   };
 
   const handleDelete = (id) => {
@@ -157,7 +167,7 @@ const Card = ({item, isSelected = false }) => {
     // Запускаем получение нового листа вакансий с бэка
     dispatch(setIsPatch());
     setIsDelCard(false);
-  };
+}
 
   const handleShowNotification = (e) => {
     e.stopPropagation();
@@ -251,7 +261,7 @@ const Card = ({item, isSelected = false }) => {
                   {/* Кнопка редактирования для активных и архивированных вакансий */}
                   {(isActive || isArchieved) && (
                     <Link
-                      href={linkHrefEditVacancy}
+                      href={isApplicant ? linkHrefCreateResume : linkHrefEditVacancy}
                       onClick={(e) => hendleRedact(item.id, e)}
                     >
                       <img
