@@ -7,10 +7,12 @@ import { useEffect, useState } from 'react';
 import { linkHrefCreateResume, linkHrefCreateVacancy } from '@/Links';
 import { useRouter } from 'next/navigation';
 import { cleanForm } from '@/store/API/vacanciesSlice';
+import { useUserRole } from '@/hooks/useUserRole';
 
 const HeaderButton = ({ selectedMode, authorized, closeMobileMenu }) => {
   const dispatch = useDispatch();
   const router = useRouter();
+  const { isApplicant } = useUserRole();
 
 
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
@@ -31,7 +33,7 @@ const HeaderButton = ({ selectedMode, authorized, closeMobileMenu }) => {
     router.push(linkHrefCreateVacancy);
   }
 
-  return selectedMode ? (
+  return isApplicant ? (
     <>
       {authorized ? (
         <button className={styles.btn}
@@ -74,16 +76,3 @@ const HeaderButton = ({ selectedMode, authorized, closeMobileMenu }) => {
 };
 export default HeaderButton;
 
-// return selectedMode ? (
-//     <Link href="/applicant/createResume" className={styles.link}>
-//         {authorized ? (
-//             <button className={styles.btn}>Резюме</button>
-//         ) : (
-//             <button className={styles.btn}>Создать резюме</button>
-//         )}
-//     </Link>
-// ) : (
-//     <Link href="/employer/createVacancy" className={styles.link}>
-//         <button className={styles.btn}>Новая вакансия</button>
-//     </Link>
-// );
