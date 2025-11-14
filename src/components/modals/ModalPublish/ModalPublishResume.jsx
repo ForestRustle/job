@@ -54,7 +54,7 @@ const ModalPublishResume = ({ open, handleClose }) => {
             }}
             className={`${styles.modalDialogButton} ${styles.resumeButton}`}
           >
-            <span className={styles.firstLetter}>Р</span>езюме
+            <span className={styles.firstLetter}>М</span>ои резюме
           </Link>
         </div>
       </div>
