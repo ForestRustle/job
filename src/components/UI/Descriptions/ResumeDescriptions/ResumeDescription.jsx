@@ -23,11 +23,13 @@ import { useRouter } from "next/navigation";
 import { setCurrentChat } from "@/store/chatsSlice";
 import { useUserRole } from "@/hooks/useUserRole";
 import { formatNumWithSpaces } from "@/helpers/formatNumberInput";
+import useResponsiveLayout from "@/hooks/useResponsiveLayout";
 
 const ResumeDescription = () => {
 	const dispatch = useDispatch();
 	const router = useRouter();
 	const { isApplicant, isEmployer } = useUserRole();
+	const { isMobile } = useResponsiveLayout();
 	const [showResponseModalAccount, setShowResponseModalAccount] =
 		useState(false);
 	const reactionList = useSelector((state) => state.reaction.reactionList);
@@ -168,6 +170,7 @@ const ResumeDescription = () => {
 			<div className={styles.card__headerActions}>
 				<div className={styles.card__headerActions__wrapper}>
 					<DevelopmentNotification ref={notificationRef} />
+					{!isMobile && (
 					<button 
 						className={styles.card__visibilityDropdown}
 						onClick={handleShowNotification}
@@ -179,6 +182,7 @@ const ResumeDescription = () => {
 							alt='arrow'
 						/>
 					</button>
+					)}
 					<button 
 						className={styles.card__downloadBtn}
 						onClick={handleShowNotification}
