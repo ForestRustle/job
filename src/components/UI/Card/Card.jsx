@@ -27,6 +27,7 @@ import { getResumeDetailById, deleteResume } from "@/store/API/resumeSlice";
 import { useUserRole } from "@/hooks/useUserRole";
 import DevelopmentNotification from "@/components/UI/DevelopmentNotification/DevelopmentNotification";
 
+
 const Card = ({item, isSelected = false }) => {
   const dispatch = useDispatch();
   const { isMobile } = useResponsiveLayout();
@@ -103,16 +104,17 @@ const Card = ({item, isSelected = false }) => {
      if (isMobile) {
        dispatch(setAsideVisible(false));
        setTimeout(() => {
-         const currentState = store.getState();
-         if (pathname !== linkHrefAccountVacancy) {
+         if (isEmployer && pathname !== linkHrefAccountVacancy) {
            router.push(linkHrefAccountVacancy);
-         }
+         } else if (isApplicant && pathname !== linkHrefAccountResumes) {
+          router.push(linkHrefAccountResumes);
+        }
        }, 0);
      } else {
       // Для desktop версии переходим сразу
-      if ( isEmployerRoute(pathname) && pathname !== linkHrefAccountVacancy ) {
+      if ( isEmployer && pathname !== linkHrefAccountVacancy ) {
         router.push(linkHrefAccountVacancy);
-     } else if (isApplicantRoute(pathname) && pathname !== linkHrefAccountResumes) {
+     } else if (isApplicant && pathname !== linkHrefAccountResumes) {
         router.push(linkHrefAccountResumes);
      }
     }
@@ -305,8 +307,8 @@ const Card = ({item, isSelected = false }) => {
                   {item.no_experience
                     ? (isApplicant ? "Нет опыта" : "Можно без опыта")
                     : (isApplicant 
-                        ? `${item.exp_total.years} ${years() } ${item.exp_total.months} ${months()}` 
-                        : `${item.experience_from}-${item.experience_to} ${years()}`)}
+                        ? `${item.exp_total?.years} ${years() } ${item.exp_total?.months} ${months()}` 
+                        : `${item?.experience_from}-${item?.experience_to} ${years()}`)}
                 </p>
               </div>
             </div>
