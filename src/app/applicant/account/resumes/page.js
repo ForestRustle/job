@@ -105,7 +105,7 @@ const ResumePage = () => {
               </div>
               <div>
                 {selectedResume && (
-                  <VacancyDetails vacancy={selectedResume} isResume={true} />
+                  <ResumeDescription />
                 )}
               </div>
             </div>
