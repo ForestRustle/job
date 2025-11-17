@@ -12,7 +12,6 @@ import { setResumeList } from '@/store/API/resumeSlice';
 
 const ApplicantResumes = () => {
   const dispatch = useDispatch();
-  const { isMobile } = useResponsiveLayout();
   
   // Получаем список ID резюме из аккаунта соискателя
   const resumeIds = useSelector((state) => state.accountUser.applicant.resume_ids || []);
@@ -21,7 +20,8 @@ const ApplicantResumes = () => {
   // Локальное состояние для отслеживания загрузки всех резюме
   const [isLoadingResumes, setIsLoadingResumes] = useState(false);
   
-  // Загружаем резюме по ID при монтировании компонента
+  // Временно загружаем резюме по ID при монтировании компонента
+  //TODO: заменить загрузку всех резюме через другой Эндпоинт
   useEffect(() => {
     if (resumeIds && resumeIds.length > 0) {
       setIsLoadingResumes(true);
@@ -38,7 +38,7 @@ const ApplicantResumes = () => {
           }
         }
         setLoadedResumes(resumes);
-        dispatch(setResumeList(resumes));
+        // dispatch(setResumeList(resumes));
         setIsLoadingResumes(false);
       };
       loadResumes();

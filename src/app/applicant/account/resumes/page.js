@@ -34,17 +34,8 @@ const ResumePage = () => {
     dispatch(setAsideVisible(true));
   };
 
-  useEffect(() => {
-    const isMobile = window.matchMedia("(max-width: 580px)").matches;
-
-    if (!isAsideVisible && isMobile) {
-      requestAnimationFrame(() => {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
-    }
-  }, [isAsideVisible]);
-
-  // Загружаем резюме по ID
+  // Временно загружаем резюме по ID при монтировании компонента
+  //TODO: заменить загрузку всех резюме через другой Эндпоинт
   useEffect(() => {
     if (resumeIds && resumeIds.length > 0) {
       const loadResumes = async () => {
