@@ -307,7 +307,7 @@ const Card = ({item, isSelected = false }) => {
                   {item.no_experience
                     ? (isApplicant ? "Нет опыта" : "Можно без опыта")
                     : (isApplicant 
-                        ? item.exp_total
+                        ? `${item.exp_total?.years} ${years() } ${item.exp_total?.months} ${months()}` 
                         : `${item?.experience_from}-${item?.experience_to} ${years()}`)}
                 </p>
               </div>
