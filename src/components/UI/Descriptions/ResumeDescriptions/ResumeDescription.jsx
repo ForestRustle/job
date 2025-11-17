@@ -163,7 +163,7 @@ const ResumeDescription = () => {
 						<span className={styles.card__visibilityDropdown__text}>Открыто для всех</span>
 						<img
 							className={styles.card__visibilityDropdown__chevron}
-							src='/images/card/chevron.svg'
+							src='/images/card/drop-down.svg'
 							alt='arrow'
 						/>
 					</button>
