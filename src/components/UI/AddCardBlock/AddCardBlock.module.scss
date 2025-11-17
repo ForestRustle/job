@@ -1,6 +1,19 @@
 @import "@/variables";
 @import "@/template";
 
+.addBlock__link {
+  text-decoration: none;
+  color: inherit;
+  
+  &:hover {
+    text-decoration: none;
+  }
+  
+  &:visited {
+    text-decoration: none;
+  }
+}
+
 .addBlock {
   width: 392px;
   min-height: 241px;
