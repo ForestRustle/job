@@ -1,8 +1,8 @@
 "use client";
 
-import styles from "./VacancyDetailsSkeletones.module.scss";
+import styles from "./CardDetailSkeleton.module.scss";
 
-const VacancyDetailSkeleton = () => {
+const CardDetailSkeleton = () => {
   return (
     <div className={styles.card}>
       <div className={styles.card__info}>
@@ -75,4 +75,5 @@ const VacancyDetailSkeleton = () => {
   );
 };
 
-export default VacancyDetailSkeleton;
+export default CardDetailSkeleton;
+

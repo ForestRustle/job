@@ -11,7 +11,7 @@ import { shallowEqual, useDispatch, useSelector } from "react-redux";
 import styles from "./page.module.scss";
 import useResponsiveLayout from "@/hooks/useResponsiveLayout";
 import BackButton from "@/components/UI/BackButton/BackButton";
-import VacancyDetailSkeleton from "@/components/VacancyDetails/Skeletones/VacancyDetailsSkeletones";
+import CardDetailSkeleton from "@/components/UI/CardSkeletons/CardDetailSkeleton";
 import CardListSkeleton from "@/components/UI/CardListSkeleton/CardListSkeleton";
 import ModalModerationWarning from "@/components/modals/ModalModerationWarning/ModalModerationWarning";
 import { closeWarningModal } from "@/store/formSlice";
@@ -172,7 +172,7 @@ const VacancyPage = () => {
 
             <div className={styles.detailsBlock}>
               {isLoading ? (
-                <VacancyDetailSkeleton />
+                <CardDetailSkeleton />
               ) : (
                 (selectedVacancy && (
                   <VacancyDetails vacancy={selectedVacancy} />
