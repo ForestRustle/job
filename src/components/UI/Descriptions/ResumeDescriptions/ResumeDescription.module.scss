@@ -2,7 +2,7 @@
 @import '@/variables';
 .card {
   width: 100%;
-  max-width: 710px;
+  max-width: 816px;
   height: fit-content;
   min-height: 1365px;
   padding: 32px;
@@ -20,6 +20,83 @@
     padding-top: 15px;
     gap: 24px;
   }
+  position: relative;
+  
+  .card__headerActions {
+    position: absolute;
+    top: 32px;
+    right: 32px;
+    z-index: 10;
+    @include _screenMobile {
+      top: 15px;
+      right: 15px;
+    }
+    
+    .card__headerActions__wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      @include _screenMobile {
+        gap: 12px;
+      }
+    }
+  }
+  
+  .card__visibilityDropdown {
+    all: unset;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: 100px;
+    background: $colorItemOnHover;
+    cursor: pointer;
+    @include font(16px, $colorText, 400);
+    @include _screenMobile {
+      padding: 6px 10px;
+      font-size: 14px;
+      gap: 6px;
+    }
+    
+    .card__visibilityDropdown__text {
+      white-space: nowrap;
+    }
+    
+    .card__visibilityDropdown__chevron {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      @include _screenMobile {
+        width: 14px;
+        height: 14px;
+      }
+    }
+  }
+  
+  .card__downloadBtn {
+    all: unset;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    @include _screenMobile {
+      width: 36px;
+      height: 36px;
+    }
+    
+    .card__downloadBtn__icon {
+      width: 24px;
+      height: 24px;
+      @include _screenMobile {
+        width: 20px;
+        height: 20px;
+      }
+    }
+  }
+  
   .card__info {
     width: 100%;
     max-width: 646px;
@@ -140,16 +217,31 @@
             max-width: 450px;
             height: 25px;
             @include font(18px, $colorTextUnactive, 400);
-            font-weight: 400;
             line-height: 25.2px;
             text-align: left;
             @include _screenMobile {
               width: 100%;
               max-width: 320px;
-              height: 22px;
+              height: 24px;
               font-size: 16px;
               line-height: 22.4px;
             }
+          }
+        }
+        .head__salary {
+          width: 100%;
+          max-width: 450px;
+          height: 24px;
+          @include font(26px, $colorText, 500);
+          line-height: 24px;
+          text-align: left;
+          margin-top: 4px;
+          @include _screenMobile {
+            width: 100%;
+            max-width: 320px;
+            height: 22px;
+            font-size: 18px;
+            line-height: 21.6px;
           }
         }
       }

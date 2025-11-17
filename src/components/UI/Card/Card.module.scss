@@ -38,6 +38,7 @@
     background: $colorBackgroundArchiveCard;
   }
   .card__header {
+    position: relative;
     width: 344px;
     display: flex;
     justify-content: space-between;
@@ -278,3 +279,4 @@
     }
   }
 }
+

@@ -1,9 +1,8 @@
 'use client';
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import styles from './Security.module.scss';
 import FormPassword from '@/components/UI/Form/FormPassword/FormPassword';
 import Notification from '@/components/UI/Notification/Notification';
-import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 import { useCookie } from '@/hooks/useCookie';
 import { BASE_URL } from '@/store/API/path';
 
@@ -12,7 +11,6 @@ const Security = () => {
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [currentPasswordError, setCurrentPasswordError] = useState('');
-  const [newPasswordErrors, setNewPasswordErrors] = useState([]);
   const [errors, setErrors] = useState([]);
   const [isChangingPassword, setIsChangingPassword] = useState(false);
   const [showNotification, setShowNotification] = useState(false);
@@ -34,16 +32,7 @@ const Security = () => {
     setNewPasswordKey(prev => prev + 1);
   };
 
-  // const resetForm = () => {
-  //   setCurrentPassword('');
-  //   setNewPassword('');
-  //   setIsChangingPassword(false);
-  //   setCurrentPasswordError('');
-  //   setNewPasswordErrors([]);
-  //   setCurrentPasswordKey(prev => prev + 1);
-  //   setNewPasswordKey(prev => prev + 1);
-  // };
-
+  
   const validateNewPassword = (password) => {
     const validationErrors = [];
     if (password.length < 8) {
@@ -117,7 +106,7 @@ const Security = () => {
   };
 
   return (
-    <div className={styles.container}>
+    <div className={styles.form}>
       {showNotification && (
         <div className={styles.notification}>
           <Notification

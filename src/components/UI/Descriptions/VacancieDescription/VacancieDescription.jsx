@@ -149,7 +149,7 @@ const VacancieDescription = () => {
 							/>
 
 							<p className={styles.title__logo__company}>
-								{data.employer.company_name}
+								{data?.employer?.company_name}
 							</p>
 							<img
 								className={styles.title__logo__chevron}

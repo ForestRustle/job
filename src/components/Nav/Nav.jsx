@@ -11,6 +11,9 @@ import {
   linkHrefApplicantFav,
 } from '@/Links';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
+import { useUserRole } from '@/hooks/useUserRole';
+import { linkHrefApplicantAccount, linkHrefApplicantResumes } from '@/Links';
+
 
 const Nav = ({
   page,
@@ -19,6 +22,7 @@ const Nav = ({
   isAboutCompanyVacancy,
   isEditVacancy,
   isVacancy,
+  isResume,
   isMobileAccount,
   isFavorite,
   onFavoritesClick,
@@ -28,7 +32,7 @@ const Nav = ({
     window.history.back();
   };
   const { isMobile } = useResponsiveLayout();
-  const mode = useSelector(({ mode }) => mode);
+  const mode = useUserRole();
   const navigation = useSelector(({ navigation }) => navigation.backPage);
   const dispatch = useDispatch();
 
@@ -199,6 +203,27 @@ const Nav = ({
               onClick={() => dispatch(setPage(1))}
             >
               Вакансии компании
+            </Link>
+            {separatorElement}
+          </>
+        )}
+
+        {isResume && (
+          <>
+            <Link
+              className={`${styles.nav__item} ${styles.noline}`}
+              href={linkHrefApplicantAccount}
+              onClick={() => dispatch(setPage(0))}
+            >
+              Аккаунт
+            </Link>
+            {separatorElement}
+            <Link
+              className={`${styles.nav__item} ${styles.noline}`}
+              href={linkHrefApplicantAccount}
+              onClick={() => dispatch(setPage(1))}
+            >
+             Мои резюме
             </Link>
             {separatorElement}
           </>

@@ -18,7 +18,7 @@ import ModalDelVacancy from "@/components/modals/ModalDelVacancy/ModalDelVacancy
 import { linkHrefCreateVacancy } from "@/Links";
 import { cleanForm, deleteAllArchivedVacancies, getVacanciesListForEmployer } from "@/store/API/vacanciesSlice";
 import VacansyCompanyCardSkeleton from "@/components/UI/VacancyCard/Skelertons/VacancyCompanyCardSkeletons";
-import VacancyCard from "@/components/UI/VacancyCard/VacancyCard.js";
+import Card from "@/components/UI/Card/Card";
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 import ModalModerationWarning from '@/components/modals/ModalModerationWarning/ModalModerationWarning';
 import { closeWarningModal } from "@/store/formSlice";
@@ -186,11 +186,9 @@ const CompanyVacancies = () => {
                   </div>
   
                   {currentVacancies.map((item) => (
-                    <VacancyCard
+                    <Card
                       key={item.id}
                       item={item}
-                      onCardSelect={setSelectedCardId}
-                      setPublish={(value) => dispatch(setPublish(value))}
                     />
                   ))}
                 </>

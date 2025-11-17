@@ -1,16 +1,10 @@
 @import '@/variables';
 @import '@/template';
 
-// .form {
-//   background-color: $colorBackgroundForm;
-//   padding: 48px 40px;
-//   border-radius: 10px;
-// }
-.container {
-  width: 100%;
-  @include _screenMobile {
-    min-height: 594.75px;
-  }
+.form {
+  background-color: $colorBackgroundForm;
+  padding: 40px 32px;
+  border-radius: 10px;
 }
 .formGroup {
   display: flex;

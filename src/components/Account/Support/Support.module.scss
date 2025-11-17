@@ -2,6 +2,8 @@
 @import '@/template';
 
 .container {
+  background-color: $colorBackgroundForm;
+  padding: 40px 32px;
   max-width: 752px;
   width: 100%;
   min-height: 230px;
@@ -78,13 +80,11 @@
     gap: 12px;
     @include flex(row, flex-start, center);
     .content__addBox__btn {
-      // width: fit-content;
 
       height: 19px;
       cursor: none;
     }
     .content__addBox__btn_label {
-      // width: auto;
       @include font(16px, $colorTextChangeInfo, 400);
       text-decoration: underline;
       text-align: center;

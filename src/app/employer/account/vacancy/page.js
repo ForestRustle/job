@@ -2,7 +2,7 @@
 
 import Nav from "@/components/Nav/Nav";
 import VacancyDetails from "@/components/VacancyDetails/VacancyDetails";
-import VacancyList from "@/components/VacancyDetails/VacancyList";
+import CardList from "@/components/UI/CardList/CardList";
 import {
   getVacanciesListForEmployer,
 } from "@/store/API/vacanciesSlice";
@@ -11,8 +11,8 @@ import { shallowEqual, useDispatch, useSelector } from "react-redux";
 import styles from "./page.module.scss";
 import useResponsiveLayout from "@/hooks/useResponsiveLayout";
 import BackButton from "@/components/UI/BackButton/BackButton";
-import VacancyDetailSkeleton from "@/components/VacancyDetails/Skeletones/VacancyDetailsSkeletones";
-import VacancyListSkeleton from "@/components/VacancyDetails/Skeletones/VacancyListSkeletones";
+import CardDetailSkeleton from "@/components/UI/CardSkeletons/CardDetailSkeleton";
+import CardListSkeleton from "@/components/UI/CardListSkeleton/CardListSkeleton";
 import ModalModerationWarning from "@/components/modals/ModalModerationWarning/ModalModerationWarning";
 import { closeWarningModal } from "@/store/formSlice";
 import { patchVacancy } from "@/store/API/vacanciesSlice";
@@ -81,7 +81,7 @@ const VacancyPage = () => {
   
     if (id && vacanciesList.length > 0) {
 
-      const vacancy = vacanciesList.find((v) => v.id.toString() === id);
+      const vacancy = vacanciesList.find((v) => v?.id?.toString() === id);
       if (vacancy && vacancy.id !== selectedVacancy?.id) {
         setSelectedVacancy(vacancy); 
       }
@@ -128,15 +128,11 @@ const VacancyPage = () => {
             <div className={styles.container}>
               <aside>
                 {isLoading ? (
-                  <VacancyListSkeleton />
+                  <CardListSkeleton />
                 ) : (
-                  <VacancyList
+                  <CardList
                     vacancies={vacanciesList}
                     selectedVacancy={selectedVacancy}
-                    onOptionClick={() => {
-                      dispatch(setAsideVisible(false));
-                    }}
-                    isMobile={isMobile}
                   />
                 )}
               </aside>
@@ -164,19 +160,19 @@ const VacancyPage = () => {
           <div className={styles.container}>
             <aside>
               {isLoading ? (
-                <VacancyListSkeleton />
+                <CardListSkeleton />
               ) : (
-                <VacancyList
+                <CardList
                   vacancies={vacanciesList}
                   selectedVacancy={selectedVacancy}
-                  isMobile={isMobile}
+                  // isMobile={isMobile}
                 />
               )}
             </aside>
 
             <div className={styles.detailsBlock}>
               {isLoading ? (
-                <VacancyDetailSkeleton />
+                <CardDetailSkeleton />
               ) : (
                 (selectedVacancy && (
                   <VacancyDetails vacancy={selectedVacancy} />
