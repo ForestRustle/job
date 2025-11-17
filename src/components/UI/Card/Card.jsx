@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef} from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { store } from "@/store/store";
-import styles from "./VacancyCard.module.scss";
+import styles from "./Card.module.scss";
 import { dateFormat } from "@/helpers/dateCreationFormated";
 import {
   deleteVacancy,
@@ -21,21 +21,33 @@ import { openWarningModal } from "@/store/formSlice";
 import { setPublish, setSelectedVacancyStore } from "@/store/API/vacanciesSlice";
 import { setAsideVisible } from "@/store/uiSlice";
 import useResponsiveLayout from "@/hooks/useResponsiveLayout";
+import { isApplicantRoute, isEmployerRoute } from "@/constants/routes";
+import { linkHrefAccountResumes, linkHrefCreateResume } from "@/Links";
+import { getResumeDetailById, deleteResume } from "@/store/API/resumeSlice";
+import { useUserRole } from "@/hooks/useUserRole";
+import DevelopmentNotification from "@/components/UI/DevelopmentNotification/DevelopmentNotification";
 
-const VacancyCard = ({item, isSelected = false }) => {
+
+const Card = ({item, isSelected = false }) => {
   const dispatch = useDispatch();
   const { isMobile } = useResponsiveLayout();
   const router = useRouter();
   const pathname = usePathname();
+  const notificationRef = useRef(null);
   const isActive = Boolean(item.is_active === true);
-  const isModerated = Boolean(item.is_moderated === true);
+  const { isApplicant, isEmployer } = useUserRole();
+  const isModerated = !isApplicant && Boolean(item.is_moderated === true);
   const isArchieved = Boolean(item.is_archieved === true);
   const [isDelCard, setIsDelCard] = useState(false);
   const selectedVacancy = useSelector((state) => state.vacancies.selectedVacancy);
+  const selectedResume = useSelector((state) => state.resume.selectedResume);
   const statusInfo = (item) => {
     let dateCreate = 0;
     if (item.activated_at === null) dateCreate = new Date(item.created_at);
     else dateCreate = new Date(item.activated_at);
+    if (isApplicant) {
+      return  "25 просмотров  3 приглашения"
+    }
     if (item.is_active === true) return `Осталось ${leftDays(dateCreate)} дней`;
     if (item.is_archieved === true) return "Вакансия в архиве";
     if (item.is_moderated === true) return "вакансия на модерации";
@@ -61,34 +73,53 @@ const VacancyCard = ({item, isSelected = false }) => {
     if (item.experience_to == 1) return "год";
     if (item.experience_to <= 4) return "года";
     if (item.experience_to >= 5) return "лет";
+    if (isApplicant) {
+      if (item.exp_total.years == 1) return "год";
+      if (item.exp_total.years <= 4) return "года";
+      if (item.exp_total.years >= 5  && item.exp_total.years <= 20) return "лет";
+      if (item.exp_total.years > 20 && item.exp_total.years % 10 == 1) return "год";
+      if (item.exp_total.years > 20 && item.exp_total.years % 10 <= 4) return "года";
+      if (item.exp_total.years > 20 && item.exp_total.years % 10 >= 5) return "лет";
+    }
+  };
+
+  const months = () => {
+      if (item.exp_total.months == 1) return "месяц";
+      if (item.exp_total.months <= 4) return "месяца";
+      if (item.exp_total.months >= 5) return "месяцев";
   };
 
 
-  const handlelink = (id, e) => {
-    e.stopPropagation();
-    if(id !== selectedVacancy?.id) {
+
+  const handlelink = (id) => {
+    if(!isApplicant && id !== selectedVacancy?.id) {
       dispatch(setSelectedVacancyStore(item));
       dispatch(getVacancyForEmployer(id));
       localStorage.setItem("selectedVacancyId", id);
+    } else if (isApplicant && id !== selectedResume?.id) {
+      dispatch(getResumeDetailById(id));
+      localStorage.setItem("selectedResumeId", id);
     }
 
      if (isMobile) {
        dispatch(setAsideVisible(false));
        setTimeout(() => {
-         const currentState = store.getState();
-         console.log("asideVisible in setTimeout:", currentState.ui.isAsideVisible);
-         if (pathname !== linkHrefAccountVacancy) {
+         if (isEmployer && pathname !== linkHrefAccountVacancy) {
            router.push(linkHrefAccountVacancy);
-         }
+         } else if (isApplicant && pathname !== linkHrefAccountResumes) {
+          router.push(linkHrefAccountResumes);
+        }
        }, 0);
      } else {
-       // Для desktop версии переходим сразу
-       if (pathname !== linkHrefAccountVacancy) {
-         router.push(linkHrefAccountVacancy);
-       }
+      // Для desktop версии переходим сразу
+      if ( isEmployer && pathname !== linkHrefAccountVacancy ) {
+        router.push(linkHrefAccountVacancy);
+     } else if (isApplicant && pathname !== linkHrefAccountResumes) {
+        router.push(linkHrefAccountResumes);
      }
+    }
   };
-
+ 
   const handleToggleStatus = (item, e, publishValue) => {
     e.stopPropagation();
       if (setPublish) {
@@ -106,8 +137,12 @@ const VacancyCard = ({item, isSelected = false }) => {
  
 
   const openDeleteModal = (e) => {
-    e.stopPropagation();
-    setIsDelCard(true);
+    if (isApplicant) {
+      handleShowNotification(e);
+    } else {  
+      e.stopPropagation();
+      setIsDelCard(true);
+    }
   };
 
   const closeDeleteModal = () => {
@@ -118,9 +153,15 @@ const VacancyCard = ({item, isSelected = false }) => {
     e.stopPropagation();
     dispatch(setFirstPageForm());
     dispatch(setStep(0));
-    removeFormState();
-    localStorage.setItem("selectedVacancyId", id);
-    dispatch(getVacancyForEmployer(id));
+    if (isEmployer) {
+      removeFormState(); 
+      localStorage.setItem("selectedVacancyId", id);
+      dispatch(getVacancyForEmployer(id));
+    } else if (isApplicant) {
+      localStorage.setItem("selectedResumeId", id);
+      dispatch(getResumeDetailById(id));
+    }
+   
   };
 
   const handleDelete = (id) => {
@@ -128,6 +169,11 @@ const VacancyCard = ({item, isSelected = false }) => {
     // Запускаем получение нового листа вакансий с бэка
     dispatch(setIsPatch());
     setIsDelCard(false);
+}
+
+  const handleShowNotification = (e) => {
+    e.stopPropagation();
+    notificationRef.current?.show();
   };
 
 
@@ -162,6 +208,7 @@ const VacancyCard = ({item, isSelected = false }) => {
       ) : (
         <div className={`${styles.card} ${isActive ? styles.card_active : ""} ${isArchieved ? styles.card_archive : ""} ${isSelected ? styles.selected : ""}`} onClick={(e) => handlelink(item.id, e)}>
             <div className={styles.card__header}>
+              <DevelopmentNotification ref={notificationRef} />
               <h2
                 className={`${styles.card__title} ${
                   !isActive ? styles.card__archive : ""
@@ -170,7 +217,7 @@ const VacancyCard = ({item, isSelected = false }) => {
                 {item.position}
               </h2>
                 <div className={styles.card__actions}>
-                  {isActive && (
+                  {isActive && !isApplicant && (
                     <img
                       src="/images/card/archive.svg"
                       alt="archive"
@@ -179,7 +226,7 @@ const VacancyCard = ({item, isSelected = false }) => {
                     />
                   )}
 
-                  {isArchieved && (
+                  {isArchieved && !isApplicant && (
                     <img
                       src="/images/card/active.png"
                       alt="active"
@@ -188,10 +235,35 @@ const VacancyCard = ({item, isSelected = false }) => {
                     />
                   )}
 
+                  {isActive && isApplicant && (
+                    <div
+                      onClick={handleShowNotification}
+                    >
+                      <img
+                        src="/images/card/visibility.svg"
+                        alt="visibility"
+                        className={styles.card__options__icons__img}
+                        
+                      />
+                    </div>
+                  )}
+
+                  { isApplicant && (
+                    <div
+                      onClick={handleShowNotification}
+                    >
+                      <img
+                        src="/images/card/note.svg"
+                        alt="note"
+                        className={styles.card__options__icons__img}
+                      />
+                    </div>
+                  )}
+
                   {/* Кнопка редактирования для активных и архивированных вакансий */}
                   {(isActive || isArchieved) && (
                     <Link
-                      href={linkHrefEditVacancy}
+                      href={isApplicant ? linkHrefCreateResume : linkHrefEditVacancy}
                       onClick={(e) => hendleRedact(item.id, e)}
                     >
                       <img
@@ -233,10 +305,10 @@ const VacancyCard = ({item, isSelected = false }) => {
                 />
                 <p className={styles.data__title}>
                   {item.no_experience
-                    ? "Можно без опыта"
-                    : `${item.experience_from}-${
-                        item.experience_to
-                      } ${years()}`}
+                    ? (isApplicant ? "Нет опыта" : "Можно без опыта")
+                    : (isApplicant 
+                        ? item.exp_total
+                        : `${item?.experience_from}-${item?.experience_to} ${years()}`)}
                 </p>
               </div>
             </div>
@@ -274,4 +346,5 @@ const VacancyCard = ({item, isSelected = false }) => {
   );
 };
 
-export default VacancyCard;
+export default Card;
+

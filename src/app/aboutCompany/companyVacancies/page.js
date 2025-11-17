@@ -10,7 +10,7 @@ import {
   getVacanciesListForApplicant,
   getVacancyForApplicant,
 } from '@/store/API/vacanciesSlice';
-import VacansyCardSkeleton from '@/components/UI/CardSkeletons/vacancyCardSkeletons';
+import CardSkeleton from '@/components/UI/CardSkeleton/CardSkeleton';
 import VacancyDescriptionSkeleton from '@/components/UI/CardSkeletons/vacancyDescriptionSkeletons';
 import VacancieDescription from '@/components/UI/Descriptions/VacancieDescription/VacancieDescription';
 import { getReactionList } from '@/store/API/reactionSlice';
@@ -89,7 +89,7 @@ export default function EmployerVacancy() {
               </div>
               {loading
                 ? vacancy_ids.map((_, index) => (
-                    <VacansyCardSkeleton key={index} />
+                    <CardSkeleton key={index} />
                   ))
                 : employerVacancies.map((item) => (
                     <EmployerCard
@@ -128,7 +128,7 @@ export default function EmployerVacancy() {
             <aside className={styles.aside}>
               {loading
                 ? vacancy_ids.map((_, index) => (
-                    <VacansyCardSkeleton key={index} />
+                    <CardSkeleton key={index} />
                   ))
                 : employerVacancies.map((item) => (
                     <EmployerCard

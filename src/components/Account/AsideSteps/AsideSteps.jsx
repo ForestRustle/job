@@ -52,6 +52,11 @@ const AsideSteps = ({ onOptionClick, setCurrentStepTitle }) => {
           subtitle: 'Личная информация, контакты',
           pageIndex: 0,
         },
+        {
+          title: 'Мои Резюме',
+          subtitle: 'Резюме и редактирование',
+          pageIndex: 1,
+        },
         { title: 'Безопасность', subtitle: 'Смена пароля', pageIndex: 2 },
         {
           title: 'Поддержка',

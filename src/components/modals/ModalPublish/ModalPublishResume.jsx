@@ -2,11 +2,14 @@
 import { useEffect } from 'react';
 import styles from './ModalPublish.module.scss';
 import Link from 'next/link';
-import { linkHrefVacancies } from '@/Links';
+import { linkHrefVacancies, linkHrefApplicantAccount } from '@/Links';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
+import { useDispatch } from 'react-redux';
+import { setPage } from '@/store/pageSliceAccount';
 
 const ModalPublishResume = ({ open, handleClose }) => {
   const { isMobile } = useResponsiveLayout();
+  const dispatch = useDispatch();
   useEffect(() => {
     if (open && !isMobile) {
       document.body.style.overflow = 'hidden';
@@ -43,12 +46,16 @@ const ModalPublishResume = ({ open, handleClose }) => {
           >
             <span className={styles.firstLetter}>Н</span>а главную
           </Link>
-          <button
-            onClick={handleClose}
+          <Link
+            href={linkHrefApplicantAccount}
+            onClick={() => {
+              dispatch(setPage(1));
+              handleClose();
+            }}
             className={`${styles.modalDialogButton} ${styles.resumeButton}`}
           >
-            <span className={styles.firstLetter}>С</span>мотреть резюме
-          </button>
+            <span className={styles.firstLetter}>М</span>ои резюме
+          </Link>
         </div>
       </div>
     </div>

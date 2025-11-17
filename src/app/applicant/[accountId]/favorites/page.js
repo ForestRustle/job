@@ -9,7 +9,7 @@ import {
   getVacanciesList,
   getVacanciesListForApplicant,
 } from "@/store/API/vacanciesSlice";
-import VacansyCardSkeleton from "@/components/UI/CardSkeletons/vacancyCardSkeletons";
+import CardSkeleton from "@/components/UI/CardSkeleton/CardSkeleton";
 import VacancyDescriptionSkeleton from "@/components/UI/CardSkeletons/vacancyDescriptionSkeletons";
 
 export default function Favorites() {
@@ -35,7 +35,7 @@ export default function Favorites() {
       <div className={styles.container}>
         <aside className={styles.container__aside}>
           {isLoading ? (
-            [...Array(n)].map((index) => <VacansyCardSkeleton key={index} />)
+            [...Array(n)].map((index) => <CardSkeleton key={index} />)
           ) : (
             <>
               {vacanciesList.length > 0 ? (

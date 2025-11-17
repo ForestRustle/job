@@ -88,6 +88,8 @@ const Header = () => {
 						? `${styles.header} ${styles.filter}`
 						: pathname.includes("vacancies/filter")
 							? `${styles.header} ${styles.filter}`
+							: pathname.includes("applicant/account/resumes")
+								? `${styles.header}`
 							: pathname.includes("resumes")
 								? `${styles.header} ${styles.resumes}`
 								: pathname.includes("vacancies")

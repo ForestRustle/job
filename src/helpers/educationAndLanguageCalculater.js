@@ -3,7 +3,7 @@ export const educationLevel = (num) => {
    if(num === 1) return "Среднее";
    if(num === 2) return "Среднее Специальное";
    if(num === 3) return "Высшее";
-   if(num === 4) return "Без Образования";
+   if(num === 4) return "Без oбразования";
  }
 
  // Функция конвертации названия языка из чисела в строку

@@ -17,12 +17,14 @@ import styles from './Icons.module.scss';
 import { setCurrentId } from '@/store/favPageSlice';
 import { useCookie } from '@/hooks/useCookie';
 import { useBurgerMenuClose } from '@/hooks/useBurgerMenuClose';
+import { useUserRole } from '@/hooks/useUserRole';
 
 const Icons = ({ selectedMode, isMobile = false, closeMobileMenu }) => {
   const dispatch = useDispatch();
   const isBurgerMenuOpen = useSelector(
     (state) => state.header.isBurgerMenuOpen
   );
+  const { isEmployer } = useUserRole();
   
   // Ref'ы для отслеживания кликов
   const burgerMenuRef = useRef(null);
@@ -33,10 +35,7 @@ const Icons = ({ selectedMode, isMobile = false, closeMobileMenu }) => {
   };
   const pathname = usePathname();
 
-  const isEmployerPage =
-    pathname.includes('employer') ||
-    pathname.includes('resumes') ||
-    useCookie('user_mode') === 'employer';
+
 
   const [activeIcon, setActiveIcon] = useState({
     fav: false,
@@ -61,7 +60,7 @@ const Icons = ({ selectedMode, isMobile = false, closeMobileMenu }) => {
 
   const handleAccountClick = () => {
     if (isMobile) {
-      const accountPath = isEmployerPage
+      const accountPath = isEmployer
         ? linkHrefEmployerAccount
         : linkHrefApplicantAccount;
 
