@@ -1,5 +1,5 @@
-@import '@/template';
-@import '@/variables';
+@import "@/template";
+@import "@/variables";
 
 .customcalendar {
   width: 360px;
@@ -90,7 +90,7 @@
     }
   }
   .select__arrow {
-    content: '';
+    content: "";
     position: absolute;
     right: 23px;
     top: 39%;
@@ -115,6 +115,7 @@
   top: 54px;
   left: 0px;
   padding: 16px 8px;
+  text-wrap: nowrap;
   background-color: $colorBackgroundForm;
   border: none;
   border-radius: 10px;
