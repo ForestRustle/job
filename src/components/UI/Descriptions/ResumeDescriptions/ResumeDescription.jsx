@@ -76,9 +76,10 @@ const ResumeDescription = () => {
 	}, [currentCardId, reactionList, showResponseModalAccount, data.id]);
 	// Вызываем getChat только после закрытия модалки
 	useEffect(() => {
+		if(isEmployer) {
 		if (!showResponseModalAccount) {
-			// console.log("Вызов getChat");
-			dispatch(getChat());
+				dispatch(getChat());
+			}
 		}
 	}, [isReaction, showResponseModalAccount, dispatch]);
 
