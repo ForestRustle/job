@@ -317,7 +317,7 @@ const Card = ({item, isSelected = false }) => {
                 !isActive ? styles.card__archive : ""
               }`}
             >
-              {formatNumWithSpaces(item.salary_from)} ₽
+              {item.salary_from ? formatNumWithSpaces(item.salary_from) + " ₽" : "По договорённости"} 
               {/*  {item.salary_from.toLocaleString()} ₽ */}
             </p>
             <div className={styles.card__options}>
