@@ -386,7 +386,7 @@ const ModalSignUp = ({ open }) => {
 							{ id: "email", text: "Пользователь с таким email уже существует." },
 						]);
 					} else {
-						console.log("something went wrong, going to fallback")
+						console.log('Something went wrong with next step determination')
 					}
 				})
 			}
@@ -394,21 +394,21 @@ const ModalSignUp = ({ open }) => {
 	};
 
 	useEffect(() => {
-		if (responseErrors.length > 0) {
-			const firstErrorObj = responseErrors[0];
-			const newErrorsArray = [];
+		console.log("responseErrors before:", responseErrors);
+		if (!responseErrors) return;
+		console.log("responseErrors:", responseErrors);
+		const rawErrors = Array.isArray(responseErrors) ? responseErrors[0] : responseErrors;
 
-			Object.entries(firstErrorObj).forEach(([key, value]) => {
-				if (Array.isArray(value)) {
-					newErrorsArray.push({
-						id: key,
-						text: value.join(", "),
-					});
-				}
-			});
+		if (!rawErrors || typeof rawErrors !== 'object') return;
 
-			setErrors(newErrorsArray);
-		}
+		const newErrorsArray = [];
+		Object.entries(rawErrors).forEach(([key, value]) => {
+			const errorText = Array.isArray(value) ? value.join(", ") : String(value);
+			newErrorsArray.push({ id: key, text: errorText });
+		});
+
+		setErrors(newErrorsArray);
+
 	}, [responseErrors]);
 
 	//!для проверки кода и авторизации
