@@ -108,6 +108,12 @@ const AboutCompany = () => {
 		}
 	}, [accountUserData,  tempForm]);
 
+	useEffect(() => {
+		return () => {
+			dispatch(clearCompanyTempForm());
+		};
+	}, [dispatch]);
+
 	const phoneErrorToShow = serverErrors.phone || (showErrors ? errors.phone : "");
 
 	const handleChange = (e) => {
