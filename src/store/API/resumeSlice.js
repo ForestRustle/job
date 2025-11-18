@@ -128,6 +128,39 @@ export const getResumeList = createAsyncThunk(
   }
 );
 
+export const getMyResumes = createAsyncThunk(
+  'resume/getMyResumes',
+  async (_, thunkAPI) => {
+    if (!validateTokenSecurity()) {
+      return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+    }
+    try {
+      const response = await fetch(`${BASE_URL}/resume/my-resumes/`, {
+        headers: {
+          'Content-Type': 'application/json',
+          ...(useCookie('access_token')
+            ? { Authorization: `Bearer ${useCookie('access_token')}` }
+            : {}),
+        },
+      });
+      console.log('Response status:', response.status);
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        const errorObject = JSON.parse(errorText);
+        console.log('Error response:', errorObject);
+        return thunkAPI.rejectWithValue(errorObject);
+      }
+
+      const responseJson = await response.json();
+      return responseJson;
+    } catch (error) {
+      console.error('Get data error:', error);
+      return thunkAPI.rejectWithValue({ message: error.message });
+    }
+  }
+);
+
 //! post
 export const postResumeEducation = createAsyncThunk(
   'resume/postResumeEducation',
@@ -1291,6 +1324,8 @@ const resumeSlice = createSlice({
       previous: null,
       results: [],
     },
+    myResumes: [],
+    
     selectedResume: null,
     responseErrors: [],
     isLoading: false,
@@ -1557,6 +1592,23 @@ const resumeSlice = createSlice({
       state.responseErrors.push(action.payload);
       state.isLoading = false;
       console.log('Fail to get user data');
+    });
+    //getMyResumes
+    builder.addCase(getMyResumes.pending, (state, action) => {
+      state.isLoading = true;
+    });
+    builder.addCase(getMyResumes.fulfilled, (state, action) => {
+      console.log("My resumes", action.payload);
+      state.responseErrors = [];
+      state.myResumes = action.payload;
+      state.isLoading = false;
+      state.updatedAt = Date.now();
+    });
+    builder.addCase(getMyResumes.rejected, (state, action) => {
+      state.responseErrors = [];
+      state.responseErrors.push(action.payload);
+      state.isLoading = false;
+      console.log('Fail to get my resumes');
     });
     //! post
     //postResumeEducation
