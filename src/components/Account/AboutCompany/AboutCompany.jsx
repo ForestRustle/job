@@ -42,10 +42,12 @@ import {
 } from "@/hooks/useDivideIntoParagraphs";
 import { normalizeFormText } from "@/utils/normalizeFormText";
 import { normalizeTelForSubmit } from "@/helpers/formatNumberInput";
+import { saveCompanyTempForm, clearCompanyTempForm } from "@/store/tempCompanyFormSlice";
 
 const AboutCompany = () => {
 	const dispatch = useDispatch();
 	const accountUserData = useSelector((state) => state.accountUser.employer);
+	const tempForm = useSelector(state => state.tempCompanyForm);
 	const accountPatchErrors = useSelector((state) => state.accountUser.responseErrors);
 	const [showNotification, setShowNotification] = useState(false);
 	const [isSaving, setIsSaving] = useState(false);
@@ -60,7 +62,7 @@ const AboutCompany = () => {
 	});
 	const [showErrors, setShowErrors] = useState(false);
 	const [serverErrors, setServerErrors] = useState({ phone: "" });
-
+	
 	const [formData, setFormData] = useState({
 		company_name: accountUserData.company_name || null,
 		tux_number: accountUserData.tux_number || null,
@@ -85,22 +87,26 @@ const AboutCompany = () => {
 	}, [accountPatchErrors]);
 
 	useEffect(() => {
-		if (accountUserData || formData.user.email === "") {
-
-			setFormData({
-				company_name: accountUserData.company_name ?? "",
-				tux_number: accountUserData.tux_number ?? "",
-				logo: accountUserData.logo ?? "",
-				legal_address: accountUserData.legal_address ?? "",
-				url: accountUserData.url ?? "",
-				description: useDivideIntoInputText(accountUserData.description) ?? "",
-				user: {
-					email: accountUserData.user.email ?? "",
-					phone: accountUserData.user.phone ?? "",
-				},
-			});
+		if (tempForm && Object.values(tempForm).some(v => v !== "" && v !== null)) {
+			setFormData(prev => ({
+				...prev,               
+				...tempForm,         
+			}));
+		} else if (accountUserData) {
+				setFormData({
+					company_name: accountUserData.company_name ?? "",
+					tux_number: accountUserData.tux_number ?? "",
+					logo: accountUserData.logo ?? "",
+					legal_address: accountUserData.legal_address ?? "",
+					url: accountUserData.url ?? "",
+					description: useDivideIntoInputText(accountUserData.description) ?? "",
+					user: {
+						email: accountUserData.user.email ?? "",
+						phone: accountUserData.user.phone ?? "",
+					},
+				});
 		}
-	}, [accountUserData, formData.user.email]);
+	}, [accountUserData,  tempForm]);
 
 	const phoneErrorToShow = serverErrors.phone || (showErrors ? errors.phone : "");
 
@@ -266,10 +272,17 @@ const AboutCompany = () => {
 						data: normalizedData,
 					})
 				);
+				dispatch(clearCompanyTempForm());
 				setShowNotification(true);
 			}
 			catch (error) {
 				const errorMsg = getServerPhoneError(error);
+				dispatch(saveCompanyTempForm({
+							company_name: formData.company_name,
+							legal_address: formData.legal_address,
+							url: formData.url,
+							description: formData.description,
+				}));
 				setServerErrors((prevErrors) => ({
 					...prevErrors,
 					phone: errorMsg,
@@ -357,7 +370,7 @@ const AboutCompany = () => {
 											legal_address: "",
 										}));
 									}}
-									selectedInfo={formData.legal_address}
+									selectedInfo={tempForm?.legal_address || formData.legal_address}
 									className={
 										showErrors && errors.legal_address ? styles.errorBorder : ""
 									}
