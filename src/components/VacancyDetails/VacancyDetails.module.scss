@@ -12,9 +12,9 @@
   border-radius: 10px;
   background-color: $colorBackgroundForm;
   @include _screenMobile {
-    padding: 50px 10px 32px;
+    padding: 50px 0 32px;
     margin: 20px;
-    min-width: 290px;
+    min-width: 320px;
     width: 90%;
   }
 
