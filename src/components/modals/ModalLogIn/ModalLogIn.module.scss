@@ -17,10 +17,26 @@
     padding: 0;
   }
 }
+.delete_button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 36px;
+  cursor: pointer;
+  color: #666;
+  lineHeight: 1;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  alignItems: center;
+  justifyContent: center;
+  zIndex: 10,
+}
 
 .modal_info {
   // max-height: 95vh;
   max-height: 100%;
+  position: relative;
   width: 100%;
   max-width: 604px;
   // max-height: 568px;

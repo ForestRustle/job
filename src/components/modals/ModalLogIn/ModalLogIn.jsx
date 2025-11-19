@@ -1,35 +1,24 @@
-import React, { useEffect, useState } from 'react';
+import React, {useEffect, useState} from 'react';
 import usePreventScroll from '../../../hooks/usePreventScroll';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 import FormPassword from '@/components/UI/Form/FormPassword/FormPassword';
-import { useDispatch, useSelector } from 'react-redux';
-import { hideModalLog, showModalSign } from '@/store/modalSlice';
+import {useDispatch, useSelector} from 'react-redux';
+import {hideModalLog, showModalSign} from '@/store/modalSlice';
 import FormInput from '@/components/UI/Form/FormInput/FormInput';
 import PasswordRecovery from '@/components/PasswordRestore/PasswordRecovery';
-import { regexEmail } from '@/regex';
-import {
-  errorEmailFormat,
-  errorMaxSymbols,
-  errorMinSymbols,
-  errorSymbol,
-} from '@/error';
+import {regexEmail} from '@/regex';
+import {errorEmailFormat, errorMaxSymbols, errorMinSymbols, errorSymbol,} from '@/error';
 import styles from './ModalLogIn.module.scss';
-import {
-  switchToAutorization,
-  toggleAuthorization,
-} from '@/store/authorizationSlice';
-import { postAutorizationData } from '@/store/API/autorizationAndRegistrationSlice';
-import { useCookie } from '@/hooks/useCookie';
+import {switchToAutorization,} from '@/store/authorizationSlice';
+import {postAutorizationData} from '@/store/API/autorizationAndRegistrationSlice';
+import {useCookie} from '@/hooks/useCookie';
 import ErrorBackendMessage from '@/components/UI/ErrorBackendMessage/ErrorBackendMessage';
-import { useRouter, usePathname } from 'next/navigation';
-import {
-  getApplicantData,
-  getEmployerData,
-} from '@/store/API/accountUserSlice';
-import { useUserId } from '@/hooks/useUserId';
-import { linkHrefCreateResume, linkHrefCreateVacancy, linkHrefResumes, linkHrefVacancies } from '@/Links';
+import {usePathname, useRouter} from 'next/navigation';
+import {getApplicantData, getEmployerData,} from '@/store/API/accountUserSlice';
+import {useUserId} from '@/hooks/useUserId';
+import {linkHrefResumes, linkHrefVacancies} from '@/Links';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
-import { normalizeEmail } from '@/utils/normalizeFormText';
+import {normalizeEmail} from '@/utils/normalizeFormText';
 
 const ModalLogIn = ({ open }) => {
   usePreventScroll(open);
@@ -246,41 +235,49 @@ const ModalLogIn = ({ open }) => {
       <div className={styles.modal_info}>
         <div className={styles.modal_header}>
           <button
-            className={styles.modal_backimgwrap}
-            onClick={(e) => {
-              e.preventDefault();
-              router.push('/vacancies');
-              dispatch(hideModalLog());
-            }}
+              className={styles.modal_backimgwrap}
+              onClick={(e) => {
+                e.preventDefault();
+                router.push('/vacancies');
+                dispatch(hideModalLog());
+              }}
           >
+            <div
+                className={styles.delete_button}
+                onClick={() => dispatch(hideModalLog())}
+                aria-label="Закрыть окно входа"
+            >
+              &times;
+            </div>
+
             <img
-              className={styles.modal_backimg}
-              src={
-                isMobile
-                  ? '/images/modals/back-mobile.svg'
-                  : '/images/modals/back.svg'
-              }
-              alt="Back"
+                className={styles.modal_backimg}
+                src={
+                  isMobile
+                      ? '/images/modals/back-mobile.svg'
+                      : '/images/modals/back.svg'
+                }
+                alt="Back"
             />
           </button>
           <h2 className={styles.modal_title}>Вход</h2>
         </div>
         <div className={styles.modal_wrap}>
           <form
-            className={styles.modal_content}
-            onSubmit={handleSubmit}
-            onKeyDown={handleKeyPress}
+              className={styles.modal_content}
+              onSubmit={handleSubmit}
+              onKeyDown={handleKeyPress}
           >
             {errors.find((error) => error.id === 'detail') && (
-              <ErrorBackendMessage
-                text={errors.find((error) => error.id === 'detail').text}
-              />
+                <ErrorBackendMessage
+                    text={errors.find((error) => error.id === 'detail').text}
+                />
             )}
             <div className={styles.inputWrapper}>
               <FormInput
-                id="email"
-                label="Email"
-                type="email"
+                  id="email"
+                  label="Email"
+                  type="email"
                 inputName="email"
                 value={formData.email}
                 onChange={handleInputChange}
