@@ -246,41 +246,63 @@ const ModalLogIn = ({ open }) => {
       <div className={styles.modal_info}>
         <div className={styles.modal_header}>
           <button
-            className={styles.modal_backimgwrap}
-            onClick={(e) => {
-              e.preventDefault();
-              router.push('/vacancies');
-              dispatch(hideModalLog());
-            }}
+              className={styles.modal_backimgwrap}
+              onClick={(e) => {
+                e.preventDefault();
+                router.push('/vacancies');
+                dispatch(hideModalLog());
+              }}
           >
+            <div
+                style={{
+                  position: 'absolute',
+                  top: '10px',
+                  right: '10px',
+                  fontSize: '36px',
+                  cursor: 'pointer',
+                  color: '#666',
+                  lineHeight: '1',
+                  width: '24px',
+                  height: '24px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  zIndex: 10,
+                }}
+                onClick={() => dispatch(hideModalLog())}
+                aria-label="Закрыть окно входа"
+            >
+              &times;
+            </div>
+
             <img
-              className={styles.modal_backimg}
-              src={
-                isMobile
-                  ? '/images/modals/back-mobile.svg'
-                  : '/images/modals/back.svg'
-              }
-              alt="Back"
+                className={styles.modal_backimg}
+                src={
+                  isMobile
+                      ? '/images/modals/back-mobile.svg'
+                      : '/images/modals/back.svg'
+                }
+                alt="Back"
             />
           </button>
           <h2 className={styles.modal_title}>Вход</h2>
         </div>
         <div className={styles.modal_wrap}>
           <form
-            className={styles.modal_content}
-            onSubmit={handleSubmit}
-            onKeyDown={handleKeyPress}
+              className={styles.modal_content}
+              onSubmit={handleSubmit}
+              onKeyDown={handleKeyPress}
           >
             {errors.find((error) => error.id === 'detail') && (
-              <ErrorBackendMessage
-                text={errors.find((error) => error.id === 'detail').text}
-              />
+                <ErrorBackendMessage
+                    text={errors.find((error) => error.id === 'detail').text}
+                />
             )}
             <div className={styles.inputWrapper}>
               <FormInput
-                id="email"
-                label="Email"
-                type="email"
+                  id="email"
+                  label="Email"
+                  type="email"
                 inputName="email"
                 value={formData.email}
                 onChange={handleInputChange}

@@ -29,6 +29,7 @@
   gap: 32px;
   background-color: $colorBackgroundForm;
   border-radius: 14px;
+  position: relative;
   @include _screenMobile {
     border-radius: 0px;
     max-width: 100%;

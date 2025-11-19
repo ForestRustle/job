@@ -42,7 +42,7 @@ import {
 	disableAutorization,
 	switchToAutorization,
 } from "@/store/authorizationSlice";
-import { hideModalSign, showModalLog } from "@/store/modalSlice";
+import {hideModalLog, hideModalSign, showModalLog} from "@/store/modalSlice";
 import { switchToApplicant, switchToEmployer } from "@/store/modeSlice";
 import React, { useEffect, useState, useCallback, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -938,6 +938,27 @@ const ModalSignUp = ({ open }) => {
 								className={styles.modal_backimgwrap}
 								onClick={handleCloseModal}
 							>
+								<div
+									style={{
+										position: 'absolute',
+										top: '10px',
+										right: '10px',
+										fontSize: '36px',
+										cursor: 'pointer',
+										color: '#666',
+										lineHeight: '1',
+										width: '24px',
+										height: '24px',
+										display: 'flex',
+										alignItems: 'center',
+										justifyContent: 'center',
+										zIndex: 10,
+									}}
+									onClick={handleCloseModal}
+								>
+									&times;
+								</div>
+
 								<img
 									className={styles.modal_backimg}
 									src={
@@ -986,6 +1007,26 @@ const ModalSignUp = ({ open }) => {
 					<>
 						<div className={styles.modal_header_wrap}>
 							<div className={styles.modal_header}>
+								<div
+									style={{
+										position: 'absolute',
+										top: '10px',
+										right: '10px',
+										fontSize: '36px',
+										cursor: 'pointer',
+										color: '#666',
+										lineHeight: '1',
+										width: '24px',
+										height: '24px',
+										display: 'flex',
+										alignItems: 'center',
+										justifyContent: 'center',
+										zIndex: 10
+									}}
+									onClick={handleCloseModal}
+								>
+									&times;
+								</div>
 								<button
 									className={styles.modal_backimgwrap}
 									onClick={(e) => {
@@ -995,7 +1036,7 @@ const ModalSignUp = ({ open }) => {
 											mode: true,
 											step1: false,
 										}));
-										setFormData({ mode: storeData.mode.mode || null });
+										setFormData({mode: storeData.mode.mode || null});
 										setPrevEmail("");
 
 										showedPage.applicant
@@ -1244,6 +1285,25 @@ const ModalSignUp = ({ open }) => {
 										}
 									}}
 								>
+									<div
+										style={{
+											position: 'absolute',
+											top: '10px',
+											right: '10px',
+											fontSize: '36px',
+											cursor: 'pointer',
+											color: '#666',
+											lineHeight: '1',
+											width: '24px',
+											height: '24px',
+											display: 'flex',
+											alignItems: 'center',
+											justifyContent: 'center',
+											zIndex: 10,										}}
+										onClick={handleCloseModal}
+									>
+										&times;
+									</div>
 									<img
 										className={styles.modal_backimg}
 										src={
