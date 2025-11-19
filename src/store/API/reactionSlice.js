@@ -2,6 +2,7 @@ import { useCookie } from '@/hooks/useCookie';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { BASE_URL } from './path';
 import { validateTokenSecurity } from '@/auth/TokenSecurity';
+import { API_ROUTES } from '@/shared/routes/api';
 
 const ACCESS_TOKEN = useCookie('access_token');
 
@@ -13,7 +14,7 @@ export const getReactionList = createAsyncThunk(
       return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
     }
     try {
-      const response = await fetch(`${BASE_URL}/reaction/`, {
+      const response = await fetch(`${BASE_URL}${API_ROUTES.REACTIONS.LIST}`, {
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${useCookie('access_token')}`,
@@ -56,7 +57,7 @@ export const postReaction = createAsyncThunk(
       return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
     }
     try {
-      const response = await fetch(`${BASE_URL}/reaction/`, {
+      const response = await fetch(`${BASE_URL}${API_ROUTES.REACTIONS.LIST}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -91,7 +92,7 @@ export const patchReaction = createAsyncThunk(
       return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
     }
     try {
-      const response = await fetch(`${BASE_URL}/reaction/${id}/`, {
+      const response = await fetch(`${BASE_URL}${API_ROUTES.REACTIONS.BY_ID(id)}`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
@@ -124,7 +125,7 @@ export const getReactionById = createAsyncThunk(
       return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
     }
     try {
-      const response = await fetch(`${BASE_URL}/reaction/${id}/`, {
+      const response = await fetch(`${BASE_URL}${API_ROUTES.REACTIONS.BY_ID(id)}`, {
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${useCookie('access_token')}`,

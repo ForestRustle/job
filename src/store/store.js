@@ -4,7 +4,6 @@ import { configureStore } from "@reduxjs/toolkit";
 import accountUserSlice from "./API/accountUserSlice";
 import autorizationAndRegistrationSlice from "./API/autorizationAndRegistrationSlice";
 import restorePasswordSlice from "./API/restorePasswordSlice";
-import resumeApiSlice from "./API/resumeApiSlice";
 import resumeSlice from "./API/resumeSlice";
 import vacanciesSlice from "./API/vacanciesSlice";
 import CompanyVacanciesSlice from "./CompanyVacanciesSlice";
@@ -74,7 +73,6 @@ export const store = configureStore({
     autorizationAndRegistration: autorizationAndRegistrationSlice,
     accountUser: accountUserSlice,
 
-    // resumeApi: resumeApiSlice,
     vacancies: vacanciesSlice,
     language: languageSlice,
     resume: resumeSlice,

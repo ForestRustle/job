@@ -4,6 +4,7 @@ import { BASE_URL } from "./path";
 import { useUnformatePhone } from "@/hooks/useUnformatePhone";
 import Cookies from "js-cookie";
 import { validateTokenSecurity } from "@/auth/TokenSecurity";
+import { API_ROUTES } from '@/shared/routes/api';
 
 //! get
 export const getApplicantData = createAsyncThunk(
@@ -13,7 +14,7 @@ export const getApplicantData = createAsyncThunk(
 			return alert("Возникла ошибка связи с сервером! Перезайдите в систему!");
 		}
 		try {
-			const response = await fetch(`${BASE_URL}/applicant/${user_id}/`, {
+			const response = await fetch(`${BASE_URL}${API_ROUTES.USER.APPLICANT_BY_ID(user_id)}`, {
 				headers: {
 					"Content-Type": "application/json",
 					Authorization: `Bearer ${useCookie("access_token")}`,
@@ -51,7 +52,7 @@ export const getEmployerData = createAsyncThunk(
 			return alert("Возникла ошибка связи с сервером! Перезайдите в систему!");
 		}
 		try {
-			const response = await fetch(`${BASE_URL}/employer/${user_id}/`, {
+			const response = await fetch(`${BASE_URL}${API_ROUTES.USER.EMPLOYER_BY_ID(user_id)}`, {
 				headers: {
 					"Content-Type": "application/json",
 					...(useCookie("access_token")
@@ -94,7 +95,7 @@ export const getEmployerDataForApplicant = createAsyncThunk(
 			return alert("Возникла ошибка связи с сервером! Перезайдите в систему!");
 		}
 		try {
-			const response = await fetch(`${BASE_URL}/employer/${user_id}/`, {
+			const response = await fetch(`${BASE_URL}${API_ROUTES.USER.EMPLOYER_BY_ID(user_id)}`, {
 				headers: {
 					"Content-Type": "application/json",
 					...(useCookie("access_token")
@@ -130,7 +131,7 @@ export const patchApplicantData = createAsyncThunk(
 			return alert("Возникла ошибка связи с сервером! Перезайдите в систему!");
 		}
 		try {
-			const response = await fetch(`${BASE_URL}/applicant/${user_id}/`, {
+			const response = await fetch(`${BASE_URL}${API_ROUTES.USER.APPLICANT_BY_ID(user_id)}`, {
 				method: "PATCH",
 				headers: {
 					"Content-Type": "application/json",
@@ -194,7 +195,7 @@ export const patchEmployerData = createAsyncThunk(
 					};
 			console.log(sendData);
 			// First request with JSON data
-			const jsonResponse = await fetch(`${BASE_URL}/employer/${user_id}/`, {
+			const jsonResponse = await fetch(`${BASE_URL}${API_ROUTES.USER.EMPLOYER_BY_ID(user_id)}`, {
 				method: "PATCH",
 				headers: {
 					"Content-Type": "application/json",
@@ -218,7 +219,7 @@ export const patchEmployerData = createAsyncThunk(
 				const logoFormData = new FormData();
 				logoFormData.append("logo", logo);
 
-				const logoResponse = await fetch(`${BASE_URL}/employer/${user_id}/`, {
+				const logoResponse = await fetch(`${BASE_URL}${API_ROUTES.USER.EMPLOYER_BY_ID(user_id)}`, {
 					method: "PATCH",
 					headers: {
 						Authorization: `Bearer ${useCookie("access_token")}`,
@@ -258,7 +259,7 @@ export const patchEmployerLogo = createAsyncThunk(
 		try {
 			const formData = new FormData();
 			formData.append("logo", data);
-			const response = await fetch(`${BASE_URL}/employer/${user_id}/`, {
+			const response = await fetch(`${BASE_URL}${API_ROUTES.USER.EMPLOYER_BY_ID(user_id)}`, {
 				method: "PATCH",
 				headers: {
 					// 'Content-Type': 'application/json',
@@ -296,7 +297,7 @@ export const deleteApplicantData = createAsyncThunk(
 			return alert("Возникла ошибка связи с сервером! Перезайдите в систему!");
 		}
 		try {
-			const response = await fetch(`${BASE_URL}/applicant/${user_id}/delete/`, {
+			const response = await fetch(`${BASE_URL}${API_ROUTES.USER.APPLICANT_DELETE(user_id)}`, {
 				method: "DELETE",
 				headers: {
 					"Content-Type": "application/json",
@@ -329,7 +330,7 @@ export const deleteEmployerData = createAsyncThunk(
 			return alert("Возникла ошибка связи с сервером! Перезайдите в систему!");
 		}
 		try {
-			const response = await fetch(`${BASE_URL}/employer/${user_id}/delete/`, {
+			const response = await fetch(`${BASE_URL}${API_ROUTES.USER.EMPLOYER_DELETE(user_id)}`, {
 				method: "DELETE",
 				headers: {
 					"Content-Type": "application/json",
