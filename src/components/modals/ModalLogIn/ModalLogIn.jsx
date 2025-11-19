@@ -242,13 +242,13 @@ const ModalLogIn = ({ open }) => {
                 dispatch(hideModalLog());
               }}
           >
-            <div
-                className={styles.delete_button}
+
+            <img
+                className={styles.close_modal_button}
                 onClick={() => dispatch(hideModalLog())}
-                aria-label="Закрыть окно входа"
-            >
-              &times;
-            </div>
+                src={'/images/modals/close.svg'}
+                alt="Close"
+            />
 
             <img
                 className={styles.modal_backimg}
@@ -268,7 +268,7 @@ const ModalLogIn = ({ open }) => {
               onSubmit={handleSubmit}
               onKeyDown={handleKeyPress}
           >
-            {errors.find((error) => error.id === 'detail') && (
+          {errors.find((error) => error.id === 'detail') && (
                 <ErrorBackendMessage
                     text={errors.find((error) => error.id === 'detail').text}
                 />

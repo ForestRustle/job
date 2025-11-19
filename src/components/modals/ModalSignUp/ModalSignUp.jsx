@@ -29,7 +29,7 @@ import {
 	updateRegistrationData
 } from "@/store/API/autorizationAndRegistrationSlice";
 import {disableAutorization, switchToAutorization,} from "@/store/authorizationSlice";
-import {hideModalSign, showModalLog} from "@/store/modalSlice";
+import {hideModalLog, hideModalSign, showModalLog} from "@/store/modalSlice";
 import {switchToApplicant, switchToEmployer} from "@/store/modeSlice";
 import React, {useCallback, useEffect, useRef, useState} from "react";
 import {useDispatch, useSelector} from "react-redux";
@@ -922,12 +922,12 @@ const ModalSignUp = ({ open }) => {
 								className={styles.modal_backimgwrap}
 								onClick={handleCloseModal}
 							>
-								<div
-									className={styles.delete_button}
+								<img
+									className={styles.close_modal_button}
 									onClick={handleCloseModal}
-								>
-									&times;
-								</div>
+									src={'/images/modals/close.svg'}
+									alt="Close"
+								/>
 
 								<img
 									className={styles.modal_backimg}
@@ -943,7 +943,7 @@ const ModalSignUp = ({ open }) => {
 						</div>
 						<div className={styles.modal_wrap}>
 							<form className={styles.modal_content}>
-								<div className={styles.inputWrapper}>
+							<div className={styles.inputWrapper}>
 									{modes.map((item, index) => (
 										<FormRadio
 											key={index}
@@ -977,12 +977,13 @@ const ModalSignUp = ({ open }) => {
 					<>
 						<div className={styles.modal_header_wrap}>
 							<div className={styles.modal_header}>
-								<div
-									className={styles.delete_button}
+
+								<img
+									className={styles.close_modal_button}
 									onClick={handleCloseModal}
-								>
-									&times;
-								</div>
+									src={'/images/modals/close.svg'}
+									alt="Close"
+								/>
 								<button
 									className={styles.modal_backimgwrap}
 									onClick={(e) => {
@@ -1027,7 +1028,7 @@ const ModalSignUp = ({ open }) => {
 
 						<div className={styles.modal_wrap}>
 							<form className={styles.modal_content}>
-								{showedPage.applicant && (
+							{showedPage.applicant && (
 									<div className={styles.inputWrapper}>
 										<FormInput
 											id='first_name'
@@ -1241,12 +1242,13 @@ const ModalSignUp = ({ open }) => {
 										}
 									}}
 								>
-									<div
-										className={styles.delete_button}
+
+									<img
+										className={styles.close_modal_button}
 										onClick={handleCloseModal}
-									>
-										&times;
-									</div>
+										src={'/images/modals/close.svg'}
+										alt="Close"
+									/>
 									<img
 										className={styles.modal_backimg}
 										src={
