@@ -1,12 +1,9 @@
 "use client";
 
 import Nav from "@/components/Nav/Nav";
-import VacancyDetails from "@/components/VacancyDetails/VacancyDetails";
 import CardList from "@/components/UI/CardList/CardList";
-import {
-  getResumeDetailById,
-} from "@/store/API/resumeSlice";
-import { useEffect, useState } from "react";
+
+import { useEffect, useState, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import styles from "./page.module.scss";
 import useResponsiveLayout from "@/hooks/useResponsiveLayout";
@@ -14,18 +11,17 @@ import BackButton from "@/components/UI/BackButton/BackButton";
 import CardDetailSkeleton from "@/components/UI/CardSkeletons/CardDetailSkeleton";
 import CardListSkeleton from "@/components/UI/CardListSkeleton/CardListSkeleton";
 import { adaptResumesToVacancies } from "@/utils/resumeAdapter";
-import { setSelectedVacancyStore } from "@/store/API/resumeSlice";
 import { setAsideVisible } from "@/store/uiSlice";
 import ResumeDescription from "@/components/UI/Descriptions/ResumeDescriptions/ResumeDescription";
+import { getMyResumes } from "@/store/API/resumeSlice";
 
 const ResumePage = () => {
   const dispatch = useDispatch();
 
   const selectedResumeStore = useSelector((state) => state.resume.selectedResume);
   const isLoading = useSelector((state) => state.resume.isLoading);
-  const resumeIds = useSelector((state) => state.accountUser.applicant.resume_ids || []);
+  const myResumes = useSelector((state) => state.resume.myResumes);
   const [selectedResume, setSelectedResume] = useState(() => selectedResumeStore);
-  const [loadedResumes, setLoadedResumes] = useState([]);
 
   const { isMobile } = useResponsiveLayout();
   const isAsideVisible = useSelector((state) => state.ui.isAsideVisible);
@@ -34,30 +30,17 @@ const ResumePage = () => {
     dispatch(setAsideVisible(true));
   };
 
-  // Временно загружаем резюме по ID при монтировании компонента
-  //TODO: заменить загрузку всех резюме через другой Эндпоинт
+  // Загружаем все резюме при монтировании компонента
   useEffect(() => {
-    if (resumeIds && resumeIds.length > 0) {
-      const loadResumes = async () => {
-        const resumes = [];
-        for (const id of resumeIds) {
-          try {
-            const result = await dispatch(getResumeDetailById(id)).unwrap();
-            if (result) {
-              resumes.push(result);
-            }
-          } catch (error) {
-            console.error(`Ошибка загрузки резюме ${id}:`, error);
-          }
-        }
-        setLoadedResumes(resumes);
-      };
-      loadResumes();
-    }
-  }, [resumeIds, dispatch]);
+    dispatch(getMyResumes());
+  }, [dispatch]);
 
-  // Адаптируем резюме к формату вакансий для VacancyList
-  const adaptedResumes = adaptResumesToVacancies(loadedResumes);
+  // Получаем массив резюме из стейта и адаптируем
+  // useMemo пересчитает только когда myResumes изменится
+  const adaptedResumes = useMemo(() => {
+    const resumesArray = (Array.isArray(myResumes) ? myResumes : []);
+    return adaptResumesToVacancies(resumesArray);
+  }, [myResumes]);
 
   useEffect(() => {
     setSelectedResume(selectedResumeStore);
