@@ -157,7 +157,8 @@ const ResumeDescription = () => {
 		<div className={styles.card}>
 			{isApplicant && (
 			<div className={styles.card__headerActions}>
-				<div className={styles.card__headerActions__wrapper}>
+				{/* TODO: Код не удалять. Раскомментировать после добавления функционала скачать резюме и добавления статусов резюме. */}
+				{/* <div className={styles.card__headerActions__wrapper}>
 					<DevelopmentNotification ref={notificationRef} />
 					{!isMobile && (
 					<button 
@@ -182,7 +183,7 @@ const ResumeDescription = () => {
 							className={styles.card__downloadBtn__icon}
 						/>
 					</button>
-				</div>
+				</div> */}
 			</div>
 			)}
 			<div className={styles.card__info}>
