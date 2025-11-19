@@ -13,6 +13,7 @@ import {
   getYearString,
 } from "@/helpers/ageAndMonthCalculaiter";
 import { formatNumWithSpaces } from "@/helpers/formatNumberInput";
+import { salaryByAgreement } from "@/constants/textConstants";
 
 const EmployerCard = (props) => {
   const dispatch = useDispatch();
@@ -112,7 +113,7 @@ const EmployerCard = (props) => {
           ? `${formatNumWithSpaces(data.salary_from)} - ${formatNumWithSpaces(
               data.salary_to
             )} ₽`
-          : "Зарплата по договорённости"}
+          : salaryByAgreement}
       </h2>
     </div>
   );

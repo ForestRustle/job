@@ -134,6 +134,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getYearString } from '@/helpers/ageAndMonthCalculaiter';
 
 import { formatNumWithSpaces } from '@/helpers/formatNumberInput';
+import { salaryByAgreement } from '@/constants/textConstants';
 
 const ApplicantCard = (props) => {
   const dispatch = useDispatch();
@@ -197,9 +198,9 @@ const ApplicantCard = (props) => {
         </div>
       </div>
       <h2 className={styles.card__salary}>
-        {formatNumWithSpaces(data.salary)
+        {data.salary && data.salary > 0
           ? `${formatNumWithSpaces(data.salary)} ₽`
-          : 'оплата по договоренности, ₽'}
+          : salaryByAgreement}
       </h2>
     </div>
   );

@@ -26,6 +26,7 @@ import { linkHrefAccountResumes, linkHrefCreateResume } from "@/Links";
 import { getResumeDetailById, deleteResume } from "@/store/API/resumeSlice";
 import { useUserRole } from "@/hooks/useUserRole";
 import DevelopmentNotification from "@/components/UI/DevelopmentNotification/DevelopmentNotification";
+import { salaryByAgreement } from "@/constants/textConstants";
 
 
 const Card = ({item, isSelected = false }) => {
@@ -317,7 +318,7 @@ const Card = ({item, isSelected = false }) => {
                 !isActive ? styles.card__archive : ""
               }`}
             >
-              {item.salary_from ? formatNumWithSpaces(item.salary_from) + " ₽" : "По договорённости"} 
+              {item.salary_from ? formatNumWithSpaces(item.salary_from) + " ₽" : `${salaryByAgreement}`} 
               {/*  {item.salary_from.toLocaleString()} ₽ */}
             </p>
             <div className={styles.card__options}>

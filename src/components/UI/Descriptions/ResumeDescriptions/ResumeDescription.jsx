@@ -18,6 +18,7 @@ import {
 import { setIdForReaction } from "@/store/favPageSlice";
 import { linkHrefEmployerChat } from "@/Links";
 import { parseText } from "@/hooks/useDivideIntoParagraphs";
+import { salaryByAgreement } from "@/constants/textConstants";
 import { getChat, getChatMessages } from "@/store/API/chatsSlice";
 import { useRouter } from "next/navigation";
 import { setCurrentChat } from "@/store/chatsSlice";
@@ -215,11 +216,15 @@ const ResumeDescription = () => {
 								Опыт работы: {expString}
 							</p>
 						</div>
-						{data.salary && (
-							<p className={styles.head__salary}>
-								{formatNumWithSpaces(data.salary)} ₽
-							</p>
-						)}
+							{data.salary && data.salary > 0 ? (
+								<p className={styles.head__salary}>
+									{formatNumWithSpaces(data.salary)} ₽
+								</p>
+							) : (
+								<p className={styles.head__salary}>
+									{salaryByAgreement}
+								</p>
+							)}
 					</div>
 					<div className={styles.card__info__bottom}>
 						{isReaction ? (
