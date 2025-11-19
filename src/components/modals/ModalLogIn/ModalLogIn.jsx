@@ -1,35 +1,24 @@
-import React, { useEffect, useState } from 'react';
+import React, {useEffect, useState} from 'react';
 import usePreventScroll from '../../../hooks/usePreventScroll';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 import FormPassword from '@/components/UI/Form/FormPassword/FormPassword';
-import { useDispatch, useSelector } from 'react-redux';
-import { hideModalLog, showModalSign } from '@/store/modalSlice';
+import {useDispatch, useSelector} from 'react-redux';
+import {hideModalLog, showModalSign} from '@/store/modalSlice';
 import FormInput from '@/components/UI/Form/FormInput/FormInput';
 import PasswordRecovery from '@/components/PasswordRestore/PasswordRecovery';
-import { regexEmail } from '@/regex';
-import {
-  errorEmailFormat,
-  errorMaxSymbols,
-  errorMinSymbols,
-  errorSymbol,
-} from '@/error';
+import {regexEmail} from '@/regex';
+import {errorEmailFormat, errorMaxSymbols, errorMinSymbols, errorSymbol,} from '@/error';
 import styles from './ModalLogIn.module.scss';
-import {
-  switchToAutorization,
-  toggleAuthorization,
-} from '@/store/authorizationSlice';
-import { postAutorizationData } from '@/store/API/autorizationAndRegistrationSlice';
-import { useCookie } from '@/hooks/useCookie';
+import {switchToAutorization,} from '@/store/authorizationSlice';
+import {postAutorizationData} from '@/store/API/autorizationAndRegistrationSlice';
+import {useCookie} from '@/hooks/useCookie';
 import ErrorBackendMessage from '@/components/UI/ErrorBackendMessage/ErrorBackendMessage';
-import { useRouter, usePathname } from 'next/navigation';
-import {
-  getApplicantData,
-  getEmployerData,
-} from '@/store/API/accountUserSlice';
-import { useUserId } from '@/hooks/useUserId';
-import { linkHrefCreateResume, linkHrefCreateVacancy, linkHrefResumes, linkHrefVacancies } from '@/Links';
+import {usePathname, useRouter} from 'next/navigation';
+import {getApplicantData, getEmployerData,} from '@/store/API/accountUserSlice';
+import {useUserId} from '@/hooks/useUserId';
+import {linkHrefResumes, linkHrefVacancies} from '@/Links';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
-import { normalizeEmail } from '@/utils/normalizeFormText';
+import {normalizeEmail} from '@/utils/normalizeFormText';
 
 const ModalLogIn = ({ open }) => {
   usePreventScroll(open);
@@ -254,21 +243,7 @@ const ModalLogIn = ({ open }) => {
               }}
           >
             <div
-                style={{
-                  position: 'absolute',
-                  top: '10px',
-                  right: '10px',
-                  fontSize: '36px',
-                  cursor: 'pointer',
-                  color: '#666',
-                  lineHeight: '1',
-                  width: '24px',
-                  height: '24px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  zIndex: 10,
-                }}
+                className={styles.delete_button}
                 onClick={() => dispatch(hideModalLog())}
                 aria-label="Закрыть окно входа"
             >

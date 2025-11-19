@@ -1,12 +1,7 @@
 'use client';
 
-import {
-	linkHrefCreateResume,
-	linkHrefCreateVacancy,
-	linkHrefResumes,
-	linkHrefVacancies,
-} from "@/Links";
-import { toUnicode } from 'punycode/';
+import {linkHrefCreateResume, linkHrefCreateVacancy, linkHrefResumes, linkHrefVacancies,} from "@/Links";
+import {toUnicode} from 'punycode/';
 import ErrorMessage from "@/components/UI/ErrorMessage/ErrorMessage";
 import FormInput from "@/components/UI/Form/FormInput/FormInput";
 import FormOtp from "@/components/UI/Form/FormOtp/FormOtp";
@@ -15,46 +10,35 @@ import FormRadio from "@/components/UI/Form/FormRadio/FormRadio";
 import useResponsiveLayout from "@/hooks/useResponsiveLayout";
 import {
 	errorChoice,
-	errorEmpty,
 	errorEmailFormat,
+	errorEmpty,
+	errorInnFormat,
 	errorMaxSymbols,
 	errorMinSymbols,
 	errorSymbol,
-	errorInnFormat,
 	errorSymbolinCompanyName,
 } from "@/error";
+import {regexEmail, regexLetterNumberInCompanyName, regexNameSurname, regexText,} from "@/regex";
 import {
-	regexEmail,
-	regexLetterNumberInCompanyName,
-	regexNameSurname,
-	regexText,
-} from "@/regex";
-import {
+	getNextStepData,
 	postApplicantData,
 	postAutorizationData,
 	postEmployerData,
 	postResendEmailData,
 	postVerifyData,
-	updateRegistrationData,
-	getNextStepData
+	updateRegistrationData
 } from "@/store/API/autorizationAndRegistrationSlice";
-import {
-	disableAutorization,
-	switchToAutorization,
-} from "@/store/authorizationSlice";
-import {hideModalLog, hideModalSign, showModalLog} from "@/store/modalSlice";
-import { switchToApplicant, switchToEmployer } from "@/store/modeSlice";
-import React, { useEffect, useState, useCallback, useRef } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import {disableAutorization, switchToAutorization,} from "@/store/authorizationSlice";
+import {hideModalSign, showModalLog} from "@/store/modalSlice";
+import {switchToApplicant, switchToEmployer} from "@/store/modeSlice";
+import React, {useCallback, useEffect, useRef, useState} from "react";
+import {useDispatch, useSelector} from "react-redux";
 import usePreventScroll from "../../../hooks/usePreventScroll";
 import styles from "./ModalSignUp.module.scss";
-import {
-	getApplicantData,
-	getEmployerData,
-} from "@/store/API/accountUserSlice";
-import { useRouter, usePathname } from "next/navigation";
-import { useUserId } from "@/hooks/useUserId";
-import { normalizeFormText } from "@/utils/normalizeFormText";
+import {getApplicantData, getEmployerData,} from "@/store/API/accountUserSlice";
+import {usePathname, useRouter} from "next/navigation";
+import {useUserId} from "@/hooks/useUserId";
+import {normalizeFormText} from "@/utils/normalizeFormText";
 
 const defaultPageState = {
 	mode: true,
@@ -939,21 +923,7 @@ const ModalSignUp = ({ open }) => {
 								onClick={handleCloseModal}
 							>
 								<div
-									style={{
-										position: 'absolute',
-										top: '10px',
-										right: '10px',
-										fontSize: '36px',
-										cursor: 'pointer',
-										color: '#666',
-										lineHeight: '1',
-										width: '24px',
-										height: '24px',
-										display: 'flex',
-										alignItems: 'center',
-										justifyContent: 'center',
-										zIndex: 10,
-									}}
+									className={styles.delete_button}
 									onClick={handleCloseModal}
 								>
 									&times;
@@ -1008,21 +978,7 @@ const ModalSignUp = ({ open }) => {
 						<div className={styles.modal_header_wrap}>
 							<div className={styles.modal_header}>
 								<div
-									style={{
-										position: 'absolute',
-										top: '10px',
-										right: '10px',
-										fontSize: '36px',
-										cursor: 'pointer',
-										color: '#666',
-										lineHeight: '1',
-										width: '24px',
-										height: '24px',
-										display: 'flex',
-										alignItems: 'center',
-										justifyContent: 'center',
-										zIndex: 10
-									}}
+									className={styles.delete_button}
 									onClick={handleCloseModal}
 								>
 									&times;
@@ -1286,20 +1242,7 @@ const ModalSignUp = ({ open }) => {
 									}}
 								>
 									<div
-										style={{
-											position: 'absolute',
-											top: '10px',
-											right: '10px',
-											fontSize: '36px',
-											cursor: 'pointer',
-											color: '#666',
-											lineHeight: '1',
-											width: '24px',
-											height: '24px',
-											display: 'flex',
-											alignItems: 'center',
-											justifyContent: 'center',
-											zIndex: 10,										}}
+										className={styles.delete_button}
 										onClick={handleCloseModal}
 									>
 										&times;
