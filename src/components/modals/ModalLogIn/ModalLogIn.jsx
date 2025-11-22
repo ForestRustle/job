@@ -19,6 +19,7 @@ import {useUserId} from '@/hooks/useUserId';
 import {linkHrefResumes, linkHrefVacancies} from '@/Links';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 import {normalizeEmail} from '@/utils/normalizeFormText';
+import {CloseButton} from "@/components/UI/CloseButton/CloseButton";
 
 const ModalLogIn = ({ open }) => {
   usePreventScroll(open);
@@ -242,13 +243,6 @@ const ModalLogIn = ({ open }) => {
                 dispatch(hideModalLog());
               }}
           >
-            <div
-                className={styles.delete_button}
-                onClick={() => dispatch(hideModalLog())}
-                aria-label="Закрыть окно входа"
-            >
-              &times;
-            </div>
 
             <img
                 className={styles.modal_backimg}
@@ -261,6 +255,9 @@ const ModalLogIn = ({ open }) => {
             />
           </button>
           <h2 className={styles.modal_title}>Вход</h2>
+          <div className={styles.close_modal_button}>
+            <CloseButton onClick={() => dispatch(hideModalLog())}/>
+          </div>
         </div>
         <div className={styles.modal_wrap}>
           <form
@@ -268,7 +265,7 @@ const ModalLogIn = ({ open }) => {
               onSubmit={handleSubmit}
               onKeyDown={handleKeyPress}
           >
-            {errors.find((error) => error.id === 'detail') && (
+          {errors.find((error) => error.id === 'detail') && (
                 <ErrorBackendMessage
                     text={errors.find((error) => error.id === 'detail').text}
                 />

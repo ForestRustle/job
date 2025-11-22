@@ -29,7 +29,7 @@ import {
 	updateRegistrationData
 } from "@/store/API/autorizationAndRegistrationSlice";
 import {disableAutorization, switchToAutorization,} from "@/store/authorizationSlice";
-import {hideModalSign, showModalLog} from "@/store/modalSlice";
+import {hideModalLog, hideModalSign, showModalLog} from "@/store/modalSlice";
 import {switchToApplicant, switchToEmployer} from "@/store/modeSlice";
 import React, {useCallback, useEffect, useRef, useState} from "react";
 import {useDispatch, useSelector} from "react-redux";
@@ -39,6 +39,7 @@ import {getApplicantData, getEmployerData,} from "@/store/API/accountUserSlice";
 import {usePathname, useRouter} from "next/navigation";
 import {useUserId} from "@/hooks/useUserId";
 import {normalizeFormText} from "@/utils/normalizeFormText";
+import {CloseButton} from "@/components/UI/CloseButton/CloseButton";
 
 const defaultPageState = {
 	mode: true,
@@ -922,13 +923,6 @@ const ModalSignUp = ({ open }) => {
 								className={styles.modal_backimgwrap}
 								onClick={handleCloseModal}
 							>
-								<div
-									className={styles.delete_button}
-									onClick={handleCloseModal}
-								>
-									&times;
-								</div>
-
 								<img
 									className={styles.modal_backimg}
 									src={
@@ -940,6 +934,9 @@ const ModalSignUp = ({ open }) => {
 								/>
 							</button>
 							<h2 className={styles.modal_title}>Регистрация</h2>
+							<div className={styles.close_modal_button}>
+								<CloseButton onClick={handleCloseModal}/>
+							</div>
 						</div>
 						<div className={styles.modal_wrap}>
 							<form className={styles.modal_content}>
@@ -977,12 +974,6 @@ const ModalSignUp = ({ open }) => {
 					<>
 						<div className={styles.modal_header_wrap}>
 							<div className={styles.modal_header}>
-								<div
-									className={styles.delete_button}
-									onClick={handleCloseModal}
-								>
-									&times;
-								</div>
 								<button
 									className={styles.modal_backimgwrap}
 									onClick={(e) => {
@@ -1021,6 +1012,10 @@ const ModalSignUp = ({ open }) => {
 									/>
 								</button>
 								<h2 className={styles.modal_title}>Регистрация</h2>
+								<div className={styles.close_modal_button}>
+									<CloseButton onClick={handleCloseModal}/>
+								</div>
+
 							</div>
 							<div className={styles.modal_step}>Шаг 1 из 2</div>
 						</div>
@@ -1241,12 +1236,6 @@ const ModalSignUp = ({ open }) => {
 										}
 									}}
 								>
-									<div
-										className={styles.delete_button}
-										onClick={handleCloseModal}
-									>
-										&times;
-									</div>
 									<img
 										className={styles.modal_backimg}
 										src={
@@ -1258,6 +1247,9 @@ const ModalSignUp = ({ open }) => {
 									/>
 								</button>
 								<h2 className={styles.modal_title}>Регистрация</h2>
+								<div className={styles.close_modal_button}>
+									<CloseButton onClick={handleCloseModal}/>
+								</div>
 							</div>
 							<div className={styles.modal_step}>Шаг 2 из 2</div>
 						</div>
