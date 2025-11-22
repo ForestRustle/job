@@ -39,6 +39,7 @@ import {getApplicantData, getEmployerData,} from "@/store/API/accountUserSlice";
 import {usePathname, useRouter} from "next/navigation";
 import {useUserId} from "@/hooks/useUserId";
 import {normalizeFormText} from "@/utils/normalizeFormText";
+import {CloseButton} from "@/components/UI/CloseButton/CloseButton";
 
 const defaultPageState = {
 	mode: true,
@@ -923,13 +924,6 @@ const ModalSignUp = ({ open }) => {
 								onClick={handleCloseModal}
 							>
 								<img
-									className={styles.close_modal_button}
-									onClick={handleCloseModal}
-									src={'/images/modals/close.svg'}
-									alt="Close"
-								/>
-
-								<img
 									className={styles.modal_backimg}
 									src={
 										isMobile
@@ -940,10 +934,13 @@ const ModalSignUp = ({ open }) => {
 								/>
 							</button>
 							<h2 className={styles.modal_title}>Регистрация</h2>
+							<div className={styles.close_modal_button}>
+								<CloseButton onClick={handleCloseModal}/>
+							</div>
 						</div>
 						<div className={styles.modal_wrap}>
 							<form className={styles.modal_content}>
-							<div className={styles.inputWrapper}>
+								<div className={styles.inputWrapper}>
 									{modes.map((item, index) => (
 										<FormRadio
 											key={index}
@@ -977,13 +974,6 @@ const ModalSignUp = ({ open }) => {
 					<>
 						<div className={styles.modal_header_wrap}>
 							<div className={styles.modal_header}>
-
-								<img
-									className={styles.close_modal_button}
-									onClick={handleCloseModal}
-									src={'/images/modals/close.svg'}
-									alt="Close"
-								/>
 								<button
 									className={styles.modal_backimgwrap}
 									onClick={(e) => {
@@ -1022,13 +1012,17 @@ const ModalSignUp = ({ open }) => {
 									/>
 								</button>
 								<h2 className={styles.modal_title}>Регистрация</h2>
+								<div className={styles.close_modal_button}>
+									<CloseButton onClick={handleCloseModal}/>
+								</div>
+
 							</div>
 							<div className={styles.modal_step}>Шаг 1 из 2</div>
 						</div>
 
 						<div className={styles.modal_wrap}>
 							<form className={styles.modal_content}>
-							{showedPage.applicant && (
+								{showedPage.applicant && (
 									<div className={styles.inputWrapper}>
 										<FormInput
 											id='first_name'
@@ -1242,13 +1236,6 @@ const ModalSignUp = ({ open }) => {
 										}
 									}}
 								>
-
-									<img
-										className={styles.close_modal_button}
-										onClick={handleCloseModal}
-										src={'/images/modals/close.svg'}
-										alt="Close"
-									/>
 									<img
 										className={styles.modal_backimg}
 										src={
@@ -1260,6 +1247,9 @@ const ModalSignUp = ({ open }) => {
 									/>
 								</button>
 								<h2 className={styles.modal_title}>Регистрация</h2>
+								<div className={styles.close_modal_button}>
+									<CloseButton onClick={handleCloseModal}/>
+								</div>
 							</div>
 							<div className={styles.modal_step}>Шаг 2 из 2</div>
 						</div>

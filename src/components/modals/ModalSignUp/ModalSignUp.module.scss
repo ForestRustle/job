@@ -19,19 +19,8 @@
 }
 
 .close_modal_button {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  font-size: 36px;
-  cursor: pointer;
-  color: #666;
-  lineHeight: 1;
-  width: 24px;
-  height: 24px;
-  display: flex;
-  alignItems: center;
-  justifyContent: center;
-  zIndex: 10,
+ display: flex;
+ justify-content:flex-end;
 }
 
 .modal_info {
