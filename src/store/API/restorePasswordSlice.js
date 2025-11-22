@@ -1,5 +1,6 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { BASE_URL } from './path';
+import { API_ROUTES } from '@/shared/routes/api';
 import { validateTokenSecurity } from '@/auth/TokenSecurity';
 
 export const postRestorePasswordInitiate = createAsyncThunk(
@@ -9,7 +10,7 @@ export const postRestorePasswordInitiate = createAsyncThunk(
       return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
     }
     try {
-      const response = await fetch(`${BASE_URL}/restore-password/`, {
+      const response = await fetch(`${BASE_URL}${API_ROUTES.AUTH.RESTORE_PASSWORD}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -49,7 +50,7 @@ export const postRestorePasswordConfirm = createAsyncThunk(
           message: 'Email and OTP are required',
         });
       }
-      const response = await fetch(`${BASE_URL}/restore-password/confirm/`, {
+      const response = await fetch(`${BASE_URL}${API_ROUTES.AUTH.RESTORE_PASSWORD_CONFIRM}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -78,7 +79,7 @@ export const postRestorePasswordComplete = createAsyncThunk(
       return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
     }
     try {
-      const response = await fetch(`${BASE_URL}/restore-password/complete/`, {
+      const response = await fetch(`${BASE_URL}${API_ROUTES.AUTH.RESTORE_PASSWORD_COMPLETE}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -112,7 +113,7 @@ export const postRestorePasswordResendCode = createAsyncThunk(
       return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
     }
     try {
-      const response = await fetch(`${BASE_URL}/restore-password/resend-code/`, {
+      const response = await fetch(`${BASE_URL}${API_ROUTES.AUTH.RESTORE_PASSWORD_RESEND}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

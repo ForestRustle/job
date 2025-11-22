@@ -1,12 +1,7 @@
 'use client';
 
-import {
-	linkHrefCreateResume,
-	linkHrefCreateVacancy,
-	linkHrefResumes,
-	linkHrefVacancies,
-} from "@/Links";
-import { toUnicode } from 'punycode/';
+import {linkHrefCreateResume, linkHrefCreateVacancy, linkHrefResumes, linkHrefVacancies,} from "@/Links";
+import {toUnicode} from 'punycode/';
 import ErrorMessage from "@/components/UI/ErrorMessage/ErrorMessage";
 import FormInput from "@/components/UI/Form/FormInput/FormInput";
 import FormOtp from "@/components/UI/Form/FormOtp/FormOtp";
@@ -15,46 +10,36 @@ import FormRadio from "@/components/UI/Form/FormRadio/FormRadio";
 import useResponsiveLayout from "@/hooks/useResponsiveLayout";
 import {
 	errorChoice,
-	errorEmpty,
 	errorEmailFormat,
+	errorEmpty,
+	errorInnFormat,
 	errorMaxSymbols,
 	errorMinSymbols,
 	errorSymbol,
-	errorInnFormat,
 	errorSymbolinCompanyName,
 } from "@/error";
+import {regexEmail, regexLetterNumberInCompanyName, regexNameSurname, regexText,} from "@/regex";
 import {
-	regexEmail,
-	regexLetterNumberInCompanyName,
-	regexNameSurname,
-	regexText,
-} from "@/regex";
-import {
+	getNextStepData,
 	postApplicantData,
 	postAutorizationData,
 	postEmployerData,
 	postResendEmailData,
 	postVerifyData,
-	updateRegistrationData,
-	getNextStepData
+	updateRegistrationData
 } from "@/store/API/autorizationAndRegistrationSlice";
-import {
-	disableAutorization,
-	switchToAutorization,
-} from "@/store/authorizationSlice";
-import { hideModalSign, showModalLog } from "@/store/modalSlice";
-import { switchToApplicant, switchToEmployer } from "@/store/modeSlice";
-import React, { useEffect, useState, useCallback, useRef } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import {disableAutorization, switchToAutorization,} from "@/store/authorizationSlice";
+import {hideModalLog, hideModalSign, showModalLog} from "@/store/modalSlice";
+import {switchToApplicant, switchToEmployer} from "@/store/modeSlice";
+import React, {useCallback, useEffect, useRef, useState} from "react";
+import {useDispatch, useSelector} from "react-redux";
 import usePreventScroll from "../../../hooks/usePreventScroll";
 import styles from "./ModalSignUp.module.scss";
-import {
-	getApplicantData,
-	getEmployerData,
-} from "@/store/API/accountUserSlice";
-import { useRouter, usePathname } from "next/navigation";
-import { useUserId } from "@/hooks/useUserId";
-import { normalizeFormText } from "@/utils/normalizeFormText";
+import {getApplicantData, getEmployerData,} from "@/store/API/accountUserSlice";
+import {usePathname, useRouter} from "next/navigation";
+import {useUserId} from "@/hooks/useUserId";
+import {normalizeFormText} from "@/utils/normalizeFormText";
+import {CloseButton} from "@/components/UI/CloseButton/CloseButton";
 
 const defaultPageState = {
 	mode: true,
@@ -386,7 +371,7 @@ const ModalSignUp = ({ open }) => {
 							{ id: "email", text: "Пользователь с таким email уже существует." },
 						]);
 					} else {
-						console.log("something went wrong, going to fallback")
+						console.log('Something went wrong with next step determination')
 					}
 				})
 			}
@@ -394,21 +379,21 @@ const ModalSignUp = ({ open }) => {
 	};
 
 	useEffect(() => {
-		if (responseErrors.length > 0) {
-			const firstErrorObj = responseErrors[0];
-			const newErrorsArray = [];
+		console.log("responseErrors before:", responseErrors);
+		if (!responseErrors) return;
+		console.log("responseErrors:", responseErrors);
+		const rawErrors = Array.isArray(responseErrors) ? responseErrors[0] : responseErrors;
 
-			Object.entries(firstErrorObj).forEach(([key, value]) => {
-				if (Array.isArray(value)) {
-					newErrorsArray.push({
-						id: key,
-						text: value.join(", "),
-					});
-				}
-			});
+		if (!rawErrors || typeof rawErrors !== 'object') return;
 
-			setErrors(newErrorsArray);
-		}
+		const newErrorsArray = [];
+		Object.entries(rawErrors).forEach(([key, value]) => {
+			const errorText = Array.isArray(value) ? value.join(", ") : String(value);
+			newErrorsArray.push({ id: key, text: errorText });
+		});
+
+		setErrors(newErrorsArray);
+
 	}, [responseErrors]);
 
 	//!для проверки кода и авторизации
@@ -949,6 +934,9 @@ const ModalSignUp = ({ open }) => {
 								/>
 							</button>
 							<h2 className={styles.modal_title}>Регистрация</h2>
+							<div className={styles.close_modal_button}>
+								<CloseButton onClick={handleCloseModal}/>
+							</div>
 						</div>
 						<div className={styles.modal_wrap}>
 							<form className={styles.modal_content}>
@@ -995,7 +983,7 @@ const ModalSignUp = ({ open }) => {
 											mode: true,
 											step1: false,
 										}));
-										setFormData({ mode: storeData.mode.mode || null });
+										setFormData({mode: storeData.mode.mode || null});
 										setPrevEmail("");
 
 										showedPage.applicant
@@ -1024,6 +1012,10 @@ const ModalSignUp = ({ open }) => {
 									/>
 								</button>
 								<h2 className={styles.modal_title}>Регистрация</h2>
+								<div className={styles.close_modal_button}>
+									<CloseButton onClick={handleCloseModal}/>
+								</div>
+
 							</div>
 							<div className={styles.modal_step}>Шаг 1 из 2</div>
 						</div>
@@ -1255,6 +1247,9 @@ const ModalSignUp = ({ open }) => {
 									/>
 								</button>
 								<h2 className={styles.modal_title}>Регистрация</h2>
+								<div className={styles.close_modal_button}>
+									<CloseButton onClick={handleCloseModal}/>
+								</div>
 							</div>
 							<div className={styles.modal_step}>Шаг 2 из 2</div>
 						</div>

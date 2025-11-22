@@ -2,14 +2,15 @@
 import { showModalLog } from '@/store/modalSlice';
 import { useDispatch } from 'react-redux';
 import styles from './HeaderButton.module.scss';
-import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { linkHrefCreateResume, linkHrefCreateVacancy } from '@/Links';
+import { linkHrefCreateVacancy } from '@/Links';
 import { useRouter } from 'next/navigation';
 import { cleanForm } from '@/store/API/vacanciesSlice';
 import { useUserRole } from '@/hooks/useUserRole';
+import { linkHrefApplicantAccount } from '@/Links';
+import { setPage } from '@/store/pageSliceAccount';
 
-const HeaderButton = ({ selectedMode, authorized, closeMobileMenu }) => {
+const HeaderButton = ({ authorized, closeMobileMenu }) => {
   const dispatch = useDispatch();
   const router = useRouter();
   const { isApplicant } = useUserRole();
@@ -23,7 +24,7 @@ const HeaderButton = ({ selectedMode, authorized, closeMobileMenu }) => {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  const resumeText = windowWidth <= 580 ? 'Мое Резюме' : 'Резюме';
+  const resumeText = 'Мои резюме';
 
   const onCreateVacancy = () => {
     console.log('Create Vacancy Clicked');
@@ -39,7 +40,8 @@ const HeaderButton = ({ selectedMode, authorized, closeMobileMenu }) => {
         <button className={styles.btn}
           onClick={() => {
             closeMobileMenu();
-            router.push(linkHrefCreateResume);
+            dispatch(setPage(1));
+            router.push(linkHrefApplicantAccount);
           }}
         >
           <span className={styles.btn_resumeSpan}>{resumeText}</span>

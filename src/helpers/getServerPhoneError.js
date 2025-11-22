@@ -20,5 +20,5 @@ export const getServerPhoneError = (err) => {
         }
     }
 
-    return "Ошибка сервера";
+    return "";
 };

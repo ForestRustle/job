@@ -2,6 +2,7 @@ import { useCookie } from '@/hooks/useCookie';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { BASE_URL } from './path';
 import { validateTokenSecurity } from '@/auth/TokenSecurity';
+import { API_ROUTES } from '@/shared/routes/api';
 
 const ACCESS_TOKEN = useCookie('access_token');
 
@@ -11,7 +12,7 @@ export const getChat = createAsyncThunk('chat/getChat', async (thunkAPI) => {
     return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
   }
   try {
-    const response = await fetch(`${BASE_URL}/chat/`, {
+    const response = await fetch(`${BASE_URL}${API_ROUTES.CHAT.LIST}`, {
       headers: {
         'Content-Type': 'application/json',
         Authorization: `Bearer ${useCookie('access_token')}`,
@@ -47,7 +48,7 @@ export const postChatMessage = createAsyncThunk(
     //       text:	'',
     //       }
     try {
-      const response = await fetch(`${BASE_URL}/chat/message/`, {
+      const response = await fetch(`${BASE_URL}${API_ROUTES.CHAT.MESSAGE}`, {
         method: 'POST',
         headers: isFormData
           ? {
@@ -85,7 +86,7 @@ export const patchChatMessage = createAsyncThunk(
     }
     try {
       const response = await fetch(
-        `${BASE_URL}/chat/${chat_id}/message/${message_id}/`,
+        `${BASE_URL}${API_ROUTES.CHAT.MESSAGE_BY_CHAT_AND_ID(chat_id, message_id)}`,
         {
           method: 'PATCH',
           headers: {
@@ -123,7 +124,7 @@ export const deleteChatMessage = createAsyncThunk(
     }
     try {
       const response = await fetch(
-        `${BASE_URL}/chat/${chat_id}/message/${message_id}`,
+        `${BASE_URL}${API_ROUTES.CHAT.MESSAGE_BY_CHAT_AND_ID_NO_SLASH(chat_id, message_id)}`,
         {
           method: 'DELETE',
           headers: {
@@ -157,7 +158,7 @@ export const getChatMessages = createAsyncThunk(
       return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
     }
     try {
-      const response = await fetch(`${BASE_URL}/chat/${chat_id}/messages/`, {
+      const response = await fetch(`${BASE_URL}${API_ROUTES.CHAT.MESSAGES(chat_id)}`, {
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${useCookie('access_token')}`,
@@ -190,7 +191,7 @@ export const getAllMessagesFromChat = createAsyncThunk(
       return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
     }
     try {
-      const response = await fetch(`${BASE_URL}/chat/${chat_id}/messages/`, {
+      const response = await fetch(`${BASE_URL}${API_ROUTES.CHAT.MESSAGES(chat_id)}`, {
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${useCookie('access_token')}`,

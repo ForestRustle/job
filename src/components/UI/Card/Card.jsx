@@ -26,6 +26,7 @@ import { linkHrefAccountResumes, linkHrefCreateResume } from "@/Links";
 import { getResumeDetailById, deleteResume } from "@/store/API/resumeSlice";
 import { useUserRole } from "@/hooks/useUserRole";
 import DevelopmentNotification from "@/components/UI/DevelopmentNotification/DevelopmentNotification";
+import { salaryByAgreement } from "@/constants/textConstants";
 
 
 const Card = ({item, isSelected = false }) => {
@@ -46,7 +47,8 @@ const Card = ({item, isSelected = false }) => {
     if (item.activated_at === null) dateCreate = new Date(item.created_at);
     else dateCreate = new Date(item.activated_at);
     if (isApplicant) {
-      return  "25 просмотров  3 приглашения"
+      // return  "25 просмотров  3 приглашения"
+      return ''
     }
     if (item.is_active === true) return `Осталось ${leftDays(dateCreate)} дней`;
     if (item.is_archieved === true) return "Вакансия в архиве";
@@ -235,7 +237,8 @@ const Card = ({item, isSelected = false }) => {
                     />
                   )}
 
-                  {isActive && isApplicant && (
+                  {/* // TODO: Код не удалять. Раскомментировать после добавления функционала видимости для соискателя. */}
+                  {/* {isActive && isApplicant && (
                     <div
                       onClick={handleShowNotification}
                     >
@@ -246,9 +249,10 @@ const Card = ({item, isSelected = false }) => {
                         
                       />
                     </div>
-                  )}
+                  )} */}
 
-                  { isApplicant && (
+                  {/* // TODO: Код не удалять. Раскомментировать после добавления функционала заметки для соискателя. */}
+                  {/* { isApplicant && (
                     <div
                       onClick={handleShowNotification}
                     >
@@ -258,7 +262,7 @@ const Card = ({item, isSelected = false }) => {
                         className={styles.card__options__icons__img}
                       />
                     </div>
-                  )}
+                  )} */}
 
                   {/* Кнопка редактирования для активных и архивированных вакансий */}
                   {(isActive || isArchieved) && (
@@ -275,7 +279,7 @@ const Card = ({item, isSelected = false }) => {
                   )}
 
                   {/* Кнопка удаления для всех статусов кроме неактивных */}
-                  {(isActive || isArchieved || isModerated) && (
+                  {((isActive || isArchieved || isModerated) && !isApplicant) && (
                     <img
                       src="/images/card/trash.svg"
                       alt="delete"
@@ -317,7 +321,7 @@ const Card = ({item, isSelected = false }) => {
                 !isActive ? styles.card__archive : ""
               }`}
             >
-              {formatNumWithSpaces(item.salary_from)} ₽
+              {item.salary_from ? formatNumWithSpaces(item.salary_from) + " ₽" : `${salaryByAgreement}`} 
               {/*  {item.salary_from.toLocaleString()} ₽ */}
             </p>
             <div className={styles.card__options}>
