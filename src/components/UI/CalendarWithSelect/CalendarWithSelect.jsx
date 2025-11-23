@@ -32,7 +32,7 @@ const CalendarWithSelect = () => {
       : new Date().getMonth()
   );
   const [selectedDate, setSelectedDate] = useState(storeDate || new Date());
-
+  console.log("Выводим selectedDate: " + selectedDate);
   const [isOpen, setIsOpen] = useState(false);
   const [isOpenYear, setIsOpenYear] = useState(false);
   const dispatch = useDispatch();
@@ -56,17 +56,31 @@ const CalendarWithSelect = () => {
     (_, i) => new Date().getFullYear() - 16 - i
   );
 
-  useEffect(() => {
-    if (storeDateObject.month) {
-      setCurrentMonth(Number(storeDateObject.month) - 1);
-    }
-  }, [storeDateObject.month]);
+  // useEffect(() => {
+  //   if (storeDateObject.month) {
+  //     setCurrentMonth(Number(storeDateObject.month) - 1);
+  //   }
+  // }, [storeDateObject.month]);
+
+  // useEffect(() => {
+  //   if (storeDateObject.year) {
+  //     setCurrentYear(storeDateObject.year);
+  //   }
+  // }, [storeDateObject.year]);
 
   useEffect(() => {
-    if (storeDateObject.year) {
-      setCurrentYear(storeDateObject.year);
-    }
-  }, [storeDateObject.year]);
+  if (storeDateObject.day && storeDateObject.month && storeDateObject.year) {
+    const day = Number(storeDateObject.day);
+    const month = Number(storeDateObject.month) - 1; 
+    const year = Number(storeDateObject.year);
+    const newDate = new Date(year, month, day);
+
+    setSelectedDate(newDate);
+    setCurrentMonth(month);
+    setCurrentYear(year);
+  }
+}, [storeDateObject.day, storeDateObject.month, storeDateObject.year]);
+
 
   const handleDateChange = (date) => {
     setSelectedDate(date);
