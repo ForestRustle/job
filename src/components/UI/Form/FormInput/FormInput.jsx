@@ -205,11 +205,7 @@ function FormInput({
 		inputMode: type === "number" || type === "textsalary",
 	};
 
-	useEffect(() => {
-		if (disabled && inputName !== "email" && inputName !== "tux_number") {
-			setInputValue("");
-		}
-	}, [disabled]);
+	
 
 	useEffect(() => {
 		if (forFilter) {
@@ -237,7 +233,7 @@ function FormInput({
 				<label
 					htmlFor={id}
 					className={
-						disabled && inputValue.length === 0
+						disabled 
 							? `${styles.label} ${styles.disabled} ${forModalSign && styles.labelModal
 							}`
 							: `${styles.label} ${forModalSign && styles.labelModal}`
