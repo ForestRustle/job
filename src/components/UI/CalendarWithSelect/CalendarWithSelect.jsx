@@ -32,7 +32,6 @@ const CalendarWithSelect = () => {
       : new Date().getMonth()
   );
   const [selectedDate, setSelectedDate] = useState(storeDate || new Date());
-  console.log("Выводим selectedDate: " + selectedDate);
   const [isOpen, setIsOpen] = useState(false);
   const [isOpenYear, setIsOpenYear] = useState(false);
   const dispatch = useDispatch();
