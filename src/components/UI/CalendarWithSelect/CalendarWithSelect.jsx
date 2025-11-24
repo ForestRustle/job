@@ -56,18 +56,6 @@ const CalendarWithSelect = () => {
     (_, i) => new Date().getFullYear() - 16 - i
   );
 
-  // useEffect(() => {
-  //   if (storeDateObject.month) {
-  //     setCurrentMonth(Number(storeDateObject.month) - 1);
-  //   }
-  // }, [storeDateObject.month]);
-
-  // useEffect(() => {
-  //   if (storeDateObject.year) {
-  //     setCurrentYear(storeDateObject.year);
-  //   }
-  // }, [storeDateObject.year]);
-
   useEffect(() => {
   if (storeDateObject.day && storeDateObject.month && storeDateObject.year) {
     const day = Number(storeDateObject.day);
