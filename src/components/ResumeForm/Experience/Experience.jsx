@@ -48,27 +48,29 @@ const Experience = () => {
 
   useEffect(() => {
     if (resumeStoreData && typeof resumeStoreData === 'object') {
+      // Проверяем localStorage с уникальным ключом для каждого резюме
+      const storageKey = `no_experience_${resumeStoreData.id}`;
+      const storedValue = localStorage.getItem(storageKey);
+      
+      // Если есть в localStorage - используем его, иначе берём с сервера
+      const effectiveNoExperience = storedValue !== null 
+        ? storedValue === 'true'
+        : !!resumeStoreData.no_experience;
+      
+      // Массив опыта работы (НЕ обнуляем, даже если чекбокс отмечен)
+      const experienceArray = Array.isArray(resumeStoreData.experience)
+        ? resumeStoreData.experience.length > 0
+          ? resumeStoreData.experience
+          : [defaultWorkPlace]
+        : [defaultWorkPlace];
+      
       setFormData({
         id: resumeStoreData.id || null,
-        no_experience: !!resumeStoreData.no_experience,
-        experience: resumeStoreData.no_experience
-          ? []
-          : Array.isArray(resumeStoreData.experience)
-            ? resumeStoreData.experience.length > 0
-              ? resumeStoreData.experience
-              : [defaultWorkPlace]
-            : [defaultWorkPlace],
+        no_experience: effectiveNoExperience,
+        experience: experienceArray,
       });
 
       // Инициализируем periodErrors для каждого элемента experience
-      const experienceArray = resumeStoreData.no_experience
-        ? []
-        : Array.isArray(resumeStoreData.experience)
-          ? resumeStoreData.experience.length > 0
-            ? resumeStoreData.experience
-            : [defaultWorkPlace]
-          : [defaultWorkPlace];
-
       const initialPeriodErrors = experienceArray.map(() => ({
         start_month: false,
         start_year: false,
@@ -77,18 +79,21 @@ const Experience = () => {
       }));
 
       setPeriodErrors(initialPeriodErrors);
+      setDisabled(effectiveNoExperience);
+      setCheckboxValue({
+        no_experience: effectiveNoExperience ? ['Без опыта'] : [],
+      });
     }
   }, [resumeStoreData]);
 
 
 
-  const [disabled, setDisabled] = useState(!!resumeStoreData.no_experience);
+  const [disabled, setDisabled] = useState(false);
   const [errors, setErrors] = useState([]);
   const [periodErrors, setPeriodErrors] = useState([]);
-
-  useEffect(() => {
-    setDisabled(!!resumeStoreData.no_experience);
-  }, [resumeStoreData.no_experience]);
+  const [checkboxValue, setCheckboxValue] = useState({
+    no_experience: [],
+  });
 
   // Инициализация XSS защиты
   useEffect(() => {
@@ -98,19 +103,11 @@ const Experience = () => {
     initProtection();
   }, []);
 
-  const [checkboxValue, setCheckboxValue] = useState({
-    no_experience: resumeStoreData.no_experience ? ['Без опыта'] : [],
-  });
-
-  useEffect(() => {
-    setCheckboxValue({
-      no_experience: resumeStoreData.no_experience ? ['Без опыта'] : [],
-    });
-  }, [resumeStoreData.no_experience]);
-
   const handleDisabled = (e) => {
-    setDisabled(e.target.checked);
-    const value = e.target.checked ? ['Без опыта'] : [''];
+    const isChecked = e.target.checked;
+    setDisabled(isChecked);
+    const value = isChecked ? ['Без опыта'] : [''];
+    
     if (value === '') {
       // Выполняем валидацию в следующем тике, чтобы избежать setState во время рендера
       setTimeout(() => validateForm(), 0);
@@ -123,9 +120,10 @@ const Experience = () => {
         end_year: false,
       }]);
     }
+    
     setFormData((prevFormData) => ({
       ...prevFormData,
-      no_experience: e.target.checked,
+      no_experience: isChecked,
       experience: value
         ? [
           {
@@ -144,6 +142,7 @@ const Experience = () => {
         ]
         : prevFormData.experience,
     }));
+    
     setCheckboxValue((prev) => {
       return {
         ...prev,
@@ -151,7 +150,12 @@ const Experience = () => {
       };
     });
 
-    dispatch(updateResume({ key: 'no_experience', data: e.target.checked }));
+    // Сохраняем в localStorage с уникальным ключом для каждого резюме
+    const storageKey = `no_experience_${formData.id}`;
+    localStorage.setItem(storageKey, String(isChecked));
+    
+    // Обновляем Redux (локально, без запроса на сервер)
+    dispatch(updateResume({ key: 'no_experience', data: isChecked }));
   };
 
 
@@ -363,26 +367,40 @@ const Experience = () => {
     setIsSubmitting(true);
     setRequestErrors([]);
 
-    if (formData.no_experience) {
-      const hasPreviousExperience = Array.isArray(resumeStoreData.experience) && resumeStoreData.experience.some(item => Boolean(item?.id));
-      if (!hasPreviousExperience) {
+    if (formData.no_experience) {      
+      // Проверяем, есть ли заполненные (но не сохранённые) данные опыта
+      const hasFilledExperience = Array.isArray(resumeStoreData.experience) 
+        && resumeStoreData.experience.some(item => 
+          item.company_name || item.profession || item.responsibility || item.achievements
+        );
+      
+      if (hasFilledExperience) {
+        // Если есть заполненные поля - НЕ сохраняем на сервер
+        // Просто переходим дальше, localStorage уже сохранён в handleDisabled
         setIsSubmitting(false);
         return true;
       }
+      
+      // Если полей нет - сохраняем no_experience на сервере
       try {
         await dispatch(patchResume({
           id_resume: formData.id,
           data: { no_experience: true }
         }))
           .unwrap();
+        dispatch(updateResume({ key: 'no_experience', data: true }));
+        dispatch(updateResume({ key: 'experience', data: [] }));
+        
+        // Удаляем из localStorage после успешного сохранения на сервер
+        const storageKey = `no_experience_${formData.id}`;
+        localStorage.removeItem(storageKey);
       }
       catch (error) {
         console.log("Error patching resume:", error);
         setIsSubmitting(false);
         return false;
       }
-      dispatch(updateResume({ key: 'no_experience', data: true }));
-      dispatch(updateResume({ key: 'experience', data: [] }));
+      
       setIsSubmitting(false);
       return true;
     }
@@ -399,6 +417,10 @@ const Experience = () => {
           data: { no_experience: false }
         })).unwrap();
         dispatch(updateResume({ key: 'no_experience', data: false }));
+        
+        // Удаляем из localStorage после успешного сохранения на сервер
+        const storageKey = `no_experience_${formData.id}`;
+        localStorage.removeItem(storageKey);
       }
       catch (error) {
         console.log("Error patching resume:", error);
