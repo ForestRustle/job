@@ -8,17 +8,11 @@ import { useRef } from 'react';
 
 const AddCardBlock = ({ title = 'Добавить новое резюме', href = linkHrefCreateResume }) => {
   const notificationRef = useRef(null);
-  const handleClick = (e) => {
-    e.preventDefault();
-    notificationRef.current?.show();
-  };
-
   return (
     <>
       <Link 
         className={styles.addBlock__link} 
-        href="#"
-        onClick={handleClick}
+        href={href}
       >
         <div className={styles.addBlock}>
           <p className={styles.addBlock__title}>{title}</p>
