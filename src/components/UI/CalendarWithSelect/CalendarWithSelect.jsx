@@ -32,7 +32,6 @@ const CalendarWithSelect = () => {
       : new Date().getMonth()
   );
   const [selectedDate, setSelectedDate] = useState(storeDate || new Date());
-
   const [isOpen, setIsOpen] = useState(false);
   const [isOpenYear, setIsOpenYear] = useState(false);
   const dispatch = useDispatch();
@@ -57,16 +56,18 @@ const CalendarWithSelect = () => {
   );
 
   useEffect(() => {
-    if (storeDateObject.month) {
-      setCurrentMonth(Number(storeDateObject.month) - 1);
-    }
-  }, [storeDateObject.month]);
+  if (storeDateObject.day && storeDateObject.month && storeDateObject.year) {
+    const day = Number(storeDateObject.day);
+    const month = Number(storeDateObject.month) - 1; 
+    const year = Number(storeDateObject.year);
+    const newDate = new Date(year, month, day);
 
-  useEffect(() => {
-    if (storeDateObject.year) {
-      setCurrentYear(storeDateObject.year);
-    }
-  }, [storeDateObject.year]);
+    setSelectedDate(newDate);
+    setCurrentMonth(month);
+    setCurrentYear(year);
+  }
+}, [storeDateObject.day, storeDateObject.month, storeDateObject.year]);
+
 
   const handleDateChange = (date) => {
     setSelectedDate(date);
