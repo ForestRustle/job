@@ -39,7 +39,6 @@ import navigationSlice from "./navigationSlice";
 import chatsAndMessagesReducer from "@/store/API/chatsSlice";
 import sortReducer from "./sortSlice";
 import uiSlice from "./uiSlice";
-import tempCompanyFormSlice from './tempCompanyFormSlice';
 
 
 export const store = configureStore({
@@ -61,7 +60,6 @@ export const store = configureStore({
     addresses: addressSlice,
     accountApplicantData: accountApplicantDataSlice,
     accountEmployerData: accountEmployerDataSlice,
-    tempCompanyForm: tempCompanyFormSlice,
     // page: pageReducer,
     header: headerSlice,
     pageSave: pageReducer,

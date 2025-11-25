@@ -42,12 +42,10 @@ import {
 } from "@/hooks/useDivideIntoParagraphs";
 import { normalizeFormText } from "@/utils/normalizeFormText";
 import { normalizeTelForSubmit } from "@/helpers/formatNumberInput";
-import { saveCompanyTempForm, clearCompanyTempForm } from "@/store/tempCompanyFormSlice";
 
 const AboutCompany = () => {
 	const dispatch = useDispatch();
 	const accountUserData = useSelector((state) => state.accountUser.employer);
-	const tempForm = useSelector(state => state.tempCompanyForm);
 	const accountPatchErrors = useSelector((state) => state.accountUser.responseErrors);
 	const [showNotification, setShowNotification] = useState(false);
 	const [isSaving, setIsSaving] = useState(false);
@@ -87,12 +85,7 @@ const AboutCompany = () => {
 	}, [accountPatchErrors]);
 
 	useEffect(() => {
-		if (tempForm && Object.values(tempForm).some(v => v !== "" && v !== null)) {
-			setFormData(prev => ({
-				...prev,               
-				...tempForm,         
-			}));
-		} else if (accountUserData) {
+		 if (accountUserData) {
 				setFormData({
 					company_name: accountUserData.company_name ?? "",
 					tux_number: accountUserData.tux_number ?? "",
@@ -106,13 +99,7 @@ const AboutCompany = () => {
 					},
 				});
 		}
-	}, [accountUserData,  tempForm]);
-
-	useEffect(() => {
-		return () => {
-			dispatch(clearCompanyTempForm());
-		};
-	}, [dispatch]);
+	}, [accountUserData]);
 
 	const phoneErrorToShow = serverErrors.phone || (showErrors ? errors.phone : "");
 
@@ -253,6 +240,12 @@ const AboutCompany = () => {
 			setIsSaving(true);
 			const normalizedData = normalizeFormText(formData);
 			const normalizedTel = normalizeTelForSubmit(normalizedData.user.phone);
+			dispatch(
+					updateAccountUser({
+						user: "employer",
+						data: normalizedData,
+					})
+				);
 			try {
 				await dispatch(
 					patchEmployerData({
@@ -272,23 +265,10 @@ const AboutCompany = () => {
 						logo: normalizedData.logo,
 					})
 				).unwrap();
-				dispatch(
-					updateAccountUser({
-						user: "employer",
-						data: normalizedData,
-					})
-				);
-				dispatch(clearCompanyTempForm());
 				setShowNotification(true);
 			}
 			catch (error) {
 				const errorMsg = getServerPhoneError(error);
-				dispatch(saveCompanyTempForm({
-							company_name: formData.company_name,
-							legal_address: formData.legal_address,
-							url: formData.url,
-							description: formData.description,
-				}));
 				setServerErrors((prevErrors) => ({
 					...prevErrors,
 					phone: errorMsg,
@@ -376,7 +356,7 @@ const AboutCompany = () => {
 											legal_address: "",
 										}));
 									}}
-									selectedInfo={tempForm?.legal_address || formData.legal_address}
+									selectedInfo={formData.legal_address}
 									className={
 										showErrors && errors.legal_address ? styles.errorBorder : ""
 									}
