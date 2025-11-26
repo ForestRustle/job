@@ -74,7 +74,6 @@ const ModalSignUp = ({ open }) => {
 		({ autorizationAndRegistration }) =>
 			autorizationAndRegistration.responseErrors
 	);
-	const isLoading = useSelector(state => state.autorizationAndRegistration.isLoading)
 
 	// ошибки пароля
 	const [passwordErrors, setPasswordErrors] = useState([]);
@@ -179,15 +178,6 @@ const ModalSignUp = ({ open }) => {
 		}
 	}, [showedPage.step1, showedPage.step2]);
 
-	// отслеживает почту для верификационного кода
-	useEffect(() => {
-		if (showedPage.step2 && storeData.verify.email)
-			setFormData((prevFormData) => ({
-				...prevFormData,
-				email: storeData.verify.email,
-			}));
-	}, [storeData.verify.email, showedPage.step2]);
-
 	// отслеживает ввод 4-хзначного верификационного кода
 	useEffect(() => {
 		if (formData.otp && formData.otp.length === 4) {
@@ -199,6 +189,7 @@ const ModalSignUp = ({ open }) => {
 			);
 		}
 	}, [formData]);
+
 	const [sentFields, setSentFields] = useState({
 		tux_number: false,
 		email: false,
