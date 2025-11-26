@@ -160,7 +160,7 @@ const AboutCompany = () => {
 		});
 	};
 
-	const validateForm = () => {
+	const isValidForm = () => {
 		const normalizedData = normalizeFormText(formData);
 		const newErrors = {
 			company_name: !normalizedData.company_name
@@ -230,13 +230,13 @@ const AboutCompany = () => {
 
 		setErrors(newErrors);
 
-		return Object.values(newErrors).some((error) => error !== "");
+		return Object.values(newErrors).every((error) => error === "");
 	};
 
 	const handleFormSubmit = async (e) => {
 		e.preventDefault();
 		setShowErrors(true);
-		if (!validateForm()) {
+		if (isValidForm()) {
 			setIsSaving(true);
 			const normalizedData = normalizeFormText(formData);
 			const normalizedTel = normalizeTelForSubmit(normalizedData.user.phone);
