@@ -1,7 +1,5 @@
-'use client';
-import styles from './FilterProfession.module.scss';
-import { useState } from 'react';
-import { professions } from '@/data/profession';
+import styles from "./FilterProfession.module.scss";
+import { professions } from "@/data/profession";
 
 const FilterProfession = ({ currentProfession, onSelect }) => {
   const filteredProfessions = professions.filter((profession) =>
@@ -10,14 +8,14 @@ const FilterProfession = ({ currentProfession, onSelect }) => {
 
   return (
     <>
-      {currentProfession.length > 3 && (
+      {currentProfession.length > 3 && filteredProfessions.length > 0 && (
         <div className={styles.wrap}>
           <div className={styles.menu}>
             {filteredProfessions.map((item, index) => (
               <div
                 key={index}
                 className={`${styles.option} ${
-                  currentProfession === item ? styles.option_active : ''
+                  currentProfession === item ? styles.option_active : ""
                 }`}
                 onClick={(e) => {
                   e.preventDefault();
