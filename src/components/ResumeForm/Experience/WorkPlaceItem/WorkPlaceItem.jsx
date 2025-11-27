@@ -333,7 +333,6 @@ const WorkPlaceItem = ({
           inputName="responsibility"
           rows={7}
           min={50}
-          placeholder="Введите не менее 50 символов"
           disabled={disabled}
           value={expirienceData.responsibility}
           onChange={handleInputChange}

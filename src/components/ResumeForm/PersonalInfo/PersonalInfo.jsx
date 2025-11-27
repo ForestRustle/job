@@ -33,6 +33,7 @@ const PersonalInfo = () => {
   }, []);
 
   const handleInputChange = useCallback((e) => {
+    setErrors([]);
     const name = e.target.name;
     let value = e.target.value;
 
@@ -44,60 +45,90 @@ const PersonalInfo = () => {
       ...prevFormData,
       [name]: value,
     }));
-
-    const newErrors = [];
-
-    // XSS проверка для достижений
-    if (hasXSSPatternsSync(value)) {
-      console.log('XSS detected');
-      newErrors.push({
-        id: `about`,
-        text: errorXSSDetected,
-      });
-    }
-
-    if (value.length > 0 && value.length < 50) {
-      newErrors.push({
-        id: 'about',
-        text: errorMinSymbols(50),
-      });
-    }
-
-    if (value.length > 3000) {
-      newErrors.push({
-        id: 'about',
-        text: errorMaxSymbols(3000),
-      });
-    }
-
-    setErrors(newErrors);
   }, []);
 
-  const getErrorClass = (fieldId) => {
-    return errors.some((error) => error.id === fieldId)
-      ? styles.errorInput
-      : '';
+  const getErrorClass = () => {
+    return errors.length > 0 ? styles.errorInput : '';
   };
 
   const [requestError, setRequestError] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  // Функция валидации поля "О себе"
+  const validateAboutSelf = (text) => {
+    const validationErrors = [];
+
+    // Проверка на минимальную длину
+    if (text.length > 0 && text.length < 50) {
+      validationErrors.push({
+        id: 'text length',
+        text: errorMinSymbols(50),
+      });
+    }
+
+    // Проверка на максимальную длину
+    if (text.length > 3000) {
+      validationErrors.push({
+        id: 'text length',
+        text: errorMaxSymbols(3000),
+      });
+    }
+
+    // XSS проверка
+    if (text.length > 0 && hasXSSPatternsSync(text)) {
+      validationErrors.push({
+        id: 'xss',
+        text: errorXSSDetected,
+      });
+    }
+
+    return validationErrors;
+  };
+
   const handleNext = async () => {
     setIsSubmitting(true);
     setRequestError(false);
-    if (errors.length === 0) {
+
+    // Валидация перед отправкой
+    const validationErrors = validateAboutSelf(formData.about_self);
+    setErrors(validationErrors);
+
+    if (validationErrors.length > 0) {
+      setIsSubmitting(false);
+      return false;
+    }
+
+    if (validationErrors.length === 0) {
       const normalizedAboutSelf = normalizeText(formData.about_self, { preserveLineBreaks: true });
       let res;
       try {
         await dispatch(
           updateResumeKey({ key: 'about_self', data: normalizedAboutSelf })
         );
+
         res = await dispatch(
           patchResume({
             id_resume: formData.id,
             data: { about_self: useDivideIntoParagraphs(normalizedAboutSelf) },
           })
         );
+
+        if(resumeStoreData.no_experience) {
+          await dispatch(patchResume({
+            id_resume: resumeStoreData.id,
+            data: { no_experience: resumeStoreData.no_experience, experience: [] }
+          })).unwrap();
+        }
+
+          // Очищаем временное состояние localStorage при публикации
+        // (если пользователь отметил "Без опыта" но заполнил поля)
+        const storageKey = `no_experience_${formData.id}`;
+        const storedValue = localStorage.getItem(storageKey);
+        if (storedValue !== null) {
+          // Если есть временное значение в localStorage - удаляем его
+          localStorage.removeItem(storageKey);
+        }
+
         if (res?.error) {
           setRequestError(true);
           setIsSubmitting(false);
@@ -121,7 +152,20 @@ const PersonalInfo = () => {
     if (e && e.preventDefault) {
       e.preventDefault();
     }
+    // Валидация при возврате назад
+    const validationErrors = validateAboutSelf(formData.about_self);
+    
+    if (validationErrors.length > 0) {
+      setErrors(validationErrors);
+      dispatch(updateResumeKey({ key: 'about_self', data: formData.about_self }));
+      return false;
+    }
+    
     dispatch(updateResumeKey({ key: 'about_self', data: formData.about_self }));
+    dispatch(patchResume({
+      id_resume: formData.id,
+      data: { about_self: useDivideIntoParagraphs(formData.about_self) }
+    }));
     return true;
   };
 
@@ -130,7 +174,7 @@ const PersonalInfo = () => {
       <h2 className={styles.title}>О себе</h2>
       <div className={styles.inputWrapper}>
         <textarea
-          className={`${styles.textarea} ${getErrorClass('about')} ${requestError ? styles.errorInput : ''}`}
+          className={`${styles.textarea} ${getErrorClass()} ${requestError ? styles.errorInput : ''}`}
 
           placeholder="Введите не менее 50 символов"
           name="about_self"
@@ -141,12 +185,13 @@ const PersonalInfo = () => {
           value={useDivideIntoInputText(formData.about_self)}
           onChange={handleInputChange}
         />
-        {errors.find((error) => error.id === 'about') && (
+        {errors.length > 0 && errors.map((error) => (
           <ErrorMessage
+            key={error.id}
             noimg={true}
-            text={errors.find((error) => error.id === 'about').text}
+            text={error.text}
           />
-        )}
+        ))}
       </div>
       <FormButton
         onClickNext={handleNext}

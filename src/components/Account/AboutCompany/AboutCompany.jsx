@@ -60,7 +60,7 @@ const AboutCompany = () => {
 	});
 	const [showErrors, setShowErrors] = useState(false);
 	const [serverErrors, setServerErrors] = useState({ phone: "" });
-
+	
 	const [formData, setFormData] = useState({
 		company_name: accountUserData.company_name || null,
 		tux_number: accountUserData.tux_number || null,
@@ -85,22 +85,21 @@ const AboutCompany = () => {
 	}, [accountPatchErrors]);
 
 	useEffect(() => {
-		if (accountUserData || formData.user.email === "") {
-
-			setFormData({
-				company_name: accountUserData.company_name ?? "",
-				tux_number: accountUserData.tux_number ?? "",
-				logo: accountUserData.logo ?? "",
-				legal_address: accountUserData.legal_address ?? "",
-				url: accountUserData.url ?? "",
-				description: useDivideIntoInputText(accountUserData.description) ?? "",
-				user: {
-					email: accountUserData.user.email ?? "",
-					phone: accountUserData.user.phone ?? "",
-				},
-			});
+		 if (accountUserData) {
+				setFormData({
+					company_name: accountUserData.company_name ?? "",
+					tux_number: accountUserData.tux_number ?? "",
+					logo: accountUserData.logo ?? "",
+					legal_address: accountUserData.legal_address ?? "",
+					url: accountUserData.url ?? "",
+					description: useDivideIntoInputText(accountUserData.description) ?? "",
+					user: {
+						email: accountUserData.user.email ?? "",
+						phone: accountUserData.user.phone ?? "",
+					},
+				});
 		}
-	}, [accountUserData, formData.user.email]);
+	}, [accountUserData]);
 
 	const phoneErrorToShow = serverErrors.phone || (showErrors ? errors.phone : "");
 
@@ -161,7 +160,7 @@ const AboutCompany = () => {
 		});
 	};
 
-	const validateForm = () => {
+	const isValidForm = () => {
 		const normalizedData = normalizeFormText(formData);
 		const newErrors = {
 			company_name: !normalizedData.company_name
@@ -231,16 +230,22 @@ const AboutCompany = () => {
 
 		setErrors(newErrors);
 
-		return Object.values(newErrors).some((error) => error !== "");
+		return Object.values(newErrors).every((error) => error === "");
 	};
 
 	const handleFormSubmit = async (e) => {
 		e.preventDefault();
 		setShowErrors(true);
-		if (!validateForm()) {
+		if (isValidForm()) {
 			setIsSaving(true);
 			const normalizedData = normalizeFormText(formData);
 			const normalizedTel = normalizeTelForSubmit(normalizedData.user.phone);
+			dispatch(
+					updateAccountUser({
+						user: "employer",
+						data: normalizedData,
+					})
+				);
 			try {
 				await dispatch(
 					patchEmployerData({
@@ -260,12 +265,6 @@ const AboutCompany = () => {
 						logo: normalizedData.logo,
 					})
 				).unwrap();
-				dispatch(
-					updateAccountUser({
-						user: "employer",
-						data: normalizedData,
-					})
-				);
 				setShowNotification(true);
 			}
 			catch (error) {

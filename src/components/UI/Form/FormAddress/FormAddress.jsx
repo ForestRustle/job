@@ -32,6 +32,11 @@ function FormAddress({
     setIsOpen(false);
     // проблема с стрелкой - не вовращается пока выбран input
   };
+
+  useEffect(() => {
+    setSelectedAddress(selectedInfo || '');
+  }, [selectedInfo]);
+
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (

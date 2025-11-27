@@ -40,7 +40,6 @@ import sortReducer from "./sortSlice";
 import uiSlice from "./uiSlice";
 
 
-
 export const store = configureStore({
   reducer: {
     mode: modeSlice,

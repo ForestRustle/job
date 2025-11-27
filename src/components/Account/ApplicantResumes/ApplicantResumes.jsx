@@ -33,13 +33,13 @@ const ApplicantResumes = () => {
     );
   }
 
-  if (adaptedResumes.length === 0) {
-    return (
-      <div className={styles.container}>
-        <p className={styles.emptyMessage}>У вас пока нет резюме</p>
-      </div>
-    );
-  }
+  // if (adaptedResumes.length === 0) {
+  //   return (
+  //     <div className={styles.container}>
+  //       <p className={styles.emptyMessage}>У вас пока нет резюме</p>
+  //     </div>
+  //   );
+  // }
 
   return (
     <div className={styles.container}>
@@ -51,8 +51,7 @@ const ApplicantResumes = () => {
           />
         ))}
 
-{/* TODO: Код видимости для соискателяне удалять. Раскомментировать после добавления функционала добавления резюме для соискателя. */}
-        {/* <AddCardBlock /> */}
+        {myResumes.length === 0 && <AddCardBlock />}
       </div>
     </div>
   );
