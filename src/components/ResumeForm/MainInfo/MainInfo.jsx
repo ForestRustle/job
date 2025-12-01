@@ -103,8 +103,22 @@ const MainInfo = () => {
   });
 
   // забираем файл аватара
-  const handleAvatarChange = (imageData) => {
+  const handleAvatarChange = async (imageData) => {
     if (imageData === null) {
+        try {
+          await dispatch(
+            patchResume({
+              id_resume: formData.id,
+              data: { photo: null },
+              photo: null,
+            })
+          );
+      
+          await dispatch(updateResumeKey({ key: 'photo', data: null }));
+        } catch (error) {
+          console.error('Ошибка при удалении фото:', error);
+        }
+      
       setFormData((prevFormData) => ({
         ...prevFormData,
         photoFile: null,
@@ -618,9 +632,22 @@ const MainInfo = () => {
   };
 
 
-  const handleBack = (e) => {
+  const handleBack = async (e) => {
     if (e && e.preventDefault) {
       e.preventDefault();
+    }
+
+    if (formData.id && formData.photoFile) {
+      try {
+        await dispatch(
+          patchResume({
+            id_resume: formData.id,
+            photo: formData.photoFile,
+          })
+        );
+      } catch (error) {
+        console.error('Ошибка при сохранении фото:', error);
+      }
     }
 
     const normalizedTel = normalizeTelForSubmit(formData.phone);
