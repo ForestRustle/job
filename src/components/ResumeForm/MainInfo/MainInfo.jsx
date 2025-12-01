@@ -52,16 +52,14 @@ const MainInfo = () => {
   });
 
 
-  // стор для записывания полученных со страницы данных
-  // const resumeStoreData = useSelector((state) => state.resume);
   const resumeStoreData = useSelector((state) => state.resume.resume);
   const accountUserData = useSelector((state) => state.accountUser.applicant);
 
-  // состояние для отображения данных на странице и записи
   const [formData, setFormData] = useState({
     id: resumeStoreData.id || null,
 
-    photo: resumeStoreData.photo || null,
+    photoFile: null,
+    photoPreview: resumeStoreData.photo || null,
     first_name: accountUserData.first_name || null,
     last_name: accountUserData.last_name || null,
     sex: resumeStoreData.sex || null,
@@ -77,7 +75,8 @@ const MainInfo = () => {
     if (initialized) return;
     setFormData({
       id: resumeStoreData.id || null,
-      photo: resumeStoreData.photo || null,
+      photoFile: null, // File объект для отправки
+      photoPreview: resumeStoreData.photo || null, // URL для превью
       first_name: accountUserData.first_name || null,
       last_name: accountUserData.last_name || null,
       sex: resumeStoreData.sex || null,
@@ -105,10 +104,19 @@ const MainInfo = () => {
 
   // забираем файл аватара
   const handleAvatarChange = (imageData) => {
-    setFormData((prevFormData) => ({
-      ...prevFormData,
-      photo: imageData,
-    }));
+    if (imageData === null) {
+      setFormData((prevFormData) => ({
+        ...prevFormData,
+        photoFile: null,
+        photoPreview: null,
+      }));
+    } else {
+      setFormData((prevFormData) => ({
+        ...prevFormData,
+        photoFile: imageData.file,     
+        photoPreview: imageData.preview,
+      }));
+    }
   };
 
   // Забираем состояние FormInput и записываем в состояние FormData
@@ -552,7 +560,7 @@ const MainInfo = () => {
         await dispatch(updateResumeKey({ key: 'last_name', data: formData.last_name }));
         await dispatch(updateResumeKey({ key: 'phone', data: normalizedTel }));
         await dispatch(updateResumeKey({ key: 'email', data: formData.email }));
-        await dispatch(updateResumeKey({ key: 'photo', data: formData.photo }));
+        await dispatch(updateResumeKey({ key: 'photo', data: formData.photoPreview }));
         await dispatch(updateResumeKey({ key: 'sex', data: formData.sex }));
         await dispatch(updateResumeKey({ key: 'birth_date', data: formData.birth_date }));
         await dispatch(updateResumeKey({ key: 'only_year', data: formData.only_year }));
@@ -567,11 +575,14 @@ const MainInfo = () => {
             patchResume({
               id_resume: formData.id,
               data: fetchResumeData,
-              photo: formData.photo,
+              photo: formData.photoFile, 
             })
           );
         } else {
-          res = await dispatch(postResume({ data: fetchResumeData, photo: formData.photo }));
+          res = await dispatch(postResume({ 
+            data: fetchResumeData, 
+            photo: formData.photoFile
+          }));
         }
         if (res?.error) {
           setRequestError(true);
@@ -622,7 +633,7 @@ const MainInfo = () => {
     dispatch(updateResumeKey({ key: 'last_name', data: formData.last_name }));
     dispatch(updateResumeKey({ key: 'phone', data: normalizedTel }));
     dispatch(updateResumeKey({ key: 'email', data: formData.email }));
-    dispatch(updateResumeKey({ key: 'photo', data: formData.photo }));
+    dispatch(updateResumeKey({ key: 'photo', data: formData.photoPreview }));
     dispatch(updateResumeKey({ key: 'sex', data: formData.sex }));
     dispatch(updateResumeKey({ key: 'birth_date', data: formData.birth_date }));
     dispatch(updateResumeKey({ key: 'only_year', data: formData.only_year }));
@@ -651,7 +662,7 @@ const MainInfo = () => {
             nameFile="ResumePhoto"
             accept=".jpg, .jpeg, .png, .bmp"
             onImageChange={handleAvatarChange}
-            storeImage={formData.photo}
+            storeImage={formData.photoPreview}
           />
         </div>
         <div className={styles.formbox}>
