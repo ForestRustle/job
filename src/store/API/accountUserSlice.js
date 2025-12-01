@@ -173,6 +173,7 @@ export const patchEmployerData = createAsyncThunk(
 						tux_number: data.tux_number,
 						legal_address: data.legal_address,
 						url: data.url,
+						logo: logo,
 						description: data.description,
 						user: {
 							email: data.user.email,
@@ -210,13 +211,11 @@ export const patchEmployerData = createAsyncThunk(
 				return thunkAPI.rejectWithValue(errorObject);
 			}
 
-			let employerData = await jsonResponse.json();
-			console.log("Data updated:", employerData);
+		let employerData = await jsonResponse.json();
+		console.log("Data updated:", employerData);
 
-			// Second request with logo if provided
-			if (typeof logo !== 'string' && logo !== null) {
-				const logoFormData = new FormData();
-				logoFormData.append("logo", logo);
+		if (logo && logo instanceof File) {
+			const logoFormData = new FormData();
 
 				const logoResponse = await fetch(`${BASE_URL}${API_ROUTES.USER.EMPLOYER_BY_ID(user_id)}`, {
 					method: "PATCH",
