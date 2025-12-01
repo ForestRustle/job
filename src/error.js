@@ -24,6 +24,8 @@ export const errorUserAge = `Вам меньше 16 лет`;
 // !по спецификации
 // export const errorUserAge = `Минимальный возраст для регистрации 16 лет`;
 
+export const errorBirthYear = `Введите коректный год рождения`;
+
 //нет в спец-ции
 export const errorChoice = `Значение не выбрано`;
 export const errorUrlFormat = `Введите ссылку в формате URL`;

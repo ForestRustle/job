@@ -18,6 +18,7 @@ import {
   regexPhone,
 } from '@/regex';
 import {
+  errorBirthYear,
   errorChoice,
   errorEmailFormat,
   errorEmpty,
@@ -393,7 +394,16 @@ const MainInfo = () => {
         id: 'errorDate',
         text: errorEmpty,
       });
-    } else {
+    } if (Number(storeDate.dateObject.year) < 1900) {
+        setErrorDate((prevDate) => ({
+          ...prevDate,
+          year: 'errorYear',
+        }));
+        newErrors.push({
+          id: 'date',
+          text: errorBirthYear,
+        });
+      } else {
       setErrorDate((prevDate) => ({
         ...prevDate,
         day: '',

@@ -99,12 +99,6 @@ function FormDate({ label, className, onChange, errorDate }) {
       value = value.slice(0, 4);
       const currentYear = new Date().getFullYear();
       if (
-        value.length === 4 &&
-        (parseInt(value) > currentYear - 16 || parseInt(value) < 1900)
-      ) {
-        value = '';
-      }
-      if (
         localDate.day !== null &&
         localDate.day.length === 1 &&
         parseInt(localDate.day) > 0
