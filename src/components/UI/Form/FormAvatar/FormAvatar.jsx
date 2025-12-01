@@ -13,21 +13,6 @@ const FormAvatar = ({
   const [imageUrl, setImageUrl] = useState(storeImage || null);
   const [imageError, setImageError] = useState(false);
 
-  // const handleImageUpload = (e) => {
-  //   const file = e.target.files[0];
-
-  //   const reader = new FileReader();
-
-  //   reader.onload = function (event) {
-  //     const result = event.target.result;
-  //     document.getElementById('uploadedImage').setAttribute('src', result);
-  //     setImageUrl(result);
-  //     onImageChange(file);
-  //   };
-
-  //   reader.readAsDataURL(file);
-  // };
-
   const handleImageUpload = (e) => {
     const file = e.target.files[0];
 
@@ -37,7 +22,7 @@ const FormAvatar = ({
       const base64Image = reader.result;
       setImageUrl(base64Image);
 
-      onImageChange(base64Image);
+      onImageChange( {file, preview: base64Image});
     };
 
     reader.readAsDataURL(file);
