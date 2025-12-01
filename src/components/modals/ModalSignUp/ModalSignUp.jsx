@@ -74,7 +74,6 @@ const ModalSignUp = ({ open }) => {
 		({ autorizationAndRegistration }) =>
 			autorizationAndRegistration.responseErrors
 	);
-	const isLoading = useSelector(state => state.autorizationAndRegistration.isLoading)
 
 	// ошибки пароля
 	const [passwordErrors, setPasswordErrors] = useState([]);
@@ -179,15 +178,6 @@ const ModalSignUp = ({ open }) => {
 		}
 	}, [showedPage.step1, showedPage.step2]);
 
-	// отслеживает почту для верификационного кода
-	useEffect(() => {
-		if (showedPage.step2 && storeData.verify.email)
-			setFormData((prevFormData) => ({
-				...prevFormData,
-				email: storeData.verify.email,
-			}));
-	}, [storeData.verify.email, showedPage.step2]);
-
 	// отслеживает ввод 4-хзначного верификационного кода
 	useEffect(() => {
 		if (formData.otp && formData.otp.length === 4) {
@@ -199,6 +189,7 @@ const ModalSignUp = ({ open }) => {
 			);
 		}
 	}, [formData]);
+
 	const [sentFields, setSentFields] = useState({
 		tux_number: false,
 		email: false,
@@ -581,10 +572,17 @@ const ModalSignUp = ({ open }) => {
 
 		setErrorOtp(false);
 
-		setFormData((prevFormData) => ({
-			...prevFormData,
-			[name]: value,
-		}));
+		setFormData((prevFormData) => {
+			const updatedData = {
+				...prevFormData,
+				[name]: value,
+			};
+			// Сохраняем обновлённые данные в sessionStorage, если находимся на шаге 1
+			if (showedPage.step1) {
+				sessionStorage.setItem("signupData", JSON.stringify(updatedData));
+			}
+			return updatedData;
+		});
 	};
 
 	// npm i punycode
@@ -1218,21 +1216,28 @@ const ModalSignUp = ({ open }) => {
 											step2: false,
 										}));
 
-										if (showedPage.applicant) {
-											setFormData({
-												email: storeData.applicant.email || null,
-												first_name: storeData.applicant.first_name || null,
-												last_name: storeData.applicant.last_name || null,
-												password: storeData.applicant.password || null,
-											});
-										}
-										if (showedPage.employer) {
-											setFormData({
-												email: storeData.employer.email || null,
-												company_name: storeData.employer.company_name || null,
-												tux_number: storeData.employer.tux_number || null,
-												password: storeData.employer.password || null,
-											});
+										// Восстанавливаем данные из sessionStorage (актуальные введённые данные)
+										const savedData = sessionStorage.getItem("signupData");
+										if (savedData) {
+											setFormData(JSON.parse(savedData));
+										} else {
+											// Если нет данных в sessionStorage, берём из storeData
+											if (showedPage.applicant) {
+												setFormData({
+													email: storeData.applicant.email || null,
+													first_name: storeData.applicant.first_name || null,
+													last_name: storeData.applicant.last_name || null,
+													password: storeData.applicant.password || null,
+												});
+											}
+											if (showedPage.employer) {
+												setFormData({
+													email: storeData.employer.email || null,
+													company_name: storeData.employer.company_name || null,
+													tux_number: storeData.employer.tux_number || null,
+													password: storeData.employer.password || null,
+												});
+											}
 										}
 									}}
 								>
@@ -1288,15 +1293,22 @@ const ModalSignUp = ({ open }) => {
 									>
 										{sendMoreTime}
 									</button>
-									<button
-										className={`${styles.link} ${styles.underline}`}
-										onClick={(e) => {
-											e.preventDefault();
-											setShowedPage((prev) => ({
-												...prev,
-												step1: true,
-												step2: false,
-											}));
+								<button
+									className={`${styles.link} ${styles.underline}`}
+									onClick={(e) => {
+										e.preventDefault();
+										setShowedPage((prev) => ({
+											...prev,
+											step1: true,
+											step2: false,
+										}));
+
+										// Восстанавливаем данные из sessionStorage (актуальные введённые данные)
+										const savedData = sessionStorage.getItem("signupData");
+										if (savedData) {
+											setFormData(JSON.parse(savedData));
+										} else {
+											// Если нет данных в sessionStorage, берём из storeData
 											if (showedPage.applicant) {
 												setFormData({
 													email: storeData.applicant.email || null,
@@ -1313,7 +1325,8 @@ const ModalSignUp = ({ open }) => {
 													password: storeData.employer.password || null,
 												});
 											}
-										}}
+										}
+									}}
 									>
 										Ввести другой адрес
 									</button>

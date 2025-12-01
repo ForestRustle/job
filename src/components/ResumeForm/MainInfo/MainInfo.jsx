@@ -548,6 +548,23 @@ const MainInfo = () => {
     let ok = true;
     if (isValid) {
       try {
+        // Сначала обновляем данные пользователя (имя, фамилия, телефон, email)
+        await dispatch(
+          patchApplicantData({
+            user_id: useUserId('access_token'),
+            data: accountData,
+          })
+        ).unwrap();
+
+        // Обновляем локальный стор с данными пользователя
+        await dispatch(
+          updateAccountUser({
+            user: 'applicant',
+            data: accountData,
+          })
+        );
+
+        // Обновляем Redux стор с данными резюме
         await dispatch(updateResumeKey({ key: 'first_name', data: formData.first_name }));
         await dispatch(updateResumeKey({ key: 'last_name', data: formData.last_name }));
         await dispatch(updateResumeKey({ key: 'phone', data: normalizedTel }));
@@ -561,6 +578,8 @@ const MainInfo = () => {
           key: 'remote_is_available',
           data: formData.remote_is_available,
         }));
+
+        // Только после успешного обновления пользователя создаём/обновляем резюме
         let res;
         if (formData.id !== null) {
           res = await dispatch(
@@ -578,19 +597,6 @@ const MainInfo = () => {
           setIsSubmitting(false);
           return false;
         }
-        await dispatch(
-          patchApplicantData({
-            user_id: useUserId('access_token'),
-            data: accountData,
-          })
-        ).unwrap();
-
-        await dispatch(
-          updateAccountUser({
-            user: 'applicant',
-            data: accountData,
-          })
-        );
       } catch (error) {
         ok = false;
         setErrors(prev => [
