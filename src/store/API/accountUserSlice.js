@@ -172,7 +172,6 @@ export const patchEmployerData = createAsyncThunk(
 						company_name: data.company_name,
 						tux_number: data.tux_number,
 						legal_address: data.legal_address,
-						logo: logo,
 						url: data.url,
 						description: data.description,
 						user: {
