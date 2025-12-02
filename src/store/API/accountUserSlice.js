@@ -216,6 +216,7 @@ export const patchEmployerData = createAsyncThunk(
 
 		if (logo && logo instanceof File) {
 			const logoFormData = new FormData();
+			logoFormData.append("logo", logo);
 
 				const logoResponse = await fetch(`${BASE_URL}${API_ROUTES.USER.EMPLOYER_BY_ID(user_id)}`, {
 					method: "PATCH",

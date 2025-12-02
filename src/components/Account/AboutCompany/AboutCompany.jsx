@@ -249,14 +249,18 @@ const AboutCompany = () => {
 			setIsSaving(true);
 			const normalizedData = normalizeFormText(formData);
 			const normalizedTel = normalizeTelForSubmit(normalizedData.user.phone);
-			dispatch(
-					updateAccountUser({
-						user: "employer",
-						data: normalizedData,
-					})
-				);
+			
 			try {
-				await dispatch(
+				let logoToSend;
+				if (normalizedData.logoFile instanceof File) {
+					logoToSend = normalizedData.logoFile; 
+				} else if (normalizedData.logoFile === null && normalizedData.logoPreview === null) {
+					logoToSend = null; 
+				} else {
+					logoToSend = undefined;
+				}
+				
+				const result = await dispatch(
 					patchEmployerData({
 						user_id: useUserId("access_token"),
 						data: {
@@ -270,9 +274,15 @@ const AboutCompany = () => {
 								phone: normalizedTel,
 							},
 						},
-						logo: normalizedData.logoFile,
+						logo: logoToSend,
 					})
 				).unwrap();
+				dispatch(
+					updateAccountUser({
+						user: "employer",
+						data: result,
+					})
+				);
 				setShowNotification(true);
 			}
 			catch (error) {
