@@ -64,7 +64,8 @@ const AboutCompany = () => {
 	const [formData, setFormData] = useState({
 		company_name: accountUserData.company_name || null,
 		tux_number: accountUserData.tux_number || null,
-		logo: accountUserData.logo || null,
+		logoFile: null,
+		logoPreview: accountUserData.logo || null,
 		legal_address: accountUserData.legal_address || null,
 		url: accountUserData.url || null,
 		description: useDivideIntoInputText(accountUserData.description) || "",
@@ -89,7 +90,8 @@ const AboutCompany = () => {
 				setFormData({
 					company_name: accountUserData.company_name ?? "",
 					tux_number: accountUserData.tux_number ?? "",
-					logo: accountUserData.logo ?? "",
+					logoFile: null,
+					logoPreview: accountUserData.logo ?? "",
 					legal_address: accountUserData.legal_address ?? "",
 					url: accountUserData.url ?? "",
 					description: useDivideIntoInputText(accountUserData.description) ?? "",
@@ -151,13 +153,20 @@ const AboutCompany = () => {
 		});
 	};
 
-	const handleLogoChange = (imageData) => {
-		setFormData((prevData) => {
-			return {
+		const handleLogoChange = (imageData) => {
+		if (imageData === null) {
+			setFormData((prevData) => ({
 				...prevData,
-				logo: imageData,
-			};
-		});
+				logoFile: null,
+				logoPreview: null,
+			}));
+		} else {
+			setFormData((prevData) => ({
+				...prevData,
+				logoFile: imageData.file,
+				logoPreview: imageData.preview,
+			}));
+		}
 	};
 
 	const isValidForm = () => {
@@ -240,20 +249,23 @@ const AboutCompany = () => {
 			setIsSaving(true);
 			const normalizedData = normalizeFormText(formData);
 			const normalizedTel = normalizeTelForSubmit(normalizedData.user.phone);
-			dispatch(
-					updateAccountUser({
-						user: "employer",
-						data: normalizedData,
-					})
-				);
+			
 			try {
-				await dispatch(
+				let logoToSend;
+				if (normalizedData.logoFile instanceof File) {
+					logoToSend = normalizedData.logoFile; 
+				} else if (normalizedData.logoFile === null && normalizedData.logoPreview === null) {
+					logoToSend = null; 
+				} else {
+					logoToSend = undefined;
+				}
+				
+				const result = await dispatch(
 					patchEmployerData({
 						user_id: useUserId("access_token"),
 						data: {
 							company_name: normalizedData.company_name,
 							tux_number: normalizedData.tux_number,
-							logo: normalizedData.logo,
 							legal_address: normalizedData.legal_address,
 							url: normalizedData.url,
 							description: useDivideIntoParagraphs(normalizedData.description.trim()),
@@ -262,9 +274,15 @@ const AboutCompany = () => {
 								phone: normalizedTel,
 							},
 						},
-						logo: normalizedData.logo,
+						logo: logoToSend,
 					})
 				).unwrap();
+				dispatch(
+					updateAccountUser({
+						user: "employer",
+						data: result,
+					})
+				);
 				setShowNotification(true);
 			}
 			catch (error) {
@@ -453,11 +471,11 @@ const AboutCompany = () => {
 						<FormAvatar
 							id='applicantPhoto'
 							nameFile='applicantPhoto'
-							accept='.jpg, .jpeg, .png, .bmp'
-							onImageChange={handleLogoChange}
-							employerAvatar={true}
-							storeImage={formData.logo}
-						/>
+						accept='.jpg, .jpeg, .png, .bmp'
+						onImageChange={handleLogoChange}
+						employerAvatar={true}
+						storeImage={formData.logoPreview}
+					/>
 					</div>
 				</div>
 

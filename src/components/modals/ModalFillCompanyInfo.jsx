@@ -57,7 +57,8 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
 	const [formData, setFormData] = useState({
 		company_name: accountUserData.company_name || "",
 		tux_number: accountUserData.tux_number || "",
-		logo: accountUserData.logo || null,
+		logoFile: null,
+		logoPreview: accountUserData.logo || null,
 		legal_address: accountUserData.legal_address || "",
 		url: accountUserData.url || "",
 		description: accountUserData.description || "",
@@ -72,7 +73,8 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
 			setFormData({
 				company_name: accountUserData.company_name || "",
 				tux_number: accountUserData.tux_number || "",
-				logo: accountUserData.logo || null,
+				logoFile: null,
+				logoPreview: accountUserData.logo || null,
 				legal_address: accountUserData.legal_address || "",
 				url: accountUserData.url || "",
 				description: accountUserData.description || "",
@@ -159,12 +161,19 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
 	};
 
 	const handleLogoChange = (imageData) => {
-		setFormData((prevData) => {
-			return {
+		if (imageData === null) {
+			setFormData((prevData) => ({
 				...prevData,
-				logo: imageData,
-			};
-		});
+				logoFile: null,
+				logoPreview: null,
+			}));
+		} else {
+			setFormData((prevData) => ({
+				...prevData,
+				logoFile: imageData.file,
+				logoPreview: imageData.preview,
+			}));
+		}
 	};
 
 	const validateForm = () => {
@@ -251,18 +260,27 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
 		const normalizedTel = normalizeTelForSubmit(normalizedData.user.phone);
 
 		try {
-			await dispatch(
+			let logoToSend;
+			if (normalizedData.logoFile instanceof File) {
+				logoToSend = normalizedData.logoFile; 
+			} else if (normalizedData.logoFile === null && normalizedData.logoPreview === null) {
+				logoToSend = null; 
+			} else {
+				logoToSend = undefined; 
+			}
+			
+			const result = await dispatch(
 				patchEmployerData({
 					user_id: useUserId("access_token"),
 					data: { ...normalizedData, user: { ...normalizedData.user, phone: normalizedTel } },
-					logo: normalizedData.logo,
+					logo: logoToSend,
 				})
 			).unwrap();
 
 			dispatch(
 				updateAccountUser({
 					user: "employer",
-					data: normalizedData,
+					data: result,
 				})
 			);
 			handleNext();
@@ -293,14 +311,14 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
 					</div>
 					<div className={styles.formContainer}>
 						<div className={styles.logoContainer}>
-							<FormAvatar
-								id='applicantPhoto'
-								nameFile='applicantPhoto'
-								accept='.jpg, .jpeg, .png, .bmp'
-								onImageChange={handleLogoChange}
-								employerAvatar={true}
-								storeImage={formData.logo}
-							/>
+						<FormAvatar
+							id='applicantPhoto'
+							nameFile='applicantPhoto'
+							accept='.jpg, .jpeg, .png, .bmp'
+							onImageChange={handleLogoChange}
+							employerAvatar={true}
+							storeImage={formData.logoPreview}
+						/>
 						</div>
 						<div className={styles.formFields}>
 							<div className={styles.formGroup}>
