@@ -478,7 +478,6 @@ const MainInfo = () => {
         newErrors.push({
           id: 'date',
           text: errorUserAge,
-          // text: 'Вам меньше 16 лет',
         });
         setErrorDate((prevDate) => ({
           ...prevDate,
