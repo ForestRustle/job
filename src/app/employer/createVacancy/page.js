@@ -16,6 +16,8 @@ import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 
 const CreateVacancyPage = () => {
   const dispatch = useDispatch();
+  const publish = useSelector(state => state.vacancies.publish)
+
 
   const openPublish = useSelector((state) => state.form.openPublish);
   const openInfoVacancy = useSelector((state) => state.form.openInfoVacancy);
@@ -64,6 +66,7 @@ const CreateVacancyPage = () => {
         </div>
         <ModalPublishVacancy
           open={openPublish}
+          publish={`${publish  === 0 ? '' : 'publish'}` }
           handleClose={() => {
             dispatch(closePublishModal());
           }}
