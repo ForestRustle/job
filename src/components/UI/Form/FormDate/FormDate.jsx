@@ -98,6 +98,9 @@ function FormDate({ label, className, onChange, errorDate }) {
     } else if (field === 'year') {
       value = value.slice(0, 4);
       const currentYear = new Date().getFullYear();
+      if (parseInt(value) > currentYear) {
+        value = currentYear.toString();
+      }
       if (
         localDate.day !== null &&
         localDate.day.length === 1 &&
