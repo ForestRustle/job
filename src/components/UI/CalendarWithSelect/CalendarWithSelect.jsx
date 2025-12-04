@@ -35,7 +35,8 @@ const CalendarWithSelect = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isOpenYear, setIsOpenYear] = useState(false);
   const dispatch = useDispatch();
-
+  
+  const today = new Date();
   const months = [
     'Январь',
     'Февраль',
@@ -84,6 +85,9 @@ const CalendarWithSelect = () => {
     );
   };
   const handleMonthChange = (month) => {
+    if(currentYear === today.getFullYear() && month > today.getMonth()){
+      month = today.getMonth();
+    }
     setCurrentMonth(month);
     const newDate = new Date(selectedDate);
     newDate.setMonth(month);
@@ -95,6 +99,12 @@ const CalendarWithSelect = () => {
   };
 
   const handleYearChange = (year) => {
+    if(year > today.getFullYear()){
+      year = today.getFullYear();
+    }
+    if(year === today.getFullYear() && currentMonth > today.getMonth()){
+      setCurrentMonth(today.getMonth())
+    }
     setCurrentYear(year);
     const newDate = new Date(selectedDate);
     newDate.setFullYear(year);
@@ -134,7 +144,7 @@ const CalendarWithSelect = () => {
       dispatch(hideCalendar());
     }
   };
-  const renderCalendar = () => {
+  const renderCalendar = () => {    
     const firstDay = new Date(currentYear, currentMonth, 1).getDay() || 7;
     const lastDate = new Date(currentYear, currentMonth + 1, 0).getDate();
     const prevLastDate = new Date(currentYear, currentMonth, 0).getDate();
@@ -144,7 +154,8 @@ const CalendarWithSelect = () => {
       days.push(
         <div className="day day--outside-month" key={`prev-${i}`}>{prevLastDate - i + 1}</div>
       );
-    for (let i = 1; i <= lastDate; i++)
+    for (let i = 1; i <= lastDate; i++){
+        const isFuture = new Date(currentYear, currentMonth, i) > today;
       days.push(
         <div
           className={`day ${
@@ -153,15 +164,16 @@ const CalendarWithSelect = () => {
             currentYear === selectedDate.getFullYear()
               ? 'day__selected'
               : ''
-          }`}
+          } ${isFuture ? 'day__disabled' : ''}`}
           onClick={() => {
-            handleDateClick(new Date(currentYear, currentMonth, i));
+            !isFuture && handleDateClick(new Date(currentYear, currentMonth, i));
           }}
           key={`current-${i}`}
         >
           {i}
         </div>
       );
+    }
     for (let i = 1; days.length < 42; i++)
       days.push(<div key={`next-${i}`} className="day day--outside-month">{i}</div>);
 

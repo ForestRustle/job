@@ -62,68 +62,128 @@ function FormDate({ label, className, onChange, errorDate }) {
     isMobile ? setIsOpen(!isOpen) : dispatch(showCalendar());
   };
 
-  const handleInputChange = (field) => (e) => {
-    onChange();
-    let value = e.target.value.replace(/\D/g, '');
-    if (field === 'day') {
-      value = value.slice(0, 2);
-      if (value === '00' || value == '0') {
-        value = null;
-      }
-      if (parseInt(value) > 31) value = '31';
-      if (
-        localDate.month !== null &&
-        localDate.month.length === 1 &&
-        parseInt(localDate.month) > 0
-      ) {
-        setLocalDate((prevDate) => ({
-          ...prevDate,
-          month: '0' + localDate.month,
-        }));
-      }
-    } else if (field === 'month') {
-      value = value.slice(0, 2);
-      if (parseInt(value) > 12) value = '12';
+  // const handleInputChange = (field) => (e) => {
+  //   onChange();
+  //   let value = e.target.value.replace(/\D/g, '');
+  //   const today = new Date();
+  //   const currentYear = today.getFullYear();
+  //   const currentMonth = today.getMonth() + 1;
+  //   const currentDay = today.getDate();
 
-      if (
-        localDate.day !== null &&
-        localDate.day.length === 1 &&
-        parseInt(localDate.day) > 0
-      ) {
-        setLocalDate((prevDate) => ({
-          ...prevDate,
-          day: '0' + localDate.day,
-        }));
-      }
-    } else if (field === 'year') {
-      value = value.slice(0, 4);
-      const currentYear = new Date().getFullYear();
-      if (parseInt(value) > currentYear) {
-        value = currentYear.toString();
-      }
-      if (
-        localDate.day !== null &&
-        localDate.day.length === 1 &&
-        parseInt(localDate.day) > 0
-      ) {
-        setLocalDate((prevDate) => ({
-          ...prevDate,
-          day: '0' + localDate.day,
-        }));
-      }
-      if (
-        localDate.month !== null &&
-        localDate.month.length === 1 &&
-        parseInt(localDate.month) > 0
-      ) {
-        setLocalDate((prevDate) => ({
-          ...prevDate,
-          month: '0' + localDate.month,
-        }));
-      }
-    }
-    setLocalDate((prevDate) => ({ ...prevDate, [field]: value }));
-  };
+  //   let day = parseInt(localDate.day)
+  //   let month = parseInt(localDate.month);
+  //   let year = parseInt(localDate.year);
+
+  //   if (field === 'day') {
+  //     value = value.slice(0, 2);
+  //     if (value === '00' || value == '0') {
+  //       value = null;
+  //     }
+  //     if (parseInt(value) > 31) value = '31';
+  //     if( year === currentYear && month === currentMonth && parseInt(value) > currentDay){
+  //        value = currentDay.toString();
+  //     }
+  //     if (
+  //       localDate.month !== null &&
+  //       localDate.month.length === 1 &&
+  //       parseInt(localDate.month) > 0
+  //     ) {
+  //       setLocalDate((prevDate) => ({
+  //         ...prevDate,
+  //         month: '0' + localDate.month,
+  //       }));
+  //     }
+  //   } else if (field === 'month') {
+  //     value = value.slice(0, 2);
+  //     if (parseInt(value) > 12) value = '12';
+  //     if( year === currentYear && parseInt(value) > currentMonth){
+  //        value = currentMonth.toString();
+  //     }  
+  //     if (
+  //       localDate.day !== null &&
+  //       localDate.day.length === 1 &&
+  //       parseInt(localDate.day) > 0
+  //     ) {
+  //       setLocalDate((prevDate) => ({
+  //         ...prevDate,
+  //         day: '0' + localDate.day,
+  //       }));
+  //     }
+  //   } else if (field === 'year') {
+  //     value = value.slice(0, 4);
+      
+  //     if (parseInt(value) > currentYear) {
+  //       value = currentYear.toString();
+  //     }
+  //     if (
+  //       localDate.day !== null &&
+  //       localDate.day.length === 1 &&
+  //       parseInt(localDate.day) > 0
+  //     ) {
+  //       setLocalDate((prevDate) => ({
+  //         ...prevDate,
+  //         day: '0' + localDate.day,
+  //       }));
+  //     }
+  //     if (
+  //       localDate.month !== null &&
+  //       localDate.month.length === 1 &&
+  //       parseInt(localDate.month) > 0
+  //     ) {
+  //       setLocalDate((prevDate) => ({
+  //         ...prevDate,
+  //         month: '0' + localDate.month,
+  //       }));
+  //     }
+  //   }
+  //   setLocalDate((prevDate) => ({ ...prevDate, [field]: value }));
+  // };
+
+  // onBlur={() => {
+  //           setLocalDate(prev => ({
+  //             ...prev,
+  //             day: prev.day ? prev.day.padStart(2, '0') : ''
+  //           }))}}
+
+  const handleInputChange = (field) => (e) => { 
+    onChange(); 
+    let value = e.target.value.replace(/\D/g, ''); 
+    const today = new Date(); 
+    const currentYear = today.getFullYear(); 
+    const currentMonth = today.getMonth() + 1; 
+    const currentDay = today.getDate(); 
+    let day = parseInt(localDate.day) || 0; 
+    let month = parseInt(localDate.month) || 0; 
+    let year = parseInt(localDate.year) || 0; 
+    if (field === 'day') { 
+      value = value.slice(0, 2); 
+      if (value === '00' || value == '0') { 
+          value = '01'; 
+      } 
+      if (parseInt(value) > 31) value = '31'; 
+      day = parseInt(value) || 0; 
+    } else if (field === 'month') { 
+      value = value.slice(0, 2); 
+       if (value === '00' || value == '0') { 
+          value = '01'; 
+      } 
+      if (parseInt(value) > 12) value = '12'; 
+      if (year === currentYear && parseInt(value)> currentMonth){ 
+        value = currentMonth.toString(); 
+      } 
+        month = parseInt(value) || 0; 
+      } else if (field === 'year') { 
+        value = value.slice(0, 4); 
+        if (parseInt(value) > currentYear) { 
+          value = currentYear.toString(); 
+        } 
+        year = parseInt(value) || 0; 
+      } 
+      if (year === currentYear && month === currentMonth && day > currentDay){ 
+        day = currentDay; 
+      } 
+      setLocalDate({ day: day.toString(), month: month.toString(), year: year.toString(), }); 
+    };
 
   useEffect(() => {
     dispatch(setDay(localDate.day));
