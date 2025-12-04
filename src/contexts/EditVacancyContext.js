@@ -1,5 +1,5 @@
 'use client';
-import { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useMemo } from 'react';
 import { useGeneralInfo } from '@/hooks/useGeneralInfo';
 import { useVacancyInfo } from '@/hooks/useVacancyInfo';
 import { useAdditional } from '@/hooks/useAdditional';
@@ -13,12 +13,12 @@ export const EditVacancyProvider = ({ children }) => {
   const generalInfo = useGeneralInfo();
   const vacancyInfo = useVacancyInfo();
   const additionalInfo = useAdditional();
-  
-  const contextValue = {
+
+  const contextValue = useMemo(() => ({
     generalInfo,
     vacancyInfo,
     additionalInfo,
-  };
+  }), [generalInfo, vacancyInfo, additionalInfo]);
 
   return (
     <EditVacancyContext.Provider value={contextValue}>
