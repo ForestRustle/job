@@ -1,25 +1,25 @@
 "use client";
 
 import React, {useRef, useState} from "react";
-import {useDispatch, useSelector} from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import styles from "./Card.module.scss";
-import {dateFormat} from "@/helpers/dateCreationFormated";
-import {deleteVacancy, getVacancyForEmployer, setPublish, setSelectedVacancyStore,} from "@/store/API/vacanciesSlice";
-import {linkHrefAccountResumes, linkHrefAccountVacancy, linkHrefCreateResume, linkHrefEditVacancy} from "@/Links";
+import { dateFormat } from "@/helpers/dateCreationFormated";
+import { deleteVacancy, getVacancyForEmployer, setPublish, setSelectedVacancyStore } from "@/store/API/vacanciesSlice";
+import { linkHrefAccountResumes, linkHrefAccountVacancy, linkHrefCreateResume, linkHrefEditVacancy } from "@/Links";
 import Link from "next/link";
-import {formatNumWithSpaces} from "@/helpers/formatNumberInput";
-import {setIsPatch} from "@/store/CompanyVacanciesSlice";
-import {usePathname, useRouter} from 'next/navigation';
-import {setFirstPageForm} from "@/store/pageSlice";
-import {setStep} from "@/store/progressSlice";
-import {removeFormState} from "@/utils/formStateStorage";
-import {openWarningModal} from "@/store/formSlice";
-import {setAsideVisible} from "@/store/uiSlice";
+import { formatNumWithSpaces } from "@/helpers/formatNumberInput";
+import { setIsPatch } from "@/store/CompanyVacanciesSlice";
+import { usePathname, useRouter } from 'next/navigation';
+import { setFirstPageForm } from "@/store/pageSlice";
+import { setStep } from "@/store/progressSlice";
+import { removeFormState } from "@/utils/formStateStorage";
+import { openWarningModal } from "@/store/formSlice";
+import { setAsideVisible } from "@/store/uiSlice";
 import useResponsiveLayout from "@/hooks/useResponsiveLayout";
-import {getResumeDetailById} from "@/store/API/resumeSlice";
-import {useUserRole} from "@/hooks/useUserRole";
+import { getResumeDetailById } from "@/store/API/resumeSlice";
+import { useUserRole } from "@/hooks/useUserRole";
 import DevelopmentNotification from "@/components/UI/DevelopmentNotification/DevelopmentNotification";
-import {salaryByAgreement} from "@/constants/textConstants";
+import { salaryByAgreement } from "@/constants/textConstants";
 
 
 const Card = ({item, isSelected = false }) => {
