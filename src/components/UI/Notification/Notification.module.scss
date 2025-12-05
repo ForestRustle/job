@@ -11,6 +11,7 @@
   box-shadow: -1px 1px 20px 0px $borderBlur;
   background-color: $colorItem;
   @include _screenMobile {
+    padding: 8px 80px 8px 20px;
     max-height: 56px;
     border-radius: 0px;
     border-top-left-radius: 10px;
@@ -28,11 +29,11 @@
     }
   }
   .text {
-    @include font(20px, $colorText, 500);
+    @include font(20px, $colorTextSuccess, 500);
     line-height: 24px;
     @include _screenMobile {
       line-height: 16.8px;
-      @include font(14px, $colorText, 500);
+      @include font(14px, $colorTextSuccess, 500);
     }
   }
   .textBtn {
