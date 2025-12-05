@@ -4,6 +4,7 @@ import React, {useRef, useState} from "react";
 import { useDispatch, useSelector } from "react-redux";
 import styles from "./Card.module.scss";
 import { dateFormat } from "@/helpers/dateCreationFormated";
+import { getDayString } from "@/helpers/ageAndMonthCalculaiter";
 import { deleteVacancy, getVacancyForEmployer, setPublish, setSelectedVacancyStore } from "@/store/API/vacanciesSlice";
 import { linkHrefAccountResumes, linkHrefAccountVacancy, linkHrefCreateResume, linkHrefEditVacancy } from "@/Links";
 import Link from "next/link";
@@ -43,7 +44,10 @@ const Card = ({item, isSelected = false }) => {
       // return  "25 просмотров  3 приглашения"
       return ''
     }
-    if (item.is_active === true) return `Осталось ${leftDays(dateCreate)} дней`;
+    if (item.is_active === true) {
+      const days = leftDays(dateCreate);
+      return `Осталось ${days} ${getDayString(days)}`;
+    }
     if (item.is_archieved === true) return "Вакансия в архиве";
     if (item.is_moderated === true) return "вакансия на модерации";
   };
@@ -334,7 +338,10 @@ const Card = ({item, isSelected = false }) => {
                     : `${styles.card__options__days} ${styles.card__options__archive}`
                 }
               >         
-                { isArchieved ?<span>до удаления: {leftDays(item.archived_at ?? item.created_at)} дней</span> : statusDate(item)}
+                { isArchieved ? (() => {
+                    const days = leftDays(item.archived_at ?? item.created_at);
+                    return <span>до удаления: {days} {getDayString(days)}</span>;
+                  })() : statusDate(item)}
               </p>
             </div>
           </div>
