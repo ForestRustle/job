@@ -148,8 +148,8 @@
 
 .notification {
   z-index: 20;
-  position: absolute;
-  top: 125px;
+  position: fixed;
+  top: 126px;
   right: 0;
   @include _screenMobile {
     top: 24px;

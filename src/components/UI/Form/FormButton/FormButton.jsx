@@ -1,9 +1,12 @@
-import { turnPageBack, turnPageNext } from '@/store/pageSlice';
-import { nextStep, prevStep } from '@/store/progressSlice';
-import { useDispatch, useSelector } from 'react-redux';
+import {turnPageBack, turnPageNext} from '@/store/pageSlice';
+import {nextStep, prevStep} from '@/store/progressSlice';
+import {useDispatch, useSelector} from 'react-redux';
 import styles from './FormButton.module.scss';
-import { usePathname } from 'next/navigation';
-import { isVacancyEditMode, isVacancyCreateRoute } from '@/constants/routes';
+import {usePathname} from 'next/navigation';
+import {isVacancyCreateRoute, isVacancyEditMode} from '@/constants/routes';
+import {patchVacancy} from "@/store/API/vacanciesSlice";
+import ModalPublishVacancy from "@/components/modals/ModalPublish/ModalPublishVacancy";
+import {useState} from "react";
 
 
 const FormButton = ({ themeBack, onClickNext, onClickBack, onSaveToArchive }) => {
@@ -12,6 +15,8 @@ const FormButton = ({ themeBack, onClickNext, onClickBack, onSaveToArchive }) =>
   const { currentStep, totalSteps } = useSelector((state) => state.progress);
   const isEditVacancyMode = isVacancyEditMode(pathname);
   const isCreateVacancyMode = isVacancyCreateRoute(pathname);
+  const vacancy = useSelector(state=>state.vacancies)
+  const [pub, setPub] = useState(null)
 
   // Меняем значение последнего шага в зависивости от страницы
   const lastStep = isEditVacancyMode || isCreateVacancyMode ? totalSteps - 4 : totalSteps - 1;
@@ -33,8 +38,15 @@ const FormButton = ({ themeBack, onClickNext, onClickBack, onSaveToArchive }) =>
   };
    
   const handlePublish = async () => {
-    if(onClickNext && typeof onClickNext === 'function') {
-      await onClickNext();
+    if(vacancy.vacancy.id){
+      let {id, ...data} = vacancy.vacancy
+      data = {publish: 1, ...data}
+      dispatch(patchVacancy({id,data}))
+      setPub('publish')
+    }else{
+      if(onClickNext && typeof onClickNext === 'function') {
+        await onClickNext();
+      }
     }
   };
 
@@ -88,6 +100,8 @@ const FormButton = ({ themeBack, onClickNext, onClickBack, onSaveToArchive }) =>
           Назад
         </button>
       </div>
+
+      {pub === 'publish' && <ModalPublishVacancy publish={'publish'} open={true}/>}
      
     </>
   );

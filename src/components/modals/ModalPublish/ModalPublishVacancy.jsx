@@ -1,21 +1,19 @@
 'use client';
-import { useEffect } from 'react';
+import {useEffect} from 'react';
 import styles from './ModalPublish.module.scss';
 import { linkHrefEmployerAccount, linkHrefResumes } from '@/Links';
 import Link from 'next/link';
 import { setPage } from '@/store/pageSliceAccount';
 import { useDispatch } from 'react-redux';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
-import { isVacancyEditMode } from '@/constants/routes';
 import { usePathname } from 'next/navigation';
-import { useSelector } from 'react-redux';
 
-const ModalPublishVacancy = ({ open, handleClose}) => {
+const ModalPublishVacancy = ({ open, handleClose, publish}) => {
   const dispatch = useDispatch();
   const { isMobile } = useResponsiveLayout();
-  const pathname = usePathname();
-  const isEditMode = isVacancyEditMode(pathname);
-  const publish = useSelector((state) => state.vacancies.publish);
+
+
+
   useEffect(() => {
     if (open && !isMobile) {
       document.body.style.overflow = 'hidden';
@@ -27,11 +25,13 @@ const ModalPublishVacancy = ({ open, handleClose}) => {
       document.body.style.width = '';
     }
 
+
     return () => {
       document.body.style.overflow = 'auto';
       document.body.style.position = '';
       document.body.style.width = '';
     };
+
   }, [open]);
 
   if (!open) return null;
@@ -39,12 +39,13 @@ const ModalPublishVacancy = ({ open, handleClose}) => {
   return (
     <div className={styles.modalOverlay} onClick={handleClose}>
       <div className={styles.modalDialog} onClick={(e) => e.stopPropagation()}>
+
         <h2 id="alert-dialog-title" className={styles.modalDialogTitle}>
-          {publish === 0 ? 'Вакансия сохранена в архив' : isEditMode ? 'Вакансия изменена' : 'Вакансия создана'}
+          {publish==='publish' ? 'Вакансия опубликованна' : 'Вакансия сохранена в архив'}
         </h2>
         <div className={styles.modalDialogContent}>
           <p id="alert-dialog-description" className={styles.modalDialogText}>
-           {publish === 1 &&  'После модерации Вам придёт уведомление'}
+           {publish === 'publish' &&  'После модерации Вам придёт уведомление'}
           </p>
         </div>
         <div className={styles.modalDialogActions}>
