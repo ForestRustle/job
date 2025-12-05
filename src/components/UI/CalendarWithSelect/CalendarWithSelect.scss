@@ -262,3 +262,8 @@
     border-radius: 14px;
   }
 }
+
+.day__disabled {
+  color: $colorTextUnactive;
+  pointer-events: none;
+}
