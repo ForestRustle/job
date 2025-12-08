@@ -69,31 +69,31 @@ const Card = ({item, isSelected = false }) => {
 
 
   const years = () => {
-    if (item.experience_to == 1) return "год";
+    if (item.experience_to === 1) return "год";
     if (item.experience_to <= 4) return "года";
     if (item.experience_to >= 5) return "лет";
     if (isApplicant) {
-      if (item.exp_total.years == 1) return "год";
+      if (item.exp_total.years === 1) return "год";
       if (item.exp_total.years <= 4) return "года";
       if (item.exp_total.years >= 5  && item.exp_total.years <= 20) return "лет";
-      if (item.exp_total.years > 20 && item.exp_total.years % 10 == 1) return "год";
+      if (item.exp_total.years > 20 && item.exp_total.years % 10 === 1) return "год";
       if (item.exp_total.years > 20 && item.exp_total.years % 10 <= 4) return "года";
       if (item.exp_total.years > 20 && item.exp_total.years % 10 >= 5) return "лет";
     }
   };
 
-  const months = () => {
-      if (item.exp_total.months == 1) return "месяц";
-      if (item.exp_total.months <= 4) return "месяца";
-      if (item.exp_total.months >= 5) return "месяцев";
-  };
+  // const months = () => {
+  //     if (item.exp_total.months === 1) return "месяц";
+  //     if (item.exp_total.months <= 4) return "месяца";
+  //     if (item.exp_total.months >= 5) return "месяцев";
+  // };
 
 
 
   const handlelink = (id) => {
     if(!isApplicant && id !== selectedVacancy?.id) {
       dispatch(setSelectedVacancyStore(item));
-      dispatch(getVacancyForEmployer(id));
+      // dispatch(getVacancyForEmployer(id));
       localStorage.setItem("selectedVacancyId", id);
     } else if (isApplicant && id !== selectedResume?.id) {
       dispatch(getResumeDetailById(id));
