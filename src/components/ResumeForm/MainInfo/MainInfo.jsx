@@ -7,20 +7,11 @@ import FormRadioButton from '@/components/UI/Form/FormRadioButton/FormRadioButto
 import FormDate from '@/components/UI/Form/FormDate/FormDate';
 import FormAvatar from '@/components/UI/Form/FormAvatar/FormAvatar';
 import { useDispatch, useSelector } from 'react-redux';
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import styles from './MainInfo.module.scss';
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
+import { regexCity, regexEmail, regexNameSurname, regexPhone, regexText } from '@/regex';
 import {
-  regexEmail,
-  regexText,
-  regexNameSurname,
-  regexCity,
-  regexPhone,
-} from '@/regex';
-import {
-  errorBirthDay,
-  errorBirthMonth,
-  errorBirthYear,
   errorChoice,
   errorEmailFormat,
   errorEmpty,
@@ -30,19 +21,10 @@ import {
   errorSymbol,
   errorUserAge,
 } from '@/error';
-import {
-  updateAccountUser,
-  patchApplicantData,
-} from '@/store/API/accountUserSlice';
-import {
-  updateResumeKey,
-  postResume,
-  patchResume,
-  patchResumePhoto,
-  resetResume,
-} from '@/store/API/resumeSlice';
-import { useUserId } from '@/hooks/useUserId';
-import { normalizeTelForSubmit } from '@/helpers/formatNumberInput';
+import {patchApplicantData, updateAccountUser,} from '@/store/API/accountUserSlice';
+import {patchResume, postResume, updateResumeKey,} from '@/store/API/resumeSlice';
+import {useUserId} from '@/hooks/useUserId';
+import {normalizeTelForSubmit} from '@/helpers/formatNumberInput';
 
 const MainInfo = () => {
   const dispatch = useDispatch();
@@ -179,9 +161,9 @@ const MainInfo = () => {
     const value = response.target.value;
     const checkBox = response.target.checked;
     setFormData((prevFormData) => {
-      const currentValues = Array.isArray(prevFormData[name])
-        ? prevFormData[name]
-        : [];
+      // const currentValues = Array.isArray(prevFormData[name])
+      //   ? prevFormData[name]
+      //   : [];
 
       return {
         ...prevFormData,
@@ -200,7 +182,7 @@ const MainInfo = () => {
     });
   };
 
-  const handleDateChange = (date) => {
+  const handleDateChange = () => {
     const updatedErrors = errors.filter(
       (error) => error.id !== 'date' && error.id !== 'errorDate'
     );
@@ -407,85 +389,130 @@ const MainInfo = () => {
     }
 
     //дата
-    if (formData.birth_date === null || formData.birth_date === '') {
-      setErrorDate((prevDate) => ({
-        ...prevDate,
-        day: 'errorDay',
-        month: 'errorMonth',
-        year: 'errorYear',
-      }));
-      newErrors.push({
-        id: 'errorDate',
-        text: errorEmpty,
-      });
-    } if (Number(storeDate.dateObject.year) < 1900 || Number(storeDate.dateObject.year) === 0)  {
-        setErrorDate((prevDate) => ({
-          ...prevDate,
-          year: 'errorYear',
-        }));
-        newErrors.push({
-          id: 'date',
-          text: errorBirthYear,
-        });
-      } if (Number(storeDate.dateObject.day) === 0 ) {
-        setErrorDate((prevDate) => ({
-          ...prevDate,
-          day: 'errorDay',
-        }));
-        newErrors.push({
-          id: 'date',
-          text: errorBirthDay,
-        });
-      } if (Number(storeDate.dateObject.month) === 0 ) {
-        setErrorDate((prevDate) => ({
-          ...prevDate,
-          day: 'errorMonth',
-        }));
-        newErrors.push({
-          id: 'date',
-          text: errorBirthMonth,
-        });
-      } else {
-      setErrorDate((prevDate) => ({
-        ...prevDate,
-        day: '',
-        month: '',
-        year: '',
-      }));
+    // if (formData.birth_date === null || formData.birth_date === '') {
+    //   setErrorDate((prevDate) => ({
+    //     ...prevDate,
+    //     day: 'errorDay',
+    //     month: 'errorMonth',
+    //     year: 'errorYear',
+    //   }));
+    //   newErrors.push({
+    //     id: 'errorDate',
+    //     text: errorEmpty,
+    //   });
+    // }
+
+    const {day, month, year} = storeDate.dateObject
+    const dayNum = parseInt(day, 10);
+    const monthNum = parseInt(month, 10);
+    const yearNum = parseInt(year, 10);
+
+    let isValid = true;
+    let errorField = '';  // Для указания, где ошибка: 'day', 'month' или 'year'
+    let errorText = '';
+    const isLeapYear = (year) => (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
+    if (monthNum < 1 || monthNum > 12) {
+      isValid = false;
+      errorField = 'month';
+      errorText = 'Неверный месяц';  // Или используйте вашу переменную errorEmpty/already exists
+    }else {
+      let maxDays = 31;
+      if ([4, 6, 9, 11].includes(monthNum)) {
+        maxDays = 30;  // Апрель, Июнь, Сентябрь, Ноябрь
+      } else if (monthNum === 2) {
+        maxDays = isLeapYear(yearNum) ? 29 : 28;  // Февраль
+      }
+      if (dayNum < 1 || dayNum > maxDays) {
+        isValid = false;
+        errorField = 'day';
+        errorText = `В ${monthNum === 2 ? 'феврале' : 'этом месяце'} максимально ${maxDays} дней`;
+      }
     }
-    if (storeDate.dateObject.day === null || storeDate.dateObject.day === '') {
-      setErrorDate((prevDate) => ({
-        ...prevDate,
-        day: 'errorDay',
-      }));
-      newErrors.push({
-        id: 'errorDate',
-        text: errorEmpty,
-      });
-    } else {
-      setErrorDate((prevDate) => ({
-        ...prevDate,
-        day: '',
-      }));
+
+
+    if (!yearNum || yearNum < 1900 || yearNum > new Date().getFullYear()) {
+      // Предполагаем разумный диапазон для даты рождения (пример: от 1900 до текущего года)
+      isValid = false;
+      errorField = !isValid ? errorField : 'year';  // Если уже ошибка в дне/месяце, не перезаписываем
+      errorText = !isValid ? errorText : 'Неверный год';
     }
-    if (
-      storeDate.dateObject.month === null ||
-      storeDate.dateObject.month === ''
-    ) {
-      setErrorDate((prevDate) => ({
-        ...prevDate,
-        month: 'errorMonth',
-      }));
-      newErrors.push({
-        id: 'errorDate',
-        text: errorEmpty,
-      });
-    } else {
-      setErrorDate((prevDate) => ({
-        ...prevDate,
-        month: '',
-      }));
-    }
+    setErrorDate((prevDate)=>({...prevDate, [errorField]: `error${errorField.charAt(0).toUpperCase() + errorField.slice(1)}`}))
+    errorText ?  newErrors.push({
+      id: 'date',
+      text: errorText,
+    }) : null;
+
+    // if (Number(year) < 1900 || Number(year) === 0)  {
+    //     setErrorDate((prevDate) => ({
+    //       ...prevDate,
+    //       year: 'errorYear',
+    //     }));
+    //     newErrors.push({
+    //       id: 'date',
+    //       text: errorBirthYear,
+    //     });
+    //   }
+    // if (Number(day) === 0 ) {
+    //     setErrorDate((prevDate) => ({
+    //       ...prevDate,
+    //       day: 'errorDay',
+    //     }));
+    //     newErrors.push({
+    //       id: 'date',
+    //       text: errorBirthDay,
+    //     });
+    //   }
+    // if (Number(storeDate.dateObject.month) === 0 ) {
+    //     setErrorDate((prevDate) => ({
+    //       ...prevDate,
+    //       day: 'errorMonth',
+    //     }));
+    //     newErrors.push({
+    //       id: 'date',
+    //       text: errorBirthMonth,
+    //     });
+    //   }
+    // else {
+    //   setErrorDate((prevDate) => ({
+    //     ...prevDate,
+    //     day: '',
+    //     month: '',
+    //     year: '',
+    //   }));
+    // }
+    // if (storeDate.dateObject.day === null || storeDate.dateObject.day === '') {
+    //   setErrorDate((prevDate) => ({
+    //     ...prevDate,
+    //     day: 'errorDay',
+    //   }));
+    //   newErrors.push({
+    //     id: 'errorDate',
+    //     text: errorEmpty,
+    //   });
+    // } else {
+    //   setErrorDate((prevDate) => ({
+    //     ...prevDate,
+    //     day: '',
+    //   }));
+    // }
+    // if (
+    //   storeDate.dateObject.month === null ||
+    //   storeDate.dateObject.month === ''
+    // ) {
+    //   setErrorDate((prevDate) => ({
+    //     ...prevDate,
+    //     month: 'errorMonth',
+    //   }));
+    //   newErrors.push({
+    //     id: 'errorDate',
+    //     text: errorEmpty,
+    //   });
+    // } else {
+    //   setErrorDate((prevDate) => ({
+    //     ...prevDate,
+    //     month: '',
+    //   }));
+    // }
     if (
       storeDate.dateObject.year === null ||
       storeDate.dateObject.year === ''
@@ -652,7 +679,7 @@ const MainInfo = () => {
           return false;
         }
       } catch (error) {
-        ok = false;
+        // ok = false;
         setErrors(prev => [
           ...prev.filter(e => e.id !== 'phone'),
           { id: 'phone', text: error.user?.phone[0] || error.phone || 'Ошибка сервера' },
@@ -714,6 +741,7 @@ const MainInfo = () => {
     );
     return true;
   };
+  console.log(errors)
 
   return (
     <div className={styles.form__page2}>
