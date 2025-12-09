@@ -1,29 +1,23 @@
 "use client";
 
-import React, { useState, useRef} from "react";
+import React, {useRef, useState} from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { store } from "@/store/store";
 import styles from "./Card.module.scss";
 import { dateFormat } from "@/helpers/dateCreationFormated";
-import {
-  deleteVacancy,
-  getVacancyForEmployer,
-} from "@/store/API/vacanciesSlice";
-import { linkHrefAccountVacancy, linkHrefEditVacancy } from "@/Links";
+import { getDayString } from "@/helpers/ageAndMonthCalculaiter";
+import { deleteVacancy, getVacancyForEmployer, setPublish, setSelectedVacancyStore } from "@/store/API/vacanciesSlice";
+import { linkHrefAccountResumes, linkHrefAccountVacancy, linkHrefCreateResume, linkHrefEditVacancy } from "@/Links";
 import Link from "next/link";
 import { formatNumWithSpaces } from "@/helpers/formatNumberInput";
 import { setIsPatch } from "@/store/CompanyVacanciesSlice";
-import { useRouter, usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { setFirstPageForm } from "@/store/pageSlice";
 import { setStep } from "@/store/progressSlice";
 import { removeFormState } from "@/utils/formStateStorage";
 import { openWarningModal } from "@/store/formSlice";
-import { setPublish, setSelectedVacancyStore } from "@/store/API/vacanciesSlice";
 import { setAsideVisible } from "@/store/uiSlice";
 import useResponsiveLayout from "@/hooks/useResponsiveLayout";
-import { isApplicantRoute, isEmployerRoute } from "@/constants/routes";
-import { linkHrefAccountResumes, linkHrefCreateResume } from "@/Links";
-import { getResumeDetailById, deleteResume } from "@/store/API/resumeSlice";
+import { getResumeDetailById } from "@/store/API/resumeSlice";
 import { useUserRole } from "@/hooks/useUserRole";
 import DevelopmentNotification from "@/components/UI/DevelopmentNotification/DevelopmentNotification";
 import { salaryByAgreement } from "@/constants/textConstants";
@@ -50,7 +44,10 @@ const Card = ({item, isSelected = false }) => {
       // return  "25 просмотров  3 приглашения"
       return ''
     }
-    if (item.is_active === true) return `Осталось ${leftDays(dateCreate)} дней`;
+    if (item.is_active === true) {
+      const days = leftDays(dateCreate);
+      return `Осталось ${days} ${getDayString(days)}`;
+    }
     if (item.is_archieved === true) return "Вакансия в архиве";
     if (item.is_moderated === true) return "вакансия на модерации";
   };
@@ -72,31 +69,31 @@ const Card = ({item, isSelected = false }) => {
 
 
   const years = () => {
-    if (item.experience_to == 1) return "год";
+    if (item.experience_to === 1) return "год";
     if (item.experience_to <= 4) return "года";
     if (item.experience_to >= 5) return "лет";
     if (isApplicant) {
-      if (item.exp_total.years == 1) return "год";
+      if (item.exp_total.years === 1) return "год";
       if (item.exp_total.years <= 4) return "года";
       if (item.exp_total.years >= 5  && item.exp_total.years <= 20) return "лет";
-      if (item.exp_total.years > 20 && item.exp_total.years % 10 == 1) return "год";
+      if (item.exp_total.years > 20 && item.exp_total.years % 10 === 1) return "год";
       if (item.exp_total.years > 20 && item.exp_total.years % 10 <= 4) return "года";
       if (item.exp_total.years > 20 && item.exp_total.years % 10 >= 5) return "лет";
     }
   };
 
-  const months = () => {
-      if (item.exp_total.months == 1) return "месяц";
-      if (item.exp_total.months <= 4) return "месяца";
-      if (item.exp_total.months >= 5) return "месяцев";
-  };
+  // const months = () => {
+  //     if (item.exp_total.months === 1) return "месяц";
+  //     if (item.exp_total.months <= 4) return "месяца";
+  //     if (item.exp_total.months >= 5) return "месяцев";
+  // };
 
 
 
   const handlelink = (id) => {
     if(!isApplicant && id !== selectedVacancy?.id) {
       dispatch(setSelectedVacancyStore(item));
-      dispatch(getVacancyForEmployer(id));
+      // dispatch(getVacancyForEmployer(id));
       localStorage.setItem("selectedVacancyId", id);
     } else if (isApplicant && id !== selectedResume?.id) {
       dispatch(getResumeDetailById(id));
@@ -341,7 +338,10 @@ const Card = ({item, isSelected = false }) => {
                     : `${styles.card__options__days} ${styles.card__options__archive}`
                 }
               >         
-                { isArchieved ?<span>до удаления: {leftDays(item.archived_at ?? item.created_at)} дней</span> : statusDate(item)}
+                { isArchieved ? (() => {
+                    const days = leftDays(item.archived_at ?? item.created_at);
+                    return <span>до удаления: {days} {getDayString(days)}</span>;
+                  })() : statusDate(item)}
               </p>
             </div>
           </div>

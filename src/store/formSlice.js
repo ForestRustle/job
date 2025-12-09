@@ -13,28 +13,28 @@ const formSlice = createSlice({
     publishForm: (state) => {
       state.isPublished = true;
     },
-    openPublishModal: (state, action) => {
+    openPublishModal: (state) => {
       state.openPublish = true;
     },
-    closePublishModal: (state, action) => {
+    closePublishModal: (state) => {
       state.openPublish = false;
     },
-    openInfoVacancyModal: (state, action) => {
+    openInfoVacancyModal: (state) => {
       state.openInfoVacancy = true;
     },
-    closeInfoVacancyModal: (state, action) => {
+    closeInfoVacancyModal: (state) => {
       state.openInfoVacancy = false;
     },
-    openInfoVacancyFillModal: (state, action) => {
+    openInfoVacancyFillModal: (state) => {
       state.openInfoVacancyFill = true;
     },
-    closeInfoVacancyFillModal: (state, action) => {
+    closeInfoVacancyFillModal: (state) => {
       state.openInfoVacancyFill = false;
     },
-    openWarningModal: (state, action) => {
+    openWarningModal: (state) => {
       state.openWarningModal = true;
     },
-    closeWarningModal: (state, action) => {
+    closeWarningModal: (state) => {
       state.openWarningModal = false;
     },
   },

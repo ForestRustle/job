@@ -29,6 +29,7 @@
   }
   &.selected {
     background: $colorItemActive !important;
+    cursor: default;
   }
   
   &.card_active {
@@ -84,6 +85,7 @@
     height: 24px;
     display: flex;
     gap: 16px;
+    cursor: pointer;
   }
   .card__content {
     display: flex;
@@ -120,7 +122,6 @@
         align-content: center;
         overflow: hidden;
         text-overflow: ellipsis;
-        cursor: default;
         @include _screenMobile {
           font-size: 14px;
           line-height: 16.8px;

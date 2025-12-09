@@ -18,6 +18,9 @@ import {
   regexPhone,
 } from '@/regex';
 import {
+  errorBirthDay,
+  errorBirthMonth,
+  errorBirthYear,
   errorChoice,
   errorEmailFormat,
   errorEmpty,
@@ -415,7 +418,34 @@ const MainInfo = () => {
         id: 'errorDate',
         text: errorEmpty,
       });
-    } else {
+    } if (Number(storeDate.dateObject.year) < 1900 || Number(storeDate.dateObject.year) === 0)  {
+        setErrorDate((prevDate) => ({
+          ...prevDate,
+          year: 'errorYear',
+        }));
+        newErrors.push({
+          id: 'date',
+          text: errorBirthYear,
+        });
+      } if (Number(storeDate.dateObject.day) === 0 ) {
+        setErrorDate((prevDate) => ({
+          ...prevDate,
+          day: 'errorDay',
+        }));
+        newErrors.push({
+          id: 'date',
+          text: errorBirthDay,
+        });
+      } if (Number(storeDate.dateObject.month) === 0 ) {
+        setErrorDate((prevDate) => ({
+          ...prevDate,
+          day: 'errorMonth',
+        }));
+        newErrors.push({
+          id: 'date',
+          text: errorBirthMonth,
+        });
+      } else {
       setErrorDate((prevDate) => ({
         ...prevDate,
         day: '',
@@ -490,7 +520,6 @@ const MainInfo = () => {
         newErrors.push({
           id: 'date',
           text: errorUserAge,
-          // text: 'Вам меньше 16 лет',
         });
         setErrorDate((prevDate) => ({
           ...prevDate,

@@ -1,17 +1,12 @@
 import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
 import FormInput from '@/components/UI/Form/FormInput/FormInput';
-import {
-  errorEmailFormat,
-  errorMaxSymbols,
-  errorMinSymbols,
-  errorSymbol,
-} from '@/error';
+import { errorEmailFormat, errorMaxSymbols, errorMinSymbols, errorSymbol } from '@/error';
 import { regexEmail } from '@/regex';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import classes from '../PasswordRecovery.module.scss';
 import styles from './ModalStep1.module.scss';
-import { useDispatch, useSelector } from 'react-redux';
-import { showModalSign } from '@/store/modalSlice';
+import { useDispatch } from 'react-redux';
+import { hideModalLog, showModalSign } from '@/store/modalSlice';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 
 const ModalStep1 = ({ isOpen, onClose, onNext }) => {
@@ -163,6 +158,7 @@ const ModalStep1 = ({ isOpen, onClose, onNext }) => {
                 onClick={(e) => {
                   e.preventDefault();
                   onClose();
+                  dispatch(hideModalLog())
                   dispatch(showModalSign());
                 }}
               >
