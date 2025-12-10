@@ -54,7 +54,7 @@ function FormAddress({
 
   useEffect(() =>{
     setIsClient(true)
-  })
+  },[])
 
   const handleSelectClick = () => {
     !disabled && setIsOpen(!isOpen);
@@ -226,7 +226,7 @@ function FormAddress({
             errorInputChange.map((error, index) => (
                 <ErrorMessage key={index} text={error !== errorEmpty ? error : ''}/>
             ))}
-      </div> : <div></div>}</>
+      </div> : null}</>
 
   );
 }

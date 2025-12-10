@@ -11,11 +11,12 @@ import { linkHrefCreateVacancy, linkHrefResumes } from "@/Links";
 // import LoadingSpinner from "@/components/UI/LoadingSpinner/LoadingSpinner";
 import { EditVacancyProvider } from "@/contexts/EditVacancyContext";
 import dynamic from "next/dynamic";
+const LoadingSpinner = dynamic(() => import('@/components/UI/LoadingSpinner/LoadingSpinner'),{ssr:false})
 
 export default function EmployerAccount() {
   const { isAsideVisible, setAsideVisible, isMobile } = useResponsiveLayout();
   const [currentStepTitle, setCurrentStepTitle] = useState("");
-  const [mounted, setMounted] = useState(false);
+  const [isClient, setIsclient] = useState(false);
   const isLoading = useSelector((state) => state.accountUser.isLoading);
   const page = useSelector((state) => state.pageSave); // находится в pageSliceAccount
   
@@ -24,10 +25,10 @@ export default function EmployerAccount() {
     setAsideVisible(true);
   };
   useEffect(() => {
-    setMounted(true); // Устанавливаем true только на клиенте после гидратации
+    setIsclient(true); // Устанавливаем true только на клиенте после гидратации
   }, []);
 
-  const LoadingSpinner = dynamic(() => import('@/components/UI/LoadingSpinner/LoadingSpinner'),{ssr:false})
+
 
   return (
     <EditVacancyProvider>
@@ -85,7 +86,7 @@ export default function EmployerAccount() {
                   <AsideSteps setCurrentStepTitle={setCurrentStepTitle} />
                 </div>
               </aside>
-              <div>{mounted && isLoading ? <LoadingSpinner /> : <Account isMobile={isMobile} />}</div>
+              <div>{isClient && isLoading ? <LoadingSpinner /> : <Account isMobile={isMobile} />}</div>
             </>
         )}
       </div>

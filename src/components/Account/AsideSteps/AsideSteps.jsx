@@ -23,8 +23,6 @@ const AsideSteps = ({ onOptionClick, setCurrentStepTitle }) => {
   const isAuthorized = useSelector((state) => state.authorization);
   const router = useRouter();
   const [isClient, setIsClient] = useState(false)
-
-
   const [isDeleteModalOpen, setDeleteModalOpen] = useState(false);
   const [isCompleteModalOpen, setCompleteModalOpen] = useState(false);
   const [isGoodbyeModalOpen, setGoodbyeModalOpen] = useState(false);
@@ -201,7 +199,7 @@ const AsideSteps = ({ onOptionClick, setCurrentStepTitle }) => {
                 />
               </>
           )}
-        </div> : <div></div>}
+        </div> : null}
 
       </>
 
