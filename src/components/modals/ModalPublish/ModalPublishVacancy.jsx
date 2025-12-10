@@ -6,10 +6,11 @@ import Link from 'next/link';
 import { setPage } from '@/store/pageSliceAccount';
 import { useDispatch } from 'react-redux';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
-import { usePathname } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 
 const ModalPublishVacancy = ({ open, handleClose, publish}) => {
   const dispatch = useDispatch();
+  const router = useRouter();
   const { isMobile } = useResponsiveLayout();
 
 
@@ -58,16 +59,17 @@ const ModalPublishVacancy = ({ open, handleClose, publish}) => {
           >
             <span className={styles.firstLetter}>Н</span>а главную
           </Link>
-          <Link
-            href={linkHrefEmployerAccount}
+          <button
+            type="button"
             onClick={() => {
               dispatch(setPage(1));
               handleClose();
+              router.push(linkHrefEmployerAccount);
             }}
             className={`${styles.modalDialogButton} ${styles.resumeButton}`}
           >
             <span className={styles.firstLetter}>В</span>акансии компании
-          </Link>
+          </button>
         </div>
       </div>
     </div>
