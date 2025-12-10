@@ -34,7 +34,7 @@ export const buildFilterParamsFromRedux = (filterData, forVacancy) => {
   if (filterData.experience.experience_to) {
     params.experience_to = filterData.experience.experience_to;
   }
-  if (!forVacancy && filterData.experience.no_experience !== undefined) {
+  if (!forVacancy && filterData.experience.no_experience === true) {
     params.no_experience = filterData.experience.no_experience;
   }
 
