@@ -101,7 +101,13 @@ const FormButton = ({ themeBack, onClickNext, onClickBack, onSaveToArchive }) =>
         </button>
       </div>
 
-      {pub === 'publish' && <ModalPublishVacancy publish={'publish'} open={true}/>}
+      {pub === 'publish' && (
+        <ModalPublishVacancy 
+          publish={'publish'} 
+          open={true}
+          handleClose={() => setPub(null)}
+        />
+      )}
      
     </>
   );
