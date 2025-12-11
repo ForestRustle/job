@@ -29,7 +29,7 @@ import {
 	updateRegistrationData
 } from "@/store/API/autorizationAndRegistrationSlice";
 import {disableAutorization, switchToAutorization,} from "@/store/authorizationSlice";
-import {hideModalLog, hideModalSign, showModalLog} from "@/store/modalSlice";
+import {hideModalSign, showModalLog} from "@/store/modalSlice";
 import {switchToApplicant, switchToEmployer} from "@/store/modeSlice";
 import React, {useCallback, useEffect, useRef, useState} from "react";
 import {useDispatch, useSelector} from "react-redux";

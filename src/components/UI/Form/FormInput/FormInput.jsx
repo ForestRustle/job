@@ -205,8 +205,6 @@ function FormInput({
 		inputMode: type === "number" || type === "textsalary",
 	};
 
-	
-
 	useEffect(() => {
 		if (forFilter) {
 			if (
