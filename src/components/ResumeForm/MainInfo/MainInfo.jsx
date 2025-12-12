@@ -31,10 +31,7 @@ const MainInfo = () => {
   const [initialized, setInitialized] = useState(false);
   const [errorDate, setErrorDate] = useState({ day: '', month: '', year: '' });
   // достаем дату из стора для календаря
-  const storeDate = useSelector((state) => {
-    const dateString = state.calendar;
-    return dateString ? dateString : null;
-  });
+  const storeDate = useSelector((state) => state.calendar);
 
 
   const resumeStoreData = useSelector((state) => state.resume.resume);
