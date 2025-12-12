@@ -6,21 +6,27 @@ import { useDispatch, useSelector } from 'react-redux';
 import Nav from '@/components/Nav/Nav';
 import AsideSteps from '@/components/Account/AsideSteps/AsideSteps';
 import { getApplicantData } from '@/store/API/accountUserSlice';
-import { getResumeDetailById } from '@/store/API/resumeSlice';
 import { useEffect, useState } from 'react';
 import { useUserId } from '@/hooks/useUserId';
 import BackButton from '@/components/UI/BackButton/BackButton';
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 import { linkHrefVacancies } from '@/Links';
-import LoadingSpinner from '@/components/UI/LoadingSpinner/LoadingSpinner';
+import LoadingSpinner from "@/components/UI/LoadingSpinner/LoadingSpinner";
+
+
 
 export default function ApplicantAccount() {
   const dispatch = useDispatch();
   const isLoading = useSelector((state) => state.accountUser.isLoading);
+  const [isClient, setIsclient] = useState(false);
   
   useEffect(() => {
     dispatch(getApplicantData(useUserId('access_token')));
   }, [dispatch]);
+
+  useEffect(() => {
+    setIsclient(true); // Устанавливаем true только на клиенте после гидратации
+  }, []);
 
   const { isAsideVisible, setAsideVisible, isMobile } = useResponsiveLayout();
   const [currentStepTitle, setCurrentStepTitle] = useState('');
@@ -74,7 +80,7 @@ export default function ApplicantAccount() {
             </aside>
             <div className={styles.content}>
               <Account />
-              {isLoading && (
+              {isClient && isLoading && (
                 <div className={styles.loadingOverlay}>
                   <LoadingSpinner />
                 </div>

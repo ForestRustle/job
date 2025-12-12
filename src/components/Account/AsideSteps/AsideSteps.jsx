@@ -1,34 +1,28 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { setPage } from '@/store/pageSliceAccount';
-import {
-  toggleAuthorization,
-  disableAutorization,
-} from '@/store/authorizationSlice';
-import { useRouter } from 'next/navigation';
+import React, {useEffect, useState} from 'react';
+import {useDispatch, useSelector} from 'react-redux';
+import {setPage} from '@/store/pageSliceAccount';
+import {disableAutorization,} from '@/store/authorizationSlice';
+import {useRouter} from 'next/navigation';
 import Cookies from 'js-cookie';
 import styles from './AsideSteps.module.scss';
 import ModalDeleteAccount from '@/components/modals/ModalDeleteAccount/ModalDeleteAccount';
 import ModalDeleteComplete from '@/components/modals/ModalDeleteAccount/ModalDeleteComplete';
 import ModalGoodbye from '@/components/modals/ModalDeleteAccount/ModalGoodbye';
-import { updateNavToBackPage } from '@/store/navigationSlice';
-import useResponsiveLayout from '@/hooks/useResponsiveLayout';
-import { linkHrefApplicantAccount, linkHrefEmployerAccount } from '@/Links';
+import {updateNavToBackPage} from '@/store/navigationSlice';
+import {linkHrefApplicantAccount, linkHrefEmployerAccount} from '@/Links';
 import DeleteAccountFlow from '@/components/modals/ModalDeleteAccount/DeleteAccountFlow';
-import { cleanAccountUser } from '@/store/API/accountUserSlice';
-import { useRemoveAllCookies } from '@/hooks/useRemoveAllCookie';
+import {cleanAccountUser} from '@/store/API/accountUserSlice';
+import {useRemoveAllCookies} from '@/hooks/useRemoveAllCookie';
 
 const AsideSteps = ({ onOptionClick, setCurrentStepTitle }) => {
   const dispatch = useDispatch();
-  const { isMobile } = useResponsiveLayout();
   const currentPage = useSelector((state) => state.pageSave);
   const mode = useSelector((state) => state.mode);
   const isAuthorized = useSelector((state) => state.authorization);
   const router = useRouter();
-
-
+  const [isClient, setIsClient] = useState(false)
   const [isDeleteModalOpen, setDeleteModalOpen] = useState(false);
   const [isCompleteModalOpen, setCompleteModalOpen] = useState(false);
   const [isGoodbyeModalOpen, setGoodbyeModalOpen] = useState(false);
@@ -44,6 +38,10 @@ const AsideSteps = ({ onOptionClick, setCurrentStepTitle }) => {
     window.addEventListener('resize', checkScreenSize);
     return () => window.removeEventListener('resize', checkScreenSize);
   }, []);
+
+  useEffect(() =>{
+    setIsClient(true)
+  })
 
   const steps = mode
     ? [
@@ -104,103 +102,107 @@ const AsideSteps = ({ onOptionClick, setCurrentStepTitle }) => {
   };
 
   return (
-    <div className={styles.container}>
-      {isSmallScreen && showDeleteFlow ? (
-        <DeleteAccountFlow
-          goToSupport={goToSupport}
-          onCancel={() => setShowDeleteFlow(false)}
-        />
-      ) : (
-        <>
-          <div className={styles.stepsList}>
-            {steps.map((step, index) => (
-              <div
-                key={index}
-                className={`${styles.step} ${
-                  currentPage === step.pageIndex ? styles.active : ''
-                }`}
-                onClick={() => {
-                  step.title === 'Вакансии компании'
-                    ? setCurrentStepTitle('Вакансии')
-                    : setCurrentStepTitle(step.title);
-                  dispatch(setPage(step.pageIndex));
-                  if (onOptionClick) onOptionClick();
-                  dispatch(
-                    updateNavToBackPage({
-                      key: 'backPage',
-                      data: {
-                        link: mode
-                          ? linkHrefApplicantAccount
-                          : linkHrefEmployerAccount,
-                        title: 'Аккаунт',
-                        currentPageTitle:
-                          step.title === 'Вакансии компании'
-                            ? 'Вакансии'
-                            : step.title,
-                      },
-                    })
-                  );
-                }}
-              >
-                <h3 className={styles.stepTitle}>{step.title}</h3>
-                <p className={styles.stepSubtitle}>{step.subtitle}</p>
-              </div>
-            ))}
-          </div>
+      <>
+        {isClient ? <div className={styles.container}>
+          {isSmallScreen && showDeleteFlow ? (
+              <DeleteAccountFlow
+                  goToSupport={goToSupport}
+                  onCancel={() => setShowDeleteFlow(false)}
+              />
+          ) : (
+              <>
+                <div className={styles.stepsList}>
+                  {steps.map((step, index) => (
+                      <div
+                          key={index}
+                          className={`${styles.step} ${
+                              currentPage === step.pageIndex ? styles.active : ''
+                          }`}
+                          onClick={() => {
+                            step.title === 'Вакансии компании'
+                                ? setCurrentStepTitle('Вакансии')
+                                : setCurrentStepTitle(step.title);
+                            dispatch(setPage(step.pageIndex));
+                            if (onOptionClick) onOptionClick();
+                            dispatch(
+                                updateNavToBackPage({
+                                  key: 'backPage',
+                                  data: {
+                                    link: mode
+                                        ? linkHrefApplicantAccount
+                                        : linkHrefEmployerAccount,
+                                    title: 'Аккаунт',
+                                    currentPageTitle:
+                                        step.title === 'Вакансии компании'
+                                            ? 'Вакансии'
+                                            : step.title,
+                                  },
+                                })
+                            );
+                          }}
+                      >
+                        <h3 className={styles.stepTitle}>{step.title}</h3>
+                        <p className={styles.stepSubtitle}>{step.subtitle}</p>
+                      </div>
+                  ))}
+                </div>
 
-          {isAuthorized && (
-            <>
-              <button className={styles.goOut} onClick={handleLogout}>
-                Выйти
-              </button>
-              <button
-                className={styles.deleteAccount}
-                onClick={() => {
-                  if (isSmallScreen) {
-                    setShowDeleteFlow(true);
-                  } else {
-                    setDeleteModalOpen(true);
-                  }
-                }}
-              >
-                Удалить аккаунт
-              </button>
-            </>
+                {isAuthorized && (
+                    <>
+                      <button className={styles.goOut} onClick={handleLogout}>
+                        Выйти
+                      </button>
+                      <button
+                          className={styles.deleteAccount}
+                          onClick={() => {
+                            if (isSmallScreen) {
+                              setShowDeleteFlow(true);
+                            } else {
+                              setDeleteModalOpen(true);
+                            }
+                          }}
+                      >
+                        Удалить аккаунт
+                      </button>
+                    </>
+                )}
+              </>
           )}
-        </>
-      )}
 
-      {/* Модальные окна удаления аккаунта (для больших экранов) */}
-      {!isSmallScreen && (
-        <>
-          <ModalDeleteAccount
-            open={isDeleteModalOpen}
-            handleClose={() => setDeleteModalOpen(false)}
-            handleNext={() => {
-              setDeleteModalOpen(false);
-              setCompleteModalOpen(true);
-            }}
-            mode={mode}
-            goToSupport={goToSupport}
-          />
+          {/* Модальные окна удаления аккаунта (для больших экранов) */}
+          {!isSmallScreen && (
+              <>
+                <ModalDeleteAccount
+                    open={isDeleteModalOpen}
+                    handleClose={() => setDeleteModalOpen(false)}
+                    handleNext={() => {
+                      setDeleteModalOpen(false);
+                      setCompleteModalOpen(true);
+                    }}
+                    mode={mode}
+                    goToSupport={goToSupport}
+                />
 
-          <ModalDeleteComplete
-            open={isCompleteModalOpen}
-            handleClose={() => setCompleteModalOpen(false)}
-            handleNext={() => {
-              setCompleteModalOpen(false);
-              setGoodbyeModalOpen(true);
-            }}
-            handleSkip={() => setGoodbyeModalOpen(true)}
-          />
+                <ModalDeleteComplete
+                    open={isCompleteModalOpen}
+                    handleClose={() => setCompleteModalOpen(false)}
+                    handleNext={() => {
+                      setCompleteModalOpen(false);
+                      setGoodbyeModalOpen(true);
+                    }}
+                    handleSkip={() => setGoodbyeModalOpen(true)}
+                />
 
-          <ModalGoodbye
-            open={isGoodbyeModalOpen}
-            handleClose={() => setGoodbyeModalOpen(false)}
-          />
-        </>
-      )}
-    </div>
+                <ModalGoodbye
+                    open={isGoodbyeModalOpen}
+                    handleClose={() => setGoodbyeModalOpen(false)}
+                />
+              </>
+          )}
+        </div> : null}
+
+      </>
+
   );
 };
 

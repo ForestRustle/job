@@ -4,16 +4,19 @@ import AsideSteps from "@/components/Account/AsideSteps/AsideSteps";
 import { useSelector } from "react-redux";
 import Nav from "@/components/Nav/Nav";
 import styles from "./page.module.scss";
-import { useState } from "react";
+import {useEffect, useState} from "react";
 import useResponsiveLayout from "@/hooks/useResponsiveLayout";
 import BackButton from "@/components/UI/BackButton/BackButton";
 import { linkHrefCreateVacancy, linkHrefResumes } from "@/Links";
-import LoadingSpinner from "@/components/UI/LoadingSpinner/LoadingSpinner";
+// import LoadingSpinner from "@/components/UI/LoadingSpinner/LoadingSpinner";
 import { EditVacancyProvider } from "@/contexts/EditVacancyContext";
+import dynamic from "next/dynamic";
+const LoadingSpinner = dynamic(() => import('@/components/UI/LoadingSpinner/LoadingSpinner'),{ssr:false})
 
 export default function EmployerAccount() {
   const { isAsideVisible, setAsideVisible, isMobile } = useResponsiveLayout();
   const [currentStepTitle, setCurrentStepTitle] = useState("");
+  const [isClient, setIsclient] = useState(false);
   const isLoading = useSelector((state) => state.accountUser.isLoading);
   const page = useSelector((state) => state.pageSave); // находится в pageSliceAccount
   
@@ -21,6 +24,11 @@ export default function EmployerAccount() {
   const goBack = () => {
     setAsideVisible(true);
   };
+  useEffect(() => {
+    setIsclient(true); // Устанавливаем true только на клиенте после гидратации
+  }, []);
+
+
 
   return (
     <EditVacancyProvider>
@@ -78,7 +86,7 @@ export default function EmployerAccount() {
                   <AsideSteps setCurrentStepTitle={setCurrentStepTitle} />
                 </div>
               </aside>
-              <div>{isLoading ? <LoadingSpinner /> : <Account isMobile={isMobile} />}</div>
+              <div>{isClient && isLoading ? <LoadingSpinner /> : <Account isMobile={isMobile} />}</div>
             </>
         )}
       </div>
