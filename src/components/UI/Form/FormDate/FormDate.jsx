@@ -65,43 +65,52 @@ function FormDate({ label, className, onChange, errorDate }) {
  
 
   const handleInputChange = (field) => (e) => { 
-    onChange(); 
-    let value = e.target.value.replace(/\D/g, ''); 
-    const today = new Date(); 
-    const currentYear = today.getFullYear(); 
-    const currentMonth = today.getMonth() + 1; 
-    const currentDay = today.getDate(); 
-    let day = parseInt(localDate.day) || 0; 
-    let month = parseInt(localDate.month) || 0; 
-    let year = parseInt(localDate.year) || 0; 
-    if (field === 'day') { 
-      value = value.slice(0, 2); 
-      if (value === '00' || value == '0') { 
-          value = '01'; 
-      } 
-      if (parseInt(value) > 31) value = '31'; 
-      day = parseInt(value) || 0; 
-    } else if (field === 'month') { 
-      value = value.slice(0, 2); 
-       if (value === '00' || value == '0') { 
-          value = '01'; 
-      } 
-      if (parseInt(value) > 12) value = '12'; 
-      if (year === currentYear && parseInt(value)> currentMonth){ 
-        value = currentMonth.toString(); 
-      } 
-        month = parseInt(value) || 0; 
-      } else if (field === 'year') { 
-        value = value.slice(0, 4); 
-        if (parseInt(value) > currentYear) { 
-          value = currentYear.toString(); 
-        } 
-        year = parseInt(value) || 0; 
-      } 
-      if (year === currentYear && month === currentMonth && day > currentDay){ 
-        day = currentDay; 
-      } 
-      setLocalDate({ day: day.toString(), month: month.toString(), year: year.toString(), }); 
+    // onChange();
+    let value = e.target.value.replace(/\D/g, '');
+    if(field === 'day'){
+      setLocalDate(prev=> ({...prev, day:value}))
+    }
+    if(field === 'month'){
+      setLocalDate(prev=> ({...prev, month:value}))
+    }
+    if(field === 'year'){
+      setLocalDate(prev=> ({...prev, year:value}))
+    }
+    // const today = new Date();
+    // const currentYear = today.getFullYear();
+    // const currentMonth = today.getMonth() + 1;
+    // const currentDay = today.getDate();
+    // let day = parseInt(localDate.day) || 0;
+    // let month = parseInt(localDate.month) || 0;
+    // let year = parseInt(localDate.year) || 0;
+    // if (field === 'day') {
+    //   value = value.slice(0, 2);
+    //   if (value === '00' || value === '0') {
+    //       value = '01';
+    //   }
+    //   if (parseInt(value) > 31) value = '31';
+    //   day = parseInt(value) || 0;
+    // } else if (field === 'month') {
+    //   value = value.slice(0, 2);
+    //    if (value === '00' || value === '0') {
+    //       value = '01';
+    //   }
+    //   if (parseInt(value) > 12) value = '12';
+    //   if (year === currentYear && parseInt(value)> currentMonth){
+    //     value = currentMonth.toString();
+    //   }
+    //     month = parseInt(value) || 0;
+    //   } else if (field === 'year') {
+    //     value = value.slice(0, 4);
+    //     if (parseInt(value) > currentYear) {
+    //       value = currentYear.toString();
+    //     }
+    //     year = parseInt(value) || 0;
+    //   }
+    //   if (year === currentYear && month === currentMonth && day > currentDay){
+    //     day = currentDay;
+    //   }
+    //   setLocalDate({ day: value, month: value, year: value, });
     };
 
   useEffect(() => {
