@@ -36,16 +36,19 @@ export const useAdditional = () => {
     education_level: vacancyData?.education_level ?? null,
   });
 
-  // Эффекты
-  // Синхронизация локального состояния с Redux
   useEffect(() => {
-    setFormData((formData) => ({
-      ...formData,
-      id: vacancyData?.id ?? null,
-      language: vacancyData?.language ?? [],
-      education_level: vacancyData?.education_level ?? null,
-    }));
-  }, [vacancyData]);
+    setFormData((prevFormData) => {
+      if (prevFormData.id !== vacancyData?.id) {
+        return {
+          ...prevFormData,
+          id: vacancyData?.id ?? null,
+          language: vacancyData?.language ?? [],
+          education_level: vacancyData?.education_level ?? null,
+        };
+      }
+      return prevFormData;
+    });
+  }, [vacancyData?.id]);
 
 
   useEffect(() => {
@@ -75,7 +78,12 @@ export const useAdditional = () => {
   // Обработчики
   const handleRadioChange = (response) => {
     const updatedValue = Number(response.target.value);
+    setFormData((prevFormData) => ({
+      ...prevFormData,
+      education_level: updatedValue,
+    }));
     dispatch(updateVacancyKey({ key: 'education_level', data: updatedValue }));
+    setErrRadio(false);
   };
 
   const clearLangError = (index, key) => {
