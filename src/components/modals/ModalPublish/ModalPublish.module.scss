@@ -91,6 +91,15 @@
 
   border: none;
   cursor: pointer;
+  transition: background-color 0.2s ease;
+  padding: 0;
+  outline: none;
+  
+  &:focus-visible {
+    outline: 2px solid $colorButtonDark;
+    outline-offset: 2px;
+  }
+  
   @include _screenMobile {
     width: 100%;
     @include font(18px, $colorText, 400);
