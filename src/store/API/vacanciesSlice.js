@@ -716,7 +716,8 @@ const vacanciesSlice = createSlice({
     builder.addCase(deleteVacancy.fulfilled, (state, action) => {
       state.responseErrors = [];
       state.isLoading = false;
-      state.vacancy = action.payload;
+      state.vacancy = initialState.vacancy;
+      state.selectedVacancy = null;
 
       // Удаляем вакансию из списка
       const deletedVacancyId = action.meta.arg; // ID удаленной вакансии
