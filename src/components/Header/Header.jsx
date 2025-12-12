@@ -25,10 +25,11 @@ import { setCurrentId } from "@/store/favPageSlice";
 import LoginNotification from "../UI/LoginNotification/LoginNotification";
 import { cleanAccountUser, getEmployerData, getApplicantData } from "@/store/API/accountUserSlice";
 import { useUserId } from "@/hooks/useUserId";
+import { useUserRole } from "@/hooks/useUserRole";
 
 const Header = () => {
 	const dispatch = useDispatch();
-	const mode = useSelector(({ mode }) => mode);
+	const { mode } = useUserRole();
 	const modal = useSelector(({ modal }) => modal);
 	const authorization = useSelector(({ authorization }) => authorization);
 	const accountUser = useSelector((state) => state.accountUser);
@@ -48,24 +49,18 @@ const Header = () => {
 		chat: pathname.includes("chat"),
 	};
 
-	// Восстановление данных пользователя при перезагрузке страницы
 	useEffect(() => {
-		// Проверяем, есть ли токен и ID пользователя
 		if (ACCESS_TOKEN && userId) {
-			// Определяем, нужно ли восстанавливать данные работодателя
 			const isEmployerPage = pathname.includes("employer");
 			const isEmployerDataEmpty = !accountUser.employer.user.email;
 
-			// Определяем, нужно ли восстанавливать данные соискателя
 			const isApplicantPage = pathname.includes("applicant");
 			const isApplicantDataEmpty = !accountUser.applicant.user.email;
 
-			// Восстанавливаем данные работодателя
 			if (isEmployerPage && isEmployerDataEmpty) {
 				dispatch(getEmployerData(userId));
 			}
 
-			// Восстанавливаем данные соискателя
 			if (isApplicantPage && isApplicantDataEmpty) {
 				dispatch(getApplicantData(userId));
 			}
@@ -73,11 +68,16 @@ const Header = () => {
 	}, [ACCESS_TOKEN, userId, pathname, accountUser.employer.user.email, accountUser.applicant.user.email, dispatch]);
 
 	useEffect(() => {
-		pathname.includes("resumes")
-			? dispatch(switchToEmployer())
-			: pathname.includes("employer")
-				? dispatch(switchToEmployer())
-				: dispatch(switchToApplicant());
+		if (pathname.includes("/employer/")) {
+			dispatch(switchToEmployer());
+		} else if (pathname.includes("/applicant/")) {
+			dispatch(switchToApplicant());
+		} else if (pathname === "/resumes" || pathname.startsWith("/resumes/")) {
+			dispatch(switchToEmployer());
+		} else if (pathname === "/vacancies" || pathname.startsWith("/vacancies/")) {
+			dispatch(switchToApplicant());
+		}
+		
 		const newHeaderClass = pathname.includes("employer/chat")
 			? `${styles.header} ${styles.employerChat}`
 			: pathname.includes("createVacancy")
