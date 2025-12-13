@@ -89,44 +89,44 @@ function Period({
   };
 
   const validateAndUpdatePeriod = () => {
-    const startDate =
-      selectedStartYear === ''
-        ? ''
-        : new Date(selectedStartYear, months.indexOf(selectedStartMonth));
-    let endDate;
-
-    if (disabledTime) {
-      endDate = new Date();
-    } else if (selectedEndYear && selectedEndMonth) {
-      endDate = new Date(selectedEndYear, months.indexOf(selectedEndMonth));
-     
-      if (startDate && startDate > endDate) {
-        if (setPeriodErrors) {
-          setPeriodErrors((prev) => ({
-            ...prev,
-            end_month: true,
-            end_year: true,
-          }));
-        }
-        return; 
-      } else {
-        if (setPeriodErrors) {
-          setPeriodErrors((prev) => ({
-            ...prev,
-            end_month: false,
-            end_year: false,
-          }));
-        }
-      }
-    } else {
-      if (setPeriodErrors) {
-        setPeriodErrors((prev) => ({
-          ...prev,
-          end_month: false,
-          end_year: false,
-        }));
-      }
-    }
+    // const startDate =
+    //   selectedStartYear === ''
+    //     ? ''
+    //     : new Date(selectedStartYear, months.indexOf(selectedStartMonth));
+    // let endDate;
+    //
+    // if (disabledTime) {
+    //   endDate = new Date();
+    // } else if (selectedEndYear && selectedEndMonth) {
+    //   endDate = new Date(selectedEndYear, months.indexOf(selectedEndMonth));
+    //
+    //   if (startDate && startDate > endDate) {
+    //     if (setPeriodErrors) {
+    //       setPeriodErrors((prev) => ({
+    //         ...prev,
+    //         end_month: true,
+    //         end_year: true,
+    //       }));
+    //     }
+    //     return;
+    //   } else {
+    //     if (setPeriodErrors) {
+    //       setPeriodErrors((prev) => ({
+    //         ...prev,
+    //         end_month: false,
+    //         end_year: false,
+    //       }));
+    //     }
+    //   }
+    // } else {
+    //   if (setPeriodErrors) {
+    //     setPeriodErrors((prev) => ({
+    //       ...prev,
+    //       end_month: false,
+    //       end_year: false,
+    //     }));
+    //   }
+    // }
 
     if (birthDate && startDate) {
       const birthDateObj = new Date(birthDate);
