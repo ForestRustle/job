@@ -1,90 +1,87 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import usePreventScroll from "../../../hooks/usePreventScroll";
 import styles from "./FirstModalForAccount.module.scss";
 import { useDispatch, useSelector } from "react-redux";
 import { postReaction } from "@/store/API/reactionSlice";
 import { postChatMessage } from "@/store/API/chatsSlice";
-import { useUserId } from "@/hooks/useUserId";
 import { setIdForReaction } from "@/store/favPageSlice";
-import { errorMaxSymbols } from "@/error";
-import ErrorMessage from "@/components/UI/ErrorMessage/ErrorMessage";
+import {getMyResumes} from "@/store/API/resumeSlice";
 
 const FirstModalForAccount = ({ onSubmit, onClose }) => {
   const dispatch = useDispatch();
+  dispatch(getMyResumes())
   usePreventScroll(true);
   const [coverLetter, setCoverLetter] = useState("");
   const [error, setError] = useState("");
   const vacansyId = useSelector((state) => state.favPage.idForReaction);
-  const reaction = useSelector((state) => state.reaction.reaction);
   const employerId = useSelector(
     (state) => state.vacancies.vacancy.employer.user
   );
-  
-  // console.log(reaction);
-  // console.log(vacansyId);
+
   const userData = useSelector((state) => {
     return state.accountUser.applicant;
   });
-  //console.log(userData.resume_ids[0]);
-  const chat = useSelector((state) => state.chats.chat);
-  // console.log(chat);
+
   const isMobile = window.innerWidth <= 580;
 
   const handleCancel = () => {
-    console.log("handleCancel вызывается");
     dispatch(setIdForReaction(null));
     onClose();
   };
   const handleSubmit = () => {
-    // Комплектуем dataReaction для отправки реакции
-    const dataReaction = {
-      resume: userData.resume_ids[0],
-      vacancy: vacansyId,
-      letter: coverLetter,
-      reaction_to_resume: null,
-      reaction_to_vacancy: 0,
-    };
-    //console.log(dataReaction);
-    dispatch(postReaction(dataReaction));
-    // Комплектуем data для создания чата
-    let dataChat = {
-      // chat: id, // не обязательный параметр
-      chat: {
+   capitalizeFirst()
+    if(userData.resume_ids.length) {
+      // Комплектуем dataReaction для отправки реакции
+      const dataReaction = {
         resume: userData.resume_ids[0],
         vacancy: vacansyId,
-      },
-      receiver: employerId,
-      text: coverLetter,
-      was_read: false,
-    };
-    console.log(dataChat);
-    dispatch(
-      postChatMessage({ data: dataChat, formData: null, isFormData: null })
-    );
-    onSubmit(coverLetter);
+        letter: coverLetter,
+        reaction_to_resume: null,
+        reaction_to_vacancy: 0,
+      };
+      dispatch(postReaction(dataReaction));
+      // Комплектуем data для создания чата
+      let dataChat = {
+        // chat: id, // не обязательный параметр
+        chat: {
+          resume: userData.resume_ids[0],
+          vacancy: vacansyId,
+        },
+        receiver: employerId,
+        text: coverLetter,
+        was_read: false,
+      };
+      dispatch(
+          postChatMessage({ data: dataChat, formData: null, isFormData: null })
+      );
+      onSubmit(coverLetter);
+    }else{
+      setError('Отсутствует резюме')
+    }
   };
 
   const validateCoverLetter = (text) => {
-    const textWithoutSpaces = text.replace(/\s/g, "");
-    if (!text) return "";
-    if (textWithoutSpaces.length > 1000) {
-      setError(errorMaxSymbols(1000));
-    } else {
-      setError("");
+    const allowed = /^[a-zA-Zа-яА-ЯёЁ]$/u;
+    for (let char of text) {
+      if (/\p{L}/u.test(char)) {
+        if (!allowed.test(char)) {
+          return false;
+        }
+      }
     }
+    return true;
   };
 
+  const capitalizeFirst = () =>{
+    const text = coverLetter.trim()
+    text ? setCoverLetter(text.charAt(0).toUpperCase() + text.slice(1)) : null;
+  }
+
+  const handleBlur = () => capitalizeFirst()
   const handleCoverLetterChange = (e) => {
     const text = e.target.value;
-    setCoverLetter(text);
-    if (!error || text.replace(/\s/g, "").length <= 1000) {
-      validateCoverLetter(text);
-    }
+    validateCoverLetter(text) ? setCoverLetter(text) : null
   };
-
-  useEffect(() => {
-    validateCoverLetter(coverLetter);
-  }, [coverLetter]);
 
   return (
     <div className={styles.modal_overlay}>
@@ -98,6 +95,7 @@ const FirstModalForAccount = ({ onSubmit, onClose }) => {
           <textarea
             value={coverLetter}
             onChange={handleCoverLetterChange}
+            onBlur={handleBlur}
             placeholder=""
             className={error ? styles.textarea_error : ""}
           />
