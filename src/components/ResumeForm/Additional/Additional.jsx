@@ -512,6 +512,19 @@ const Additional = () => {
               value={language.language}
               isNumber={true}
               onChange={(selectedValue) => {
+                const isDuplicate = resumeStoreData.language.some(
+                  (item, i) => i !== index && item.language === selectedValue
+                );
+
+                if (isDuplicate) {
+                  dispatch(updateLanguage({ index, key: 'language', value: '' }));
+                  setErrors(prev => ({
+                    ...prev,
+                    [`language-${index}`]: 'Данный язык уже выбран',
+                  }));
+                  return; 
+                }
+
                 dispatch(
                   updateLanguage({
                     index,
@@ -551,6 +564,11 @@ const Additional = () => {
                 });
               }}
             />
+             {errors[`language-${index}`] && (
+              <ErrorMessage
+                text={errors[`language-${index}`] === errorEmpty ? '' : errors[`language-${index}`]}
+              />
+            )}
           </div>
         </div>
       ))}
