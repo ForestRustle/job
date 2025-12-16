@@ -211,7 +211,6 @@ const Experience = () => {
       );
     }
 
-    console.log(resumeStoreData)
     // Валидация каждого WorkPlaceItem
     resumeStoreData.experience.forEach((workPeriod, index) => {
       // company
@@ -419,7 +418,6 @@ const Experience = () => {
         localStorage.removeItem(storageKey);
       }
       catch (error) {
-        console.log("Error patching resume:", error);
         setIsSubmitting(false);
         return false;
       }
