@@ -118,7 +118,9 @@ const ResumeDescription = () => {
 	};
 
 	const isTraining = () => {
-		return data.training.length > 0;
+		if (!Array.isArray(data.training) || data.training.length === 0) return false;
+		
+		return data.training.some(item => item.faculty !== null && item.faculty !== "");
 	};
 
 	const isPrtfolio = () => {
@@ -499,7 +501,7 @@ const ResumeDescription = () => {
 						})}
 					</div>
 				) : (
-					""
+					null
 				)}
 				{data.language.length > 0 ? (
 					<div className={styles.smallBox}>
@@ -529,7 +531,7 @@ const ResumeDescription = () => {
 						})}
 					</div>
 				) : (
-					""
+					null
 				)}
 				{isPrtfolio() ? (
 					<div className={styles.smallBox}>
