@@ -41,7 +41,7 @@ const ModalPublishVacancy = ({ open, handleClose, publish}) => {
       <div className={styles.modalDialog} onClick={(e) => e.stopPropagation()}>
 
         <h2 id="alert-dialog-title" className={styles.modalDialogTitle}>
-          {publish==='publish' ? 'Вакансия опубликованна' : 'Вакансия сохранена в архив'}
+          {publish==='publish' ? 'Вакансия опубликована' : 'Вакансия сохранена в архив'}
         </h2>
         <div className={styles.modalDialogContent}>
           <p id="alert-dialog-description" className={styles.modalDialogText}>
