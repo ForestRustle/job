@@ -1,4 +1,4 @@
-import { useState } from "react";
+import {useEffect, useState} from "react";
 import usePreventScroll from "../../../hooks/usePreventScroll";
 import styles from "./FirstModalForAccount.module.scss";
 import { useDispatch, useSelector } from "react-redux";
@@ -6,6 +6,7 @@ import { postReaction } from "@/store/API/reactionSlice";
 import { postChatMessage } from "@/store/API/chatsSlice";
 import { setIdForReaction } from "@/store/favPageSlice";
 import {getMyResumes} from "@/store/API/resumeSlice";
+import {errorMaxSymbols} from "@/error";
 
 const FirstModalForAccount = ({ onSubmit, onClose }) => {
   const dispatch = useDispatch();
@@ -72,6 +73,10 @@ const FirstModalForAccount = ({ onSubmit, onClose }) => {
     return true;
   };
 
+  useEffect(() => {
+    coverLetter.trim().length > 1000 ? setError(errorMaxSymbols(1000)) : setError('')
+  }, [coverLetter]);
+
   const capitalizeFirst = () =>{
     const text = coverLetter.trim()
     text ? setCoverLetter(text.charAt(0).toUpperCase() + text.slice(1)) : null;
@@ -81,6 +86,7 @@ const FirstModalForAccount = ({ onSubmit, onClose }) => {
   const handleCoverLetterChange = (e) => {
     const text = e.target.value;
     validateCoverLetter(text) ? setCoverLetter(text) : null
+    coverLetter.trim().length > 1000 ? setError(errorMaxSymbols(1000)) : setError('')
   };
 
   return (
