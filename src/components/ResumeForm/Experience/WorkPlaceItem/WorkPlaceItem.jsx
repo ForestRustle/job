@@ -23,7 +23,7 @@ const WorkPlaceItem = ({
   const dispatch = useDispatch();
   const resumeStoreData = useSelector((state) => state.resume.resume);
   const experienceItem = resumeStoreData.experience[count] || {};
-  const [disabledTime, setDisabledTime] = useState(experienceItem.to_date? true : false);
+  const [disabledTime, setDisabledTime] = useState(!!experienceItem.to_date);
   const [expirienceData, setExpirienceData] = useState({
     id: experienceItem.id,
     responsibility: experienceItem.responsibility,
@@ -284,6 +284,7 @@ const WorkPlaceItem = ({
           onChange={handleDisabledTime}
           checked={disabledTime}
           selectedValues={checkboxValue.to_date}
+          onClick={() =>setErrors(errors.filter(error=>error.id !=='timePeriod_0'))}
         />
       </div>
       <div className={styles.inputWrapper}>
