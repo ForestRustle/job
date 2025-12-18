@@ -200,12 +200,10 @@ function FormInput({
 		onChange: handleInputChange,
 		onFocus: handleFocus,
 		onBlur: handleBlur,
-		maxLength: type === "tel" ? undefined : 100,
+		maxLength: type === "tel" || type === 'email' ? undefined : 100,
 		onKeyDown: handleKeyDown,
 		inputMode: type === "number" || type === "textsalary",
 	};
-
-	
 
 	useEffect(() => {
 		if (forFilter) {

@@ -86,8 +86,6 @@ const Experience = () => {
     }
   }, [resumeStoreData]);
 
-
-
   const [disabled, setDisabled] = useState(false);
   const [errors, setErrors] = useState([]);
   const [periodErrors, setPeriodErrors] = useState([]);
@@ -233,17 +231,41 @@ const Experience = () => {
       if (!workPeriod.end_month && !workPeriod.to_date) {
         newErrors.push({
           id: `timePeriod_${index}`,
-          text: '',
+          text: 'Введите месяц',
         });
         updatePeriodErrors(index, { end_month: true });
       }
       if (!workPeriod.end_year && !workPeriod.to_date) {
         newErrors.push({
           id: `timePeriod_${index}`,
-          text: '',
+          text: 'Введите год',
         });
         updatePeriodErrors(index, { end_year: true });
       }
+
+      if(workPeriod.end_year - workPeriod.start_year < 0 && !workPeriod.to_date) {
+        newErrors.push({
+          id: `timePeriod_${index}`,
+          text: 'Год начала работы не может быть больше года окончания'
+        })
+      }
+
+      if(workPeriod.end_year - workPeriod.start_year === 0 && workPeriod.end_month - workPeriod.start_month <0 && !workPeriod.to_date) {
+        newErrors.push({
+          id: `timePeriod_${index}`,
+          text: 'Месяц начала работы не может быть больше месяца окончания'
+        })
+      }
+
+      const currenthMonth = new Date().getMonth()
+      const currentYear = new Date().getFullYear()
+      if((workPeriod.start_year > currentYear) || (workPeriod.start_year===currentYear && workPeriod.start_month > currenthMonth+1)){
+        newErrors.push({
+          id: `timePeriod_${index}`,
+          text: 'Дата начала работы не должна быть больше текущей даты'
+        })
+      }
+
       if (!workPeriod.company_name) {
         newErrors.push({
           id: `company_name_${index}`,
@@ -396,7 +418,6 @@ const Experience = () => {
         localStorage.removeItem(storageKey);
       }
       catch (error) {
-        console.log("Error patching resume:", error);
         setIsSubmitting(false);
         return false;
       }
@@ -423,7 +444,6 @@ const Experience = () => {
         localStorage.removeItem(storageKey);
       }
       catch (error) {
-        console.log("Error patching resume:", error);
         return false;
       }
     }
@@ -469,7 +489,6 @@ const Experience = () => {
         }
       }
       if (res?.error) {
-        console.log("res.error", res?.error)
         hasError = true;
         setRequestErrors(prev => [...prev, i]);
       }

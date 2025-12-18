@@ -8,6 +8,7 @@ function FormCheckbox({
   onChange,
   disabled,
   selectedValues,
+  onClick
 }) {
   const isChecked = (item, index) => {
     const value = array.length > 1 ? (index + 1).toString() : item;
@@ -32,6 +33,7 @@ function FormCheckbox({
                   onChange={onChange}
                   disabled={disabled}
                   checked={isChecked(item, index)}
+                  onClick={onClick}
                 />
                 <label
                   htmlFor={`${id}-${index}`}

@@ -5,18 +5,20 @@ import Link from 'next/link';
 import usePreventScroll from '../../../hooks/usePreventScroll';
 import { BASE_URL } from '@/store/API/path';
 import styles from './ModalDeleteComplete.module.scss';
+import ErrorMessage from '@/components/UI/ErrorMessage/ErrorMessage';
+import { errorMaxSymbols, errorMinSymbols } from '@/error';
 
 const ModalDeleteComplete = ({ open, handleClose, handleNext, handleSkip }) => {
   usePreventScroll(open);
 
   const [reason, setReason] = useState('');
-  const [error, setError] = useState(null);
+  const [error, setError] = useState([]);
   const [isSending, setIsSending] = useState(false);
   const overlayRef = useRef(null);
 
   const handleModalClose = () => {
     setReason('');
-    setError(null);
+    setError([]);
     handleClose();
   };
 
@@ -32,10 +34,28 @@ const ModalDeleteComplete = ({ open, handleClose, handleNext, handleSkip }) => {
     setReason(event.target.value);
   };
 
+  const validateMessage = (text) => {
+    const validationErrors = [];
+      if (text.length > 1000) {
+            validationErrors.push({
+              id: 'text length',
+              text: errorMaxSymbols(1000),
+            });
+      }
+      return validationErrors;
+  };
+
   const sendFeedback = async () => {
     setIsSending(true);
-    setError(null);
-  
+    setError([]);
+
+    const validationErrors = validateMessage(reason);
+    if(validationErrors.length > 0){
+      setError(validationErrors);
+      setIsSending(false);
+      return false;
+    }
+    
     try {
       const response = await fetch(`${BASE_URL}/send_feedback/`, {
         method: 'POST',
@@ -51,16 +71,22 @@ const ModalDeleteComplete = ({ open, handleClose, handleNext, handleSkip }) => {
 
       const data = await response.json();
       console.log('Feedback sent successfully:', data);
+      return true;
     } catch (err) {
       console.error(err);
-      setError('Ошибка при отправке данных. Попробуйте позже.');
+      setError([{
+              id: 'send',
+              text: 'Ошибка при отправке данных. Попробуйте позже.',
+            }])
+      return false;
     } finally {
       setIsSending(false);
     }
   };
 
   const handleSendReason = async () => {
-    await sendFeedback();
+    const res = await sendFeedback();
+    if (!res) return;
     handleModalClose();
     handleNext();
   };
@@ -86,7 +112,13 @@ const ModalDeleteComplete = ({ open, handleClose, handleNext, handleSkip }) => {
             />
           </div>
 
-          {error && <p className={styles.error_text}>{error}</p>}
+          {error.length > 0 && error.map((error) => (
+            <ErrorMessage
+              key={error.id}
+              noimg={true}
+              text={error.text}
+            />
+          ))}
         </div>
 
         <div className={styles.modal_actions}>

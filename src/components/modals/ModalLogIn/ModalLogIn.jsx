@@ -7,7 +7,7 @@ import {hideModalLog, showModalSign} from '@/store/modalSlice';
 import FormInput from '@/components/UI/Form/FormInput/FormInput';
 import PasswordRecovery from '@/components/PasswordRestore/PasswordRecovery';
 import {regexEmail} from '@/regex';
-import {errorEmailFormat, errorMaxSymbols, errorMinSymbols, errorSymbol,} from '@/error';
+import {errorEmailFormat, errorEmpty, errorMaxSymbols, errorMinSymbols, errorSymbol,} from '@/error';
 import styles from './ModalLogIn.module.scss';
 import {switchToAutorization,} from '@/store/authorizationSlice';
 import {postAutorizationData} from '@/store/API/autorizationAndRegistrationSlice';
@@ -89,12 +89,12 @@ const ModalLogIn = ({ open }) => {
     if (normalizedEmail === null) {
       newErrors.push({
         id: 'email',
-        text: '',
+        text: errorEmpty,
       });
-    } else if (normalizedEmail !== null && normalizedEmail.trim() === '') {
+    } else if (normalizedEmail.trim() === '') {
       newErrors.push({
         id: 'email',
-        text: '',
+        text: errorEmpty,
       });
     } else if (normalizedEmail.includes('--')) {
       newErrors.push({
