@@ -19,8 +19,7 @@
   }
   @include _screenMobile {
     width: 320px;
-    min-height: 218px;
-    height: 218px;
+    height: fit-content;
     padding: 20px;
     gap: 12px;
   }
@@ -60,9 +59,6 @@
         @include _screenMobile {
           @include font(18px, $colorText, 400);
           line-height: 21.6px;
-          overflow: hidden;
-          text-overflow: ellipsis;
-          white-space: nowrap;
         }
       }
     }
@@ -100,7 +96,6 @@
     @include _screenMobile {
       width: 280px;
       height: 56px;
-      // display: flex;
       @include flex(column, flex-start, center);
     }
     .card__data__city,
@@ -152,11 +147,8 @@
 .card__title {
   @include _screenMobile {
     width: 280px;
-    height: 24px;
+    height: fit-content;
     font-size: 20px;
     line-height: 24px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
   }
 }

@@ -157,7 +157,7 @@
           @include _screenMobile {
             width: 100%;
             max-width: 320px;
-            height: 60px;
+            height: fit-content;
           }
           .head__title__name {
             width: 100%;
@@ -188,7 +188,7 @@
             @include _screenMobile {
               width: 100%;
               max-width: 320px;
-              height: 26px;
+              height: fit-content;
               font-size: 22px;
               line-height: 26.4px;
             }
