@@ -29,14 +29,14 @@ import {
 	updateRegistrationData
 } from "@/store/API/autorizationAndRegistrationSlice";
 import {disableAutorization, switchToAutorization,} from "@/store/authorizationSlice";
-import {hideModalLog, hideModalSign, showModalLog} from "@/store/modalSlice";
+import {hideModalSign, showModalLog} from "@/store/modalSlice";
 import {switchToApplicant, switchToEmployer} from "@/store/modeSlice";
 import React, {useCallback, useEffect, useRef, useState} from "react";
 import {useDispatch, useSelector} from "react-redux";
 import usePreventScroll from "../../../hooks/usePreventScroll";
 import styles from "./ModalSignUp.module.scss";
 import {getApplicantData, getEmployerData,} from "@/store/API/accountUserSlice";
-import {usePathname, useRouter} from "next/navigation";
+import {useRouter} from "next/navigation";
 import {useUserId} from "@/hooks/useUserId";
 import {normalizeFormText} from "@/utils/normalizeFormText";
 import {CloseButton} from "@/components/UI/CloseButton/CloseButton";
@@ -62,7 +62,6 @@ const safeParse = (value, defaultValue) => {
 const ModalSignUp = ({ open }) => {
 	const router = useRouter();
 	const { isMobile } = useResponsiveLayout();
-	const pathname = usePathname();
 	usePreventScroll(open);
 	// данные для обновления стора
 	const dispatch = useDispatch();
@@ -627,10 +626,8 @@ const ModalSignUp = ({ open }) => {
 		}
 
 		// Проверяем punycode в domain части
-		if (domain.includes('xn--')) {
-			return true;
-		}
-		return false;
+		return domain.includes('xn--');
+
 	}
 
 
@@ -664,7 +661,7 @@ const ModalSignUp = ({ open }) => {
 
 			if (normalizedData.email === null) {
 				emailErrors.push(errorEmpty);
-			} else if (normalizedData.email !== null && normalizedData.email.trim() === "") {
+			} else if (normalizedData.email.trim() === "") {
 				emailErrors.push(errorEmpty);
 			}
 
@@ -717,7 +714,6 @@ const ModalSignUp = ({ open }) => {
 						text: errorEmpty,
 					});
 				} else if (
-					normalizedData.first_name !== null &&
 					normalizedData.first_name.trim() === ""
 				) {
 					newErrors.push({
