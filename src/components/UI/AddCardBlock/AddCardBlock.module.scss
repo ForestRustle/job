@@ -29,7 +29,8 @@
   box-shadow: -1px 1px 20px 0px $colorShadowCards;
   
   @include _screenMobile {
-    display: none;
+    width: 320px;
+    height: 214px;
   }
 
   .addBlock__title {
@@ -38,6 +39,12 @@
     @include font(20px, $colorText, 400);
     line-height: 24px;
     text-align: center;
+    
+    @include _screenMobile {
+      width: 100%;
+      height: auto;
+      font-size: 18px;
+    }
   }
 
   .addBlock__button {
