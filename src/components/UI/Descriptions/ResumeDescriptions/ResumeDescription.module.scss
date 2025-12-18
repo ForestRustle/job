@@ -14,9 +14,8 @@
   @include _screenMobile {
     width: 100%;
     max-width: 360px;
-    //  height: 2516px;
     height: fit-content;
-    padding: 0px;
+    padding: 0;
     padding-top: 15px;
     gap: 24px;
   }
@@ -106,7 +105,6 @@
     @include _screenMobile {
       width: 100%;
       max-width: 320px;
-      // height: 428px;
       height: fit-content;
       flex-direction: column;
     }
@@ -131,7 +129,6 @@
       width: 100%;
       max-width: 450px;
       height: fit-content;
-      // gap: 24px;
       @include _screenMobile {
         width: 100%;
         max-width: 320px;
@@ -153,7 +150,7 @@
         .head__title {
           width: 100%;
           max-width: 450px;
-          height: 72px;
+          height: fit-content;
           display: flex;
           flex-direction: column;
           gap: 12px;
@@ -165,13 +162,10 @@
           .head__title__name {
             width: 100%;
             max-width: 450px;
-            height: 24px;
+            height: fit-content;
             @include font(20px, $colorText, 400);
             line-height: 24px;
             text-align: left;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
             @include _screenMobile {
               width: 100%;
               max-width: 320px;
@@ -183,14 +177,14 @@
           .head__title__position {
             width: 100%;
             max-width: 450px;
-            height: 36px;
+            height: fit-content;
             @include font(30px, $colorText, 500);
             line-height: 36px;
             letter-spacing: 0.02em;
             text-align: left;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            //white-space: nowrap;
+            //overflow: hidden;
+            //text-overflow: ellipsis;
             @include _screenMobile {
               width: 100%;
               max-width: 320px;
@@ -308,7 +302,6 @@
           width: 100%;
           max-width: 224px;
           height: 46px;
-          //  padding: 12px 24px;
           border-radius: 10px;
           background: $colorButtonDark;
           @include font(20px, $colorTextLight, 400);
@@ -336,16 +329,13 @@
   .card__description {
     width: 100%;
     max-width: 646px;
-    // height: 1868px;
     height: fit-content;
     display: flex;
     flex-direction: column;
     gap: 28px;
-    // overflow: scroll;
     @include _screenMobile {
       width: 100%;
       max-width: 320px;
-      // height: 46px;
       height: fit-content;
     }
     .card__description__info {
@@ -621,8 +611,6 @@
         @include font(16px, $colorTextChangeInfo, 400);
         line-height: 19.2px;
         text-align: center;
-        // text-underline-position: from-font;
-        // text-decoration-skip-ink: none;
         text-decoration: none;
         cursor: pointer;
         @include _screenMobile {
@@ -631,7 +619,7 @@
           height: 17px;
           font-size: 14px;
           line-height: 16.8px;
-          letter-spacing: 0%;
+          letter-spacing: normal;
         }
       }
     }

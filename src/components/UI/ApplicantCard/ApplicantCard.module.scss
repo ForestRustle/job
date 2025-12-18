@@ -4,8 +4,7 @@
 .card {
   max-width: 498px;
   width: 100%;
-  // height: fit-content;
-  min-height: 262px;
+  height: fit-content;
   padding: 24px;
   display: flex;
   flex-direction: column;
@@ -13,7 +12,7 @@
   border-radius: 14px;
   background: $colorBackgroundForm;
   border: 0.5px solid $colorCircle;
-  box-shadow: 2px 2px 6px 0px $colorShadowCardsSkeleton;
+  box-shadow: 2px 2px 6px 0 $colorShadowCardsSkeleton;
   cursor: pointer;
   &:active {
     border: 2px solid $colorItemBorder;
