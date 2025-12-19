@@ -47,8 +47,8 @@ const Additional = () => {
   const dispatch = useDispatch();
   const resumeStoreData = useSelector((state) => state.resume.resume);
   const isClearedLanguageErrors = useRef(false);
+  const initialPortfolioFiles = useRef(null);
 
-  // const resumeStoreData = useSelector((state) => state.resumeStoreData);
 
   const birthDate = useSelector((state) => state.resume.resume.birthDate);
 
@@ -101,6 +101,15 @@ const Additional = () => {
     };
     initProtection();
   }, []);
+
+  useEffect(() => {
+    if (resumeStoreData.id && !initialPortfolioFiles.current) {
+      initialPortfolioFiles.current = resumeStoreData.portfolio.map(item => ({
+        id: item.id,
+        portfolio_file: item.portfolio_file,
+      }));
+    }
+  }, [resumeStoreData.id, resumeStoreData.portfolio]);
 
   useEffect(() => {
     if (!isClearedLanguageErrors.current) return;
@@ -438,13 +447,34 @@ const Additional = () => {
         portfolio_link: item.portfolio_link,
         resume: resumeStoreData.id,
       };
+      
+      // Определяем, что отправлять в поле file
+      let fileToSend;
+      if (item.portfolio_file instanceof File) {
+        // Новый файл загружен
+        fileToSend = item.portfolio_file;
+      } else if (item.portfolio_file === null && item.id) {
+        // Файл стал null, проверяем был ли файл изначально
+        const initialFile = initialPortfolioFiles.current?.find(f => f.id === item.id);
+        if (initialFile && initialFile.portfolio_file !== null) {
+          // Файл был, но удалили → отправляем null для удаления
+          fileToSend = null;
+        } else {
+          // Файла не было изначально → не отправляем
+          fileToSend = undefined;
+        }
+      } else {
+        // Файл не изменялся (строка URL) или это новая запись без файла
+        fileToSend = undefined;
+      }
+      
       let res;
       if (item.id) {
         res = await dispatch(
           patchResumePortfolio({
             id_resume: item.id,
             data: fetchData,
-            file: item.portfolio_file,
+            file: fileToSend,
           })
         );
       } else {

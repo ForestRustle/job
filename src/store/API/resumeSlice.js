@@ -653,8 +653,32 @@ export const patchResumePortfolio = createAsyncThunk(
 
       const responseJson = await response.json();
 
-      // Только если file — это File, отправляем PATCH с файлом
-      if (file && file instanceof File) {
+      if (file === null) {
+        const deleteFileData = { portfolio_file: null };
+        
+        const deleteResponse = await fetch(
+          `${BASE_URL}${API_ROUTES.RESUME.PORTFOLIO_BY_ID(id_resume)}`,
+          {
+            method: 'PATCH',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${useCookie('access_token')}`,
+            },
+            body: JSON.stringify(deleteFileData),
+          }
+        );
+
+        if (!deleteResponse.ok) {
+          const errorText = await deleteResponse.text();
+          const errorObject = JSON.parse(errorText);
+          return thunkAPI.rejectWithValue(errorObject);
+        }
+
+        const finalResponse = await deleteResponse.json();
+        return finalResponse;
+      }
+
+      if (file instanceof File) {
         const fileFormData = new FormData();
         fileFormData.append('portfolio_file', file);
 
@@ -678,7 +702,6 @@ export const patchResumePortfolio = createAsyncThunk(
         const finalResponse = await fileResponse.json();
         return finalResponse;
       }
-
       return responseJson;
     } catch (error) {
       return thunkAPI.rejectWithValue({ message: error.message });
