@@ -20,8 +20,10 @@ import {
   postResumeLanguage,
   patchResumeTraining,
   postResumeTraining,
+  deleteResumeTraining,
   patchResumePortfolio,
   postResumePortfolio,
+  deleteResumePortfolio,
 } from '@/store/API/resumeSlice';
 import styles from './Additional.module.scss';
 import { regexUrl, regexText, regexLetterNumberSymbol } from '@/regex';
@@ -298,17 +300,17 @@ const Additional = () => {
     if (resumeStoreData.training.length > 1) {
       dispatch(deleteCourse(index));
       if (id) {
-        dispatch(deleteResumeLanguage(id));
+        dispatch(deleteResumeTraining(id));
       }
     }
   };
 
   const handleDeletePortfolio = (index, id) => {
     if (resumeStoreData.portfolio.length > 1) {
-      dispatch(deletePortfolio(index));
-      if (id) {
-        dispatch(deleteResumeLanguage(id));
-      }
+    dispatch(deletePortfolio(index));
+    if (id) {
+      dispatch(deleteResumePortfolio(id));
+    }
     }
   };
 
