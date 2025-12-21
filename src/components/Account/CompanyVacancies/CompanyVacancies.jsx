@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
-import { useSelector, useDispatch, shallowEqual } from "react-redux";
+import React, {useEffect, useMemo, useState} from "react";
+import {shallowEqual, useDispatch, useSelector} from "react-redux";
 import styles from "./CompanyVacancies.module.scss";
 import {
   setActiveVacancies,
@@ -14,14 +14,14 @@ import {
 } from "@/store/CompanyVacanciesSlice";
 import { getAllFilteredVacancies } from "@/utils/vacancyFilters";
 import ModalDelVacancy from "@/components/modals/ModalDelVacancy/ModalDelVacancy";
-import { deleteAllArchivedVacancies, getVacanciesListForEmployer } from "@/store/API/vacanciesSlice";
+import { deleteAllArchivedVacancies, getVacanciesListForEmployer, patchVacancy } from "@/store/API/vacanciesSlice";
 import VacansyCompanyCardSkeleton from "@/components/UI/VacancyCard/Skelertons/VacancyCompanyCardSkeletons";
 import Card from "@/components/UI/Card/Card";
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 import ModalModerationWarning from '@/components/modals/ModalModerationWarning/ModalModerationWarning';
 import { closeWarningModal } from "@/store/formSlice";
-import { patchVacancy } from "@/store/API/vacanciesSlice";
-import {AddVacancy} from "@/components/UI/VacancyCard/AddVacancy/AddVacancy";
+import AddCardBlock from "@/components/UI/AddCardBlock/AddCardBlock";
+import { linkHrefCreateVacancy } from "@/Links";
 
 const CompanyVacancies = () => {
   const dispatch = useDispatch();
@@ -162,7 +162,7 @@ const CompanyVacancies = () => {
             <div className={styles.container__content}>
               {!currentVacancies || currentVacancies.length === 0 ? (
                     <div className={styles.container__content__empty}>
-                      <AddVacancy/>
+                      <AddCardBlock href={linkHrefCreateVacancy} title={'Добавить новую вакансию'}/>
                       <p className={styles.container__content__message}>Нет вакансий</p>
                     </div>
 
@@ -170,7 +170,6 @@ const CompanyVacancies = () => {
                   [...Array(n)].map((_, index) => <VacansyCompanyCardSkeleton key={index}/>)
               ) : (
                 <>
-                  <AddVacancy/>
                   {currentVacancies.map((item) => (
                     <Card
                       key={item.id}
