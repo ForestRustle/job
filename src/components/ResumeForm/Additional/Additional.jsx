@@ -146,12 +146,12 @@ const Additional = () => {
     resumeStoreData.training.forEach((course, index) => {
       const { institute_name, faculty, profession, training_end_year } = course;
 
-      if (!institute_name && !faculty && !profession && !training_end_year) {
+      if (!institute_name && !faculty && !profession && !training_end_year && !course.certificate) {
         isValid = true;
       }
 
       // Проверяем, если хотя бы одно поле заполнено
-      if (institute_name || faculty || profession || training_end_year) {
+      if (institute_name || faculty || profession || training_end_year || course.certificate) {
         if (!institute_name) {
           newErrors[`institute_name-${index}`] = errorEmpty;
           isValid = false;
@@ -355,7 +355,7 @@ const Additional = () => {
 
   const years = [];
   for (
-    let i = new Date().getFullYear() + 10;
+    let i = new Date().getFullYear() + 9;
     i !== new Date(1970, 0, 1).getFullYear() - 1;
     i--
   ) {
@@ -403,13 +403,25 @@ const Additional = () => {
     // Курсы
     for (let i = 0; i < resumeStoreData.training.length; i++) {
       const item = resumeStoreData.training[i];
-      const fetchData = {
+      let fetchData;
+      if(item.certificate === null) {
+         fetchData = {
+          institute_name: item.institute_name,
+          faculty: item.faculty,
+          profession: item.profession,
+          training_end_year: item.training_end_year,
+          certificate: null,
+          resume: resumeStoreData.id,
+        };
+      } else {
+       fetchData = {
         institute_name: item.institute_name,
         faculty: item.faculty,
         profession: item.profession,
         training_end_year: item.training_end_year,
         resume: resumeStoreData.id,
       };
+      }
       let res;
       if (item.id) {
         res = await dispatch(

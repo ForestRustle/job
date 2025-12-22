@@ -754,23 +754,6 @@ export const patchResumeTraining = createAsyncThunk(
     if (!validateTokenSecurity()) {
       return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
     }
-    const sendData =
-      file === null
-        ? {
-            institute_name: data.institute_name,
-            faculty: data.faculty,
-            profession: data.profession,
-            training_end_year: data.training_end_year,
-            certificate: file,
-            resume: data.id,
-          }
-        : {
-            institute_name: data.institute_name,
-            faculty: data.faculty,
-            profession: data.profession,
-            training_end_year: data.training_end_year,
-            resume: data.id,
-          };
     try {
       // Первый запрос для обновления данных
       const response = await fetch(`${BASE_URL}${API_ROUTES.RESUME.TRAINING_BY_ID(id_resume)}`, {
@@ -795,7 +778,7 @@ export const patchResumeTraining = createAsyncThunk(
       console.log('Response data:', responseJson);
 
       // Если файл есть, отправляем его во втором запросе
-      if (file) {
+      if (file && file instanceof File) {
         const fileFormData = new FormData();
         fileFormData.append('certificate', file);
 
