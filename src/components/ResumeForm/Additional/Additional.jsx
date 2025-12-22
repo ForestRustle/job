@@ -20,8 +20,10 @@ import {
   postResumeLanguage,
   patchResumeTraining,
   postResumeTraining,
+  deleteResumeTraining,
   patchResumePortfolio,
   postResumePortfolio,
+  deleteResumePortfolio,
 } from '@/store/API/resumeSlice';
 import styles from './Additional.module.scss';
 import { regexUrl, regexText, regexLetterNumberSymbol } from '@/regex';
@@ -47,8 +49,8 @@ const Additional = () => {
   const dispatch = useDispatch();
   const resumeStoreData = useSelector((state) => state.resume.resume);
   const isClearedLanguageErrors = useRef(false);
+  const initialPortfolioFiles = useRef(null);
 
-  // const resumeStoreData = useSelector((state) => state.resumeStoreData);
 
   const birthDate = useSelector((state) => state.resume.resume.birthDate);
 
@@ -101,6 +103,15 @@ const Additional = () => {
     };
     initProtection();
   }, []);
+
+  useEffect(() => {
+    if (resumeStoreData.id && !initialPortfolioFiles.current) {
+      initialPortfolioFiles.current = resumeStoreData.portfolio.map(item => ({
+        id: item.id,
+        portfolio_file: item.portfolio_file,
+      }));
+    }
+  }, [resumeStoreData.id, resumeStoreData.portfolio]);
 
   useEffect(() => {
     if (!isClearedLanguageErrors.current) return;
@@ -289,17 +300,17 @@ const Additional = () => {
     if (resumeStoreData.training.length > 1) {
       dispatch(deleteCourse(index));
       if (id) {
-        dispatch(deleteResumeLanguage(id));
+        dispatch(deleteResumeTraining(id));
       }
     }
   };
 
   const handleDeletePortfolio = (index, id) => {
     if (resumeStoreData.portfolio.length > 1) {
-      dispatch(deletePortfolio(index));
-      if (id) {
-        dispatch(deleteResumeLanguage(id));
-      }
+    dispatch(deletePortfolio(index));
+    if (id) {
+      dispatch(deleteResumePortfolio(id));
+    }
     }
   };
 
@@ -462,13 +473,34 @@ const Additional = () => {
         portfolio_link: item.portfolio_link,
         resume: resumeStoreData.id,
       };
+      
+      // Определяем, что отправлять в поле file
+      let fileToSend;
+      if (item.portfolio_file instanceof File) {
+        // Новый файл загружен
+        fileToSend = item.portfolio_file;
+      } else if (item.portfolio_file === null && item.id) {
+        // Файл стал null, проверяем был ли файл изначально
+        const initialFile = initialPortfolioFiles.current?.find(f => f.id === item.id);
+        if (initialFile && initialFile.portfolio_file !== null) {
+          // Файл был, но удалили → отправляем null для удаления
+          fileToSend = null;
+        } else {
+          // Файла не было изначально → не отправляем
+          fileToSend = undefined;
+        }
+      } else {
+        // Файл не изменялся (строка URL) или это новая запись без файла
+        fileToSend = undefined;
+      }
+      
       let res;
       if (item.id) {
         res = await dispatch(
           patchResumePortfolio({
             id_resume: item.id,
             data: fetchData,
-            file: item.portfolio_file,
+            file: fileToSend,
           })
         );
       } else {
@@ -536,6 +568,19 @@ const Additional = () => {
               value={language.language}
               isNumber={true}
               onChange={(selectedValue) => {
+                const isDuplicate = resumeStoreData.language.some(
+                  (item, i) => i !== index && item.language === selectedValue
+                );
+
+                if (isDuplicate) {
+                  dispatch(updateLanguage({ index, key: 'language', value: '' }));
+                  setErrors(prev => ({
+                    ...prev,
+                    [`language-${index}`]: 'Данный язык уже выбран',
+                  }));
+                  return; 
+                }
+
                 dispatch(
                   updateLanguage({
                     index,
@@ -575,6 +620,11 @@ const Additional = () => {
                 });
               }}
             />
+             {errors[`language-${index}`] && (
+              <ErrorMessage
+                text={errors[`language-${index}`] === errorEmpty ? '' : errors[`language-${index}`]}
+              />
+            )}
           </div>
         </div>
       ))}
