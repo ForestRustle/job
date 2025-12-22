@@ -32,7 +32,7 @@ const Nav = ({
     window.history.back();
   };
   const { isMobile } = useResponsiveLayout();
-  const mode = useUserRole();
+  const { isApplicant } = useUserRole();
   const navigation = useSelector(({ navigation }) => navigation.backPage);
   const dispatch = useDispatch();
 
@@ -175,13 +175,13 @@ const Nav = ({
       <>
         <Link
           className={`${styles.nav__item}  ${styles.main}`}
-          href={mode ? '/vacancies' : '/resumes'}
+          href={isApplicant ? '/vacancies' : '/resumes'}
         >
           Главная страница
         </Link>
         <Link
           className={`${styles.nav__item} ${styles.main_mobile} ${styles.noline}`}
-          href={mode ? '/vacancies' : '/resumes'}
+          href={isApplicant ? '/vacancies' : '/resumes'}
         >
           Главная
         </Link>
