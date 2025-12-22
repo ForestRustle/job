@@ -95,7 +95,7 @@ const Card = ({item, isSelected = false }) => {
       dispatch(setSelectedVacancyStore(item));
       // dispatch(getVacancyForEmployer(id));
       localStorage.setItem("selectedVacancyId", id);
-    } else if (isApplicant && id !== selectedResume?.id) {
+    } else if (isApplicant) {
       dispatch(getResumeDetailById(id));
       localStorage.setItem("selectedResumeId", id);
     }
