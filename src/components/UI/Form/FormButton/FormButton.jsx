@@ -6,12 +6,15 @@ import {usePathname} from 'next/navigation';
 import {isVacancyCreateRoute, isVacancyEditMode} from '@/constants/routes';
 import {patchVacancy} from "@/store/API/vacanciesSlice";
 import ModalPublishVacancy from "@/components/modals/ModalPublish/ModalPublishVacancy";
+import ModalPublishResume from "@/components/modals/ModalPublish/ModalPublishResume";
 import {useState} from "react";
+import {useUserRole} from "@/hooks/useUserRole";
 
 
 const FormButton = ({ themeBack, onClickNext, onClickBack, onSaveToArchive }) => {
   const dispatch = useDispatch();
   const pathname = usePathname();
+  const { isApplicant, isEmployer } = useUserRole();
   const { currentStep, totalSteps } = useSelector((state) => state.progress);
   const isEditVacancyMode = isVacancyEditMode(pathname);
   const isCreateVacancyMode = isVacancyCreateRoute(pathname);
@@ -38,16 +41,16 @@ const FormButton = ({ themeBack, onClickNext, onClickBack, onSaveToArchive }) =>
   };
    
   const handlePublish = async () => {
-    if(vacancy.vacancy.id){
-      let {id, ...data} = vacancy.vacancy
-      data = {publish: 1, ...data}
-      dispatch(patchVacancy({id,data}))
-      setPub('publish')
-    }else{
-      if(onClickNext && typeof onClickNext === 'function') {
-        await onClickNext();
+      if( isEmployer && vacancy.vacancy.id){
+        let {id, ...data} = vacancy.vacancy;
+        data = {publish: 1, ...data};
+        dispatch(patchVacancy({id, data}));
+        setPub('publish');
+      } else {
+        if(onClickNext && typeof onClickNext === 'function') {
+          await onClickNext();
+        }
       }
-    }
   };
 
   const handleSaveToArchive = async () => {
@@ -107,7 +110,7 @@ const FormButton = ({ themeBack, onClickNext, onClickBack, onSaveToArchive }) =>
           open={true}
           handleClose={() => setPub(null)}
         />
-      )}
+      )}   
      
     </>
   );
