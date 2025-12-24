@@ -157,8 +157,12 @@ const Additional = () => {
     resumeStoreData.training.forEach((course, index) => {
       const { institute_name, faculty, profession, training_end_year } = course;
 
+      if (!institute_name && !faculty && !profession && !training_end_year && !course.certificate) {
+        isValid = true;
+      }
+
       // Проверяем, если хотя бы одно поле заполнено
-      if (institute_name || faculty || profession || training_end_year) {
+      if (institute_name || faculty || profession || training_end_year || course.certificate) {
         if (!institute_name) {
           newErrors[`institute_name-${index}`] = errorEmpty;
           isValid = false;
@@ -362,7 +366,7 @@ const Additional = () => {
 
   const years = [];
   for (
-    let i = new Date().getFullYear() + 10;
+    let i = new Date().getFullYear() + 9;
     i !== new Date(1970, 0, 1).getFullYear() - 1;
     i--
   ) {
@@ -434,13 +438,25 @@ const Additional = () => {
     // Курсы
     for (let i = 0; i < resumeStoreData.training.length; i++) {
       const item = resumeStoreData.training[i];
-      const fetchData = {
+      let fetchData;
+      if(item.certificate === null) {
+         fetchData = {
+          institute_name: item.institute_name,
+          faculty: item.faculty,
+          profession: item.profession,
+          training_end_year: item.training_end_year,
+          certificate: null,
+          resume: resumeStoreData.id,
+        };
+      } else {
+       fetchData = {
         institute_name: item.institute_name,
         faculty: item.faculty,
         profession: item.profession,
         training_end_year: item.training_end_year,
         resume: resumeStoreData.id,
       };
+      }
       let res;
       if (item.id) {
         res = await dispatch(
@@ -680,9 +696,7 @@ const Additional = () => {
             {errors[`institute_name-${index}`] && (
               <ErrorMessage
                 text={
-                  errors[`institute_name-${index}`] === errorEmpty
-                    ? ''
-                    : errors[`institute_name-${index}`]
+                  errors[`institute_name-${index}`] 
                 }
               />
             )}
@@ -702,9 +716,7 @@ const Additional = () => {
             {errors[`faculty-${index}`] && (
               <ErrorMessage
                 text={
-                  errors[`faculty-${index}`] === errorEmpty
-                    ? ''
-                    : errors[`faculty-${index}`]
+                  errors[`faculty-${index}`] 
                 }
               />
             )}
@@ -723,9 +735,8 @@ const Additional = () => {
           {errors[`profession-${index}`] && (
             <ErrorMessage
               text={
-                errors[`profession-${index}`] === errorEmpty
-                  ? ''
-                  : errors[`profession-${index}`]
+                errors[`profession-${index}`]
+                 
               }
             />
           )}
@@ -759,13 +770,38 @@ const Additional = () => {
                   });
                 }}
               />
+              {course.training_end_year && (
+                <button
+                  type="button"
+                  className={styles.removeFileButton}
+                  onClick={() => {
+                    dispatch(
+                      updateCourse({
+                        index,
+                        key: 'training_end_year',
+                        value: null,
+                      })
+                    );
+                    setErrors((prevErrors) => {
+                      const newErrors = { ...prevErrors };
+                      delete newErrors[`training_end_year-${index}`];
+                      return newErrors;
+                    });
+                  }}
+                  title="Очистить год"
+                >
+                  <img
+                    className={styles.removeFileIcon}
+                    src="/images/form/cleanInput.svg"
+                    alt="Очистить"
+                  />
+                </button>
+              )}
               <Tooltip text="Если еще учитесь, укажите примерный год окончания" />
               {errors[`training_end_year-${index}`] && (
                 <ErrorMessage
                   text={
-                    errors[`training_end_year-${index}`] === errorEmpty
-                      ? ''
-                      : errors[`training_end_year-${index}`]
+                    errors[`training_end_year-${index}`] 
                   }
                 />
               )}
