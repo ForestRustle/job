@@ -33,9 +33,8 @@ const Header = () => {
 	const modal = useSelector(({ modal }) => modal);
 	const authorization = useSelector(({ authorization }) => authorization);
 	const accountUser = useSelector((state) => state.accountUser);
-	const ACCESS_TOKEN = useCookie("access_token");
-	const userId = useUserId("access_token");
-
+	const pathname = usePathname();
+	
 	const [filter, setFilter] = useState(false);
 	const [vacancy, setVacancy] = useState(false);
 	const [resume, setResume] = useState(false);
@@ -43,7 +42,16 @@ const Header = () => {
 	const [isAuthorized, setIsAuthorized] = useState(false);
 	const [headerClass, setHeaderClass] = useState(`${styles.header}`);
 	const [isBurgerOpen, setIsBurgerOpen] = useState(false);
-	const pathname = usePathname();
+	const [accessToken, setAccessToken] = useState(null);
+	
+	// Обновляем токен при изменении authorization
+	useEffect(() => {
+		const token = useCookie("access_token");
+		setAccessToken(token);
+	}, [authorization]);
+	
+	const ACCESS_TOKEN = accessToken;
+	const userId = useUserId("access_token");
 
 	const activeIcon = {
 		chat: pathname.includes("chat"),
@@ -123,8 +131,9 @@ const Header = () => {
 	};
 
 	useEffect(() => {
-		ACCESS_TOKEN ? setIsAuthorized(true) : setIsAuthorized(false);
-	}, [ACCESS_TOKEN]);
+		const hasToken = ACCESS_TOKEN !== null && ACCESS_TOKEN !== undefined;
+		setIsAuthorized(hasToken && authorization);
+	}, [ACCESS_TOKEN, authorization]);
 
 	const handleBurgerClick = () => {
 		setIsBurgerOpen(!isBurgerOpen);
