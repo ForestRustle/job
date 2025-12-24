@@ -276,6 +276,9 @@ const autorizationAndRegistrationSlice = createSlice({
 		switchToFalseKeys: (state, action) => {
 			state.keys = false;
 		},
+		clearResponseErrors: (state) => {
+			state.responseErrors = [];
+		},
 		clearRegistrationData: (state) => {
 			state.registrationData = {
 				mode: {
@@ -402,6 +405,7 @@ export const {
 	updateAuthorizationData,
 	updateRegistrationData,
 	switchToFalseKeys,
+	clearResponseErrors,
 	clearRegistrationData,
 } = autorizationAndRegistrationSlice.actions;
 
