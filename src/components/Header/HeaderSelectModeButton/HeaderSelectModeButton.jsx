@@ -5,7 +5,6 @@ import { switchToFalseKeys } from '@/store/API/autorizationAndRegistrationSlice'
 import { disableAutorization } from '@/store/authorizationSlice';
 import { switchToApplicant, switchToEmployer } from '@/store/modeSlice';
 import { clearFilterData } from '@/store/filterSlice';
-import Cookies from 'js-cookie';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -15,6 +14,9 @@ import ErrorSupport from '../../UI/ErrorSupport/ErrorSupport';
 import LoginNotification from '../../UI/LoginNotification/LoginNotification';
 import { useRemoveAllCookies } from '@/hooks/useRemoveAllCookie';
 import { cleanAccountUser } from '@/store/API/accountUserSlice';
+import { resetResume } from '@/store/API/resumeSlice';
+import { resetVacancy } from '@/store/API/vacanciesSlice';
+import { clearRegistrationData } from '@/store/API/autorizationAndRegistrationSlice';
 
 function HeaderSelectModeButton({
   className,
@@ -56,38 +58,33 @@ function HeaderSelectModeButton({
     }
   }, [modeCurrent, pathname]);
 
-  const handleChange = (selectedItem, index) => {
-    console.log(selectedItem);
-    if (selectedItem === 'Работодатель') {
-      dispatch(showModalLog());
-    }
+  const handleChange = (selectedItem) => {
     setIsOpen(false);
     setMode(selectedItem);
+    
+    // Полный разлогин при смене режима
+    // 1. Удаляем все cookies
+    useRemoveAllCookies();
+    
+    // 2. Очищаем Redux state
+    dispatch(disableAutorization()); // Исправлено: добавлены скобки
+    dispatch(cleanAccountUser());
+    dispatch(clearFilterData());
+    dispatch(resetResume()); // Очищаем данные резюме
+    dispatch(resetVacancy()); // Очищаем данные вакансий
+    dispatch(clearRegistrationData()); // Очищаем данные регистрации
+    dispatch(switchToFalseKeys());
+    
+    // 3. Устанавливаем режим и перенаправляем
     if (selectedItem === modes[0].label) {
-      dispatch(disableAutorization);
-      dispatch(switchToApplicant);
-      // Очищаем фильтр при смене на соискателя
-      dispatch(clearFilterData());
+      dispatch(switchToApplicant()); // Исправлено: добавлены скобки
       router.push('/vacancies');
-      Cookies.remove('access_token');
-      Cookies.remove('refresh_token');
-      Cookies.remove('user_mode');
-      useRemoveAllCookies();
-      dispatch(cleanAccountUser());
-      dispatch(switchToFalseKeys());
     }
     if (selectedItem === modes[1].label) {
-      dispatch(disableAutorization);
-      dispatch(switchToEmployer);
-      // Очищаем фильтр при смене на работодателя
-      dispatch(clearFilterData());
+      dispatch(switchToEmployer()); // Исправлено: добавлены скобки
       router.push('/resumes');
-      Cookies.remove('access_token');
-      Cookies.remove('refresh_token');
-      Cookies.remove('user_mode');
-      useRemoveAllCookies();
-      dispatch(cleanAccountUser());
-      dispatch(switchToFalseKeys());
+      // Показываем модалку логина для работодателя ПОСЛЕ очистки данных
+      dispatch(showModalLog());
     }
   };
 
