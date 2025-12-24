@@ -26,7 +26,8 @@ import {
 	postEmployerData,
 	postResendEmailData,
 	postVerifyData,
-	updateRegistrationData
+	updateRegistrationData,
+	clearResponseErrors
 } from "@/store/API/autorizationAndRegistrationSlice";
 import {disableAutorization, switchToAutorization,} from "@/store/authorizationSlice";
 import {hideModalSign, showModalLog} from "@/store/modalSlice";
@@ -40,6 +41,7 @@ import {useRouter} from "next/navigation";
 import {useUserId} from "@/hooks/useUserId";
 import {normalizeFormText} from "@/utils/normalizeFormText";
 import {CloseButton} from "@/components/UI/CloseButton/CloseButton";
+import Cookies from "js-cookie";
 
 const defaultPageState = {
 	mode: true,
@@ -101,9 +103,22 @@ const ModalSignUp = ({ open }) => {
 
 	useEffect(() => {
 		if (!open) return;
+		dispatch(updateRegistrationData({
+			nameKey: "verify",
+			data: {
+				email: null,
+				otp: null,
+			}
+		}));
+		dispatch(updateRegistrationData({
+			nameKey: "verified",
+			data: ""
+		}));
+		dispatch(clearResponseErrors());
 		setErrors([]);
 		setErrorOtp(false);
-	}, [open]);
+		setPasswordErrors([]);
+	}, [open, dispatch]);
 
 	useEffect(() => {
 		if (!hasMounted.current) {
@@ -392,23 +407,22 @@ const ModalSignUp = ({ open }) => {
 		if (storeData.verify.otp !== null) {
 			if (storeData.verify.otp.length === 4) {
 				dispatch(postVerifyData(formData));
-				if (storeData.verified) {
-					setShowedPage((prev) => ({
-						...prev,
-						step2: false,
-						verified: true,
-					}));
-					sessionStorage.removeItem("signupData");
-					sessionStorage.removeItem("modalCurrentState");
-					setErrorOtp(false);
-					dispatch(switchToAutorization());
-					showedPage.applicant
-						? dispatch(switchToApplicant())
-						: dispatch(switchToEmployer());
-				}
-			}
+			} 
 		}
 	}, [storeData.verify.otp]);
+
+	useEffect(() => {
+		if (storeData.verified) {
+			setShowedPage((prev) => ({
+				...prev,
+				step2: false,
+				verified: true,
+			}));
+			sessionStorage.removeItem("signupData");
+			sessionStorage.removeItem("modalCurrentState");
+			setErrorOtp(false);
+		} 
+	}, [storeData.verified]);
 
 	useEffect(() => {
 		setErrorOtp(false);
@@ -426,7 +440,6 @@ const ModalSignUp = ({ open }) => {
 		}
 	}, [responseErrors]);
 
-	//! авторизация после отправки данных
 	useEffect(() => {
 		if (storeData.verified) {
 			const postAuthorization = showedPage.applicant
@@ -442,36 +455,47 @@ const ModalSignUp = ({ open }) => {
 						password: storeData.employer.password,
 					})
 				);
-			postAuthorization
-				.then((response) => {
-					if (!response.error) {
-						if (showedPage.applicant) {
-							dispatch(getApplicantData(useUserId("access_token")));
-						} else {
-							dispatch(getEmployerData(useUserId("access_token")));
-						}
-						sessionStorage.removeItem("modalCurrentState");
-						sessionStorage.removeItem("signupData")
-						localStorage.removeItem("sentFields");
-						localStorage.removeItem("prevEmail");
-						localStorage.removeItem("prevTuxNumber");
+		postAuthorization
+			.then((response) => {
+				if (!response.error) {
+					dispatch(switchToAutorization());
+					setErrors([]);
+					setPasswordErrors([]);
+					setErrorOtp(false);
+					
+					if (showedPage.applicant) {
+						dispatch(getApplicantData(useUserId("access_token")));
+						
+						Cookies.set('user_mode', 'applicant', {
+							expires: 7,
+							secure: true,
+							sameSite: 'strict',
+						});
+						dispatch(switchToApplicant());
+					} else {
+						dispatch(getEmployerData(useUserId("access_token")));
+
+						Cookies.set('user_mode', 'employer', {
+							expires: 7,
+							secure: true,
+							sameSite: 'strict',
+						});
+						dispatch(switchToEmployer());
 					}
-				})
-				.catch((error) => {
-					console.log("Ошибка авторизации:", error);
-				});
-			setShowedPage((prev) => ({
-				...prev,
-				step2: false,
-				verified: true,
-			}));
-			setErrorOtp(false);
-			dispatch(switchToAutorization());
-			showedPage.applicant
-				? dispatch(switchToApplicant())
-				: dispatch(switchToEmployer());
+					sessionStorage.removeItem("modalCurrentState");
+					sessionStorage.removeItem("signupData")
+					localStorage.removeItem("sentFields");
+					localStorage.removeItem("prevEmail");
+					localStorage.removeItem("prevTuxNumber");
+				} else {
+					console.log("Response has error:", response.error);
+				}
+			})
+			.catch((error) => {
+				console.log("Ошибка авторизации:", error);
+			});
 		}
-	}, [storeData.verified]);
+	}, [storeData.verified, showedPage.applicant, dispatch]);
 
 	// Функции-обработчики
 	const startTimer = (initial = 60) => {
@@ -1358,23 +1382,32 @@ const ModalSignUp = ({ open }) => {
 									Создать вакансию
 								</button>
 							)}
-							<button
-								className={`${styles.link} ${styles.underline}`}
-								onClick={(e) => {
-									e.preventDefault();
-									sessionStorage.removeItem("modalCurrentState");
-									sessionStorage.removeItem("signupData");
-									dispatch(hideModalSign());
-									setFormData({ mode: storeData.mode.mode || null });
-									setShowedPage((prev) => ({
-										...prev,
-										mode: true,
-										verified: false,
-									}));
-								}}
-							>
-								Пропустить
-							</button>
+						<button
+							className={`${styles.link} ${styles.underline}`}
+							onClick={(e) => {
+								e.preventDefault();
+								sessionStorage.removeItem("modalCurrentState");
+								sessionStorage.removeItem("signupData");
+								dispatch(hideModalSign());
+								setFormData({ mode: storeData.mode.mode || null });
+								setShowedPage((prev) => ({
+									...prev,
+									mode: true,
+									verified: false,
+								}));
+								
+								// Перенаправляем на соответствующую страницу
+								setTimeout(() => {
+									if (showedPage.applicant) {
+										router.push(linkHrefVacancies);
+									} else {
+										router.push(linkHrefResumes);
+									}
+								}, 0);
+							}}
+						>
+							Пропустить
+						</button>
 						</div>
 					</>
 				)}
