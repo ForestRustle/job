@@ -100,17 +100,22 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
 	const fileInputRef = useRef(null);
 
 	useEffect(() => {
-		const serverPhoneMsg = accountPatchErrors?.[0]?.user?.phone[0];
-		if (serverPhoneMsg) {
-			console.log("Server phone error message:", serverPhoneMsg);
+		if (accountPatchErrors && accountPatchErrors.length > 0) {
+			const phoneError = accountPatchErrors[0]?.phone;
+			if (phoneError) {
+				setErrors((prevErrors) => ({
+					...prevErrors,
+					phone: phoneError,
+				}));
+				setShowErrors(true);
+			}
+		} else if (accountPatchErrors && accountPatchErrors.length === 0) {
 			setErrors((prevErrors) => ({
 				...prevErrors,
-				phone: serverPhoneMsg,
+				phone: "",
 			}));
-			setShowErrors(true);
-			console.log("Updated phone error state:", errors.phone, showErrors);
 		}
-	}, [accountPatchErrors, setErrors]);
+	}, [accountPatchErrors]);
 
 	const handleChange = (e) => {
 		let value = e.target.value;
@@ -255,7 +260,7 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
 		setShowErrors(true);
 		if (hasErrors) {
 			return;
-		}
+		}	
 		const normalizedData = normalizeFormText(formData);
 		const normalizedTel = normalizeTelForSubmit(normalizedData.user.phone);
 
@@ -277,6 +282,11 @@ const ModalFillCompanyInfo = ({ open, handleNext }) => {
 				})
 			).unwrap();
 
+			setErrors((prevErrors) => ({
+				...prevErrors,
+				phone: "",
+			}));
+			
 			dispatch(
 				updateAccountUser({
 					user: "employer",
