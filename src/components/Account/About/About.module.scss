@@ -100,8 +100,12 @@
 }
 
 .notification {
-  position: absolute;
-  top: -100px;
-  right: -80px;
-  z-index: 9999;
+  z-index: 20;
+  position: fixed;
+  top: 126px;
+  right: 0;
+  @include _screenMobile {
+    top: 24px;
+    right: 0;
+  }
 }
