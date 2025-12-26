@@ -163,7 +163,6 @@ const CompanyVacancies = () => {
               {!currentVacancies || currentVacancies.length === 0 ? (
                     <div className={styles.container__content__empty}>
                       <AddCardBlock href={linkHrefCreateVacancy} title={'Добавить новую вакансию'}/>
-                      <p className={styles.container__content__message}>Нет вакансий</p>
                     </div>
 
               ) : isLoading ? (
