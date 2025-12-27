@@ -8,6 +8,9 @@ COPY . .
 ARG NEXT_PUBLIC_API_URL
 ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
 
+# Очищаем кэш Next.js перед сборкой для гарантии свежей сборки
+RUN rm -rf .next
+
 RUN npm run build
 
 FROM node:18-alpine AS runner
