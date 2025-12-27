@@ -105,6 +105,7 @@
   top: 126px;
   right: 0;
   @include _screenMobile {
+    z-index: 200001;
     top: 24px;
     right: 0;
   }
