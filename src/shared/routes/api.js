@@ -1,37 +1,37 @@
 
 export const API_ROUTES = {
   RESUME: {
-    LIST: '/resume/list/',
-    MY_RESUMES: '/resume/my-resumes/',
-    DETAIL: (id) => `/resume/detail/${id}/`,
-    CREATE: '/resume/resume/',
-    UPDATE: (id) => `/resume/resume/${id}/`,
-    DELETE: (id) => `/resume/resume/${id}/`,
+    LIST: '/resume/employer/', 
+    MY_RESUMES: '/resume/', 
+    DETAIL: (id) => `/resume/${id}/`, 
+    CREATE: '/resume/',
+    UPDATE: (id) => `/resume/${id}/`, 
+    DELETE: (id) => `/resume/${id}/`, 
     
     // Обучение и курсы
-    TRAINING: '/resume/training/',
+    TRAINING: '/resume/training/', 
     TRAINING_BY_ID: (id) => `/resume/training/${id}/`,
-    TRAINING_DELETE: (id) => `/resume/training/delete/${id}/`,
+    TRAINING_DELETE: (id) => `/resume/training/${id}/`,
     
     // Портфолио
     PORTFOLIO: '/resume/portfolio/',
     PORTFOLIO_BY_ID: (id) => `/resume/portfolio/${id}/`,
-    PORTFOLIO_DELETE: (id) => `/resume/portfolio/delete/${id}/`,
+    PORTFOLIO_DELETE: (id) => `/resume/portfolio/${id}/`,
     
     // Языки
     LANGUAGE: '/resume/language/',
     LANGUAGE_BY_ID: (id) => `/resume/language/${id}/`,
-    LANGUAGE_DELETE: (id) => `/resume/language/delete/${id}/`,
+    LANGUAGE_DELETE: (id) => `/resume/language/${id}/`,
     
     // Образование
     EDUCATION: '/resume/education/',
     EDUCATION_BY_ID: (id) => `/resume/education/${id}/`,
-    EDUCATION_DELETE: (id) => `/resume/education/delete/${id}/`,
+    EDUCATION_DELETE: (id) => `/resume/education/${id}/`,
     
     // Опыт работы
     EXPERIENCE: '/resume/experience/',
     EXPERIENCE_BY_ID: (id) => `/resume/experience/${id}/`,
-    EXPERIENCE_DELETE: (id) => `/resume/experience/delete/${id}/`,
+    EXPERIENCE_DELETE: (id) => `/resume/experience/${id}/`,
   },
   
   VACANCY: {
