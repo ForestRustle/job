@@ -741,6 +741,7 @@ export const patchResume = createAsyncThunk(
       if (photo && photo instanceof File) {
         const photoFormData = new FormData();
         photoFormData.append('photo', photo);
+        photoFormData.append('publish', 1);
         const photoResponse = await fetch(
           `${BASE_URL}${API_ROUTES.RESUME.UPDATE(id_resume)}`,
           {

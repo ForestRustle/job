@@ -109,14 +109,14 @@ const PersonalInfo = () => {
         res = await dispatch(
           patchResume({
             id_resume: formData.id,
-            data: { about_self: useDivideIntoParagraphs(normalizedAboutSelf) },
+            data: { about_self: useDivideIntoParagraphs(normalizedAboutSelf), publish: 1 },
           })
         );
 
         if(resumeStoreData.no_experience) {
           await dispatch(patchResume({
             id_resume: resumeStoreData.id,
-            data: { no_experience: resumeStoreData.no_experience, experience: [] }
+            data: { no_experience: resumeStoreData.no_experience, experience: [], publish: 1 }
           })).unwrap();
         }
 
@@ -164,7 +164,7 @@ const PersonalInfo = () => {
     dispatch(updateResumeKey({ key: 'about_self', data: formData.about_self }));
     dispatch(patchResume({
       id_resume: formData.id,
-      data: { about_self: useDivideIntoParagraphs(formData.about_self) }
+      data: { about_self: useDivideIntoParagraphs(formData.about_self), publish: 1 }
     }));
     return true;
   };

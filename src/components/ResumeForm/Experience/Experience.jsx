@@ -407,7 +407,9 @@ const Experience = () => {
       try {
         await dispatch(patchResume({
           id_resume: formData.id,
-          data: { no_experience: true }
+          data: { no_experience: true,
+            publish: 1,
+          }
         }))
           .unwrap();
         dispatch(updateResume({ key: 'no_experience', data: true }));
@@ -435,7 +437,10 @@ const Experience = () => {
       try {
         await dispatch(patchResume({
           id_resume: formData.id,
-          data: { no_experience: false }
+          data: { 
+            no_experience: false,
+            publish: 1,
+           }
         })).unwrap();
         dispatch(updateResume({ key: 'no_experience', data: false }));
         

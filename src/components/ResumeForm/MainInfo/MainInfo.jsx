@@ -91,7 +91,7 @@ const MainInfo = () => {
           await dispatch(
             patchResume({
               id_resume: formData.id,
-              data: { photo: null },
+              data: { photo: null, publish: 1 },
               photo: null,
             })
           );
@@ -531,6 +531,7 @@ const MainInfo = () => {
       birth_date: formData.birth_date,
       only_year: formData.only_year,
       city: formData.city,
+      publish: 1,
       remote_is_available: formData.remote_is_available,
     };
     let ok = true;
@@ -615,6 +616,7 @@ const MainInfo = () => {
           patchResume({
             id_resume: formData.id,
             photo: formData.photoFile,
+            data: { publish: 1 },
           })
         );
       } catch (error) {
