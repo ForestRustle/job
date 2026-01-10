@@ -100,7 +100,7 @@
     @include _screenMobile {
       width: 360px;
       height: 17px;
-      padding: 0px 20px;
+      padding: 0 20px;
       margin-bottom: 24px;
       @include font(14px, $colorTextError, 400);
       line-height: 16.8px;
@@ -123,7 +123,7 @@
       gap: 16px;
     }
     .container__content__message {
-      width: 816px;
+      width: 300px;
       height: fit-content;
       @include font(16px, $colorTextUnactive, 400);
       line-height: 19.2px;
@@ -191,5 +191,17 @@
   @include _screenMobile {
     max-width: 360px;
     width: 100%;
+  }
+}
+
+.container__content__empty {
+  display: flex;
+  justify-content: center; // Или 'space-between' для разнесения по краям
+  align-items: center;
+  gap: 20px; // Промежуток между элементами
+  width: 100%;
+  @include _screenMobile {
+    flex-direction: column; // Вернуться к вертикали на мобиле, если нужно
+    gap: 16px;
   }
 }
