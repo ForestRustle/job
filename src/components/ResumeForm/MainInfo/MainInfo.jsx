@@ -165,6 +165,7 @@ const MainInfo = () => {
       return {
         ...prevFormData,
         [name]: checkBox,
+        city: null
       };
     });
     setCheckboxValue((prev) => {
@@ -291,16 +292,16 @@ const MainInfo = () => {
       });
     }
     // город
-    if (formData.city === null) {
+    if (!formData.remote_is_available && formData.city === null || !formData.remote_is_available && formData.city.trim() === '') {
       newErrors.push({
         id: 'city',
         text: '',
       });
-    } else if (formData.city.trim() === '') {
-      newErrors.push({
-        id: 'city',
-        text: '',
-      });
+    // } else if (!formData.remote_is_available && formData.city.trim() === '') {
+    //   newErrors.push({
+    //     id: 'city',
+    //     text: '',
+    //   });
     } else if (
       !regexCity.test(formData.city) ||
       !regexText.test(formData.city)
@@ -309,7 +310,7 @@ const MainInfo = () => {
         id: 'city',
         text: errorSymbol,
       });
-    } else if (formData.city.length > 50) {
+    } else if (formData?.city && formData.city.length > 50) {
       newErrors.push({
         id: 'city',
         text: errorMaxSymbols(50),
@@ -530,7 +531,7 @@ const MainInfo = () => {
       sex: formData.sex,
       birth_date: formData.birth_date,
       only_year: formData.only_year,
-      city: formData.city,
+      city: formData.remote_is_available ? "Null" : formData.city,
       publish: 1,
       remote_is_available: formData.remote_is_available,
     };
@@ -653,8 +654,8 @@ const MainInfo = () => {
     );
     return true;
   };
-  const asd = errors.filter((err)=>err.id==='date')
-  console.log(asd)
+
+
 
   return (
     <div className={styles.form__page2}>
@@ -762,9 +763,10 @@ const MainInfo = () => {
                 label="Город"
                 type="text"
                 inputName="city"
-                value={formData.city}
+                value={formData.remote_is_available ? null : formData.city}
                 onChange={handleInputChange}
                 className={getErrorClass('city')}
+                disabled={formData.remote_is_available}
               />
               {errors.find((error) => error.id === 'city') && (
                 <ErrorMessage
@@ -793,7 +795,6 @@ const MainInfo = () => {
               value={formData.email ? toUnicode(formData.email) : ''}
               onChange={handleInputChange}
               className={getErrorClass('email')}
-              disabled={true}
             />
             {errors.find((error) => error.id === 'email') && (
               <ErrorMessage
@@ -825,7 +826,6 @@ const MainInfo = () => {
         onClickNext={handleNext}
         onClickBack={handleBack}
         disabled={isSubmitting || requestError || errors.length > 0}
-
       />
     </div>
   );
