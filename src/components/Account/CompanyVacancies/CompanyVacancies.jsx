@@ -1,9 +1,8 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
-import { useSelector, useDispatch, shallowEqual } from "react-redux";
+import React, {useEffect, useMemo, useState} from "react";
+import {shallowEqual, useDispatch, useSelector} from "react-redux";
 import styles from "./CompanyVacancies.module.scss";
-import Link from "next/link";
 import {
   setActiveVacancies,
   setAllVacancies,
@@ -15,14 +14,14 @@ import {
 } from "@/store/CompanyVacanciesSlice";
 import { getAllFilteredVacancies } from "@/utils/vacancyFilters";
 import ModalDelVacancy from "@/components/modals/ModalDelVacancy/ModalDelVacancy";
-import { linkHrefCreateVacancy } from "@/Links";
-import { cleanForm, deleteAllArchivedVacancies, getVacanciesListForEmployer } from "@/store/API/vacanciesSlice";
+import { deleteAllArchivedVacancies, getVacanciesListForEmployer, patchVacancy } from "@/store/API/vacanciesSlice";
 import VacansyCompanyCardSkeleton from "@/components/UI/VacancyCard/Skelertons/VacancyCompanyCardSkeletons";
 import Card from "@/components/UI/Card/Card";
 import useResponsiveLayout from '@/hooks/useResponsiveLayout';
 import ModalModerationWarning from '@/components/modals/ModalModerationWarning/ModalModerationWarning';
 import { closeWarningModal } from "@/store/formSlice";
-import { patchVacancy, setPublish } from "@/store/API/vacanciesSlice";
+import AddCardBlock from "@/components/UI/AddCardBlock/AddCardBlock";
+import { linkHrefCreateVacancy } from "@/Links";
 
 const CompanyVacancies = () => {
   const dispatch = useDispatch();
@@ -162,29 +161,14 @@ const CompanyVacancies = () => {
   
             <div className={styles.container__content}>
               {!currentVacancies || currentVacancies.length === 0 ? (
-                <p className={styles.container__content__message}>Нет вакансий</p>
+                    <div className={styles.container__content__empty}>
+                      <AddCardBlock href={linkHrefCreateVacancy} title={'Добавить новую вакансию'}/>
+                    </div>
+
               ) : isLoading ? (
-                [...Array(n)].map((_, index) => <VacansyCompanyCardSkeleton key={index} />)
+                  [...Array(n)].map((_, index) => <VacansyCompanyCardSkeleton key={index}/>)
               ) : (
                 <>
-                  <div
-                    className={
-                      modeStep === "Все вакансии" || modeStep === "Активные"
-                        ? styles.container__content__addBlock
-                        : styles.container__hidden
-                    }
-                  >
-                    <p className={styles.addBlock__title}>Добавить новую вакансию</p>
-                    <Link className={styles.addBlock__button} href={linkHrefCreateVacancy}>
-                      <img
-                        src="/images/card/plus.png"
-                        alt="add vacancy"
-                        className={styles.addBlock__button}
-                        onClick={() => dispatch(cleanForm())}
-                      />
-                    </Link>
-                  </div>
-  
                   {currentVacancies.map((item) => (
                     <Card
                       key={item.id}

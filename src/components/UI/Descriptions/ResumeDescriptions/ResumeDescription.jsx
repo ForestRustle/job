@@ -1,36 +1,25 @@
 "use client";
-import React, { useEffect, useState, useRef } from "react";
-import { useSelector, useDispatch } from "react-redux";
+import React, {useEffect, useState} from "react";
+import {useDispatch, useSelector} from "react-redux";
 import styles from "./ResumeDescription.module.scss";
 import ResponseModalForEmployer from "@/components/Response/ResponseModalForEmployer/ResponseModalForEmployer";
-import DevelopmentNotification from "@/components/UI/DevelopmentNotification/DevelopmentNotification";
-import { getYearString, monthConvert } from "@/helpers/ageAndMonthCalculaiter";
-import {
-	expPeriodToString,
-	format,
-	schedule,
-} from "@/helpers/formatAndScheduleCalculater";
-import {
-	educationLevel,
-	languageLevel,
-	languageName,
-} from "@/helpers/educationAndLanguageCalculater";
-import { setIdForReaction } from "@/store/favPageSlice";
-import { linkHrefEmployerChat } from "@/Links";
-import { parseText } from "@/hooks/useDivideIntoParagraphs";
-import { salaryByAgreement } from "@/constants/textConstants";
-import { getChat, getChatMessages } from "@/store/API/chatsSlice";
-import { useRouter } from "next/navigation";
-import { setCurrentChat } from "@/store/chatsSlice";
-import { useUserRole } from "@/hooks/useUserRole";
-import { formatNumWithSpaces } from "@/helpers/formatNumberInput";
-import useResponsiveLayout from "@/hooks/useResponsiveLayout";
+import {getYearString, monthConvert} from "@/helpers/ageAndMonthCalculaiter";
+import {expPeriodToString, format, schedule,} from "@/helpers/formatAndScheduleCalculater";
+import {educationLevel, languageLevel, languageName,} from "@/helpers/educationAndLanguageCalculater";
+import {setIdForReaction} from "@/store/favPageSlice";
+import {linkHrefEmployerChat} from "@/Links";
+import {parseText} from "@/hooks/useDivideIntoParagraphs";
+import {salaryByAgreement} from "@/constants/textConstants";
+import {getChat, getChatMessages} from "@/store/API/chatsSlice";
+import {useRouter} from "next/navigation";
+import {setCurrentChat} from "@/store/chatsSlice";
+import {useUserRole} from "@/hooks/useUserRole";
+import {formatNumWithSpaces} from "@/helpers/formatNumberInput";
 
 const ResumeDescription = () => {
 	const dispatch = useDispatch();
 	const router = useRouter();
 	const { isApplicant, isEmployer } = useUserRole();
-	const { isMobile } = useResponsiveLayout();
 	const [showResponseModalAccount, setShowResponseModalAccount] =
 		useState(false);
 	const reactionList = useSelector((state) => state.reaction.reactionList);
@@ -49,7 +38,6 @@ const ResumeDescription = () => {
 			)
 		)
 	);
-	const notificationRef = useRef(null);
 
 	// Прокрутка страницы резюме вверх
 	useEffect(() => {
@@ -152,9 +140,7 @@ const ResumeDescription = () => {
 		dispatch(setIdForReaction(id));
 	};
 	
-	const handleShowNotification = () => {
-		notificationRef.current?.show();
-	};
+
 	
 	return (
 		<div className={styles.card}>
@@ -213,7 +199,7 @@ const ResumeDescription = () => {
 						</div>
 						<div className={styles.head__extra}>
 							<p className={styles.head__extra__txt}>
-								{data.city}, {ageString}
+								{  data.city === 'Null' ? ageString : `${data.city}, ${ageString}` }
 							</p>
 							<p className={styles.head__extra__txt}>
 								Опыт работы: {expString}
@@ -500,9 +486,7 @@ const ResumeDescription = () => {
 							);
 						})}
 					</div>
-				) : (
-					null
-				)}
+				) : null}
 				{data.language.length > 0 ? (
 					<div className={styles.smallBox}>
 						<div className={styles.smallBox__header}>
@@ -530,9 +514,7 @@ const ResumeDescription = () => {
 							);
 						})}
 					</div>
-				) : (
-					null
-				)}
+				) : null}
 				{isPrtfolio() ? (
 					<div className={styles.smallBox}>
 						<div className={styles.smallBox__header}>
@@ -569,9 +551,7 @@ const ResumeDescription = () => {
 							);
 						})}
 					</div>
-				) : (
-					null
-				)}
+				) : null}
 				{data.about_self && data.about_self.length > 0 ? (
 					<div className={styles.smallBox}>
 						<div className={styles.smallBox__header}>
