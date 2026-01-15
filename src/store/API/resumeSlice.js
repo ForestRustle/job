@@ -354,6 +354,7 @@ export const postResume = createAsyncThunk(
             only_year: data.only_year,
             city: data.city,
             remote_is_available: data.remote_is_available,
+            publish: 1,
           }
         : {
             job_title: data.job_title,
@@ -365,6 +366,7 @@ export const postResume = createAsyncThunk(
             only_year: data.only_year,
             city: data.city,
             remote_is_available: data.remote_is_available,
+            publish:1
           };
     try {
       const jsonResponse = await fetch(`${BASE_URL}${API_ROUTES.RESUME.CREATE}`, {
