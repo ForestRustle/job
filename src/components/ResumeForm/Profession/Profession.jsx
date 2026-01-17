@@ -87,7 +87,7 @@ const Profession = ({create}) => {
 	const [formData, setFormData] = useState({
 		id: create ? null : resumeStoreData.id,
 		job_title: create ? null : resumeStoreData.job_title,
-		salary: create ? null : resumeStoreData.salary.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " "),
+		salary: create ? null : resumeStoreData.salary?.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " "),
 		schedule: create ? [] : resumeStoreData.schedule,
 		work_format: create ? [] : resumeStoreData.work_format,
 	});
