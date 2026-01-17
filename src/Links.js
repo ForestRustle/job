@@ -27,6 +27,9 @@ class ApplicantUrls extends UrlBuilder {
   get createResume() {
     return this.createPath(APPLICANT_ROUTES.CREATE_RESUME);
   }
+  get editResume() {
+    return this.createPath(APPLICANT_ROUTES.EDIT_RESUME);
+  }
   get account() {
     return this.createPath(APPLICANT_ROUTES.ACCOUNT);
   }
@@ -80,6 +83,7 @@ const staticUrls = {
 
 export const {
   createResume: linkHrefCreateResume,
+  editResume: linkHrefEditResume,
   account: linkHrefApplicantAccount,
   favorites: linkHrefApplicantFav,
   chat: linkHrefApplicantChat,

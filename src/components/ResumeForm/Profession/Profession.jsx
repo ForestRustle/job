@@ -21,7 +21,7 @@ import {
 import { setDay, setMonth, setYear } from "@/store/calendarSlice";
 import { formatNumWithSpaces } from "@/helpers/formatNumberInput";
 
-const Profession = () => {
+const Profession = ({create}) => {
 	const userData = useSelector((state) => {
 		return state.accountUser.applicant;
 	});
@@ -30,7 +30,7 @@ const Profession = () => {
 	const resumeStoreData = useSelector((state) => state.resume.resume);
 
 	useEffect(() => {
-		if (!resumeStoreData.id) {
+		if (create) {
 			setFormData({
 				id: null,
 				job_title: '',
@@ -85,28 +85,26 @@ const Profession = () => {
 
 
 	const [formData, setFormData] = useState({
-		id: resumeStoreData.id || null,
-		job_title: resumeStoreData.job_title || null,
-		salary: resumeStoreData.salary
-			? resumeStoreData.salary.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ")
-			: null,
-		schedule: resumeStoreData.schedule || [],
-		work_format: resumeStoreData.work_format || [],
+		id: create ? null : resumeStoreData.id,
+		job_title: create ? null : resumeStoreData.job_title,
+		salary: create ? null : resumeStoreData.salary.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " "),
+		schedule: create ? [] : resumeStoreData.schedule,
+		work_format: create ? [] : resumeStoreData.work_format,
 	});
 
-	useEffect(() => {
-		setFormData({
-			id: resumeStoreData.id || null,
-			job_title: resumeStoreData.job_title || null,
-			salary: resumeStoreData.salary
-				? resumeStoreData.salary
-					.toString()
-					.replace(/\B(?=(\d{3})+(?!\d))/g, " ")
-				: null,
-			schedule: resumeStoreData.schedule || [],
-			work_format: resumeStoreData.work_format || [],
-		});
-	}, [resumeStoreData]);
+	// useEffect(() => {
+	// 	setFormData({
+	// 		id: resumeStoreData.id || null,
+	// 		job_title: resumeStoreData.job_title || null,
+	// 		salary: resumeStoreData.salary
+	// 			? resumeStoreData.salary
+	// 				.toString()
+	// 				.replace(/\B(?=(\d{3})+(?!\d))/g, " ")
+	// 			: null,
+	// 		schedule: resumeStoreData.schedule || [],
+	// 		work_format: resumeStoreData.work_format || [],
+	// 	});
+	// }, [resumeStoreData]);
 
 	const [errors, setErrors] = useState([]);
 

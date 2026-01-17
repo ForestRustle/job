@@ -26,7 +26,7 @@ import {patchResume, postResume, updateResumeKey,} from '@/store/API/resumeSlice
 import {useUserId} from '@/hooks/useUserId';
 import {normalizeTelForSubmit} from '@/helpers/formatNumberInput';
 
-const MainInfo = () => {
+const MainInfo = ({create}) => {
   const dispatch = useDispatch();
   const [initialized, setInitialized] = useState(false);
   const [errorDate, setErrorDate] = useState({ day: '', month: '', year: '' });
@@ -38,39 +38,39 @@ const MainInfo = () => {
   const accountUserData = useSelector((state) => state.accountUser.applicant);
 
   const [formData, setFormData] = useState({
-    id: resumeStoreData.id || null,
+    id: create ? null : resumeStoreData.id,
 
     photoFile: null,
-    photoPreview: resumeStoreData.photo || null,
-    first_name: accountUserData.first_name || null,
+    photoPreview: create ? null : resumeStoreData.photo,
+    first_name:  accountUserData.first_name || null,
     last_name: accountUserData.last_name || null,
-    sex: resumeStoreData.sex || null,
-    birth_date: resumeStoreData.birth_date || null,
-    only_year: resumeStoreData.only_year || false,
-    city: resumeStoreData.city || null,
-    remote_is_available: resumeStoreData.remote_is_available || false,
+    sex: create ? null : resumeStoreData.sex,
+    birth_date: create ? null : resumeStoreData.birth_date,
+    only_year: create ? false : resumeStoreData.only_year,
+    city: create ? null : resumeStoreData.city,
+    remote_is_available: create ? false : resumeStoreData.remote_is_available,
     email: accountUserData.user.email || null,
     phone: accountUserData.user.phone || null,
   });
 
-  useEffect(() => {
-    if (initialized) return;
-    setFormData({
-      id: resumeStoreData.id || null,
-      photoFile: null, // File объект для отправки
-      photoPreview: resumeStoreData.photo || null, // URL для превью
-      first_name: accountUserData.first_name || null,
-      last_name: accountUserData.last_name || null,
-      sex: resumeStoreData.sex || null,
-      birth_date: resumeStoreData.birth_date || null,
-      only_year: resumeStoreData.only_year || false,
-      city: resumeStoreData.city || null,
-      remote_is_available: resumeStoreData.remote_is_available || false,
-      email: accountUserData.user.email || null,
-      phone: accountUserData.user.phone || null,
-    });
-    setInitialized(true);
-  }, [resumeStoreData, accountUserData, initialized]);
+  // useEffect(() => {
+  //   if (initialized) return;
+  //   setFormData({
+  //     id: resumeStoreData.id || null,
+  //     photoFile: null, // File объект для отправки
+  //     photoPreview: resumeStoreData.photo || null, // URL для превью
+  //     first_name: accountUserData.first_name || null,
+  //     last_name: accountUserData.last_name || null,
+  //     sex: resumeStoreData.sex || null,
+  //     birth_date: resumeStoreData.birth_date || null,
+  //     only_year: resumeStoreData.only_year || false,
+  //     city: resumeStoreData.city || null,
+  //     remote_is_available: resumeStoreData.remote_is_available || false,
+  //     email: accountUserData.user.email || null,
+  //     phone: accountUserData.user.phone || null,
+  //   });
+  //   setInitialized(true);
+  // }, [resumeStoreData, accountUserData, initialized]);
 
   // состояние для ошибок
   const [errors, setErrors] = useState([]);
