@@ -774,6 +774,42 @@ export const patchResume = createAsyncThunk(
   }
 );
 
+export const deleteResume = createAsyncThunk(
+    'resume/deleteResume',
+    async (id_vacancy, thunkAPI) => {
+        if (!validateTokenSecurity()) {
+            return alert('Возникла ошибка связи с сервером! Перезайдите в систему!');
+        }
+
+        try {
+            const response = await fetch(
+                `${BASE_URL}${API_ROUTES.RESUME.DETAIL(id_vacancy)}`,
+                {
+                    method: 'DELETE',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${useCookie('access_token')}`,
+                    },
+                }
+            );
+
+
+            if (!response.ok) {
+                const errorText = await response.text();
+                const errorObject = JSON.parse(errorText);
+
+                return thunkAPI.rejectWithValue(errorObject);
+            }
+
+
+            return;
+        } catch (error) {
+            console.error('Get data error:', error);
+            return thunkAPI.rejectWithValue({ message: error.message });
+        }
+    }
+);
+
 export const patchResumeTraining = createAsyncThunk(
   'resume/patchResumeTraining',
   async ({ id_resume, data, file }, thunkAPI) => {
@@ -1972,6 +2008,19 @@ const resumeSlice = createSlice({
       state.isLoading = false;
       console.log('Fail to get user data');
     });
+      builder.addCase(deleteResume.pending, (state, action) => {
+          //    state.isLoading = true;
+      });
+      builder.addCase(deleteResume.fulfilled, (state, action) => {
+          state.responseErrors = [];
+          state.isLoading = false;
+          // state.vacancy = initialState.vacancy;
+          // state.selectedVacancy = null;
+
+          // Удаляем вакансию из списка
+          const deletedResumeId = action.meta.arg; // ID удаленной вакансии
+          state.myResumes = state.myResumes.filter(resume => resume.id !== deletedResumeId);
+      });
   },
 });
 

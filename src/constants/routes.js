@@ -15,6 +15,7 @@ export const APPLICANT_ROUTES = {
   ACCOUNT_RESUMES: 'account/resumes',
   ACCOUNT_RESUME_EDIT: 'account/resume/edit',
   CREATE_RESUME: 'createResume',
+  EDIT_RESUME: 'account/resume/edit',
   FAVORITES: 'favorites',
   CHAT: 'chat',
 };

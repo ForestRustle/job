@@ -6,7 +6,13 @@ import styles from "./Card.module.scss";
 import { dateFormat } from "@/helpers/dateCreationFormated";
 import { getDayString } from "@/helpers/ageAndMonthCalculaiter";
 import { deleteVacancy, getVacancyForEmployer, setPublish, setSelectedVacancyStore } from "@/store/API/vacanciesSlice";
-import { linkHrefAccountResumes, linkHrefAccountVacancy, linkHrefCreateResume, linkHrefEditVacancy } from "@/Links";
+import {
+  linkHrefAccountResumes,
+  linkHrefAccountVacancy,
+  linkHrefCreateResume,
+  linkHrefEditResume,
+  linkHrefEditVacancy
+} from "@/Links";
 import Link from "next/link";
 import { formatNumWithSpaces } from "@/helpers/formatNumberInput";
 import { setIsPatch } from "@/store/CompanyVacanciesSlice";
@@ -17,7 +23,7 @@ import { removeFormState } from "@/utils/formStateStorage";
 import { openWarningModal } from "@/store/formSlice";
 import { setAsideVisible } from "@/store/uiSlice";
 import useResponsiveLayout from "@/hooks/useResponsiveLayout";
-import { getResumeDetailById } from "@/store/API/resumeSlice";
+import {deleteResume, getResumeDetailById} from "@/store/API/resumeSlice";
 import { useUserRole } from "@/hooks/useUserRole";
 import DevelopmentNotification from "@/components/UI/DevelopmentNotification/DevelopmentNotification";
 import { salaryByAgreement } from "@/constants/textConstants";
@@ -35,7 +41,6 @@ const Card = ({item, isSelected = false }) => {
   const isArchieved = Boolean(item.is_archieved === true);
   const [isDelCard, setIsDelCard] = useState(false);
   const selectedVacancy = useSelector((state) => state.vacancies.selectedVacancy);
-  const selectedResume = useSelector((state) => state.resume.selectedResume);
   const statusInfo = (item) => {
     let dateCreate = 0;
     if (item.activated_at === null) dateCreate = new Date(item.created_at);
@@ -136,12 +141,8 @@ const Card = ({item, isSelected = false }) => {
  
 
   const openDeleteModal = (e) => {
-    if (isApplicant) {
-      handleShowNotification(e);
-    } else {  
-      e.stopPropagation();
-      setIsDelCard(true);
-    }
+    e.stopPropagation();
+    setIsDelCard(true);
   };
 
   const closeDeleteModal = () => {
@@ -164,10 +165,19 @@ const Card = ({item, isSelected = false }) => {
   };
 
   const handleDelete = (id) => {
-    dispatch(deleteVacancy(id));
-    // Запускаем получение нового листа вакансий с бэка
-    dispatch(setIsPatch());
-    setIsDelCard(false);
+    if(!isApplicant){
+      dispatch(deleteVacancy(id));
+      // Запускаем получение нового листа вакансий с бэка
+      dispatch(setIsPatch());
+      setIsDelCard(false);
+    }else {
+      dispatch(deleteResume(id))
+      setIsDelCard(false)
+    }
+    // dispatch(deleteVacancy(id));
+    // // Запускаем получение нового листа вакансий с бэка
+    // dispatch(setIsPatch());
+    // setIsDelCard(false);
 }
 
   const handleShowNotification = (e) => {
@@ -183,7 +193,7 @@ const Card = ({item, isSelected = false }) => {
     <>
       {isDelCard ? (
         <div className={styles.delCard}>
-          <h2 className={styles.delCard__header}>Удалить вакансию</h2>
+          <h2 className={styles.delCard__header}>{isApplicant ? 'Удалить резюме' : 'Удалить вакансию'}</h2>
           <div className={styles.delCard__footer}>
             <div
               className={styles.delCard__footer__left}
@@ -263,8 +273,8 @@ const Card = ({item, isSelected = false }) => {
 
                   {/* Кнопка редактирования для активных и архивированных вакансий */}
                   {(isActive || isArchieved) && (
-                    <Link
-                      href={isApplicant ? linkHrefCreateResume : linkHrefEditVacancy}
+                    <Link className={'123'}
+                      href={isApplicant ? linkHrefEditResume : linkHrefEditVacancy}
                       onClick={(e) => hendleRedact(item.id, e)}
                     >
                       <img
@@ -284,11 +294,18 @@ const Card = ({item, isSelected = false }) => {
                       onClick={(e) => openDeleteModal(e)}
                     />
                   )}
+                  {isApplicant && (
+                      <img
+                        src="/images/card/trash.svg"
+                        alt="delete"
+                        className={styles.card__options__icons__img}
+                        onClick={(e) => openDeleteModal(e)}
+                  />)}
                 </div>
             </div>
-            <div className={styles.card__content}>
-              <div className={styles.data}>
-                <img
+          <div className={styles.card__content}>
+            <div className={styles.data}>
+              <img
                   className={styles.data__img}
                   src="/images/card/location.svg"
                   alt="location"
