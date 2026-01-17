@@ -44,14 +44,13 @@ const ApplicantResumes = () => {
   return (
     <div className={styles.container}>
       <div className={styles.content}>
+        <AddCardBlock />
         {adaptedResumes.map((adaptedResume) => (
           <Card
             key={adaptedResume.id}
             item={adaptedResume}
           />
         ))}
-
-        {myResumes.length === 0 && <AddCardBlock />}
       </div>
     </div>
   );

@@ -15,7 +15,7 @@ import {
   hideCalendar,
 } from '@/store/calendarSlice';
 
-const ResumeForm = () => {
+const ResumeForm = ({create = true}) => {
   const calendarRef = useRef(null);
   const dispatch = useDispatch();
   const page = useSelector(({ page }) => page);
@@ -44,8 +44,8 @@ const ResumeForm = () => {
               : `${styles.form} `
           }
         >
-          {page === 0 ? <Profession /> : null}
-          {page === 1 ? <MainInfo /> : null}
+          {page === 0 ? <Profession create={create} /> : null}
+          {page === 1 ? <MainInfo create={create} /> : null}
           {page === 2 ? <Experience /> : null}
           {page === 3 ? <Education /> : null}
           {page === 4 ? <Additional /> : null}
