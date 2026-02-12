@@ -1,0 +1,132 @@
+@import '@/variables';
+@import '@/template';
+
+.main {
+  margin: 0 100px 60px 100px;
+  display: flex;
+  @include flex(column, flex-start, flex-start);
+  @include _screenMobile {
+    height: fit-content;
+    background: $colorBackgroundForm;
+    padding: 0;
+    margin: 0;
+  }
+  .nav {
+    margin: 45.5px 0;
+    display: flex;
+    @include flex(row, space-between, center);
+    width: 100%;
+    @include _screenMobile {
+      margin: 0;
+      padding: 4px 20px 8px 20px;
+      background-color: $colorBackground;
+    }
+  }
+  .backBtn {
+    margin: 3px 0 10px 0;
+    align-self: start;
+  }
+  .container {
+    display: grid;
+    grid-template-columns: 40.16% 57.26%;
+    gap: 32px;
+    width: 100%;
+    @include _screenMobile {
+      height: fit-content;
+      display: flex;
+      @include flex(column, flex-start, center);
+      background: $colorBackgroundForm;
+      padding: 0 23px 40px 23px;
+      margin: 0;
+      gap: 0px;
+    }
+    .aside {
+      width: 498px;
+      height: 1365px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-x: hidden;
+      overflow-y: scroll;
+      @include _screenMobile {
+        height: fit-content;
+        @include flex(column, flex-start, center);
+        gap: 20px;
+      }
+      .aside__empty {
+        width: 498px;
+        height: 810px;
+        gap: 12px;
+        border-radius: 14px;
+        background: $colorBackgroundForm;
+        display: flex;
+        @include flex(column, center, center);
+        // @include _screenMobile {}
+        .aside__empty__img {
+          width: 90px;
+          height: 90px;
+          opacity: 0.8px;
+        }
+      }
+    }
+    .content {
+      width: 710px;
+      height: fit-content;
+      @include _screenMobile {
+        display: flex;
+        @include flex(column, flex-start, center);
+        width: 330px;
+      }
+      .content__empty {
+        width: 710px;
+        height: 810px;
+        padding: 48px 40px;
+        gap: 32px;
+        border-radius: 10px;
+        background: $colorBackgroundForm;
+        // @include _screenMobile {}
+        .content__empty__message {
+          width: 630px;
+          height: 43px;
+          border-bottom: 1px solid $colorInputBorderActive;
+          .content__empty__message__txt {
+            width: 630px;
+            height: 23px;
+            margin-bottom: 20px;
+            @include font(18px, $colorTextUnactive, 400);
+            line-height: 23.4px;
+            text-align: center;
+            text-underline-position: from-font;
+            text-decoration-skip-ink: none;
+          }
+        }
+        .content__empty__box {
+          width: 630px;
+          height: 85px;
+          display: flex;
+          @include flex(column, flex-start, center);
+          gap: 20px;
+          border-bottom: 1px solid $colorInputBorderActive;
+          .content__empty__box__title {
+            width: 630px;
+            height: 24px;
+            @include font(20px, $colorText, 500);
+            line-height: 24px;
+            text-align: center;
+            text-underline-position: from-font;
+            text-decoration-skip-ink: none;
+            .content__empty__box__txt {
+              width: 630px;
+              height: 25px;
+              @include font(18px, $colorText, 400);
+              line-height: 25.2px;
+              text-align: center;
+              text-underline-position: from-font;
+              text-decoration-skip-ink: none;
+            }
+          }
+        }
+      }
+    }
+  }
+}

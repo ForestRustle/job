@@ -1,0 +1,25 @@
+services:
+
+  frontend-test:
+    image: akatosphere5/alpha_job_frontend:test
+    container_name: job_frontend_test
+    volumes:
+      - ./build:/app/build
+    restart: always
+    networks:
+      - frontend-test-net
+
+  nginx-test:
+    image: akatosphere5/alpha_job_nginx:test
+    container_name: job_nginx_test
+    ports:
+      - 9090:80
+    depends_on:
+      frontend-test:
+        condition: service_started
+    networks:
+      - frontend-test-net
+
+networks:
+  frontend-test-net:
+    driver: bridge

@@ -1,0 +1,59 @@
+@import '@/template';
+@import '@/variables';
+
+.buttonBox {
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  @include flex(row, center, center);
+  gap: 20px;
+  @include _screenMobile {
+    gap: 12px;
+  }
+  .button {
+    max-width: 135px;
+    white-space: nowrap;
+    width: 100%;
+    padding: 7.9px 24px;
+    height: 35px;
+    border: 0.5px solid $colorButtonBorder;
+    border-radius: 10px;
+    cursor: pointer;
+    @include font(16px, $colorText, 400);
+    line-height: 19.2px;
+    text-align: center;
+    text-underline-position: from-font;
+    text-decoration-skip-ink: none;
+    @include _screenMobile {
+      max-width: 154px;
+      font-size: 14px;
+      line-height: 16.8px;
+      letter-spacing: 0%;
+      padding: 9.1px 24px;
+    }
+  }
+
+  .reset {
+    background-color: $colorButtonLight;
+    color: $colorText;
+    &:hover {
+      background-color: $colorButtonLightHover;
+      transition: background-color 0.3s ease;
+    }
+    &:active {
+      background-color: $colorButtonLight;
+      color: $colorButtonLightActive;
+    }
+  }
+  .agree {
+    background-color: $colorButtonDark;
+    color: $colorTextLight;
+    &:hover {
+      background-color: $colorButtonDarkHover;
+      transition: background-color 0.3s ease;
+    }
+    &:active {
+      background-color: $colorButtonDarkActive;
+    }
+  }
+}

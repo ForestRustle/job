@@ -1,0 +1,112 @@
+@import '@/template';
+@import '@/variables';
+.form {
+  background-color: $colorBackgroundForm;
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+
+  @include _screenMobile {
+    padding: 20px ;
+  }
+  .formCard {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 32px;
+
+    .formGroup {
+      display: flex;
+      flex-direction: column;
+
+    }
+
+    .label {
+      color: $colorText;
+      margin-bottom: 8px;
+    }
+
+    .input {
+      border: none;
+      outline: none;
+      width: 100%;
+      border-radius: 10px;
+      background-color: rgb(244, 247, 255);
+      &:focus {
+        outline: none;
+        border: 0.5px solid $colorInputBorderActive;
+      }
+      &:active {
+        border: 0.5px solid $colorInputBorderActive;
+      }
+      &:focus {
+        outline: none;
+        border: 0.5px solid $colorInputBorderActive;
+      }
+      &:disabled {
+        background-color: $colorInputDisabled;
+        border: 0.5px solid $colorInputDisabled;
+        color: $colorText;
+      }
+    }
+
+    .errorMessage {
+      display: flex;
+      align-items: center;
+      margin-top: 4px;
+
+      .errorIcon {
+        width: 16px;
+        height: 16px;
+        margin-right: 8px;
+      }
+
+      .errorText {
+        color: rgb(213, 39, 39);
+        font-family: $font;
+        font-size: 14px;
+      }
+    }
+    .errorBorder {
+      border: 0.5px solid rgb(213, 39, 39) !important;
+      margin-bottom: 4px;
+    }
+  }
+}
+
+.button {
+  align-self: flex-end;
+  background-color: $colorButtonDark;
+  color: $colorTextLight;
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-family: $font;
+  font-size: 16px;
+  cursor: pointer;
+  border: none;
+  &:hover {
+    background-color: $colorButtonDarkHover;
+  }
+
+  &:active {
+    background-color: $colorButtonDarkActive;
+  }
+  @include _screenMobile {
+    width: 100%;
+    align-self: center;
+    margin: 0 auto;
+  }
+}
+
+.notification {
+  z-index: 20;
+  position: fixed;
+  top: 126px;
+  right: 0;
+  @include _screenMobile {
+    z-index: 200001;
+    top: 24px;
+    right: 0;
+  }
+}

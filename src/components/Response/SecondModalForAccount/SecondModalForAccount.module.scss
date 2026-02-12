@@ -1,0 +1,145 @@
+@import '@/template';
+@import '@/variables';
+
+.modal_overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  @include _screenMobile {
+    background-color: transparent;
+  }
+}
+
+.modal {
+  background-color: $colorBackgroundForm;
+  border-radius: 14px;
+  padding: 60px;
+  max-width: 604px;
+  width: 100%;
+  @include _screenMobile {
+    height: 100%;
+    border-radius: 0px;
+    padding-top: 134px;
+    padding: 134px 20px 20px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  h2 {
+    color: $colorText;
+    font-family: $font;
+    font-size: 30px;
+    font-weight: 500;
+    text-align: center;
+    margin-bottom: 28px;
+    @include _screenMobile {
+      font-size: 22px;
+      line-height: 26.4px;
+      width: 320px;
+      align-self: center;
+      height: 36px;
+    }
+  }
+
+  p {
+    color: #131315;
+    font-family: $font;
+    font-size: 20px;
+    text-align: center;
+    margin-bottom: 52px;
+    @include _screenMobile {
+      font-size: 16px;
+      line-height: 19.2px;
+      width: 320px;
+      align-self: center;
+      height: 38px;
+    }
+  }
+
+  .modal_buttons {
+    display: flex;
+    justify-content: center;
+    gap: clamp(12px, 2vw, 32px);
+    @include _screenMobile {
+      flex-direction: column-reverse;
+      align-items: center;
+    }
+  }
+  .modal_buttons a {
+    text-decoration: none;
+  }
+  button {
+    border-radius: 10px;
+    font-family: $font;
+    font-size: clamp(16px, 2vw, 20px);
+    font-weight: 400;
+    display: flex;
+    @include flex(row, center, center);
+    width: 226px;
+    height: 46px;
+    padding: 12px 24px;
+    text-transform: none;
+    cursor: pointer;
+    white-space: nowrap;
+    @include _screenMobile {
+      height: 52px;
+    }
+
+    &:first-child {
+      border: 0.5px solid $colorButtonBorder;
+      color: $colorText;
+      background-color: $colorButtonLight;
+      @include _screenMobile {
+        border: none;
+        color: $colorLinkBtn;
+      }
+
+      &:hover {
+        background-color: $colorButtonLightHover;
+      }
+
+      &:active {
+        background-color: #e7edff;
+      }
+    }
+
+    &:last-child {
+      background-color: $colorButtonDark;
+      color: $colorTextLight;
+      border: none;
+      
+
+      &:hover {
+        background-color: $colorButtonDarkHover;
+      }
+
+      &:active {
+        background-color: $colorButtonDarkActive;
+      }
+    }
+
+  }
+  .modal_buttons a, .modal_buttons a button{
+    @include _screenMobile {
+      width: 100%; 
+      max-width: 320px;
+    }
+  }
+
+  .button_mobile {
+    background-color: white;
+    border: none;
+    font-size: 18px;
+    color: $colorLinkBtn;
+    text-decoration: underline;
+    line-height: 21.6px;
+  }
+  
+}

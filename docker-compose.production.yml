@@ -1,0 +1,23 @@
+services:
+
+  frontend-prod:
+    image: akatosphere5/alpha_job_frontend:latest
+    container_name: job_frontend_prod
+    restart: always
+    networks:
+      - frontend-prod-net
+
+  nginx-prod:
+    image: akatosphere5/alpha_job_nginx:latest
+    container_name: job_nginx_prod
+    ports:
+      - 9000:80
+    depends_on:
+      frontend-prod:
+        condition: service_started
+    networks:
+      - frontend-prod-net
+
+networks:
+  frontend-prod-net:
+    driver: bridge

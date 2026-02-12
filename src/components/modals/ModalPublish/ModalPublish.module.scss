@@ -1,0 +1,158 @@
+
+@import '@/template';
+@import '@/variables';
+
+.modalOverlay {
+  z-index: 20;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  @include _screenMobile {
+    position: relative;
+    height: 688px;
+    background-color: transparent;
+  }
+}
+
+.modalDialog {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 14px;
+  background-color: $colorBackgroundForm;
+  padding: 3.75rem;
+  gap: 20px;
+  @include _screenMobile {
+    // margin: 92px 0 470px 0;
+    height: 100%;
+    width: 100%;
+    justify-content: flex-start;
+    // padding: 125px 0px;
+    border-radius: 0px;
+  }
+}
+
+.modalDialogTitle {
+  color: $colorText;
+  font-family: $font;
+  font-size: 30px;
+  font-weight: 500;
+  @include _screenMobile {
+    @include font(22px, $colorText, 500);
+    text-align: center;
+    line-height: 26.4px;
+  }
+}
+
+.modalDialogText {
+  color: $colorText;
+  font-family: $font;
+  word-wrap: break-word;
+  font-size: 20px;
+  font-weight: 400;
+  @include _screenMobile {
+    @include font(16px, $colorText, 400);
+    text-align: center;
+    line-height: 19.4px;
+  }
+}
+
+.modalDialogActions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(12px, 2vw, 32px);
+  width: 100%;
+  @include _screenMobile {
+    flex-direction: column-reverse;
+    @include font(18px, $colorText, 400);
+    text-align: center;
+    line-height: 21.6px;
+  }
+}
+
+.modalDialogButton {
+  border-radius: 10px;
+  font-family: $font;
+  font-size: clamp(16px, 2vw, 20px);
+  text-transform: lowercase;
+  font-weight: 400;
+  width: 226px;
+  height: 46px;
+  display: flex;
+  @include flex(row, center, center);
+
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  padding: 0;
+  outline: none;
+  
+  &:focus-visible {
+    outline: 2px solid $colorButtonDark;
+    outline-offset: 2px;
+  }
+  
+  @include _screenMobile {
+    width: 100%;
+    @include font(18px, $colorText, 400);
+
+    line-height: 21.6px;
+    height: 52px;
+  }
+}
+
+.firstLetter {
+  text-transform: uppercase;
+}
+
+.backButton {
+  border: 0.5px solid $colorButtonBorder;
+  color: $colorText;
+  background-color: $colorButtonLight;
+  text-decoration: none;
+  &:hover {
+    background-color: $colorButtonLightHover;
+  }
+  &:active {
+    background-color: #e7edff;
+  }
+  @include _screenMobile {
+    border: none;
+    color: $colorLinkBtn;
+    background-color: transparent;
+    text-decoration: underline;
+    &:hover {
+      color: $colorLinkBtnHover;
+      cursor: pointer;
+      background-color: transparent;
+    }
+    &:active {
+      color: $colorLinkBtnActive;
+      background-color: transparent;
+    }
+    &:disabled {
+      color: $colorTextUnactive;
+      pointer-events: none;
+    }
+  }
+}
+
+.resumeButton {
+  background-color: $colorButtonDark;
+  color: $colorTextLight;
+  text-decoration: none;
+  &:hover {
+    background-color: $colorButtonDarkHover;
+  }
+  &:active {
+    background-color: $colorButtonDarkActive;
+  }
+}
