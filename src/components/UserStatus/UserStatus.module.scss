@@ -1,172 +1,172 @@
 @import '@/template';
 @import '@/variables';
 .chatHeader {
-  display: grid;
-  grid-template-rows: 56px 24px;
-  grid-template-columns: repeat(2, 1fr);
-  row-gap: 14.5px;
-  align-items: start;
-  justify-content: start;
-  margin-bottom: 20px;
-  max-height: 92px;
-  height: 100%;
-  @include _screenMobile {
-    position: absolute;
-    top: 0;
-    left: 0;
-    max-height: 121px;
-    width: 100%;
-    grid-template-rows: 40px 24px;
-    align-items: center;
-    row-gap: 17px;
-    margin-bottom: 0px;
-    padding: 32px 20px 8px 20px;
-    background-color: $colorBackground;
-  }
-  .backBtn {
-    position: absolute;
-    left: 20px;
-  }
-  .headerLeft {
-    grid-area: 1/1/2/2;
-    padding: 8px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    display: grid;
+    grid-template-rows: 56px 24px;
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 14.5px;
+    align-items: start;
+    justify-content: start;
+    margin-bottom: 20px;
+    max-height: 92px;
+    height: 100%;
     @include _screenMobile {
-      gap: 4px;
-      padding: 0px;
-      padding-left: 28px;
+        position: absolute;
+        top: 0;
+        left: 0;
+        max-height: 121px;
+        width: 100%;
+        grid-template-rows: 40px 24px;
+        align-items: center;
+        row-gap: 17px;
+        margin-bottom: 0px;
+        padding: 32px 20px 8px 20px;
+        background-color: $colorBackground;
     }
-  }
-  .logoContainer {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    overflow: hidden;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    .logo {
-      display: block;
-      max-width: 100%;
-      height: auto;
-      display: block;
-      margin: 0 auto;
+    .backBtn {
+        position: absolute;
+        left: 20px;
     }
-  }
-  .statusContainer {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-  .companyName {
-    @include font(16px, $colorText, 500);
-    line-height: 19.2px;
-    text-align: left;
-    @include _screenMobile {
-      @include font(14px, $colorText, 500);
-      line-height: 16.8px;
+    .headerLeft {
+        grid-area: 1/1/2/2;
+        padding: 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        @include _screenMobile {
+            gap: 4px;
+            padding: 0px;
+            padding-left: 28px;
+        }
     }
-  }
-  .status {
-    @include font(16px, $colorTextSuccess, 400);
-    line-height: 19.2px;
-    text-align: left;
-    @include _screenMobile {
-      @include font(14px, $colorTextSuccess, 400);
-      line-height: 16.8px;
+    .logoContainer {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        .logo {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
     }
-  }
+    .statusContainer {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+    .companyName {
+        @include font(16px, $colorText, 500);
+        line-height: 19.2px;
+        text-align: left;
+        @include _screenMobile {
+            @include font(14px, $colorText, 500);
+            line-height: 16.8px;
+        }
+    }
+    .status {
+        @include font(16px, $colorTextSuccess, 400);
+        line-height: 19.2px;
+        text-align: left;
+        @include _screenMobile {
+            @include font(14px, $colorTextSuccess, 400);
+            line-height: 16.8px;
+        }
+    }
 
-  .headerRight {
-    grid-area: 1/2/2/3;
-    padding: 8px;
-    display: flex;
-    justify-content: flex-end;
+    .headerRight {
+        grid-area: 1/2/2/3;
+        padding: 8px;
+        display: flex;
+        justify-content: flex-end;
 
-    .link {
-      @include font(16px, $colorLinkBtn, 400);
-      line-height: 19.2px;
-      border: none;
-      background-color: transparent;
-      text-decoration: underline;
-      @include _screenMobile {
-        @include font(14px, $colorLinkBtn, 400);
-        line-height: 16.8px;
-      }
-      &:hover {
-        color: $colorLinkBtnHover;
-        cursor: pointer;
-      }
-      &:active {
-        color: $colorLinkBtnActive;
-      }
-      &:disabled {
-        color: $colorTextUnactive;
-        pointer-events: none;
-      }
+        .link {
+            @include font(16px, $colorLinkBtn, 400);
+            line-height: 19.2px;
+            border: none;
+            background-color: transparent;
+            text-decoration: underline;
+            @include _screenMobile {
+                @include font(14px, $colorLinkBtn, 400);
+                line-height: 16.8px;
+            }
+            &:hover {
+                color: $colorLinkBtnHover;
+                cursor: pointer;
+            }
+            &:active {
+                color: $colorLinkBtnActive;
+            }
+            &:disabled {
+                color: $colorTextUnactive;
+                pointer-events: none;
+            }
+        }
     }
-  }
-  .vacWrap {
-    grid-area: 2/1/3/3;
-    display: flex;
-    @include flex(row, center, center);
-    gap: 4px;
-    @include _screenMobile {
-      justify-content: start;
+    .vacWrap {
+        grid-area: 2/1/3/3;
+        display: flex;
+        @include flex(row, center, center);
+        gap: 4px;
+        @include _screenMobile {
+            justify-content: start;
+        }
+        .vac {
+            @include font(16px, $colorText, 400);
+            line-height: 19.2px;
+            text-align: left;
+            text-underline-position: from-font;
+            text-decoration-skip-ink: none;
+            @include _screenMobile {
+                @include font(14px, $colorText, 400);
+                line-height: 16.8px;
+            }
+        }
+        .vacBtn {
+            display: flex;
+            @include flex(row, center, center);
+            gap: 8px;
+            border: none;
+            padding: 0;
+            margin: 0;
+            background-color: transparent;
+        }
+        .vacName {
+            @include font(16px, $colorLinkBtn, 400);
+            line-height: 19.2px;
+            border: none;
+            background-color: transparent;
+            text-decoration: none;
+            @include _screenMobile {
+                @include font(14px, $colorLinkBtn, 400);
+                line-height: 16.8px;
+            }
+            &:hover {
+                color: $colorLinkBtnHover;
+                cursor: pointer;
+            }
+            &:active {
+                color: $colorLinkBtnActive;
+            }
+            &:disabled {
+                color: $colorTextUnactive;
+                pointer-events: none;
+            }
+        }
     }
-    .vac {
-      @include font(16px, $colorText, 400);
-      line-height: 19.2px;
-      text-align: left;
-      text-underline-position: from-font;
-      text-decoration-skip-ink: none;
-      @include _screenMobile {
-        @include font(14px, $colorText, 400);
-        line-height: 16.8px;
-      }
-    }
-    .vacBtn {
-      display: flex;
-      @include flex(row, center, center);
-      gap: 8px;
-      border: none;
-      padding: 0;
-      margin: 0;
-      background-color: transparent;
-    }
-    .vacName {
-      @include font(16px, $colorLinkBtn, 400);
-      line-height: 19.2px;
-      border: none;
-      background-color: transparent;
-      text-decoration: none;
-      @include _screenMobile {
-        @include font(14px, $colorLinkBtn, 400);
-        line-height: 16.8px;
-      }
-      &:hover {
-        color: $colorLinkBtnHover;
-        cursor: pointer;
-      }
-      &:active {
-        color: $colorLinkBtnActive;
-      }
-      &:disabled {
-        color: $colorTextUnactive;
-        pointer-events: none;
-      }
-    }
-  }
 }
 @media screen and (max-width: 580px) {
-  .companyName {
-    font-size: 14px;
-  }
-  .headerRight {
-    a {
-      font-size: 14px;
+    .companyName {
+        font-size: 14px;
     }
-  }
+    .headerRight {
+        a {
+            font-size: 14px;
+        }
+    }
 }

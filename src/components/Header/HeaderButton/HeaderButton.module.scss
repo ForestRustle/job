@@ -1,46 +1,46 @@
-@import "@/variables";
-@import "@/template";
+@import '@/variables';
+@import '@/template';
 
 .btn {
-  padding: 12px 24px;
-  background-color: $colorButtonLight;
-  border: 1px solid $colorButtonBorder;
-  border-radius: 10px;
-  @include font(20px, $colorText, 400);
-  line-height: 24px;
-  text-align: center;
-  cursor: pointer;
-  &:hover {
-    background-color: $colorButtonLightHover;
-    transition: background-color 0.3s ease;
-  }
-  &:active {
+    padding: 12px 24px;
     background-color: $colorButtonLight;
-    color: $colorButtonLightActive;
-  }
+    border: 1px solid $colorButtonBorder;
+    border-radius: 10px;
+    @include font(20px, $colorText, 400);
+    line-height: 24px;
+    text-align: center;
+    cursor: pointer;
+    &:hover {
+        background-color: $colorButtonLightHover;
+        transition: background-color 0.3s ease;
+    }
+    &:active {
+        background-color: $colorButtonLight;
+        color: $colorButtonLightActive;
+    }
 }
 @include _screenMobile {
-  .btn {
-    width: 320px;
-    height: 46px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 8;
-    box-sizing: border-box;
-    border: 0.5px solid $colorButtonBorder;
-    margin: 35px 0px 10px;
-  }
-  .btn_resumeSpan {
-    font-size: 18px;
-    line-height: 21.6px;
-  }
-  .btn_span {
-    width: 136px;   
-    font-size: 18px;
-    height: 22px;
-  }
-  .link {
-    text-decoration: none;
-  }
+    .btn {
+        width: 320px;
+        height: 46px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8;
+        box-sizing: border-box;
+        border: 0.5px solid $colorButtonBorder;
+        margin: 35px 0px 10px;
+    }
+    .btn_resumeSpan {
+        font-size: 18px;
+        line-height: 21.6px;
+    }
+    .btn_span {
+        width: 136px;
+        font-size: 18px;
+        height: 22px;
+    }
+    .link {
+        text-decoration: none;
+    }
 }

@@ -63,13 +63,6 @@ export default function EmployerVacancy() {
   }, [dispatch, vacancy_ids]);
 
 
-  // useEffect(() => {
-  //   if (employerVacancies.length > 0) {
-  //     dispatch(getVacancyForApplicant(employerVacancies[0].id));
-  //   }
-  // }, [employerVacancies]);
-  //  ${!isAsideVisible && styles.isVisible
-
   return (
     <main className={styles.main}>
       <nav className={`${styles.nav}`}>

@@ -42,4 +42,5 @@ export const expPeriodToString = (item, monthConvert) => {
     </>
   );
   return result
-}
+};
+// TODO: Доделать типизацию

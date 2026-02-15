@@ -6,7 +6,7 @@
     display: flex;
     @include flex(column, flex-start, flex-start);
     gap: 15px;
-    
+
     @include _screenMobile {
         margin: 0 0 0px 0px;
         gap: 0;
@@ -18,8 +18,8 @@
         @include flex(row, space-between, center);
         width: 100%;
         @include _screenMobile {
-        margin: 32px 0 7px 0;
-        padding: 0 20px;
+            margin: 32px 0 7px 0;
+            padding: 0 20px;
         }
     }
 

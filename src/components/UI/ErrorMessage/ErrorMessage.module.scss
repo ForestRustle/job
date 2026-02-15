@@ -2,84 +2,84 @@
 @import '@/template';
 
 .errorbox {
-  display: flex;
-  @include flex(row, flex-start, center);
-  flex-wrap: nowrap;
-  gap: 5px;
+    display: flex;
+    @include flex(row, flex-start, center);
+    flex-wrap: nowrap;
+    gap: 5px;
 
-  .errorimg {
-    align-self: center;
-    margin: auto 0;
-  }
-  .errortext {
-    display: flex;
-    @include flex(row, flex-start, center);
-    @include font(14px, $colorTextError, 400);
-    line-height: 16.8px;
-    text-align: left;
-    word-wrap: break-word;
-    overflow-wrap: break-word;
-    white-space: normal;
-    @include _screenMobile {
-      @include font(12px, $colorTextError, 400);
-      line-height: 14.4px;
+    .errorimg {
+        align-self: center;
+        margin: auto 0;
     }
-    
-    .errorList {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      width: 100%;
-      
-      .errorItem {
-        display: flex;
-        align-items: flex-start;
-        margin-bottom: 6px;
-        padding: 4px 0;
-        gap: 8px;
-        
-        &:last-child {
-          margin-bottom: 0;
-        }
-        
-        .errorText {
-          flex: 1;
-        }
-      }
-    }
-  }
-  
-  @include _screenMobile {
     .errortext {
-      .errorList {
-        .errorItem {
-          margin-bottom: 4px;
-          padding: 2px 0;
-          gap: 6px;
+        display: flex;
+        @include flex(row, flex-start, center);
+        @include font(14px, $colorTextError, 400);
+        line-height: 16.8px;
+        text-align: left;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        white-space: normal;
+        @include _screenMobile {
+            @include font(12px, $colorTextError, 400);
+            line-height: 14.4px;
         }
-      }
+
+        .errorList {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            width: 100%;
+
+            .errorItem {
+                display: flex;
+                align-items: flex-start;
+                margin-bottom: 6px;
+                padding: 4px 0;
+                gap: 8px;
+
+                &:last-child {
+                    margin-bottom: 0;
+                }
+
+                .errorText {
+                    flex: 1;
+                }
+            }
+        }
     }
-  }
-  
-  .biggerText {
-    display: flex;
-    @include flex(row, flex-start, center);
-    text-align: left;
-    word-wrap: break-word;
-    overflow-wrap: break-word;
-    white-space: normal;
-    line-height: 19.2px;
-    font-size: 16px;
+
     @include _screenMobile {
-      @include font(14px, $colorTextError, 400);
-      line-height: 16.8px;
+        .errortext {
+            .errorList {
+                .errorItem {
+                    margin-bottom: 4px;
+                    padding: 2px 0;
+                    gap: 6px;
+                }
+            }
+        }
     }
-  }
-  .center {
-    display: flex;
-    @include flex(row, center, center);
-    text-align: center;
-  }
+
+    .biggerText {
+        display: flex;
+        @include flex(row, flex-start, center);
+        text-align: left;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        white-space: normal;
+        line-height: 19.2px;
+        font-size: 16px;
+        @include _screenMobile {
+            @include font(14px, $colorTextError, 400);
+            line-height: 16.8px;
+        }
+    }
+    .center {
+        display: flex;
+        @include flex(row, center, center);
+        text-align: center;
+    }
 }
 
 // .biggerText {

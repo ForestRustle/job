@@ -1,55 +1,54 @@
-@import "@/variables";
-@import "@/template";
+@import '@/variables';
+@import '@/template';
 
 .addBlock__link {
-  position: relative;
-  text-decoration: none;
-  color: inherit;
-  
-  &:hover {
+    position: relative;
     text-decoration: none;
-  }
-  
-  &:visited {
-    text-decoration: none;
-  }
+    color: inherit;
+
+    &:hover {
+        text-decoration: none;
+    }
+
+    &:visited {
+        text-decoration: none;
+    }
 }
 
 .addBlock {
-  width: 392px;
-  height: 265px;
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  align-items: center;
-  justify-content: center;
-  border-radius: 14px;
-  background: $colorBackgroundForm;
-  box-shadow: -1px 1px 20px 0px $colorShadowCards;
-  
-  @include _screenMobile {
-    width: 320px;
-    height: 214px;
-  }
+    width: 392px;
+    height: 265px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: $colorBackgroundForm;
+    box-shadow: -1px 1px 20px 0px $colorShadowCards;
 
-  .addBlock__title {
-    width: 344px;
-    height: 24px;
-    @include font(20px, $colorText, 400);
-    line-height: 24px;
-    text-align: center;
-    
     @include _screenMobile {
-      width: 100%;
-      height: auto;
-      font-size: 18px;
+        width: 320px;
+        height: 214px;
     }
-  }
 
-  .addBlock__button {
-    width: 24px;
-    height: 24px;
-  }
+    .addBlock__title {
+        width: 344px;
+        height: 24px;
+        @include font(20px, $colorText, 400);
+        line-height: 24px;
+        text-align: center;
+
+        @include _screenMobile {
+            width: 100%;
+            height: auto;
+            font-size: 18px;
+        }
+    }
+
+    .addBlock__button {
+        width: 24px;
+        height: 24px;
+    }
 }
-
