@@ -1,22 +1,22 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice } from '@reduxjs/toolkit'
 
 const initialState = {
-    isAsideVisible: true,
-};
+	isAsideVisible: true,
+}
 
 const uiSlice = createSlice({
-    name: 'ui',
-    initialState,
-    reducers: {
-        setAsideVisible: (state, action) => {
-            state.isAsideVisible = action.payload;
-        },
-        toggleAsideVisible: (state) => {
-            state.isAsideVisible = !state.isAsideVisible;
-        },
-    },
-});
+	name: 'ui',
+	initialState,
+	reducers: {
+		setAsideVisible: (state, action) => {
+			state.isAsideVisible = action.payload
+		},
+		toggleAsideVisible: state => {
+			state.isAsideVisible = !state.isAsideVisible
+		},
+	},
+})
 
-export const { setAsideVisible, toggleAsideVisible } = uiSlice.actions;
+export const { setAsideVisible, toggleAsideVisible } = uiSlice.actions
 
-export default uiSlice.reducer;
+export default uiSlice.reducer

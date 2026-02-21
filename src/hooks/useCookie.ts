@@ -1,5 +1,5 @@
-import Cookies from 'js-cookie';
+import Cookies from 'js-cookie'
 
-export const useCookie = (cookieName) => {
-    return Cookies.get(cookieName) || null;
-};
+export const useCookie = cookieName => {
+	return Cookies.get(cookieName) || null
+}

@@ -1,17 +1,17 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice } from '@reduxjs/toolkit'
 
 export const headerSlice = createSlice({
-    name: 'header',
-    initialState: {
-        isBurgerMenuOpen: false,
-    },
-    reducers: {
-        toggleIsBurgerMenuOpen: (state) => {
-            state.isBurgerMenuOpen = !state.isBurgerMenuOpen;
-        },
-    },
-});
+	name: 'header',
+	initialState: {
+		isBurgerMenuOpen: false,
+	},
+	reducers: {
+		toggleIsBurgerMenuOpen: state => {
+			state.isBurgerMenuOpen = !state.isBurgerMenuOpen
+		},
+	},
+})
 
-export const { toggleIsBurgerMenuOpen } = headerSlice.actions;
+export const { toggleIsBurgerMenuOpen } = headerSlice.actions
 
-export default headerSlice.reducer;
+export default headerSlice.reducer

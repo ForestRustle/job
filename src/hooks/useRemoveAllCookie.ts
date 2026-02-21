@@ -1,9 +1,9 @@
-import Cookies from 'js-cookie';
+import Cookies from 'js-cookie'
 
 export function useRemoveAllCookies() {
-    const cookies = Object.keys(Cookies.get());
+	const cookies = Object.keys(Cookies.get())
 
-    cookies.forEach((cookieName) => {
-        Cookies.remove(cookieName);
-    });
+	cookies.forEach(cookieName => {
+		Cookies.remove(cookieName)
+	})
 }

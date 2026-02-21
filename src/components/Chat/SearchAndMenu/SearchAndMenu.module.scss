@@ -1,370 +1,370 @@
-@import '@/template';
-@import '@/variables';
+@import 'template';
+@import 'variables';
 
 .container {
-    padding: 0;
-    margin: 0;
-    max-width: 392px;
-    width: 100%;
-    max-width: 100%;
-    min-height: 170px;
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    @include _screenMobile {
-        max-width: 580px;
-        padding: 0 20px;
-        height: fit-content;
-        // gap: 28px;
-        gap: 0;
-        justify-content: center;
-        align-items: flex-start;
-        background-color: $colorBackgroundForm;
-    }
-    .container__input {
-        max-width: 392px;
-        width: 100%;
-        max-width: 100%;
-        height: 48px;
-        display: grid;
-        grid-template-columns: 1fr 56px;
-        // padding: 12px 20px 12px 20px;
-        padding-left: 20px;
-        gap: 4px;
-        border-radius: 14px;
-        background-color: $colorItem;
-        box-shadow: -1px 1px 20px 0px #5c75ce26;
-        color: $colorIconBackgroundActive;
-        @include _screenMobile {
-            max-width: 320px;
-            height: 48px;
-            padding: 0px 8px;
-            flex-direction: row-reverse;
-            gap: 8px;
-        }
-        .input {
-            all: unset;
-            max-width: 336px; //fill
-            width: 100%;
-            max-width: 100%;
-            margin: 0;
-            padding: 0;
-            height: 48px;
-            gap: 10px;
-            border-radius: 14px;
-            @include font(16px, $colorIconBackgroundActive, 500);
-            line-height: 19.2px;
-            text-align: left;
-            &::placeholder {
-                @include font(16px, $colorTextUnactive, 500);
-                @include _screenMobile {
-                    font-size: 14px;
-                    line-height: 16.8px;
-                }
-            }
-            // &:focus {}
-            @include _screenMobile {
-                max-width: 264px;
-                height: 48px;
-                padding: 12px 0px;
-                font-size: 14px;
-                line-height: 16.8px;
-            }
-        }
-        .btn {
-            margin: 8px 12px;
-            min-width: 32px;
-            height: 32px;
-            display: flex;
-            @include flex(column, center, center);
-            background-color: $colorButtonDark;
-            border: none;
-            border-radius: 10px;
-            @include font(20px, $colorTextLight, 400);
-            &:hover {
-                background-color: $colorButtonDarkHover;
-                transition: background-color 0.3s ease;
-            }
-            &:active {
-                background-color: $colorButtonDarkActive;
-            }
-            .filter__img {
-                max-width: 100%;
-                max-height: 18.68px;
-                display: block;
-                margin: 0px auto;
-            }
-        }
-    }
-    .container__chats {
-        width: 100%;
-        max-width: 392px;
-        height: 628px;
-        display: flex;
-        flex-direction: column;
-        overflow: hidden;
-        overflow-y: auto;
+	padding: 0;
+	margin: 0;
+	max-width: 392px;
+	width: 100%;
+	max-width: 100%;
+	min-height: 170px;
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+	@include _screenMobile {
+		max-width: 580px;
+		padding: 0 20px;
+		height: fit-content;
+		// gap: 28px;
+		gap: 0;
+		justify-content: center;
+		align-items: flex-start;
+		background-color: $colorBackgroundForm;
+	}
+	.container__input {
+		max-width: 392px;
+		width: 100%;
+		max-width: 100%;
+		height: 48px;
+		display: grid;
+		grid-template-columns: 1fr 56px;
+		// padding: 12px 20px 12px 20px;
+		padding-left: 20px;
+		gap: 4px;
+		border-radius: 14px;
+		background-color: $colorItem;
+		box-shadow: -1px 1px 20px 0px #5c75ce26;
+		color: $colorIconBackgroundActive;
+		@include _screenMobile {
+			max-width: 320px;
+			height: 48px;
+			padding: 0px 8px;
+			flex-direction: row-reverse;
+			gap: 8px;
+		}
+		.input {
+			all: unset;
+			max-width: 336px; //fill
+			width: 100%;
+			max-width: 100%;
+			margin: 0;
+			padding: 0;
+			height: 48px;
+			gap: 10px;
+			border-radius: 14px;
+			@include font(16px, $colorIconBackgroundActive, 500);
+			line-height: 19.2px;
+			text-align: left;
+			&::placeholder {
+				@include font(16px, $colorTextUnactive, 500);
+				@include _screenMobile {
+					font-size: 14px;
+					line-height: 16.8px;
+				}
+			}
+			// &:focus {}
+			@include _screenMobile {
+				max-width: 264px;
+				height: 48px;
+				padding: 12px 0px;
+				font-size: 14px;
+				line-height: 16.8px;
+			}
+		}
+		.btn {
+			margin: 8px 12px;
+			min-width: 32px;
+			height: 32px;
+			display: flex;
+			@include flex(column, center, center);
+			background-color: $colorButtonDark;
+			border: none;
+			border-radius: 10px;
+			@include font(20px, $colorTextLight, 400);
+			&:hover {
+				background-color: $colorButtonDarkHover;
+				transition: background-color 0.3s ease;
+			}
+			&:active {
+				background-color: $colorButtonDarkActive;
+			}
+			.filter__img {
+				max-width: 100%;
+				max-height: 18.68px;
+				display: block;
+				margin: 0px auto;
+			}
+		}
+	}
+	.container__chats {
+		width: 100%;
+		max-width: 392px;
+		height: 628px;
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
+		overflow-y: auto;
 
-        gap: 12px;
-        @include _screenMobile {
-            width: 100%;
-            max-width: 580px;
-            height: 673px;
-            padding-bottom: 32px;
-            gap: 16px;
-        }
-        .container__chats__message {
-            width: 100%;
-            max-width: 392px;
-            min-height: 98px;
-            padding: 24px;
-            border-radius: 14px;
-            background: $colorItem;
-            align-content: center;
-            @include font(16px, $colorText, 500);
-            line-height: 19.2px;
-            text-align: left;
-            @include _screenMobile {
-                width: 100%;
-                max-width: 360px;
-                height: 17px;
-                font-size: 14px;
-                font-weight: 400;
-                line-height: 16.8px;
-            }
-        }
-        .chat {
-            width: 100%;
-            max-width: 372px;
-            height: 100px;
-            display: flex;
-            gap: 12px;
-            padding: 16px;
-            border-radius: 14px;
-            background: $colorItem;
-            cursor: pointer;
-            @include _screenMobile {
-                width: 100%;
-                max-width: 320px;
-                height: 92px;
-                padding: 12px 16px 12px 12px;
-            }
-            .chat__avatar {
-                position: relative;
-                width: 100%;
-                max-width: 56px;
-                height: 56px;
-                border-radius: 30px;
-            }
-            .chat__avatar__span {
-                // position: absolute;
-                z-index: 10;
-                width: 100%;
-                max-width: 10px;
-                height: 10px;
-                border-radius: 100px;
-                // top: 325px;
-                // left: 152px;
-                margin-left: -26px;
-                margin-top: 45px;
-                background-color: $colorTextSuccess;
-            }
-            .chat__content {
-                width: 100%;
-                max-width: 272px;
-                height: 68px;
-                display: flex;
-                flex-direction: column;
-                gap: 4px;
-                justify-content: center;
-                @include font(16, $colorTextUnactive, 400);
-                @include _screenMobile {
-                    width: 100%;
-                    max-width: 224px;
-                    height: 65px;
-                    gap: 8px;
-                }
-                .chat__content__title {
-                    display: flex;
-                    width: 100%;
-                    max-width: 272px;
-                    height: 19px;
-                    gap: 12px;
-                    line-height: 19.2px;
-                    text-align: left;
-                    @include _screenMobile {
-                        width: 100%;
-                        max-width: 224px;
-                        height: 38px;
-                        gap: 4px;
-                    }
-                    .chat__content__title__header {
-                        width: 100%;
-                        max-width: 224px;
-                        height: 19px;
-                        @include font(16px, $colorText, 500);
-                        @include _screenMobile {
-                            width: 100%;
-                            max-width: 224px;
-                            height: 17px;
-                        }
-                    }
-                    .chat__content__title__time {
-                        width: 100%;
-                        max-width: fit-content;
-                        @include font(16, $colorTextUnactive, 400);
-                        @include _screenMobile {
-                            font-size: 14px;
-                            line-height: 16.8px;
-                            text-align: left;
-                        }
-                    }
-                }
-                .chat__content__middle {
-                    display: flex;
-                    @include _screenMobile {
-                        width: 100%;
-                        max-width: 224px;
-                        height: 17px;
-                    }
+		gap: 12px;
+		@include _screenMobile {
+			width: 100%;
+			max-width: 580px;
+			height: 673px;
+			padding-bottom: 32px;
+			gap: 16px;
+		}
+		.container__chats__message {
+			width: 100%;
+			max-width: 392px;
+			min-height: 98px;
+			padding: 24px;
+			border-radius: 14px;
+			background: $colorItem;
+			align-content: center;
+			@include font(16px, $colorText, 500);
+			line-height: 19.2px;
+			text-align: left;
+			@include _screenMobile {
+				width: 100%;
+				max-width: 360px;
+				height: 17px;
+				font-size: 14px;
+				font-weight: 400;
+				line-height: 16.8px;
+			}
+		}
+		.chat {
+			width: 100%;
+			max-width: 372px;
+			height: 100px;
+			display: flex;
+			gap: 12px;
+			padding: 16px;
+			border-radius: 14px;
+			background: $colorItem;
+			cursor: pointer;
+			@include _screenMobile {
+				width: 100%;
+				max-width: 320px;
+				height: 92px;
+				padding: 12px 16px 12px 12px;
+			}
+			.chat__avatar {
+				position: relative;
+				width: 100%;
+				max-width: 56px;
+				height: 56px;
+				border-radius: 30px;
+			}
+			.chat__avatar__span {
+				// position: absolute;
+				z-index: 10;
+				width: 100%;
+				max-width: 10px;
+				height: 10px;
+				border-radius: 100px;
+				// top: 325px;
+				// left: 152px;
+				margin-left: -26px;
+				margin-top: 45px;
+				background-color: $colorTextSuccess;
+			}
+			.chat__content {
+				width: 100%;
+				max-width: 272px;
+				height: 68px;
+				display: flex;
+				flex-direction: column;
+				gap: 4px;
+				justify-content: center;
+				@include font(16, $colorTextUnactive, 400);
+				@include _screenMobile {
+					width: 100%;
+					max-width: 224px;
+					height: 65px;
+					gap: 8px;
+				}
+				.chat__content__title {
+					display: flex;
+					width: 100%;
+					max-width: 272px;
+					height: 19px;
+					gap: 12px;
+					line-height: 19.2px;
+					text-align: left;
+					@include _screenMobile {
+						width: 100%;
+						max-width: 224px;
+						height: 38px;
+						gap: 4px;
+					}
+					.chat__content__title__header {
+						width: 100%;
+						max-width: 224px;
+						height: 19px;
+						@include font(16px, $colorText, 500);
+						@include _screenMobile {
+							width: 100%;
+							max-width: 224px;
+							height: 17px;
+						}
+					}
+					.chat__content__title__time {
+						width: 100%;
+						max-width: fit-content;
+						@include font(16, $colorTextUnactive, 400);
+						@include _screenMobile {
+							font-size: 14px;
+							line-height: 16.8px;
+							text-align: left;
+						}
+					}
+				}
+				.chat__content__middle {
+					display: flex;
+					@include _screenMobile {
+						width: 100%;
+						max-width: 224px;
+						height: 17px;
+					}
 
-                    .chat__content__middle__message {
-                        width: 100%;
-                        max-width: 272px;
-                        height: 19px;
-                        // gap: 28px;
-                        padding-right: 64px;
-                        font-size: 16;
-                        white-space: nowrap;
-                        // align-content: center;
-                        overflow: hidden;
-                        text-overflow: ellipsis;
-                        @include font(16, $colorTextUnactive, 400);
-                        @include _screenMobile {
-                            width: 100%;
-                            max-width: 224px;
-                            height: 17px;
-                            font-size: 14px;
-                            line-height: 16.8px;
-                            text-align: left;
-                        }
-                    }
-                    .chat__content__middle__net {
-                        width: 100%;
-                        max-width: 16px;
-                        height: 16px;
-                        border-radius: 100px;
-                        background-color: $colorCircleActive;
-                    }
-                }
-                .chat__content__status {
-                    width: 100%;
-                    max-width: 252px;
-                    height: 19px;
-                    margin-top: 4px;
-                    @include font(16, $colorCircleActive, 400);
-                    @include _screenMobile {
-                        width: 100%;
-                        max-width: 224px;
-                        height: 17px;
-                        font-size: 14px;
-                        line-height: 16.8px;
-                        text-align: left;
-                    }
-                }
-                .chat__content__status_invitation {
-                    @include font(16, $colorTextSuccess, 400);
-                    @include _screenMobile {
-                        width: 100%;
-                        max-width: 224px;
-                        height: 17px;
-                        font-size: 14px;
-                        line-height: 16.8px;
-                        text-align: left;
-                    }
-                }
-                .chat__content__status_refusal {
-                    @include font(16, $colorTextError, 400);
-                    @include _screenMobile {
-                        width: 100%;
-                        max-width: 224px;
-                        height: 17px;
-                        font-size: 14px;
-                        line-height: 16.8px;
-                        text-align: left;
-                    }
-                }
-            }
-        }
-        .chat_active {
-            background: $colorIconBackground;
-        }
-    }
+					.chat__content__middle__message {
+						width: 100%;
+						max-width: 272px;
+						height: 19px;
+						// gap: 28px;
+						padding-right: 64px;
+						font-size: 16;
+						white-space: nowrap;
+						// align-content: center;
+						overflow: hidden;
+						text-overflow: ellipsis;
+						@include font(16, $colorTextUnactive, 400);
+						@include _screenMobile {
+							width: 100%;
+							max-width: 224px;
+							height: 17px;
+							font-size: 14px;
+							line-height: 16.8px;
+							text-align: left;
+						}
+					}
+					.chat__content__middle__net {
+						width: 100%;
+						max-width: 16px;
+						height: 16px;
+						border-radius: 100px;
+						background-color: $colorCircleActive;
+					}
+				}
+				.chat__content__status {
+					width: 100%;
+					max-width: 252px;
+					height: 19px;
+					margin-top: 4px;
+					@include font(16, $colorCircleActive, 400);
+					@include _screenMobile {
+						width: 100%;
+						max-width: 224px;
+						height: 17px;
+						font-size: 14px;
+						line-height: 16.8px;
+						text-align: left;
+					}
+				}
+				.chat__content__status_invitation {
+					@include font(16, $colorTextSuccess, 400);
+					@include _screenMobile {
+						width: 100%;
+						max-width: 224px;
+						height: 17px;
+						font-size: 14px;
+						line-height: 16.8px;
+						text-align: left;
+					}
+				}
+				.chat__content__status_refusal {
+					@include font(16, $colorTextError, 400);
+					@include _screenMobile {
+						width: 100%;
+						max-width: 224px;
+						height: 17px;
+						font-size: 14px;
+						line-height: 16.8px;
+						text-align: left;
+					}
+				}
+			}
+		}
+		.chat_active {
+			background: $colorIconBackground;
+		}
+	}
 }
 .searchFormWrapper {
-    position: relative;
-    width: 100%;
-    max-width: 100%;
-    .searchButton,
-    .cleanInput {
-        position: absolute;
-        display: flex;
-        @include flex(row, center, center);
-        background-color: transparent;
-        border: none;
-        padding: 0;
-    }
-    .searchButton {
-        top: 8px;
-        left: 8px;
-        .searchLink {
-            width: 100%;
-            max-width: 100%;
-            height: 100%;
-            border: none;
-            background-color: transparent;
-            display: flex;
-            @include flex(row, center, center);
-        }
-    }
-    .cleanInput {
-        top: 14px;
-        right: 18px;
-    }
+	position: relative;
+	width: 100%;
+	max-width: 100%;
+	.searchButton,
+	.cleanInput {
+		position: absolute;
+		display: flex;
+		@include flex(row, center, center);
+		background-color: transparent;
+		border: none;
+		padding: 0;
+	}
+	.searchButton {
+		top: 8px;
+		left: 8px;
+		.searchLink {
+			width: 100%;
+			max-width: 100%;
+			height: 100%;
+			border: none;
+			background-color: transparent;
+			display: flex;
+			@include flex(row, center, center);
+		}
+	}
+	.cleanInput {
+		top: 14px;
+		right: 18px;
+	}
 }
 .inputSearch {
-    width: 100%;
-    margin-bottom: 28px;
-    max-width: 100%;
-    height: 48px;
-    padding: 15.5px 56px 15.5px 48px;
-    background-color: $colorBackgroundForm;
-    border: none;
-    border-radius: 14px;
-    box-shadow: -1px 1px 20px 0px #5c75ce26;
-    @include font(14px, $colorIconBackgroundActive, 500);
-    line-height: 16.8px;
-    text-align: left;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    &:active {
-        color: $colorTextActive;
-        border: none;
-        box-shadow: -1px 1px 20px 0px #5c75ce4d;
-    }
-    &:focus {
-        border: none;
-        outline: none;
-        box-shadow: -1px 1px 20px 0px #5c75ce26;
-    }
+	width: 100%;
+	margin-bottom: 28px;
+	max-width: 100%;
+	height: 48px;
+	padding: 15.5px 56px 15.5px 48px;
+	background-color: $colorBackgroundForm;
+	border: none;
+	border-radius: 14px;
+	box-shadow: -1px 1px 20px 0px #5c75ce26;
+	@include font(14px, $colorIconBackgroundActive, 500);
+	line-height: 16.8px;
+	text-align: left;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	&:active {
+		color: $colorTextActive;
+		border: none;
+		box-shadow: -1px 1px 20px 0px #5c75ce4d;
+	}
+	&:focus {
+		border: none;
+		outline: none;
+		box-shadow: -1px 1px 20px 0px #5c75ce26;
+	}
 
-    ::placeholder {
-        @include font(14px, $colorTextUnactive, 500);
-        line-height: 16.8px;
-    }
+	::placeholder {
+		@include font(14px, $colorTextUnactive, 500);
+		line-height: 16.8px;
+	}
 }
 .backButton {
-    padding-top: 6px;
-    padding-bottom: 15px;
+	padding-top: 6px;
+	padding-bottom: 15px;
 }

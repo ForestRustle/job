@@ -1,2 +1,2 @@
 // Константы для зарплаты
-export const salaryByAgreement = `Зарплата по договорённости`;
+export const salaryByAgreement = `Зарплата по договорённости`

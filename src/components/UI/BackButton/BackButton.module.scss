@@ -1,56 +1,56 @@
-@import '@/template';
-@import '@/variables';
+@import 'template';
+@import 'variables';
 
 .backButtonWrapper {
-    display: inline-block;
-    margin: 20px 10px;
+	display: inline-block;
+	margin: 20px 10px;
 }
 
 .btn_goback {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 0;
-    color: $colorText;
-    font-size: 16px;
-    font-weight: 500;
-    text-decoration: none;
-    line-height: 19.2px;
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	background: none;
+	border: none;
+	cursor: pointer;
+	padding: 0;
+	color: $colorText;
+	font-size: 16px;
+	font-weight: 500;
+	text-decoration: none;
+	line-height: 19.2px;
 }
 
 .span_currentSection {
-    font-size: 16px;
-    font-weight: 500;
-    text-decoration: none;
-    text-transform: none;
-    color: $colorText;
+	font-size: 16px;
+	font-weight: 500;
+	text-decoration: none;
+	text-transform: none;
+	color: $colorText;
 }
 .link_linkToBack {
-    text-decoration: none;
+	text-decoration: none;
 }
 .span_linkToBack {
-    font-size: 16px;
-    font-weight: 500;
-    color: $colorText;
-    padding: 16px;
+	font-size: 16px;
+	font-weight: 500;
+	color: $colorText;
+	padding: 16px;
 }
 
 .goBack_vacancies {
-    margin: 27px auto 15px 0px;
-    padding-left: 10px;
+	margin: 27px auto 15px 0px;
+	padding-left: 10px;
 }
 
 .goBack_resumes {
-    margin: 27px auto 30px 0px;
-    padding-left: 10px;
+	margin: 27px auto 30px 0px;
+	padding-left: 10px;
 }
 
 .goBack_companyVacancies {
-    margin: 0px;
-    @include _screenMobile {
-        margin: 25px 20px 0px;
-    }
+	margin: 0px;
+	@include _screenMobile {
+		margin: 25px 20px 0px;
+	}
 }

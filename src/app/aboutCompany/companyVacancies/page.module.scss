@@ -1,92 +1,92 @@
-@import '@/variables';
-@import '@/template';
+@import 'variables';
+@import 'template';
 
 .main {
-    margin: 0 100px 60px 100px;
-    display: flex;
-    @include flex(column, flex-start, flex-start);
-    @include _screenMobile {
-        height: fit-content;
-        background: $colorBackground;
-        padding: 0;
-        margin: 0;
-    }
-    .nav {
-        margin: 45.5px 0;
-        @include _screenMobile {
-            margin: 4px 0 8px 20px;
-        }
-    }
-    .isVisible {
-        display: none;
-    }
-    .container {
-        display: grid;
-        grid-template-columns: 40.16% 57.26%;
-        gap: 32px;
-        width: 100%;
-        @include _screenMobile {
-            height: fit-content;
-            display: flex;
-            @include flex(column, flex-start, center);
-            background: $colorBackgroundForm;
-            padding: 0 20px 40px 20px;
-            margin: 0;
-            gap: 0px;
-        }
-        .backBtn {
-            align-self: flex-start;
-            margin: 5px 0 0 0px;
-        }
-        .cardBtn {
-            margin: 0px;
-        }
-        .aside {
-            grid-area: 1/1/2/2;
-            height: 1365px;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-            overflow-x: hidden;
-            overflow-y: scroll;
-            @include _screenMobile {
-                width: 100%;
-                height: fit-content;
-                @include flex(column, flex-start, center);
-                gap: 16px;
-            }
-        }
-        .content {
-            grid-area: 1/2/2/3;
-            height: fit-content;
-            @include _screenMobile {
-                display: flex;
-                @include flex(column, flex-start, center);
-            }
-        }
-    }
+	margin: 0 100px 60px 100px;
+	display: flex;
+	@include flex(column, flex-start, flex-start);
+	@include _screenMobile {
+		height: fit-content;
+		background: $colorBackground;
+		padding: 0;
+		margin: 0;
+	}
+	.nav {
+		margin: 45.5px 0;
+		@include _screenMobile {
+			margin: 4px 0 8px 20px;
+		}
+	}
+	.isVisible {
+		display: none;
+	}
+	.container {
+		display: grid;
+		grid-template-columns: 40.16% 57.26%;
+		gap: 32px;
+		width: 100%;
+		@include _screenMobile {
+			height: fit-content;
+			display: flex;
+			@include flex(column, flex-start, center);
+			background: $colorBackgroundForm;
+			padding: 0 20px 40px 20px;
+			margin: 0;
+			gap: 0px;
+		}
+		.backBtn {
+			align-self: flex-start;
+			margin: 5px 0 0 0px;
+		}
+		.cardBtn {
+			margin: 0px;
+		}
+		.aside {
+			grid-area: 1/1/2/2;
+			height: 1365px;
+			display: flex;
+			flex-direction: column;
+			gap: 16px;
+			overflow-x: hidden;
+			overflow-y: scroll;
+			@include _screenMobile {
+				width: 100%;
+				height: fit-content;
+				@include flex(column, flex-start, center);
+				gap: 16px;
+			}
+		}
+		.content {
+			grid-area: 1/2/2/3;
+			height: fit-content;
+			@include _screenMobile {
+				display: flex;
+				@include flex(column, flex-start, center);
+			}
+		}
+	}
 }
 .content__empty {
-    width: 710px;
-    height: 810px;
-    padding: 48px 40px;
-    gap: 32px;
-    border-radius: 10px;
-    background: $colorBackgroundForm;
-    // @include _screenMobile {}
-    .content__empty__message {
-        width: 630px;
-        height: 43px;
-        border-bottom: 1px solid $colorInputBorderActive;
-        .content__empty__message__txt {
-            width: 630px;
-            height: 23px;
-            margin-bottom: 20px;
-            @include font(18px, $colorTextUnactive, 400);
-            line-height: 23.4px;
-            text-align: center;
-            text-underline-position: from-font;
-            text-decoration-skip-ink: none;
-        }
-    }
+	width: 710px;
+	height: 810px;
+	padding: 48px 40px;
+	gap: 32px;
+	border-radius: 10px;
+	background: $colorBackgroundForm;
+	// @include _screenMobile {}
+	.content__empty__message {
+		width: 630px;
+		height: 43px;
+		border-bottom: 1px solid $colorInputBorderActive;
+		.content__empty__message__txt {
+			width: 630px;
+			height: 23px;
+			margin-bottom: 20px;
+			@include font(18px, $colorTextUnactive, 400);
+			line-height: 23.4px;
+			text-align: center;
+			text-underline-position: from-font;
+			text-decoration-skip-ink: none;
+		}
+	}
 }

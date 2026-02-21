@@ -1,104 +1,104 @@
-import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
+import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
 
-const nominatimUrl = 'https://nominatim.openstreetmap.org/search';
+const nominatimUrl = 'https://nominatim.openstreetmap.org/search'
 
 export const getCityandRegionData = createAsyncThunk(
-    'citiesAndRegions/getCityandRegionData',
-    async (query, thunkAPI) => {
-        try {
-            const response = await fetch(
-                `${nominatimUrl}?q=${encodeURIComponent(
-                    query
-                )}&format=json&countrycodes=ru&limit=100&layer=address&featureType=state,city,settlement`,
-                {
-                    method: 'GET',
-                    headers: {
-                        'Accept-Language': 'ru',
-                    },
-                }
-            );
+	'citiesAndRegions/getCityandRegionData',
+	async (query, thunkAPI) => {
+		try {
+			const response = await fetch(
+				`${nominatimUrl}?q=${encodeURIComponent(
+					query,
+				)}&format=json&countrycodes=ru&limit=100&layer=address&featureType=state,city,settlement`,
+				{
+					method: 'GET',
+					headers: {
+						'Accept-Language': 'ru',
+					},
+				},
+			)
 
-            if (response.ok) {
-                const data = await response.json();
+			if (response.ok) {
+				const data = await response.json()
 
-                return data;
-                // const filteredData = data.map((item, index) => {
-                //
-                //   let type;
-                //   if (item.type === 'state' || item.type === 'administrative') {
-                //     type = 'region';
-                //   } else if (item.type === 'city' || item.type === 'town') {
-                //     type = 'city';
-                //   } else if (item.type === 'village') {
-                //     type = 'village';
-                //   } else {
-                //     type = 'settlement';
-                //   }
-                //   return {
-                //     id: index,
-                //     name: item.name,
-                //     type: type,
-                //   };
-                // });
+				return data
+				// const filteredData = data.map((item, index) => {
+				//
+				//   let type;
+				//   if (item.type === 'state' || item.type === 'administrative') {
+				//     type = 'region';
+				//   } else if (item.type === 'city' || item.type === 'town') {
+				//     type = 'city';
+				//   } else if (item.type === 'village') {
+				//     type = 'village';
+				//   } else {
+				//     type = 'settlement';
+				//   }
+				//   return {
+				//     id: index,
+				//     name: item.name,
+				//     type: type,
+				//   };
+				// });
 
-                //
+				//
 
-                // if (filteredData.length === 0) {
-                //
-                //   return { message: 'Не найдено подходящих результатов', data: [] };
-                // }
+				// if (filteredData.length === 0) {
+				//
+				//   return { message: 'Не найдено подходящих результатов', data: [] };
+				// }
 
-                // return filteredData;
-            } else {
-                throw new Error('Failed to fetch data');
-            }
-        } catch (error) {
-            console.error('Error in API call:', error);
-            return thunkAPI.rejectWithValue(error.message);
-        }
-    }
-);
+				// return filteredData;
+			} else {
+				throw new Error('Failed to fetch data')
+			}
+		} catch (error) {
+			console.error('Error in API call:', error)
+			return thunkAPI.rejectWithValue(error.message)
+		}
+	},
+)
 
 const initialState = {
-    data: [],
-    userText: '',
-    isLoading: false,
-    error: null,
-};
+	data: [],
+	userText: '',
+	isLoading: false,
+	error: null,
+}
 
 const cityAndRegionSlice = createSlice({
-    name: 'citiesAndRegions',
-    initialState,
-    reducers: {
-        updateUserText: (state, action) => {
-            state.userText = action.payload;
-        },
-    },
-    extraReducers: (builder) => {
-        builder
-            .addCase(getCityandRegionData.pending, (state) => {
-                state.isLoading = true;
-                state.error = null;
-            })
-            .addCase(getCityandRegionData.fulfilled, (state, action) => {
-                state.isLoading = false;
-                if (Array.isArray(action.payload)) {
-                    state.data = action.payload;
-                } else {
-                    state.data = [];
-                    state.error = action.payload.message;
-                }
-            })
-            .addCase(getCityandRegionData.rejected, (state, action) => {
-                state.isLoading = false;
-                state.error = action.payload;
-            });
-    },
-});
+	name: 'citiesAndRegions',
+	initialState,
+	reducers: {
+		updateUserText: (state, action) => {
+			state.userText = action.payload
+		},
+	},
+	extraReducers: builder => {
+		builder
+			.addCase(getCityandRegionData.pending, state => {
+				state.isLoading = true
+				state.error = null
+			})
+			.addCase(getCityandRegionData.fulfilled, (state, action) => {
+				state.isLoading = false
+				if (Array.isArray(action.payload)) {
+					state.data = action.payload
+				} else {
+					state.data = []
+					state.error = action.payload.message
+				}
+			})
+			.addCase(getCityandRegionData.rejected, (state, action) => {
+				state.isLoading = false
+				state.error = action.payload
+			})
+	},
+})
 
-export const { updateUserText } = cityAndRegionSlice.actions;
+export const { updateUserText } = cityAndRegionSlice.actions
 
-export default cityAndRegionSlice.reducer;
+export default cityAndRegionSlice.reducer
 
 // import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 

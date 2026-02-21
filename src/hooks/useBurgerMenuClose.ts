@@ -1,6 +1,6 @@
-import { useEffect } from 'react';
-import { useDispatch } from 'react-redux';
-import { toggleIsBurgerMenuOpen } from '@/store/headerSlice';
+import { useEffect } from 'react'
+import { useDispatch } from 'react-redux'
+import { toggleIsBurgerMenuOpen } from '@/store/headerSlice'
 
 /**
  * Универсальный хук для закрытия BurgerMenu при клике вне элемента
@@ -9,28 +9,28 @@ import { toggleIsBurgerMenuOpen } from '@/store/headerSlice';
  * @param {Function} onClose - Функция закрытия (по умолчанию использует Redux dispatch)
  */
 export const useBurgerMenuClose = (isBurgerMenuOpen, refs, onClose = null) => {
-    const dispatch = useDispatch();
+	const dispatch = useDispatch()
 
-    useEffect(() => {
-        const handleClickOutside = (event) => {
-            const refsArray = Array.isArray(refs) ? refs : [refs];
+	useEffect(() => {
+		const handleClickOutside = event => {
+			const refsArray = Array.isArray(refs) ? refs : [refs]
 
-            // Проверяем, был ли клик внутри любого из отслеживаемых элементов
-            const isClickInside = refsArray.some(
-                (ref) => ref.current && ref.current.contains(event.target)
-            );
+			// Проверяем, был ли клик внутри любого из отслеживаемых элементов
+			const isClickInside = refsArray.some(
+				ref => ref.current && ref.current.contains(event.target),
+			)
 
-            if (isBurgerMenuOpen && !isClickInside) {
-                onClose();
-            }
-        };
+			if (isBurgerMenuOpen && !isClickInside) {
+				onClose()
+			}
+		}
 
-        if (isBurgerMenuOpen) {
-            document.addEventListener('mousedown', handleClickOutside);
-        }
+		if (isBurgerMenuOpen) {
+			document.addEventListener('mousedown', handleClickOutside)
+		}
 
-        return () => {
-            document.removeEventListener('mousedown', handleClickOutside);
-        };
-    }, [isBurgerMenuOpen, dispatch, refs, onClose]);
-};
+		return () => {
+			document.removeEventListener('mousedown', handleClickOutside)
+		}
+	}, [isBurgerMenuOpen, dispatch, refs, onClose])
+}

@@ -1,64 +1,64 @@
-@import '@/variables';
-@import '@/template';
+@import 'variables';
+@import 'template';
 
 .notification {
-    padding: 12px 80px 12px 20px;
-    max-height: 64px;
-    display: flex;
-    @include flex(row, flex-start, center);
-    gap: 32px;
-    border-radius: 10px;
-    box-shadow: -1px 1px 20px 0px $borderBlur;
-    background-color: $colorItem;
-    @include _screenMobile {
-        padding: 8px 80px 8px 20px;
-        max-height: 56px;
-        border-radius: 0px;
-        border-top-left-radius: 10px;
-        border-bottom-left-radius: 10px;
-    }
-    &:hover {
-        box-shadow: -1px 1px 20px 0px $borderBlurActive;
-    }
-    .animbox {
-        display: flex;
-        @include flex(row, flex-start, center);
-        gap: 12px;
-        @include _screenMobile {
-            gap: 8px;
-        }
-    }
-    .text {
-        @include font(20px, $colorTextSuccess, 500);
-        line-height: 24px;
-        @include _screenMobile {
-            line-height: 16.8px;
-            @include font(14px, $colorTextSuccess, 500);
-        }
-    }
-    .textBtn {
-        line-height: 24px;
-        @include font(20px, $colorLinkBtn, 400);
-        border: none;
-        background-color: transparent;
-        text-decoration: underline;
-        @include _screenMobile {
-            line-height: 16.8px;
-            @include font(14px, $colorLinkBtn, 400);
-        }
-        &:hover {
-            color: $colorLinkBtnHover;
-            cursor: pointer;
-        }
-        &:active {
-            color: $colorLinkBtnActive;
-        }
-    }
-    .animation {
-        .img {
-            transition: all 300ms ease-in;
-        }
-    }
+	padding: 12px 80px 12px 20px;
+	max-height: 64px;
+	display: flex;
+	@include flex(row, flex-start, center);
+	gap: 32px;
+	border-radius: 10px;
+	box-shadow: -1px 1px 20px 0px $borderBlur;
+	background-color: $colorItem;
+	@include _screenMobile {
+		padding: 8px 80px 8px 20px;
+		max-height: 56px;
+		border-radius: 0px;
+		border-top-left-radius: 10px;
+		border-bottom-left-radius: 10px;
+	}
+	&:hover {
+		box-shadow: -1px 1px 20px 0px $borderBlurActive;
+	}
+	.animbox {
+		display: flex;
+		@include flex(row, flex-start, center);
+		gap: 12px;
+		@include _screenMobile {
+			gap: 8px;
+		}
+	}
+	.text {
+		@include font(20px, $colorTextSuccess, 500);
+		line-height: 24px;
+		@include _screenMobile {
+			line-height: 16.8px;
+			@include font(14px, $colorTextSuccess, 500);
+		}
+	}
+	.textBtn {
+		line-height: 24px;
+		@include font(20px, $colorLinkBtn, 400);
+		border: none;
+		background-color: transparent;
+		text-decoration: underline;
+		@include _screenMobile {
+			line-height: 16.8px;
+			@include font(14px, $colorLinkBtn, 400);
+		}
+		&:hover {
+			color: $colorLinkBtnHover;
+			cursor: pointer;
+		}
+		&:active {
+			color: $colorLinkBtnActive;
+		}
+	}
+	.animation {
+		.img {
+			transition: all 300ms ease-in;
+		}
+	}
 }
 // .animation {
 //   opacity: 0;
