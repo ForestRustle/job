@@ -6,13 +6,5 @@ export default async function Home() {
 		'http://localhost:3000/api/device',
 	)
 	console.log(isMobile.data)
-
-	// useEffect(() => {
-	//   router.push('/vacancies');
-	//   if (useCookie('user_mode') === 'employer') {
-	//     router.push('/resumes');
-	//   }
-	// }, []);
-
-	return <main className={styles.main}>{/*<UserMode />*/}</main>
+	return <main className={styles.main}></main>
 }

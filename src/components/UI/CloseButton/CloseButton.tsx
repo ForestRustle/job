@@ -1,12 +1,17 @@
+'use client'
 import styles from './CloseButton.module.scss'
+import Image from 'next/image'
+import Close from '@public/images/modals/close.svg'
 import React from 'react'
+import { useRouter } from 'next/navigation'
 
-export const CloseButton = props => {
+export const CloseButton = () => {
+	const router = useRouter()
 	return (
-		<img
-			onClick={props.onClick}
+		<Image
+			onClick={() => router.back()}
 			className={styles.close_button}
-			src={'/images/modals/close.svg'}
+			src={Close}
 			alt='Close'
 		/>
 	)

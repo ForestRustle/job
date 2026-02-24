@@ -1,12 +1,12 @@
 import './globals.scss'
-import Header from '../components/Header/Header'
+import { Header } from '@components'
 
 export const metadata = {
 	title: 'Сервис поиска работы Альфа',
 	description: '',
 }
 
-export default function RootLayout({ children }) {
+const RootLayout = ({ children }: { children: React.ReactNode }) => {
 	return (
 		<html lang='ru'>
 			<body>
@@ -19,3 +19,4 @@ export default function RootLayout({ children }) {
 		</html>
 	)
 }
+export default RootLayout
