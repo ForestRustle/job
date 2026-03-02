@@ -26,7 +26,11 @@
 			"@components": ["components"],
 			"@components/*": ["components/*"],
 			"@hooks": ["hooks"],
-			"@inputConfigs": ["inputConfigs"]
+			"@inputConfigs": ["inputConfigs"],
+			"@lib": ["lib"],
+			"@interfaces": ["interfaces"],
+			"@constans": ["constans"],
+			"@serverActions": ["server-actions"]
 		}
 	},
 	"include": [

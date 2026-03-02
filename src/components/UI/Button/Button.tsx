@@ -1,20 +1,30 @@
 import { type NextPage } from 'next'
 
 interface IProps {
-	message: string
+	children?: React.ReactNode
 	type?: 'submit' | 'reset' | 'button'
 	className?: string
 	onClick?: () => void
+	message?: string
+	disabled?: boolean
 }
 
 export const Button: NextPage<IProps> = ({
-	message,
+	children,
 	type = 'button',
 	className,
 	onClick,
+	message,
+	disabled,
 }) => {
 	return (
-		<button type={type} className={className} onClick={onClick}>
+		<button
+			type={type}
+			className={className}
+			onClick={onClick}
+			disabled={disabled}
+		>
+			{children}
 			{message}
 		</button>
 	)

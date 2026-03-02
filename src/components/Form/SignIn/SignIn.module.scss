@@ -115,14 +115,71 @@
 	max-height: 40px;
 	height: 100%;
 	padding: 0 40px;
-	display: grid;
-	grid-template-columns: 19.87% 1fr 19.87%;
-	align-items: center;
+	text-align: center;
+
 	@include _screenMobile {
 		max-height: 140px;
 		padding: 0;
 		display: flex;
 		@include flex(column, flex-start, flex-start);
 		gap: 80px;
+	}
+}
+
+.label {
+	@include font(16px, $colorText, 400);
+	line-height: 19.2px;
+	text-align: left;
+	width: 100%;
+	@include _screenMobile {
+		@include font(14px, $colorText, 400);
+		line-height: 16.8px;
+		width: 100%;
+		max-width: 320px;
+	}
+}
+
+.box {
+	display: flex;
+	@include flex(column, flex-start, flex-start);
+	gap: 8px;
+	width: 100%;
+	@include _screenMobile {
+		font-size: 14px;
+	}
+}
+
+.container {
+	position: relative;
+	width: 100%;
+	max-width: 392px;
+	min-width: 125px;
+}
+
+.input {
+	width: 100%;
+	max-width: 392px;
+	min-width: 125px;
+	height: 46px;
+	padding: 8px 16px;
+	background-color: $colorInput;
+	border: 0.5px solid $colorInput;
+	border-radius: 10px;
+	gap: 12px;
+	@include font(16px, $colorText, 400);
+	line-height: 19.2px;
+	text-align: left;
+	&:active {
+		border: 0.5px solid $colorInputBorderActive;
+	}
+	&:focus {
+		outline: none;
+		border: 0.5px solid $colorInputBorderActive;
+	}
+	&:disabled {
+		background-color: $colorInputDisabled;
+		border: 0.5px solid $colorInputDisabled;
+		color: $colorTextUnactive;
+		cursor: not-allowed;
 	}
 }
