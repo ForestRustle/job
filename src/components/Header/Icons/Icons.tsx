@@ -21,18 +21,24 @@ export const Icons = () => {
 					</Button>
 				</div>
 			</Link>
-			<Link href={'/'} className={styles.link}>
+			<Link href={'/'} className={`${styles.link}`}>
 				<div className={styles.iconWithText}>
 					<Button className={`${styles.btnicon}`}>
 						<Image className={styles.btn__item} src={chat} alt='Chat' />
 					</Button>
 				</div>
 			</Link>
-			<div className={styles.iconWithText}>
-				<Button className={`${styles.btnicon}`}>
-					<Image className={styles.btn__item} src={account} alt='Account' />
-				</Button>
-			</div>
+			<Link href={'/account/applicant'} className={styles.link}>
+				<div className={`${styles.iconWithText}`}>
+					<Button className={`${styles.btnicon}`}>
+						<Image
+							className={`${styles.btn__item}`}
+							src={account}
+							alt='Account'
+						/>
+					</Button>
+				</div>
+			</Link>
 		</div>
 	)
 }

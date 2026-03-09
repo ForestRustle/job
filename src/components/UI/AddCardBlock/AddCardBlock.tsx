@@ -1,38 +1,22 @@
 'use client'
-
 import Link from 'next/link'
-import { linkHrefCreateResume, linkHrefCreateVacancy } from '@/Links'
 import styles from './AddCardBlock.module.scss'
-import { cleanForm } from '@/store/API/vacanciesSlice'
-import { useDispatch, useSelector } from 'react-redux'
+import Image from 'next/image'
+import plus from '@public/images/card/plus.png'
 
-const AddCardBlock = ({
-	title = 'Добавить новое резюме',
-	href = linkHrefCreateResume,
-}) => {
-	const dispatch = useDispatch()
-	const modeStep = useSelector(state => state.companyVacancies.modeStep)
-	const shouldRender =
-		(href === linkHrefCreateVacancy &&
-			(modeStep === 'активные' || modeStep === 'Все вакансии')) ||
-		href === linkHrefCreateResume
+interface IProps {
+	title: string
+	link: string
+}
+export const AddCardBlock: React.FC<IProps> = ({ title, link }) => {
 	return (
 		<>
-			{shouldRender && (
-				<Link className={styles.addBlock__link} href={href}>
-					<div className={styles.addBlock}>
-						<p className={styles.addBlock__title}>{title}</p>
-						<img
-							src='/images/card/plus.png'
-							alt='add'
-							className={styles.addBlock__button}
-							onClick={() => dispatch(cleanForm())}
-						/>
-					</div>
-				</Link>
-			)}
+			<Link className={styles.addBlock__link} href={link}>
+				<div className={styles.addBlock}>
+					<p className={styles.addBlock__title}>{title}</p>
+					<Image src={plus} alt='add' className={styles.addBlock__button} />
+				</div>
+			</Link>
 		</>
 	)
 }
-
-export default AddCardBlock

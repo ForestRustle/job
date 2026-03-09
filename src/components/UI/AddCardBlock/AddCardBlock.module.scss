@@ -5,6 +5,9 @@
 	position: relative;
 	text-decoration: none;
 	color: inherit;
+	width: 392px;
+	height: 265px;
+	display: block;
 
 	&:hover {
 		text-decoration: none;
@@ -16,8 +19,7 @@
 }
 
 .addBlock {
-	width: 392px;
-	height: 265px;
+	height: 100%;
 	padding: 24px;
 	display: flex;
 	flex-direction: column;

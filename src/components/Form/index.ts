@@ -1,2 +1,5 @@
 export * from './SignIn/SignIn'
 export * from './ApplicantProfile/ApplicantProfile'
+export * from './RegisterApplicant/RegisterApplicant'
+export * from './Register/Register'
+export * from './RegisterEmployer/RegisterEmployer'

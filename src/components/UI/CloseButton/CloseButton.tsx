@@ -9,7 +9,7 @@ export const CloseButton = () => {
 	const router = useRouter()
 	return (
 		<Image
-			onClick={() => router.back()}
+			onClick={() => router.push('/')}
 			className={styles.close_button}
 			src={Close}
 			alt='Close'

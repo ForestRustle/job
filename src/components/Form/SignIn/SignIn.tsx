@@ -5,19 +5,27 @@ import { useFormControllers } from '@hooks'
 import { Button, CloseButton } from '@components'
 import styles from './SignIn.module.scss'
 import { login } from '@serverActions'
+import { useRouter } from 'next/navigation'
 
 export const SignIn = () => {
+	const router = useRouter()
 	const formMethods = useForm<SignInFormData>({ mode: 'onChange' })
 	const controllers = useFormControllers(formMethods, signInFieldConfig)
 	const onSubmit = async (data: SignInFormData) => {
-		const asd = await login(data).catch(err => console.log(err))
-		console.log(asd)
+		const res = await login(data).catch(err => {
+			throw new Error(err)
+		})
+		if (res.role === 'Applicant') {
+			router.push('/account/applicant')
+		}
 	}
 
 	return (
 		<div className={styles.modal_overlay}>
 			<div className={styles.modal_info}>
-				<CloseButton />
+				<div className={styles.close_button}>
+					<CloseButton />
+				</div>
 				<div className={styles.modal_header}>
 					<h1>Вход</h1>
 				</div>
@@ -55,6 +63,15 @@ export const SignIn = () => {
 						</div>
 						<Button message={'Войти'} type={'submit'} className={styles.btn} />
 					</form>
+
+					<div className={styles.modal_actions}>
+						<div className={styles.text}>Нет аккаунта?</div>
+						<Button
+							className={`${styles.link} ${styles.underline}`}
+							message={'Зарегистрироваться'}
+							onClick={() => router.push('/register')}
+						/>
+					</div>
 				</div>
 			</div>
 		</div>

@@ -7,6 +7,7 @@
 	@include flex(row, space-between, center);
 	padding: 12px 100px 0 100px;
 	border-bottom: 0.5px solid $colorLine;
+	margin-bottom: 30px;
 	@include _screenMobile {
 		align-items: flex-end;
 	}

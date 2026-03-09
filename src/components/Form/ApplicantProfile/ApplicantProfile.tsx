@@ -6,18 +6,25 @@ import { useFormControllers } from '@hooks'
 import { IApplicant } from '@interfaces'
 import { Button } from '@components'
 import { updateProfileApplicant } from '@serverActions'
+import { use } from 'react'
 
 interface IProps {
-	user: IApplicant
+	applicant: Promise<Applicant>
 }
-export const ApplicantProfile: React.FC<IProps> = ({ user }) => {
+interface Applicant {
+	data: IApplicant
+	status: number
+	statusText: string
+}
+export const ApplicantProfile: React.FC<IProps> = ({ applicant }) => {
+	const prefile = use(applicant)
 	const formMethods = useForm<ApplicantProfileFormData>({
 		mode: 'onChange',
 		defaultValues: {
-			email: user.user.email,
-			first_name: user.first_name,
-			last_name: user.last_name,
-			phone: user.user.phone,
+			email: prefile?.data?.user?.email || '',
+			first_name: prefile?.data?.first_name || '',
+			last_name: prefile?.data?.last_name || '',
+			phone: prefile?.data?.user?.phone || '',
 		},
 	})
 	const controllers = useFormControllers(formMethods, applicantProfileField)
