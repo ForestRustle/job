@@ -1,2 +1,5 @@
 export * from './HeaderLogo'
 export * from './Header'
+export * from './Icons/Icons'
+export * from './LoginButton/LoginButton'
+export * from './MyResumeButton/MyResumeButton'

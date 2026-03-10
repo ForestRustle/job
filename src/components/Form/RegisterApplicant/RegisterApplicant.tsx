@@ -68,7 +68,7 @@ export const RegisterApplicant = () => {
 							))}
 						</div>
 						<Button
-							message={'Зарегестрироваться'}
+							message={'Зарегистрироваться'}
 							type={'submit'}
 							className={styles.btn}
 							disabled={!formMethods.formState.isValid}

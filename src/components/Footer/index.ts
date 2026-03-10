@@ -1,0 +1,6 @@
+export * from './Footer'
+export * from './AccountButton/AccountButton'
+export * from './ChatAndFeedbackButtons/ChatAndFeedbackButtons'
+export * from './CopyrightFooter/CopyrightFooter'
+export * from './LogoFooter/LogoFooter'
+export * from './TermAndPolicies/TermsAndPolicies'

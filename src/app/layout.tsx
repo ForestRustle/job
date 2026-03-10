@@ -1,8 +1,6 @@
 import './globals.scss'
-import { Header } from '@components'
-import { LoginButton } from '@components/Header/LoginButton/LoginButton'
+import { Footer, Header, Icons, LoginButton, MyResumeButton } from '@components'
 import { session } from '@serverActions'
-import { Icons } from '@components/Header/Icons/Icons'
 
 export const metadata = {
 	title: 'Сервис поиска работы Альфа',
@@ -16,11 +14,12 @@ const RootLayout = async ({ children }: { children: React.ReactNode }) => {
 			<body>
 				<div className='app'>
 					<Header>
+						{_session?.role === 'Applicant' && <MyResumeButton />}
 						{_session?.role === 'Applicant' ? <Icons /> : <LoginButton />}
 					</Header>
 					{children}
 				</div>
-				{/*<Footer />*/}
+				<Footer />
 			</body>
 		</html>
 	)

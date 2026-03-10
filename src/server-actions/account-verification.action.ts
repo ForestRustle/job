@@ -6,8 +6,10 @@ export const accountVerification = async (data: {
 	otp: string
 }): Promise<boolean> => {
 	const host = await getHost()
-	await axios.post(`${host}/registration/verify/`, data).catch(() => {
-		return false
-	})
-	return true
+	const res = await axios
+		.post(`${host}/registration/verify/`, data)
+		.catch(err => {
+			throw new Error(err)
+		})
+	if (res.data) return true
 }
