@@ -1,0 +1,214 @@
+@import 'template';
+@import 'variables';
+
+.modal_overlay {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-color: rgba(0, 0, 0, 0.5);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	z-index: 100000;
+	gap: 40px;
+}
+
+.modal_wrap {
+	width: 100%;
+	padding: 0 106px;
+	display: flex;
+	@include flex(column, flex-start, center);
+	gap: 48px;
+}
+
+.modal_content {
+	height: 100%;
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	@include flex(column, flex-start, flex-start);
+	gap: 24px;
+	@include _screenMobile {
+		gap: 16px;
+	}
+	.inputWrapper {
+		width: 100%;
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		@include _screenMobile {
+			gap: 8px;
+		}
+	}
+}
+
+.btn {
+	margin-top: 16px;
+	width: 100%;
+	height: 52px;
+	@include font(20px, $colorTextLight, 400);
+	line-height: 24px;
+	text-align: center;
+	border-radius: 10px;
+	border: none;
+	background-color: $colorButtonDark;
+	@include _screenMobile {
+		font-size: 18px;
+		line-height: 21.6px;
+	}
+	&:hover {
+		background-color: $colorButtonDarkHover;
+		transition: background-color 0.3s ease;
+		cursor: pointer;
+	}
+	&:active {
+		background-color: $colorButtonDarkActive;
+		cursor: pointer;
+	}
+}
+
+.modal_info {
+	// max-height: 95vh;
+	max-height: 100%;
+	position: relative;
+	width: 100%;
+	max-width: 604px;
+	// max-height: 568px;
+	padding: 10px 0 40px 0;
+	overflow-x: hidden;
+	overflow-y: auto;
+	display: flex;
+	@include flex(column, flex-start, center);
+	gap: 32px;
+	background-color: $colorBackgroundForm;
+	border-radius: 14px;
+	@include _screenMobile {
+		width: 100%;
+		height: 100vh;
+		border-radius: 0;
+		padding: 48px 20px;
+		overflow-y: hidden;
+		gap: 48px;
+	}
+}
+
+.modal_header {
+	margin-top: 30px;
+	width: 100%;
+	max-height: 40px;
+	height: 100%;
+	padding: 0 40px;
+	text-align: center;
+
+	@include _screenMobile {
+		max-height: 140px;
+		padding: 0;
+		display: flex;
+		@include flex(column, flex-start, flex-start);
+		gap: 80px;
+	}
+}
+
+.label {
+	@include font(16px, $colorText, 400);
+	line-height: 19.2px;
+	text-align: left;
+	width: 100%;
+	@include _screenMobile {
+		@include font(14px, $colorText, 400);
+		line-height: 16.8px;
+		width: 100%;
+		max-width: 320px;
+	}
+}
+
+.box {
+	display: flex;
+	@include flex(column, flex-start, flex-start);
+	gap: 8px;
+	width: 100%;
+	@include _screenMobile {
+		font-size: 14px;
+	}
+}
+
+.container {
+	position: relative;
+	width: 100%;
+	max-width: 392px;
+	min-width: 125px;
+}
+
+.input {
+	width: 100%;
+	max-width: 392px;
+	min-width: 125px;
+	height: 46px;
+	padding: 8px 16px;
+	background-color: $colorInput;
+	border: 0.5px solid $colorInput;
+	border-radius: 10px;
+	gap: 12px;
+	@include font(16px, $colorText, 400);
+	line-height: 19.2px;
+	text-align: left;
+	&:active {
+		border: 0.5px solid $colorInputBorderActive;
+	}
+	&:focus {
+		outline: none;
+		border: 0.5px solid $colorInputBorderActive;
+	}
+	&:disabled {
+		background-color: $colorInputDisabled;
+		border: 0.5px solid $colorInputDisabled;
+		color: $colorTextUnactive;
+		cursor: not-allowed;
+	}
+}
+
+.modal_actions {
+	display: flex;
+	@include flex(row, center, center);
+	gap: 4px;
+	@include _screenMobile {
+		padding: 0;
+	}
+	.text {
+		@include font(20px, $colorText, 400);
+		line-height: 24px;
+		@include _screenMobile {
+			font-size: 18px;
+			line-height: 21.6px;
+		}
+	}
+}
+
+.link {
+	@include font(20px, $colorLinkBtn, 400);
+	line-height: 24px;
+	text-align: left;
+	border: none;
+	background-color: transparent;
+	@include _screenMobile {
+		font-size: 18px;
+		line-height: 21.6px;
+		text-decoration: none;
+	}
+	&:hover {
+		color: $colorLinkBtnHover;
+		cursor: pointer;
+	}
+	&:active {
+		color: $colorLinkBtnActive;
+		cursor: pointer;
+	}
+}
+.close_button {
+	width: 100%;
+	display: flex;
+	justify-content: flex-end;
+	padding-right: 10px;
+}

@@ -1,106 +1,106 @@
-@import "@/template";
-@import "@/variables";
+@import 'template';
+@import 'variables';
 
 .cookieBar {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  width: 100%;
-  display: flex;
-  @include flex(row, center, center);
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	width: 100%;
+	display: flex;
+	@include flex(row, center, center);
 }
 .cookieBox {
-  margin: 0 20px;
-  margin-bottom: 23px;
-  padding: 12px;
-  width: 100%;
-  border-radius: 14px;
-  display: flex;
-  @include flex(column, space-between, center);
-  gap: 12px;
-  box-shadow: -1px 1px 20px 0px rgba(92, 117, 206, 0.15);
-  background: $colorItem;
+	margin: 0 20px;
+	margin-bottom: 23px;
+	padding: 12px;
+	width: 100%;
+	border-radius: 14px;
+	display: flex;
+	@include flex(column, space-between, center);
+	gap: 12px;
+	box-shadow: -1px 1px 20px 0px rgba(92, 117, 206, 0.15);
+	background: $colorItem;
 }
 .container {
-  margin: 0 20px;
-  margin-bottom: 23px;
-  padding: 20px;
-  max-width: 1240px;
-  width: 100%;
+	margin: 0 20px;
+	margin-bottom: 23px;
+	padding: 20px;
+	max-width: 1240px;
+	width: 100%;
 
-  display: flex;
-  @include flex(row, space-between, center);
-  gap: 22px;
-  border-radius: 14px;
-  box-shadow: -1px 1px 20px 0px rgba(92, 117, 206, 0.15);
-  background: $colorItem;
-  @include _screenMobile {
-    padding: 0px;
-    margin: 0;
-    gap: 8px;
-    box-shadow: none;
-  }
+	display: flex;
+	@include flex(row, space-between, center);
+	gap: 22px;
+	border-radius: 14px;
+	box-shadow: -1px 1px 20px 0px rgba(92, 117, 206, 0.15);
+	background: $colorItem;
+	@include _screenMobile {
+		padding: 0px;
+		margin: 0;
+		gap: 8px;
+		box-shadow: none;
+	}
 }
 
 .button {
-  max-width: 224px;
-  width: 100%;
-  height: 46px;
-  padding: 12px 24px;
-  @include font(20px, $colorTextLight, 400);
-  display: flex;
-  @include flex(row, center, center);
-  line-height: 24px;
-  align-items: center;
-  border: 0.5px solid $colorButtonBorder;
-  border-radius: 10px;
-  background-color: $colorButtonDark;
-  @include _screenMobile {
-    max-width: 135px;
-    height: 35px;
-    font-size: 16px;
-    line-height: 19.2px;
-  }
-  &:hover {
-    cursor: pointer;
-    background-color: $colorButtonDarkHover;
-    transition: background-color 0.3s ease;
-  }
-  &:active {
-    background-color: $colorButtonDarkActive;
-  }
+	max-width: 224px;
+	width: 100%;
+	height: 46px;
+	padding: 12px 24px;
+	@include font(20px, $colorTextLight, 400);
+	display: flex;
+	@include flex(row, center, center);
+	line-height: 24px;
+	align-items: center;
+	border: 0.5px solid $colorButtonBorder;
+	border-radius: 10px;
+	background-color: $colorButtonDark;
+	@include _screenMobile {
+		max-width: 135px;
+		height: 35px;
+		font-size: 16px;
+		line-height: 19.2px;
+	}
+	&:hover {
+		cursor: pointer;
+		background-color: $colorButtonDarkHover;
+		transition: background-color 0.3s ease;
+	}
+	&:active {
+		background-color: $colorButtonDarkActive;
+	}
 }
 .text {
-  @include font(16px, $colorText, 400);
-  line-height: 19.2px;
-  hyphens: none;
-  @include _screenMobile {
-    @include font(14px, $colorText, 400);
-    line-height: 16.8px;
-  }
+	@include font(16px, $colorText, 400);
+	line-height: 19.2px;
+	hyphens: none;
+	@include _screenMobile {
+		@include font(14px, $colorText, 400);
+		line-height: 16.8px;
+	}
 }
 .details {
-  @include font(14px, $colorTextUnactive, 400);
-  line-height: 16.8px;
+	@include font(14px, $colorTextUnactive, 400);
+	line-height: 16.8px;
 }
 .link {
-  @include font(16px, $colorLinkBtn, 400);
-  border: none;
-  background-color: transparent;
-  text-decoration: underline;
-  @include _screenMobile {
-    font-size: 14px;
-    line-height: 16.8px;
-  }
-  &:hover {
-    color: $colorLinkBtnHover;
-    cursor: pointer;
-  }
-  &:active {
-    color: $colorLinkBtnActive;
-  }
+	@include font(16px, $colorLinkBtn, 400);
+	border: none;
+	background-color: transparent;
+	text-decoration: underline;
+	@include _screenMobile {
+		font-size: 14px;
+		line-height: 16.8px;
+	}
+	&:hover {
+		color: $colorLinkBtnHover;
+		cursor: pointer;
+	}
+	&:active {
+		color: $colorLinkBtnActive;
+	}
 }
 .link_nounderline {
-  text-decoration: none;
+	text-decoration: none;
 }

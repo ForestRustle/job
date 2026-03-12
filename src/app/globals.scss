@@ -1,40 +1,40 @@
-@import '@/variables';
-@import '@/template';
+@import 'variables';
+@import 'template';
 
 * {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
-  font-family: $font;
+	box-sizing: border-box;
+	padding: 0;
+	margin: 0;
+	font-family: $font;
 }
 
 html,
 body {
-  overflow-x: hidden;
-  font-family: $font;
-  margin: 0 auto;
-  position: relative;
-  hyphens: auto;
-  background-color: #f5f6fd;
+	overflow-x: hidden;
+	font-family: $font;
+	margin: 0 auto;
+	position: relative;
+	hyphens: auto;
+	background-color: #f5f6fd;
 }
 .app {
-  position: relative;
-  max-width: 1440px;
-  min-height: 100vh;
-  margin: 0 auto;
-  display: grid;
-  grid-template-rows: 116px 1fr;
-  background-color: $colorBackground;
-  @include _screenMobile {
-    grid-template-rows: 92px 1fr;
-  }
+	position: relative;
+	max-width: 1440px;
+	min-height: 100vh;
+	margin: 0 auto;
+	display: grid;
+	grid-template-rows: 116px 1fr;
+	background-color: $colorBackground;
+	@include _screenMobile {
+		grid-template-rows: 92px 1fr;
+	}
 }
 
 .none {
-  display: none;
+	display: none;
 }
 .error {
-  border: 0.5px solid $colorInputBorderError;
+	border: 0.5px solid $colorInputBorderError;
 }
 
 // * {
@@ -62,25 +62,25 @@ body {
 
 /* Chrome, Edge and Safari */
 *::-webkit-scrollbar {
-  width: 4px;
+	width: 4px;
 }
 *::-webkit-scrollbar-track {
-  border-radius: 5px;
-  background-color: transparent;
+	border-radius: 5px;
+	background-color: transparent;
 }
 
 *::-webkit-scrollbar-track:hover {
-  background-color: transparent;
+	background-color: transparent;
 }
 
 *::-webkit-scrollbar-track:active {
-  background-color: transparent;
+	background-color: transparent;
 }
 
 *::-webkit-scrollbar-thumb {
-  border-radius: 5px;
-  background-color: #9fa1ab;
-  height: 50px !important;
+	border-radius: 5px;
+	background-color: #9fa1ab;
+	height: 50px !important;
 }
 
 // * {

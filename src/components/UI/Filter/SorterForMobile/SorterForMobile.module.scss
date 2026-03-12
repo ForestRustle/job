@@ -1,210 +1,199 @@
-@import "@/variables";
-@import "@/template";
+@import 'variables';
+@import 'template';
 
-
-  /* Стиль для контейнера с горизонтальной прокруткой */
+/* Стиль для контейнера с горизонтальной прокруткой */
 /* Стиль для контейнера с горизонтальной прокруткой */
 .tagScrollContainer {
-  display: flex;
-  overflow-x: auto; /* Включаем горизонтальную прокрутку */
-  gap: 12px; /* Отступ между тегами */
-  -webkit-overflow-scrolling: touch; /* Плавная прокрутка на iOS */
-  scroll-snap-type: x mandatory; /* Опционально: "прилипание" к тегам */
-  touch-action: pan-x; /* Разрешаем только горизонтальную прокрутку */
+	display: flex;
+	overflow-x: auto; /* Включаем горизонтальную прокрутку */
+	gap: 12px; /* Отступ между тегами */
+	-webkit-overflow-scrolling: touch; /* Плавная прокрутка на iOS */
+	scroll-snap-type: x mandatory; /* Опционально: "прилипание" к тегам */
+	touch-action: pan-x; /* Разрешаем только горизонтальную прокрутку */
 
-
-
-  // Стили ТОЛЬКО для мобильных (<= 580px)
-  @include _screenMobile {
-    width: 100vw; // На всю ширину экрана
-    margin-left: -16px; // Компенсируем padding родителя
-    padding-left: 16px; // Чтобы контент не прилипал к краю
-    padding-right: 16px;
-
-  }
-  
+	// Стили ТОЛЬКО для мобильных (<= 580px)
+	@include _screenMobile {
+		width: 100vw; // На всю ширину экрана
+		margin-left: -16px; // Компенсируем padding родителя
+		padding-left: 16px; // Чтобы контент не прилипал к краю
+		padding-right: 16px;
+	}
 }
-  /* Убираем стандартные скроллбары */
-  .tagScrollContainer::-webkit-scrollbar {
-    display: none; /* Скрываем полосу прокрутки */
-  }
-  
-  /* Делаем контейнер "невидимым" для кликов во время прокрутки */
-  .tagScrollContainer {
-    pointer-events: none; /* Предотвращаем нажатия */
-  }
-  
-  /* Возвращаем возможность клика на сами теги */
-  .tagScrollContainer .tagButton {
-    pointer-events: all; /* Разрешаем клики на кнопках */
-  }
-  
-  .sortButton {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 12px 23px;
-    //border: 1px solid #e5e7eb;
-    border: 0.5px solid rgba(92, 117, 206, 1);
-    box-sizing: border-box;
-    border-radius: 0.625rem;
-    background: none;
-    cursor: pointer;
-    font-weight: 400;
-    font-size: 16px;
-    line-height: 19.2px;
+/* Убираем стандартные скроллбары */
+.tagScrollContainer::-webkit-scrollbar {
+	display: none; /* Скрываем полосу прокрутки */
+}
 
-    &:hover {
-      background-color: #f3f4f6;
-    }
-  }
-  .tagButton {
-    display: flex;
-    align-items: center;
-    background: rgba(244, 247, 255, 1);
-    border: 0.5px solid rgba(92, 117, 206, 1);
-    cursor: pointer;
-    white-space: nowrap; /* Чтобы текст не переносился на новую строку */
-    max-height: 33px;
-    padding: 8px 0 8px 16px;
-    border-radius: 10px;
-    color: rgba(19, 19, 21, 1);
-    font-family: $font;
-    font-weight: 400;
-    font-size: 14px;
-    margin-top: 20px;
-  }
-  
-  .tagButton:hover {
-    background: rgba(244, 247, 255, 1);
-  }
-  
-  .closeIcon {
-    width: 32px;
-    height: 32px;
-    cursor: pointer;
-  }
+/* Делаем контейнер "невидимым" для кликов во время прокрутки */
+.tagScrollContainer {
+	pointer-events: none; /* Предотвращаем нажатия */
+}
+
+/* Возвращаем возможность клика на сами теги */
+.tagScrollContainer .tagButton {
+	pointer-events: all; /* Разрешаем клики на кнопках */
+}
+
+.sortButton {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 12px 23px;
+	//border: 1px solid #e5e7eb;
+	border: 0.5px solid rgba(92, 117, 206, 1);
+	box-sizing: border-box;
+	border-radius: 0.625rem;
+	background: none;
+	cursor: pointer;
+	font-weight: 400;
+	font-size: 16px;
+	line-height: 19.2px;
+
+	&:hover {
+		background-color: #f3f4f6;
+	}
+}
+.tagButton {
+	display: flex;
+	align-items: center;
+	background: rgba(244, 247, 255, 1);
+	border: 0.5px solid rgba(92, 117, 206, 1);
+	cursor: pointer;
+	white-space: nowrap; /* Чтобы текст не переносился на новую строку */
+	max-height: 33px;
+	padding: 8px 0 8px 16px;
+	border-radius: 10px;
+	color: rgba(19, 19, 21, 1);
+	font-family: $font;
+	font-weight: 400;
+	font-size: 14px;
+	margin-top: 20px;
+}
+
+.tagButton:hover {
+	background: rgba(244, 247, 255, 1);
+}
+
+.closeIcon {
+	width: 32px;
+	height: 32px;
+	cursor: pointer;
+}
 .resultsHeader {
-  justify-content: space-between;
-  align-items: center;
-  display: flex;
-  width: 100%;
-  height: 40px;
-
+	justify-content: space-between;
+	align-items: center;
+	display: flex;
+	width: 100%;
+	height: 40px;
 }
-
-
 
 .resultsCount {
-  width: 240px;
-  height: 19px;
+	width: 240px;
+	height: 19px;
 }
 .count {
-  font-weight: 500;
-    font-size: 16px;
+	font-weight: 500;
+	font-size: 16px;
 }
 .sortControl {
-  position: relative;
-  display: flex;
-  width: 64px;
-  height: 40px;
-  justify-content: center;
-  align-items: center;
-  margin-right: 20px;
+	position: relative;
+	display: flex;
+	width: 64px;
+	height: 40px;
+	justify-content: center;
+	align-items: center;
+	margin-right: 20px;
 }
 
- // Секция справа, сортировка
+// Секция справа, сортировка
 
-    .sortButton {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 13px 23.5px;
-      //border: 1px solid #e5e7eb;
-      border: 0.5px solid rgba(92, 117, 206, 1);
-      box-sizing: border-box;
-      border-radius: 0.625rem;
-      background: none;
-      cursor: pointer;
-      font-weight: 400;
-      font-size: 16px;
-      line-height: 19.2px;
+.sortButton {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 13px 23.5px;
+	//border: 1px solid #e5e7eb;
+	border: 0.5px solid rgba(92, 117, 206, 1);
+	box-sizing: border-box;
+	border-radius: 0.625rem;
+	background: none;
+	cursor: pointer;
+	font-weight: 400;
+	font-size: 16px;
+	line-height: 19.2px;
 
-      &:hover {
-        background-color: #f3f4f6;
-      }
-    }
+	&:hover {
+		background-color: #f3f4f6;
+	}
+}
 
-    .sortMenu {
-      position: absolute;
-      top: 3%;
-      right: 3%;
-      z-index: 10;
-      background: white;
-      border-radius: 0.375rem;
-      gap: 8px;
-      display: flex;
-      flex-direction: column;
-      padding: 24px 0;
-      margin-top: 12px;
-      white-space: nowrap;
-      box-shadow: -1px 1px 20px 0px rgba(92, 117, 206, 0.15);
+.sortMenu {
+	position: absolute;
+	top: 3%;
+	right: 3%;
+	z-index: 10;
+	background: white;
+	border-radius: 0.375rem;
+	gap: 8px;
+	display: flex;
+	flex-direction: column;
+	padding: 24px 0;
+	margin-top: 12px;
+	white-space: nowrap;
+	box-shadow: -1px 1px 20px 0px rgba(92, 117, 206, 0.15);
 
-      .sortOption {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        width: 264px;
-        text-align: left;
-        padding: 8px 32px;
-        background: none;
-        cursor: pointer;
-        border: none;
-        position: relative;
-        font-weight: 400;
-        font-size: 12px;
-        line-height: 19.2px;
+	.sortOption {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		width: 264px;
+		text-align: left;
+		padding: 8px 32px;
+		background: none;
+		cursor: pointer;
+		border: none;
+		position: relative;
+		font-weight: 400;
+		font-size: 12px;
+		line-height: 19.2px;
 
-        &:hover {
-          background-color: #f3f4f6;
-        }
+		&:hover {
+			background-color: #f3f4f6;
+		}
 
-        input[type='radio'] {
-          -webkit-appearance: none;
-          appearance: none;
-          background: none;
-          width: 14px;
-          height: 14px;
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          flex-shrink: 0;
-          margin: 3px;
-          box-shadow: 0 0 0 1.5px $colorCheckboxBorder;
-          border-radius: 50%;
-          cursor: pointer;
+		input[type='radio'] {
+			-webkit-appearance: none;
+			appearance: none;
+			background: none;
+			width: 14px;
+			height: 14px;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			flex-shrink: 0;
+			margin: 3px;
+			box-shadow: 0 0 0 1.5px $colorCheckboxBorder;
+			border-radius: 50%;
+			cursor: pointer;
 
-          &::before {
-            content: '';
-            display: none;
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background-color: $colorMark;
-            border-radius: 50%;
-            box-sizing: border-box;
-          }
+			&::before {
+				content: '';
+				display: none;
+				width: 8px;
+				height: 8px;
+				border-radius: 50%;
+				background-color: $colorMark;
+				border-radius: 50%;
+				box-sizing: border-box;
+			}
 
-          &:checked::before {
-            display: block;
-          }
+			&:checked::before {
+				display: block;
+			}
 
-          &:checked {
-            box-shadow: 0 0 0 1.5px $colorCheckboxBorderActive;
-          }
-        }
-      }
-    }
-  
-
-
+			&:checked {
+				box-shadow: 0 0 0 1.5px $colorCheckboxBorderActive;
+			}
+		}
+	}
+}

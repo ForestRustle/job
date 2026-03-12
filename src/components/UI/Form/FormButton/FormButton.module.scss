@@ -1,5 +1,5 @@
-@import "@/template";
-@import "@/variables";
+@import 'template';
+@import 'variables';
 
 .formBtn {
 	width: 100%;
@@ -102,7 +102,7 @@
 			width: 100%;
 		}
 	}
-	
+
 	.actionButtons {
 		display: flex;
 		gap: 8px; // Расстояние между кнопками архива и публикации

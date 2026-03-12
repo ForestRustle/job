@@ -1,0 +1,48 @@
+{
+	"compilerOptions": {
+		"target": "es5",
+		"lib": ["dom", "dom.iterable", "esnext"],
+		"allowJs": true, // Позволяет мигрировать постепенно
+		"skipLibCheck": true,
+		"strict": false, // Строгий режим ВЫКЛЮЧЕН. Включим позже
+		"noEmit": true,
+		"esModuleInterop": true,
+		"module": "esnext",
+		"moduleResolution": "bundler",
+		"resolveJsonModule": true,
+		"isolatedModules": true,
+		"jsx": "react-jsx",
+		"incremental": true,
+		"baseUrl": "src",
+		"plugins": [
+			{
+				"name": "next"
+			}
+		],
+		"paths": {
+			"@/*": ["./src/*"],
+			"@public": ["../public"],
+			"@public/*": ["../public/*"],
+			"@components": ["components"],
+			"@components/*": ["components/*"],
+			"@hooks": ["hooks"],
+			"@inputConfigs": ["inputConfigs"],
+			"@lib": ["lib"],
+			"@interfaces": ["interfaces"],
+			"@constans": ["constans"],
+			"@serverActions": ["server-actions"]
+		}
+	},
+	"include": [
+		"next-env.d.ts",
+		"**/*.ts",
+		"**/*.tsx",
+		".next/types/**/*.ts",
+		".next/dev/types/**/*.ts",
+		"src/app/privacy/page.ts",
+		"src/components/modals/ModalDelVacancy/ModalDelVacancy.jsx",
+		"src/helpers/formatAndScheduleCalculater.js",
+		"src/app/aboutCompany/companyVacancies/page.js"
+	],
+	"exclude": ["node_modules"]
+}
